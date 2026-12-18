@@ -1,0 +1,23 @@
+{
+  "name": "motion-cookbook",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Bilingual (vi/en) motion templates with rendered demos, checked on every build.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "build": "node tools/build.mjs",
+    "build:baseline": "node tools/build.mjs --update-baseline",
+    "catalog": "node tools/catalog.mjs",
+    "ci": "node tools/validate.mjs && node tools/build.mjs && node tools/catalog.mjs && node tools/site.mjs",
+    "site": "node tools/site.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1"
+  }
+}

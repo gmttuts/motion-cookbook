@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "motion-cookbook": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/server.mjs"
+      ],
+      "env": {
+        "MOTION_COOKBOOK_URL": "https://gmttuts.github.io/motion-cookbook"
+      }
+    }
+  }
+}

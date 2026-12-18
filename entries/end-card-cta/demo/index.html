@@ -1,0 +1,168 @@
+<!doctype html>
+<html
+  lang="vi"
+  data-composition-variables='[
+    {"id":"lang","type":"enum","label":"Ngôn ngữ / Language","default":"vi","options":[{"value":"vi","label":"Tiếng Việt"},{"value":"en","label":"English"}]},
+    {"id":"accent","type":"color","label":"Màu nhấn / Accent","default":"#ff8a3d"},
+    {"id":"brand","type":"string","label":"Tên thương hiệu / Brand name","default":"Nhịp"},
+    {"id":"url","type":"string","label":"Địa chỉ web / URL","default":"nhip.example"},
+    {"id":"headline","type":"string","label":"Lời kêu gọi (trống = theo ngôn ngữ; *từ nhấn*) / Headline (empty = per language; *accent words*)","default":""}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Be Vietnam Pro, OFL-1.1 (assets/fonts/BeVietnamPro-OFL.txt). Latin + Vietnamese subsets of each weight. */
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+      /* Scope everything to this composition (not :root, html or #root), so it also works mounted as a block. */
+      [data-composition-id="main"] { --ground: #0d0f14; --ink: #f6f2ea; --muted: #a9b0bc; --accent: #ff8a3d; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; }
+      [data-composition-id="main"] { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--ground); color: var(--ink); font-family: "Be Vietnam Pro", sans-serif; }
+
+      #glow { position: absolute; inset: -80px; opacity: 0;
+        /* Opaque and larger than the frame: the gradient mixes the accent into the ground colour itself, so the
+           falloff ends exactly on the ground with no visible ring, and the slow drift never shows an edge. */
+        background: radial-gradient(1000px 760px at 50% 50%,
+          color-mix(in srgb, var(--accent) 16%, var(--ground)) 0%,
+          color-mix(in srgb, var(--accent) 11.2%, var(--ground)) 22%,
+          color-mix(in srgb, var(--accent) 6.4%, var(--ground)) 44%,
+          color-mix(in srgb, var(--accent) 2.72%, var(--ground)) 66%,
+          color-mix(in srgb, var(--accent) 0.8%, var(--ground)) 84%,
+          var(--ground) 100%); }
+
+      #center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+
+      /* Small brand lockup: the same mark as the logo-sting entry. */
+      #brand { display: flex; align-items: center; gap: 22px; }
+      #brand-mark { width: 76px; height: 76px; flex: none; }
+      #brand-mark .fill { fill: var(--accent); }
+      #brand-mark .bars { fill: var(--ground); }
+      #brand-word { font-size: 60px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.3; }
+
+      /* Headline: every word in its own mask. 0.32em above for stacked marks, 0.22em below for the dot below,
+         0.08em at the sides because negative letter-spacing lets the last glyph overhang its box. */
+      #headline { margin-top: 76px; font-size: 112px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; max-width: 1640px; text-wrap: balance; }
+      #headline .m { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.32em 0.08em 0.22em; margin: -0.32em -0.08em -0.22em; }
+      #headline .i { display: inline-block; white-space: pre; }
+      #headline .hl { color: var(--accent); }
+
+      #url { margin-top: 46px; position: relative; font-size: 48px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.3; color: var(--ink); }
+      #url-line { position: absolute; left: 0; right: 0; bottom: -14px; height: 4px; border-radius: 2px; background: var(--accent); transform-origin: 0 50%; }
+
+      #pills { margin-top: 84px; display: flex; gap: 28px; }
+      .pill { display: flex; align-items: center; gap: 18px; height: 104px; padding: 0 46px 0 38px; border-radius: 52px; font-size: 34px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+      .pill svg { width: 44px; height: 44px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+      #pill-a { background: var(--accent); color: var(--ground); }
+      #pill-b { background: rgba(246, 242, 234, 0.05); color: var(--ink); box-shadow: inset 0 0 0 2px rgba(246, 242, 234, 0.28); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div id="glow"></div>
+      <div id="center">
+        <div id="brand">
+          <svg id="brand-mark" viewBox="0 0 200 200" aria-hidden="true">
+            <path class="fill" d="M56 0H144A56 56 0 0 1 200 56V144A56 56 0 0 1 144 200H56A56 56 0 0 1 0 144V56A56 56 0 0 1 56 0Z" />
+            <g class="bars">
+              <rect x="35" y="78" width="16" height="44" rx="8" />
+              <rect x="63" y="52" width="16" height="96" rx="8" />
+              <rect x="91" y="36" width="16" height="128" rx="8" />
+              <rect x="119" y="60" width="16" height="80" rx="8" />
+              <rect x="147" y="80" width="16" height="40" rx="8" />
+            </g>
+          </svg>
+          <div id="brand-word">Nhịp</div>
+        </div>
+        <div id="headline">Tải Nhịp miễn phí hôm nay</div>
+        <div id="url"><span id="url-text">nhip.example</span><div id="url-line"></div></div>
+        <div id="pills">
+          <div class="pill" id="pill-a">
+            <!-- Generic phone: a rounded handset outline. Not a store badge. -->
+            <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="12" y="3" width="20" height="38" rx="5" /><path d="M19 35h6" /></svg>
+            <span id="pill-a-text">Tải cho điện thoại</span>
+          </div>
+          <div class="pill" id="pill-b">
+            <!-- Generic laptop: screen and base. -->
+            <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="9" width="28" height="19" rx="3" /><path d="M3 35h38" /></svg>
+            <span id="pill-b-text">Tải cho máy tính</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Copy per language. Words between *stars* take the accent colour.
+      const COPY = {
+        vi: { headline: "Tải Nhịp *miễn phí* hôm nay", phone: "Tải cho điện thoại", desktop: "Tải cho máy tính" },
+        en: { headline: "Get Nhịp *free* today", phone: "Download for phone", desktop: "Download for desktop" },
+      };
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const lang = vars.lang === "en" ? "en" : "vi";
+      const copy = COPY[lang];
+      const nfc = (s) => String(s).normalize("NFC"); // decomposed marks fall outside the font's Vietnamese subset
+      // This composition's own root: "main" standalone, the entry id once installed as a block.
+      const ROOT = document.querySelector('[data-composition-id="main"]');
+      const $ = (sel) => ROOT.querySelector(sel); // the host page may use the same ids
+      const q = gsap.utils.selector(ROOT); // tween targets resolved inside the root, never the host page
+      const ACCENT = vars.accent || "#ff8a3d";
+      const GROUND = "#0d0f14";
+      // Mounted, the runtime keeps this root as an inner wrapper under the host element, and the root's CSS rule
+      // (with its default custom properties) still applies to that wrapper. So set lang and variables on every level
+      // from the content up to ROOT; standalone that is just ROOT.
+      const SCOPES = [];
+      for (let el = $("#glow").parentElement; el && el !== ROOT.parentElement; el = el.parentElement) SCOPES.push(el);
+      const setVar = (k, v) => SCOPES.forEach((el) => el.style.setProperty(k, v));
+      SCOPES.forEach((el) => { el.lang = lang; });
+      setVar("--accent", ACCENT);
+      // Gradients built from var() are not repainted once the block is mounted, so set the glow inline.
+      const mix = (pct) => `color-mix(in srgb, ${ACCENT} ${pct}%, ${GROUND})`;
+      $("#glow").style.background = `radial-gradient(1000px 760px at 50% 50%, ${mix(16)} 0%, ${mix(11.2)} 22%, ${mix(6.4)} 44%, ${mix(2.72)} 66%, ${mix(0.8)} 84%, ${GROUND} 100%)`;
+      // SVG fill from var() is not repainted once mounted either: set it inline.
+      $("#brand-mark .fill").style.fill = ACCENT;
+      $("#brand-word").textContent = nfc(vars.brand || "Nhịp");
+      $("#url-text").textContent = nfc(vars.url || "nhip.example");
+      $("#pill-a-text").textContent = nfc(copy.phone);
+      $("#pill-b-text").textContent = nfc(copy.desktop);
+
+      // Headline: split by word (never by character), each word in a mask; *starred* words get the accent.
+      const head = $("#headline");
+      head.textContent = "";
+      nfc(vars.headline || copy.headline).split(/(\*[^*]+\*)/).forEach((part) => {
+        const hl = /^\*.*\*$/.test(part);
+        (hl ? part.slice(1, -1) : part).split(/(\s+)/).forEach((w) => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { head.appendChild(document.createTextNode(" ")); return; }
+          const m = document.createElement("span");
+          m.className = "m";
+          const i = document.createElement("span");
+          i.className = hl ? "i hl" : "i";
+          i.textContent = w;
+          m.appendChild(i);
+          head.appendChild(m);
+        });
+      });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(q("#glow"), { opacity: 0.4 }, { opacity: 1, duration: 1.6, ease: "sine.out" }, 0)
+        .fromTo(q("#glow"), { y: 40 }, { y: -40, duration: 6, ease: "sine.inOut" }, 0)
+        // 1. The brand lockup is already there on the cut (frame 0 is never empty) and settles into place.
+        .fromTo(q("#brand"), { y: 26, opacity: 0.35 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out" }, 0)
+        // 2. The call to action rises word by word out of its masks.
+        .fromTo(q("#headline .i"), { yPercent: 160 }, { yPercent: 0, duration: 0.95, ease: "expo.out", stagger: 0.08 }, 0.45)
+        // 3. The URL, then its underline.
+        .fromTo(q("#url-text"), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 1.15)
+        .fromTo(q("#url-line"), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power4.out" }, 1.35)
+        // 4. The two download pills, primary first.
+        .fromTo(q(".pill"), { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "expo.out", stagger: 0.12 }, 1.5);
+      // From about 2.5 s the frame holds still to the end: this is the end card.
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html
+  lang="vi"
+  data-composition-variables='[
+    {"id":"lang","type":"enum","label":"Ngôn ngữ / Language","default":"vi","options":[{"value":"vi","label":"Tiếng Việt"},{"value":"en","label":"English"}]},
+    {"id":"accent","type":"color","label":"Màu nhấn / Accent","default":"#ffb23f"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Be Vietnam Pro, OFL-1.1 (assets/fonts/BeVietnamPro-OFL.txt). Latin + Vietnamese subsets of each weight. */
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+      /* Scope everything to this composition (not :root, html or #root), so it also works mounted as a block. */
+      [data-composition-id="main"] { --ground: #0c0e13; --ink: #f4f1ea; --muted: #8d95a3; --accent: #ffb23f; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; }
+      [data-composition-id="main"] { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--ground); color: var(--ink); font-family: "Be Vietnam Pro", sans-serif; }
+
+      /* Simple vertical ground: one soft accent glow behind the waveform. Replace with footage in real use. */
+      #glow { position: absolute; width: 1500px; height: 1500px; left: -210px; top: -180px; border-radius: 50%;
+        background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 60%); }
+
+      /* Everything readable sits inside the band that TikTok, Reels and Shorts all leave free:
+         y 288-1248, x 120-888 above y 840 and x 120-780 below it (their right-hand rail). So the layout is
+         left-aligned on x = 120 and the captions are 660 px wide. */
+      #head { position: absolute; left: 120px; width: 660px; top: 300px; }
+      #brand { display: inline-flex; align-items: center; gap: 16px; font-size: 46px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+      #brand i { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); }
+      #note { margin-top: 14px; font-size: 28px; font-weight: 400; line-height: 1.4; color: var(--muted); }
+
+      /* Voice-note waveform: bars light up as the voice passes them. */
+      #wave { position: absolute; left: 120px; width: 840px; top: 470px; height: 200px; display: flex; align-items: center; justify-content: space-between; }
+      #wave .b { width: 8px; border-radius: 4px; background: rgba(244, 241, 234, 0.16); }
+
+      /* Captions: every group is anchored at the same bottom line (y = 1200, so the 36 px entrance stays above 1248), left-aligned, 660 px wide. */
+      #captions { position: absolute; left: 120px; width: 660px; top: 720px; height: 480px; }
+      .group { position: absolute; left: 0; right: 0; bottom: 0; }
+      .cap, .vi, .en { display: block; }
+      .vi { font-size: 80px; font-weight: 800; line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
+      .vi .w { color: rgba(244, 241, 234, 0.4); }
+      .en { margin-top: 24px; font-size: 36px; font-weight: 400; line-height: 1.4; color: #c9cdd5; text-wrap: balance; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11.5" data-width="1080" data-height="1920">
+      <div id="glow"></div>
+      <div id="head">
+        <div id="brand"><i></i><span>Nhịp</span></div>
+        <div id="note">Giọng đọc tổng hợp · nội dung mẫu</div>
+      </div>
+      <div id="wave"></div>
+
+      <div id="captions">
+        <div id="g1" class="group clip" data-start="0.1" data-duration="0.79" data-track-index="2" data-track-kind="captions"><span class="cap"><span class="vi">Xin chào!</span><span class="en"></span></span></div>
+        <div id="g2" class="group clip" data-start="0.89" data-duration="2.02" data-track-index="2" data-track-kind="captions"><span class="cap"><span class="vi">Đây là phép thử giọng đọc tiếng Việt.</span><span class="en"></span></span></div>
+        <div id="g3" class="group clip" data-start="2.91" data-duration="2.79" data-track-index="2" data-track-kind="captions"><span class="cap"><span class="vi">Sáu thanh: ma, mà, má, mả, mã, mạ.</span><span class="en"></span></span></div>
+        <div id="g4" class="group clip" data-start="5.7" data-duration="2.84" data-track-index="2" data-track-kind="captions"><span class="cap"><span class="vi">Ứng dụng AI mới ra mắt ngày 25/12,</span><span class="en"></span></span></div>
+        <div id="g5" class="group clip" data-start="8.54" data-duration="2.96" data-track-index="2" data-track-kind="captions"><span class="cap"><span class="vi">giá chỉ 199.000 đồng.</span><span class="en"></span></span></div>
+      </div>
+
+      <!-- Voice-over: VieNeu-TTS v3 Turbo (Apache-2.0), preset voice "Mai Anh", synthetic. -->
+      <audio id="vo" class="clip" data-start="0" data-duration="11.44" data-track-index="10" src="assets/audio/captions-karaoke-vertical-vo.wav"></audio>
+    </div>
+    <script>
+      // Script words with Whisper word timings [text, start, end] in seconds. The text is the script, not what
+      // Whisper heard (it heard "ma" six times and "bấm" for "Ứng"); script words were matched to Whisper words
+      // with difflib on tone-stripped keys, and a split like "25 tháng 12" -> "25/12," takes the span's whole time.
+      const WORDS = [
+        ["Xin", 0.24, 0.3], ["chào!", 0.3, 1.01], ["Đây", 1.01, 1.13], ["là", 1.13, 1.19], ["phép", 1.19, 1.37],
+        ["thử", 1.37, 1.55], ["giọng", 1.55, 1.91], ["đọc", 1.91, 2.06], ["tiếng", 2.06, 2.34], ["Việt.", 2.34, 3.03],
+        ["Sáu", 3.03, 3.16], ["thanh:", 3.16, 3.62], ["ma,", 3.62, 3.99], ["mà,", 3.99, 4.34], ["má,", 4.34, 4.7],
+        ["mả,", 4.7, 5.24], ["mã,", 5.24, 5.52], ["mạ.", 5.52, 5.82], ["Ứng", 5.82, 6.1], ["dụng", 6.1, 6.37],
+        ["AI", 6.37, 6.45], ["mới", 6.45, 6.71], ["ra", 6.71, 6.81], ["mắt", 6.81, 7.02], ["ngày", 7.02, 7.31],
+        ["25/12,", 7.31, 8.66], ["giá", 8.66, 8.87], ["chỉ", 8.87, 9.38], ["199.000", 9.38, 10.65], ["đồng.", 10.65, 11.24]
+      ];
+      // Caption groups: [first word, last word]. Each group's clip opens 0.12 s before its first word.
+      const GROUPS = [[0, 1], [2, 9], [10, 17], [18, 25], [26, 29]];
+      // Voice envelope, 52 bars over 0-11.44 s (RMS per window, normalised), baked from the WAV.
+      const WAVE = [0.28, 0.82, 0.59, 0.26, 0.08, 1, 0.67, 0.72, 0.81, 0.62, 0.75, 0.86, 0.48, 0.28, 0.67, 0.71, 0.79, 0.52, 0.75, 0.65, 0.58, 0.79, 0.11, 0.11, 0.99, 0.59,
+        0.76, 0.7, 0.73, 0.92, 0.69, 0.79, 0.85, 0.75, 0.7, 0.62, 0.75, 0.67, 0.65, 0.8, 0.68, 0.1, 0.45, 0.76, 0.94, 0.63, 0.81, 0.77, 0.85, 0.87, 0.75, 0.28];
+      const AUDIO_S = 11.44;
+      const DURATION = 11.5;
+
+      const COPY = {
+        vi: { note: "Giọng đọc tổng hợp · nội dung mẫu", en: null },
+        en: {
+          note: "Synthetic voice · sample content",
+          // Second subtitle line under each Vietnamese caption group, same order as GROUPS.
+          en: ["Hello!", "This is a Vietnamese voice test.", "Six tones on one syllable.", "A new AI app launches on December 25,", "for just 199,000 dong."],
+        },
+      };
+
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const lang = vars.lang === "en" ? "en" : "vi";
+      const copy = COPY[lang];
+      const nfc = (s) => String(s).normalize("NFC"); // decomposed marks split apart and miss the font subset
+      const ACCENT = vars.accent || "#ffb23f";
+      const INK = "#f4f1ea";
+      const DIM = "rgba(244, 241, 234, 0.4)";
+      // This composition's own root: "main" standalone, the entry id once installed as a block.
+      const ROOT = document.querySelector('[data-composition-id="main"]');
+      const $ = (sel) => ROOT.querySelector(sel); // the host page may use the same ids
+      // Mounted, the runtime keeps this root as an inner wrapper under the host element, and the root's CSS rule
+      // (with its default custom properties) still applies to that wrapper. So set lang and variables on every level
+      // from the content up to ROOT; standalone that is just ROOT.
+      const SCOPES = [];
+      for (let el = $("#glow").parentElement; el && el !== ROOT.parentElement; el = el.parentElement) SCOPES.push(el);
+      const setVar = (k, v) => SCOPES.forEach((el) => el.style.setProperty(k, v));
+      SCOPES.forEach((el) => { el.lang = lang; });
+      setVar("--accent", ACCENT);
+      // Gradients built from var() are not repainted once the block is mounted, so set this one inline.
+      $("#glow").style.background = `radial-gradient(circle, color-mix(in srgb, ${ACCENT} 22%, transparent) 0%, transparent 60%)`;
+      $("#note").textContent = nfc(copy.note);
+
+      // Caption words: one span per script word, so the karaoke colour moves word by word.
+      GROUPS.forEach(([a, b], gi) => {
+        const g = $(`#g${gi + 1}`);
+        const vi = g.querySelector(".vi");
+        vi.textContent = "";
+        for (let i = a; i <= b; i++) {
+          if (i > a) vi.appendChild(document.createTextNode(" "));
+          const s = document.createElement("span");
+          s.className = "w";
+          s.id = `w${i}`;
+          s.textContent = nfc(WORDS[i][0]);
+          vi.appendChild(s);
+        }
+        const en = g.querySelector(".en");
+        en.textContent = copy.en ? nfc(copy.en[gi]) : "";
+        if (!copy.en) en.style.display = "none"; // Vietnamese: no second line
+      });
+
+      const wave = $("#wave");
+      WAVE.forEach((v, i) => {
+        const s = document.createElement("span");
+        s.className = "b";
+        s.id = `b${i}`;
+        s.style.height = `${Math.round(Math.max(0.08, v) * 220)}px`;
+        wave.appendChild(s);
+      });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo($("#glow"), { y: 0 }, { y: 120, duration: DURATION, ease: "sine.inOut" }, 0);
+
+      // Each group rises in on a long ease-out and leaves quickly just before its clip ends.
+      GROUPS.forEach(([a], gi) => {
+        const g = $(`#g${gi + 1}`);
+        const start = Number(g.dataset.start);
+        const end = start + Number(g.dataset.duration);
+        const cap = g.querySelector(".cap");
+        tl.fromTo(cap, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, start);
+        if (gi < GROUPS.length - 1) {
+          tl.to(cap, { opacity: 0, y: -18, duration: 0.18, ease: "power2.in" }, end - 0.2);
+          tl.set(cap, { opacity: 0, visibility: "hidden" }, end - 0.02); // hard kill: no stale group
+        }
+      });
+
+      // Karaoke: upcoming words are dim, the spoken word takes the accent, then settles to ink.
+      WORDS.forEach(([, start, end], i) => {
+        tl.fromTo($(`#w${i}`), { color: DIM }, { color: ACCENT, duration: 0.08, ease: "none" }, start);
+        tl.to($(`#w${i}`), { color: INK, duration: 0.2, ease: "power1.out" }, end);
+      });
+
+      // Waveform bars light up as the voice reaches them.
+      WAVE.forEach((_, i) => {
+        tl.fromTo($(`#b${i}`), { backgroundColor: "rgba(244, 241, 234, 0.16)" }, { backgroundColor: ACCENT, duration: 0.12, ease: "none" }, (i * AUDIO_S) / WAVE.length);
+      });
+      tl.set({}, {}, DURATION);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

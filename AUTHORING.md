@@ -1,0 +1,132 @@
+# Authoring an entry
+
+Every entry is one folder, `entries/<id>/`. The two reference entries are `kinetic-title` (original) and `lower-third-mask` (adapted from an Apache-2.0 source). Copy the closer one and change it.
+
+```
+entries/<id>/
+  entry.json          manifest, checked against schema/entry.schema.json
+  prompt.md           remix prompt, "## Tiếng Việt" and "## English" sections
+  NOTICE.md           adapted or vendored entries only: source, commit, every change
+  upstream/           adapted entries only: the unmodified source file and its LICENSE
+  demo/               a HyperFrames project that reproduces the demo exactly
+    index.html        root composition, data-composition-id="main"
+    hyperframes.json  meta.json  package.json
+    assets/fonts/     every font the demo uses, as files
+  baseline/           written by the build (small JPEG frames, kept in git)
+  verification.json   written by the build
+```
+
+## Rules for the demo
+
+**One composition, two languages.**
+- `demo/index.html` declares its variables in `data-composition-variables` on `<html>`.
+- One of them is `lang`, an enum with options `vi` and `en`, default `vi`.
+- The script reads variables with `window.__hyperframes.getVariables()` and picks its copy from a `COPY = { vi, en }` table.
+- The build renders both languages from the same file.
+
+**Vietnamese text.** These rules come from tests across HyperFrames, Remotion and fframes.
+1. `normalize("NFC")` every string that reaches the screen, including variables.
+2. Split text for animation with `Intl.Segmenter(lang, { granularity: "grapheme" })`. Never use `split("")` or per-code-unit loops.
+3. Ship fonts as files in `demo/assets/fonts/`. Every `@font-face` family needs a file whose `unicode-range` covers U+1EA0-1EF9. The validator rejects families without one.
+   - `shared/fonts/` has Be Vietnam Pro 400/600/800, Latin and Vietnamese subsets, OFL-1.1. Copy what you use, plus `BeVietnamPro-OFL.txt`.
+   - Roboto-style "latin" subsets render Vietnamese in a fallback font **with no warning**.
+4. Masks leave room around the glyphs.
+   - `overflow: hidden` reveals: about 0.32em above the caps (stacked marks: Ẩ, Ỗ, Ữ) and 0.18em below the baseline (dot below, descenders).
+   - `clip-path: inset()` clips to the element's own box. The padding must be on the clipped element itself, not on a wrapper.
+5. Hidden text starts far enough outside its mask.
+   - With `yPercent: 110–115`, the stacked mark of "Ấ" or the tilde of "ễ" already shows inside the mask at frame 0.
+   - Start hidden text at `yPercent: 150–160`.
+   - Neither `check` nor the clip probe catches this. Look at frame 0 and at the first frame of each reveal.
+6. Test with marks that stress the layout: stacked marks on capitals, the dot below, and long words.
+
+Other lessons from the first 12 entries:
+- **Initials from Vietnamese names:** drop tone marks but keep letter marks. "Đỗ Ngọc Ánh" becomes "ĐA"; "ĐÁ" reads as the word "đá".
+- **Word spacing:** negative tracking plus the horn on ư/ơ can merge words ("tự nhiên"). Add `word-spacing: 0.06em`, and give word masks about 0.08em side padding.
+- **Number formats:** use `Intl.NumberFormat(lang)`. vi writes 1.200.000, 9,5 and "199.000 ₫"; en writes 1,200,000 and 9.5. The ₫ sign (U+20AB) is only in the Vietnamese subset, and a fallback is silent.
+- **Reading time:** `check`'s `line_unread` counts each Vietnamese syllable as a word, so Vietnamese lines need roughly twice the hold time of their English equivalents. Time the demo for the Vietnamese copy.
+- **Vertical video:** `check` tests text against the TikTok, Reels and Shorts safe zones together. The common safe band is about y 288–1248, narrowing to x 120–780 below y 840.
+- **Captions:** show the script's words with the recogniser's timings. Whisper hears tones and numbers wrongly ("ma" six times for the six tones; "25/12" as "25 tháng 12"). Align on tone-stripped keys.
+- **SVG stroke drawing:** `pathLength="1"` did not animate progressively in the renderer; use lengths from `getTotalLength()`.
+- **Gradients:** large radial glows in saturated colours over near-black can band after encoding. Check the poster at full size.
+
+**HyperFrames contract** (version 0.10.46):
+- One paused GSAP timeline registered as `window.__timelines["main"]`.
+- No `Date.now()`, unseeded `Math.random()`, timers, network fetches or `repeat: -1`.
+- Never put a CSS `transform` on an element GSAP transforms. Set starting states with `fromTo`, not CSS or `gsap.set`.
+- Animate transforms and opacity, not `left`, `top`, `width` or `height`.
+- Remote resources: only `https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/...`. Everything else lives in `demo/assets/`, referenced as `assets/...`.
+- Intended overflow: `data-layout-allow-overflow` on the element.
+- Images: draw them in SVG/CSS, or use files you made. No stock photos, no real brand logos, no real people's photos.
+
+**Block-safe.** The registry ships every demo as a HyperFrames block that people mount inside their own project with `hyperframes add <id>`. `tools/blockify.mjs` rewrites every `data-composition-id="main"` (in the attribute, CSS and JS) and `__timelines["main"]` to the entry id. The build's **mount probe** renders the poster frame standalone and mounted, with `lang: "en"` and every colour variable changed; the two must match. To pass:
+- Refer to your own root only as `[data-composition-id="main"]`, in CSS and JS: `const ROOT = document.querySelector('[data-composition-id="main"]')`.
+  - Never use `:root`, `html`, `body` or `#root` for anything visible; they belong to the host page once mounted.
+  - Keep `html, body { width; height; overflow }` sizing only. Paint the background on the root.
+- Declare CSS custom properties on `[data-composition-id="main"] { --accent: ... }`. Never set them on `document.documentElement`.
+  - Mounted, HyperFrames wraps the content in an inner `[data-hf-inner-root]` that re-declares the defaults, so a value set only on `ROOT` is hidden. Set it on both:
+    ```js
+    const setVar = (name, value) => { for (const el of [ROOT, ...ROOT.querySelectorAll(":scope > [data-hf-inner-root]")]) el.style.setProperty(name, value); };
+    ```
+  - With `setVar`, CSS that derives from the variable (`color-mix()`, gradients, `fill: var(--accent)`) follows it once mounted; no inline copies are needed. A value baked into an SVG attribute (`fill="#ff8a3d"`) does not, so use `fill="currentColor"` or CSS.
+- Set `ROOT.lang`, not `document.documentElement.lang`.
+- Query your own elements inside the root (`ROOT.querySelector("#title")`). The host page may use the same ids.
+  - GSAP string targets such as `"#name"` search the whole page. Build the timeline inside `gsap.context(() => { tl.to("#name", ...) }, ROOT)`, or use element references or `gsap.utils.selector(ROOT)`. Validate rejects unscoped string targets.
+- Give the root `overflow: hidden`. Once `body` no longer clips, layers that overscan (`inset: -80px`) spill into the host page.
+- Assets go under `assets/` with names unique to the entry (`assets/audio/<id>-vo.wav`), except the shared Be Vietnam Pro files, which are identical everywhere.
+
+**Demos use a fictional brand.** The library uses "Nhịp" (a voice-notes app) or invents another neutral name. No real companies, products, store badges or people. Testimonials and numbers are clearly sample content.
+
+**Length and size.**
+- 1920×1080 at 30 fps unless the entry is about vertical video (1080×1920).
+- Usually 4–8 seconds. Every entry has a held, readable moment for the poster.
+
+## Rules for entry.json
+
+- `id` is permanent and equals the folder name.
+- Every reader-facing text is `{ "vi": ..., "en": ... }`. Write the Vietnamese naturally, not as a translation of the English.
+- `variables` must match the demo's declaration exactly: ids, types, defaults and enum options.
+- `beats[].at` and `demo.poster_at` and `demo.baseline_at` are seconds inside the demo.
+  - Pick `baseline_at` at held moments (2–4 of them), not mid-motion.
+  - `poster_at` is the moment that best explains the entry.
+- `engine_reason` says why this engine, in one or two sentences, in terms a buyer would understand.
+- `relationship`:
+  - `original`: written here.
+  - `adapted`: also needs `upstream` (repo, path, commit, license, url), `attribution`, `NOTICE.md` and `upstream/` (the unmodified source file plus its LICENSE).
+  - Adapt only from MIT, Apache-2.0 or CC0 sources.
+  - The HyperFrames registry is Apache-2.0. Pin it at commit `c2c28794160d0334d085ead940a123a3c7a7db35`, raw files at `https://raw.githubusercontent.com/heygen-com/hyperframes/<commit>/registry/<blocks|components>/<name>/...`.
+- `accepted_warnings`: `hyperframes check` warning codes you keep on purpose, each with a `why`. Anything else shows as unreviewed.
+- `made_by`: the agent and model that wrote it.
+
+## Rules for prompt.md
+
+Two sections, `## Tiếng Việt` and `## English`, each with these parts:
+- **Inputs** in `{braces}`
+- **Direction**
+- **Structure**, with times
+- **Build**, including the Vietnamese rules that matter for this entry
+- **Check**
+- **Don't**
+
+The prompt makes something *like* the demo. `demo/` is the exact version.
+
+## The loop
+
+```bash
+npm run validate -- <id>                          # schema + manifest/demo agreement, no rendering
+node tools/build.mjs <id> --update-baseline       # first build: writes baseline/
+node tools/build.mjs <id>                         # every later build compares against it
+```
+
+The build runs these steps:
+1. `hyperframes check`: lint, runtime, layout, contrast, once per language.
+   - `check` only reads variable defaults, so the build runs it on a copy whose `lang` default is switched.
+   - English copy often runs longer than Vietnamese.
+2. Renders vi and en.
+3. Writes a poster and an 8-frame contact sheet per language to `dist/<id>/`.
+4. Compares the baseline frames (SSIM ≥ 0.97).
+5. Runs the **clip probe**: re-snapshots the poster frame with every `overflow`, `clip-path` and mask turned off. Any glyph that changes was being cut.
+   - `check` measures boxes, not glyphs, so it misses marks cut inside a clip box. The probe does not.
+
+Look at `dist/<id>/contact-vi.jpg`, `contact-en.jpg` and both posters yourself before calling an entry done. A passing build is necessary, not sufficient.
+
+Set environment variables `HYPERFRAMES_NO_TELEMETRY=1 HYPERFRAMES_NO_UPDATE_CHECK=1` (the build does this for you).

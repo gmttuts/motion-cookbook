@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "how-it-works-steps",
+  "kind": "template",
+  "status": "tested",
+  "title": { "vi": "Cách hoạt động: ba bước", "en": "How it works: three steps" },
+  "summary": {
+    "vi": "Ba bước đánh số nối với nhau bằng một đường kẻ tự vẽ. Đường kẻ chạm tới đâu, số bước bật lên tới đó, rồi tên bước hiện ra từng chữ cái.",
+    "en": "Three numbered steps joined by a line that draws itself. Each number badge pops in as the line reaches it, then the step's name appears letter by letter."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối phẳng. Dòng nhỏ \"Ba bước đơn giản\" và một rãnh mờ với ba vòng tròn trống có sẵn từ khung đầu; tiêu đề \"Cách Nhịp hoạt động\" trồi lên, rãnh sáng dần. Số 1 bật lên, tên bước trồi lên từng chữ cái, câu mô tả hiện ra; đường màu nhấn chạy sang vòng thứ hai, số 2 bật lên đúng lúc đường chạm tới, rồi tới số 3. Từ giây 4,3 cả ba bước đứng yên đến hết.",
+      "en": "A flat dark ground. A small \"Three simple steps\" line and a faint track with three empty rings are there from the first frame; the headline \"How Nhịp works\" rises in and the track brightens. Badge 1 pops, the step name rises letter by letter and its description fades up; the accent line runs to the second ring, badge 2 pops just as the line lands, then on to 3. From 4.3 s all three steps hold still to the end."
+    },
+    "what_to_change": {
+      "vi": "Ngôn ngữ và màu nhấn là biến. Tiêu đề, tên và mô tả ba bước nằm trong đối tượng COPY, mỗi ngôn ngữ một bản. Nhịp của đường kẻ và các bước nằm ở năm dòng step()/draw() cuối script.",
+      "en": "Language and accent colour are variables. The headline and the three step names and descriptions live in the COPY object, one per language. The timing of the line and the steps is the five step()/draw() lines at the end of the script."
+    },
+    "how_built": {
+      "vi": "Một composition HyperFrames với một timeline GSAP dừng sẵn. Đường nối là hai đoạn scaleX nằm giữa các huy hiệu, nên nó luôn dừng đúng mép vòng tròn. Tên bước được chuẩn hoá NFC rồi tách theo grapheme bằng Intl.Segmenter, nên \"Ấ\" hay \"ị\" chuyển động cùng dấu của nó; mặt nạ chừa 0,32 em phía trên và 0,18 em phía dưới để dấu chồng và dấu nặng không bị cắt. Font Be Vietnam Pro đi kèm file, có bộ chữ tiếng Việt.",
+      "en": "One HyperFrames composition with a single paused GSAP timeline. The connector is two scaleX segments that sit between the badges, so the line always stops exactly at a ring's edge. Step names are NFC-normalised and split into graphemes with Intl.Segmenter, so \"Ấ\" or \"ị\" moves together with its marks; the mask keeps 0.32 em above and 0.18 em below so stacked marks and the dot below are never clipped. Be Vietnam Pro ships as files with its Vietnamese subset."
+    }
+  },
+  "good_fit": {
+    "vi": ["Giải thích cách dùng sản phẩm trong video giới thiệu", "Quy trình đăng ký, đặt hàng hoặc cài đặt", "Phần \"bắt đầu thế nào\" trong video hướng dẫn"],
+    "en": ["Explaining how a product works in a promo", "A sign-up, ordering or setup process", "The \"how to get started\" part of a tutorial"]
+  },
+  "not_for": {
+    "vi": ["Hơn ba bước (cột sẽ quá hẹp)", "Tên bước dài hơn khoảng 16 ký tự ở cỡ 48 px", "Các tính năng không có thứ tự (dùng feature-trio)"],
+    "en": ["More than three steps (the columns get too narrow)", "Step names longer than about 16 characters at 48 px", "Features with no order (use feature-trio)"]
+  },
+  "you_bring": {
+    "vi": ["Một câu tiêu đề", "Ba bước, mỗi bước một tên ngắn và một câu mô tả", "Màu thương hiệu"],
+    "en": ["A headline", "Three steps, each with a short name and one line of description", "Your brand colour"]
+  },
+  "tags": ["steps", "how-it-works", "process", "connector-line", "grapheme-split", "mask-reveal"],
+  "video_type": ["steps"],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Chỉ có chữ, hình tròn và đường kẻ CSS chuyển động bằng GSAP; đổi ngôn ngữ bằng biến, và Intl.Segmenter của trình duyệt tách chữ tiếng Việt đúng theo grapheme.",
+    "en": "Only type, circles and CSS lines moved by GSAP; the language is a variable, and the browser's Intl.Segmenter splits Vietnamese correctly by grapheme."
+  },
+  "engine_version": "0.10.46",
+  "libraries": ["gsap@3.15.0"],
+  "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 7, "aspect": "16:9" },
+  "languages": ["vi", "en"],
+  "variables": [
+    { "id": "lang", "type": "enum", "default": "vi", "options": ["vi", "en"], "label": { "vi": "Ngôn ngữ", "en": "Language" } },
+    { "id": "accent", "type": "color", "default": "#ff8a3d", "label": { "vi": "Màu nhấn", "en": "Accent colour" } }
+  ],
+  "beats": [
+    { "at": 0, "vi": "Dòng nhỏ [Ba bước đơn giản], rãnh mờ và ba vòng tròn trống đã có sẵn; rãnh sáng dần trong 1 giây", "en": "The small [Three simple steps] line, the faint track and three empty rings are already there; the track brightens over 1 s" },
+    { "at": 0.12, "vi": "[Tiêu đề] trồi lên theo từng từ, tên sản phẩm mang màu nhấn", "en": "[Headline] rises word by word, the product name in the accent colour" },
+    { "at": 0.9, "vi": "Số 1 bật lên, [tên bước 1] hiện từng chữ cái, mô tả hiện ra", "en": "Badge 1 pops, [step name 1] appears letter by letter, the description fades up" },
+    { "at": 1.5, "vi": "Đường màu nhấn chạy sang bước 2; số 2 bật lên khi đường chạm tới", "en": "The accent line runs to step 2; badge 2 pops as the line lands" },
+    { "at": 2.7, "vi": "Đường chạy tiếp sang bước 3; số 3 bật lên", "en": "The line carries on to step 3; badge 3 pops" },
+    { "at": 4.3, "vi": "Cả ba bước đứng yên đến hết", "en": "All three steps hold to the end" }
+  ],
+  "swaps": {
+    "vi": ["Màu nhấn", "Tiêu đề, tên và mô tả các bước (trong COPY)", "Nhịp: các dòng step()/draw() cuối script"],
+    "en": ["Accent colour", "Headline, step names and descriptions (in COPY)", "Timing: the step()/draw() lines at the end of the script"]
+  },
+  "artifacts": { "exact": "demo/", "remix_prompt": "prompt.md" },
+  "demo": { "poster_at": 5.5, "baseline_at": [2.0, 4.6, 6.8], "brand": "fictional" },
+  "prompt": { "kind": "original" },
+  "made_by": { "agent": "claude-code", "model": "claude-opus-5-5", "iterations": 10, "human_edits": false },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": { "code": "Apache-2.0", "fonts": "OFL-1.1", "images": "none", "audio": "none", "footage": "none" }
+}

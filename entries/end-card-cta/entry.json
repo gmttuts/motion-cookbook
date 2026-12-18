@@ -1,0 +1,222 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "end-card-cta",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Thẻ kết kêu gọi tải app",
+    "en": "Call-to-action end card"
+  },
+  "summary": {
+    "vi": "Khung cuối của video sản phẩm: logo, lời kêu gọi tải app với một cụm từ màu nhấn, địa chỉ web và hai nút tải chung chung. Mọi thứ vào chỗ trong 2,5 giây rồi đứng yên.",
+    "en": "The closing frame of a product video: logo, a download call to action with one accent phrase, the web address and two generic download pills. Everything lands within 2.5 s, then holds."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối có quầng sáng màu nhấn. Logo nhỏ của Nhịp có mặt ngay từ khung đầu và lắng vào chỗ, lời kêu gọi \"Tải Nhịp miễn phí hôm nay\" (112 px, đậm 800) trồi lên từng từ, \"miễn phí\" mang màu nhấn. Địa chỉ nhip.example hiện ra với gạch chân quét ngang, rồi hai nút bo tròn: \"Tải cho điện thoại\" nền màu nhấn và \"Tải cho máy tính\" viền mảnh, mỗi nút có biểu tượng vẽ bằng nét. Từ 2,5 giây khung hình đứng yên đến hết.",
+      "en": "A dark ground with an accent glow. The small Nhịp lockup is there from the first frame and settles into place, the call to action \"Get Nhịp free today\" (112 px, weight 800) rises word by word with \"free\" in the accent colour. The address nhip.example fades up and an underline sweeps under it, then two rounded pills: a filled \"Download for phone\" and an outlined \"Download for desktop\", each with a line icon. From 2.5 s the frame holds still to the end."
+    },
+    "what_to_change": {
+      "vi": "Lời kêu gọi, địa chỉ web và màu nhấn là biến. Để trống lời kêu gọi thì dùng câu mặc định theo ngôn ngữ; đặt từ cần nhấn giữa hai dấu sao, ví dụ \"Dùng thử *30 ngày*\". Chữ trên hai nút nằm trong đối tượng COPY. Logo nhỏ là SVG trong index.html, thay bằng logo của bạn.",
+      "en": "Headline, URL and accent are variables. Leave the headline empty to use the per-language default; wrap the words to highlight in stars, e.g. \"Try it *for 30 days*\". The pill labels live in the COPY object. The small logo is SVG in index.html: swap in your own."
+    },
+    "how_built": {
+      "vi": "Một composition HyperFrames với một timeline GSAP dừng sẵn. Lời kêu gọi được chuẩn hoá NFC rồi tách theo từ, không theo ký tự; mỗi từ nằm trong một mặt nạ riêng chừa 0,32 em phía trên, 0,22 em phía dưới và 0,08 em hai bên, nên dấu chồng, dấu nặng và nét chữ cuối (do giãn chữ âm) không bị cắt. Nút tải vẽ hoàn toàn bằng CSS và SVG nét đơn, không dùng huy hiệu của cửa hàng ứng dụng nào. Font Be Vietnam Pro đi kèm file, có bộ chữ tiếng Việt.",
+      "en": "One HyperFrames composition with a single paused GSAP timeline. The headline is NFC-normalised and split by word, never by character; each word sits in its own mask with 0.32 em above, 0.22 em below and 0.08 em at the sides, so stacked marks, the dot below and the last glyph (which overhangs because of negative letter-spacing) are never clipped. The pills are pure CSS with simple SVG line icons, not any app store's badge. Be Vietnam Pro ships as files with its Vietnamese subset."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Khung cuối video giới thiệu app",
+      "Kết video quảng cáo trên mạng xã hội",
+      "Màn hình chờ cuối buổi livestream hoặc webinar"
+    ],
+    "en": [
+      "The last frame of an app promo",
+      "The end of a social ad",
+      "The closing screen of a livestream or webinar"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Huy hiệu chính thức của các cửa hàng ứng dụng (hãy dùng file gốc theo hướng dẫn thương hiệu của họ)",
+      "Lời kêu gọi dài hơn hai dòng"
+    ],
+    "en": [
+      "Official app store badges (use the stores' own files under their brand guidelines)",
+      "Calls to action longer than two lines"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Lời kêu gọi cho mỗi ngôn ngữ",
+      "Địa chỉ web",
+      "Logo dạng SVG",
+      "Màu thương hiệu"
+    ],
+    "en": [
+      "A call to action per language",
+      "Your web address",
+      "An SVG logo",
+      "Your brand colour"
+    ]
+  },
+  "tags": [
+    "end-card",
+    "cta",
+    "download",
+    "outro",
+    "mask-reveal",
+    "pill-buttons"
+  ],
+  "video_type": [
+    "end-card"
+  ],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Chữ, nút CSS và vài chuyển động GSAP trong một cảnh, đổi ngôn ngữ, địa chỉ và lời kêu gọi bằng biến: HTML là cách ngắn nhất, và HyperFrames dựng ra đúng từng khung.",
+    "en": "Type, CSS pills and a few GSAP moves in one scene, with language, URL and headline switched by variable: HTML is the shortest path, and HyperFrames renders it frame-exact."
+  },
+  "engine_version": "0.10.46",
+  "libraries": [
+    "gsap@3.15.0"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 6,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    },
+    {
+      "id": "brand",
+      "type": "string",
+      "default": "Nhịp",
+      "label": {
+        "vi": "Tên thương hiệu cạnh logo",
+        "en": "Brand name next to the logo"
+      }
+    },
+    {
+      "id": "url",
+      "type": "string",
+      "default": "nhip.example",
+      "label": {
+        "vi": "Địa chỉ web",
+        "en": "Web address"
+      }
+    },
+    {
+      "id": "headline",
+      "type": "string",
+      "default": "",
+      "label": {
+        "vi": "Lời kêu gọi (để trống = câu mặc định theo ngôn ngữ; *từ nhấn*)",
+        "en": "Headline (empty = per-language default; *accent words*)"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "Logo nhỏ đã có mặt ngay khung đầu và trượt nhẹ vào chỗ",
+      "en": "The small logo is there from the first frame and settles into place"
+    },
+    {
+      "at": 0.45,
+      "vi": "[Lời kêu gọi] trồi lên từng từ, cụm từ nhấn mang màu nhấn",
+      "en": "[Headline] rises word by word, the highlighted phrase in the accent colour"
+    },
+    {
+      "at": 1.15,
+      "vi": "[Địa chỉ web] hiện ra, gạch chân quét từ trái sang",
+      "en": "[URL] fades up and its underline sweeps in from the left"
+    },
+    {
+      "at": 1.5,
+      "vi": "Hai nút tải trồi lên, nút chính trước",
+      "en": "The two download pills rise, primary first"
+    },
+    {
+      "at": 2.5,
+      "vi": "Khung hình đứng yên đến hết video",
+      "en": "The frame holds still to the end"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Lời kêu gọi và từ nhấn",
+      "Địa chỉ web",
+      "Màu nhấn",
+      "Chữ và biểu tượng trên hai nút (trong COPY và SVG)",
+      "Logo nhỏ",
+      "Logo là dấu của Nhịp, vẽ bằng SVG trong #brand-mark: thay bằng logo của bạn (phần tô màu nhấn mang class \"fill\")"
+    ],
+    "en": [
+      "Headline and highlighted words",
+      "URL",
+      "Accent colour",
+      "Pill labels and icons (COPY and SVG)",
+      "The small logo",
+      "The logo is Nhịp's mark, an inline SVG in #brand-mark: replace it with your own (the accent-filled shape has class \"fill\")"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 4.0,
+    "baseline_at": [
+      2.8,
+      4.0,
+      5.6
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 5,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  }
+}

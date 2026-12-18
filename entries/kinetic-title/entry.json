@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "kinetic-title",
+  "kind": "template",
+  "status": "tested",
+  "title": { "vi": "Tiêu đề chữ động", "en": "Kinetic title" },
+  "summary": {
+    "vi": "Tên sản phẩm trồi lên từng chữ, gạch nhấn quét ngang, câu giới thiệu hiện theo từng từ. Mở đầu 6 giây cho video ra mắt.",
+    "en": "The product name rises letter by letter, an accent bar sweeps in, and the tagline arrives word by word. A 6-second opener for a launch video."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối có quầng sáng màu nhấn trôi chậm. Dòng nhỏ \"Ra mắt\", rồi tên sản phẩm cỡ 220 px trồi lên từ mặt nạ từng chữ một, gạch màu quét từ trái sang, câu giới thiệu hiện theo từng từ. Cuối cùng cả khối trượt lên và mờ đi.",
+      "en": "A dark ground with a slowly drifting accent glow. A small \"Introducing\" line, then the 220 px product name rises out of a mask letter by letter, an accent bar sweeps from the left, and the tagline appears word by word. The whole block then lifts and fades out."
+    },
+    "what_to_change": {
+      "vi": "Tên sản phẩm và màu nhấn là biến. Câu giới thiệu và dòng nhỏ nằm trong đối tượng COPY, mỗi ngôn ngữ một bản. Tên dài hơn khoảng 8 chữ cần giảm cỡ chữ của #title-mask.",
+      "en": "Product name and accent colour are variables. The tagline and the small line live in the COPY object, one per language. Names longer than about 8 letters need a smaller #title-mask font size."
+    },
+    "how_built": {
+      "vi": "Một composition HyperFrames với một timeline GSAP dừng sẵn. Tên được chuẩn hoá NFC rồi tách theo grapheme bằng Intl.Segmenter, nên chữ có dấu như \"ị\" chuyển động thành một khối. Mặt nạ chừa 0,32 em phía trên để dấu của chữ hoa tiếng Việt không bị cắt. Font Be Vietnam Pro đi kèm file, có bộ chữ tiếng Việt.",
+      "en": "One HyperFrames composition with a single paused GSAP timeline. The name is NFC-normalised and split into graphemes with Intl.Segmenter, so accented letters such as \"ị\" move as one unit. The mask keeps 0.32 em above the caps so Vietnamese stacked marks are never clipped. Be Vietnam Pro ships as files, with its Vietnamese subset."
+    }
+  },
+  "good_fit": {
+    "vi": ["Cảnh mở đầu video ra mắt sản phẩm", "Tên tính năng mới trong video cập nhật", "Thẻ tiêu đề cho bài giảng hoặc tập podcast"],
+    "en": ["The opening shot of a product launch", "A new feature name in an update video", "A title card for a lesson or podcast episode"]
+  },
+  "not_for": {
+    "vi": ["Tên dài trên hai dòng", "Logo dạng hình (dùng mục logo-sting)"],
+    "en": ["Names that wrap onto two lines", "Image logos (use logo-sting)"]
+  },
+  "you_bring": {
+    "vi": ["Tên sản phẩm", "Một câu giới thiệu cho mỗi ngôn ngữ", "Màu thương hiệu"],
+    "en": ["The product name", "A one-line tagline per language", "Your brand colour"]
+  },
+  "tags": ["title", "kinetic-type", "launch", "grapheme-split", "mask-reveal"],
+  "video_type": ["title"],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Chỉ có chữ và chuyển động CSS/GSAP, một cảnh, cần đổi ngôn ngữ bằng biến: HTML là cách ngắn nhất, và check của HyperFrames bắt được chữ bị cắt.",
+    "en": "Type and CSS/GSAP motion only, one scene, language switched by a variable: HTML is the shortest path, and HyperFrames' check catches clipped text."
+  },
+  "engine_version": "0.10.46",
+  "libraries": ["gsap@3.15.0"],
+  "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 6, "aspect": "16:9" },
+  "languages": ["vi", "en"],
+  "variables": [
+    { "id": "lang", "type": "enum", "default": "vi", "options": ["vi", "en"], "label": { "vi": "Ngôn ngữ", "en": "Language" } },
+    { "id": "product", "type": "string", "default": "Nhịp", "label": { "vi": "Tên sản phẩm", "en": "Product name" } },
+    { "id": "accent", "type": "color", "default": "#ff8a3d", "label": { "vi": "Màu nhấn", "en": "Accent colour" } }
+  ],
+  "beats": [
+    { "at": 0.25, "vi": "Dòng nhỏ \"Ra mắt\" trượt lên", "en": "The small \"Introducing\" line slides up" },
+    { "at": 0.45, "vi": "[Tên sản phẩm] trồi lên từng chữ, cách nhau 0,045 giây", "en": "[Product name] rises letter by letter, 0.045 s apart" },
+    { "at": 1.25, "vi": "Gạch màu nhấn quét từ trái sang", "en": "The accent bar sweeps in from the left" },
+    { "at": 1.55, "vi": "[Câu giới thiệu] hiện theo từng từ", "en": "[Tagline] appears word by word" },
+    { "at": 5.3, "vi": "Cả khối trượt lên và mờ đi", "en": "The block lifts and fades out" }
+  ],
+  "swaps": {
+    "vi": ["Tên sản phẩm", "Màu nhấn", "Câu giới thiệu và dòng nhỏ (trong COPY)", "Thời lượng giữ: dời mốc 5,3 giây"],
+    "en": ["Product name", "Accent colour", "Tagline and small line (in COPY)", "Hold length: move the 5.3 s exit"]
+  },
+  "artifacts": { "exact": "demo/", "remix_prompt": "prompt.md" },
+  "demo": { "poster_at": 3.0, "baseline_at": [0.9, 3.0, 4.8], "brand": "fictional" },
+  "prompt": { "kind": "original" },
+  "made_by": { "agent": "claude-code", "model": "claude-opus-5-5", "iterations": 1, "human_edits": false },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": { "code": "Apache-2.0", "fonts": "OFL-1.1", "images": "none", "audio": "none", "footage": "none" }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "stat-count-up-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.46 preview",
+    "check": "npx --yes hyperframes@0.10.46 check",
+    "render": "npx --yes hyperframes@0.10.46 render",
+    "render:vi": "npx --yes hyperframes@0.10.46 render --variables '{\"lang\":\"vi\"}' -o renders/vi.mp4",
+    "render:en": "npx --yes hyperframes@0.10.46 render --variables '{\"lang\":\"en\"}' -o renders/en.mp4"
+  }
+}

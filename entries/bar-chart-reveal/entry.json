@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "bar-chart-reveal",
+  "kind": "block",
+  "status": "tested",
+  "title": { "vi": "Biểu đồ cột hiện dần", "en": "Bar chart reveal" },
+  "summary": {
+    "vi": "Một thẻ số liệu: lưới vẽ ra, các cột mọc lên kèm số đếm, rồi một cột nổi màu nhấn để nói đúng một ý. Số viết theo kiểu từng ngôn ngữ (9,5 và 9.5).",
+    "en": "A data card: the grid draws in, bars grow with counting values, then one bar takes the accent to make a single point. Numbers follow each language's format (9,5 and 9.5)."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Thẻ trắng bo góc trên nền xám ấm. Tiêu đề \"Giờ tiết kiệm mỗi tuần\", tổng 42,5 đếm lên ở góc phải. Đường lưới quét từ trái sang, bảy cột theo nhóm mọc lên lần lượt, mỗi cột mang con số chạy theo đỉnh cột. Sau đó cột cao nhất chuyển sang màu nhấn, các cột còn lại lùi về xám nhạt. Dòng cuối ghi rõ đây là số liệu minh hoạ.",
+      "en": "A white rounded card on a warm grey ground. The title \"Hours saved per week\", with a total of 42.5 counting up on the right. Gridlines sweep in from the left, seven team bars grow one after another, each carrying a value that rides its top. Then the tallest bar turns the accent colour and the rest step back to light grey. A last line says the numbers are illustrative."
+    },
+    "what_to_change": {
+      "vi": "Dữ liệu nằm trong mảng DATA (tên nhóm theo từng ngôn ngữ và giá trị), cột cần làm nổi là HIGHLIGHT, thang trục là MAX và TICKS. Tiêu đề, câu phụ và dòng ghi chú nằm trong COPY. Màu nhấn và ngôn ngữ là biến.",
+      "en": "Data lives in the DATA array (team names per language and values), the bar to highlight is HIGHLIGHT, the axis scale is MAX and TICKS. Title, subtitle and footnote live in COPY. Accent and language are variables."
+    },
+    "how_built": {
+      "vi": "Phỏng theo component animated-bar-chart của HyperFrames (Apache-2.0). Cột mọc bằng scaleY từ đáy thay vì đổi chiều cao, số đếm lên bằng tween cùng đường cong với cột. Số được định dạng bằng Intl.NumberFormat theo ngôn ngữ. Nhãn tiếng Việt chuẩn hoá NFC, dòng cao 1,3 để dấu nặng của dòng trên không chạm dấu của dòng dưới.",
+      "en": "Adapted from HyperFrames' animated-bar-chart component (Apache-2.0). Bars grow with scaleY from the baseline instead of animating height, and values count up on the same curve as their bar. Numbers are formatted with Intl.NumberFormat per language. Vietnamese labels are NFC-normalised, with a 1.3 line height so a dot below on one line never meets the marks of the next."
+    }
+  },
+  "good_fit": {
+    "vi": ["So sánh một chỉ số giữa vài nhóm hoặc sản phẩm", "Cảnh số liệu trong video kết quả quý", "Minh hoạ lợi ích của sản phẩm bằng con số"],
+    "en": ["Comparing one metric across a few teams or products", "The numbers shot in a quarterly results video", "Showing a product benefit with figures"]
+  },
+  "not_for": {
+    "vi": ["Hơn khoảng 8 cột (nhãn sẽ quá hẹp)", "Chuỗi thời gian dài (dùng biểu đồ đường)", "Giá trị âm"],
+    "en": ["More than about 8 bars (labels get too narrow)", "Long time series (use a line chart)", "Negative values"]
+  },
+  "you_bring": {
+    "vi": ["Dữ liệu thật và nguồn của nó", "Một câu tiêu đề nói điều biểu đồ muốn nói", "Màu thương hiệu"],
+    "en": ["Your real data and its source", "A title that says what the chart shows", "Your brand colour"]
+  },
+  "tags": ["chart", "bar-chart", "data", "count-up", "locale-numbers"],
+  "video_type": ["chart"],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Biểu đồ dựng bằng HTML/CSS nên chữ tiếng Việt và định dạng số theo ngôn ngữ đến thẳng từ trình duyệt; HyperFrames tua timeline theo khung nên số đếm và cột mọc giống hệt mỗi lần xuất.",
+    "en": "A chart built in HTML/CSS gets Vietnamese type and locale number formatting straight from the browser; HyperFrames seeks the timeline frame by frame, so counts and bar growth match on every render."
+  },
+  "engine_version": "0.10.46",
+  "libraries": ["gsap@3.15.0"],
+  "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 6, "aspect": "16:9" },
+  "languages": ["vi", "en"],
+  "variables": [
+    { "id": "lang", "type": "enum", "default": "vi", "options": ["vi", "en"], "label": { "vi": "Ngôn ngữ", "en": "Language" } },
+    { "id": "accent", "type": "color", "default": "#ff8a3d", "label": { "vi": "Màu nhấn", "en": "Accent colour" } }
+  ],
+  "beats": [
+    { "at": 0, "vi": "Thẻ trắng đã có trên hình và trồi nhẹ vào chỗ", "en": "The white card is on screen and settles into place" },
+    { "at": 0.2, "vi": "Dòng nhỏ, [tiêu đề] và câu phụ hiện lần lượt", "en": "The small line, [title] and subtitle arrive in turn" },
+    { "at": 0.55, "vi": "Đường lưới quét từ trái sang, số trên trục hiện ra", "en": "Gridlines sweep in from the left, axis numbers appear" },
+    { "at": 1.0, "vi": "[Các cột] mọc lên cách nhau 0,08 giây, số đếm theo đỉnh cột; [tổng] đếm lên", "en": "[Bars] grow 0.08 s apart with values riding their tops; [total] counts up" },
+    { "at": 3.0, "vi": "Cột cao nhất chuyển màu nhấn, các cột khác lùi về xám", "en": "The tallest bar takes the accent, the rest step back to grey" }
+  ],
+  "swaps": {
+    "vi": ["Dữ liệu (DATA)", "Cột làm nổi (HIGHLIGHT)", "Thang trục (MAX, TICKS)", "Tiêu đề, câu phụ, ghi chú nguồn (trong COPY)", "Màu nhấn"],
+    "en": ["Data (DATA)", "Highlighted bar (HIGHLIGHT)", "Axis scale (MAX, TICKS)", "Title, subtitle, source note (in COPY)", "Accent colour"]
+  },
+  "artifacts": { "exact": "demo/", "remix_prompt": "prompt.md" },
+  "demo": { "poster_at": 4.5, "baseline_at": [2.85, 4.5, 5.8], "brand": "fictional" },
+  "prompt": { "kind": "original" },
+  "made_by": { "agent": "claude-code", "model": "claude-opus-5-5", "iterations": 3, "human_edits": false },
+  "relationship": "adapted",
+  "license": "Apache-2.0",
+  "asset_licenses": { "code": "Apache-2.0", "fonts": "OFL-1.1", "images": "none", "audio": "none", "footage": "none" },
+  "upstream": {
+    "repo": "heygen-com/hyperframes",
+    "path": "registry/components/animated-bar-chart/animated-bar-chart.html",
+    "commit": "c2c28794160d0334d085ead940a123a3c7a7db35",
+    "license": "Apache-2.0",
+    "url": "https://github.com/heygen-com/hyperframes/blob/c2c28794160d0334d085ead940a123a3c7a7db35/registry/components/animated-bar-chart/animated-bar-chart.html",
+    "author": "HeyGen"
+  },
+  "attribution": "Adapted from the animated-bar-chart component of HyperFrames by HeyGen, Apache-2.0. Changes listed in NOTICE.md.",
+  "accepted_warnings": [
+    {
+      "code": "text_below_floor",
+      "why": {
+        "vi": "Chỉ chữ phụ nằm dưới 28 px: số trên trục (22 px), dòng nhỏ phía trên tiêu đề (22 px) và dòng ghi chú số liệu minh hoạ (22 px). Tiêu đề, nhãn nhóm, giá trị và tổng đều từ 28 px trở lên.",
+        "en": "Only secondary text sits under 28 px: axis numbers (22 px), the small line above the title (22 px) and the illustrative-data note (22 px). Title, team labels, values and the total are all 28 px or larger."
+      }
+    }
+  ]
+}

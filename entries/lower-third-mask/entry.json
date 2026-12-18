@@ -1,0 +1,210 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "lower-third-mask",
+  "kind": "block",
+  "status": "tested",
+  "title": {
+    "vi": "Lower third quét mặt nạ",
+    "en": "Mask-sweep lower third"
+  },
+  "summary": {
+    "vi": "Vệt màu quét ngang làm lộ tên người nói, chức danh hiện lên sau. Dùng đè lên video phỏng vấn hoặc người nói trước máy quay.",
+    "en": "An accent sweep crosses and reveals the speaker's name, then the role fades up. Sits over interview or talking-head footage."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Góc dưới trái: một vệt màu nhấn 8 px quét từ trái sang phải, tên người nói (76 px, đậm 800) lộ ra ngay sau vệt quét, chức danh trượt lên. Giữ khoảng 3,5 giây rồi tên bị xoá về bên phải. Nền trong demo là một tấm màu thay cho video.",
+      "en": "Lower left: an 8 px accent bar sweeps left to right, the speaker's name (76 px, weight 800) is revealed right behind it, and the role slides up. It holds for about 3.5 s, then the name wipes out to the right. The demo background is a colour plate standing in for footage."
+    },
+    "what_to_change": {
+      "vi": "Tên và màu nhấn là biến; chức danh nằm trong COPY theo ngôn ngữ. Khi dùng thật, thay #plate bằng thẻ <video> và bỏ #scrim nếu video đã đủ tối.",
+      "en": "Name and accent are variables; the role lives in COPY per language. In real use, replace #plate with a <video> tag and drop #scrim if the footage is dark enough."
+    },
+    "how_built": {
+      "vi": "Phỏng theo block lt-mask-reveal của HyperFrames (Apache-2.0). Tên lộ ra bằng clip-path inset. Vệt quét nằm trên một rãnh rộng đúng bằng tên, nên quãng đường quét tự theo độ dài tên thay vì con số cố định. Khung tên chừa 0,34 em phía trên để dấu chồng của chữ tiếng Việt không bị cắt.",
+      "en": "Adapted from HyperFrames' lt-mask-reveal block (Apache-2.0). The name is revealed with a clip-path inset. The sweep rides a track exactly as wide as the name, so its travel follows the name length instead of a fixed number. The name box keeps 0.34 em above the text so stacked Vietnamese marks are never clipped."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Giới thiệu người nói trong video phỏng vấn",
+      "Tên khách mời podcast có hình",
+      "Chú thích tên địa điểm hoặc sản phẩm trên cảnh quay"
+    ],
+    "en": [
+      "Introducing a speaker in an interview",
+      "Guest names on a video podcast",
+      "Labelling a place or product over footage"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Tên dài hơn khoảng 28 ký tự ở cỡ 76 px",
+      "Phụ đề chạy theo lời nói (dùng mục phụ đề)"
+    ],
+    "en": [
+      "Names longer than about 28 characters at 76 px",
+      "Running captions (use a captions entry)"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Tên và chức danh người nói",
+      "Video nền",
+      "Màu thương hiệu"
+    ],
+    "en": [
+      "The speaker's name and role",
+      "Background footage",
+      "Your brand colour"
+    ]
+  },
+  "tags": [
+    "lower-third",
+    "name-title",
+    "clip-path",
+    "mask-reveal",
+    "overlay"
+  ],
+  "video_type": [
+    "lower-third"
+  ],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Lớp chữ đè lên video, chỉ cần CSS clip-path và GSAP; HyperFrames xuất được nền trong suốt (MOV/WebM) để ghép vào phần mềm dựng.",
+    "en": "A type overlay on footage that needs only CSS clip-path and GSAP; HyperFrames can export transparent MOV/WebM for use in an editor."
+  },
+  "engine_version": "0.10.46",
+  "libraries": [
+    "gsap@3.15.0"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 4.8,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "name",
+      "type": "string",
+      "default": "Đặng Ngọc Hằng",
+      "label": {
+        "vi": "Tên",
+        "en": "Name"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ffd23f",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0.1,
+      "vi": "Vệt màu nhấn xuất hiện ở mép trái tên",
+      "en": "The accent bar appears at the name's left edge"
+    },
+    {
+      "at": 0.16,
+      "vi": "[Tên] lộ ra theo vệt quét trong 0,5 giây",
+      "en": "[Name] is revealed behind the sweep over 0.5 s"
+    },
+    {
+      "at": 0.55,
+      "vi": "[Chức danh] trượt lên 14 px và hiện rõ",
+      "en": "[Role] slides up 14 px and fades in"
+    },
+    {
+      "at": 4.25,
+      "vi": "Chức danh mờ đi, tên bị xoá về bên phải",
+      "en": "The role fades and the name wipes out to the right"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Tên",
+      "Chức danh (trong COPY)",
+      "Màu nhấn",
+      "Tấm nền #plate thành video thật"
+    ],
+    "en": [
+      "Name",
+      "Role (in COPY)",
+      "Accent colour",
+      "The #plate backdrop for real footage"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 2.4,
+    "baseline_at": [
+      0.4,
+      2.4,
+      4.45
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 2,
+    "human_edits": false
+  },
+  "relationship": "adapted",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  },
+  "upstream": {
+    "repo": "heygen-com/hyperframes",
+    "path": "registry/blocks/lt-mask-reveal/lt-mask-reveal.html",
+    "commit": "c2c28794160d0334d085ead940a123a3c7a7db35",
+    "license": "Apache-2.0",
+    "url": "https://github.com/heygen-com/hyperframes/blob/c2c28794160d0334d085ead940a123a3c7a7db35/registry/blocks/lt-mask-reveal/lt-mask-reveal.html",
+    "author": "HeyGen"
+  },
+  "attribution": "Adapted from the lt-mask-reveal block of HyperFrames by HeyGen, Apache-2.0. Changes listed in NOTICE.md.",
+  "accepted_warnings": [
+    {
+      "code": "first_frame_empty",
+      "why": {
+        "vi": "Lower third đè lên video: khung đầu chỉ có video là đúng ý đồ.",
+        "en": "A lower third over footage: the first frame showing only the footage is intended."
+      }
+    }
+  ]
+}

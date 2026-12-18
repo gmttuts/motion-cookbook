@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "captions-karaoke-vertical",
+  "kind": "template",
+  "status": "tested",
+  "title": { "vi": "Phụ đề karaoke khung dọc", "en": "Vertical karaoke captions" },
+  "summary": {
+    "vi": "Phụ đề tiếng Việt sáng lên theo từng từ, khớp với giọng đọc có sẵn, trên khung dọc 9:16. Bản tiếng Anh thêm dòng dịch nhỏ bên dưới, thành phụ đề song ngữ.",
+    "en": "Vietnamese captions light up word by word in sync with a real voice-over, in a 9:16 frame. The English version adds a smaller translation line underneath, for bilingual subtitles."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Khung dọc 1080×1920, nền tối có quầng sáng màu nhấn. Trên cùng là tên Nhịp và dòng ghi chú \"Giọng đọc tổng hợp · nội dung mẫu\". Bên dưới là dạng sóng của giọng đọc, các vạch đổi sang màu nhấn khi giọng đọc đi qua. Phụ đề chia thành 5 cụm theo câu; từ chưa đọc mờ, từ đang đọc màu nhấn, từ đã đọc trắng. Bản tiếng Anh giữ nguyên giọng đọc và dòng karaoke tiếng Việt, thêm câu dịch cỡ nhỏ dưới mỗi cụm.",
+      "en": "A 1080×1920 vertical frame on a dark ground with a soft accent glow. At the top, the Nhịp name and a note: \"Synthetic voice · sample content\". Below it, the voice's waveform, whose bars turn to the accent colour as the voice passes. Captions come in 5 groups that follow the sentences; upcoming words are dim, the spoken word is in the accent colour, spoken words turn white. The English version keeps the Vietnamese audio and karaoke line and adds a smaller translation under each group."
+    },
+    "what_to_change": {
+      "vi": "Màu nhấn và ngôn ngữ là biến. Để dùng giọng của bạn: thay file trong assets/audio/, thay mảng WORDS (chữ trong kịch bản kèm mốc bắt đầu và kết thúc của từng từ), mảng GROUPS (từ đầu và từ cuối của mỗi cụm), data-start và data-duration của từng cụm #g1…#g5, mảng WAVE và câu dịch trong COPY.en.",
+      "en": "Accent colour and language are variables. To use your own voice: replace the file in assets/audio/, the WORDS array (script words with each word's start and end), the GROUPS array (first and last word of each group), the data-start and data-duration of each group #g1…#g5, the WAVE array, and the translations in COPY.en."
+    },
+    "how_built": {
+      "vi": "Giọng đọc tạo bằng VieNeu-TTS v3 Turbo (Apache-2.0), giọng mẫu \"Mai Anh\". Mốc thời gian lấy từ Whisper large-v3-turbo, còn chữ hiển thị lấy từ kịch bản: Whisper nghe sáu thanh thành \"ma\" sáu lần và \"Ứng\" thành \"bấm\", nên từ trong kịch bản được ghép với từ Whisper nghe bằng difflib trên khoá đã bỏ dấu, rồi ghi cứng thành mảng tĩnh. Mỗi cụm là một clip HyperFrames trên rãnh captions, có lệnh tắt cứng khi hết giờ. Bố cục căn trái ở x = 120, phụ đề rộng 660 px, để nằm trong vùng TikTok, Reels và Shorts cùng chừa trống.",
+      "en": "The voice was generated with VieNeu-TTS v3 Turbo (Apache-2.0), preset voice \"Mai Anh\". Timings come from Whisper large-v3-turbo, but the text shown comes from the script: Whisper heard the six tones as \"ma\" six times and \"Ứng\" as \"bấm\", so script words were matched to the heard words with difflib on tone-stripped keys, then baked in as a static array. Each group is a HyperFrames clip on the captions track with a hard kill at its end. The layout is left-aligned at x = 120 with 660 px captions, so it stays inside the area TikTok, Reels and Shorts all leave clear."
+    }
+  },
+  "good_fit": {
+    "vi": ["Video ngắn có giọng đọc tiếng Việt cho TikTok, Reels, Shorts", "Phụ đề song ngữ Việt–Anh cho người xem nước ngoài", "Demo tính năng chuyển giọng nói thành chữ"],
+    "en": ["Short vertical videos with a Vietnamese voice-over for TikTok, Reels and Shorts", "Vietnamese–English bilingual subtitles for viewers abroad", "Demoing a speech-to-text feature"]
+  },
+  "not_for": {
+    "vi": ["Video ngang 16:9 (cần bố cục khác)", "Phụ đề nằm sau người nói (dùng skill embedded-captions của HyperFrames)", "Lời thoại dài nhiều phút: nên tách thành cảnh con"],
+    "en": ["16:9 landscape video (needs a different layout)", "Captions behind the speaker (use the HyperFrames embedded-captions skill)", "Minutes-long speech: split it into sub-compositions"]
+  },
+  "you_bring": {
+    "vi": ["File giọng đọc", "Kịch bản đúng chính tả", "Mốc thời gian từng từ (Whisper hoặc công cụ khác)", "Câu dịch cho bản tiếng Anh"],
+    "en": ["The voice-over file", "The correctly spelled script", "Per-word timings (Whisper or another tool)", "Translations for the English version"]
+  },
+  "tags": ["captions", "karaoke", "vertical", "bilingual", "voice-over", "word-timing", "waveform"],
+  "video_type": ["captions"],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Phụ đề là chữ HTML đổi màu theo mốc thời gian, cộng một file âm thanh: HyperFrames ghép tiếng và hình đúng từng khung, và check bắt được chữ ra ngoài vùng an toàn của TikTok, Reels, Shorts.",
+    "en": "Captions are HTML text changing colour on a timeline, plus one audio file: HyperFrames muxes sound and picture frame-accurately, and check catches text outside the TikTok, Reels and Shorts safe areas."
+  },
+  "engine_version": "0.10.46",
+  "libraries": ["gsap@3.15.0"],
+  "format": { "width": 1080, "height": 1920, "fps": 30, "duration_s": 11.5, "aspect": "9:16" },
+  "languages": ["vi", "en"],
+  "variables": [
+    { "id": "lang", "type": "enum", "default": "vi", "options": ["vi", "en"], "label": { "vi": "Ngôn ngữ", "en": "Language" } },
+    { "id": "accent", "type": "color", "default": "#ffb23f", "label": { "vi": "Màu nhấn", "en": "Accent colour" } }
+  ],
+  "beats": [
+    { "at": 0, "vi": "Tên thương hiệu, ghi chú \"nội dung mẫu\" và dạng sóng đã có sẵn ở khung đầu", "en": "Brand name, \"sample content\" note and waveform are already on the first frame" },
+    { "at": 0.1, "vi": "Cụm phụ đề đầu tiên trồi lên; từ sáng lên theo [mốc thời gian từng từ]", "en": "The first caption group rises in; words light up on [per-word timings]" },
+    { "at": 2.91, "vi": "Cụm \"Sáu thanh: ma, mà, má, mả, mã, mạ.\" thử đủ sáu dấu thanh", "en": "The group \"Sáu thanh: ma, mà, má, mả, mã, mạ.\" exercises all six tone marks" },
+    { "at": 5.7, "vi": "Cụm ba dòng với chữ hoa có dấu chồng \"Ứng\"", "en": "A three-line group with the stacked-mark capital \"Ứng\"" },
+    { "at": 8.54, "vi": "Cụm cuối giữ trên màn hình đến hết video", "en": "The last group holds until the end" }
+  ],
+  "swaps": {
+    "vi": ["File giọng đọc", "WORDS, GROUPS và thời gian của các cụm", "Câu dịch tiếng Anh (COPY.en)", "Màu nhấn", "Nền: thay #glow bằng video"],
+    "en": ["Voice-over file", "WORDS, GROUPS and the group timings", "English translations (COPY.en)", "Accent colour", "Background: replace #glow with footage"]
+  },
+  "artifacts": { "exact": "demo/", "remix_prompt": "prompt.md" },
+  "demo": { "poster_at": 4.6, "baseline_at": [2.6, 4.6, 7.9, 10.9], "brand": "fictional" },
+  "prompt": { "kind": "original" },
+  "made_by": { "agent": "claude-code", "model": "claude-opus-5-5", "iterations": 4, "human_edits": false },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": { "code": "Apache-2.0", "fonts": "OFL-1.1", "images": "none", "audio": "Apache-2.0", "footage": "none" },
+  "known_issues": {
+    "vi": [
+      "Giọng đọc là giọng tổng hợp, tạo bằng VieNeu-TTS với giọng mẫu \"Mai Anh\". Hãy kiểm tra điều khoản của giọng mẫu này trước khi dùng cho mục đích thương mại.",
+      "Mốc thời gian của Whisper kéo dài từ cuối câu vào khoảng lặng phía sau, nên từ cuối mỗi câu giữ màu nhấn lâu hơn lúc đọc."
+    ],
+    "en": [
+      "The voice is synthetic, produced by VieNeu-TTS with the preset voice \"Mai Anh\". Check the preset's terms before commercial use.",
+      "Whisper stretches a sentence's last word into the pause after it, so the last word of each sentence keeps the accent colour longer than it is spoken."
+    ]
+  },
+  "accepted_warnings": [
+    {
+      "code": "timeline_track_too_dense",
+      "why": {
+        "vi": "Thư viện giữ mỗi demo là một file composition duy nhất. Năm cụm phụ đề là một rãnh captions, tách ra file con không giúp đọc dễ hơn.",
+        "en": "The library keeps each demo as a single composition file. The five caption groups are one captions track; splitting them into sub-files would not make it easier to read."
+      }
+    }
+  ]
+}

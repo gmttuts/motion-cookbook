@@ -1,0 +1,76 @@
+name: library
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1" # weekly: catch drift from engine or browser updates
+
+permissions:
+  contents: read
+
+env:
+  HYPERFRAMES_NO_TELEMETRY: "1"
+  HYPERFRAMES_NO_UPDATE_CHECK: "1"
+
+jobs:
+  validate:
+    # Fast and deterministic: schema, manifest/demo agreement, NFC, licences, fonts, remote resources.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node tools/validate.mjs
+
+  build:
+    # Full loop: hyperframes check -> render vi/en -> poster, contact sheet -> baseline SSIM -> clip probe -> mount probe -> site.
+    # Baselines in git were rendered on macOS. Linux font rasterisation differs slightly, so the first
+    # run on a new runner image may need `npm run build:baseline` committed from that image.
+    needs: validate
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: brew install ffmpeg
+      - run: npm ci
+      - run: node tools/build.mjs
+      - run: node tools/catalog.mjs
+        if: always()
+      # Static site, registry, API and llms.txt. Only entries whose build passed are published.
+      # SITE_URL defaults to site.config.json (https://gmttuts.github.io/motion-cookbook).
+      - run: node tools/site.mjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: library-dist
+          path: |
+            dist/
+            !dist/**/.clip-probe
+          retention-days: 14
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+
+  deploy:
+    # Publishes site/ to GitHub Pages, only from main and only when every entry built.
+    # Repository settings: Pages > Source = GitHub Actions.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

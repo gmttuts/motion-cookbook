@@ -1,0 +1,193 @@
+<!doctype html>
+<!--
+  Adapted from heygen-com/hyperframes registry/components/animated-bar-chart/animated-bar-chart.html
+  at commit c2c28794160d0334d085ead940a123a3c7a7db35, Apache-2.0 (see ../upstream/LICENSE).
+  Changes are listed in ../NOTICE.md.
+-->
+<html
+  lang="vi"
+  data-composition-variables='[
+    {"id":"lang","type":"enum","label":"Ngôn ngữ / Language","default":"vi","options":[{"value":"vi","label":"Tiếng Việt"},{"value":"en","label":"English"}]},
+    {"id":"accent","type":"color","label":"Màu nhấn / Accent","default":"#ff8a3d"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Be Vietnam Pro, OFL-1.1 (assets/fonts/BeVietnamPro-OFL.txt). Latin + Vietnamese subsets of each weight. */
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+      /* Scope everything to this composition (not :root, html or #root), so it also works mounted as a block. */
+      [data-composition-id="main"] { --accent: #ff8a3d; --ground: #e9e7e1; --ink: #111827; --l1: rgba(17, 24, 39, 0.72); --muted: #5f6672; --hair: rgba(17, 24, 39, 0.1); --rest: #d3d6dc; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; }
+      [data-composition-id="main"] { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--ground); font-family: "Be Vietnam Pro", sans-serif; color: var(--ink); }
+
+      /* The upstream data card, scaled to a full 1080p frame. */
+      #card { position: absolute; left: 180px; top: 104px; width: 1560px; height: 872px; border-radius: 28px; background: #fff;
+        padding: 60px 76px 44px; box-shadow: 0 28px 80px rgba(15, 23, 42, 0.12); display: flex; flex-direction: column; }
+      header { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+      #eyebrow { font-size: 22px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+      /* line-height 1.25 leaves room for stacked marks (ỗ, ế) on the title. */
+      #title { margin-top: 10px; font-size: 64px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.25; }
+      #sub { margin-top: 8px; font-size: 28px; font-weight: 400; color: var(--muted); line-height: 1.45; }
+      #kpi { text-align: right; flex: none; }
+      #total { font-size: 128px; font-weight: 800; letter-spacing: -0.05em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+      #total-label { font-size: 28px; font-weight: 600; color: var(--muted); line-height: 1.45; margin-top: 4px; }
+
+      #chart { margin-top: 76px; display: grid; grid-template-columns: 56px 1fr; column-gap: 20px; }
+      #axis { position: relative; height: 340px; font-size: 22px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+      #axis span { position: absolute; right: 0; line-height: 1; transform: translateY(50%); }
+      #plot { position: relative; height: 340px; }
+      .grid { position: absolute; left: 0; right: 0; height: 2px; background: var(--hair); transform-origin: 0 50%; margin-bottom: -1px; }
+      .grid.base { background: rgba(17, 24, 39, 0.28); }
+      /* Columns reach 64 px above the top gridline so the top value stays inside its own column. */
+      #cols { position: absolute; inset: -64px 0 0 0; display: grid; grid-template-columns: repeat(7, 1fr); }
+      .col { position: relative; height: 100%; }
+      .bar { position: absolute; bottom: 0; left: 50%; width: 112px; margin-left: -56px; border-radius: 14px 14px 5px 5px; background: var(--l1); transform-origin: 50% 100%; }
+      .val { position: absolute; left: 0; right: 0; text-align: center; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+      #labels { grid-column: 2; display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 18px; }
+      /* Two-line labels: line-height 1.3 keeps the dot below (ạ, ự) clear of the next line's marks. */
+      .lab { text-align: center; font-size: 28px; font-weight: 600; line-height: 1.3; padding: 0 10px; text-wrap: balance; }
+      #note { margin-top: auto; font-size: 22px; font-weight: 400; color: var(--muted); line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div id="card">
+        <header>
+          <div>
+            <div id="eyebrow">Số liệu mẫu · Nhịp</div>
+            <div id="title">Giờ tiết kiệm mỗi tuần</div>
+            <div id="sub">Theo nhóm, sau ba tháng dùng Nhịp</div>
+          </div>
+          <div id="kpi">
+            <div id="total">42,5</div>
+            <div id="total-label">giờ mỗi tuần, cả công ty</div>
+          </div>
+        </header>
+        <div id="chart">
+          <div id="axis"></div>
+          <div id="plot"><div id="cols"></div></div>
+          <div id="labels"></div>
+        </div>
+        <div id="note">Số liệu minh hoạ cho mẫu thiết kế, không phải dữ liệu thật.</div>
+      </div>
+    </div>
+    <script>
+      // Sample data: fictional, sorted high to low. Values are hours per week.
+      const DATA = [
+        { vi: "Chăm sóc khách hàng", en: "Customer care", v: 9.5 },
+        { vi: "Kỹ thuật", en: "Engineering", v: 7.5 },
+        { vi: "Biên tập", en: "Editorial", v: 6.5 },
+        { vi: "Ấn phẩm", en: "Publishing", v: 6.0 },
+        { vi: "Kinh doanh", en: "Sales", v: 5.0 },
+        { vi: "Pháp chế", en: "Legal", v: 4.5 },
+        { vi: "Nhân sự", en: "People", v: 3.5 },
+      ];
+      const HIGHLIGHT = 0; // the one bar the chart is about
+      const MAX = 12, TICKS = [0, 4, 8, 12], PLOT_H = 340;
+      const COPY = {
+        vi: { eyebrow: "Số liệu mẫu · Nhịp", title: "Giờ tiết kiệm mỗi tuần", sub: "Theo nhóm, sau ba tháng dùng Nhịp",
+              totalLabel: "giờ mỗi tuần, cả công ty", note: "Số liệu minh hoạ cho mẫu thiết kế, không phải dữ liệu thật." },
+        en: { eyebrow: "Sample data · Nhịp", title: "Hours saved per week", sub: "By team, after three months with Nhịp",
+              totalLabel: "hours a week, company-wide", note: "Illustrative numbers for a design template, not real data." },
+      };
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const lang = vars.lang === "en" ? "en" : "vi";
+      const nfc = (s) => String(s).normalize("NFC");
+      const copy = COPY[lang];
+      const ACCENT = vars.accent || "#ff8a3d";
+      // This composition's own root: "main" standalone, the entry id once installed as a block.
+      const ROOT = document.querySelector('[data-composition-id="main"]');
+      const q = gsap.utils.selector(ROOT); // tween targets resolve inside the root, never the host page
+      ROOT.lang = lang;
+      ROOT.style.setProperty("--accent", ACCENT);
+      // Locale formatting: 9,5 in Vietnamese, 9.5 in English.
+      const fmt = new Intl.NumberFormat(lang === "vi" ? "vi-VN" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const fmtInt = new Intl.NumberFormat(lang === "vi" ? "vi-VN" : "en-US", { maximumFractionDigits: 0 });
+
+      const $ = (s) => ROOT.querySelector(s);
+      for (const k of ["eyebrow", "title", "sub", "note"]) $("#" + k).textContent = nfc(copy[k]);
+      $("#total-label").textContent = nfc(copy.totalLabel);
+
+      const axis = $("#axis"), plot = $("#plot"), cols = $("#cols"), labels = $("#labels");
+      for (const t of TICKS) {
+        const a = document.createElement("span");
+        a.textContent = fmtInt.format(t);
+        a.style.bottom = `${(t / MAX) * 100}%`;
+        axis.appendChild(a);
+        const g = document.createElement("div");
+        g.className = "grid" + (t === 0 ? " base" : "");
+        g.style.bottom = `${(t / MAX) * 100}%`;
+        plot.insertBefore(g, cols);
+      }
+      const total = DATA.reduce((s, d) => s + d.v, 0);
+      const vals = [];
+      DATA.forEach((d, i) => {
+        const col = document.createElement("div");
+        col.className = "col";
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.id = `bar-${i}`;
+        bar.style.height = `${(d.v / MAX) * PLOT_H}px`;
+        const val = document.createElement("div");
+        val.className = "val";
+        val.id = `val-${i}`;
+        val.style.bottom = `${(d.v / MAX) * PLOT_H}px`;
+        val.textContent = fmt.format(d.v);
+        col.append(bar, val);
+        cols.appendChild(col);
+        const lab = document.createElement("div");
+        lab.className = "lab";
+        lab.id = `lab-${i}`;
+        lab.textContent = nfc(d[lang]);
+        labels.appendChild(lab);
+        vals.push(val);
+      });
+      $("#total").textContent = fmt.format(total);
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const GROW = 1.0, GROW_DUR = 1.2, STAGGER = 0.08; // upstream: 1.2 s, power3.out
+
+      // The card is on screen from frame 0 and settles; the header reads in order.
+      tl.fromTo(q("#card"), { y: 36 }, { y: 0, duration: 1.1, ease: "expo.out" }, 0)
+        .fromTo(q("#eyebrow, #title, #sub"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", stagger: 0.08 }, 0.2)
+        .fromTo(q("#kpi"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, GROW - 0.1);
+
+      // Frame first: gridlines draw from the left, then the axis numbers.
+      tl.fromTo(q(".grid"), { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.out", stagger: { each: 0.04, from: "start" } }, 0.55)
+        .fromTo(q("#axis span"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none", stagger: 0.04 }, 0.7)
+        .fromTo(q(".lab"), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out", stagger: STAGGER }, GROW - 0.15);
+
+      // Data: each bar grows from the baseline; its value rides the bar top and counts up on the same ease.
+      DATA.forEach((d, i) => {
+        const at = GROW + i * STAGGER;
+        const px = (d.v / MAX) * PLOT_H;
+        const counter = { v: 0 };
+        tl.fromTo(q(`#bar-${i}`), { scaleY: 0 }, { scaleY: 1, duration: GROW_DUR, ease: "power3.out" }, at)
+          .fromTo(q(`#val-${i}`), { y: px }, { y: 0, duration: GROW_DUR, ease: "power3.out" }, at)
+          .fromTo(q(`#val-${i}`), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, at + 0.05)
+          .fromTo(counter, { v: 0 }, { v: d.v, duration: GROW_DUR, ease: "power3.out", onUpdate: () => { vals[i].textContent = fmt.format(counter.v); } }, at);
+      });
+      const totalCounter = { v: 0 };
+      tl.fromTo(totalCounter, { v: 0 }, { v: total, duration: 1.5, ease: "power3.out", onUpdate: () => { $("#total").textContent = fmt.format(totalCounter.v); } }, GROW);
+
+      // One series carries the point: the top bar takes the accent, the rest step back.
+      const HL = 3.0;
+      const rest = DATA.map((_, i) => i).filter((i) => i !== HIGHLIGHT);
+      tl.fromTo(q(`#bar-${HIGHLIGHT}`), { backgroundColor: "rgba(17, 24, 39, 0.72)" }, { backgroundColor: ACCENT, duration: 0.6, ease: "power2.inOut" }, HL)
+        .fromTo(q(rest.map((i) => `#bar-${i}`).join(", ")), { backgroundColor: "rgba(17, 24, 39, 0.72)" }, { backgroundColor: "#d3d6dc", duration: 0.6, ease: "power2.inOut" }, HL)
+        .fromTo(q(rest.flatMap((i) => [`#val-${i}`, `#lab-${i}`]).join(", ")), { color: "#111827" }, { color: "#5f6672", duration: 0.6, ease: "power2.inOut" }, HL);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

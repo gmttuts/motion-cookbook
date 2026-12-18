@@ -1,0 +1,273 @@
+<!doctype html>
+<html
+  lang="vi"
+  data-composition-variables='[
+    {"id":"lang","type":"enum","label":"Ngôn ngữ / Language","default":"vi","options":[{"value":"vi","label":"Tiếng Việt"},{"value":"en","label":"English"}]},
+    {"id":"accent","type":"color","label":"Màu nhấn / Accent","default":"#ff8a3d"},
+    {"id":"headline","type":"string","label":"Tiêu đề (trống = theo ngôn ngữ) / Headline (empty = per language)","default":"","placeholder":"Nói xong là có chữ.","maxLength":48}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Be Vietnam Pro, OFL-1.1 (assets/fonts/BeVietnamPro-OFL.txt). Latin + Vietnamese subsets of each weight. */
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+      /* Scope everything to this composition (not :root, html or #root), so it also works mounted as a block. */
+      [data-composition-id="main"] { --ground: #0d0f14; --ink: #f6f2ea; --muted: #a3a9b4; --accent: #ff8a3d;
+        --screen: #f6f4ef; --card: #ffffff; --ui-ink: #16181d; --ui-muted: #5d626c; --ui-faint: #d9dbe0; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; }
+      [data-composition-id="main"] { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--ground); color: var(--ink); font-family: "Be Vietnam Pro", sans-serif; }
+
+      #glow { position: absolute; width: 1300px; height: 1300px; left: 810px; top: -110px; border-radius: 50%;
+        background: radial-gradient(circle, color-mix(in srgb, var(--accent) 26%, transparent) 0%, transparent 60%); }
+
+      /* Left column: eyebrow, headline, one supporting line. */
+      #copy { position: absolute; left: 192px; top: 0; bottom: 0; width: 880px; display: flex; flex-direction: column; justify-content: center; }
+      #eyebrow { font-size: 30px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); line-height: 1.4; }
+      /* Room above the caps for stacked marks on a user headline (Ẩ, Ỗ, Ữ). */
+      #headline { margin-top: 22px; font-size: 104px; font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; max-width: 860px; padding-top: 0.1em; text-wrap: balance; }
+      #headline .w { display: inline-block; white-space: pre; }
+      #sub { margin-top: 36px; font-size: 36px; font-weight: 400; line-height: 1.5; color: var(--muted); max-width: 720px; text-wrap: pretty; }
+
+      /* The phone: a generic rounded device, no maker's details. */
+      #phone { position: absolute; left: 1250px; top: 104px; width: 420px; height: 872px; padding: 14px; border-radius: 68px;
+        background: linear-gradient(150deg, #2a2e37, #15171c 60%); box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.07); }
+      #screen { position: relative; width: 100%; height: 100%; border-radius: 54px; background: var(--screen); color: var(--ui-ink); }
+      #cam { position: absolute; top: 18px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #0b0c0f; }
+      #status { position: absolute; top: 14px; left: 34px; right: 34px; height: 24px; display: flex; justify-content: space-between; align-items: center; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+      #sig { display: flex; gap: 3px; align-items: flex-end; height: 13px; }
+      #sig i { display: block; width: 4px; border-radius: 1px; background: var(--ui-ink); }
+      #batt { width: 26px; height: 13px; border-radius: 4px; border: 2px solid var(--ui-ink); padding: 1px; margin-left: 8px; }
+      #batt i { display: block; width: 70%; height: 100%; border-radius: 1px; background: var(--ui-ink); }
+      #status .right { display: flex; align-items: center; }
+
+      #app { position: absolute; top: 66px; left: 22px; right: 22px; }
+      #app-head { padding: 6px 6px 0; }
+      #brand { font-size: 17px; font-weight: 600; color: var(--ui-muted); display: flex; align-items: center; gap: 8px; line-height: 1.6; }
+      #brand i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: block; }
+      #note-title { font-size: 31px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; margin-top: 2px; }
+
+      .card { background: var(--card); border-radius: 26px; box-shadow: 0 6px 22px rgba(22, 24, 29, 0.06); }
+      #rec { margin-top: 20px; padding: 20px 22px 22px; }
+      #rec-row { display: flex; justify-content: space-between; align-items: center; font-size: 17px; font-weight: 600; line-height: 1.5; }
+      #state { display: grid; }
+      #state > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+      #state i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+      #st-idle i, #st-done i { background: var(--ui-faint); }
+      #st-rec i { background: var(--accent); }
+      #timer { font-variant-numeric: tabular-nums; color: var(--ui-muted); }
+      #wave { margin-top: 16px; height: 104px; display: flex; justify-content: space-between; align-items: center; color: var(--accent); }
+      #wave b { display: block; width: 5px; height: 100%; border-radius: 3px; background: currentColor; transform-origin: 50% 50%; }
+
+      #tr { margin-top: 16px; padding: 20px 22px 24px; }
+      #tr-label { display: grid; font-size: 17px; font-weight: 600; color: var(--ui-muted); line-height: 1.5; }
+      #tr-label > span { grid-area: 1 / 1; white-space: nowrap; }
+      /* Transcript: line-height leaves room for stacked marks and the dot below. */
+      #tr-text { margin-top: 10px; font-size: 27px; font-weight: 400; line-height: 1.55; min-height: 6.2em; }
+      #tr-text .w { white-space: nowrap; }
+      #tr-text .g { position: relative; }
+      #tr-text .g.cur::after { content: ""; position: absolute; right: -2px; top: 0.12em; bottom: 0.02em; width: 2px; border-radius: 1px; background: var(--accent); }
+
+      #btn { position: absolute; left: 50%; bottom: 40px; width: 84px; height: 84px; margin-left: -42px; border-radius: 50%;
+        border: 4px solid var(--ui-faint); display: grid; place-items: center; }
+      #btn > i { grid-area: 1 / 1; display: block; background: var(--accent); }
+      #btn-rec { width: 60px; height: 60px; border-radius: 50%; }
+      #btn-stop { width: 30px; height: 30px; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7.5" data-width="1920" data-height="1080">
+      <div id="glow"></div>
+      <div id="copy">
+        <div id="eyebrow">Ghi chú giọng nói</div>
+        <div id="headline">Nói xong là có chữ.</div>
+        <div id="sub">Nhịp nghe bạn nói rồi chép lại thành văn bản tiếng Việt đủ dấu, rõ ràng.</div>
+      </div>
+
+      <div id="phone" data-layout-allow-overflow>
+        <div id="screen">
+          <div id="cam"></div>
+          <div id="status">
+            <span id="clock">08:30</span>
+            <span class="right"><span id="sig"><i style="height: 5px"></i><i style="height: 8px"></i><i style="height: 11px"></i><i style="height: 13px"></i></span><span id="batt"><i></i></span></span>
+          </div>
+          <div id="app">
+            <div id="app-head">
+              <div id="brand"><i></i><span>Nhịp</span></div>
+              <div id="note-title">Ghi chú mới</div>
+            </div>
+            <div id="rec" class="card">
+              <div id="rec-row">
+                <span id="state">
+                  <span id="st-idle"><i></i><span class="t">Sẵn sàng</span></span>
+                  <span id="st-rec"><i></i><span class="t">Đang ghi âm</span></span>
+                  <span id="st-done"><i></i><span class="t">Đã ghi xong</span></span>
+                </span>
+                <span id="timer">00:00</span>
+              </div>
+              <div id="wave"></div>
+            </div>
+            <div id="tr" class="card">
+              <div id="tr-label"><span id="tl-busy">Đang chép lời…</span><span id="tl-done">Bản chép lời</span></div>
+              <div id="tr-text"></div>
+            </div>
+          </div>
+          <div id="btn"><i id="btn-rec"></i><i id="btn-stop"></i></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Copy per language. Accent and headline come from variables; an empty headline uses the language's own.
+      const COPY = {
+        vi: {
+          eyebrow: "Ghi chú giọng nói",
+          headline: "Nói xong\nlà có chữ.",
+          sub: "Nhịp nghe bạn nói rồi chép lại thành văn bản tiếng Việt đủ dấu, rõ ràng.",
+          title: "Ghi chú mới", idle: "Sẵn sàng", rec: "Đang ghi âm", done: "Đã ghi xong",
+          busy: "Đang chép lời…", ready: "Bản chép lời",
+          transcript: "Ý tưởng số tới: phỏng vấn ba người dùng ở Đà Nẵng về thói quen ghi chú.",
+        },
+        en: {
+          eyebrow: "Voice notes",
+          headline: "Say it.\nRead it back.",
+          sub: "Nhịp listens, then writes it down as clean, punctuated text.",
+          title: "New note", idle: "Ready", rec: "Recording", done: "Recorded",
+          busy: "Transcribing…", ready: "Transcript",
+          transcript: "Next issue idea: interview three users in Da Nang about their note-taking habits.",
+        },
+      };
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const lang = vars.lang === "en" ? "en" : "vi";
+      const nfc = (s) => String(s).normalize("NFC"); // decomposed marks split apart and miss the font subset
+      const copy = Object.fromEntries(Object.entries(COPY[lang]).map(([k, v]) => [k, nfc(v)]));
+      const headline = nfc(vars.headline && String(vars.headline).trim() ? vars.headline : copy.headline);
+      const ACCENT = vars.accent || "#ff8a3d";
+      // This composition's own root: "main" standalone, the entry id once installed as a block.
+      const ROOT = document.querySelector('[data-composition-id="main"]');
+      const $ = (s) => ROOT.querySelector(s);
+      const q = gsap.utils.selector(ROOT); // tween targets resolved inside the root, never the host page
+      // Mounted, the runtime keeps this root as an inner wrapper under the host element, and the root's CSS rule
+      // (with its default custom properties) still applies to that wrapper. So set lang and variables on every level
+      // from the content up to ROOT; standalone that is just ROOT.
+      const SCOPES = [];
+      for (let el = $("#glow").parentElement; el && el !== ROOT.parentElement; el = el.parentElement) SCOPES.push(el);
+      const setVar = (k, v) => SCOPES.forEach((el) => el.style.setProperty(k, v));
+      SCOPES.forEach((el) => { el.lang = lang; });
+      setVar("--accent", ACCENT);
+      // Gradients built from var() are not repainted once the block is mounted, so set this one inline.
+      $("#glow").style.background = `radial-gradient(circle, color-mix(in srgb, ${ACCENT} 26%, transparent) 0%, transparent 60%)`;
+      $("#eyebrow").textContent = copy.eyebrow;
+      $("#sub").textContent = copy.sub;
+      $("#note-title").textContent = copy.title;
+      $("#st-idle .t").textContent = copy.idle;
+      $("#st-rec .t").textContent = copy.rec;
+      $("#st-done .t").textContent = copy.done;
+      $("#tl-busy").textContent = copy.busy;
+      $("#tl-done").textContent = copy.ready;
+
+      // Headline by word (words never break inside).
+      const hl = $("#headline");
+      hl.textContent = "";
+      // A "\n" in the copy marks the preferred line break; otherwise text-wrap: balance decides.
+      headline.split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (w.includes("\n")) { hl.appendChild(document.createElement("br")); return; }
+        const s = document.createElement("span");
+        s.className = /^\s+$/.test(w) ? "" : "w";
+        s.textContent = w;
+        hl.appendChild(s);
+      });
+
+      // Transcript: words hold their graphemes, so typing reveals whole graphemes in place and lines never reflow.
+      // Intl.Segmenter keeps a base letter and its marks together ("ữ", "ẵ"), whatever the normalisation form.
+      const seg = new Intl.Segmenter(lang, { granularity: "grapheme" });
+      const trText = $("#tr-text");
+      const glyphs = [];
+      copy.transcript.split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { trText.appendChild(document.createTextNode(" ")); return; }
+        const ws = document.createElement("span");
+        ws.className = "w";
+        for (const { segment } of seg.segment(w)) {
+          const g = document.createElement("span");
+          g.className = "g";
+          g.textContent = segment;
+          ws.appendChild(g);
+          glyphs.push(g);
+        }
+        trText.appendChild(ws);
+      });
+
+      // Waveform: bars scroll left one step every 1/15 s. Each step's level comes from a seeded hash, so every frame
+      // is a pure function of timeline time (no Math.random).
+      const N_BARS = 30, STEP_HZ = 15, IDLE = 0.06;
+      const wave = $("#wave");
+      const bars = Array.from({ length: N_BARS }, () => wave.appendChild(document.createElement("b")));
+      const hash = (k) => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+      const level = (k) => {
+        if (k < 0) return IDLE;
+        if (k % 19 >= 16) return 0.08 + 0.06 * hash(k + 7); // short pause between phrases
+        const env = 0.62 + 0.38 * Math.sin(k * 0.41 + 0.6);
+        return Math.min(1, 0.14 + 0.86 * env * (0.3 + 0.7 * hash(k)));
+      };
+      function drawWave(p, dur) {
+        const step = p <= 0 ? -1 : Math.floor(p * dur * STEP_HZ);
+        bars.forEach((b, i) => { b.style.transform = `scaleY(${level(step - (N_BARS - 1 - i)).toFixed(4)})`; });
+        // The demo condenses a 7 s note into the recording beat; the timer shows the note's own length.
+        const secs = Math.min(7, Math.floor(p * 7.999));
+        $("#timer").textContent = `00:${String(secs).padStart(2, "0")}`;
+      }
+      function drawType(p) {
+        const n = Math.round(p * glyphs.length);
+        glyphs.forEach((g, i) => {
+          g.style.opacity = i < n ? "1" : "0";
+          g.classList.toggle("cur", p > 0 && p < 1 && i === Math.max(0, n - 1));
+        });
+      }
+
+      const T = { rec: 0.9, stop: 2.8, type: 3.1, typed: 4.8 };
+      const REC_DUR = T.stop - T.rec;
+      drawWave(0, REC_DUR);
+      drawType(0);
+      const waveState = { p: 0 }, typeState = { p: 0 };
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(q("#glow"), { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "sine.out" }, 0)
+        .fromTo(q("#eyebrow"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.15)
+        .fromTo(q("#headline .w"), { y: 56, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.3)
+        .fromTo(q("#sub"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.85)
+        .fromTo(q("#phone"), { x: 400 }, { x: 0, duration: 1.3, ease: "expo.out" }, 0);
+
+      // Recording: tap, live waveform, tap to stop.
+      tl.fromTo(q("#btn"), { scale: 1 }, { scale: 0.9, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1 }, T.rec - 0.2)
+        .fromTo(q("#btn-rec"), { scale: 1, opacity: 1 }, { scale: 0.5, opacity: 0, duration: 0.25, ease: "power3.out" }, T.rec - 0.1)
+        .fromTo(q("#btn-stop"), { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, T.rec - 0.05)
+        .fromTo(q("#st-idle"), { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "none" }, T.rec - 0.1)
+        .fromTo(q("#st-rec"), { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, T.rec - 0.05)
+        .fromTo(waveState, { p: 0 }, { p: 1, duration: REC_DUR, ease: "none", onUpdate: () => drawWave(waveState.p, REC_DUR) }, T.rec)
+        .fromTo(q("#btn"), { scale: 1 }, { scale: 0.9, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, T.stop - 0.05)
+        .fromTo(q("#btn-stop"), { scale: 1, opacity: 1 }, { scale: 0.4, opacity: 0, duration: 0.25, ease: "power3.out", immediateRender: false }, T.stop)
+        .fromTo(q("#btn-rec"), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, T.stop + 0.05)
+        .fromTo(q("#st-rec"), { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "none", immediateRender: false }, T.stop)
+        .fromTo(q("#st-done"), { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, T.stop + 0.05)
+        .fromTo(q("#wave"), { color: ACCENT }, { color: "#c3c7ce", duration: 0.5, ease: "power2.out" }, T.stop + 0.05);
+
+      // Transcript: the card arrives, then the text types out grapheme by grapheme.
+      tl.fromTo(q("#tr"), { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, T.stop + 0.1)
+        .fromTo(q("#tl-busy"), { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "none" }, T.typed + 0.1)
+        .fromTo(q("#tl-done"), { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, T.typed + 0.15)
+        .fromTo(typeState, { p: 0 }, { p: 1, duration: T.typed - T.type, ease: "none", onUpdate: () => drawType(typeState.p) }, T.type);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

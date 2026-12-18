@@ -1,0 +1,214 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "app-ui-phone",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Điện thoại demo ứng dụng",
+    "en": "Phone app demo"
+  },
+  "summary": {
+    "vi": "Một chiếc điện thoại vẽ bằng CSS trượt vào cạnh tiêu đề. Trong máy, ứng dụng ghi âm, sóng âm chạy, rồi bản chép lời hiện ra từng chữ. Cảnh 7,5 giây cho video giới thiệu tính năng.",
+    "en": "A CSS-drawn phone slides in beside a headline. On screen the app records, the waveform runs, then the transcript types itself out. A 7.5-second shot for a feature video."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối, bên trái là dòng nhỏ, tiêu đề 104 px và một câu giải thích. Bên phải, điện thoại bo tròn trượt vào. Màn hình ứng dụng Nhịp: bấm nút ghi, sóng âm màu nhấn cuộn sang trái, đồng hồ đếm, bấm dừng; thẻ bản chép lời hiện lên và chữ tiếng Việt được gõ ra từng ký tự, dấu luôn đi liền với chữ.",
+      "en": "A dark ground with a small line, a 104 px headline and one supporting sentence on the left. On the right a rounded phone slides in. The Nhịp app screen: the record button is tapped, an accent waveform scrolls left while the timer counts, then recording stops; the transcript card rises and the text types out character by character, each accent staying on its letter."
+    },
+    "what_to_change": {
+      "vi": "Tiêu đề, màu nhấn và ngôn ngữ là biến; để trống tiêu đề thì dùng câu mặc định của ngôn ngữ đó. Lời chép, nhãn giao diện và câu phụ nằm trong đối tượng COPY. Mốc thời gian nằm trong T (bắt đầu ghi, dừng, bắt đầu gõ, gõ xong).",
+      "en": "Headline, accent and language are variables; an empty headline uses the language's default line. The transcript, UI labels and supporting line live in the COPY object. Timings live in T (record, stop, start typing, done typing)."
+    },
+    "how_built": {
+      "vi": "Một composition HyperFrames với một timeline GSAP dừng sẵn. Điện thoại và giao diện là HTML/CSS, không có ảnh. Sóng âm lấy độ cao từ một hàm băm theo thời gian của timeline, nên khung nào cũng tái tạo được. Lời chép được chuẩn hoá NFC, tách theo grapheme bằng Intl.Segmenter và đặt sẵn đúng chỗ, nên khi gõ dấu không bao giờ tách khỏi chữ và dòng không nhảy.",
+      "en": "One HyperFrames composition with a single paused GSAP timeline. The phone and UI are HTML/CSS, no images. Waveform heights come from a seeded hash of timeline time, so every frame is reproducible. The transcript is NFC-normalised, split into graphemes with Intl.Segmenter and laid out in place first, so typing never separates a mark from its letter and lines never reflow."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Giới thiệu tính năng của ứng dụng di động",
+      "Cảnh minh hoạ \"trước và sau\" trong video sản phẩm",
+      "Video hướng dẫn ngắn cho một thao tác"
+    ],
+    "en": [
+      "Showing a mobile app feature",
+      "A before-and-after moment in a product video",
+      "A short how-to for one action"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Quay màn hình thật (dùng video quay màn hình)",
+      "Giao diện dài cần cuộn nhiều màn"
+    ],
+    "en": [
+      "Real screen recordings (use the recording itself)",
+      "Long flows that scroll through several screens"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Tiêu đề và một câu giải thích",
+      "Nội dung giao diện của bạn",
+      "Màu thương hiệu"
+    ],
+    "en": [
+      "A headline and one supporting line",
+      "Your own UI content",
+      "Your brand colour"
+    ]
+  },
+  "tags": [
+    "app-ui",
+    "phone-mockup",
+    "typewriter",
+    "waveform",
+    "grapheme-split",
+    "feature"
+  ],
+  "video_type": [
+    "app-ui"
+  ],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Giao diện ứng dụng vốn là HTML/CSS, nên dựng lại bằng HTML là đúng chất liệu; HyperFrames tua timeline theo từng khung nên sóng âm và chữ gõ ra giống hệt nhau mỗi lần xuất.",
+    "en": "App UI is HTML/CSS by nature, so rebuilding it in HTML uses the real material; HyperFrames seeks the timeline frame by frame, so the waveform and typing come out identical on every render."
+  },
+  "engine_version": "0.10.46",
+  "libraries": [
+    "gsap@3.15.0"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 7.5,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    },
+    {
+      "id": "headline",
+      "type": "string",
+      "default": "",
+      "label": {
+        "vi": "Tiêu đề (để trống: câu mặc định theo ngôn ngữ)",
+        "en": "Headline (empty: the language's default)"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "Điện thoại ló ở mép phải và trượt vào trong 1,3 giây",
+      "en": "The phone peeks in at the right edge and slides into place over 1.3 s"
+    },
+    {
+      "at": 0.15,
+      "vi": "Dòng nhỏ, [tiêu đề] theo từng từ, rồi câu phụ hiện lên",
+      "en": "The small line, [headline] word by word, then the supporting line arrive"
+    },
+    {
+      "at": 0.9,
+      "vi": "Bấm ghi: sóng âm màu nhấn cuộn sang trái, đồng hồ đếm",
+      "en": "Record is tapped: the accent waveform scrolls left, the timer counts"
+    },
+    {
+      "at": 2.8,
+      "vi": "Bấm dừng, sóng âm chuyển xám, thẻ bản chép lời trồi lên",
+      "en": "Stop is tapped, the waveform greys out, the transcript card rises"
+    },
+    {
+      "at": 3.1,
+      "vi": "[Lời chép] gõ ra từng grapheme trong 1,7 giây",
+      "en": "[Transcript] types out grapheme by grapheme over 1.7 s"
+    },
+    {
+      "at": 4.9,
+      "vi": "Nhãn đổi thành \"Bản chép lời\", giữ hình đến hết",
+      "en": "The label settles to \"Transcript\" and the frame holds"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Tiêu đề",
+      "Màu nhấn",
+      "Lời chép và nhãn giao diện (trong COPY)",
+      "Mốc thời gian (trong T)",
+      "Màn hình ứng dụng: thay nội dung #app bằng giao diện của bạn"
+    ],
+    "en": [
+      "Headline",
+      "Accent colour",
+      "Transcript and UI labels (in COPY)",
+      "Timings (in T)",
+      "The app screen: replace #app with your own UI"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 6.6,
+    "baseline_at": [
+      2.0,
+      4.0,
+      6.6
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 4,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  },
+  "accepted_warnings": [
+    {
+      "code": "text_below_floor",
+      "why": {
+        "vi": "Chữ trong màn hình điện thoại giữ đúng tỉ lệ của một ứng dụng thật: thanh trạng thái và nhãn giao diện 17 px. Chữ cần đọc ngoài máy (tiêu đề 104 px, câu phụ 36 px) và lời chép (27 px) đều lớn hơn.",
+        "en": "Text inside the phone keeps the proportions of a real app: the status bar and UI labels are 17 px. The text the viewer must read outside the phone (104 px headline, 36 px supporting line) and the transcript (27 px) are larger."
+      }
+    }
+  ]
+}

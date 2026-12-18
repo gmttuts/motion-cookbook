@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "price-card",
+  "kind": "template",
+  "status": "tested",
+  "title": { "vi": "Thẻ bảng giá", "en": "Price card" },
+  "summary": {
+    "vi": "Thẻ bảng giá dựng lên từng phần: tên gói, giá, ba quyền lợi có dấu tích tự vẽ và nút kêu gọi. Giá định dạng đúng theo ngôn ngữ: 199.000 ₫/tháng cho tiếng Việt, $7.99/month cho tiếng Anh.",
+    "en": "A pricing card that builds piece by piece: plan name, price, three benefits with self-drawing check marks, and a call-to-action pill. The price follows the language: 199.000 ₫/tháng in Vietnamese, $7.99/month in English."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối, quầng sáng màu nhấn phía trên. Thẻ trượt lên; tên gói \"Nhịp Pro\" trồi lên, rồi giá 120 px. Một đường kẻ quét ngang, ba quyền lợi hiện lần lượt, dấu tích trong vòng tròn được vẽ bằng nét SVG. Cuối cùng nút \"Dùng thử miễn phí 14 ngày\" hiện lên, dưới thẻ có dòng \"Giá minh hoạ\".",
+      "en": "A dark ground with an accent glow above. The card slides up; the plan name \"Nhịp Pro\" rises, then the 120 px price. A rule sweeps across, three benefits arrive in turn, each check mark drawn as an SVG stroke inside its circle. Last, the \"Try it free for 14 days\" pill appears, with a \"Sample pricing\" line under the card."
+    },
+    "what_to_change": {
+      "vi": "Tên gói, giá theo VND (bản tiếng Việt), giá theo USD (bản tiếng Anh) và màu nhấn là biến. Mô tả, ba quyền lợi, nút và đơn vị \"/tháng\" nằm trong COPY. Mỗi quyền lợi giữ trong một dòng, khoảng 34 ký tự ở cỡ 36 px.",
+      "en": "Plan name, the VND price (Vietnamese), the USD price (English) and the accent are variables. The description, the three benefits, the button and \"/month\" live in COPY. Keep each benefit on one line, about 34 characters at 36 px."
+    },
+    "how_built": {
+      "vi": "Giá được định dạng bằng Intl.NumberFormat với style currency (vi-VN + VND, en-US + USD) và tách bằng formatToParts, nên ký hiệu tiền được đặt nhỏ hơn mà chữ vẫn đúng như Intl trả về: \"₫\" đứng sau trên đường chân chữ, \"$\" đứng trước và nâng lên. Ký hiệu ₫ (U+20AB) chỉ có trong bộ chữ tiếng Việt của Be Vietnam Pro, nên file đó phải khai báo U+20AB trong unicode-range. Dấu tích là path SVG với pathLength=1, vẽ bằng stroke-dashoffset trên timeline GSAP.",
+      "en": "The price is formatted with Intl.NumberFormat in currency style (vi-VN + VND, en-US + USD) and split with formatToParts, so the currency sign can be set smaller while the text stays exactly what Intl returns: \"₫\" after the amount on the baseline, \"$\" before it and raised. The ₫ sign (U+20AB) exists only in Be Vietnam Pro's Vietnamese subset, so that file must list U+20AB in its unicode-range. Check marks are SVG paths with pathLength=1, drawn with stroke-dashoffset on the GSAP timeline."
+    }
+  },
+  "good_fit": {
+    "vi": ["Cảnh giới thiệu gói trả phí trong video ra mắt", "Video quảng cáo ưu đãi hoặc gói mới", "Cảnh cuối trước lời kêu gọi đăng ký"],
+    "en": ["Introducing a paid plan in a launch video", "A promo for an offer or a new plan", "The shot before the sign-up call to action"]
+  },
+  "not_for": {
+    "vi": ["So sánh nhiều gói cạnh nhau", "Quyền lợi dài hơn một dòng", "Giá có chương trình giảm giá gạch ngang (cần thêm dòng giá cũ)"],
+    "en": ["Comparing several plans side by side", "Benefits longer than one line", "Discounts with a struck-through old price (needs an extra line)"]
+  },
+  "you_bring": {
+    "vi": ["Tên gói và giá thật cho từng thị trường", "Ba quyền lợi ngắn cho mỗi ngôn ngữ", "Nội dung nút kêu gọi", "Màu thương hiệu"],
+    "en": ["The plan name and real prices per market", "Three short benefits per language", "The button copy", "Your brand colour"]
+  },
+  "tags": ["price", "pricing-card", "currency", "intl", "svg-draw", "cta"],
+  "video_type": ["price"],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Một thẻ giao diện dựng bằng HTML, CSS và SVG; định dạng tiền tệ theo ngôn ngữ có sẵn trong trình duyệt, và HyperFrames xuất cùng một file thành bản tiếng Việt và tiếng Anh.",
+    "en": "A UI card built from HTML, CSS and SVG; locale currency formatting is built into the browser, and HyperFrames renders the same file as a Vietnamese and an English video."
+  },
+  "engine_version": "0.10.46",
+  "libraries": ["gsap@3.15.0"],
+  "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 6, "aspect": "16:9" },
+  "languages": ["vi", "en"],
+  "variables": [
+    { "id": "lang", "type": "enum", "default": "vi", "options": ["vi", "en"], "label": { "vi": "Ngôn ngữ", "en": "Language" } },
+    { "id": "plan", "type": "string", "default": "Nhịp Pro", "label": { "vi": "Tên gói", "en": "Plan name" } },
+    { "id": "price_vnd", "type": "number", "default": 199000, "label": { "vi": "Giá theo tháng, VND (bản tiếng Việt)", "en": "Monthly price in VND (Vietnamese version)" } },
+    { "id": "price_usd", "type": "number", "default": 7.99, "label": { "vi": "Giá theo tháng, USD (bản tiếng Anh)", "en": "Monthly price in USD (English version)" } },
+    { "id": "accent", "type": "color", "default": "#3ddc97", "label": { "vi": "Màu nhấn", "en": "Accent colour" } }
+  ],
+  "beats": [
+    { "at": 0.1, "vi": "Thẻ trượt lên 70 px và rõ dần (expo.out)", "en": "The card slides up 70 px and fades in (expo.out)" },
+    { "at": 0.35, "vi": "[Tên gói] trồi lên từ mặt nạ, mô tả hiện theo", "en": "[Plan name] rises out of its mask, the description follows" },
+    { "at": 0.7, "vi": "[Giá] trồi lên, đơn vị \"/tháng\" hiện sau", "en": "[Price] rises, then \"/month\" fades in" },
+    { "at": 1.25, "vi": "Đường kẻ quét từ trái sang", "en": "The rule sweeps in from the left" },
+    { "at": 1.45, "vi": "Ba [quyền lợi] hiện cách nhau 0,22 giây, dấu tích tự vẽ", "en": "Three [benefits] arrive 0.22 s apart, each check mark drawing itself" },
+    { "at": 2.35, "vi": "Nút [kêu gọi] trượt lên", "en": "The [call to action] pill slides up" },
+    { "at": 5.45, "vi": "Thẻ trượt lên và mờ đi", "en": "The card lifts and fades out" }
+  ],
+  "swaps": {
+    "vi": ["Tên gói", "Giá VND và USD", "Màu nhấn", "Mô tả, quyền lợi, nút, đơn vị kỳ hạn (trong COPY)", "Tiền tệ khác: đổi currency và locale trong COPY"],
+    "en": ["Plan name", "VND and USD prices", "Accent colour", "Description, benefits, button, billing period (in COPY)", "Another currency: change currency and locale in COPY"]
+  },
+  "artifacts": { "exact": "demo/", "remix_prompt": "prompt.md" },
+  "demo": { "poster_at": 4.2, "baseline_at": [3.4, 4.8], "brand": "fictional" },
+  "prompt": { "kind": "original" },
+  "made_by": { "agent": "claude-code", "model": "claude-opus-5-5", "iterations": 5, "human_edits": false },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": { "code": "Apache-2.0", "fonts": "OFL-1.1", "images": "none", "audio": "none", "footage": "none" }
+}

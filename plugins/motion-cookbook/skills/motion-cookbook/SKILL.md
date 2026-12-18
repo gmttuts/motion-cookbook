@@ -1,0 +1,77 @@
+---
+name: motion-cookbook
+description: Find a ready-made motion template (title, logo sting, stat, chart, price card, feature list, steps, testimonial, lower third, captions, end card, app UI) in Motion Cookbook, the bilingual Vietnamese/English motion library and install it into a HyperFrames project, then customise and render it. Use when someone wants a product-video scene and a tested template would beat writing one from scratch, or names an entry from the library.
+---
+
+# Motion Cookbook
+
+The library is a set of HyperFrames compositions for product videos. Every entry:
+- renders in Vietnamese and English from one file, switched by the `lang` variable;
+- exposes its copy and colours as variables;
+- is re-checked on every build: layout in both languages, baseline frames, a probe for cut diacritics, and a probe that it still works mounted as a block.
+
+## Find an entry
+
+Use the first source that works:
+
+1. **MCP.** If the `motion-cookbook` MCP tools are connected, call `search_entries` with the scene you need, then `get_entry`. The search ignores Vietnamese diacritics.
+2. **HTTP.** Read `<library>/api/catalog.json`, then `<library>/api/entries/<id>.json`. `<library>/install/<id>.md` has the same content as text.
+3. **Overview.** `<library>/llms.txt` lists every entry in one line each.
+
+`<library>` is the library's base URL: `MOTION_COOKBOOK_URL` if it is set, otherwise <!-- library-url -->https://gmttuts.github.io/motion-cookbook<!-- /library-url -->.
+
+Choose by:
+- `video_type`;
+- `format` (aspect, duration);
+- `good_fit` and `not_for`.
+
+Show the person the preview video (`preview.en.video` or `preview.vi.video`) before installing when they have not picked one.
+
+## Install
+
+The entry's `install` object holds the exact commands. Pick one path.
+
+### A. Into a HyperFrames project (one scene, or several scenes in one video)
+
+1. **Get a project.**
+   - With no project yet, download `<library>/dl/starter.zip` and unzip it into a new folder. It has the registry set and an empty root composition whose comment says where scenes go.
+   - With an existing project, set `"registry": "<install.registry>"` in its `hyperframes.json`. Note the old value: the field holds one registry, so switch it back afterwards if the person also uses HeyGen's blocks.
+2. **Install the block.** Run `install.add` for each entry, for example `npx --yes hyperframes@0.10.46 add kinetic-title --no-clipboard`. It writes `compositions/<id>.html` and the files under `assets/`.
+3. **Mount it.** Paste each `install.mount_snippet` into the root composition.
+   - Set `data-start` to where the scene goes: the sum of the durations before it.
+   - Give each scene its own `data-track-index`.
+   - Set the root's `data-duration` to the total.
+   - Put the person's values in `data-variable-values`: copy, colours and `lang`.
+   - Keep each scene's `data-duration` equal to the entry's duration unless you also retime the block.
+
+### B. As a standalone video
+
+1. Download `install.zip`.
+2. Unzip it into its own new folder.
+3. Change the variable defaults in `index.html` (`data-composition-variables`) or pass `--variables` at render, and edit the `COPY` table for the remaining text.
+4. Preview and render with the commands in `install.zip_steps`.
+
+## Customise
+
+- **Variables first.** Each entry's `variables` lists id, type, default and meaning: language, accent colour and the main names or numbers. Render with `--strict-variables` so a misspelt or missing variable fails instead of being ignored.
+- **Other copy.** Every composition keeps the rest of its text in one `const COPY = { vi: {...}, en: {...} }` table in its script. Edit both languages there; keep the demo brand out of what you ship.
+- **Vietnamese text.** Keep it NFC.
+  - Vietnamese reads about twice as many words per second of hold as English, so do not shorten holds when switching to `vi`.
+  - Long Vietnamese product names may need the entry's `swaps` notes.
+- **Structural changes.** For timing or layout, read the entry's `beats` (what happens at each second) and `about.how_built` first, then edit the composition.
+- **Something new.** When the person wants a different scene "like this one", use the entry's remix prompt (`prompt.vi` or `prompt.en`) as the brief instead of editing the exact code.
+
+## Check before you deliver
+
+1. Run `npx --yes hyperframes@0.10.46 check --json` in the project and fix every error.
+2. Snapshot the poster frame (`demo.poster_at`) in each language you use and look at it.
+3. Check that no diacritic is clipped and no line overflows.
+
+## Licences
+
+Every entry states:
+- its `license`;
+- `asset_licenses` (code, fonts, images, audio);
+- for adapted entries, `upstream` and `attribution`.
+
+Keep `NOTICE.md` and font licence files when you ship the files. The "Nhịp" brand in the demos is fictional, so replace it.

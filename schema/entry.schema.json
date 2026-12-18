@@ -1,0 +1,600 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gmttuts.github.io/motion-cookbook/schema/entry.schema.json",
+  "title": "Motion Cookbook entry",
+  "description": "One entry of the library: entries/<id>/entry.json. Authored by hand. Machine results live in verification.json next to it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "status",
+    "title",
+    "summary",
+    "about",
+    "good_fit",
+    "not_for",
+    "you_bring",
+    "tags",
+    "video_type",
+    "engine",
+    "engine_reason",
+    "engine_version",
+    "libraries",
+    "format",
+    "languages",
+    "variables",
+    "beats",
+    "swaps",
+    "artifacts",
+    "demo",
+    "prompt",
+    "made_by",
+    "relationship",
+    "license",
+    "asset_licenses"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "description": "Permanent id: never renamed or reused. Same as the folder name; used in URLs, CLI and MCP arguments.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 48
+    },
+    "kind": {
+      "enum": [
+        "template",
+        "block",
+        "prompt",
+        "skill"
+      ]
+    },
+    "status": {
+      "description": "reference: look and learn only. recipe: steps that should work, not rendered here. tested: rendered and checked by this library.",
+      "enum": [
+        "reference",
+        "recipe",
+        "tested"
+      ]
+    },
+    "title": {
+      "$ref": "#/$defs/text"
+    },
+    "summary": {
+      "$ref": "#/$defs/text"
+    },
+    "about": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "what_you_see",
+        "what_to_change",
+        "how_built"
+      ],
+      "properties": {
+        "what_you_see": {
+          "$ref": "#/$defs/text"
+        },
+        "what_to_change": {
+          "$ref": "#/$defs/text"
+        },
+        "how_built": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "good_fit": {
+      "$ref": "#/$defs/textList"
+    },
+    "not_for": {
+      "$ref": "#/$defs/textList"
+    },
+    "you_bring": {
+      "$ref": "#/$defs/textList"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "uniqueItems": true
+    },
+    "video_type": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "title",
+          "logo",
+          "feature",
+          "stat",
+          "chart",
+          "price",
+          "steps",
+          "testimonial",
+          "lower-third",
+          "captions",
+          "end-card",
+          "transition",
+          "app-ui",
+          "background"
+        ]
+      }
+    },
+    "engine": {
+      "description": "Engine the exact artifact runs on. 'none' = plain HTML/Canvas + headless Chrome + ffmpeg.",
+      "enum": [
+        "hyperframes",
+        "remotion",
+        "fframes",
+        "none"
+      ]
+    },
+    "engine_reason": {
+      "$ref": "#/$defs/text"
+    },
+    "engine_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "studio_layer": {
+      "description": "Optional authoring layer on top of the engine, e.g. openmotion.",
+      "type": "string"
+    },
+    "libraries": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9@./-]+@[0-9][0-9A-Za-z.+-]*$"
+      },
+      "uniqueItems": true
+    },
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "fps",
+        "duration_s",
+        "aspect"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 16
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 16
+        },
+        "fps": {
+          "enum": [
+            24,
+            25,
+            30,
+            50,
+            60
+          ]
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 120
+        },
+        "aspect": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:5"
+          ]
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "vi",
+          "en"
+        ]
+      },
+      "minItems": 2,
+      "uniqueItems": true,
+      "description": "Both languages are required: every entry renders a vi and an en demo."
+    },
+    "variables": {
+      "description": "Must match the demo's data-composition-variables (checked by tools/validate.mjs). One of them is 'lang'.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/variable"
+      }
+    },
+    "beats": {
+      "description": "Beat by beat: what happens when. Placeholders the user fills are written as [like this].",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at",
+          "vi",
+          "en"
+        ],
+        "properties": {
+          "at": {
+            "type": "number",
+            "minimum": 0
+          },
+          "vi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "swaps": {
+      "$ref": "#/$defs/textList"
+    },
+    "artifacts": {
+      "description": "exact: source that reproduces the demo frame for frame. remix_prompt: a brief that makes something like it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exact",
+        "remix_prompt"
+      ],
+      "properties": {
+        "exact": {
+          "const": "demo/"
+        },
+        "remix_prompt": {
+          "const": "prompt.md"
+        }
+      }
+    },
+    "demo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "poster_at",
+        "baseline_at"
+      ],
+      "properties": {
+        "poster_at": {
+          "type": "number",
+          "minimum": 0
+        },
+        "baseline_at": {
+          "description": "Seconds compared against baseline/ on every build. Pick the held, readable moments of each beat.",
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "brand": {
+          "description": "Brand shown in the demo. Public demos use a fictional brand.",
+          "enum": [
+            "fictional",
+            "none"
+          ]
+        }
+      }
+    },
+    "prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "description": "original: written by this library. creator-as-posted: the creator's words, verbatim. reconstructed: rebuilt by this library from a result.",
+          "enum": [
+            "original",
+            "creator-as-posted",
+            "reconstructed"
+          ]
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "partial": {
+          "type": "boolean"
+        }
+      }
+    },
+    "made_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent",
+        "model"
+      ],
+      "properties": {
+        "agent": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "effort": {
+          "type": "string"
+        },
+        "iterations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "human_edits": {
+          "type": "boolean"
+        }
+      }
+    },
+    "relationship": {
+      "description": "original: written here. adapted: changed copy of an upstream work. vendored-unmodified: unchanged copy. linked: we only point to it.",
+      "enum": [
+        "original",
+        "adapted",
+        "vendored-unmodified",
+        "linked"
+      ]
+    },
+    "license": {
+      "$ref": "#/$defs/spdx"
+    },
+    "asset_licenses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "fonts",
+        "images",
+        "audio"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/spdxOrNone"
+        },
+        "fonts": {
+          "$ref": "#/$defs/spdxOrNone"
+        },
+        "images": {
+          "$ref": "#/$defs/spdxOrNone"
+        },
+        "audio": {
+          "$ref": "#/$defs/spdxOrNone"
+        },
+        "footage": {
+          "$ref": "#/$defs/spdxOrNone"
+        }
+      }
+    },
+    "upstream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repo",
+        "path",
+        "commit",
+        "license",
+        "url"
+      ],
+      "properties": {
+        "repo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "path": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "license": {
+          "$ref": "#/$defs/spdx"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "author": {
+          "type": "string"
+        }
+      }
+    },
+    "attribution": {
+      "type": "string"
+    },
+    "known_issues": {
+      "$ref": "#/$defs/textList"
+    },
+    "accepted_warnings": {
+      "description": "hyperframes check warning codes this entry keeps on purpose, each with a reason. Other warnings are reported as unreviewed.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "why"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "why": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "relationship": {
+            "enum": [
+              "adapted",
+              "vendored-unmodified",
+              "linked"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "upstream",
+          "attribution"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "relationship": {
+            "const": "linked"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "reference"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vi",
+        "en"
+      ],
+      "properties": {
+        "vi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "textList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vi",
+        "en"
+      ],
+      "properties": {
+        "vi": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "en": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "spdx": {
+      "enum": [
+        "Apache-2.0",
+        "MIT",
+        "CC0-1.0",
+        "CC-BY-4.0",
+        "OFL-1.1",
+        "BSD-3-Clause",
+        "ISC"
+      ]
+    },
+    "spdxOrNone": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/spdx"
+        },
+        {
+          "const": "none"
+        }
+      ]
+    },
+    "variable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "default",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "number",
+            "color",
+            "boolean",
+            "enum"
+          ]
+        },
+        "default": {},
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "enum"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "options"
+        ]
+      }
+    }
+  }
+}
