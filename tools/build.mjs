@@ -13,6 +13,7 @@ import * as remotion from "./remotion.mjs";
 import * as fframes from "./fframes.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const REVIEWS = existsSync(join(ROOT, "reviews.json")) ? JSON.parse(readFileSync(join(ROOT, "reviews.json"), "utf8")) : {};
 const args = process.argv.slice(2);
 const UPDATE_BASELINE = args.includes("--update-baseline");
 const SKIP_RENDER = args.includes("--skip-render");
@@ -219,7 +220,7 @@ function buildEntry(id) {
         ? { probes_not_applicable: Object.fromEntries([["clip_probe", report.clip_probe], ["mount_probe", report.mount_probe]].filter(([, p]) => p?.applicable === false).map(([k, p]) => [k, p.reason])) }
         : {}),
       vietnamese: report.check?.ok && report.clip_probe?.ok ? "auto-pass" : report.check?.ok && report.clip_probe?.applicable === false ? "auto-pass-fonts-only" : "fail",
-      human_review: false,
+      human_review: Boolean(REVIEWS[id]), // reviews.json: entries whose copy a person has reviewed
       problems: report.problems,
     };
     writeFileSync(join(dir, "verification.json"), JSON.stringify(verification, null, 2) + "\n");

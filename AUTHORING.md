@@ -96,6 +96,7 @@ Other lessons from the first 12 entries:
   - The HyperFrames registry is Apache-2.0. Pin it at commit `c2c28794160d0334d085ead940a123a3c7a7db35`, raw files at `https://raw.githubusercontent.com/heygen-com/hyperframes/<commit>/registry/<blocks|components>/<name>/...`.
 - `accepted_warnings`: `hyperframes check` warning codes you keep on purpose, each with a `why`. Anything else shows as unreviewed.
 - `made_by`: the agent and model that wrote it.
+- Copy review: `node tools/review-doc.mjs <out.md>` writes every reader-facing sentence, Vietnamese beside English, for a person to review. Reviewed entries go in `reviews.json` (`{ "<id>": { "date": "YYYY-MM-DD" } }`); the site then stops showing "copy not yet reviewed". Remove an entry from it when its copy changes substantially.
 
 ## Rules for prompt.md
 

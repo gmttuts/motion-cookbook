@@ -27,6 +27,6 @@
     "mount_probe": "an fframes entry ships as a standalone Rust crate, not as a block or component mounted in someone else's project."
   },
   "vietnamese": "auto-pass-fonts-only",
-  "human_review": false,
+  "human_review": true,
   "problems": []
 }

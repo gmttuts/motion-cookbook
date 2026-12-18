@@ -11,11 +11,11 @@
   "render": {
     "vi": {
       "ok": true,
-      "seconds": 2.78
+      "seconds": 3.33
     },
     "en": {
       "ok": true,
-      "seconds": 2.81
+      "seconds": 2.92
     }
   },
   "baseline_min_ssim": 1,
@@ -23,6 +23,6 @@
   "mount_probe_strong_pixels": 0,
   "check_tool": "tsc --strict",
   "vietnamese": "auto-pass",
-  "human_review": false,
+  "human_review": true,
   "problems": []
 }

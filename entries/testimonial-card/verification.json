@@ -23,6 +23,6 @@
   "mount_probe_strong_pixels": 0,
   "check_tool": "hyperframes check",
   "vietnamese": "auto-pass",
-  "human_review": false,
+  "human_review": true,
   "problems": []
 }
