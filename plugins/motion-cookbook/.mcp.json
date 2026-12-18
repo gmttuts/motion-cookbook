@@ -6,7 +6,7 @@
         "${CLAUDE_PLUGIN_ROOT}/mcp/server.mjs"
       ],
       "env": {
-        "MOTION_COOKBOOK_URL": "https://gmttuts.github.io/motion-cookbook"
+        "MOTION_COOKBOOK_URL": "https://gmtcity.com/motion-cookbook"
       }
     }
   }

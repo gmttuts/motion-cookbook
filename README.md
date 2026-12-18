@@ -2,7 +2,7 @@
 
 Thư viện motion song ngữ cho video sản phẩm · A bilingual motion library for product videos.
 
-**Site:** https://gmttuts.github.io/motion-cookbook/ · **Cho agent · For agents:** https://gmttuts.github.io/motion-cookbook/llms.txt
+**Site:** https://gmtcity.com/motion-cookbook/ · **Cho agent · For agents:** https://gmtcity.com/motion-cookbook/llms.txt
 
 Mẫu motion graphics cho video giới thiệu sản phẩm. Mỗi mục có demo tiếng Việt và tiếng Anh được render thật, mã nguồn tái tạo đúng từng khung hình, và một prompt để agent làm bản tương tự.
 
@@ -37,7 +37,7 @@ Một mục · one entry: `node tools/build.mjs kinetic-title`. Cập nhật bas
 
 ## Dùng thư viện · Use the library
 
-`<site>`: https://gmttuts.github.io/motion-cookbook
+`<site>`: https://gmtcity.com/motion-cookbook
 
 - **Một mục vào dự án HyperFrames · One entry into a HyperFrames project:** đặt · set `"registry": "<site>/r"` trong · in `hyperframes.json`, rồi · then `npx --yes hyperframes@0.10.46 add <id> --no-clipboard`, rồi dán đoạn gắn block của mục · then paste the entry's mount snippet.
 - **Chưa có dự án, hoặc ghép nhiều cảnh · No project yet, or several scenes:** `<site>/dl/starter.zip`.
