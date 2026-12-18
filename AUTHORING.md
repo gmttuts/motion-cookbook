@@ -1,6 +1,6 @@
 # Authoring an entry
 
-Every entry is one folder, `entries/<id>/`. The two reference entries are `kinetic-title` (original) and `lower-third-mask` (adapted from an Apache-2.0 source). Copy the closer one and change it.
+Every entry is one folder, `entries/<id>/`. The two reference entries are `kinetic-title` (original) and `lower-third-mask` (adapted from an Apache-2.0 source). Copy the closer one and change it. For a Remotion entry, copy `kinetic-title-remotion` and read [Remotion entries](#remotion-entries).
 
 ```
 entries/<id>/
@@ -108,6 +108,22 @@ Two sections, `## Tiếng Việt` and `## English`, each with these parts:
 - **Don't**
 
 The prompt makes something *like* the demo. `demo/` is the exact version.
+
+## Remotion entries
+
+A Remotion entry has `"engine": "remotion"` and a `demo/` that holds **one `.tsx` file with one exported component**. That file is the exact demo, the Remotion Element the site publishes (`npx remotion elements use <entry page>`), and the component of the downloadable project. So it follows the Element rules:
+
+- Imports only from `remotion`, `react` and `@remotion/*` packages. No relative imports, no other npm packages yet.
+- Every variable in `entry.json` is a prop with a default in the signature, and nothing else has one: `export const KineticTitle = ({ lang = "vi", product = "Nhịp", accent = "#ff8a3d" }: Props) => ...`. Validate compares the two.
+- Every value comes from `useCurrentFrame()`: no CSS transitions or animations, no `Math.random()` or clocks.
+- Fonts from `@remotion/google-fonts/<Font>` with `subsets: ["latin", "vietnamese"]`. Without `"vietnamese"`, accented letters fall back to another font with no warning.
+- Remaining text in a `COPY = { vi, en }` table, NFC, grapheme splitting with `Intl.Segmenter`, masks with 0.32em above and 0.18em below: the same rules as HyperFrames.
+- Exits count back from `useVideoConfig().durationInFrames`, so a longer `<Sequence>` holds the scene longer.
+- A port of an existing brief sets `"same_brief_as": "<hyperframes id>"`; the site then shows both side by side. Port GSAP eases as small functions (`powerN.out = 1 - (1 - t) ** (N + 1)`); a faithful port scores SSIM ≥ 0.99 against the HyperFrames poster.
+
+The build uses the pinned harness in `engines/remotion` (`npm ci --prefix engines/remotion` once). Instead of `hyperframes check` it runs `tsc --strict`; the clip probe renders the poster frame with clips off; the mount probe renders the Element's source from the payload inside a `<Sequence>` on a grey host composition, with lang "en" and every colour changed, and compares it with the standalone render.
+
+Remotion has its own licence (free for individuals, organisations of up to 3 people and non-profits; companies of 4 or more need a Company License). The site says so on every Remotion entry.
 
 ## The loop
 

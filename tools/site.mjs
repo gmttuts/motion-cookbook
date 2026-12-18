@@ -6,8 +6,10 @@
 //   e/<id>/index.html, en/e/<id>/index.html   entry pages
 //   media/<id>/...                            videos, posters, contact sheets
 //   src/<id>/...                              the exact demo files, browsable
-//   dl/<id>.zip                               the demo as a runnable HyperFrames project
+//   dl/<id>.zip                               the demo as a runnable HyperFrames or Remotion project
 //   r/registry.json, r/blocks/<id>/...        HyperFrames registry: `hyperframes add <id>`
+//   r/elements/<id>.json                      Remotion Element payloads (also embedded in the entry pages)
+//   compare/, en/compare/                     the same brief on two engines, side by side
 //   api/catalog.json, api/entries/<id>.json   public JSON
 //   install/<id>.md, llms.txt, llms-full.txt, sitemap.xml, robots.txt
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, cpSync, readdirSync, statSync } from "node:fs";
@@ -16,6 +18,7 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { listEntries } from "./validate.mjs";
 import { blockHtml, assetFiles, declaredVariables, mountSnippet } from "./blockify.mjs";
+import * as remotion from "./remotion.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -93,6 +96,16 @@ const T = {
     agentsTitle: "Cho agent", agentsBody: "Mọi mục có JSON công khai, install.md, registry HyperFrames và MCP chỉ đọc.",
     copyNote: "Chữ còn lại nằm trong bảng COPY = { vi, en } ở script của composition: sửa cả hai ngôn ngữ ở đó. Render với --strict-variables để biến sai tên báo lỗi thay vì bị bỏ qua.",
     sample: "Thương hiệu \"Nhịp\" trong demo là hư cấu; số liệu và trích dẫn là nội dung mẫu.",
+    useTitle: "Cài vào dự án Remotion có sẵn (Element)", useNote: "Chép component vào dự án, cài gói còn thiếu và chèn vào composition ở khung 0. Cần Remotion 4.0.542 trở lên; thêm --dry-run để xem trước file sẽ ghi.",
+    propsNote: "Rồi đổi props ngay trên component (hoặc trong bảng props của Studio):",
+    rzipNote: "Giải nén, cài gói, mở Studio và render:",
+    rcopyNote: "Biến là props của component. Chữ còn lại nằm trong bảng COPY = { vi, en } đầu file .tsx: sửa cả hai ngôn ngữ ở đó. Kéo dài Sequence để giữ cảnh lâu hơn.",
+    rchecks: { check: "tsc --strict", mount: "Mount probe (Element trong Sequence)" },
+    licTitle: "Giấy phép Remotion",
+    licBody: "Mã của mục này là Apache-2.0, nhưng chạy nó cần Remotion: phần mềm có giấy phép riêng (công khai mã nguồn, không phải mã nguồn mở). Miễn phí cho cá nhân, tổ chức tối đa 3 người và tổ chức phi lợi nhuận; công ty từ 4 người trở lên cần Company License. Người cài và render chịu trách nhiệm tuân theo giấy phép đó.",
+    compare: "So sánh engine", compareLead: "Cùng một brief (chữ, bố cục, nhịp) dựng trên hai engine. Video render từ mã trong thư viện, kiểm tra cùng một bộ phép thử.",
+    sameBrief: "Cùng brief trên engine khác", similarity: "Độ giống khung poster (SSIM)", renderTime: "Render (vi)", fileSize: "MP4 (vi)", codeSize: "Mã nguồn", installVia: "Cài bằng", open: "Mở mục",
+    lines: "dòng", engineCount: "engine",
   },
   en: {
     search: "Search names, descriptions, tags…", all: "All", engine: "Engine", type: "Video type", aspect: "Aspect", duration: "Duration",
@@ -113,6 +126,16 @@ const T = {
     agentsTitle: "For agents", agentsBody: "Every entry has public JSON, an install.md, a HyperFrames registry item and a read-only MCP.",
     copyNote: "Other text lives in the COPY = { vi, en } table in the composition's script: edit both languages there. Render with --strict-variables so a misspelt variable fails instead of being ignored.",
     sample: "The \"Nhịp\" brand in the demos is fictional; figures and quotes are sample content.",
+    useTitle: "Install into an existing Remotion project (Element)", useNote: "Copies the component into the project, installs missing packages and inserts it in the composition at frame 0. Needs Remotion 4.0.542 or later; add --dry-run to preview the files it writes.",
+    propsNote: "Then change the props on the component (or in Studio's props panel):",
+    rzipNote: "Unzip, install, open Studio and render:",
+    rcopyNote: "Variables are the component's props. Other text lives in the COPY = { vi, en } table at the top of the .tsx file: edit both languages there. Stretch the Sequence to hold the scene longer.",
+    rchecks: { check: "tsc --strict", mount: "Mount probe (Element in a Sequence)" },
+    licTitle: "Remotion licence",
+    licBody: "This entry's code is Apache-2.0, but running it needs Remotion, which has its own licence (source-available, not open source). It is free for individuals, organisations of up to 3 people and non-profits; companies of 4 or more need a Company License. Whoever installs and renders it is responsible for meeting that licence.",
+    compare: "Engine comparison", compareLead: "The same brief (copy, layout, timing) built on two engines. Videos are rendered from the code in this library and pass the same checks.",
+    sameBrief: "Same brief on another engine", similarity: "Poster frame similarity (SSIM)", renderTime: "Render (vi)", fileSize: "MP4 (vi)", codeSize: "Source", installVia: "Install with",
+    open: "Open entry", lines: "lines", engineCount: "engines",
   },
 };
 // Search ignores case and Vietnamese marks ("so" finds "số"); the page script folds the query the same way.
@@ -139,6 +162,7 @@ function walk(dir, base = dir) {
 const entries = [];
 for (const id of listEntries()) {
   const dir = join(ROOT, "entries", id);
+  if (!existsSync(join(dir, "entry.json"))) { console.warn(`skip ${id}: no entry.json`); continue; }
   const e = read(join(dir, "entry.json"));
   const v = existsSync(join(dir, "verification.json")) ? read(join(dir, "verification.json")) : null;
   const rendered = LANGS.every((l) => existsSync(join(DIST, id, `${id}-${l}.mp4`)));
@@ -149,6 +173,25 @@ entries.sort((a, b) => a.e.id.localeCompare(b.e.id));
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
+
+const REMOTION_LICENSE_URL = "https://www.remotion.dev/docs/license";
+function remotionReadme(e, file) {
+  return `# ${e.title.en}
+
+${e.summary.en}
+
+    npm install
+    npx remotion studio                                   # preview, edit props
+    npx remotion render ${e.id} out/${e.id}.mp4           # Vietnamese (default props)
+    npx remotion render ${e.id} out/${e.id}-en.mp4 --props='{"lang":"en"}'
+
+The component is src/${file}: its props are the variables, other text is in its COPY table.
+To use it in another Remotion project instead: npx remotion elements use ${abs(pageUrl("en", e.id))} --composition <YourComposition>
+
+Licence: this code is ${e.license}. Remotion itself has its own licence (free for individuals, organisations of up to 3 people and non-profits; companies of 4 or more need a Company License): ${REMOTION_LICENSE_URL}
+Page: ${abs(pageUrl("en", e.id))}
+`;
+}
 
 // ---------- per-entry artifacts ----------
 const iso = (s) => `PT${Math.round(s * 10) / 10}S`;
@@ -168,13 +211,24 @@ for (const x of entries) {
   // zip: the demo as a runnable project, plus licence notes
   const stage = join(DIST, ".zip", id);
   rmSync(stage, { recursive: true, force: true });
-  cpSync(demo, stage, { recursive: true, filter: (p) => !/[/\\](\.hyperframes|renders|node_modules)$/.test(p) });
+  if (e.engine === "remotion") {
+    for (const [rel, text] of Object.entries(remotion.projectFiles(e, demo))) { mkdirSync(dirname(join(stage, rel)), { recursive: true }); writeFileSync(join(stage, rel), text); }
+    writeFileSync(join(stage, "README.md"), remotionReadme(e, remotion.readComponent(demo).file));
+  } else cpSync(demo, stage, { recursive: true, filter: (p) => !/[/\\](\.hyperframes|renders|node_modules)$/.test(p) });
   for (const f of ["prompt.md", "NOTICE.md"]) if (existsSync(join(x.dir, f))) cpSync(join(x.dir, f), join(stage, f));
   if (existsSync(join(x.dir, "upstream"))) cpSync(join(x.dir, "upstream"), join(stage, "upstream"), { recursive: true });
   mkdirSync(join(OUT, "dl"), { recursive: true });
   const z = spawnSync("zip", ["-qrX", join(OUT, "dl", `${id}.zip`), "."], { cwd: stage });
   if (z.status !== 0) throw new Error(`zip ${id}: ${z.stderr}`);
   rmSync(join(DIST, ".zip"), { recursive: true, force: true });
+  if (e.engine === "remotion") {
+    // Remotion Element: the payload is embedded in the entry pages and served as JSON for `elements use`.
+    x.element = remotion.elementPayload(e, demo);
+    write(`r/elements/${id}.json`, JSON.stringify(x.element.payload) + "\n");
+    x.sourceLines = readFileSync(join(demo, x.element.file), "utf8").split("\n").length;
+    continue;
+  }
+  x.sourceLines = readFileSync(join(demo, "index.html"), "utf8").split("\n").length;
   // registry block
   const rdir = join(OUT, "r", "blocks", id);
   mkdirSync(rdir, { recursive: true });
@@ -219,13 +273,29 @@ write("r/registry.json", JSON.stringify({
   $schema: "https://hyperframes.heygen.com/schema/registry.json",
   name: "motion-cookbook",
   homepage: abs("/"),
-  items: entries.map((x) => ({ name: x.e.id, type: "hyperframes:block" })),
+  items: entries.filter((x) => x.e.engine === "hyperframes").map((x) => ({ name: x.e.id, type: "hyperframes:block" })),
 }, null, 2) + "\n");
 
 // ---------- public JSON ----------
 function install(x) {
   const id = x.e.id;
   const defaults = Object.fromEntries(x.e.variables.map((v) => [v.id, v.default]));
+  if (x.e.engine === "remotion") {
+    const page = abs(pageUrl("en", id));
+    const attrs = Object.entries({ ...defaults, lang: "en" }).map(([k, val]) => `${k}=${typeof val === "string" ? JSON.stringify(val) : `{${JSON.stringify(val)}}`}`).join(" ");
+    return {
+      element_page: page,
+      element_json: abs(`/r/elements/${id}.json`),
+      use: `npx remotion elements use ${page} --composition <YourComposition> --yes`,
+      dry_run: `npx remotion elements use ${page} --composition <YourComposition> --dry-run`,
+      component: x.element.component,
+      jsx: `<${x.element.component} ${attrs} />`,
+      zip: abs(`/dl/${id}.zip`),
+      zip_steps: [`curl -fLO ${abs(`/dl/${id}.zip`)}`, `unzip ${id}.zip -d ${id}`, `cd ${id}`, "npm install", "npx remotion studio", `npx remotion render ${id} out/${id}-en.mp4 --props='{"lang":"en"}'`],
+      engine_license: { name: "Remotion License", url: REMOTION_LICENSE_URL, note: "Free for individuals, organisations of up to 3 people and non-profits; companies of 4 or more need a Company License." },
+      files: x.demoFiles.map((f) => ({ path: `demo/${f}`, url: abs(`/src/${id}/demo/${f}`) })),
+    };
+  }
   return {
     registry: abs("/r"),
     hyperframes_json: { registry: abs("/r") },
@@ -244,6 +314,7 @@ function apiEntry(x) {
     kind: e.kind, status: e.status, title: e.title, summary: e.summary, about: e.about,
     good_fit: e.good_fit, not_for: e.not_for, you_bring: e.you_bring, tags: e.tags, video_type: e.video_type,
     engine: e.engine, engine_version: e.engine_version, engine_reason: e.engine_reason, libraries: e.libraries,
+    same_brief: sameBrief(e.id),
     format: e.format, languages: e.languages, variables: e.variables, beats: e.beats, swaps: e.swaps,
     preview: Object.fromEntries(LANGS.map((l) => [l, { video: abs(`/media/${e.id}/${e.id}-${l}.mp4`), poster: abs(`/media/${e.id}/poster-${l}.jpg`), contact_sheet: abs(`/media/${e.id}/contact-${l}.jpg`) }])),
     prompt: { kind: e.prompt.kind, vi: x.prompt.vi, en: x.prompt.en, url: abs(`/src/${e.id}/prompt.md`) },
@@ -253,17 +324,26 @@ function apiEntry(x) {
     verification: v,
   };
 }
+/** Ids of entries that render the same brief on another engine (same_brief_as, either direction). */
+function sameBrief(id) {
+  const me = entries.find((x) => x.e.id === id)?.e;
+  const root = me?.same_brief_as ?? id;
+  return entries.filter((x) => x.e.id !== id && (x.e.id === root || x.e.same_brief_as === root)).map((x) => x.e.id);
+}
 const api = entries.map(apiEntry);
 for (const a of api) write(`api/entries/${a.id}.json`, JSON.stringify(a, null, 2) + "\n");
+const byId = Object.fromEntries(entries.map((x) => [x.e.id, x]));
+const compareUrl = (lang) => (lang === "vi" ? "/compare/" : "/en/compare/");
+/** Groups of entries with the same brief, the HyperFrames original first. */
+const pairs = api.filter((a) => a.same_brief.length && !byId[a.id].e.same_brief_as).map((a) => [a.id, ...a.same_brief]);
 write("api/catalog.json", JSON.stringify({
   name: "motion-cookbook", url: abs("/"), generated_at: new Date().toISOString(), count: api.length,
-  endpoints: { entry: abs("/api/entries/{id}.json"), registry: abs("/r/registry.json"), install: abs("/install/{id}.md"), llms: abs("/llms.txt") },
-  items: api.map((a) => ({ id: a.id, url: a.url, kind: a.kind, title: a.title, summary: a.summary, video_type: a.video_type, tags: a.tags, engine: a.engine, engine_version: a.engine_version, format: a.format, languages: a.languages, license: a.license, relationship: a.relationship, poster: a.preview.en.poster, entry_json: abs(`/api/entries/${a.id}.json`), install_md: abs(`/install/${a.id}.md`), checked_at: a.verification?.checked_at, status: a.verification?.status })),
+  endpoints: { entry: abs("/api/entries/{id}.json"), registry: abs("/r/registry.json"), remotion_element: abs("/r/elements/{id}.json"), install: abs("/install/{id}.md"), llms: abs("/llms.txt") },
+  items: api.map((a) => ({ id: a.id, url: a.url, kind: a.kind, title: a.title, summary: a.summary, video_type: a.video_type, tags: a.tags, engine: a.engine, engine_version: a.engine_version, same_brief: a.same_brief, format: a.format, languages: a.languages, license: a.license, relationship: a.relationship, poster: a.preview.en.poster, entry_json: abs(`/api/entries/${a.id}.json`), install_md: abs(`/install/${a.id}.md`), checked_at: a.verification?.checked_at, status: a.verification?.status })),
 }, null, 2) + "\n");
 
 // ---------- install.md + llms ----------
 function installMd(a) {
-  const vars = a.variables.map((v) => `| \`${v.id}\` | ${v.type}${v.options ? ` (${v.options.join(", ")})` : ""} | \`${JSON.stringify(v.default)}\` | ${v.label.en} |`).join("\n");
   return `# ${a.title.en} (\`${a.id}\`)
 
 ${a.summary.en}
@@ -274,8 +354,59 @@ ${a.summary.en}
 - Languages: ${a.languages.join(", ")} (switch with the \`lang\` variable)
 - Licence: ${a.license}${a.relationship !== "original" ? ` · ${a.relationship} from ${a.upstream?.url ?? ""}` : ""}
 - Preview: ${a.preview.en.video}
-- Verified ${a.verification?.checked_at}: check ${a.verification?.check?.ok ? "ok" : "failed"} (vi + en), render vi/en ok, clip probe ${a.verification?.clip_probe_strong_pixels} px, mount probe ${a.verification?.mount_probe_strong_pixels} px
+- Verified ${a.verification?.checked_at}: ${a.verification?.check_tool ?? "hyperframes check"} ${a.verification?.check?.ok ? "ok" : "failed"}, render vi/en ok, clip probe ${a.verification?.clip_probe_strong_pixels} px, mount probe ${a.verification?.mount_probe_strong_pixels} px${a.same_brief.length ? `\n- Same brief on another engine: ${a.same_brief.map((o) => abs(`/install/${o}.md`)).join(", ")}` : ""}
+${a.engine === "remotion" ? remotionInstallMd(a) : hyperframesInstallMd(a)}
+## Beats
 
+${a.beats.map((b) => `- ${b.at} s: ${b.en}`).join("\n")}
+
+## Remix prompt (makes something like it; the files above are the exact version)
+
+${a.prompt.en}
+
+## Files
+
+${a.install.files.map((f) => `- ${f.url}`).join("\n")}
+`;
+}
+function remotionInstallMd(a) {
+  const vars = a.variables.map((v) => `| \`${v.id}\` | ${v.type}${v.options ? ` (${v.options.join(", ")})` : ""} | \`${JSON.stringify(v.default)}\` | ${v.label.en} |`).join("\n");
+  return `
+Licence note: the code is ${a.license}, but it runs on Remotion, which has its own licence: free for individuals, organisations of up to 3 people and non-profits; companies of 4 or more need a Company License (${a.install.engine_license.url}).
+
+## Option A: add it to a Remotion project as an Element
+
+Needs Remotion 4.0.542 or later. Preview first, then install:
+
+\`\`\`bash
+${a.install.dry_run}
+${a.install.use}
+\`\`\`
+
+It writes \`${a.id}.element.tsx\` next to the composition's component, installs missing packages (${a.libraries.join(", ") || "none"}) and inserts the Element at frame 0 in a \`<Sequence>\`. The payload is embedded in ${a.install.element_page} and also served at ${a.install.element_json}. Then set the props:
+
+\`\`\`tsx
+${a.install.jsx}
+\`\`\`
+
+## Option B: download the standalone project
+
+\`\`\`bash
+${a.install.zip_steps.join("\n")}
+\`\`\`
+
+## Props
+
+| Prop | Type | Default | Meaning |
+|---|---|---|---|
+${vars}
+
+Other text lives in the \`const COPY = { vi: {...}, en: {...} }\` table at the top of the component file: edit both languages there. The exit is timed from the end of the Sequence, so a longer Sequence holds the scene longer.
+`;
+}
+function hyperframesInstallMd(a) {
+  const vars = a.variables.map((v) => `| \`${v.id}\` | ${v.type}${v.options ? ` (${v.options.join(", ")})` : ""} | \`${JSON.stringify(v.default)}\` | ${v.label.en} |`).join("\n");
+  return `
 ## Option A: add it to a HyperFrames project
 
 No project yet, or putting several entries in one video: start from ${abs("/dl/starter.zip")}. It has the registry set and an empty root composition that explains where scenes go.
@@ -301,37 +432,26 @@ ${a.install.zip_steps.join("\n")}
 ${vars}
 
 Other text lives in the \`const COPY = { vi: {...}, en: {...} }\` table in the composition's script: edit both languages there. Render with \`--strict-variables\` so an unknown variable fails instead of being ignored.
-
-## Beats
-
-${a.beats.map((b) => `- ${b.at} s: ${b.en}`).join("\n")}
-
-## Remix prompt (makes something like it; the files above are the exact version)
-
-${a.prompt.en}
-
-## Files
-
-${a.install.files.map((f) => `- ${f.url}`).join("\n")}
 `;
 }
 for (const a of api) write(`install/${a.id}.md`, installMd(a));
 
 write("llms.txt", `# ${config.name.en}
 
-> ${config.tagline.en} Every entry renders in Vietnamese and English from one HyperFrames composition, and is checked on every build (layout in both languages, baseline frames, cut-diacritic probe, mounted-block probe).
+> ${config.tagline.en} Every entry renders in Vietnamese and English from one composition (HyperFrames, or Remotion for entries marked so), and is checked on every build (layout or strict types, baseline frames, cut-diacritic probe, mounted-block probe). Some briefs exist on both engines: see "same_brief" in the JSON and ${abs("/en/compare/")}.
 
 How to use it as an agent:
 - List entries: ${abs("/api/catalog.json")}
 - One entry, with install steps, variables, beats and the remix prompt: ${abs("/api/entries/{id}.json")} or ${abs("/install/{id}.md")}
 - Install into a HyperFrames project: set \`"registry": "${abs("/r")}"\` in hyperframes.json, then \`npx --yes ${HF} add <id> --no-clipboard\`
 - No project yet, or several scenes in one video: start from ${abs("/dl/starter.zip")} (registry preset, root composition with instructions), add each entry, and paste its mount snippet with its own data-start
-- One entry as a standalone video: ${abs("/dl/{id}.zip")}
+- Remotion entries (engine "remotion"): \`npx remotion elements use ${abs("/en/e/{id}/")} --composition <YourComposition>\` installs the component as a Remotion Element (Remotion ≥ 4.0.542). Remotion has its own licence: companies of 4 or more people need a Company License (${REMOTION_LICENSE_URL}).
+- One entry as a standalone video: ${abs("/dl/{id}.zip")} (HyperFrames project, or a Remotion project: npm install, then npx remotion render)
 - Everything in one file: ${abs("/llms-full.txt")}
 
 ## Entries
 
-${api.map((a) => `- [${a.title.en}](${abs(`/install/${a.id}.md`)}): ${a.summary.en} (${a.video_type.join(", ")}; ${a.format.width}×${a.format.height}, ${a.format.duration_s} s; ${a.license})`).join("\n")}
+${api.map((a) => `- [${a.title.en}](${abs(`/install/${a.id}.md`)}): ${a.summary.en} (${a.engine}; ${a.video_type.join(", ")}; ${a.format.width}×${a.format.height}, ${a.format.duration_s} s; ${a.license})`).join("\n")}
 
 ## Optional
 
@@ -345,6 +465,7 @@ write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${abs("/sitemap.xml")}\n`
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${LANGS.map((l) => `  <url><loc>${abs(pageUrl(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(pageUrl(o))}"/>`).join("")}</url>`).join("\n")}
+${pairs.length ? LANGS.map((l) => `  <url><loc>${abs(compareUrl(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(compareUrl(o))}"/>`).join("")}</url>`).join("\n") : ""}
 ${api.flatMap((a) => LANGS.map((l) => `  <url><loc>${abs(pageUrl(l, a.id))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(pageUrl(o, a.id))}"/>`).join("")}
     <video:video><video:thumbnail_loc>${a.preview[l].poster}</video:thumbnail_loc><video:title>${esc(a.title[l])}</video:title><video:description>${esc(a.summary[l])}</video:description><video:content_loc>${a.preview[l].video}</video:content_loc><video:duration>${Math.round(a.format.duration_s)}</video:duration></video:video>
   </url>`)).join("\n")}
@@ -413,8 +534,14 @@ dl.kv{display:grid;grid-template-columns:200px 1fr;gap:8px 14px;margin:0}dl.kv d
 .btn{display:inline-block;background:var(--accent);color:#111;font-weight:700;border-radius:10px;padding:8px 14px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .brand{white-space:nowrap}
+.chip.eng{color:var(--soft)}.chip.pair{color:var(--accent);border-color:rgba(255,138,61,.35)}
+.lic{border-color:rgba(255,138,61,.45)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair figure{margin:0;background:#000;border-radius:12px;overflow:hidden;position:relative}.pair video{width:100%;display:block}
+.pair figcaption{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;letter-spacing:.06em;background:rgba(0,0,0,.65);padding:2px 7px;border-radius:5px}
+.pair.tall{grid-template-columns:repeat(2,minmax(0,330px));justify-content:center}
+.cmp{margin:26px 0 40px}.cmp h2{font-size:22px;margin:0 0 10px}.cmp table{margin-top:10px}
 @media (max-width:600px){.navlink.machine{display:none}}
-@media (max-width:900px){.toolbar{grid-template-columns:1fr 1fr}.cols,.about,.art{grid-template-columns:1fr}.demos{grid-template-columns:1fr}.files{columns:1}dl.kv{grid-template-columns:1fr}.hero h1{font-size:30px}}
+@media (max-width:900px){.toolbar{grid-template-columns:1fr 1fr}.cols,.about,.art,.pair{grid-template-columns:1fr}.demos{grid-template-columns:1fr}.files{columns:1}dl.kv{grid-template-columns:1fr}.hero h1{font-size:30px}}
 `;
 write("assets/site.css", CSS);
 write("assets/site.js", `
@@ -457,7 +584,7 @@ const faces = ["400", "600", "800"].flatMap((w) => [
   `@font-face{font-family:"Be Vietnam Pro";font-weight:${w};font-display:swap;src:url(${href(`/assets/fonts/be-vietnam-pro-vietnamese-${w}-normal.woff2`)}) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}`,
 ]).join("");
 
-function layout(lang, { title, description, path, alt, body, jsonld, image }) {
+function layout(lang, { title, description, path, alt, body, jsonld, image, head = "" }) {
   const t = T[lang];
   return `<!doctype html>
 <html lang="${lang}">
@@ -474,11 +601,13 @@ ${fontFace}
 <style>${faces}</style>
 <link rel="stylesheet" href="${href("/assets/site.css")}">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
+${head}
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="${href(pageUrl(lang))}"><i></i>${esc(config.name[lang])}</a>
   <span class="spacer"></span>
+  ${pairs.length ? `<a class="navlink" href="${href(compareUrl(lang))}">${t.compare}</a>` : ""}
   <a class="navlink machine" href="${href("/llms.txt")}">llms.txt</a>
   <a class="navlink machine" href="${href("/api/catalog.json")}">JSON</a>
   <a class="navlink" href="${href(alt[lang === "vi" ? "en" : "vi"])}" hreflang="${lang === "vi" ? "en" : "vi"}">${t.other}</a>
@@ -507,7 +636,7 @@ function gallery(lang) {
   <div class="body">
     <h2>${esc(a.title[lang])}</h2>
     <p>${esc(a.summary[lang])}</p>
-    <div class="chips"><span class="chip ok">✓ ${a.engine} ${a.engine_version}</span>${a.video_type.map((v) => `<span class="chip">${v}</span>`).join("")}<span class="chip">${a.format.aspect} · ${a.format.duration_s} s</span><span class="chip">${a.license}</span>${tall ? "" : ""}</div>
+    <div class="chips"><span class="chip ok">✓ ${a.engine} ${a.engine_version}</span>${a.same_brief.length ? `<span class="chip pair">⇄ ${a.same_brief.length + 1} ${t.engineCount}</span>` : ""}${a.video_type.map((v) => `<span class="chip">${v}</span>`).join("")}<span class="chip">${a.format.aspect} · ${a.format.duration_s} s</span><span class="chip">${a.license}</span></div>
   </div>
 </a>`;
   }).join("\n");
@@ -543,11 +672,12 @@ function entryPage(lang, a) {
     ...(a.upstream ? [[t.upstream, `<a href="${esc(a.upstream.url)}">${esc(a.upstream.repo)}/${esc(a.upstream.path)}</a> @ <code>${a.upstream.commit.slice(0, 10)}</code> (${a.upstream.license}) · <a href="${href(`/src/${id}/NOTICE.md`)}">NOTICE.md</a>`]] : []),
     [t.madeBy, `${esc(a.made_by.agent)} · ${esc(a.made_by.model)}${a.made_by.effort ? ` · effort ${esc(a.made_by.effort)}` : ""}${a.made_by.iterations ? ` · ${a.made_by.iterations} ${lang === "vi" ? "vòng" : "iterations"}` : ""} · ${t.prompt[a.prompt.kind]}`],
   ];
+  const isR = a.engine === "remotion";
   const checks = [
-    [t.checks.check, v.check?.ok ? "✓" : "✗", (v.check?.warning_codes ?? []).join(", ")],
+    [isR ? t.rchecks.check : t.checks.check, v.check?.ok ? "✓" : "✗", (v.check?.warning_codes ?? []).join(", ")],
     [t.checks.baseline, v.baseline_min_ssim ?? "—", ""],
     [t.checks.clip, `${v.clip_probe_strong_pixels ?? "—"} px`, ""],
-    [t.checks.mount, `${v.mount_probe_strong_pixels ?? "—"} px`, ""],
+    [isR ? t.rchecks.mount : t.checks.mount, `${v.mount_probe_strong_pixels ?? "—"} px`, ""],
     [t.checks.render, `vi ${v.render?.vi?.seconds ?? "—"} s · en ${v.render?.en?.seconds ?? "—"} s`, ""],
   ];
   const jsonld = {
@@ -592,14 +722,17 @@ function entryPage(lang, a) {
 <section class="s" id="get"><h2>${t.getIt}</h2><div class="art">
   <div class="box">
     <h3>${t.exact}</h3><p class="muted">${t.exactNote}</p>
-    <p class="muted"><b>${t.addTitle}.</b> ${t.addNote}</p>
+    ${isR ? `<p class="muted"><b>${t.useTitle}.</b> ${t.useNote}</p>
+    <div class="copyrow"><pre id="add-${id}">${esc(a.install.use)}</pre><button class="copybtn" data-copy="add-${id}" data-done="${t.copied}">${t.copy}</button></div>
+    <p class="muted">${t.propsNote}</p>
+    <div class="copyrow"><pre id="mount-${id}">${esc(a.install.jsx)}</pre><button class="copybtn" data-copy="mount-${id}" data-done="${t.copied}">${t.copy}</button></div>` : `<p class="muted"><b>${t.addTitle}.</b> ${t.addNote}</p>
     <div class="copyrow"><pre id="add-${id}">// hyperframes.json
 "registry": "${a.install.registry}"
 
 ${a.install.add}</pre><button class="copybtn" data-copy="add-${id}" data-done="${t.copied}">${t.copy}</button></div>
     <p class="muted">${t.mountNote}</p>
-    <div class="copyrow"><pre id="mount-${id}">${esc(a.install.mount_snippet)}</pre><button class="copybtn" data-copy="mount-${id}" data-done="${t.copied}">${t.copy}</button></div>
-    <p class="muted"><b>${t.zipTitle}.</b> ${t.zipNote}</p>
+    <div class="copyrow"><pre id="mount-${id}">${esc(a.install.mount_snippet)}</pre><button class="copybtn" data-copy="mount-${id}" data-done="${t.copied}">${t.copy}</button></div>`}
+    <p class="muted"><b>${t.zipTitle}.</b> ${isR ? t.rzipNote : t.zipNote}</p>
     <div class="copyrow"><pre id="zip-${id}">${esc(a.install.zip_steps.join("\n"))}</pre><button class="copybtn" data-copy="zip-${id}" data-done="${t.copied}">${t.copy}</button></div>
     <p class="muted">${t.files}:</p>
     <ul class="files">${a.install.files.map((f) => `<li><a href="${href(new URL(f.url).pathname.slice(BASE.length))}">${esc(f.path)}</a></li>`).join("")}</ul>
@@ -610,18 +743,52 @@ ${a.install.add}</pre><button class="copybtn" data-copy="add-${id}" data-done="$
     <p class="muted"><a href="${href(`/src/${id}/prompt.md`)}">prompt.md</a> (vi + en)</p>
   </div>
 </div></section>
-<section class="s"><h2>${t.variables}</h2><div class="box"><table><thead><tr><th>${t.varId}</th><th>${t.varType}</th><th>${t.varDefault}</th><th></th></tr></thead><tbody>${varRows}</tbody></table><p class="muted" style="margin-top:10px">${t.copyNote}</p></div></section>
-<section class="s"><h2>${t.engineWhy}</h2><div class="box"><p style="margin:0">${esc(a.engine_reason[lang])}</p><p class="muted" style="margin-top:8px">${a.engine} ${a.engine_version}${a.libraries.length ? ` · ${a.libraries.join(", ")}` : ""}</p></div></section>
+<section class="s"><h2>${t.variables}</h2><div class="box"><table><thead><tr><th>${t.varId}</th><th>${t.varType}</th><th>${t.varDefault}</th><th></th></tr></thead><tbody>${varRows}</tbody></table><p class="muted" style="margin-top:10px">${isR ? t.rcopyNote : t.copyNote}</p></div></section>
+<section class="s"><h2>${t.engineWhy}</h2><div class="box"><p style="margin:0">${esc(a.engine_reason[lang])}</p><p class="muted" style="margin-top:8px">${a.engine} ${a.engine_version}${a.libraries.length ? ` · ${a.libraries.join(", ")}` : ""}</p></div>
+${isR ? `<div class="box lic" style="margin-top:12px"><h3>${t.licTitle}</h3><p style="margin:0">${esc(t.licBody)} <a href="${REMOTION_LICENSE_URL}">remotion.dev/docs/license</a></p></div>` : ""}</section>
+${a.same_brief.length ? `<section class="s"><h2>${t.sameBrief}</h2>${pairBlock(lang, [a.id, ...a.same_brief])}<p class="muted" style="margin-top:10px"><a href="${href(compareUrl(lang))}">${t.compare} →</a></p></section>` : ""}
 <section class="s"><h2>${t.provenance}</h2><div class="box"><dl class="kv">${prov.map(([k, val]) => `<dt>${esc(k)}</dt><dd>${val}</dd>`).join("")}${a.attribution ? `<dt></dt><dd class="muted">${esc(a.attribution)}</dd>` : ""}</dl></div></section>
 <section class="s"><h2>${t.verified} · ${v.checked_at}</h2><div class="box"><table><tbody>${checks.map(([k, val, note]) => `<tr><td>${esc(k)}</td><td>${esc(String(val))}</td><td class="muted">${esc(note)}</td></tr>`).join("")}</tbody></table>
 ${!v.human_review ? `<p class="muted" style="margin-top:10px">${t.humanReview}.</p>` : ""}
 ${a.known_issues ? `<p style="margin:10px 0 0"><b>${t.knownIssues}:</b> ${a.known_issues[lang].map(esc).join(" ")}</p>` : ""}</div></section>
-<section class="s"><h2>${t.machine}</h2><div class="box"><p style="margin:0"><a href="${href(`/api/entries/${id}.json`)}">${t.entryJson}</a> · <a href="${href(`/install/${id}.md`)}">${t.installMd}</a> · <a href="${href(`/r/blocks/${id}/registry-item.json`)}">registry-item.json</a> · <a href="${href(`/src/${id}/entry.json`)}">entry.json</a></p></div></section>
+<section class="s"><h2>${t.machine}</h2><div class="box"><p style="margin:0"><a href="${href(`/api/entries/${id}.json`)}">${t.entryJson}</a> · <a href="${href(`/install/${id}.md`)}">${t.installMd}</a> · ${isR ? `<a href="${href(`/r/elements/${id}.json`)}">Remotion Element JSON</a>` : `<a href="${href(`/r/blocks/${id}/registry-item.json`)}">registry-item.json</a>`} · <a href="${href(`/src/${id}/entry.json`)}">entry.json</a></p></div></section>
 </main>`;
-  return layout(lang, { title: `${a.title[lang]} · ${config.name[lang]}`, description: a.summary[lang], path: pageUrl(lang, id), alt: { vi: pageUrl("vi", id), en: pageUrl("en", id) }, body, jsonld, image: a.preview[lang].poster });
+  return layout(lang, { title: `${a.title[lang]} · ${config.name[lang]}`, description: a.summary[lang], path: pageUrl(lang, id), alt: { vi: pageUrl("vi", id), en: pageUrl("en", id) }, body, jsonld, image: a.preview[lang].poster, head: isR ? `<script type="application/vnd.remotion.element+json">${byId[id].element.html}</script>` : "" });
+}
+
+// ---------- engine comparison ----------
+function ssimOf(a, b) {
+  const r = spawnSync("ffmpeg", ["-i", a, "-i", b, "-lavfi", "ssim", "-f", "null", "-"], { encoding: "utf8" });
+  return Number((r.stderr || "").match(/All:([0-9.]+)/)?.[1] ?? NaN);
+}
+const mb = (bytes) => `${(bytes / 1048576).toFixed(2)} MB`;
+/** Videos of one brief on each engine, side by side, and what each costs. */
+function pairBlock(lang, ids) {
+  const t = T[lang];
+  const xs = ids.map((i) => byId[i]).sort((p, q) => p.e.engine.localeCompare(q.e.engine));
+  const tall = xs[0].e.format.height > xs[0].e.format.width;
+  const sim = xs.length === 2 ? ssimOf(join(DIST, xs[0].e.id, `poster-${lang}.jpg`), join(DIST, xs[1].e.id, `poster-${lang}.jpg`)) : NaN;
+  const row = (label, f) => `<tr><td>${label}</td>${xs.map((x) => `<td>${f(x)}</td>`).join("")}</tr>`;
+  return `<div class="pair${tall ? " tall" : ""}">${xs.map((x) => `<figure><video controls muted loop playsinline preload="metadata" poster="${href(`/media/${x.e.id}/poster-${lang}.jpg`)}" src="${href(`/media/${x.e.id}/${x.e.id}-${lang}.mp4`)}"></video><figcaption>${x.e.engine} ${x.e.engine_version}</figcaption></figure>`).join("")}</div>
+<div class="box" style="margin-top:12px"><table><thead><tr><th></th>${xs.map((x) => `<th><a href="${href(pageUrl(lang, x.e.id))}">${x.e.engine}</a></th>`).join("")}</tr></thead><tbody>
+${row(t.renderTime, (x) => `${x.v.render?.vi?.seconds ?? "—"} s`)}
+${row(t.fileSize, (x) => mb(statSync(join(DIST, x.e.id, `${x.e.id}-vi.mp4`)).size))}
+${row(t.codeSize, (x) => `${x.sourceLines} ${t.lines} · <a href="${href(`/src/${x.e.id}/demo/${x.demoFiles.find((f) => /\.(tsx|html)$/.test(f))}`)}">${esc(x.demoFiles.find((f) => /\.(tsx|html)$/.test(f)))}</a>`)}
+${row(t.installVia, (x) => x.e.engine === "remotion" ? "<code>remotion elements use</code>" : "<code>hyperframes add</code>")}
+${isNaN(sim) ? "" : `<tr><td>${t.similarity}</td><td colspan="${xs.length}">${sim.toFixed(3)}</td></tr>`}
+</tbody></table></div>`;
+}
+function comparePage(lang) {
+  const t = T[lang];
+  const body = `<main class="wrap">
+<div class="hero"><h1>${t.compare}</h1><p>${esc(t.compareLead)}</p></div>
+${pairs.map((ids) => `<section class="cmp"><h2>${esc(byId[ids[0]].e.title[lang])}</h2>${pairBlock(lang, ids)}</section>`).join("\n")}
+</main>`;
+  return layout(lang, { title: `${t.compare} · ${config.name[lang]}`, description: t.compareLead, path: compareUrl(lang), alt: { vi: compareUrl("vi"), en: compareUrl("en") }, body });
 }
 
 for (const lang of LANGS) {
+  if (pairs.length) write(`${compareUrl(lang).slice(1)}index.html`, comparePage(lang));
   write(`${pageUrl(lang).slice(1)}index.html`, gallery(lang));
   for (const a of api) write(`${pageUrl(lang, a.id).slice(1)}index.html`, entryPage(lang, a));
 }
@@ -634,4 +801,4 @@ const skillPath = join(PLUGIN, "skills", "motion-cookbook", "SKILL.md");
 writeFileSync(skillPath, readFileSync(skillPath, "utf8").replace(/(<!-- library-url -->)[^<]*(<!-- \/library-url -->)/, `$1${SITE}$2`));
 
 const size = spawnSync("du", ["-sh", OUT], { encoding: "utf8" }).stdout.split("\t")[0];
-console.log(`site: ${api.length} entries, ${api.length * 2 + 2} pages, ${size} -> site/ (SITE_URL ${SITE})`);
+console.log(`site: ${api.length} entries (${api.filter((a) => a.engine === "remotion").length} Remotion), ${pairs.length} comparisons, ${api.length * 2 + 2 + (pairs.length ? 2 : 0)} pages, ${size} -> site/ (SITE_URL ${SITE})`);

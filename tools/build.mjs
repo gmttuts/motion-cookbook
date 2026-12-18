@@ -9,6 +9,7 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateEntry, listEntries } from "./validate.mjs";
 import { hostProject } from "./blockify.mjs";
+import * as remotion from "./remotion.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -61,14 +62,28 @@ function buildEntry(id) {
   const v = validateEntry(id);
   report.validate = { ok: v.errors.length === 0, errors: v.errors };
   for (const e of v.errors) if (!e.startsWith("baseline/")) problem(`validate: ${e}`);
-  if (entry.engine !== "hyperframes") { problem(`engine ${entry.engine} has no builder yet`); return finish(); }
+  if (!["hyperframes", "remotion"].includes(entry.engine)) { problem(`engine ${entry.engine} has no builder yet`); return finish(); }
+  const isRemotion = entry.engine === "remotion";
+  let rm = null; // Remotion: harness dir and bundle
+  if (isRemotion) {
+    if (entry.engine_version !== remotion.REMOTION_VERSION) problem(`engine_version ${entry.engine_version} differs from the harness (engines/remotion: ${remotion.REMOTION_VERSION})`);
+    try { rm = remotion.prepare(entry, demo); } catch (e) { problem(`remotion: ${e.message}`); return finish(); }
+    // 1. Strict TypeScript, as the Element compiles in the user's project, then one bundle for every render.
+    const tc = remotion.typecheck(rm.work);
+    report.check = { ok: tc.ok, tool: "tsc --strict", errors: tc.errors, warning_codes: [], unreviewed_warnings: [], seconds: tc.seconds };
+    if (!tc.ok) problem(`tsc: ${tc.errors.slice(0, 5).join(" | ")}`);
+    const b = remotion.bundle(rm.work);
+    if (!b.ok) { problem(`remotion bundle failed: ${b.error}`); return finish(); }
+    rm.bundle = b.dir;
+    console.log(`   tsc ${tc.ok ? "ok" : "FAILED"} in ${tc.seconds}s, bundle in ${b.seconds}s`);
+  }
 
   // 1. Structural check (lint, runtime, layout incl. text overflow, contrast), once per language.
   //    check has no --variables flag and lints the defaults, so other languages run on a copy whose
   //    lang default is switched. English copy is often longer and overflows where Vietnamese fits.
   const accepted = new Set((entry.accepted_warnings ?? []).map((w) => w.code));
-  report.check = { ok: true, errors: [], warning_codes: [], unreviewed_warnings: [], seconds: 0, by_lang: {} };
-  for (const lang of entry.languages) {
+  if (!isRemotion) report.check = { ok: true, errors: [], warning_codes: [], unreviewed_warnings: [], seconds: 0, by_lang: {} };
+  if (!isRemotion) for (const lang of entry.languages) {
     const cwd = lang === "vi" ? demo : withDefaultLang(demo, join(dist, `.check-${lang}`), lang);
     const c = run("npx", [...hf, "check", "--json"], { cwd });
     if (cwd !== demo) rmSync(cwd, { recursive: true, force: true });
@@ -84,8 +99,8 @@ function buildEntry(id) {
     report.check.seconds = +(report.check.seconds + c.seconds).toFixed(2);
     if (check.ok !== true) problem(`check ${lang} failed: ${errors.map((e) => `${e.code}: ${e.message}`).join(" | ") || "see hyperframes check"}`);
   }
-  report.check.unreviewed_warnings = report.check.warning_codes.filter((c) => !accepted.has(c));
-  console.log(`   check ${report.check.ok ? "ok" : "FAILED"} (${Object.keys(report.check.by_lang).join("+")}) in ${report.check.seconds}s, warnings: ${report.check.warning_codes.join(", ") || "none"}${report.check.unreviewed_warnings.length ? `  (unreviewed: ${report.check.unreviewed_warnings.join(", ")})` : ""}`);
+  if (!isRemotion) report.check.unreviewed_warnings = report.check.warning_codes.filter((c) => !accepted.has(c));
+  if (!isRemotion) console.log(`   check ${report.check.ok ? "ok" : "FAILED"} (${Object.keys(report.check.by_lang).join("+")}) in ${report.check.seconds}s, warnings: ${report.check.warning_codes.join(", ") || "none"}${report.check.unreviewed_warnings.length ? `  (unreviewed: ${report.check.unreviewed_warnings.join(", ")})` : ""}`);
 
   // 2. Render each language with the same composition, only the lang variable changes
   report.render = {};
@@ -93,8 +108,10 @@ function buildEntry(id) {
     const out = join(dist, `${id}-${lang}.mp4`);
     if (!SKIP_RENDER || !existsSync(out)) {
       rmSync(out, { force: true });
-      const r = run("npx", [...hf, "render", "--quiet", "--strict-variables", "--variables", JSON.stringify({ lang }), "-o", out], { cwd: demo });
-      if (r.status !== 0 || !existsSync(out)) { problem(`render ${lang} failed: ${(r.stderr || r.stdout || "").slice(-600)}`); report.render[lang] = { ok: false }; continue; }
+      const r = isRemotion
+        ? remotion.renderVideo(rm.bundle, { lang }, out)
+        : run("npx", [...hf, "render", "--quiet", "--strict-variables", "--variables", JSON.stringify({ lang }), "-o", out], { cwd: demo });
+      if ((isRemotion ? !r.ok : r.status !== 0) || !existsSync(out)) { problem(`render ${lang} failed: ${(r.error || r.stderr || r.stdout || "").slice(-600)}`); report.render[lang] = { ok: false }; continue; }
       report.render[lang] = { ok: true, seconds: r.seconds };
     } else report.render[lang] = { ok: true, seconds: null, reused: true };
     const probe = run("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=width,height,codec_type", "-of", "json", out]);
@@ -138,12 +155,13 @@ function buildEntry(id) {
   // 5. Clip probe: hyperframes check measures boxes, not glyphs, so a clip-path or overflow mask that
   //    cuts accents or descenders inside its own box passes. Re-render the held poster frame with every
   //    clip turned off; on a held frame nothing should change, so any difference is a clipped glyph.
-  if (entry.languages.includes("vi") && report.render?.vi?.ok) report.clip_probe = clipProbe(entry, demo, dist, hf);
+  if (entry.languages.includes("vi") && report.render?.vi?.ok) report.clip_probe = isRemotion ? remotionClipProbe(entry, dist, rm) : clipProbe(entry, demo, dist, hf);
   if (report.clip_probe && !report.clip_probe.ok) problem(`clip probe: ${report.clip_probe.strong_pixels} pixels change at ${entry.demo.poster_at}s with clips off (see dist/${id}/clip-probe-vi.png)`);
 
   // 6. Mount probe: the block from the registry must look the same mounted in someone else's project.
-  if (!NO_MOUNT) report.mount_probe = mountProbe(entry, demo, dist, hf);
-  if (report.mount_probe && !report.mount_probe.ok) problem(`mount probe: ${report.mount_probe.strong_pixels ?? report.mount_probe.error} pixels differ between standalone and mounted block (see dist/${id}/mount-probe.png)`);
+  //    Remotion: the Element source from the payload, inserted in a <Sequence> on a grey host composition.
+  if (!NO_MOUNT) report.mount_probe = isRemotion ? remotionMountProbe(entry, dist, rm) : mountProbe(entry, demo, dist, hf);
+  if (report.mount_probe && !report.mount_probe.ok) problem(`mount probe: ${report.mount_probe.strong_pixels ?? report.mount_probe.error} pixels differ between standalone and mounted ${isRemotion ? "Element" : "block"} (see dist/${id}/mount-probe.png)`);
 
   const scored = (report.baseline?.frames ?? []).filter((f) => f.ssim !== null);
   if (report.baseline) report.baseline.min_ssim = scored.length ? Math.min(...scored.map((f) => f.ssim)) : null;
@@ -163,6 +181,7 @@ function buildEntry(id) {
       baseline_min_ssim: report.baseline?.min_ssim ?? null,
       clip_probe_strong_pixels: report.clip_probe?.strong_pixels ?? null,
       mount_probe_strong_pixels: report.mount_probe?.strong_pixels ?? null,
+      check_tool: report.check?.tool ?? "hyperframes check",
       vietnamese: report.check?.ok && report.clip_probe?.ok ? "auto-pass" : "fail",
       human_review: false,
       problems: report.problems,
@@ -263,6 +282,50 @@ function clipProbe(entry, demo, dist, hf) {
   else rmSync(join(dist, "clip-probe-vi.png"), { force: true });
   rmSync(tmp, { recursive: true, force: true });
   return { ok, strong_pixels: strong, max_strong_pixels: MAX_STRONG_PIXELS, at: t };
+}
+
+/** Remotion values for the probes: same as mountProbe (lang "en", every colour variable changed). */
+function probeValues(entry) {
+  const values = Object.fromEntries(entry.variables.map((v) => [v.id, v.default]));
+  values.lang = "en";
+  for (const v of entry.variables) if (v.type === "color") values[v.id] = "#3fb8ff";
+  return values;
+}
+
+function remotionClipProbe(entry, dist, rm) {
+  const MAX_STRONG_PIXELS = 40;
+  const t = entry.demo.poster_at;
+  const frame = Math.round(t * entry.format.fps);
+  const tmp = join(dist, ".clip-probe");
+  rmSync(tmp, { recursive: true, force: true });
+  mkdirSync(tmp, { recursive: true });
+  const defaults = Object.fromEntries(entry.variables.map((v) => [v.id, v.default]));
+  const a = remotion.still(rm.bundle, "probe-a", frame, defaults, join(tmp, "a.png"));
+  const b = remotion.still(rm.bundle, "probe-b", frame, defaults, join(tmp, "b.png"));
+  if (!a || !b) { rmSync(tmp, { recursive: true, force: true }); return { ok: false, strong_pixels: null, error: "still failed" }; }
+  const strong = strongPixels(a, b);
+  const ok = strong <= MAX_STRONG_PIXELS;
+  if (!ok) evidenceSheet(a, b, join(dist, "clip-probe-vi.png"));
+  else rmSync(join(dist, "clip-probe-vi.png"), { force: true });
+  rmSync(tmp, { recursive: true, force: true });
+  return { ok, strong_pixels: strong, max_strong_pixels: MAX_STRONG_PIXELS, at: t };
+}
+
+function remotionMountProbe(entry, dist, rm) {
+  const MAX_STRONG_PIXELS = Math.ceil(entry.format.width * entry.format.height * 0.0005);
+  const t = entry.demo.poster_at;
+  const frame = Math.round(t * entry.format.fps);
+  const values = probeValues(entry);
+  const tmp = join(dist, ".mount-probe");
+  rmSync(tmp, { recursive: true, force: true });
+  mkdirSync(tmp, { recursive: true });
+  const a = remotion.still(rm.bundle, "main", frame, values, join(tmp, "a.png"));
+  const b = remotion.still(rm.bundle, "element", frame, values, join(tmp, "b.png"));
+  if (!a || !b) { rmSync(tmp, { recursive: true, force: true }); return { ok: false, strong_pixels: null, error: "still failed" }; }
+  const strong = strongPixels(a, b, 10);
+  evidenceSheet(a, b, join(dist, "mount-probe.png"));
+  rmSync(tmp, { recursive: true, force: true });
+  return { ok: strong <= MAX_STRONG_PIXELS, strong_pixels: strong, max_strong_pixels: MAX_STRONG_PIXELS, values, at: t };
 }
 
 const list = ids.length ? ids : listEntries();

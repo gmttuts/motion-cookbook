@@ -1,0 +1,228 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "end-card-cta-remotion",
+  "same_brief_as": "end-card-cta",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Thẻ kết kêu gọi tải app (Remotion)",
+    "en": "Call-to-action end card (Remotion)"
+  },
+  "summary": {
+    "vi": "Cùng brief với mục end-card-cta, dựng bằng Remotion: logo, lời kêu gọi tải app với một cụm từ màu nhấn, địa chỉ web và hai nút tải chung chung. Mọi thứ vào chỗ trong 2,5 giây rồi đứng yên. Cài thẳng vào dự án Remotion như một Element.",
+    "en": "The end-card-cta brief built in Remotion: logo, a download call to action with one accent phrase, the web address and two generic download pills. Everything lands within 2.5 s, then holds. Installs into a Remotion project as an Element."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối có quầng sáng màu nhấn. Logo nhỏ của Nhịp có mặt ngay từ khung đầu và lắng vào chỗ, lời kêu gọi \"Tải Nhịp miễn phí hôm nay\" (112 px, đậm 800) trồi lên từng từ, \"miễn phí\" mang màu nhấn. Địa chỉ nhip.example hiện ra với gạch chân quét ngang, rồi hai nút bo tròn: \"Tải cho điện thoại\" nền màu nhấn và \"Tải cho máy tính\" viền mảnh, mỗi nút có biểu tượng vẽ bằng nét. Từ 2,5 giây khung hình đứng yên đến hết Sequence.",
+      "en": "A dark ground with an accent glow. The small Nhịp lockup is there from the first frame and settles into place, the call to action \"Get Nhịp free today\" (112 px, weight 800) rises word by word with \"free\" in the accent colour. The address nhip.example fades up and an underline sweeps under it, then two rounded pills: a filled \"Download for phone\" and an outlined \"Download for desktop\", each with a line icon. From 2.5 s the frame holds still to the end of the Sequence."
+    },
+    "what_to_change": {
+      "vi": "Lời kêu gọi, địa chỉ web, tên thương hiệu, màu nhấn và ngôn ngữ là props của component. Để trống lời kêu gọi thì dùng câu mặc định theo ngôn ngữ trong COPY; đặt từ cần nhấn giữa hai dấu sao, ví dụ \"Dùng thử *30 ngày*\". Chữ trên hai nút nằm trong đối tượng COPY. Logo nhỏ là SVG viết thẳng trong component: thay bằng logo của bạn. Kéo dài Sequence thì khung cuối đứng lâu hơn.",
+      "en": "Headline, URL, brand name, accent colour and language are component props. Leave the headline empty to use the per-language default in COPY; wrap the words to highlight in stars, e.g. \"Try it *for 30 days*\". The pill labels live in the COPY object. The small logo is SVG written inside the component: swap in your own. Stretch the Sequence and the end card holds longer."
+    },
+    "how_built": {
+      "vi": "Một component React, một file, không phụ thuộc gì ngoài remotion và @remotion/google-fonts. Mỗi giá trị tính từ useCurrentFrame() qua interpolate() và các hàm easing viết lại theo GSAP (expo.out, power3.out…), nên chuyển động khớp bản HyperFrames. Lời kêu gọi được chuẩn hoá NFC rồi tách theo từ, không theo ký tự; mỗi từ nằm trong một mặt nạ riêng chừa 0,32 em phía trên, 0,22 em phía dưới và 0,08 em hai bên, nên dấu chồng, dấu nặng và nét chữ cuối (do giãn chữ âm) không bị cắt. Nút tải vẽ bằng CSS và SVG nét đơn, không dùng huy hiệu của cửa hàng ứng dụng nào. Font Be Vietnam Pro nạp từ Google Fonts với bộ con \"vietnamese\".",
+      "en": "One React component in one file, depending only on remotion and @remotion/google-fonts. Every value comes from useCurrentFrame() through interpolate() and GSAP-style easing functions (expo.out, power3.out…), so the motion matches the HyperFrames entry. The headline is NFC-normalised and split by word, never by character; each word sits in its own mask with 0.32 em above, 0.22 em below and 0.08 em at the sides, so stacked marks, the dot below and the last glyph (which overhangs because of negative letter-spacing) are never clipped. The pills are plain CSS with simple SVG line icons, not any app store badge. Be Vietnam Pro loads from Google Fonts with the \"vietnamese\" subset."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Khung cuối video giới thiệu app",
+      "Kết video quảng cáo trên mạng xã hội",
+      "Màn hình chờ cuối buổi livestream hoặc webinar"
+    ],
+    "en": [
+      "The last frame of an app promo",
+      "The end of a social ad",
+      "The closing screen of a livestream or webinar"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Huy hiệu chính thức của các cửa hàng ứng dụng (hãy dùng file gốc theo hướng dẫn thương hiệu của họ)",
+      "Lời kêu gọi dài hơn hai dòng",
+      "Công ty từ 4 người trở lên chưa có giấy phép Remotion"
+    ],
+    "en": [
+      "Official app store badges (use the stores' own files under their brand guidelines)",
+      "Calls to action longer than two lines",
+      "Companies of 4 or more people without a Remotion license"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Lời kêu gọi cho mỗi ngôn ngữ",
+      "Địa chỉ web",
+      "Logo dạng SVG",
+      "Màu thương hiệu"
+    ],
+    "en": [
+      "A call to action per language",
+      "Your web address",
+      "An SVG logo",
+      "Your brand colour"
+    ]
+  },
+  "tags": [
+    "end-card",
+    "cta",
+    "download",
+    "outro",
+    "mask-reveal",
+    "pill-buttons",
+    "remotion-element"
+  ],
+  "video_type": [
+    "end-card"
+  ],
+  "engine": "remotion",
+  "engine_reason": {
+    "vi": "Khi video của bạn đã là một dự án React/Remotion: thẻ kết vào như một component có props, kéo vào Studio hoặc cài bằng `remotion elements use`, và thời gian đứng yên đi theo Sequence. Bản HyperFrames cùng brief nhẹ hơn nếu bạn chưa dùng React.",
+    "en": "When your video is already a React/Remotion project: the end card arrives as a component with props, dropped into Studio or installed with `remotion elements use`, and the hold follows the Sequence. The HyperFrames version of the same brief is lighter if you don't use React yet."
+  },
+  "engine_version": "4.0.550",
+  "libraries": [
+    "@remotion/google-fonts@4.0.550"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 6,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    },
+    {
+      "id": "brand",
+      "type": "string",
+      "default": "Nhịp",
+      "label": {
+        "vi": "Tên thương hiệu cạnh logo",
+        "en": "Brand name next to the logo"
+      }
+    },
+    {
+      "id": "url",
+      "type": "string",
+      "default": "nhip.example",
+      "label": {
+        "vi": "Địa chỉ web",
+        "en": "Web address"
+      }
+    },
+    {
+      "id": "headline",
+      "type": "string",
+      "default": "",
+      "label": {
+        "vi": "Lời kêu gọi (để trống = câu mặc định theo ngôn ngữ; *từ nhấn*)",
+        "en": "Headline (empty = per-language default; *accent words*)"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "Logo nhỏ đã có mặt ngay khung đầu và trượt nhẹ vào chỗ",
+      "en": "The small logo is there from the first frame and settles into place"
+    },
+    {
+      "at": 0.45,
+      "vi": "[Lời kêu gọi] trồi lên từng từ, cụm từ nhấn mang màu nhấn",
+      "en": "[Headline] rises word by word, the highlighted phrase in the accent colour"
+    },
+    {
+      "at": 1.15,
+      "vi": "[Địa chỉ web] hiện ra, gạch chân quét từ trái sang",
+      "en": "[URL] fades up and its underline sweeps in from the left"
+    },
+    {
+      "at": 1.5,
+      "vi": "Hai nút tải trồi lên, nút chính trước",
+      "en": "The two download pills rise, primary first"
+    },
+    {
+      "at": 2.5,
+      "vi": "Khung hình đứng yên đến hết video",
+      "en": "The frame holds still to the end"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Lời kêu gọi và từ nhấn (prop headline, câu mặc định trong COPY)",
+      "Địa chỉ web (prop url)",
+      "Màu nhấn (prop accent)",
+      "Tên thương hiệu cạnh logo (prop brand)",
+      "Chữ trên hai nút (trong COPY) và biểu tượng (SVG trong component)",
+      "Logo là dấu của Nhịp, vẽ bằng SVG viết thẳng trong component: thay bằng logo của bạn (hình vuông bo góc tô bằng prop accent)",
+      "Thời gian đứng yên: kéo dài Sequence"
+    ],
+    "en": [
+      "Headline and highlighted words (headline prop, default in COPY)",
+      "URL (url prop)",
+      "Accent colour (accent prop)",
+      "Brand name next to the logo (brand prop)",
+      "Pill labels (in COPY) and icons (SVG in the component)",
+      "The logo is Nhịp's mark, inline SVG inside the component: replace it with your own (the rounded square is filled with the accent prop)",
+      "Hold length: stretch the Sequence"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 4,
+    "baseline_at": [
+      2.8,
+      4,
+      5.6
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 1,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  }
+}

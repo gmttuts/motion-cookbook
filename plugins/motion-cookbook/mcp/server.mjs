@@ -27,12 +27,13 @@ async function getCatalog() {
 
 const norm = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
 
-async function searchEntries({ query = "", video_type, aspect, max_duration_s, language, limit = 10 } = {}) {
+async function searchEntries({ query = "", video_type, engine, aspect, max_duration_s, language, limit = 10 } = {}) {
   const c = await getCatalog();
   const words = norm(query).split(/\s+/).filter(Boolean);
   const scored = [];
   for (const it of c.items) {
     if (video_type && !it.video_type.includes(video_type)) continue;
+    if (engine && it.engine !== engine) continue;
     if (aspect && it.format.aspect !== aspect) continue;
     if (max_duration_s && it.format.duration_s > max_duration_s) continue;
     if (language && !it.languages.includes(language)) continue;
@@ -47,7 +48,7 @@ async function searchEntries({ query = "", video_type, aspect, max_duration_s, l
   return {
     total: scored.length,
     items: scored.slice(0, Math.max(1, Math.min(50, limit))).map(({ it }) => ({
-      id: it.id, title: it.title, summary: it.summary, video_type: it.video_type, engine: `${it.engine} ${it.engine_version}`,
+      id: it.id, title: it.title, summary: it.summary, video_type: it.video_type, engine: `${it.engine} ${it.engine_version}`, same_brief: it.same_brief ?? [],
       format: `${it.format.width}x${it.format.height}, ${it.format.duration_s}s`, license: it.license, page: it.url, poster: it.poster,
     })),
     next: "Call get_entry with an id for install steps, variables, beats and the remix prompt.",
@@ -62,12 +63,13 @@ async function getEntry({ id }) {
 const TOOLS = [
   {
     name: "search_entries",
-    description: "Search Motion Cookbook (HyperFrames templates for product videos, demos in Vietnamese and English). Returns ids, titles, summaries and formats. Matching ignores Vietnamese diacritics.",
+    description: "Search Motion Cookbook (HyperFrames and Remotion templates for product videos, demos in Vietnamese and English). Returns ids, titles, summaries, engine, formats and same_brief (the same scene on another engine). Matching ignores Vietnamese diacritics.",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "Free text, e.g. 'pricing card', 'đếm số', 'logo'. Empty lists everything." },
         video_type: { type: "string", enum: ["title", "logo", "feature", "stat", "chart", "price", "steps", "testimonial", "lower-third", "captions", "end-card", "transition", "app-ui", "background"] },
+        engine: { type: "string", enum: ["hyperframes", "remotion"], description: "Only entries for this engine. Remotion entries install as Remotion Elements." },
         aspect: { type: "string", enum: ["16:9", "9:16", "1:1", "4:5"] },
         max_duration_s: { type: "number" },
         language: { type: "string", enum: ["vi", "en"] },

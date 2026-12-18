@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "stat-count-up-remotion",
+  "same_brief_as": "stat-count-up",
+  "kind": "template",
+  "status": "tested",
+  "title": { "vi": "Con số đếm lên (Remotion)", "en": "Stat count-up (Remotion)" },
+  "summary": {
+    "vi": "Cùng brief với mục stat-count-up, dựng bằng Remotion: một con số lớn đếm từ 0 lên, chạm đích rồi khựng nhẹ, kèm nhãn và một câu bối cảnh. Dấu phân cách hàng nghìn đúng theo ngôn ngữ: 1.200.000 cho tiếng Việt, 1,200,000 cho tiếng Anh. Cài thẳng vào dự án Remotion như một Element.",
+    "en": "The stat-count-up brief built in Remotion: one big number counts up from zero, lands with a small settle, and comes with a label and a line of context. Thousands separators follow the language: 1.200.000 in Vietnamese, 1,200,000 in English. Installs into a Remotion project as an Element."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối có quầng sáng màu nhấn. Nhãn viết hoa màu nhấn trồi lên, rồi con số cỡ 248 px đếm từ 0 đến 1.200.000 trong khoảng 1,5 giây, một thanh mảnh chạy đầy theo nhịp đếm. Khi chạm đích, con số phồng nhẹ rồi lắng xuống. Câu bối cảnh hiện theo từng từ, trong đó \"1,2 triệu\" được làm đậm. Góc dưới có dòng \"Số liệu minh hoạ\".",
+      "en": "A dark ground with an accent glow. An uppercase accent label rises, then a 248 px number counts from 0 to 1,200,000 in about 1.5 s while a thin bar fills in step. On landing the number swells slightly and settles. The context line arrives word by word, with \"1.2M\" in bold. A small \"Illustrative figure\" line sits at the bottom."
+    },
+    "what_to_change": {
+      "vi": "Con số, nhãn, màu nhấn và ngôn ngữ là props của component. Để trống nhãn thì dùng nhãn mặc định của từng ngôn ngữ. Câu bối cảnh và dòng chú thích nằm trong đối tượng COPY; chỗ {n} được thay bằng con số dạng rút gọn (\"1,2 triệu\", \"1.2M\") do Intl.NumberFormat định dạng. Kéo dài Sequence thì con số giữ lâu hơn: lối ra luôn bắt đầu 0,45 giây trước khi hết. Con số trên 9.999.999 cần giảm fontSize 248 của mặt nạ.",
+      "en": "Value, label, accent colour and language are component props. Leave the label empty to use each language's default. The context line and footnote live in the COPY object; {n} is replaced by the compact number (\"1,2 triệu\", \"1.2M\") from Intl.NumberFormat. Stretch the Sequence and the stat holds longer: the exit always starts 0.45 s before the end. Values above 9,999,999 need a smaller mask fontSize than 248."
+    },
+    "how_built": {
+      "vi": "Một component React, một file, không phụ thuộc gì ngoài remotion và @remotion/google-fonts. Mỗi giá trị tính từ useCurrentFrame() qua interpolate() và các hàm easing viết lại theo GSAP (power3.out, expo.out, elastic.out…), nên phép đếm và chuyển động khớp bản HyperFrames. Con số được làm tròn và định dạng bằng Intl.NumberFormat theo ngôn ngữ ở mỗi khung hình. Chữ số dùng tabular-nums nên con số không giật khi đếm. Mọi chuỗi được chuẩn hoá NFC; mặt nạ chừa 0,32 em phía trên cho dấu chồng của chữ hoa tiếng Việt. Font Be Vietnam Pro nạp từ Google Fonts với bộ con \"vietnamese\".",
+      "en": "One React component in one file, depending only on remotion and @remotion/google-fonts. Every value comes from useCurrentFrame() through interpolate() and GSAP-style easing functions (power3.out, expo.out, elastic.out…), so the count and the motion match the HyperFrames entry. Each frame rounds the count and formats it with Intl.NumberFormat for the language. Digits use tabular-nums, so the number never jitters while counting. Every string is NFC-normalised, and the masks leave 0.32 em above the caps for stacked Vietnamese marks. Be Vietnam Pro loads from Google Fonts with the \"vietnamese\" subset."
+    }
+  },
+  "good_fit": {
+    "vi": ["Cột mốc người dùng hoặc lượt tải trong video ra mắt", "Một con số then chốt trong video gọi vốn hoặc báo cáo năm", "Thẻ số liệu giữa hai cảnh demo sản phẩm"],
+    "en": ["A user or download milestone in a launch video", "The one key number in a pitch or year-in-review video", "A stat card between two product demo shots"]
+  },
+  "not_for": {
+    "vi": ["Nhiều con số cùng lúc hoặc bảng số liệu (dùng mục biểu đồ)", "Số tiền có đơn vị tiền tệ (xem price-card)", "Con số trên 8 chữ số ở cỡ chữ mặc định", "Công ty từ 4 người trở lên chưa có giấy phép Remotion"],
+    "en": ["Several numbers at once or a table (use a chart entry)", "Amounts with a currency (see price-card)", "Numbers longer than 8 digits at the default size", "Companies of 4 or more people without a Remotion license"]
+  },
+  "you_bring": {
+    "vi": ["Con số thật, có nguồn", "Một nhãn ngắn và một câu bối cảnh cho mỗi ngôn ngữ", "Màu thương hiệu"],
+    "en": ["A real number, with a source", "A short label and one line of context per language", "Your brand colour"]
+  },
+  "tags": ["stat", "count-up", "number-format", "intl", "tabular-nums", "locale", "remotion-element"],
+  "video_type": ["stat"],
+  "engine": "remotion",
+  "engine_reason": {
+    "vi": "Khi video của bạn đã là một dự án React/Remotion: thẻ số liệu vào như một component có props, kéo vào Studio hoặc cài bằng `remotion elements use`, và thời lượng giữ đi theo Sequence. Bản HyperFrames cùng brief nhẹ hơn nếu bạn chưa dùng React.",
+    "en": "When your video is already a React/Remotion project: the stat card arrives as a component with props, dropped into Studio or installed with `remotion elements use`, and the hold follows the Sequence. The HyperFrames version of the same brief is lighter if you don't use React yet."
+  },
+  "engine_version": "4.0.550",
+  "libraries": ["@remotion/google-fonts@4.0.550"],
+  "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 5.5, "aspect": "16:9" },
+  "languages": ["vi", "en"],
+  "variables": [
+    { "id": "lang", "type": "enum", "default": "vi", "options": ["vi", "en"], "label": { "vi": "Ngôn ngữ", "en": "Language" } },
+    { "id": "value", "type": "number", "default": 1200000, "label": { "vi": "Con số", "en": "Value" } },
+    { "id": "label", "type": "string", "default": "", "label": { "vi": "Nhãn (để trống: nhãn theo ngôn ngữ)", "en": "Label (empty: the per-language label)" } },
+    { "id": "accent", "type": "color", "default": "#ff8a3d", "label": { "vi": "Màu nhấn", "en": "Accent colour" } }
+  ],
+  "beats": [
+    { "at": 0.15, "vi": "[Nhãn] viết hoa trồi lên từ mặt nạ", "en": "The uppercase [label] rises out of its mask" },
+    { "at": 0.3, "vi": "Số 0 trồi lên", "en": "The 0 rises into place" },
+    { "at": 0.45, "vi": "Đếm từ 0 đến [con số] trong 1,55 giây (power3.out), thanh mảnh chạy đầy cùng nhịp", "en": "Counts from 0 to [value] over 1.55 s (power3.out); the thin bar fills in step" },
+    { "at": 1.9, "vi": "[Câu bối cảnh] hiện theo từng từ, con số rút gọn được làm đậm", "en": "[Context line] arrives word by word, the compact number in bold" },
+    { "at": 2.0, "vi": "Con số chạm đích, phồng 3% rồi lắng xuống (elastic)", "en": "The number lands, swells 3% and settles (elastic)" },
+    { "at": 5.05, "vi": "Cả khối trượt lên và mờ đi", "en": "The block lifts and fades out" }
+  ],
+  "swaps": {
+    "vi": ["Con số (prop value)", "Nhãn (prop label)", "Màu nhấn (prop accent)", "Câu bối cảnh và dòng chú thích (trong COPY)", "Độ dài phép đếm: COUNT_FOR", "Thời lượng giữ: kéo dài Sequence"],
+    "en": ["Value (value prop)", "Label (label prop)", "Accent colour (accent prop)", "Context line and footnote (in COPY)", "Count length: COUNT_FOR", "Hold length: stretch the Sequence"]
+  },
+  "artifacts": { "exact": "demo/", "remix_prompt": "prompt.md" },
+  "demo": { "poster_at": 3.8, "baseline_at": [3.2, 4.5], "brand": "fictional" },
+  "prompt": { "kind": "original" },
+  "made_by": { "agent": "claude-code", "model": "claude-opus-5-5", "iterations": 1, "human_edits": false },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": { "code": "Apache-2.0", "fonts": "OFL-1.1", "images": "none", "audio": "none", "footage": "none" }
+}

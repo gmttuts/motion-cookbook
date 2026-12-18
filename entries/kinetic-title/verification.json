@@ -11,16 +11,17 @@
   "render": {
     "vi": {
       "ok": true,
-      "seconds": 3.6
+      "seconds": 3.71
     },
     "en": {
       "ok": true,
-      "seconds": 3.87
+      "seconds": 3.61
     }
   },
   "baseline_min_ssim": 1,
   "clip_probe_strong_pixels": 0,
   "mount_probe_strong_pixels": 0,
+  "check_tool": "hyperframes check",
   "vietnamese": "auto-pass",
   "human_review": false,
   "problems": []

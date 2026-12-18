@@ -1,0 +1,201 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "kinetic-title-remotion",
+  "same_brief_as": "kinetic-title",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Tiêu đề chữ động (Remotion)",
+    "en": "Kinetic title (Remotion)"
+  },
+  "summary": {
+    "vi": "Cùng brief với mục kinetic-title, dựng bằng Remotion: tên sản phẩm trồi lên từng chữ, gạch nhấn quét ngang, câu giới thiệu hiện theo từng từ. Cài thẳng vào dự án Remotion như một Element.",
+    "en": "The kinetic-title brief built in Remotion: the product name rises letter by letter, an accent bar sweeps in, the tagline arrives word by word. Installs into a Remotion project as an Element."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối có quầng sáng màu nhấn trôi chậm. Dòng nhỏ \"Ra mắt\", rồi tên sản phẩm cỡ 220 px trồi lên từ mặt nạ từng chữ một, gạch màu quét từ trái sang, câu giới thiệu hiện theo từng từ. Cuối cùng cả khối trượt lên và mờ đi.",
+      "en": "A dark ground with a slowly drifting accent glow. A small \"Introducing\" line, then the 220 px product name rises out of a mask letter by letter, an accent bar sweeps from the left, and the tagline appears word by word. The whole block then lifts and fades out."
+    },
+    "what_to_change": {
+      "vi": "Tên sản phẩm, màu nhấn và ngôn ngữ là props của component. Câu giới thiệu và dòng nhỏ nằm trong đối tượng COPY. Kéo dài Sequence thì tiêu đề giữ lâu hơn: lối ra luôn bắt đầu 0,7 giây trước khi hết. Tên dài hơn khoảng 8 chữ cần giảm fontSize 220 của mặt nạ.",
+      "en": "Product name, accent colour and language are component props. The tagline and the small line live in the COPY object. Stretch the Sequence and the title holds longer: the exit always starts 0.7 s before the end. Names longer than about 8 letters need a smaller mask fontSize than 220."
+    },
+    "how_built": {
+      "vi": "Một component React, một file, không phụ thuộc gì ngoài remotion và @remotion/google-fonts. Mỗi giá trị tính từ useCurrentFrame() qua interpolate() và các hàm easing viết lại theo GSAP (expo.out, power3.out…), nên chuyển động khớp bản HyperFrames. Tên được chuẩn hoá NFC rồi tách grapheme bằng Intl.Segmenter. Font Be Vietnam Pro nạp từ Google Fonts với bộ con \"vietnamese\".",
+      "en": "One React component in one file, depending only on remotion and @remotion/google-fonts. Every value comes from useCurrentFrame() through interpolate() and GSAP-style easing functions (expo.out, power3.out…), so the motion matches the HyperFrames entry. The name is NFC-normalised and split into graphemes with Intl.Segmenter. Be Vietnam Pro loads from Google Fonts with the \"vietnamese\" subset."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Cảnh mở đầu video ra mắt sản phẩm",
+      "Tên tính năng mới trong video cập nhật",
+      "Thẻ tiêu đề cho bài giảng hoặc tập podcast"
+    ],
+    "en": [
+      "The opening shot of a product launch",
+      "A new feature name in an update video",
+      "A title card for a lesson or podcast episode"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Tên dài trên hai dòng",
+      "Logo dạng hình (dùng mục logo-sting)",
+      "Công ty từ 4 người trở lên chưa có giấy phép Remotion"
+    ],
+    "en": [
+      "Names that wrap onto two lines",
+      "Image logos (use logo-sting)",
+      "Companies of 4 or more people without a Remotion license"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Tên sản phẩm",
+      "Một câu giới thiệu cho mỗi ngôn ngữ",
+      "Màu thương hiệu"
+    ],
+    "en": [
+      "The product name",
+      "A one-line tagline per language",
+      "Your brand colour"
+    ]
+  },
+  "tags": [
+    "title",
+    "kinetic-type",
+    "launch",
+    "grapheme-split",
+    "mask-reveal",
+    "remotion-element"
+  ],
+  "video_type": [
+    "title"
+  ],
+  "engine": "remotion",
+  "engine_reason": {
+    "vi": "Khi video của bạn đã là một dự án React/Remotion: tiêu đề vào như một component có props, kéo vào Studio hoặc cài bằng `remotion elements use`, và thời lượng giữ đi theo Sequence. Bản HyperFrames cùng brief nhẹ hơn nếu bạn chưa dùng React.",
+    "en": "When your video is already a React/Remotion project: the title arrives as a component with props, dropped into Studio or installed with `remotion elements use`, and the hold follows the Sequence. The HyperFrames version of the same brief is lighter if you don't use React yet."
+  },
+  "engine_version": "4.0.550",
+  "libraries": [
+    "@remotion/google-fonts@4.0.550"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 6,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "product",
+      "type": "string",
+      "default": "Nhịp",
+      "label": {
+        "vi": "Tên sản phẩm",
+        "en": "Product name"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0.25,
+      "vi": "Dòng nhỏ \"Ra mắt\" trượt lên",
+      "en": "The small \"Introducing\" line slides up"
+    },
+    {
+      "at": 0.45,
+      "vi": "[Tên sản phẩm] trồi lên từng chữ, cách nhau 0,045 giây",
+      "en": "[Product name] rises letter by letter, 0.045 s apart"
+    },
+    {
+      "at": 1.25,
+      "vi": "Gạch màu nhấn quét từ trái sang",
+      "en": "The accent bar sweeps in from the left"
+    },
+    {
+      "at": 1.55,
+      "vi": "[Câu giới thiệu] hiện theo từng từ",
+      "en": "[Tagline] appears word by word"
+    },
+    {
+      "at": 5.3,
+      "vi": "Cả khối trượt lên và mờ đi",
+      "en": "The block lifts and fades out"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Tên sản phẩm (prop product)",
+      "Màu nhấn (prop accent)",
+      "Câu giới thiệu và dòng nhỏ (trong COPY)",
+      "Thời lượng giữ: kéo dài Sequence"
+    ],
+    "en": [
+      "Product name (product prop)",
+      "Accent colour (accent prop)",
+      "Tagline and small line (in COPY)",
+      "Hold length: stretch the Sequence"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 3.0,
+    "baseline_at": [
+      0.9,
+      3.0,
+      4.8
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 1,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  }
+}

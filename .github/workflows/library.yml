@@ -24,6 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - run: npm ci --prefix engines/remotion # validate reads the Element rules from its packages
       - run: node tools/validate.mjs
 
   build:
@@ -39,6 +40,9 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: brew install ffmpeg
       - run: npm ci
+      # Remotion entries build with the pinned harness in engines/remotion (Remotion License: free for
+      # individuals and teams of up to 3; see https://www.remotion.dev/docs/license).
+      - run: npm ci --prefix engines/remotion
       - run: node tools/build.mjs
       - run: node tools/catalog.mjs
         if: always()

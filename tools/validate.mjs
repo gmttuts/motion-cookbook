@@ -6,6 +6,7 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { readComponent, elementDependencies } from "./remotion.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ENTRIES = join(ROOT, "entries");
@@ -70,7 +71,13 @@ export function validateEntry(id) {
 
   // 3. Files that every entry carries
   const demoDir = join(dir, "demo");
-  for (const f of ["demo/index.html", "demo/hyperframes.json", "prompt.md"]) if (!existsSync(join(dir, f))) err(`${f} is missing`);
+  const isRemotion = entry.engine === "remotion";
+  for (const f of isRemotion ? ["prompt.md"] : ["demo/index.html", "demo/hyperframes.json", "prompt.md"]) if (!existsSync(join(dir, f))) err(`${f} is missing`);
+  if (entry.same_brief_as) {
+    const other = join(ENTRIES, entry.same_brief_as, "entry.json");
+    if (!existsSync(other)) err(`same_brief_as "${entry.same_brief_as}" is not an entry`);
+    else if (JSON.parse(readFileSync(other, "utf8")).engine === entry.engine) err(`same_brief_as "${entry.same_brief_as}" uses the same engine; it is for the same brief on another engine`);
+  }
   if (["adapted", "vendored-unmodified"].includes(entry.relationship) && !existsSync(join(dir, "NOTICE.md")))
     err("NOTICE.md is required for adapted or vendored entries (what came from where, what changed)");
 
@@ -81,8 +88,11 @@ export function validateEntry(id) {
     for (const h of ["## Tiếng Việt", "## English"]) if (!prompt.includes(h)) err(`prompt.md has no "${h}" section`);
   }
 
+  // 5r. Remotion: one component file, props that match the variables, deterministic frames.
+  if (isRemotion) validateRemotion(entry, demoDir, err);
+
   // 5. The demo agrees with the manifest
-  if (existsSync(join(demoDir, "index.html"))) {
+  if (!isRemotion && existsSync(join(demoDir, "index.html"))) {
     const demo = readDemo(demoDir);
     if (demo.html.normalize("NFC") !== demo.html) err("demo/index.html is not NFC");
     if (!demo.hasRoot) err('demo/index.html has no root with data-composition-id="main"');
@@ -161,6 +171,42 @@ export function validateEntry(id) {
     if (!existsSync(join(base, `${lang}-${t}s.jpg`))) err(`baseline/${lang}-${t}s.jpg is missing`);
 
   return { id, errors, warnings };
+}
+
+function langRules(entry, err) {
+  const lang = (entry.variables ?? []).find((v) => v.id === "lang");
+  if (!lang || lang.type !== "enum" || JSON.stringify([...(lang.options ?? [])].sort()) !== '["en","vi"]')
+    err('a "lang" enum variable with options vi and en is required');
+  else if (lang.default !== "vi") err('"lang" must default to "vi" (snapshots and the clip probe use the defaults)');
+  const f = entry.format ?? {};
+  for (const t of [entry.demo?.poster_at, ...(entry.demo?.baseline_at ?? []), ...(entry.beats ?? []).map((b) => b.at)])
+    if (typeof t === "number" && t >= f.duration_s) err(`time ${t}s is not inside the ${f.duration_s}s demo`);
+  if (f.width && f.height) {
+    const want = { "16:9": 16 / 9, "9:16": 9 / 16, "1:1": 1, "4:5": 4 / 5 }[f.aspect];
+    if (want && Math.abs(f.width / f.height - want) > 0.01) err(`format.aspect ${f.aspect} does not match ${f.width}x${f.height}`);
+  }
+}
+
+function validateRemotion(entry, demoDir, err) {
+  const c = readComponent(demoDir);
+  if (c.error) { err(`demo: ${c.error}`); return; }
+  if (c.source.normalize("NFC") !== c.source) err(`demo/${c.file} is not NFC`);
+  langRules(entry, err);
+  // Props with defaults are the variables: ({ lang = "vi", product = "Nhịp" }: Props)
+  const vars = new Map((entry.variables ?? []).map((v) => [v.id, v]));
+  for (const [k, d] of Object.entries(c.defaults)) {
+    const v = vars.get(k);
+    if (!v) err(`prop "${k}" has a default in demo/${c.file} but is not a variable in entry.json`);
+    else if (JSON.stringify(v.default) !== JSON.stringify(d)) err(`variable "${k}" default ${JSON.stringify(v.default)} vs demo ${JSON.stringify(d)}`);
+  }
+  for (const k of vars.keys()) if (!(k in c.defaults)) err(`variable "${k}" is not a prop with a default in demo/${c.file}`);
+  for (const p of elementDependencies(c.imports).problems) err(`demo/${c.file}: ${p}`);
+  const code = c.source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+  // Every frame is a function of useCurrentFrame(): no clocks, no unseeded randomness, no CSS animation.
+  if (/Math\.random\(|Date\.now\(|new Date\(|performance\.now\(/.test(code)) err(`demo/${c.file} uses a clock or Math.random(); use useCurrentFrame() and random(seed) from remotion`);
+  if (/\b(transition|animation)\s*:/.test(code)) err(`demo/${c.file} uses a CSS transition or animation; they do not render frame by frame in Remotion`);
+  if (/https?:\/\//.test(code)) err(`demo/${c.file} loads a remote URL; fonts come from @remotion/google-fonts, other files are not supported yet`);
+  if (/loadFont\(/.test(code) && !/subsets:\s*\[[^\]]*["']vietnamese["']/.test(code)) err(`demo/${c.file} loads a font without the "vietnamese" subset`);
 }
 
 export function listEntries() {

@@ -445,6 +445,11 @@
           }
         }
       }
+    },
+    "same_brief_as": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Id of the entry that renders the same brief (same copy, layout and timing) on another engine. The site shows the two side by side."
     }
   },
   "allOf": [

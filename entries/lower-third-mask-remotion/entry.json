@@ -1,0 +1,207 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "lower-third-mask-remotion",
+  "same_brief_as": "lower-third-mask",
+  "kind": "block",
+  "status": "tested",
+  "title": {
+    "vi": "Lower third quét mặt nạ (Remotion)",
+    "en": "Mask-sweep lower third (Remotion)"
+  },
+  "summary": {
+    "vi": "Cùng brief với mục lower-third-mask, dựng bằng Remotion: vệt màu quét ngang làm lộ tên người nói, chức danh hiện lên sau. Cài thẳng vào dự án Remotion như một Element để đè lên video phỏng vấn.",
+    "en": "The lower-third-mask brief built in Remotion: an accent sweep crosses and reveals the speaker's name, then the role fades up. Installs into a Remotion project as an Element to sit over interview footage."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Góc dưới trái: một vệt màu nhấn 8 px quét từ trái sang phải, tên người nói (76 px, đậm 800) lộ ra ngay sau vệt quét, chức danh trượt lên. Giữ khoảng 3,5 giây rồi tên bị xoá về bên phải. Nền trong demo là một tấm màu thay cho video.",
+      "en": "Lower left: an 8 px accent bar sweeps left to right, the speaker's name (76 px, weight 800) is revealed right behind it, and the role slides up. It holds for about 3.5 s, then the name wipes out to the right. The demo background is a colour plate standing in for footage."
+    },
+    "what_to_change": {
+      "vi": "Tên, màu nhấn và ngôn ngữ là props của component; chức danh nằm trong đối tượng COPY. Kéo dài Sequence thì lower third giữ lâu hơn: lối ra luôn bắt đầu 0,55 giây trước khi hết. Khi dùng thật, thay tấm nền bằng <OffthreadVideo> (hoặc bỏ nó và đặt component lên trên video) và bỏ lớp scrim nếu video đã đủ tối.",
+      "en": "Name, accent colour and language are component props; the role lives in the COPY object. Stretch the Sequence and the lower third holds longer: the exit always starts 0.55 s before the end. In real use, replace the plate with <OffthreadVideo> (or drop it and layer the component over your video) and drop the scrim if the footage is dark enough."
+    },
+    "how_built": {
+      "vi": "Phỏng theo block lt-mask-reveal của HyperFrames (Apache-2.0), viết lại thành một component React trong một file, không phụ thuộc gì ngoài remotion và @remotion/google-fonts. Mỗi giá trị tính từ useCurrentFrame() qua interpolate() và các hàm easing viết lại theo GSAP (power2.inOut, power3.out…), nên chuyển động khớp bản HyperFrames. Tên lộ ra bằng clip-path inset; vệt quét nằm trên một rãnh rộng đúng bằng tên nên quãng quét tự theo độ dài tên. Khung tên chừa 0,34 em phía trên để dấu chồng của chữ tiếng Việt không bị cắt. Font Be Vietnam Pro nạp từ Google Fonts với bộ con \"vietnamese\".",
+      "en": "Adapted from HyperFrames' lt-mask-reveal block (Apache-2.0) and rewritten as one React component in one file, depending only on remotion and @remotion/google-fonts. Every value comes from useCurrentFrame() through interpolate() and GSAP-style easing functions (power2.inOut, power3.out…), so the motion matches the HyperFrames entry. The name is revealed with a clip-path inset; the sweep rides a track exactly as wide as the name, so its travel follows the name length. The name box keeps 0.34 em above the text so stacked Vietnamese marks are never clipped. Be Vietnam Pro loads from Google Fonts with the \"vietnamese\" subset."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Giới thiệu người nói trong video phỏng vấn",
+      "Tên khách mời podcast có hình",
+      "Chú thích tên địa điểm hoặc sản phẩm trên cảnh quay"
+    ],
+    "en": [
+      "Introducing a speaker in an interview",
+      "Guest names on a video podcast",
+      "Labelling a place or product over footage"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Tên dài hơn khoảng 28 ký tự ở cỡ 76 px",
+      "Phụ đề chạy theo lời nói (dùng mục phụ đề)",
+      "Công ty từ 4 người trở lên chưa có giấy phép Remotion"
+    ],
+    "en": [
+      "Names longer than about 28 characters at 76 px",
+      "Running captions (use a captions entry)",
+      "Companies of 4 or more people without a Remotion license"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Tên và chức danh người nói",
+      "Video nền",
+      "Màu thương hiệu"
+    ],
+    "en": [
+      "The speaker's name and role",
+      "Background footage",
+      "Your brand colour"
+    ]
+  },
+  "tags": [
+    "lower-third",
+    "name-title",
+    "clip-path",
+    "mask-reveal",
+    "overlay",
+    "remotion-element"
+  ],
+  "video_type": [
+    "lower-third"
+  ],
+  "engine": "remotion",
+  "engine_reason": {
+    "vi": "Khi video của bạn đã là một dự án React/Remotion: lower third vào như một component có props, kéo vào Studio hoặc cài bằng `remotion elements use`, đặt trong một Sequence trên video, và thời lượng giữ đi theo Sequence. Bản HyperFrames cùng brief nhẹ hơn nếu bạn chưa dùng React.",
+    "en": "When your video is already a React/Remotion project: the lower third arrives as a component with props, dropped into Studio or installed with `remotion elements use`, placed in a Sequence over your footage, and the hold follows the Sequence. The HyperFrames version of the same brief is lighter if you don't use React yet."
+  },
+  "engine_version": "4.0.550",
+  "libraries": [
+    "@remotion/google-fonts@4.0.550"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 4.8,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "name",
+      "type": "string",
+      "default": "Đặng Ngọc Hằng",
+      "label": {
+        "vi": "Tên",
+        "en": "Name"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ffd23f",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0.1,
+      "vi": "Vệt màu nhấn xuất hiện ở mép trái tên",
+      "en": "The accent bar appears at the name's left edge"
+    },
+    {
+      "at": 0.16,
+      "vi": "[Tên] lộ ra theo vệt quét trong 0,5 giây",
+      "en": "[Name] is revealed behind the sweep over 0.5 s"
+    },
+    {
+      "at": 0.55,
+      "vi": "[Chức danh] trượt lên 14 px và hiện rõ",
+      "en": "[Role] slides up 14 px and fades in"
+    },
+    {
+      "at": 4.25,
+      "vi": "Chức danh mờ đi, tên bị xoá về bên phải",
+      "en": "The role fades and the name wipes out to the right"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Tên (prop name)",
+      "Màu nhấn (prop accent)",
+      "Chức danh (trong COPY)",
+      "Tấm nền thành video thật (<OffthreadVideo>)",
+      "Thời lượng giữ: kéo dài Sequence"
+    ],
+    "en": [
+      "Name (name prop)",
+      "Accent colour (accent prop)",
+      "Role (in COPY)",
+      "The plate for real footage (<OffthreadVideo>)",
+      "Hold length: stretch the Sequence"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 2.4,
+    "baseline_at": [
+      0.4,
+      2.4,
+      4.45
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 1,
+    "human_edits": false
+  },
+  "relationship": "adapted",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  },
+  "upstream": {
+    "repo": "heygen-com/hyperframes",
+    "path": "registry/blocks/lt-mask-reveal/lt-mask-reveal.html",
+    "commit": "c2c28794160d0334d085ead940a123a3c7a7db35",
+    "license": "Apache-2.0",
+    "url": "https://github.com/heygen-com/hyperframes/blob/c2c28794160d0334d085ead940a123a3c7a7db35/registry/blocks/lt-mask-reveal/lt-mask-reveal.html",
+    "author": "HeyGen"
+  },
+  "attribution": "Adapted from the lt-mask-reveal block of HyperFrames by HeyGen, Apache-2.0, via the lower-third-mask entry. Changes listed in NOTICE.md."
+}

@@ -1,0 +1,207 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "bar-chart-reveal-remotion",
+  "same_brief_as": "bar-chart-reveal",
+  "kind": "block",
+  "status": "tested",
+  "title": {
+    "vi": "Biểu đồ cột hiện dần (Remotion)",
+    "en": "Bar chart reveal (Remotion)"
+  },
+  "summary": {
+    "vi": "Cùng brief với mục bar-chart-reveal, dựng bằng Remotion: lưới vẽ ra, các cột mọc lên kèm số đếm, rồi một cột nổi màu nhấn để nói đúng một ý. Số viết theo kiểu từng ngôn ngữ (9,5 và 9.5). Cài thẳng vào dự án Remotion như một Element.",
+    "en": "The bar-chart-reveal brief built in Remotion: the grid draws in, bars grow with counting values, then one bar takes the accent to make a single point. Numbers follow each language's format (9,5 and 9.5). Installs into a Remotion project as an Element."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Thẻ trắng bo góc trên nền xám ấm. Tiêu đề \"Giờ tiết kiệm mỗi tuần\", tổng 42,5 đếm lên ở góc phải. Đường lưới quét từ trái sang, bảy cột theo nhóm mọc lên lần lượt, mỗi cột mang con số chạy theo đỉnh cột. Sau đó cột cao nhất chuyển sang màu nhấn, các cột còn lại lùi về xám nhạt. Dòng cuối ghi rõ đây là số liệu minh hoạ.",
+      "en": "A white rounded card on a warm grey ground. The title \"Hours saved per week\", with a total of 42.5 counting up on the right. Gridlines sweep in from the left, seven team bars grow one after another, each carrying a value that rides its top. Then the tallest bar turns the accent colour and the rest step back to light grey. A last line says the numbers are illustrative."
+    },
+    "what_to_change": {
+      "vi": "Ngôn ngữ và màu nhấn là props của component. Dữ liệu nằm trong mảng có kiểu DATA (tên nhóm theo từng ngôn ngữ và giá trị), cột cần làm nổi là HIGHLIGHT, thang trục là MAX và TICKS. Tiêu đề, câu phụ, nhãn tổng và dòng ghi chú nằm trong đối tượng COPY. Kéo dài Sequence thì biểu đồ giữ trạng thái cuối lâu hơn; mọi nhịp tính từ đầu Sequence.",
+      "en": "Language and accent colour are component props. Data lives in the typed DATA array (team names per language and values), the bar to highlight is HIGHLIGHT, the axis scale is MAX and TICKS. Title, subtitle, total label and footnote live in the COPY object. Stretch the Sequence and the chart holds its final state longer; every beat counts from the start of the Sequence."
+    },
+    "how_built": {
+      "vi": "Phỏng theo component animated-bar-chart của HyperFrames (Apache-2.0), qua mục bar-chart-reveal. Một component React, một file, không phụ thuộc gì ngoài remotion và @remotion/google-fonts. Mỗi giá trị tính từ useCurrentFrame() qua interpolate() và các hàm easing viết lại theo GSAP (expo.out, power3.out, power2.inOut), nên chuyển động khớp bản HyperFrames. Cột mọc bằng scaleY từ đáy, số đếm lên cùng đường cong với cột và được định dạng bằng Intl.NumberFormat theo ngôn ngữ. Chuỗi được chuẩn hoá NFC; nhãn hai dòng có dòng cao 1,3 để dấu nặng của dòng trên không chạm dấu của dòng dưới. Font Be Vietnam Pro nạp từ Google Fonts với bộ con \"vietnamese\".",
+      "en": "Adapted from HyperFrames' animated-bar-chart component (Apache-2.0) by way of the bar-chart-reveal entry. One React component in one file, depending only on remotion and @remotion/google-fonts. Every value comes from useCurrentFrame() through interpolate() and GSAP-style easing functions (expo.out, power3.out, power2.inOut), so the motion matches the HyperFrames entry. Bars grow with scaleY from the baseline, and values count up on the same curve, formatted with Intl.NumberFormat per language. Strings are NFC-normalised; two-line labels keep a 1.3 line height so a dot below on one line never meets the marks of the next. Be Vietnam Pro loads from Google Fonts with the \"vietnamese\" subset."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "So sánh một chỉ số giữa vài nhóm hoặc sản phẩm",
+      "Cảnh số liệu trong video kết quả quý",
+      "Minh hoạ lợi ích của sản phẩm bằng con số"
+    ],
+    "en": [
+      "Comparing one metric across a few teams or products",
+      "The numbers shot in a quarterly results video",
+      "Showing a product benefit with figures"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Hơn khoảng 8 cột (nhãn sẽ quá hẹp)",
+      "Chuỗi thời gian dài (dùng biểu đồ đường)",
+      "Giá trị âm",
+      "Công ty từ 4 người trở lên chưa có giấy phép Remotion"
+    ],
+    "en": [
+      "More than about 8 bars (labels get too narrow)",
+      "Long time series (use a line chart)",
+      "Negative values",
+      "Companies of 4 or more people without a Remotion license"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Dữ liệu thật và nguồn của nó",
+      "Một câu tiêu đề nói điều biểu đồ muốn nói",
+      "Màu thương hiệu"
+    ],
+    "en": [
+      "Your real data and its source",
+      "A title that says what the chart shows",
+      "Your brand colour"
+    ]
+  },
+  "tags": [
+    "chart",
+    "bar-chart",
+    "data",
+    "count-up",
+    "locale-numbers",
+    "remotion-element"
+  ],
+  "video_type": [
+    "chart"
+  ],
+  "engine": "remotion",
+  "engine_reason": {
+    "vi": "Khi video của bạn đã là một dự án React/Remotion: biểu đồ vào như một component có props, dữ liệu là một mảng có kiểu, kéo vào Studio hoặc cài bằng `remotion elements use`, và thời lượng giữ đi theo Sequence. Bản HyperFrames cùng brief nhẹ hơn nếu bạn chưa dùng React.",
+    "en": "When your video is already a React/Remotion project: the chart arrives as a component with props and its data as a typed array, dropped into Studio or installed with `remotion elements use`, and the hold follows the Sequence. The HyperFrames version of the same brief is lighter if you don't use React yet."
+  },
+  "engine_version": "4.0.550",
+  "libraries": [
+    "@remotion/google-fonts@4.0.550"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 6,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "Thẻ trắng đã có trên hình và trồi nhẹ vào chỗ",
+      "en": "The white card is on screen and settles into place"
+    },
+    {
+      "at": 0.2,
+      "vi": "Dòng nhỏ, [tiêu đề] và câu phụ hiện lần lượt",
+      "en": "The small line, [title] and subtitle arrive in turn"
+    },
+    {
+      "at": 0.55,
+      "vi": "Đường lưới quét từ trái sang, số trên trục hiện ra",
+      "en": "Gridlines sweep in from the left, axis numbers appear"
+    },
+    {
+      "at": 1,
+      "vi": "[Các cột] mọc lên cách nhau 0,08 giây, số đếm theo đỉnh cột; [tổng] đếm lên",
+      "en": "[Bars] grow 0.08 s apart with values riding their tops; [total] counts up"
+    },
+    {
+      "at": 3,
+      "vi": "Cột cao nhất chuyển màu nhấn, các cột khác lùi về xám",
+      "en": "The tallest bar takes the accent, the rest step back to grey"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Dữ liệu (mảng DATA)",
+      "Cột làm nổi (HIGHLIGHT)",
+      "Thang trục (MAX, TICKS)",
+      "Tiêu đề, câu phụ, ghi chú nguồn (trong COPY)",
+      "Màu nhấn (prop accent)",
+      "Thời lượng giữ: kéo dài Sequence"
+    ],
+    "en": [
+      "Data (DATA array)",
+      "Highlighted bar (HIGHLIGHT)",
+      "Axis scale (MAX, TICKS)",
+      "Title, subtitle, source note (in COPY)",
+      "Accent colour (accent prop)",
+      "Hold length: stretch the Sequence"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 4.5,
+    "baseline_at": [
+      2.85,
+      4.5,
+      5.8
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 1,
+    "human_edits": false
+  },
+  "relationship": "adapted",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  },
+  "upstream": {
+    "repo": "heygen-com/hyperframes",
+    "path": "registry/components/animated-bar-chart/animated-bar-chart.html",
+    "commit": "c2c28794160d0334d085ead940a123a3c7a7db35",
+    "license": "Apache-2.0",
+    "url": "https://github.com/heygen-com/hyperframes/blob/c2c28794160d0334d085ead940a123a3c7a7db35/registry/components/animated-bar-chart/animated-bar-chart.html",
+    "author": "HeyGen"
+  },
+  "attribution": "Adapted from the animated-bar-chart component of HyperFrames by HeyGen, Apache-2.0, by way of the bar-chart-reveal entry. Changes listed in NOTICE.md."
+}

@@ -1,0 +1,19 @@
+{
+  "name": "motion-cookbook-remotion-harness",
+  "private": true,
+  "description": "Builds and checks the Remotion entries. Pinned to the engine_version of those entries.",
+  "license": "Apache-2.0",
+  "scripts": {},
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "@remotion/studio-protocol": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -5,3 +5,4 @@ entries/*/demo/.hyperframes/
 entries/*/demo/renders/
 .DS_Store
 site/
+engines/remotion/.work/
