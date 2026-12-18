@@ -1,0 +1,253 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "voiceover-explainer-remotion",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Video giải thích có giọng đọc (Remotion)",
+    "en": "Narrated explainer (Remotion)"
+  },
+  "summary": {
+    "vi": "Video giải thích ba cảnh có giọng đọc thật cho từng ngôn ngữ: cảnh đổi theo từng câu bằng TransitionSeries, phụ đề kiểu TikTok sáng lên theo từng từ, dạng sóng tính từ chính file giọng đọc. Chỉ có bản Remotion. Cài vào dự án như một Element, kèm hai file giọng đọc.",
+    "en": "A three-scene explainer with a real voice-over in each language: scenes change on each sentence with TransitionSeries, TikTok-style captions light up word by word, and the waveform is computed from the voice-over file itself. Remotion only. Installs into a project as an Element, both voice files included."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối, một màu nhấn. Cảnh 1: thẻ cuộc họp với ba người, nút kết thúc được bấm đúng lúc giọng đọc nói \"Họp xong\", rồi tờ biên bản trống trồi lên bên phải. Cảnh 2 (chuyển mờ): thẻ \"Nhịp đang nghe\" có dạng sóng chạy theo giọng đọc thật; trên biên bản, ba việc cần làm được gõ ra từng chữ khi giọng đọc nói \"ghi lại từng ý\", rồi tên người phụ trách hiện cạnh từng việc. Cảnh 3 (quét ngang): \"Dùng thử miễn phí\" trồi lên từng từ đúng lúc được đọc, kèm câu phụ và nút. Phụ đề một dòng ở dưới, từ đang đọc mang màu nhấn. Góc trên ghi rõ \"Giọng đọc tổng hợp · nội dung mẫu\".",
+      "en": "A dark ground with one accent colour. Scene 1: a meeting card with three people; the end-call button is pressed as the voice says \"Every meeting ends\", then an empty notes document rises on the right. Scene 2 (fade): a \"Nhịp is listening\" card whose waveform follows the real voice; in the document, three action items are typed out letter by letter as the voice says \"writes down each point\", then an owner appears next to each one. Scene 3 (wipe): \"Try it free\" rises word by word as it is spoken, with a subline and a button. A one-line caption sits at the bottom, the spoken word in the accent colour. The top corner says \"Synthetic voice · sample content\"."
+    },
+    "what_to_change": {
+      "vi": "Ngôn ngữ, màu nhấn và việc bật phụ đề là props của component. Chữ trên màn hình nằm trong COPY. Để dùng giọng của bạn: thay hai file trong public/voiceover-explainer-remotion/, thay mảng CAPTIONS (chữ trong kịch bản kèm mốc từng từ, tính bằng mili giây từ đầu giọng đọc), rồi sửa COPY.cuts (lúc đổi cảnh, giữa khoảng lặng sau câu 1 và câu 2, cộng VO_DELAY_S) và COPY.cue (số thứ tự của từ kích hoạt từng nhịp). Tên thương hiệu nằm trong BRAND, nhưng giọng đọc vẫn nói \"Nhịp\": đổi tên thì phải thu lại giọng. Kéo dài Sequence thì cảnh cuối giữ lâu hơn.",
+      "en": "Language, accent colour and whether captions show are component props. On-screen text lives in COPY. To use your own voice: replace the two files in public/voiceover-explainer-remotion/, replace the CAPTIONS arrays (script words with per-word timings in ms from the start of the voice), then update COPY.cuts (the scene changes: the middle of the pause after sentences 1 and 2, plus VO_DELAY_S) and COPY.cue (the index of the word that triggers each beat). The brand name is in BRAND, but the voice still says \"Nhịp\": a new name needs a new recording. Stretch the Sequence and the last scene holds longer."
+    },
+    "how_built": {
+      "vi": "Một component React, một file. Ba cảnh nằm trong <TransitionSeries> của @remotion/transitions: fade() giữa cảnh 1 và 2, wipe() giữa cảnh 2 và 3, mỗi chuyển cảnh 14 khung căn giữa khoảng lặng giữa hai câu, nên mỗi ngôn ngữ có mốc đổi cảnh riêng. Phụ đề dùng createTikTokStyleCaptions của @remotion/captions trên mảng Caption tĩnh; trang phụ đề ngắt theo cụm bằng pageBreakAfter. Dạng sóng dùng useAudioData và visualizeAudio của @remotion/media-utils: mỗi vạch là độ lớn của giọng đọc ở một khung hình, vạch mới nhất bên phải. Giọng tiếng Việt tạo bằng VieNeu-TTS v3 Turbo (giọng mẫu \"Mai Anh\"), giọng tiếng Anh bằng Kokoro-82M (giọng af_heart), cả hai Apache-2.0. Mốc từng từ lấy từ whisper.cpp (large-v3-turbo), chữ lấy từ kịch bản: Whisper nghe \"Họp\" thành \"Học\" và \"Nhịp\" thành \"Njip\", nên từ kịch bản được ghép với từ Whisper bằng difflib trên khoá đã bỏ dấu. Mép từng từ của Whisper lệch sớm tới 0,39 giây, nên mỗi mép được dời về khoảng lặng hoặc chỗ ngắt phụ âm gần nhất trên dạng sóng, rồi kiểm lại bằng cách cắt âm thanh ở đó và cho Whisper nghe. Mọi giá trị tính từ useCurrentFrame(); chữ chuẩn hoá NFC, tách grapheme bằng Intl.Segmenter; Be Vietnam Pro nạp với bộ con \"vietnamese\".",
+      "en": "One React component in one file. The three scenes sit in a <TransitionSeries> from @remotion/transitions: fade() between scenes 1 and 2, wipe() between 2 and 3, each transition 14 frames centred on the pause between two sentences, so each language has its own cut points. Captions use createTikTokStyleCaptions from @remotion/captions on a static Caption array; pages break at phrases with pageBreakAfter. The waveform uses useAudioData and visualizeAudio from @remotion/media-utils: each bar is the voice's loudness at one frame, newest on the right. The Vietnamese voice was made with VieNeu-TTS v3 Turbo (preset voice \"Mai Anh\"), the English one with Kokoro-82M (voice af_heart), both Apache-2.0. Per-word timings come from whisper.cpp (large-v3-turbo), the text from the script: Whisper heard \"Họp\" as \"Học\" and \"Nhịp\" as \"Njip\", so script words were matched to Whisper's with difflib on tone-stripped keys. Whisper's word edges ran up to 0.39 s early, so each edge was moved to the nearest pause or consonant closure in the waveform, then checked by cutting the audio there and transcribing it again. Every value comes from useCurrentFrame(); text is NFC-normalised and split into graphemes with Intl.Segmenter; Be Vietnam Pro loads with the \"vietnamese\" subset."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Video giới thiệu tính năng 10 giây có giọng đọc",
+      "Quảng cáo ngắn hai ngôn ngữ, mỗi ngôn ngữ một giọng",
+      "Video giải thích mà người xem có thể tắt tiếng vẫn hiểu nhờ phụ đề"
+    ],
+    "en": [
+      "A 10-second narrated feature video",
+      "Short bilingual ads with a voice per language",
+      "Explainers that still work muted, thanks to the captions"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Video không có giọng đọc (dùng how-it-works-steps)",
+      "Lời thoại dài nhiều phút: tách thành nhiều Sequence và dùng useWindowedAudioData",
+      "Khung dọc 9:16 (dùng captions-karaoke-vertical-remotion)",
+      "Công ty từ 4 người trở lên chưa có giấy phép Remotion"
+    ],
+    "en": [
+      "Videos without a voice-over (use how-it-works-steps)",
+      "Minutes of speech: split it into Sequences and use useWindowedAudioData",
+      "9:16 vertical video (use captions-karaoke-vertical-remotion)",
+      "Companies of 4 or more people without a Remotion license"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Kịch bản ba câu cho mỗi ngôn ngữ",
+      "File giọng đọc cho mỗi ngôn ngữ (TTS hoặc thu âm)",
+      "Mốc thời gian từng từ (whisper.cpp hoặc công cụ khác)",
+      "Ba việc cần làm mẫu và màu thương hiệu"
+    ],
+    "en": [
+      "A three-sentence script per language",
+      "A voice-over file per language (TTS or recorded)",
+      "Per-word timings (whisper.cpp or another tool)",
+      "Three sample action items and your brand colour"
+    ]
+  },
+  "tags": [
+    "explainer",
+    "voice-over",
+    "captions",
+    "word-timing",
+    "waveform",
+    "audio-reactive",
+    "scene-transitions",
+    "bilingual",
+    "remotion-element"
+  ],
+  "video_type": [
+    "feature",
+    "captions",
+    "transition"
+  ],
+  "engine": "remotion",
+  "engine_reason": {
+    "vi": "Ba thứ ở đây Remotion có sẵn gói riêng: TransitionSeries ghép cảnh và chuyển cảnh mà không phải tự tính chồng khung, @remotion/captions chia trang phụ đề từ mốc từng từ, và @remotion/media-utils đọc file giọng đọc ngay trong React để vẽ dạng sóng thật. Các mục HyperFrames trong thư viện chưa có giọng đọc theo từng ngôn ngữ hay dạng sóng tính từ âm thanh.",
+    "en": "Remotion has a package for each of the three things here: TransitionSeries joins scenes and transitions without hand-computing overlaps, @remotion/captions pages captions from per-word timings, and @remotion/media-utils reads the voice-over inside React to draw a real waveform. None of the library's HyperFrames entries has a voice per language or a waveform computed from the audio."
+  },
+  "engine_version": "4.0.550",
+  "libraries": [
+    "@remotion/transitions@4.0.550",
+    "@remotion/captions@4.0.550",
+    "@remotion/media-utils@4.0.550",
+    "@remotion/google-fonts@4.0.550"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 9,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ (chọn cả giọng đọc)",
+        "en": "Language (also picks the voice)"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    },
+    {
+      "id": "showCaptions",
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "vi": "Hiện phụ đề",
+        "en": "Show captions"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "Thẻ cuộc họp với ba người hiện lên; giọng đọc bắt đầu ở 0,6 s",
+      "en": "The meeting card with three people appears; the voice starts at 0.6 s"
+    },
+    {
+      "at": 0.84,
+      "vi": "Nút kết thúc được bấm đúng từ \"xong\", thẻ chuyển sang \"Cuộc họp đã kết thúc\"",
+      "en": "The end-call button is pressed on \"ends\" (1.35 s in English), the card turns to \"Meeting ended\""
+    },
+    {
+      "at": 1.16,
+      "vi": "Tờ biên bản trống trồi lên bên phải",
+      "en": "The empty notes document rises on the right"
+    },
+    {
+      "at": 1.77,
+      "vi": "Chuyển mờ sang cảnh 2, căn giữa khoảng lặng sau câu đầu (bản tiếng Anh ở 2,23 s)",
+      "en": "Fade to scene 2, centred on the pause after the first sentence (2.23 s in English)"
+    },
+    {
+      "at": 2.12,
+      "vi": "\"Nhịp đang nghe\": dạng sóng chạy theo [giọng đọc]",
+      "en": "\"Nhịp is listening\": the waveform follows [the voice-over]"
+    },
+    {
+      "at": 3.16,
+      "vi": "[Ba việc cần làm] được gõ ra từng chữ khi giọng đọc nói \"ghi lại\"",
+      "en": "[Three action items] are typed out letter by letter as the voice says \"writes down\""
+    },
+    {
+      "at": 4.71,
+      "vi": "Tên [người phụ trách] hiện cạnh từng việc",
+      "en": "An [owner] appears next to each item"
+    },
+    {
+      "at": 5.87,
+      "vi": "Quét ngang sang cảnh cuối",
+      "en": "Wipe to the last scene"
+    },
+    {
+      "at": 6.32,
+      "vi": "[Lời kêu gọi] trồi lên từng từ đúng lúc được đọc, rồi câu phụ và nút; giữ đến hết",
+      "en": "[Call to action] rises word by word as it is spoken, then the subline and button; holds to the end"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Giọng đọc (public/voiceover-explainer-remotion/vo-vi.wav, vo-en.wav)",
+      "Mốc từng từ (CAPTIONS) và mốc đổi cảnh (COPY.cuts, COPY.cue)",
+      "Chữ trên màn hình (COPY)",
+      "Màu nhấn (prop accent)",
+      "Tắt phụ đề (prop showCaptions)",
+      "Kiểu chuyển cảnh: slide(), flip(), clockWipe() của @remotion/transitions",
+      "Thời lượng giữ cảnh cuối: kéo dài Sequence"
+    ],
+    "en": [
+      "Voice-over (public/voiceover-explainer-remotion/vo-vi.wav, vo-en.wav)",
+      "Word timings (CAPTIONS) and scene changes (COPY.cuts, COPY.cue)",
+      "On-screen text (COPY)",
+      "Accent colour (accent prop)",
+      "Captions off (showCaptions prop)",
+      "Transition style: slide(), flip(), clockWipe() from @remotion/transitions",
+      "Last scene's hold: stretch the Sequence"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 5.6,
+    "baseline_at": [
+      0.5,
+      1.6,
+      5.6,
+      8.4
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 1,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "Apache-2.0",
+    "footage": "none"
+  },
+  "known_issues": {
+    "vi": [
+      "Cả hai giọng đọc là giọng tổng hợp: tiếng Việt tạo bằng VieNeu-TTS với giọng mẫu \"Mai Anh\", tiếng Anh bằng Kokoro với giọng \"af_heart\". Hãy kiểm tra điều khoản của từng giọng mẫu trước khi dùng cho mục đích thương mại.",
+      "Mốc từng từ của Whisper kéo từ cuối câu vào khoảng lặng phía sau và lệch sớm tới 0,39 giây ở giữa câu. Mốc trong file đã được chỉnh theo dạng sóng; với giọng của bạn, hãy nghe lại hoặc kiểm như phần Kiểm tra trong prompt.",
+      "Mốc từng từ và mốc đổi cảnh tính bằng giây và không co giãn theo độ dài Sequence; chỉ cảnh cuối giữ lâu hơn.",
+      "Bản tiếng Anh đọc tên \"Nhịp\" theo cách phát âm tiếng Anh (TTS được cho chữ \"Nyip\")."
+    ],
+    "en": [
+      "Both voices are synthetic: the Vietnamese one from VieNeu-TTS with the preset voice \"Mai Anh\", the English one from Kokoro with the voice \"af_heart\". Check each preset's terms before commercial use.",
+      "Whisper's word timings stretch a sentence's last word into the pause after it and ran up to 0.39 s early mid-sentence. The timings in the file were corrected against the waveform; with your own voice, listen back or check as in the prompt's Check section.",
+      "Word timings and scene changes are in seconds and do not scale with the Sequence; only the last scene holds longer.",
+      "The English voice says \"Nhịp\" with an English pronunciation (the TTS was given \"Nyip\")."
+    ]
+  }
+}

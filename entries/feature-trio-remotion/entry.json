@@ -1,0 +1,204 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "feature-trio-remotion",
+  "same_brief_as": "feature-trio",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Bộ ba tính năng (Remotion)",
+    "en": "Feature trio (Remotion)"
+  },
+  "summary": {
+    "vi": "Cùng brief với mục feature-trio, dựng bằng Remotion: ba tính năng hiện lần lượt, mỗi thẻ có biểu tượng nét tự vẽ, tên và một câu mô tả, rồi cả ba cùng đứng trên màn hình. Cài thẳng vào dự án Remotion như một Element.",
+    "en": "The feature-trio brief built in Remotion: three features arrive one after another, each card with a self-drawing line icon, a name and one line of description, then all three stand together. Installs into a Remotion project as an Element."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối, quầng sáng màu nhấn trôi chậm ở góc trên. Dòng nhỏ \"Điểm nổi bật\" đứng sẵn từ khung đầu, câu tiêu đề trồi lên từ mặt nạ bên dưới, chữ \"Nhịp\" mang màu nhấn. Ba thẻ lần lượt đáp xuống cách nhau 1 giây: biểu tượng micro, dòng chữ có tia sáng, khay chia sẻ tự vẽ nét, rồi tên tính năng trồi lên và câu mô tả hiện ra. Từ giây 4 cả ba thẻ đứng yên đến hết.",
+      "en": "A dark ground with an accent glow drifting slowly at the top. A small \"Highlights\" line is in place from the first frame and the headline rises out of a mask below it, with \"Nhịp\" in the accent colour. Three cards land one second apart: a microphone, text lines with a sparkle and a share tray draw their own strokes, then the feature name rises and its description fades up. From second 4 all three cards hold still to the end."
+    },
+    "what_to_change": {
+      "vi": "Ngôn ngữ và màu nhấn là props của component. Tiêu đề, tên và mô tả của ba tính năng nằm trong đối tượng COPY, mỗi ngôn ngữ một bản; nhịp xuất hiện là mảng ARRIVALS. Thay biểu tượng trong mảng ICONS: mỗi nét là một hình SVG 64×64 kèm độ dài nét len (Math.ceil(getTotalLength()) + 1). Kéo dài Sequence thì ba thẻ giữ lâu hơn và quầng sáng trôi chậm hơn.",
+      "en": "Language and accent colour are component props. The headline and the three feature names and descriptions live in the COPY object, one per language; the arrival rhythm is the ARRIVALS array. Swap icons in the ICONS array: each stroke is one 64×64 SVG shape with its stroke length len (Math.ceil(getTotalLength()) + 1). Stretch the Sequence and the cards hold longer while the glow drifts more slowly."
+    },
+    "how_built": {
+      "vi": "Một component React, một file, không phụ thuộc gì ngoài remotion và @remotion/google-fonts. Mỗi giá trị tính từ useCurrentFrame() qua interpolate() và các hàm easing viết lại theo GSAP (expo.out, power2.inOut, power3.out, sine.inOut), nên chuyển động khớp bản HyperFrames. Nét biểu tượng có stroke-dasharray bằng đúng độ dài nét, rồi stroke-dashoffset chạy về 0. Tên tính năng nằm trong mặt nạ overflow chừa 0,32 em phía trên và 0,18 em phía dưới, nên dấu chồng và dấu nặng không bị cắt. Mọi chuỗi được chuẩn hoá NFC; font Be Vietnam Pro nạp từ Google Fonts với bộ con \"vietnamese\".",
+      "en": "One React component in one file, depending only on remotion and @remotion/google-fonts. Every value comes from useCurrentFrame() through interpolate() and GSAP-style easing functions (expo.out, power2.inOut, power3.out, sine.inOut), so the motion matches the HyperFrames entry. Each icon stroke gets a stroke-dasharray equal to its length, then stroke-dashoffset runs to 0. Feature names sit in an overflow mask with 0.32 em above and 0.18 em below, so stacked marks and the dot below are never clipped. Every string is NFC-normalised; Be Vietnam Pro loads from Google Fonts with the \"vietnamese\" subset."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Đoạn giữa video giới thiệu ứng dụng: ba lý do nên dùng",
+      "Video cập nhật phiên bản với ba điểm mới",
+      "Ảnh bìa hoặc slide tóm tắt tính năng"
+    ],
+    "en": [
+      "The middle of an app promo: three reasons to use it",
+      "A release video with three new things",
+      "A poster frame or slide that sums up the features"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Nhiều hơn ba tính năng (thẻ sẽ quá hẹp)",
+      "Mô tả dài hơn khoảng 75 ký tự",
+      "Quy trình có thứ tự (dùng how-it-works-steps)",
+      "Công ty từ 4 người trở lên chưa có giấy phép Remotion"
+    ],
+    "en": [
+      "More than three features (the cards get too narrow)",
+      "Descriptions longer than about 75 characters",
+      "An ordered process (use how-it-works-steps)",
+      "Companies of 4 or more people without a Remotion license"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Một câu tiêu đề",
+      "Ba tính năng, mỗi cái một tên ngắn và một câu mô tả",
+      "Ba biểu tượng dạng nét (hoặc dùng bộ có sẵn)",
+      "Màu thương hiệu"
+    ],
+    "en": [
+      "A headline",
+      "Three features, each with a short name and one line of description",
+      "Three line icons (or keep the ones included)",
+      "Your brand colour"
+    ]
+  },
+  "tags": [
+    "feature",
+    "cards",
+    "line-icon",
+    "stroke-draw",
+    "mask-reveal",
+    "app-promo",
+    "remotion-element"
+  ],
+  "video_type": [
+    "feature"
+  ],
+  "engine": "remotion",
+  "engine_reason": {
+    "vi": "Khi video của bạn đã là một dự án React/Remotion: cảnh vào như một component có props, biểu tượng là SVG nội tuyến, kéo vào Studio hoặc cài bằng `remotion elements use`, và thời lượng giữ đi theo Sequence. Bản HyperFrames cùng brief nhẹ hơn nếu bạn chưa dùng React.",
+    "en": "When your video is already a React/Remotion project: the scene arrives as a component with props and inline SVG icons, dropped into Studio or installed with `remotion elements use`, and the hold follows the Sequence. The HyperFrames version of the same brief is lighter if you don't use React yet."
+  },
+  "engine_version": "4.0.550",
+  "libraries": [
+    "@remotion/google-fonts@4.0.550"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 7,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#4fd1a5",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "Dòng nhỏ [Điểm nổi bật] đứng sẵn, để khung đầu không trống",
+      "en": "The small [Highlights] line is already in place, so the first frame is never empty"
+    },
+    {
+      "at": 0.12,
+      "vi": "[Tiêu đề] trồi lên theo từng từ, tên sản phẩm mang màu nhấn",
+      "en": "[Headline] rises word by word, the product name in the accent colour"
+    },
+    {
+      "at": 0.9,
+      "vi": "Thẻ 1 đáp xuống, biểu tượng tự vẽ nét, [tên tính năng 1] trồi lên, mô tả hiện ra",
+      "en": "Card 1 lands, its icon draws itself, [feature name 1] rises, the description fades up"
+    },
+    {
+      "at": 1.9,
+      "vi": "Thẻ 2, cùng nhịp",
+      "en": "Card 2, same rhythm"
+    },
+    {
+      "at": 2.9,
+      "vi": "Thẻ 3, cùng nhịp",
+      "en": "Card 3, same rhythm"
+    },
+    {
+      "at": 4.1,
+      "vi": "Cả ba thẻ đứng yên đến hết, quầng sáng vẫn trôi",
+      "en": "All three cards hold to the end while the glow keeps drifting"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Màu nhấn (prop accent)",
+      "Tiêu đề, tên và mô tả tính năng (trong COPY)",
+      "Ba biểu tượng SVG (mảng ICONS)",
+      "Nhịp xuất hiện (mảng ARRIVALS)",
+      "Thời lượng giữ: kéo dài Sequence"
+    ],
+    "en": [
+      "Accent colour (accent prop)",
+      "Headline, feature names and descriptions (in COPY)",
+      "The three SVG icons (ICONS array)",
+      "Arrival rhythm (ARRIVALS array)",
+      "Hold length: stretch the Sequence"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 5.5,
+    "baseline_at": [
+      1.85,
+      4.6,
+      6.8
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 2,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  }
+}

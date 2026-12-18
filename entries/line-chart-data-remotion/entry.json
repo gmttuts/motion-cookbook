@@ -1,0 +1,264 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "line-chart-data-remotion",
+  "kind": "block",
+  "status": "tested",
+  "title": {
+    "vi": "Biểu đồ đường từ dữ liệu (Remotion)",
+    "en": "Line chart from data (Remotion)"
+  },
+  "summary": {
+    "vi": "Dán dãy số và nhãn vào props, biểu đồ tự dàn trang: thang trục và vạch chia tròn số, vị trí nhãn, đường cong, điểm cao nhất được làm nổi, số viết theo kiểu từng ngôn ngữ. Đường vẽ dần, vùng màu hiện dưới đường, các điểm bật lên theo thứ tự, con số ở điểm nổi bật đếm lên.",
+    "en": "Paste your numbers and labels into props and the chart lays itself out: axis scale and round tick values, label positions, the curve, the highlighted peak, numbers written the way each language writes them. The line draws in, the area fades in under it, points pop along it, and the value on the highlighted point counts up."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối có quầng sáng màu nhấn. Tiêu đề \"Người dùng Nhịp mỗi tháng (số liệu mẫu)\" và dòng đơn vị ở góc trên trái. Đường lưới quét từ trái sang, số trên trục và nhãn T1 đến T7 hiện ra. Đường cong màu nhấn vẽ từ trái sang phải, vùng màu nhạt hiện dần bên dưới, các điểm bật lên khi đường đi tới. Cuối cùng điểm cao nhất đổi sang màu nhấn đặc, một vòng sóng lan ra, đường đứt nét chạy xuống trục và nhãn \"42 nghìn người\" đếm lên phía trên điểm.",
+      "en": "A dark ground with an accent glow. The title \"Monthly Nhịp users (sample data)\" and a unit line sit top left. Gridlines sweep in from the left, axis values and the Jan to Jul labels appear. The accent curve draws from left to right, a soft area fades in under it, and points pop as the line reaches them. Then the highest point fills with the accent, a ring ripples out, a dashed guide drops to the axis and the label \"42 thousand\" counts up above the point."
+    },
+    "what_to_change": {
+      "vi": "Mọi thứ là props, đổi trong bảng props của Studio, bằng --props khi render, hoặc trên Element: values (3 đến 12 số), labels, title, unit, highlight (max, last, none), accent, lang. Các số ngăn cách bằng dấu phẩy và dùng dấu chấm cho phần thập phân (12.5, 18, 15); muốn viết kiểu Việt 12,5 thì ngăn cách bằng dấu chấm phẩy (12,5; 18; 15). Không dùng dấu chấm để tách hàng nghìn: viết 1250000 hoặc 1 250 000. Để trống labels, title hoặc unit thì dùng mặc định theo ngôn ngữ (T1…T12 hoặc Jan…Dec); unit \"-\" là không có đơn vị. Kéo dài Sequence thì biểu đồ giữ lâu hơn: lối ra luôn bắt đầu 0,6 giây trước khi hết.",
+      "en": "Everything is a prop, changed in Studio's props panel, with --props on render, or on the Element: values (3 to 12 numbers), labels, title, unit, highlight (max, last, none), accent, lang. Separate numbers with commas and write decimals with a point (12.5, 18, 15); to write a decimal comma (12,5), separate with semicolons (12,5; 18; 15). Never use a point as a thousands separator: write 1250000 or 1 250 000. Leave labels, title or unit empty for the per-language default (T1…T12 or Jan…Dec); a unit of \"-\" means no unit. Stretch the Sequence and the chart holds longer: the exit always starts 0.6 s before the end."
+    },
+    "how_built": {
+      "vi": "Một component React, một file, chỉ dùng remotion, @remotion/paths và @remotion/google-fonts. Props là chuỗi nên dữ liệu được đọc lại trong component: tách theo dấu phẩy hoặc chấm phẩy, bỏ khoảng trắng, nhận dấu trừ Unicode. Thang trục dùng thuật toán \"nice numbers\" (bước 1, 2 hoặc 5 nhân luỹ thừa của 10), giữ số 0 khi dữ liệu gần 0, chừa khoảng trống phía trên cho nhãn số. Lề trái nới ra theo nhãn trục dài nhất. Đường là spline đơn điệu (không vọt quá điểm cao nhất), vẽ bằng evolvePath; mỗi điểm bật lên đúng lúc đường chạm tới nó, tính từ độ dài cung bằng getLength. Số định dạng bằng Intl.NumberFormat theo ngôn ngữ (vi 1.250.000 và 12,5; en 1,250,000 và 12.5). Dữ liệu sai hiện một thông báo trong video thay vì làm hỏng bản render. Mọi giá trị tính từ useCurrentFrame(); chuỗi chuẩn hoá NFC; độ dài tiêu đề đếm theo grapheme bằng Intl.Segmenter.",
+      "en": "One React component in one file, using only remotion, @remotion/paths and @remotion/google-fonts. Props are strings, so the component parses the data itself: split on commas or semicolons, spaces dropped, Unicode minus accepted. The axis uses the \"nice numbers\" algorithm (steps of 1, 2 or 5 times a power of ten), keeps zero when the data is near it, and leaves headroom for the value label. The left gutter widens with the longest tick label. The line is a monotone spline (it never overshoots the peak), drawn with evolvePath; each point pops exactly when the line reaches it, timed from its arc length with getLength. Numbers are formatted with Intl.NumberFormat per language (vi 1.250.000 and 12,5; en 1,250,000 and 12.5). Bad data shows a message in the video instead of breaking the render. Every value comes from useCurrentFrame(); strings are NFC-normalised; the title's length is counted in graphemes with Intl.Segmenter."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Một chỉ số theo tháng hoặc theo quý trong video báo cáo",
+      "Cùng một mẫu biểu đồ cho nhiều video, mỗi video một bộ số",
+      "Render hàng loạt từ bảng tính hoặc API bằng --props"
+    ],
+    "en": [
+      "One metric by month or quarter in a report video",
+      "One chart template reused across videos, each with its own numbers",
+      "Batch renders from a spreadsheet or an API with --props"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Nhiều đường trên cùng một biểu đồ",
+      "Hơn 12 điểm hoặc trục thời gian không đều",
+      "So sánh các nhóm không theo thứ tự (dùng biểu đồ cột)",
+      "Công ty từ 4 người trở lên chưa có giấy phép Remotion"
+    ],
+    "en": [
+      "Several lines on one chart",
+      "More than 12 points, or uneven time steps",
+      "Comparing unordered groups (use a bar chart)",
+      "Companies of 4 or more people without a Remotion license"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Dãy số thật, từ 3 đến 12 giá trị, và nguồn của nó",
+      "Nhãn cho từng điểm (hoặc để trống cho tháng)",
+      "Tiêu đề, đơn vị và màu thương hiệu"
+    ],
+    "en": [
+      "Your real series, 3 to 12 values, and its source",
+      "A label per point (or leave empty for months)",
+      "A title, a unit and your brand colour"
+    ]
+  },
+  "tags": [
+    "chart",
+    "line-chart",
+    "data",
+    "data-driven",
+    "count-up",
+    "locale-numbers",
+    "svg-path",
+    "remotion-element"
+  ],
+  "video_type": [
+    "chart"
+  ],
+  "engine": "remotion",
+  "engine_reason": {
+    "vi": "Video được tính ra từ dữ liệu: bạn dán số vào props và React dựng lại trục, vạch chia, nhãn và đường cho bộ số đó, không phải chỉnh tay toạ độ nào. Cùng một component dùng được trong bảng props của Studio, với --props khi render hàng loạt, hoặc như một Element có props trong dự án Remotion của bạn.",
+    "en": "The video is computed from data: paste numbers into props and React rebuilds the axis, ticks, labels and line for that series, with no coordinates to adjust by hand. The same component works from Studio's props panel, with --props for batch renders, or as an Element with props inside your Remotion project."
+  },
+  "engine_version": "4.0.550",
+  "libraries": [
+    "@remotion/google-fonts@4.0.550",
+    "@remotion/paths@4.0.550"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 6.5,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "values",
+      "type": "string",
+      "default": "12, 18, 15, 24, 31, 29, 42",
+      "label": {
+        "vi": "Giá trị (3–12 số; ngăn cách bằng dấu phẩy, thập phân dùng dấu chấm: 12.5, 18. Muốn viết 12,5 thì ngăn cách bằng dấu chấm phẩy: 12,5; 18)",
+        "en": "Values (3–12 numbers; comma-separated, decimal point: 12.5, 18. For a decimal comma, separate with semicolons: 12,5; 18)"
+      }
+    },
+    {
+      "id": "labels",
+      "type": "string",
+      "default": "",
+      "label": {
+        "vi": "Nhãn từng điểm (ngăn cách như giá trị; trống = T1, T2…)",
+        "en": "Point labels (separated like values; empty = Jan, Feb…)"
+      }
+    },
+    {
+      "id": "title",
+      "type": "string",
+      "default": "",
+      "label": {
+        "vi": "Tiêu đề (trống = tiêu đề mẫu)",
+        "en": "Title (empty = sample title)"
+      }
+    },
+    {
+      "id": "unit",
+      "type": "string",
+      "default": "",
+      "label": {
+        "vi": "Đơn vị, ví dụ %, triệu ₫ (trống = đơn vị mẫu; \"-\" = không có)",
+        "en": "Unit, e.g. %, M (empty = sample unit; \"-\" = none)"
+      }
+    },
+    {
+      "id": "highlight",
+      "type": "enum",
+      "default": "max",
+      "options": [
+        "max",
+        "last",
+        "none"
+      ],
+      "label": {
+        "vi": "Điểm làm nổi (cao nhất, cuối cùng, không có)",
+        "en": "Highlighted point (highest, last, none)"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0.15,
+      "vi": "[Tiêu đề] và dòng [đơn vị] trồi lên ở góc trên trái",
+      "en": "[Title] and the [unit] line rise in, top left"
+    },
+    {
+      "at": 0.35,
+      "vi": "Đường lưới quét từ trái sang; số trên trục và [nhãn] hiện ra",
+      "en": "Gridlines sweep in from the left; axis values and [labels] appear"
+    },
+    {
+      "at": 1.1,
+      "vi": "Đường vẽ dần trong 1,9 giây, vùng màu hiện dưới đường, [các điểm] bật lên khi đường chạm tới",
+      "en": "The line draws over 1.9 s, the area fades in under it, [points] pop as the line reaches them"
+    },
+    {
+      "at": 3.15,
+      "vi": "Điểm [cao nhất hoặc cuối cùng] đổi màu, vòng sóng lan ra, đường đứt nét xuống trục, [giá trị] đếm lên",
+      "en": "The [highest or last] point fills, a ring ripples out, a dashed guide drops to the axis, the [value] counts up"
+    },
+    {
+      "at": 5.9,
+      "vi": "Cả biểu đồ trượt lên và mờ đi (0,6 giây trước khi hết Sequence)",
+      "en": "The whole chart lifts and fades (0.6 s before the Sequence ends)"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Dãy số (prop values)",
+      "Nhãn từng điểm (prop labels)",
+      "Tiêu đề và đơn vị (props title, unit)",
+      "Điểm làm nổi (prop highlight)",
+      "Màu nhấn (prop accent)",
+      "Thời lượng giữ: kéo dài Sequence"
+    ],
+    "en": [
+      "The series (values prop)",
+      "Point labels (labels prop)",
+      "Title and unit (title, unit props)",
+      "Highlighted point (highlight prop)",
+      "Accent colour (accent prop)",
+      "Hold length: stretch the Sequence"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 4.6,
+    "baseline_at": [
+      2.0,
+      4.6,
+      5.6
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 2,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  },
+  "known_issues": {
+    "vi": [
+      "Viết \"12,5, 18\" (dấu phẩy thập phân mà không có dấu chấm phẩy) sẽ được đọc thành ba số 12, 5 và 18 mà không báo lỗi. Có số thập phân kiểu Việt thì phải ngăn cách bằng dấu chấm phẩy.",
+      "Trục chừa ít nhất 15% phía trên cho nhãn số, nên có lúc vượt qua giới hạn tự nhiên của dữ liệu: dãy phần trăm có 98 sẽ có vạch 120.",
+      "Đã thử với 3 điểm, 12 điểm cỡ 1.547.000, số âm, dãy phẳng, tiêu đề tiếng Việt hai dòng và dữ liệu sai: không chồng chữ. Nhãn dài hơn khoảng 8 ký tự với 12 điểm sẽ xuống hai dòng; tiêu đề dài hơn khoảng 120 ký tự (ba dòng) sẽ chạm vào vùng biểu đồ.",
+      "Đường cong giữa các điểm là nội suy cho dễ nhìn, không phải dữ liệu; với số liệu thưa và cần chính xác, hãy nói rõ chỉ các điểm là số thật."
+    ],
+    "en": [
+      "Writing \"12,5, 18\" (a decimal comma without semicolons) reads as three numbers, 12, 5 and 18, with no error. Decimal commas need semicolons as separators.",
+      "The axis keeps at least 15% headroom for the value label, so it can pass the data's natural limit: a percentage series that reaches 98 gets a 120 tick.",
+      "Tested with 3 points, 12 points around 1,547,000, negative values, a flat series, a two-line Vietnamese title and invalid data: no overlaps. With 12 points, labels longer than about 8 characters wrap to two lines; titles longer than about 120 characters (three lines) reach the plot.",
+      "The curve between points is interpolation for readability, not data; for sparse series where precision matters, say that only the points are real values."
+    ]
+  }
+}

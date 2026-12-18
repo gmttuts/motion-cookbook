@@ -6,7 +6,8 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
-import { readComponent, elementDependencies } from "./remotion.mjs";
+import { readComponent, elementDependencies, publicFiles } from "./remotion.mjs";
+import * as fframes from "./fframes.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ENTRIES = join(ROOT, "entries");
@@ -72,7 +73,9 @@ export function validateEntry(id) {
   // 3. Files that every entry carries
   const demoDir = join(dir, "demo");
   const isRemotion = entry.engine === "remotion";
-  for (const f of isRemotion ? ["prompt.md"] : ["demo/index.html", "demo/hyperframes.json", "prompt.md"]) if (!existsSync(join(dir, f))) err(`${f} is missing`);
+  const isFFrames = entry.engine === "fframes";
+  const required = isRemotion ? ["prompt.md"] : isFFrames ? ["prompt.md", "demo/Cargo.toml", "demo/Cargo.lock", "demo/src/main.rs"] : ["demo/index.html", "demo/hyperframes.json", "prompt.md"];
+  for (const f of required) if (!existsSync(join(dir, f))) err(`${f} is missing`);
   if (entry.same_brief_as) {
     const other = join(ENTRIES, entry.same_brief_as, "entry.json");
     if (!existsSync(other)) err(`same_brief_as "${entry.same_brief_as}" is not an entry`);
@@ -90,9 +93,11 @@ export function validateEntry(id) {
 
   // 5r. Remotion: one component file, props that match the variables, deterministic frames.
   if (isRemotion) validateRemotion(entry, demoDir, err);
+  // 5f. fframes: a Rust crate pinned to engine_version, the variables as command-line flags, fonts in media/.
+  if (isFFrames && existsSync(join(demoDir, "Cargo.toml"))) validateFFrames(entry, demoDir, err);
 
   // 5. The demo agrees with the manifest
-  if (!isRemotion && existsSync(join(demoDir, "index.html"))) {
+  if (!isRemotion && !isFFrames && existsSync(join(demoDir, "index.html"))) {
     const demo = readDemo(demoDir);
     if (demo.html.normalize("NFC") !== demo.html) err("demo/index.html is not NFC");
     if (!demo.hasRoot) err('demo/index.html has no root with data-composition-id="main"');
@@ -206,7 +211,68 @@ function validateRemotion(entry, demoDir, err) {
   if (/Math\.random\(|Date\.now\(|new Date\(|performance\.now\(/.test(code)) err(`demo/${c.file} uses a clock or Math.random(); use useCurrentFrame() and random(seed) from remotion`);
   if (/\b(transition|animation)\s*:/.test(code)) err(`demo/${c.file} uses a CSS transition or animation; they do not render frame by frame in Remotion`);
   if (/https?:\/\//.test(code)) err(`demo/${c.file} loads a remote URL; fonts come from @remotion/google-fonts, other files are not supported yet`);
+  // Shipped files: demo/public/<id>/..., each one read with staticFile("<id>/...") and nothing else.
+  const pub = publicFiles(demoDir);
+  for (const f of pub) if (!f.startsWith(`${entry.id}/`)) err(`demo/public/${f} must live under demo/public/${entry.id}/ so it cannot clash with the user's own public files`);
+  const refs = [...code.matchAll(/staticFile\(\s*["'`]([^"'`]+)["'`]\s*\)/g)].map((m) => m[1]);
+  for (const r of refs) if (!pub.includes(r)) err(`staticFile("${r}") has no file at demo/public/${r}`);
+  for (const f of pub) if (!refs.includes(f)) err(`demo/public/${f} is not used with staticFile()`);
+  if (/staticFile\(\s*[^"'`\s]/.test(code)) err(`demo/${c.file}: pass staticFile() a string literal, so the files it needs can be checked`);
   if (/loadFont\(/.test(code) && !/subsets:\s*\[[^\]]*["']vietnamese["']/.test(code)) err(`demo/${c.file} loads a font without the "vietnamese" subset`);
+}
+
+/** HTTP clients a video crate has no use for: a render must not fetch anything. */
+const NETWORK_CRATES = ["reqwest", "ureq", "hyper", "isahc", "attohttpc", "surf", "curl", "minreq", "ehttp", "tungstenite"];
+
+function validateFFrames(entry, demoDir, err) {
+  const c = fframes.readCrate(demoDir);
+  if (c.error) { err(c.error); return; }
+  langRules(entry, err);
+  // One shared target directory (engines/fframes/target): package and binary are named after the entry.
+  if (c.name !== entry.id) err(`demo/Cargo.toml: package name "${c.name}" must be the entry id "${entry.id}" (fframes entries share one target directory)`);
+  if (c.bin !== entry.id) err(`demo/Cargo.toml: binary name "${c.bin}" must be the entry id "${entry.id}"`);
+  if (!/^\[workspace\]\s*$/m.test(c.toml)) err("demo/Cargo.toml needs an empty [workspace] table, so the crate builds on its own");
+  // Every fframes crate pinned exactly to engine_version: fframes, fframes_skia_renderer, fframes_native_player, fframes-dylib.
+  if (!c.pins.some((p) => p.crate === "fframes")) err("demo/Cargo.toml does not depend on fframes");
+  for (const p of c.pins) if (p.version !== `=${entry.engine_version}`) err(`demo/Cargo.toml: ${p.crate} must be pinned as "=${entry.engine_version}" (found ${p.version ?? "no version"})`);
+  if (c.lock) {
+    const lock = readFileSync(join(demoDir, "Cargo.lock"), "utf8");
+    const locked = (name) => [...lock.matchAll(new RegExp(`^name = "${name}"\\nversion = "([^"]+)"`, "gm"))].map((m) => m[1]);
+    for (const v of locked("fframes")) if (v !== entry.engine_version) err(`demo/Cargo.lock has fframes ${v}, entry.json says ${entry.engine_version}`);
+    if (!locked(entry.id).length) err(`demo/Cargo.lock does not list the package "${entry.id}": run cargo build once after renaming`);
+    for (const n of NETWORK_CRATES) if (locked(n).length) err(`demo/Cargo.lock pulls in ${n}: an fframes demo must not fetch anything over the network`);
+  }
+  // Build output never lives in the entry: it would end up in the zip and the site.
+  for (const d of ["target", "frames"]) if (existsSync(join(demoDir, d))) err(`demo/${d}/ exists: build with CARGO_TARGET_DIR=engines/fframes/target (node tools/build.mjs does) and delete it`);
+  // The variables are command-line flags of the video, global so they follow any subcommand: `render --lang en`.
+  const vars = new Map((entry.variables ?? []).map((v) => [v.id, v]));
+  for (const a of c.args) {
+    const v = vars.get(a.id);
+    if (!v) { err(`demo/src/main.rs: flag --${a.id} is not a variable in entry.json`); continue; }
+    if (!a.long || !a.global) err(`demo/src/main.rs: flag --${a.id} needs #[arg(long, global = true)] so it works after any command (render --${a.id} ...)`);
+    if (a.default === undefined) err(`demo/src/main.rs: flag --${a.id} has no default_value`);
+    else if (a.default !== String(v.default)) err(`variable "${a.id}" default ${JSON.stringify(v.default)} vs demo/src/main.rs ${JSON.stringify(a.default)}`);
+    if (v.type === "enum" && JSON.stringify(a.options) !== JSON.stringify(v.options)) err(`variable "${a.id}" options ${v.options} vs demo/src/main.rs value_parser ${a.options ?? "(none)"}`);
+  }
+  for (const k of vars.keys()) if (!c.args.some((a) => a.id === k)) err(`variable "${k}" is not a command-line flag (--${k}) in demo/src/main.rs`);
+  // Sources: NFC, deterministic, offline.
+  for (const { file, source } of fframes.rustSources(demoDir)) {
+    if (source.normalize("NFC") !== source) err(`demo/${file} is not NFC`);
+    const code = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1"); // keep "https://..." strings
+    if (file === "build.rs") continue; // build scripts run rustc and set link flags, not frames
+    if (/SystemTime|Instant::now|thread_rng|rand::random|getrandom/.test(code)) err(`demo/${file} reads a clock or unseeded randomness; every frame must follow from frame.seconds()`);
+    if (/https?:\/\/|std::net|TcpStream|UdpSocket/.test(code.replace(/"http:\/\/www\.w3\.org\/2000\/svg"/g, ""))) err(`demo/${file} reaches for the network; ship files in media/`);
+  }
+  // Fonts: files in media/, every one with the Vietnamese letters, plus their licence next to the crate.
+  const media = join(demoDir, "media");
+  const fonts = existsSync(media) ? readdirSync(media).filter((f) => /\.(ttf|otf)$/i.test(f)) : [];
+  if (!fonts.length) err("demo/media/ has no .ttf or .otf font: fframes only draws fonts it embeds (system fonts differ per machine)");
+  for (const f of fonts) {
+    const missing = fframes.missingVietnamese(join(media, f));
+    if (missing === null) err(`demo/media/${f} is not a TrueType/OpenType font that can be read`);
+    else if (missing.length) err(`demo/media/${f} lacks ${missing.length} Vietnamese letters (${missing.slice(0, 6).join(", ")}${missing.length > 6 ? ", ..." : ""}); text falls back to another font`);
+  }
+  if (fonts.length && !readdirSync(demoDir).some((f) => /OFL|LICEN[CS]E/i.test(f))) err("demo/ has fonts in media/ but no font licence file (e.g. BeVietnamPro-OFL.txt)");
 }
 
 export function listEntries() {

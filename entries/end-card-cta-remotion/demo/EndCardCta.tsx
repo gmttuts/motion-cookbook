@@ -23,7 +23,8 @@ type Props = { lang?: "vi" | "en"; accent?: string; brand?: string; url?: string
 type Ease = (t: number) => number;
 const power3Out: Ease = (t) => 1 - (1 - t) ** 4;
 const power4Out: Ease = (t) => 1 - (1 - t) ** 5;
-const expoOut: Ease = (t) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t));
+const expoIn: Ease = (p) => 2 ** (10 * (p - 1)) * p + p ** 6 * (1 - p); // GSAP 3.15 Expo
+const expoOut: Ease = (t) => 1 - expoIn(1 - t);
 const sineOut: Ease = (t) => Math.sin((t * Math.PI) / 2);
 const sineInOut: Ease = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
 
@@ -99,9 +100,9 @@ export const EndCardCta = ({ lang = "vi", accent = "#ff8a3d", brand = "Nhịp", 
         <div style={{ marginTop: 76, fontSize: 112, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.12, maxWidth: 1640, textWrap: "balance" }}>
           {nodes}
         </div>
-        {/* 3. The URL, then its underline. (The HyperFrames entry's 18 px lift lands on an inline span, so only the fade shows.) */}
+        {/* 3. The URL rises 18 px as it fades in (inline-block: transforms do not apply to inline spans), then its underline sweeps. */}
         <div style={{ marginTop: 46, position: "relative", fontSize: 48, fontWeight: 600, letterSpacing: "0.01em", lineHeight: 1.3 }}>
-          <span style={{ opacity: tw(1.15, 0.7, 0, 1, power3Out) }}>{nfc(url || "nhip.example")}</span>
+          <span style={{ display: "inline-block", transform: `translateY(${tw(1.15, 0.7, 18, 0, power3Out)}px)`, opacity: tw(1.15, 0.7, 0, 1, power3Out) }}>{nfc(url || "nhip.example")}</span>
           <div
             style={{
               position: "absolute", left: 0, right: 0, bottom: -14, height: 4, borderRadius: 2, background: accent,

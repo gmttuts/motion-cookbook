@@ -48,7 +48,8 @@ type Ease = (t: number) => number;
 const linear: Ease = (t) => t;
 const power2InOut: Ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 const power3Out: Ease = (t) => 1 - (1 - t) ** 4;
-const expoOut: Ease = (t) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t));
+const expoIn: Ease = (p) => 2 ** (10 * (p - 1)) * p + p ** 6 * (1 - p); // GSAP 3.15 Expo
+const expoOut: Ease = (t) => 1 - expoIn(1 - t);
 
 // Timing, in seconds (upstream: bars grow over 1.2 s, power3.out).
 const GROW = 1.0;

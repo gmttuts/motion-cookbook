@@ -11,11 +11,11 @@
   "render": {
     "vi": {
       "ok": true,
-      "seconds": 2.94
+      "seconds": 2.77
     },
     "en": {
       "ok": true,
-      "seconds": 2.67
+      "seconds": 2.8
     }
   },
   "baseline_min_ssim": 1,

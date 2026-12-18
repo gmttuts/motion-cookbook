@@ -20,7 +20,8 @@ type Ease = (t: number) => number;
 const power2In: Ease = (t) => t * t * t;
 const power3Out: Ease = (t) => 1 - (1 - t) ** 4;
 const power4Out: Ease = (t) => 1 - (1 - t) ** 5;
-const expoOut: Ease = (t) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t));
+const expoIn: Ease = (p) => 2 ** (10 * (p - 1)) * p + p ** 6 * (1 - p); // GSAP 3.15 Expo
+const expoOut: Ease = (t) => 1 - expoIn(1 - t);
 const sineOut: Ease = (t) => Math.sin((t * Math.PI) / 2);
 const sineInOut: Ease = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
 
@@ -66,7 +67,7 @@ export const KineticTitle = ({ lang = "vi", product = "Nhịp", accent = "#ff8a3
         <div style={{ overflow: "hidden", padding: "0.32em 0 0.18em", margin: "-0.12em 0 -0.18em", fontSize: 220, lineHeight: 1.05 }}>
           <div style={{ fontWeight: 800, letterSpacing: "-0.035em", whiteSpace: "nowrap" }}>
             {letters.map((ch, i) => (
-              <span key={i} style={{ display: "inline-block", whiteSpace: "pre", transform: `translateY(${tw(0.45 + i * 0.045, 0.9, 115, 0, expoOut)}%)` }}>
+              <span key={i} style={{ display: "inline-block", whiteSpace: "pre", transform: `translateY(${tw(0.45 + i * 0.045, 0.9, 155, 0, expoOut)}%)` }}>
                 {ch}
               </span>
             ))}

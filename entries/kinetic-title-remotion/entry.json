@@ -186,7 +186,7 @@
   "made_by": {
     "agent": "claude-code",
     "model": "claude-opus-5-5",
-    "iterations": 1,
+    "iterations": 3,
     "human_edits": false
   },
   "relationship": "original",

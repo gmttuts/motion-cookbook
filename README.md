@@ -13,7 +13,7 @@ Motion-graphics templates for product videos. Every entry has a rendered Vietnam
 | File | Nội dung · Contents |
 |---|---|
 | `entry.json` | Mô tả hai thứ tiếng, engine và lý do chọn, biến, nhịp, giấy phép, nguồn gốc · Bilingual description, engine and why, variables, beats, licence, provenance |
-| `demo/` | Dự án HyperFrames, hoặc một file component Remotion, tái tạo demo · A HyperFrames project, or one Remotion component file, that reproduces the demo |
+| `demo/` | Dự án HyperFrames, một file component Remotion, hoặc một crate Rust cho fframes, tái tạo demo · A HyperFrames project, one Remotion component file, or a Rust crate for fframes, that reproduces the demo |
 | `prompt.md` | Prompt phối lại, bản Việt và Anh · Remix prompt in Vietnamese and English |
 | `verification.json` | Kết quả lần build gần nhất · Result of the latest build |
 | `baseline/` | Khung hình tham chiếu để phát hiện thay đổi · Reference frames that catch regressions |
@@ -24,6 +24,8 @@ Motion-graphics templates for product videos. Every entry has a rendered Vietnam
 Cần Node 22+ và ffmpeg. HyperFrames 0.10.46 được gọi qua `npx`; Remotion 4.0.550 được ghim trong `engines/remotion`.
 
 Needs Node 22+ and ffmpeg. HyperFrames 0.10.46 runs through `npx`; Remotion 4.0.550 is pinned in `engines/remotion`.
+
+Mục fframes (Rust, MIT) cần thêm Rust và `brew install pkg-config x264 x265 opus nasm ninja`; các crate build chung vào `engines/fframes/target`, lần đầu mất vài phút · fframes entries (Rust, MIT) also need Rust and `brew install pkg-config x264 x265 opus nasm ninja`; their crates build into one shared `engines/fframes/target`, and the first build takes a few minutes.
 
 ```bash
 npm install
@@ -42,7 +44,7 @@ Một mục · one entry: `node tools/build.mjs kinetic-title`. Cập nhật bas
 
 - **Một mục vào dự án HyperFrames · One entry into a HyperFrames project:** đặt · set `"registry": "<site>/r"` trong · in `hyperframes.json`, rồi · then `npx --yes hyperframes@0.10.46 add <id> --no-clipboard`, rồi dán đoạn gắn block của mục · then paste the entry's mount snippet.
 - **Mục Remotion vào dự án Remotion · A Remotion entry into a Remotion project** (Remotion ≥ 4.0.542): `npx remotion elements use <site>/en/e/<id>/ --composition <YourComposition>`. Remotion có giấy phép riêng: công ty từ 4 người cần Company License · Remotion has its own licence: companies of 4 or more need a Company License (https://www.remotion.dev/docs/license).
-- **So sánh engine · Engine comparison:** `<site>/compare/` — cùng brief trên HyperFrames và Remotion · the same brief on HyperFrames and Remotion.
+- **So sánh engine · Engine comparison:** `<site>/compare/` — cùng brief trên HyperFrames, Remotion và fframes · the same brief on HyperFrames, Remotion and fframes.
 - **Chưa có dự án, hoặc ghép nhiều cảnh · No project yet, or several scenes:** `<site>/dl/starter.zip`.
 - **Tải dự án chạy được · Download a runnable project:** `<site>/dl/<id>.zip`.
 - **Cho agent · For agents:** `<site>/llms.txt`, `<site>/api/catalog.json`, `<site>/install/<id>.md`.
@@ -63,14 +65,14 @@ Một mục · one entry: `node tools/build.mjs kinetic-title`. Cập nhật bas
    - mỗi font có tệp phủ tiếng Việt · every font family has a file covering Vietnamese
    - không tải tài nguyên mạng ngoài GSAP đã ghim phiên bản · no network resources except pinned GSAP
    - mục phỏng theo có NOTICE · adapted entries carry a NOTICE
-2. **hyperframes check**: lint, runtime, bố cục (chữ tràn khung) và độ tương phản · lint, runtime, layout (text overflow) and contrast. Mục Remotion chạy `tsc --strict` thay thế · Remotion entries run `tsc --strict` instead.
+2. **hyperframes check**: lint, runtime, bố cục (chữ tràn khung) và độ tương phản · lint, runtime, layout (text overflow) and contrast. Mục Remotion chạy `tsc --strict` thay thế; mục fframes chạy `cargo build --locked` rồi `inspect` trên mọi khung hình (thiếu font, font dự phòng, chữ bị cắt mép) · Remotion entries run `tsc --strict` instead; fframes entries run `cargo build --locked`, then `inspect` on every frame (missing fonts, font fallbacks, clipped text).
 3. **render**: cả hai ngôn ngữ từ cùng một composition, chỉ đổi biến `lang` · both languages from one composition; only the `lang` variable changes.
 4. **baseline**: so SSIM các khung giữ yên với bản trong git (ngưỡng 0,97) · SSIM of held frames against the copies in git (threshold 0.97).
 5. **clip probe**: chụp lại khung poster khi tắt mọi `overflow`, `clip-path` và mask. Nét chữ nào đổi nghĩa là đang bị cắt.
    - Đây là lỗi `hyperframes check` không bắt được, vì nó đo hộp chứ không đo nét chữ: dấu tiếng Việt bị cắt bên trong khung clip.
    - Re-snapshots the poster frame with every `overflow`, `clip-path` and mask turned off; any glyph that changes was being cut.
    - This catches what `hyperframes check` misses, because it measures boxes, not glyphs: Vietnamese marks cut inside a clip box.
-6. **mount probe**: so khung poster khi đứng riêng và khi gắn thành block trong một dự án khác, với biến đã đổi (tiếng Anh, màu nhấn khác); hai ảnh phải khớp · compares the poster frame standalone and mounted as a block in another project, with changed variables (English, another accent); the two must match. Với Remotion: gắn mã Element (lấy từ payload) vào một `<Sequence>` trên composition khác · For Remotion: the Element source from the payload, inside a `<Sequence>` on another composition.
+6. **mount probe**: so khung poster khi đứng riêng và khi gắn thành block trong một dự án khác, với biến đã đổi (tiếng Anh, màu nhấn khác); hai ảnh phải khớp · compares the poster frame standalone and mounted as a block in another project, with changed variables (English, another accent); the two must match. Với Remotion: gắn mã Element (lấy từ payload) vào một `<Sequence>` trên composition khác · For Remotion: the Element source from the payload, inside a `<Sequence>` on another composition. Hai probe này không áp dụng cho mục fframes (cây SVG vẽ bằng Skia, crate đứng riêng) và được ghi là "không áp dụng" · Neither probe applies to fframes entries (an SVG tree drawn by Skia, a standalone crate); they are recorded as not applicable.
 
 ## Đóng góp · Contributing
 

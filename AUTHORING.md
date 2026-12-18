@@ -1,6 +1,6 @@
 # Authoring an entry
 
-Every entry is one folder, `entries/<id>/`. The two reference entries are `kinetic-title` (original) and `lower-third-mask` (adapted from an Apache-2.0 source). Copy the closer one and change it. For a Remotion entry, copy `kinetic-title-remotion` and read [Remotion entries](#remotion-entries).
+Every entry is one folder, `entries/<id>/`. The two reference entries are `kinetic-title` (original) and `lower-third-mask` (adapted from an Apache-2.0 source). Copy the closer one and change it. For a Remotion entry, copy `kinetic-title-remotion` and read [Remotion entries](#remotion-entries). For an fframes (Rust) entry, copy `kinetic-title-fframes` and read [fframes entries](#fframes-entries).
 
 ```
 entries/<id>/
@@ -46,7 +46,7 @@ Other lessons from the first 12 entries:
 - **Reading time:** `check`'s `line_unread` counts each Vietnamese syllable as a word, so Vietnamese lines need roughly twice the hold time of their English equivalents. Time the demo for the Vietnamese copy.
 - **Vertical video:** `check` tests text against the TikTok, Reels and Shorts safe zones together. The common safe band is about y 288–1248, narrowing to x 120–780 below y 840.
 - **Captions:** show the script's words with the recogniser's timings. Whisper hears tones and numbers wrongly ("ma" six times for the six tones; "25/12" as "25 tháng 12"). Align on tone-stripped keys.
-- **SVG stroke drawing:** `pathLength="1"` did not animate progressively in the renderer; use lengths from `getTotalLength()`.
+- **SVG stroke drawing:** tweening the CSS property `strokeDashoffset` on a `pathLength="1"` path jumps from hidden to whole in one frame. Tween the attribute instead (`attr: { "stroke-dashoffset": 1 }` → `0`), or use lengths from `getTotalLength()`.
 - **Gradients:** large radial glows in saturated colours over near-black can band after encoding. Check the poster at full size.
 
 **HyperFrames contract** (version 0.10.46):
@@ -119,11 +119,42 @@ A Remotion entry has `"engine": "remotion"` and a `demo/` that holds **one `.tsx
 - Fonts from `@remotion/google-fonts/<Font>` with `subsets: ["latin", "vietnamese"]`. Without `"vietnamese"`, accented letters fall back to another font with no warning.
 - Remaining text in a `COPY = { vi, en }` table, NFC, grapheme splitting with `Intl.Segmenter`, masks with 0.32em above and 0.18em below: the same rules as HyperFrames.
 - Exits count back from `useVideoConfig().durationInFrames`, so a longer `<Sequence>` holds the scene longer.
-- A port of an existing brief sets `"same_brief_as": "<hyperframes id>"`; the site then shows both side by side. Port GSAP eases as small functions (`powerN.out = 1 - (1 - t) ** (N + 1)`); a faithful port scores SSIM ≥ 0.99 against the HyperFrames poster.
+- Files (a voice-over, an image) go in `demo/public/<id>/` and are referenced as `staticFile("<id>/<file>")` with a literal path. Validate checks that every `staticFile` has a file and every file is used. The Element payload lists them as assets, so `elements use` downloads them into the user's `public/` folder; the zip includes them too.
+- Audio: `<Html5Audio src={staticFile(...)} />` from `remotion` (4.0.550 renamed `Audio`).
+- A port of an existing brief sets `"same_brief_as": "<hyperframes id>"`; the site then shows both side by side. Port GSAP eases as small functions copied from GSAP's own source (`powerN.out = 1 - (1 - t) ** (N + 1)`; GSAP 3.15's expo is `expoIn(p) = 2 ** (10 * (p - 1)) * p + p ** 6 * (1 - p)`, `expo.out = 1 - expoIn(1 - t)`, not the textbook `1 - 2 ** (-10 * t)`); a faithful port scores SSIM ≥ 0.99 against the HyperFrames poster.
 
 The build uses the pinned harness in `engines/remotion` (`npm ci --prefix engines/remotion` once). Instead of `hyperframes check` it runs `tsc --strict`; the clip probe renders the poster frame with clips off; the mount probe renders the Element's source from the payload inside a `<Sequence>` on a grey host composition, with lang "en" and every colour changed, and compares it with the standalone render.
 
 Remotion has its own licence (free for individuals, organisations of up to 3 people and non-profits; companies of 4 or more need a Company License). The site says so on every Remotion entry.
+
+## fframes entries
+
+An fframes entry has `"engine": "fframes"` and a `demo/` that is **one Rust crate** for [fframes](https://github.com/dmtrKovalenko/fframes) (MIT). Each frame is an SVG tree returned by `render_frame`, drawn by Skia on the GPU (Metal on macOS, Vulkan on Linux) and encoded with FFmpeg. No browser is involved, so a 6 s video renders in about a second. The crate is the exact demo and the downloadable zip; there is no block or Element to mount.
+
+```
+demo/
+  Cargo.toml          package and [[bin]] named <id>; fframes pinned "=<engine_version>"; an empty [workspace]
+  Cargo.lock          committed; the build runs cargo with --locked
+  build.rs            rpath for the fframes dylib (copy it)
+  src/main.rs         CLI: a clap::Args struct with one flag per variable
+  src/lib.rs          the video: copy tables, layout, eases, render_frame
+  media/              TTF/OTF fonts (and any png/jpg/audio); embedded with include_media_dir!
+  <Font>-OFL.txt      font licence
+```
+
+- **Names.** Package and binary are named after the entry id. Every crate builds into one shared target dir, `engines/fframes/target` (gitignored, set the env `FFRAMES_TARGET_DIR` to move it), so the binary name is what keeps entries apart. The empty `[workspace]` table keeps cargo from looking for a parent workspace.
+- **Pins.** `fframes`, `fframes_skia_renderer`, `fframes_native_player` and `fframes-dylib` are pinned to `=<engine_version>` (validate checks every `fframes*` crate). Extra crates such as `rustybuzz`, `unicode-segmentation` and `unicode-normalization` are pinned too and listed in `libraries`. No HTTP crates.
+- **Variables are flags.** Every variable in `entry.json` is a `#[arg(long, global = true)]` field whose `default_value` equals the default; an enum has a `value_parser = [...]` with the same options. Validate compares them and rejects extra flags. `lang` is required, with `vi` and `en`.
+- **Copy.** The rest of the text lives in `VI` and `EN` tables in `src/lib.rs`, NFC. Normalise flag values with `unicode-normalization` too, and split letters with `unicode-segmentation` (`graphemes(true)`), never `chars()`.
+- **Fonts.** Full TTF files in `media/` (`shared/fonts/` has Be Vietnam Pro 400/600/800). The woff2 subsets the HTML entries use do not work: fframes only embeds ttf/otf. Validate reads each font's cmap and fails if a Vietnamese letter is missing; `inspect` fails on any "Fallback from" warning.
+- **Measuring text.** `frame.text_width` rounds each character and ignores kerning. To match a browser layout, shape with `rustybuzz` on the font bytes (`MediaProvider::get_all_font_data()`). Chrome drops kerning between letter-spaced graphemes, so shape each one alone when the brief has `letter-spacing`.
+- **Masks** are a `<clipPath>` with 0.32em above the cap height and 0.18em below the baseline, as in HyperFrames. The build cannot switch clips off from outside, so the clip probe does not apply: look at the contact sheet and at the first frame of each reveal yourself. The kinetic-title brief starts letters at yPercent 115, so stacked marks (Ẩ, Ữ) peek out of the mask at frame 0 on every engine; a new brief should start at 150–160 (rule 5).
+- **Determinism.** Values depend on `frame.seconds()` only: no clocks, no randomness, no network. Validate scans the `.rs` files for these.
+- **Porting GSAP.** Copy the eases as in [Remotion entries](#remotion-entries), and convert CSS layout to absolute coordinates (Be Vietnam Pro: ascender 1000, descender −265 per 1000 units). The `kinetic-title` port scores SSIM 0.992 against the HyperFrames poster.
+
+The build runs `cargo build --release --locked` into the shared target dir (the first build downloads prebuilt Skia and FFmpeg libraries from GitHub and takes a few minutes; later builds take seconds), then `inspect --all-frames --json` per language instead of `hyperframes check`: any error, font fallback, missing glyph or clipped text fails the build. The clip probe and mount probe are recorded as not applicable, with the reason, in `verification.json`; the site shows "not applicable", never a pass. Locally you need Rust and `brew install pkg-config ffmpeg x264 x265 opus nasm ninja`.
+
+Inside the crate: `cargo run --release -- preview --lang vi` opens a real-time window (right-click to leave a review comment), `cargo run --release -- frame 0.9s,3s --lang vi` writes stills, `cargo run --release -- inspect --lang vi` runs the same check as the build.
 
 ## The loop
 
@@ -134,7 +165,7 @@ node tools/build.mjs <id>                         # every later build compares a
 ```
 
 The build runs these steps:
-1. `hyperframes check`: lint, runtime, layout, contrast, once per language.
+1. `hyperframes check`: lint, runtime, layout, contrast, once per language (Remotion: `tsc --strict`; fframes: `cargo build` and `inspect`).
    - `check` only reads variable defaults, so the build runs it on a copy whose `lang` default is switched.
    - English copy often runs longer than Vietnamese.
 2. Renders vi and en.

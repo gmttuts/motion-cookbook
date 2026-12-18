@@ -6,7 +6,7 @@
 //   e/<id>/index.html, en/e/<id>/index.html   entry pages
 //   media/<id>/...                            videos, posters, contact sheets
 //   src/<id>/...                              the exact demo files, browsable
-//   dl/<id>.zip                               the demo as a runnable HyperFrames or Remotion project
+//   dl/<id>.zip                               the demo as a runnable HyperFrames or Remotion project, or fframes crate
 //   r/registry.json, r/blocks/<id>/...        HyperFrames registry: `hyperframes add <id>`
 //   r/elements/<id>.json                      Remotion Element payloads (also embedded in the entry pages)
 //   compare/, en/compare/                     the same brief on two engines, side by side
@@ -19,6 +19,7 @@ import { spawnSync } from "node:child_process";
 import { listEntries } from "./validate.mjs";
 import { blockHtml, assetFiles, declaredVariables, mountSnippet } from "./blockify.mjs";
 import * as remotion from "./remotion.mjs";
+import * as fframes from "./fframes.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -73,6 +74,7 @@ https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry for HeyGe
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const write = (p, s) => { mkdirSync(dirname(join(OUT, p)), { recursive: true }); writeFileSync(join(OUT, p), s); };
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
+const REVIEWS = existsSync(join(ROOT, "reviews.json")) ? read(join(ROOT, "reviews.json")) : {};
 const SPDX_URL = (id) => `https://spdx.org/licenses/${id}.html`;
 
 // ---------- text ----------
@@ -84,7 +86,7 @@ const T = {
     about: "Về mục này", whatYouSee: "Bạn thấy gì", whatToChange: "Đổi những gì", howBuilt: "Dựng thế nào", beats: "Nhịp theo thời gian",
     getIt: "Lấy mục này", exact: "Mã chính xác", exactNote: "Tái tạo đúng từng khung hình của demo.", remix: "Prompt remix",
     remixNote: "Dán cho agent của bạn để làm một bản tương tự với nội dung của bạn.", copy: "Chép", copied: "Đã chép",
-    addTitle: "Cài vào dự án HyperFrames có sẵn", addNote: "Trỏ registry của dự án tới thư viện này, rồi cài. Trường registry chỉ nhận một địa chỉ: đổi lại về registry chính thức khi cần block của HeyGen.",
+    addTitle: "Cài vào dự án HyperFrames có sẵn", addNote: "Trỏ registry của dự án tới thư viện này, rồi cài. Trường registry chỉ nhận một địa chỉ: đổi lại về registry chính thức khi cần block của HeyGen. Dùng được cả với OpenMotion, vốn chạy HyperFrames 0.9.7: các mục đều qua check của bản đó.",
     mountNote: "Rồi gắn vào index.html của bạn (đổi giá trị biến tuỳ ý):",
     zipTitle: "Tải về dự án chạy được", zipNote: "Giải nén, xem trước và render:",
     files: "File", variables: "Biến", varId: "Biến", varType: "Kiểu", varDefault: "Mặc định", engineWhy: "Vì sao chọn engine này",
@@ -103,9 +105,19 @@ const T = {
     rchecks: { check: "tsc --strict", mount: "Mount probe (Element trong Sequence)" },
     licTitle: "Giấy phép Remotion",
     licBody: "Mã của mục này là Apache-2.0, nhưng chạy nó cần Remotion: phần mềm có giấy phép riêng (công khai mã nguồn, không phải mã nguồn mở). Miễn phí cho cá nhân, tổ chức tối đa 3 người và tổ chức phi lợi nhuận; công ty từ 4 người trở lên cần Company License. Người cài và render chịu trách nhiệm tuân theo giấy phép đó.",
-    compare: "So sánh engine", compareLead: "Cùng một brief (chữ, bố cục, nhịp) dựng trên hai engine. Video render từ mã trong thư viện, kiểm tra cùng một bộ phép thử.",
+    ftitle: "Tải crate Rust (fframes)", fnote: "Một crate Rust trên fframes, render bằng Skia trên GPU (Metal trên macOS, Vulkan trên Linux). Cần Rust và vài thư viện hệ thống; lần build đầu tải Skia và FFmpeg dựng sẵn, mất vài phút, các lần sau vài giây.",
+    fprereq: "Cài trước (một lần):", fzipNote: "Giải nén, render hai ngôn ngữ, mở bản xem trước (nhấp chuột phải vào hình để ghi nhận xét):",
+    fflagsNote: "Biến là cờ dòng lệnh, dùng được với render, preview, frame:",
+    fcopyNote: "Biến là cờ dòng lệnh của video (--lang, --product...). Chữ còn lại nằm trong bảng VI và EN ở src/lib.rs: sửa cả hai ngôn ngữ ở đó. Font là các file trong media/.",
+    fchecks: { check: "fframes inspect (vi + en, mọi khung hình)", na: "không áp dụng",
+      clip_probe: "fframes vẽ cây SVG bằng Skia, không có overflow, clip-path hay mask CSS để tắt từ bên ngoài crate. Soi khoảng chừa của mặt nạ (0,32 em trên, 0,18 em dưới) trong contact sheet và ở khung đầu của mỗi lần hiện.",
+      mount_probe: "Mục fframes là một crate Rust đứng riêng, không phải block hay component gắn vào dự án khác." },
+    flicense: "fframes dùng giấy phép MIT; mã của mục này là",
+    compare: "So sánh engine", compareLead: "Cùng một brief (chữ, bố cục, nhịp) dựng trên nhiều engine. Video render từ mã trong thư viện, kiểm tra trên cùng một máy.",
+    similarityTo: "Độ giống khung poster so với HyperFrames (SSIM)",
     sameBrief: "Cùng brief trên engine khác", similarity: "Độ giống khung poster (SSIM)", renderTime: "Render (vi)", fileSize: "MP4 (vi)", codeSize: "Mã nguồn", installVia: "Cài bằng", open: "Mở mục",
     lines: "dòng", engineCount: "engine",
+    elements: "Remotion Elements", elementsLead: "Các mục Remotion của thư viện, mỗi mục là một Remotion Element. Thêm thư viện vào Remotion Studio để xem trước và kéo thả, hoặc cài từng mục bằng lệnh của nó.", addLibrary: "Thêm thư viện vào Remotion Studio (Remotion ≥ 4.0.547):",
   },
   en: {
     search: "Search names, descriptions, tags…", all: "All", engine: "Engine", type: "Video type", aspect: "Aspect", duration: "Duration",
@@ -114,7 +126,7 @@ const T = {
     about: "About", whatYouSee: "What you see", whatToChange: "What to change", howBuilt: "How it is built", beats: "Beats",
     getIt: "Get this entry", exact: "Exact code", exactNote: "Reproduces the demo frame for frame.", remix: "Remix prompt",
     remixNote: "Paste into your agent to make something like it with your own content.", copy: "Copy", copied: "Copied",
-    addTitle: "Install into an existing HyperFrames project", addNote: "Point the project's registry at this library, then install. The registry field takes one address: switch it back to the official registry when you need HeyGen's blocks.",
+    addTitle: "Install into an existing HyperFrames project", addNote: "Point the project's registry at this library, then install. The registry field takes one address: switch it back to the official registry when you need HeyGen's blocks. Works with OpenMotion too, which runs HyperFrames 0.9.7: every entry passes that version's check.",
     mountNote: "Then mount it in your index.html (change the variable values as you like):",
     zipTitle: "Download a runnable project", zipNote: "Unzip, preview and render:",
     files: "Files", variables: "Variables", varId: "Variable", varType: "Type", varDefault: "Default", engineWhy: "Why this engine",
@@ -133,9 +145,19 @@ const T = {
     rchecks: { check: "tsc --strict", mount: "Mount probe (Element in a Sequence)" },
     licTitle: "Remotion licence",
     licBody: "This entry's code is Apache-2.0, but running it needs Remotion, which has its own licence (source-available, not open source). It is free for individuals, organisations of up to 3 people and non-profits; companies of 4 or more need a Company License. Whoever installs and renders it is responsible for meeting that licence.",
-    compare: "Engine comparison", compareLead: "The same brief (copy, layout, timing) built on two engines. Videos are rendered from the code in this library and pass the same checks.",
+    ftitle: "Download the Rust crate (fframes)", fnote: "A Rust crate on fframes, rendered with Skia on the GPU (Metal on macOS, Vulkan on Linux). Needs Rust and a few system libraries; the first build downloads prebuilt Skia and FFmpeg and takes a few minutes, later builds take seconds.",
+    fprereq: "Install once:", fzipNote: "Unzip, render both languages, open the preview (right-click the picture to leave a review comment):",
+    fflagsNote: "Variables are command-line flags, for render, preview and frame alike:",
+    fcopyNote: "Variables are the video's command-line flags (--lang, --product...). Other text lives in the VI and EN tables in src/lib.rs: edit both languages there. Fonts are the files in media/.",
+    fchecks: { check: "fframes inspect (vi + en, every frame)", na: "not applicable",
+      clip_probe: "fframes draws an SVG tree with Skia; there is no CSS overflow, clip-path or mask to switch off from outside the crate. Check the mask padding (0.32 em above, 0.18 em below) in the contact sheet and at the first frame of each reveal.",
+      mount_probe: "An fframes entry ships as a standalone Rust crate, not as a block or component mounted in another project." },
+    flicense: "fframes is MIT licensed; this entry's code is",
+    compare: "Engine comparison", compareLead: "The same brief (copy, layout, timing) built on several engines. Videos are rendered from the code in this library and checked on the same machine.",
+    similarityTo: "Poster frame similarity to HyperFrames (SSIM)",
     sameBrief: "Same brief on another engine", similarity: "Poster frame similarity (SSIM)", renderTime: "Render (vi)", fileSize: "MP4 (vi)", codeSize: "Source", installVia: "Install with",
     open: "Open entry", lines: "lines", engineCount: "engines",
+    elements: "Remotion Elements", elementsLead: "The library's Remotion entries, each one a Remotion Element. Add the library to Remotion Studio to preview and drag them in, or install one with its command.", addLibrary: "Add the library to Remotion Studio (Remotion ≥ 4.0.547):",
   },
 };
 // Search ignores case and Vietnamese marks ("so" finds "số"); the page script folds the query the same way.
@@ -165,9 +187,11 @@ for (const id of listEntries()) {
   if (!existsSync(join(dir, "entry.json"))) { console.warn(`skip ${id}: no entry.json`); continue; }
   const e = read(join(dir, "entry.json"));
   const v = existsSync(join(dir, "verification.json")) ? read(join(dir, "verification.json")) : null;
+  // reviews.json (repo root) records which entries a person has reviewed the copy of: { "<id>": { "date": "YYYY-MM-DD" } }.
+  if (v) v.human_review = Boolean(REVIEWS[id]);
   const rendered = LANGS.every((l) => existsSync(join(DIST, id, `${id}-${l}.mp4`)));
   if (!v || v.status !== "ok" || !rendered) { console.warn(`skip ${id}: not built ok (status ${v?.status ?? "none"})`); continue; }
-  entries.push({ e, v, dir, prompt: promptSections(readFileSync(join(dir, "prompt.md"), "utf8")), demoFiles: walk(join(dir, "demo")), report: existsSync(join(DIST, id, "report.json")) ? read(join(DIST, id, "report.json")) : null });
+  entries.push({ e, v, dir, prompt: promptSections(readFileSync(join(dir, "prompt.md"), "utf8")), demoFiles: e.engine === "fframes" ? fframes.crateFiles(join(dir, "demo")) : walk(join(dir, "demo")), report: existsSync(join(DIST, id, "report.json")) ? read(join(DIST, id, "report.json")) : null });
 }
 entries.sort((a, b) => a.e.id.localeCompare(b.e.id));
 
@@ -175,6 +199,15 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
 const REMOTION_LICENSE_URL = "https://www.remotion.dev/docs/license";
+const FFRAMES_URL = "https://github.com/dmtrKovalenko/fframes";
+const FFRAMES_LICENSE_URL = `${FFRAMES_URL}/blob/main/LICENSE.txt`;
+/** System libraries FFmpeg links against, per OS (fframes README). Rust itself: https://rustup.rs */
+const FFRAMES_PREREQS = {
+  rust: "https://rustup.rs",
+  macos: "brew install pkg-config ffmpeg x264 x265 opus nasm ninja",
+  debian: "sudo apt-get install -y yasm nasm ffmpeg libx264-dev libx265-dev libopus-dev libclang-dev clang ninja-build libvpx-dev libasound2-dev",
+  arch: "sudo pacman -S ninja yasm nasm ffmpeg x264 x265 opus clang",
+};
 function remotionReadme(e, file) {
   return `# ${e.title.en}
 
@@ -213,8 +246,13 @@ for (const x of entries) {
   rmSync(stage, { recursive: true, force: true });
   if (e.engine === "remotion") {
     for (const [rel, text] of Object.entries(remotion.projectFiles(e, demo))) { mkdirSync(dirname(join(stage, rel)), { recursive: true }); writeFileSync(join(stage, rel), text); }
+    if (existsSync(join(demo, "public"))) cpSync(join(demo, "public"), join(stage, "public"), { recursive: true });
     writeFileSync(join(stage, "README.md"), remotionReadme(e, remotion.readComponent(demo).file));
-  } else cpSync(demo, stage, { recursive: true, filter: (p) => !/[/\\](\.hyperframes|renders|node_modules)$/.test(p) });
+  } else if (e.engine === "fframes") {
+    // The crate as it is in git (no build output), its .gitignore, and a README with prerequisites.
+    for (const f of [...x.demoFiles, ".gitignore"]) if (existsSync(join(demo, f))) { mkdirSync(dirname(join(stage, f)), { recursive: true }); cpSync(join(demo, f), join(stage, f)); }
+    writeFileSync(join(stage, "README.md"), fframes.readme(e, fframes.readCrate(demo), abs(pageUrl("en", e.id))));
+  } else cpSync(demo, stage,{ recursive: true, filter: (p) => !/[/\\](\.hyperframes|renders|node_modules)$/.test(p) });
   for (const f of ["prompt.md", "NOTICE.md"]) if (existsSync(join(x.dir, f))) cpSync(join(x.dir, f), join(stage, f));
   if (existsSync(join(x.dir, "upstream"))) cpSync(join(x.dir, "upstream"), join(stage, "upstream"), { recursive: true });
   mkdirSync(join(OUT, "dl"), { recursive: true });
@@ -223,9 +261,16 @@ for (const x of entries) {
   rmSync(join(DIST, ".zip"), { recursive: true, force: true });
   if (e.engine === "remotion") {
     // Remotion Element: the payload is embedded in the entry pages and served as JSON for `elements use`.
-    x.element = remotion.elementPayload(e, demo);
+    // Files in demo/public are served next to the payload; `elements use` downloads them into public/.
+    for (const rel of remotion.publicFiles(demo)) cpSync(join(demo, "public", rel), join(OUT, "r", "elements", "assets", rel));
+    x.element = remotion.elementPayload(e, demo, (rel) => abs(`/r/elements/assets/${rel}`));
     write(`r/elements/${id}.json`, JSON.stringify(x.element.payload) + "\n");
     x.sourceLines = readFileSync(join(demo, x.element.file), "utf8").split("\n").length;
+    continue;
+  }
+  if (e.engine === "fframes") {
+    // No registry item: an fframes entry is a standalone crate. The video's code is src/lib.rs.
+    x.sourceLines = readFileSync(join(demo, "src", "lib.rs"), "utf8").split("\n").length;
     continue;
   }
   x.sourceLines = readFileSync(join(demo, "index.html"), "utf8").split("\n").length;
@@ -296,6 +341,19 @@ function install(x) {
       files: x.demoFiles.map((f) => ({ path: `demo/${f}`, url: abs(`/src/${id}/demo/${f}`) })),
     };
   }
+  if (x.e.engine === "fframes") {
+    const flags = (values) => Object.entries(values).map(([k, val]) => `--${k} ${/^[\w.-]+$/.test(String(val)) ? val : JSON.stringify(String(val))}`).join(" ");
+    return {
+      crate: id,
+      zip: abs(`/dl/${id}.zip`),
+      prerequisites: FFRAMES_PREREQS,
+      zip_steps: [`curl -fLO ${abs(`/dl/${id}.zip`)}`, `unzip ${id}.zip -d ${id}`, `cd ${id}`, `cargo run --release -- render --lang vi -o ${id}-vi.mp4`, `cargo run --release -- render --lang en -o ${id}-en.mp4`, "cargo run --release -- preview"],
+      render: `cargo run --release -- render ${flags({ ...defaults, lang: "en" })} -o ${id}-en.mp4`,
+      flags: x.e.variables.map((v) => `--${v.id}`),
+      engine_license: { name: "MIT", url: FFRAMES_LICENSE_URL, note: "fframes is MIT licensed." },
+      files: x.demoFiles.map((f) => ({ path: `demo/${f}`, url: abs(`/src/${id}/demo/${f}`) })),
+    };
+  }
   return {
     registry: abs("/r"),
     hyperframes_json: { registry: abs("/r") },
@@ -336,6 +394,18 @@ const byId = Object.fromEntries(entries.map((x) => [x.e.id, x]));
 const compareUrl = (lang) => (lang === "vi" ? "/compare/" : "/en/compare/");
 /** Groups of entries with the same brief, the HyperFrames original first. */
 const pairs = api.filter((a) => a.same_brief.length && !byId[a.id].e.same_brief_as).map((a) => [a.id, ...a.same_brief]);
+const elementsUrl = (lang) => (lang === "vi" ? "/elements/" : "/en/elements/");
+const relements = api.filter((a) => a.engine === "remotion");
+// Remotion Element library: a gallery page without payloads (per Remotion's docs) and a Markdown index for agents.
+if (relements.length) write("elements/llms.txt", `# ${config.name.en}: Remotion Elements
+
+> ${relements.length} Remotion Elements for product videos. Every one renders in Vietnamese and English (the \`lang\` prop), is checked on every build, and has a HyperFrames twin. Code ${[...new Set(relements.map((a) => a.license))].join(", ")}; Remotion itself needs a Company License for companies of 4 or more people (${REMOTION_LICENSE_URL}).
+
+Add the library to Remotion Studio: \`npx remotion elements add-library ${abs("/en/elements/")}\`
+Install one Element: \`npx remotion elements use <Element page> --composition <YourComposition>\`
+
+${relements.map((a) => `- [${a.title.en}](${abs(`/install/${a.id}.md`)}): ${a.summary.en}\n  Element page: ${abs(pageUrl("en", a.id))}`).join("\n")}
+`);
 write("api/catalog.json", JSON.stringify({
   name: "motion-cookbook", url: abs("/"), generated_at: new Date().toISOString(), count: api.length,
   endpoints: { entry: abs("/api/entries/{id}.json"), registry: abs("/r/registry.json"), remotion_element: abs("/r/elements/{id}.json"), install: abs("/install/{id}.md"), llms: abs("/llms.txt") },
@@ -354,8 +424,8 @@ ${a.summary.en}
 - Languages: ${a.languages.join(", ")} (switch with the \`lang\` variable)
 - Licence: ${a.license}${a.relationship !== "original" ? ` · ${a.relationship} from ${a.upstream?.url ?? ""}` : ""}
 - Preview: ${a.preview.en.video}
-- Verified ${a.verification?.checked_at}: ${a.verification?.check_tool ?? "hyperframes check"} ${a.verification?.check?.ok ? "ok" : "failed"}, render vi/en ok, clip probe ${a.verification?.clip_probe_strong_pixels} px, mount probe ${a.verification?.mount_probe_strong_pixels} px${a.same_brief.length ? `\n- Same brief on another engine: ${a.same_brief.map((o) => abs(`/install/${o}.md`)).join(", ")}` : ""}
-${a.engine === "remotion" ? remotionInstallMd(a) : hyperframesInstallMd(a)}
+- Verified ${a.verification?.checked_at}: ${a.verification?.check_tool ?? "hyperframes check"} ${a.verification?.check?.ok ? "ok" : "failed"}, render vi/en ok, clip probe ${probeText(a.verification, "clip_probe")}, mount probe ${probeText(a.verification, "mount_probe")}${a.same_brief.length ? `\n- Same brief on another engine: ${a.same_brief.map((o) => abs(`/install/${o}.md`)).join(", ")}` : ""}
+${a.engine === "remotion" ? remotionInstallMd(a) : a.engine === "fframes" ? fframesInstallMd(a) : hyperframesInstallMd(a)}
 ## Beats
 
 ${a.beats.map((b) => `- ${b.at} s: ${b.en}`).join("\n")}
@@ -404,6 +474,55 @@ ${vars}
 Other text lives in the \`const COPY = { vi: {...}, en: {...} }\` table at the top of the component file: edit both languages there. The exit is timed from the end of the Sequence, so a longer Sequence holds the scene longer.
 `;
 }
+/** A probe result for text: "12 px", or "not applicable (reason)" for engines it does not apply to. */
+function probeText(v, key) {
+  const na = v?.probes_not_applicable?.[key];
+  return na ? `not applicable (${na.replace(/\.$/, "")})` : `${v?.[`${key}_strong_pixels`]} px`;
+}
+function fframesInstallMd(a) {
+  const vars = a.variables.map((v) => `| \`--${v.id}\` | ${v.type}${v.options ? ` (${v.options.join(", ")})` : ""} | \`${JSON.stringify(v.default)}\` | ${v.label.en} |`).join("\n");
+  const p = a.install.prerequisites;
+  return `
+A Rust crate for fframes ${a.engine_version} (${FFRAMES_URL}, MIT). It renders with Skia on the GPU (Metal on macOS, Vulkan on Linux) and encodes H.264 with FFmpeg; there is no block or component to mount in another project.
+
+## Prerequisites
+
+Rust (${p.rust}), then the system libraries FFmpeg links against:
+
+\`\`\`bash
+# macOS
+${p.macos}
+# Debian / Ubuntu
+${p.debian}
+# Arch
+${p.arch}
+\`\`\`
+
+The first build downloads prebuilt Skia and FFmpeg libraries (macOS and Linux, arm64 and x86_64) and takes a few minutes; later builds take seconds.
+
+## Download, render, preview
+
+\`\`\`bash
+${a.install.zip_steps.join("\n")}
+\`\`\`
+
+\`preview\` opens a real-time window; right-click the picture to leave a review comment (\`preview --json\` prints each one as a JSON line for an agent). \`cargo run --release -- inspect\` reports missing fonts, font fallbacks and clipped text without rendering.
+
+With your own values:
+
+\`\`\`bash
+${a.install.render}
+\`\`\`
+
+## Flags
+
+| Flag | Type | Default | Meaning |
+|---|---|---|---|
+${vars}
+
+Other text lives in the \`VI\` and \`EN\` copy tables in \`src/lib.rs\`: edit both languages there. Fonts are the TTF files in \`media/\`.
+`;
+}
 function hyperframesInstallMd(a) {
   const vars = a.variables.map((v) => `| \`${v.id}\` | ${v.type}${v.options ? ` (${v.options.join(", ")})` : ""} | \`${JSON.stringify(v.default)}\` | ${v.label.en} |`).join("\n");
   return `
@@ -438,15 +557,17 @@ for (const a of api) write(`install/${a.id}.md`, installMd(a));
 
 write("llms.txt", `# ${config.name.en}
 
-> ${config.tagline.en} Every entry renders in Vietnamese and English from one composition (HyperFrames, or Remotion for entries marked so), and is checked on every build (layout or strict types, baseline frames, cut-diacritic probe, mounted-block probe). Some briefs exist on both engines: see "same_brief" in the JSON and ${abs("/en/compare/")}.
+> ${config.tagline.en} Every entry renders in Vietnamese and English from one composition (HyperFrames, or Remotion or fframes for entries marked so), and is checked on every build (layout or strict types or fframes inspect, baseline frames, cut-diacritic probe, mounted-block probe; the two probes do not apply to fframes and say so). Some briefs exist on several engines: see "same_brief" in the JSON and ${abs("/en/compare/")}.
 
 How to use it as an agent:
 - List entries: ${abs("/api/catalog.json")}
 - One entry, with install steps, variables, beats and the remix prompt: ${abs("/api/entries/{id}.json")} or ${abs("/install/{id}.md")}
 - Install into a HyperFrames project: set \`"registry": "${abs("/r")}"\` in hyperframes.json, then \`npx --yes ${HF} add <id> --no-clipboard\`
 - No project yet, or several scenes in one video: start from ${abs("/dl/starter.zip")} (registry preset, root composition with instructions), add each entry, and paste its mount snippet with its own data-start
+- Remotion Element library: ${abs("/en/elements/")} (Markdown index ${abs("/elements/llms.txt")}); add it to Remotion Studio with \`npx remotion elements add-library ${abs("/en/elements/")}\`
 - Remotion entries (engine "remotion"): \`npx remotion elements use ${abs("/en/e/{id}/")} --composition <YourComposition>\` installs the component as a Remotion Element (Remotion ≥ 4.0.542). Remotion has its own licence: companies of 4 or more people need a Company License (${REMOTION_LICENSE_URL}).
-- One entry as a standalone video: ${abs("/dl/{id}.zip")} (HyperFrames project, or a Remotion project: npm install, then npx remotion render)
+- fframes entries (engine "fframes", Rust, MIT): ${abs("/dl/{id}.zip")} is a Rust crate. Install Rust and the FFmpeg system libraries (\`${FFRAMES_PREREQS.macos}\` on macOS; Linux lines in install/{id}.md), then \`cargo run --release -- render --lang vi -o out.mp4\` or \`cargo run --release -- preview\`. The entry's variables are command-line flags (\`--lang\`, \`--product\`, ...).
+- One entry as a standalone video: ${abs("/dl/{id}.zip")} (HyperFrames project, a Remotion project: npm install, then npx remotion render, or an fframes crate: cargo run --release -- render)
 - Everything in one file: ${abs("/llms-full.txt")}
 
 ## Entries
@@ -465,6 +586,7 @@ write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${abs("/sitemap.xml")}\n`
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${LANGS.map((l) => `  <url><loc>${abs(pageUrl(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(pageUrl(o))}"/>`).join("")}</url>`).join("\n")}
+${relements.length ? LANGS.map((l) => `  <url><loc>${abs(elementsUrl(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(elementsUrl(o))}"/>`).join("")}</url>`).join("\n") : ""}
 ${pairs.length ? LANGS.map((l) => `  <url><loc>${abs(compareUrl(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(compareUrl(o))}"/>`).join("")}</url>`).join("\n") : ""}
 ${api.flatMap((a) => LANGS.map((l) => `  <url><loc>${abs(pageUrl(l, a.id))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(pageUrl(o, a.id))}"/>`).join("")}
     <video:video><video:thumbnail_loc>${a.preview[l].poster}</video:thumbnail_loc><video:title>${esc(a.title[l])}</video:title><video:description>${esc(a.summary[l])}</video:description><video:content_loc>${a.preview[l].video}</video:content_loc><video:duration>${Math.round(a.format.duration_s)}</video:duration></video:video>
@@ -539,9 +661,11 @@ dl.kv{display:grid;grid-template-columns:200px 1fr;gap:8px 14px;margin:0}dl.kv d
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair figure{margin:0;background:#000;border-radius:12px;overflow:hidden;position:relative}.pair video{width:100%;display:block}
 .pair figcaption{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;letter-spacing:.06em;background:rgba(0,0,0,.65);padding:2px 7px;border-radius:5px}
 .pair.tall{grid-template-columns:repeat(2,minmax(0,330px));justify-content:center}
+.pair.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.pair.n3.tall{grid-template-columns:repeat(3,minmax(0,300px))}
+.na{color:var(--muted)}
 .cmp{margin:26px 0 40px}.cmp h2{font-size:22px;margin:0 0 10px}.cmp table{margin-top:10px}
 @media (max-width:600px){.navlink.machine{display:none}}
-@media (max-width:900px){.toolbar{grid-template-columns:1fr 1fr}.cols,.about,.art,.pair{grid-template-columns:1fr}.demos{grid-template-columns:1fr}.files{columns:1}dl.kv{grid-template-columns:1fr}.hero h1{font-size:30px}}
+@media (max-width:900px){.toolbar{grid-template-columns:1fr 1fr}.cols,.about,.art,.pair,.pair.n3,.pair.n3.tall{grid-template-columns:1fr}.demos{grid-template-columns:1fr}.files{columns:1}dl.kv{grid-template-columns:1fr}.hero h1{font-size:30px}}
 `;
 write("assets/site.css", CSS);
 write("assets/site.js", `
@@ -578,7 +702,8 @@ if (q) {
 
 const fontFace = `<link rel="preload" href="${href("/assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2")}" as="font" type="font/woff2" crossorigin>`;
 mkdirSync(join(OUT, "assets/fonts"), { recursive: true });
-for (const f of readdirSync(join(ROOT, "shared/fonts"))) cpSync(join(ROOT, "shared/fonts", f), join(OUT, "assets/fonts", f));
+// The site uses the woff2 subsets; the TTFs in shared/fonts are for fframes entries (media/).
+for (const f of readdirSync(join(ROOT, "shared/fonts")).filter((f) => /\.(woff2|txt)$/.test(f))) cpSync(join(ROOT, "shared/fonts", f), join(OUT, "assets/fonts", f));
 const faces = ["400", "600", "800"].flatMap((w) => [
   `@font-face{font-family:"Be Vietnam Pro";font-weight:${w};font-display:swap;src:url(${href(`/assets/fonts/be-vietnam-pro-latin-${w}-normal.woff2`)}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`,
   `@font-face{font-family:"Be Vietnam Pro";font-weight:${w};font-display:swap;src:url(${href(`/assets/fonts/be-vietnam-pro-vietnamese-${w}-normal.woff2`)}) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}`,
@@ -595,7 +720,7 @@ function layout(lang, { title, description, path, alt, body, jsonld, image, head
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${abs(path)}">
 ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(alt[l])}">`).join("\n")}
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${abs(path)}">${image ? `<meta property="og:image" content="${image}">` : ""}
+<meta property="og:site_name" content="${esc(config.name[lang])}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${abs(path)}">${image ? `<meta property="og:image" content="${image}">` : ""}
 <link rel="alternate" type="text/plain" title="llms.txt" href="${href("/llms.txt")}">
 ${fontFace}
 <style>${faces}</style>
@@ -608,6 +733,7 @@ ${head}
   <a class="brand" href="${href(pageUrl(lang))}"><i></i>${esc(config.name[lang])}</a>
   <span class="spacer"></span>
   ${pairs.length ? `<a class="navlink" href="${href(compareUrl(lang))}">${t.compare}</a>` : ""}
+  ${relements.length ? `<a class="navlink" href="${href(elementsUrl(lang))}">${t.elements}</a>` : ""}
   <a class="navlink machine" href="${href("/llms.txt")}">llms.txt</a>
   <a class="navlink machine" href="${href("/api/catalog.json")}">JSON</a>
   <a class="navlink" href="${href(alt[lang === "vi" ? "en" : "vi"])}" hreflang="${lang === "vi" ? "en" : "vi"}">${t.other}</a>
@@ -673,11 +799,14 @@ function entryPage(lang, a) {
     [t.madeBy, `${esc(a.made_by.agent)} · ${esc(a.made_by.model)}${a.made_by.effort ? ` · effort ${esc(a.made_by.effort)}` : ""}${a.made_by.iterations ? ` · ${a.made_by.iterations} ${lang === "vi" ? "vòng" : "iterations"}` : ""} · ${t.prompt[a.prompt.kind]}`],
   ];
   const isR = a.engine === "remotion";
+  const isF = a.engine === "fframes";
+  // A probe that does not apply to the engine shows "not applicable" and why, never a pixel count or a tick.
+  const probe = (key) => v.probes_not_applicable?.[key] ? [t.fchecks.na, (isF && t.fchecks[key]) || v.probes_not_applicable[key]] : [`${v[`${key}_strong_pixels`] ?? "—"} px`, ""];
   const checks = [
-    [isR ? t.rchecks.check : t.checks.check, v.check?.ok ? "✓" : "✗", (v.check?.warning_codes ?? []).join(", ")],
+    [isR ? t.rchecks.check : isF ? t.fchecks.check : t.checks.check, v.check?.ok ? "✓" : "✗", (v.check?.warning_codes ?? []).join(", ")],
     [t.checks.baseline, v.baseline_min_ssim ?? "—", ""],
-    [t.checks.clip, `${v.clip_probe_strong_pixels ?? "—"} px`, ""],
-    [isR ? t.rchecks.mount : t.checks.mount, `${v.mount_probe_strong_pixels ?? "—"} px`, ""],
+    [t.checks.clip, ...probe("clip_probe")],
+    [isR ? t.rchecks.mount : t.checks.mount, ...probe("mount_probe")],
     [t.checks.render, `vi ${v.render?.vi?.seconds ?? "—"} s · en ${v.render?.en?.seconds ?? "—"} s`, ""],
   ];
   const jsonld = {
@@ -722,7 +851,7 @@ function entryPage(lang, a) {
 <section class="s" id="get"><h2>${t.getIt}</h2><div class="art">
   <div class="box">
     <h3>${t.exact}</h3><p class="muted">${t.exactNote}</p>
-    ${isR ? `<p class="muted"><b>${t.useTitle}.</b> ${t.useNote}</p>
+    ${isF ? fframesGetIt(lang, a) : `${isR ? `<p class="muted"><b>${t.useTitle}.</b> ${t.useNote}</p>
     <div class="copyrow"><pre id="add-${id}">${esc(a.install.use)}</pre><button class="copybtn" data-copy="add-${id}" data-done="${t.copied}">${t.copy}</button></div>
     <p class="muted">${t.propsNote}</p>
     <div class="copyrow"><pre id="mount-${id}">${esc(a.install.jsx)}</pre><button class="copybtn" data-copy="mount-${id}" data-done="${t.copied}">${t.copy}</button></div>` : `<p class="muted"><b>${t.addTitle}.</b> ${t.addNote}</p>
@@ -733,7 +862,7 @@ ${a.install.add}</pre><button class="copybtn" data-copy="add-${id}" data-done="$
     <p class="muted">${t.mountNote}</p>
     <div class="copyrow"><pre id="mount-${id}">${esc(a.install.mount_snippet)}</pre><button class="copybtn" data-copy="mount-${id}" data-done="${t.copied}">${t.copy}</button></div>`}
     <p class="muted"><b>${t.zipTitle}.</b> ${isR ? t.rzipNote : t.zipNote}</p>
-    <div class="copyrow"><pre id="zip-${id}">${esc(a.install.zip_steps.join("\n"))}</pre><button class="copybtn" data-copy="zip-${id}" data-done="${t.copied}">${t.copy}</button></div>
+    <div class="copyrow"><pre id="zip-${id}">${esc(a.install.zip_steps.join("\n"))}</pre><button class="copybtn" data-copy="zip-${id}" data-done="${t.copied}">${t.copy}</button></div>`}
     <p class="muted">${t.files}:</p>
     <ul class="files">${a.install.files.map((f) => `<li><a href="${href(new URL(f.url).pathname.slice(BASE.length))}">${esc(f.path)}</a></li>`).join("")}</ul>
   </div>
@@ -743,17 +872,32 @@ ${a.install.add}</pre><button class="copybtn" data-copy="add-${id}" data-done="$
     <p class="muted"><a href="${href(`/src/${id}/prompt.md`)}">prompt.md</a> (vi + en)</p>
   </div>
 </div></section>
-<section class="s"><h2>${t.variables}</h2><div class="box"><table><thead><tr><th>${t.varId}</th><th>${t.varType}</th><th>${t.varDefault}</th><th></th></tr></thead><tbody>${varRows}</tbody></table><p class="muted" style="margin-top:10px">${isR ? t.rcopyNote : t.copyNote}</p></div></section>
-<section class="s"><h2>${t.engineWhy}</h2><div class="box"><p style="margin:0">${esc(a.engine_reason[lang])}</p><p class="muted" style="margin-top:8px">${a.engine} ${a.engine_version}${a.libraries.length ? ` · ${a.libraries.join(", ")}` : ""}</p></div>
+<section class="s"><h2>${t.variables}</h2><div class="box"><table><thead><tr><th>${t.varId}</th><th>${t.varType}</th><th>${t.varDefault}</th><th></th></tr></thead><tbody>${varRows}</tbody></table><p class="muted" style="margin-top:10px">${isR ? t.rcopyNote : isF ? t.fcopyNote : t.copyNote}</p></div></section>
+<section class="s"><h2>${t.engineWhy}</h2><div class="box"><p style="margin:0">${esc(a.engine_reason[lang])}</p><p class="muted" style="margin-top:8px">${a.engine} ${a.engine_version}${a.libraries.length ? ` · ${a.libraries.join(", ")}` : ""}</p>${isF ? `<p class="muted" style="margin-top:4px">${t.flicense} ${a.license}. <a href="${FFRAMES_LICENSE_URL}">fframes LICENSE</a> · <a href="${FFRAMES_URL}">github.com/dmtrKovalenko/fframes</a></p>` : ""}</div>
 ${isR ? `<div class="box lic" style="margin-top:12px"><h3>${t.licTitle}</h3><p style="margin:0">${esc(t.licBody)} <a href="${REMOTION_LICENSE_URL}">remotion.dev/docs/license</a></p></div>` : ""}</section>
 ${a.same_brief.length ? `<section class="s"><h2>${t.sameBrief}</h2>${pairBlock(lang, [a.id, ...a.same_brief])}<p class="muted" style="margin-top:10px"><a href="${href(compareUrl(lang))}">${t.compare} →</a></p></section>` : ""}
 <section class="s"><h2>${t.provenance}</h2><div class="box"><dl class="kv">${prov.map(([k, val]) => `<dt>${esc(k)}</dt><dd>${val}</dd>`).join("")}${a.attribution ? `<dt></dt><dd class="muted">${esc(a.attribution)}</dd>` : ""}</dl></div></section>
 <section class="s"><h2>${t.verified} · ${v.checked_at}</h2><div class="box"><table><tbody>${checks.map(([k, val, note]) => `<tr><td>${esc(k)}</td><td>${esc(String(val))}</td><td class="muted">${esc(note)}</td></tr>`).join("")}</tbody></table>
 ${!v.human_review ? `<p class="muted" style="margin-top:10px">${t.humanReview}.</p>` : ""}
 ${a.known_issues ? `<p style="margin:10px 0 0"><b>${t.knownIssues}:</b> ${a.known_issues[lang].map(esc).join(" ")}</p>` : ""}</div></section>
-<section class="s"><h2>${t.machine}</h2><div class="box"><p style="margin:0"><a href="${href(`/api/entries/${id}.json`)}">${t.entryJson}</a> · <a href="${href(`/install/${id}.md`)}">${t.installMd}</a> · ${isR ? `<a href="${href(`/r/elements/${id}.json`)}">Remotion Element JSON</a>` : `<a href="${href(`/r/blocks/${id}/registry-item.json`)}">registry-item.json</a>`} · <a href="${href(`/src/${id}/entry.json`)}">entry.json</a></p></div></section>
+<section class="s"><h2>${t.machine}</h2><div class="box"><p style="margin:0"><a href="${href(`/api/entries/${id}.json`)}">${t.entryJson}</a> · <a href="${href(`/install/${id}.md`)}">${t.installMd}</a> · ${isR ? `<a href="${href(`/r/elements/${id}.json`)}">Remotion Element JSON</a>` : isF ? `<a href="${href(`/src/${id}/demo/Cargo.toml`)}">Cargo.toml</a>` : `<a href="${href(`/r/blocks/${id}/registry-item.json`)}">registry-item.json</a>`} ·<a href="${href(`/src/${id}/entry.json`)}">entry.json</a></p></div></section>
 </main>`;
   return layout(lang, { title: `${a.title[lang]} · ${config.name[lang]}`, description: a.summary[lang], path: pageUrl(lang, id), alt: { vi: pageUrl("vi", id), en: pageUrl("en", id) }, body, jsonld, image: a.preview[lang].poster, head: isR ? `<script type="application/vnd.remotion.element+json">${byId[id].element.html}</script>` : "" });
+}
+
+/** "Get it" for an fframes entry: prerequisites, the crate zip, render and preview, the flags. */
+function fframesGetIt(lang, a) {
+  const t = T[lang];
+  const id = a.id;
+  const p = a.install.prerequisites;
+  const block = (key, text) => `<div class="copyrow"><pre id="${key}-${id}">${esc(text)}</pre><button class="copybtn" data-copy="${key}-${id}" data-done="${t.copied}">${t.copy}</button></div>`;
+  return `<p class="muted"><b>${t.ftitle}.</b> ${t.fnote}</p>
+    <p class="muted">${t.fprereq} Rust (<a href="${p.rust}">rustup.rs</a>), ${lang === "vi" ? "rồi" : "then"}:</p>
+    ${block("prereq", `# macOS\n${p.macos}\n# Debian / Ubuntu\n${p.debian}\n# Arch\n${p.arch}`)}
+    <p class="muted">${t.fzipNote}</p>
+    ${block("zip", a.install.zip_steps.join("\n"))}
+    <p class="muted">${t.fflagsNote}</p>
+    ${block("mount", a.install.render)}`;
 }
 
 // ---------- engine comparison ----------
@@ -765,18 +909,43 @@ const mb = (bytes) => `${(bytes / 1048576).toFixed(2)} MB`;
 /** Videos of one brief on each engine, side by side, and what each costs. */
 function pairBlock(lang, ids) {
   const t = T[lang];
-  const xs = ids.map((i) => byId[i]).sort((p, q) => p.e.engine.localeCompare(q.e.engine));
+  // HyperFrames (the original brief) first, then Remotion, then fframes; any other engine after them.
+  const ORDER = ["hyperframes", "remotion", "fframes"];
+  const rank = (x) => (ORDER.includes(x.e.engine) ? ORDER.indexOf(x.e.engine) : ORDER.length);
+  const xs = ids.map((i) => byId[i]).sort((p, q) => rank(p) - rank(q) || p.e.engine.localeCompare(q.e.engine));
   const tall = xs[0].e.format.height > xs[0].e.format.width;
   const sim = xs.length === 2 ? ssimOf(join(DIST, xs[0].e.id, `poster-${lang}.jpg`), join(DIST, xs[1].e.id, `poster-${lang}.jpg`)) : NaN;
+  // Three or more: each poster against the HyperFrames one (the brief's original), one column each.
+  const ref = xs.length > 2 ? xs.find((x) => x.e.engine === "hyperframes") : null;
+  const simTo = (x) => (x === ref ? "—" : ssimOf(join(DIST, x.e.id, `poster-${lang}.jpg`), join(DIST, ref.e.id, `poster-${lang}.jpg`)).toFixed(3));
+  const source = (x) => x.demoFiles.find((f) => /\.(tsx|html)$/.test(f) || f === "src/lib.rs");
+  const install = (x) => (x.e.engine === "remotion" ? "<code>remotion elements use</code>" : x.e.engine === "fframes" ? `<code>cargo run --release</code> (<a href="${href(`/dl/${x.e.id}.zip`)}">crate</a>)` : "<code>hyperframes add</code>");
   const row = (label, f) => `<tr><td>${label}</td>${xs.map((x) => `<td>${f(x)}</td>`).join("")}</tr>`;
-  return `<div class="pair${tall ? " tall" : ""}">${xs.map((x) => `<figure><video controls muted loop playsinline preload="metadata" poster="${href(`/media/${x.e.id}/poster-${lang}.jpg`)}" src="${href(`/media/${x.e.id}/${x.e.id}-${lang}.mp4`)}"></video><figcaption>${x.e.engine} ${x.e.engine_version}</figcaption></figure>`).join("")}</div>
+  return `<div class="pair${xs.length > 2 ? " n3" : ""}${tall ? " tall" : ""}">${xs.map((x) => `<figure><video controls muted loop playsinline preload="metadata" poster="${href(`/media/${x.e.id}/poster-${lang}.jpg`)}" src="${href(`/media/${x.e.id}/${x.e.id}-${lang}.mp4`)}"></video><figcaption>${x.e.engine} ${x.e.engine_version}</figcaption></figure>`).join("")}</div>
 <div class="box" style="margin-top:12px"><table><thead><tr><th></th>${xs.map((x) => `<th><a href="${href(pageUrl(lang, x.e.id))}">${x.e.engine}</a></th>`).join("")}</tr></thead><tbody>
 ${row(t.renderTime, (x) => `${x.v.render?.vi?.seconds ?? "—"} s`)}
 ${row(t.fileSize, (x) => mb(statSync(join(DIST, x.e.id, `${x.e.id}-vi.mp4`)).size))}
-${row(t.codeSize, (x) => `${x.sourceLines} ${t.lines} · <a href="${href(`/src/${x.e.id}/demo/${x.demoFiles.find((f) => /\.(tsx|html)$/.test(f))}`)}">${esc(x.demoFiles.find((f) => /\.(tsx|html)$/.test(f)))}</a>`)}
-${row(t.installVia, (x) => x.e.engine === "remotion" ? "<code>remotion elements use</code>" : "<code>hyperframes add</code>")}
-${isNaN(sim) ? "" : `<tr><td>${t.similarity}</td><td colspan="${xs.length}">${sim.toFixed(3)}</td></tr>`}
+${row(t.codeSize, (x) => `${x.sourceLines} ${t.lines} · <a href="${href(`/src/${x.e.id}/demo/${source(x)}`)}">${esc(source(x))}</a>`)}
+${row(t.installVia, install)}
+${isNaN(sim) ? "" : `<tr><td>${t.similarity}</td><td colspan="${xs.length}">${sim.toFixed(3)}</td></tr>`}${ref ? `\n${row(t.similarityTo, simTo)}` : ""}
 </tbody></table></div>`;
+}
+function elementsPage(lang) {
+  const t = T[lang];
+  const cmd = `npx remotion elements add-library ${abs(elementsUrl("en"))}`;
+  const cards = relements.map((a) => `<a class="card" href="${href(pageUrl(lang, a.id))}" data-text="">
+  <div class="thumb"><img loading="lazy" src="${href(`/media/${a.id}/poster-${lang}.jpg`)}" alt="${esc(a.title[lang])}"><video muted loop playsinline preload="none" src="${href(`/media/${a.id}/${a.id}-${lang}.mp4`)}"></video></div>
+  <div class="body"><h2>${esc(a.title[lang])}</h2><p>${esc(a.summary[lang])}</p><div class="chips"><span class="chip ok">✓ remotion ${a.engine_version}</span><span class="chip">${a.format.aspect} · ${a.format.duration_s} s</span></div></div>
+</a>`).join("\n");
+  const body = `<main class="wrap">
+<div class="hero"><h1>${t.elements}</h1><p>${esc(t.elementsLead)}</p></div>
+<p class="muted">${t.addLibrary}</p>
+<div class="copyrow" style="margin:8px 0 14px"><pre id="addlib">${esc(cmd)}</pre><button class="copybtn" data-copy="addlib" data-done="${t.copied}">${t.copy}</button></div>
+<div class="box lic" style="margin-bottom:18px"><p style="margin:0">${esc(t.licBody)} <a href="${REMOTION_LICENSE_URL}">remotion.dev/docs/license</a></p></div>
+<div class="grid">${cards}</div>
+<p class="muted">Markdown index: <a href="${href("/elements/llms.txt")}">elements/llms.txt</a></p>
+</main>`;
+  return layout(lang, { title: `${t.elements} · ${config.name[lang]}`, description: t.elementsLead, path: elementsUrl(lang), alt: { vi: elementsUrl("vi"), en: elementsUrl("en") }, body });
 }
 function comparePage(lang) {
   const t = T[lang];
@@ -789,6 +958,7 @@ ${pairs.map((ids) => `<section class="cmp"><h2>${esc(byId[ids[0]].e.title[lang])
 
 for (const lang of LANGS) {
   if (pairs.length) write(`${compareUrl(lang).slice(1)}index.html`, comparePage(lang));
+  if (relements.length) write(`${elementsUrl(lang).slice(1)}index.html`, elementsPage(lang));
   write(`${pageUrl(lang).slice(1)}index.html`, gallery(lang));
   for (const a of api) write(`${pageUrl(lang, a.id).slice(1)}index.html`, entryPage(lang, a));
 }
@@ -801,4 +971,4 @@ const skillPath = join(PLUGIN, "skills", "motion-cookbook", "SKILL.md");
 writeFileSync(skillPath, readFileSync(skillPath, "utf8").replace(/(<!-- library-url -->)[^<]*(<!-- \/library-url -->)/, `$1${SITE}$2`));
 
 const size = spawnSync("du", ["-sh", OUT], { encoding: "utf8" }).stdout.split("\t")[0];
-console.log(`site: ${api.length} entries (${api.filter((a) => a.engine === "remotion").length} Remotion), ${pairs.length} comparisons, ${api.length * 2 + 2 + (pairs.length ? 2 : 0)} pages, ${size} -> site/ (SITE_URL ${SITE})`);
+console.log(`site: ${api.length} entries (${api.filter((a) => a.engine === "remotion").length} Remotion, ${api.filter((a) => a.engine === "fframes").length} fframes), ${pairs.length} comparisons, ${api.length * 2 + 2 + (pairs.length ? 2 : 0)} pages, ${size} -> site/ (SITE_URL ${SITE})`);

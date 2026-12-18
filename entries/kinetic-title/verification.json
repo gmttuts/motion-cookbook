@@ -5,17 +5,19 @@
   "status": "ok",
   "check": {
     "ok": true,
-    "warning_codes": [],
+    "warning_codes": [
+      "first_frame_empty"
+    ],
     "unreviewed_warnings": []
   },
   "render": {
     "vi": {
       "ok": true,
-      "seconds": 3.71
+      "seconds": 3.41
     },
     "en": {
       "ok": true,
-      "seconds": 3.61
+      "seconds": 3.47
     }
   },
   "baseline_min_ssim": 1,

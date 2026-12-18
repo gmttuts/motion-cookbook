@@ -1,0 +1,205 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "kinetic-title-fframes",
+  "same_brief_as": "kinetic-title",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Tiêu đề chữ động (fframes)",
+    "en": "Kinetic title (fframes)"
+  },
+  "summary": {
+    "vi": "Cùng brief với mục kinetic-title, dựng bằng fframes (Rust): tên sản phẩm trồi lên từng chữ, gạch nhấn quét ngang, câu giới thiệu hiện theo từng từ. Một crate Rust, render bằng Skia trên GPU.",
+    "en": "The kinetic-title brief built in fframes (Rust): the product name rises letter by letter, an accent bar sweeps in, the tagline arrives word by word. One Rust crate, rendered with Skia on the GPU."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối có quầng sáng màu nhấn trôi chậm. Dòng nhỏ \"Ra mắt\", rồi tên sản phẩm cỡ 220 px trồi lên từ mặt nạ từng chữ một, gạch màu quét từ trái sang, câu giới thiệu hiện theo từng từ. Cuối cùng cả khối trượt lên và mờ đi.",
+      "en": "A dark ground with a slowly drifting accent glow. A small \"Introducing\" line, then the 220 px product name rises out of a mask letter by letter, an accent bar sweeps from the left, and the tagline appears word by word. The whole block then lifts and fades out."
+    },
+    "what_to_change": {
+      "vi": "Tên sản phẩm, màu nhấn và ngôn ngữ là cờ dòng lệnh: --product, --accent, --lang. Câu giới thiệu và dòng nhỏ nằm trong bảng VI và EN ở src/lib.rs. Tên dài hơn khoảng 8 chữ cần giảm TITLE_SIZE (220).",
+      "en": "Product name, accent colour and language are command-line flags: --product, --accent, --lang. The tagline and the small line live in the VI and EN tables in src/lib.rs. Names longer than about 8 letters need a smaller TITLE_SIZE than 220."
+    },
+    "how_built": {
+      "vi": "Một crate Rust trên fframes: mỗi khung hình là một cây SVG do hàm render_frame trả về, Skia vẽ trên GPU (Metal trên macOS, Vulkan trên Linux) rồi FFmpeg mã hoá H.264. Các hàm easing chép từ GSAP (expo.out, power3.out…) nên chuyển động khớp bản HyperFrames. Tên được chuẩn hoá NFC rồi tách grapheme bằng unicode-segmentation; vị trí từng chữ đo bằng rustybuzz trên chính file font. Mặt nạ là một clipPath chừa 0,32 em phía trên và 0,18 em phía dưới. Be Vietnam Pro đi kèm dạng TTF đầy đủ trong media/.",
+      "en": "A Rust crate on fframes: every frame is an SVG tree returned by render_frame, drawn by Skia on the GPU (Metal on macOS, Vulkan on Linux) and encoded to H.264 by FFmpeg. The easing functions are copied from GSAP (expo.out, power3.out…), so the motion matches the HyperFrames entry. The name is NFC-normalised and split into graphemes with unicode-segmentation; each letter is placed with advances measured by rustybuzz on the font file itself. The mask is a clipPath with 0.32 em above and 0.18 em below. Be Vietnam Pro ships as full TTFs in media/."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Cảnh mở đầu video ra mắt sản phẩm",
+      "Render hàng loạt thẻ tiêu đề (mỗi tên một lệnh render, vài giây một video)",
+      "Nhóm đã viết Rust, hoặc muốn một engine MIT không cần trình duyệt"
+    ],
+    "en": [
+      "The opening shot of a product launch",
+      "Rendering title cards in bulk (one render command per name, seconds per video)",
+      "Teams that already write Rust, or want an MIT engine without a browser"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Tên dài trên hai dòng",
+      "Logo dạng hình (dùng mục logo-sting)",
+      "Ghép vào dự án HyperFrames hoặc Remotion có sẵn (dùng hai mục cùng brief)"
+    ],
+    "en": [
+      "Names that wrap onto two lines",
+      "Image logos (use logo-sting)",
+      "Mounting inside an existing HyperFrames or Remotion project (use the two same-brief entries)"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Tên sản phẩm",
+      "Một câu giới thiệu cho mỗi ngôn ngữ",
+      "Màu thương hiệu",
+      "Rust và vài thư viện hệ thống (pkg-config, x264, nasm…)"
+    ],
+    "en": [
+      "The product name",
+      "A one-line tagline per language",
+      "Your brand colour",
+      "Rust and a few system libraries (pkg-config, x264, nasm…)"
+    ]
+  },
+  "tags": [
+    "title",
+    "kinetic-type",
+    "launch",
+    "grapheme-split",
+    "mask-reveal",
+    "rust"
+  ],
+  "video_type": [
+    "title"
+  ],
+  "engine": "fframes",
+  "engine_reason": {
+    "vi": "Khi bạn cần render nhanh và nhiều: fframes vẽ bằng Skia trên GPU, không có trình duyệt, nên một video 6 giây xong trong vài giây; bản xem trước chạy thời gian thực trong cửa sổ riêng, nhấp chuột phải để ghi nhận xét cho agent. Giấy phép MIT. Đổi lại bạn viết Rust và lần build đầu mất vài phút; bản HyperFrames cùng brief nhẹ hơn nếu bạn chỉ cần một video.",
+    "en": "When you need to render fast and often: fframes draws with Skia on the GPU, with no browser, so a 6-second video takes seconds; the preview plays in real time in a native window where a right-click leaves a review comment for your agent. MIT licensed. The trade-off is Rust and a first build of a few minutes; the HyperFrames version of the same brief is lighter if you need one video."
+  },
+  "engine_version": "1.5.0",
+  "libraries": [
+    "rustybuzz@0.20.1",
+    "unicode-segmentation@1.14.0",
+    "unicode-normalization@0.1.26"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 6,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "product",
+      "type": "string",
+      "default": "Nhịp",
+      "label": {
+        "vi": "Tên sản phẩm",
+        "en": "Product name"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0.25,
+      "vi": "Dòng nhỏ \"Ra mắt\" trượt lên",
+      "en": "The small \"Introducing\" line slides up"
+    },
+    {
+      "at": 0.45,
+      "vi": "[Tên sản phẩm] trồi lên từng chữ, cách nhau 0,045 giây",
+      "en": "[Product name] rises letter by letter, 0.045 s apart"
+    },
+    {
+      "at": 1.25,
+      "vi": "Gạch màu nhấn quét từ trái sang",
+      "en": "The accent bar sweeps in from the left"
+    },
+    {
+      "at": 1.55,
+      "vi": "[Câu giới thiệu] hiện theo từng từ",
+      "en": "[Tagline] appears word by word"
+    },
+    {
+      "at": 5.3,
+      "vi": "Cả khối trượt lên và mờ đi",
+      "en": "The block lifts and fades out"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Tên sản phẩm (cờ --product)",
+      "Màu nhấn (cờ --accent)",
+      "Câu giới thiệu và dòng nhỏ (bảng VI, EN trong src/lib.rs)",
+      "Thời lượng giữ: đổi SECONDS và EXIT_AT trong src/lib.rs"
+    ],
+    "en": [
+      "Product name (--product flag)",
+      "Accent colour (--accent flag)",
+      "Tagline and small line (VI, EN tables in src/lib.rs)",
+      "Hold length: change SECONDS and EXIT_AT in src/lib.rs"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 3.0,
+    "baseline_at": [
+      0.9,
+      3.0,
+      4.8
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 3,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  }
+}

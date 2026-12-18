@@ -63,13 +63,13 @@ async function getEntry({ id }) {
 const TOOLS = [
   {
     name: "search_entries",
-    description: "Search Motion Cookbook (HyperFrames and Remotion templates for product videos, demos in Vietnamese and English). Returns ids, titles, summaries, engine, formats and same_brief (the same scene on another engine). Matching ignores Vietnamese diacritics.",
+    description: "Search Motion Cookbook (HyperFrames, Remotion and fframes templates for product videos, demos in Vietnamese and English). Returns ids, titles, summaries, engine, formats and same_brief (the same scene on another engine). Matching ignores Vietnamese diacritics.",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "Free text, e.g. 'pricing card', 'đếm số', 'logo'. Empty lists everything." },
         video_type: { type: "string", enum: ["title", "logo", "feature", "stat", "chart", "price", "steps", "testimonial", "lower-third", "captions", "end-card", "transition", "app-ui", "background"] },
-        engine: { type: "string", enum: ["hyperframes", "remotion"], description: "Only entries for this engine. Remotion entries install as Remotion Elements." },
+        engine: { type: "string", enum: ["hyperframes", "remotion", "fframes"], description: "Only entries for this engine. Remotion entries install as Remotion Elements; fframes entries are standalone Rust crates." },
         aspect: { type: "string", enum: ["16:9", "9:16", "1:1", "4:5"] },
         max_duration_s: { type: "number" },
         language: { type: "string", enum: ["vi", "en"] },
@@ -81,7 +81,7 @@ const TOOLS = [
   },
   {
     name: "get_entry",
-    description: "Get one library entry in full: install steps (hyperframes add, mount snippet, zip), file URLs, variables, timed beats, the remix prompt in vi and en, licences and the latest verification.",
+    description: "Get one library entry in full: install steps (hyperframes add and mount snippet, remotion elements use, or cargo run for fframes crates; zip), file URLs, variables, timed beats, the remix prompt in vi and en, licences and the latest verification.",
     inputSchema: { type: "object", properties: { id: { type: "string", description: "Entry id from search_entries" } }, required: ["id"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: true },
   },
@@ -100,7 +100,7 @@ async function handle(msg) {
         protocolVersion: params?.protocolVersion || "2025-06-18",
         capabilities: { tools: {} },
         serverInfo: { name: "motion-cookbook", version: VERSION },
-        instructions: "Read-only access to Motion Cookbook, a library of tested HyperFrames motion templates. search_entries finds templates; get_entry returns how to install and customise one. Install with the HyperFrames CLI the entry names; nothing here writes anything.",
+        instructions: "Read-only access to Motion Cookbook, a library of tested HyperFrames, Remotion and fframes motion templates. search_entries finds templates; get_entry returns how to install and customise one. Install with the CLI the entry names (hyperframes, remotion, or cargo for fframes crates); nothing here writes anything.",
       });
     case "ping": return reply(id, {});
     case "tools/list": return reply(id, { tools: TOOLS });

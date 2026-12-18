@@ -6,3 +6,6 @@ entries/*/demo/renders/
 .DS_Store
 site/
 engines/remotion/.work/
+engines/fframes/target/
+entries/*/demo/target/
+entries/*/demo/frames/

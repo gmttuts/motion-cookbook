@@ -67,7 +67,7 @@
   "artifacts": { "exact": "demo/", "remix_prompt": "prompt.md" },
   "demo": { "poster_at": 3.8, "baseline_at": [3.2, 4.5], "brand": "fictional" },
   "prompt": { "kind": "original" },
-  "made_by": { "agent": "claude-code", "model": "claude-opus-5-5", "iterations": 1, "human_edits": false },
+  "made_by": { "agent": "claude-code", "model": "claude-opus-5-5", "iterations": 2, "human_edits": false },
   "relationship": "original",
   "license": "Apache-2.0",
   "asset_licenses": { "code": "Apache-2.0", "fonts": "OFL-1.1", "images": "none", "audio": "none", "footage": "none" }

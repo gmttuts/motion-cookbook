@@ -1,0 +1,56 @@
+[package]
+name = "kinetic-title-fframes"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+fframes = { version = "=1.5.0", features = ["compile-time-svgtree", "cli"] }
+# Advances for placing letters and words, from the font files in media/ (the shaper fframes uses).
+rustybuzz = "=0.20.1"
+unicode-normalization = "0.1.26"
+unicode-segmentation = "1.14.0"
+
+# Skia on the GPU: Metal on macOS, Vulkan on Linux. Also drives the `preview` window.
+[target.'cfg(target_os = "macos")'.dependencies]
+fframes_skia_renderer = { version = "=1.5.0", features = ["metal"] }
+fframes_native_player = { version = "=1.5.0", default-features = false, features = ["metal", "audio"] }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+fframes_skia_renderer = { version = "=1.5.0", features = ["vulkan"] }
+fframes_native_player = { version = "=1.5.0", default-features = false, features = ["vulkan", "audio"] }
+
+# H.264 through libx264. build-portable keeps a source-built FFmpeg free of -march=native, so a
+# cached build does not crash (SIGILL) on another CPU; prebuilt FFmpeg downloads are unaffected.
+[target.'cfg(not(windows))'.dependencies]
+fframes = { version = "=1.5.0", features = ["h264", "libav-agree-gpl", "build-portable"] }
+
+[target.'cfg(all(any(target_os = "macos", target_os = "linux"), not(target_feature = "crt-static")))'.dependencies]
+fframes-dylib = { version = "=1.5.0", optional = true }
+
+[features]
+default = ["dynamic-linking"]
+dynamic-linking = ["dep:fframes-dylib"]
+
+[lib]
+name = "kinetic_title_fframes"
+path = "src/lib.rs"
+doctest = false
+
+[[bin]]
+name = "kinetic-title-fframes"
+path = "src/main.rs"
+
+[workspace]
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# Cache scene edits with the usual release optimizations and codegen unit count.
+[profile.release]
+incremental = true
+codegen-units = 16

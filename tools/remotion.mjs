@@ -2,9 +2,9 @@
 // the Remotion Element the site publishes (`npx remotion elements use <page>`), and the zip's component.
 // The shared harness in engines/remotion (pinned versions, node_modules) bundles, renders and checks it.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { join, dirname, resolve } from "node:path";
+import { join, dirname, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -33,6 +33,16 @@ export function readComponent(demoDir) {
   return { file, source, name, defaults, imports };
 }
 
+/** Files an entry ships in demo/public/<id>/...: installed into the user's public/ and read with staticFile(). */
+export function publicFiles(demoDir) {
+  const base = join(demoDir, "public");
+  if (!existsSync(base)) return [];
+  const out = [];
+  const walk = (d) => { for (const f of readdirSync(d).sort()) { if (f.startsWith(".")) continue; const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else out.push(relative(base, p).split("\\").join("/")); } };
+  walk(base);
+  return out;
+}
+
 /** npm packages the Element declares: @remotion/* without a version, React and remotion not at all. */
 export function elementDependencies(imports) {
   const deps = new Map();
@@ -48,7 +58,7 @@ export function elementDependencies(imports) {
 }
 
 /** The Remotion Element payload for an entry, built with Remotion's own createElementPayload. */
-export function elementPayload(entry, demoDir) {
+export function elementPayload(entry, demoDir, assetUrl = null) {
   const require = createRequire(join(HARNESS, "package.json"));
   const { createElementPayload, serializeElementPayloadForHtml } = require("@remotion/studio-protocol");
   const c = readComponent(demoDir);
@@ -63,6 +73,8 @@ export function elementPayload(entry, demoDir) {
     dimensions: { width: entry.format.width, height: entry.format.height },
     durationInFrames: Math.round(entry.format.duration_s * entry.format.fps),
     initialProps: Object.fromEntries(entry.variables.map((v) => [v.id, v.default])),
+    // Assets need a public https URL, so the site passes assetUrl; build-time payloads omit them.
+    assets: assetUrl ? publicFiles(demoDir).map((rel) => ({ path: rel, type: "url", url: assetUrl(rel) })) : [],
   });
   return { payload, html: serializeElementPayloadForHtml(payload), component: c.name, file: c.file };
 }
@@ -87,6 +99,7 @@ export function prepare(entry, demoDir) {
   if (c.error) throw new Error(c.error);
   const el = elementPayload(entry, demoDir);
   writeFileSync(join(work, c.file), c.source);
+  if (existsSync(join(demoDir, "public"))) cpSync(join(demoDir, "public"), join(work, "public"), { recursive: true });
   writeFileSync(join(work, "Element.element.tsx"), el.payload.element.sourceCode);
   const f = entry.format;
   const frames = Math.round(f.duration_s * f.fps);
@@ -134,7 +147,8 @@ export function typecheck(work) {
 
 export function bundle(work) {
   const out = join(work, "bundle");
-  const r = run(bin("remotion"), ["bundle", join(work, "index.ts"), "--out-dir", out, "--log", "error"]);
+  const pub = existsSync(join(work, "public")) ? ["--public-dir", join(work, "public")] : [];
+  const r = run(bin("remotion"), ["bundle", join(work, "index.ts"), "--out-dir", out, ...pub, "--log", "error"]);
   return r.status === 0 && existsSync(join(out, "index.html")) ? { ok: true, dir: out, seconds: r.seconds } : { ok: false, error: (r.stderr || r.stdout).slice(-800) };
 }
 

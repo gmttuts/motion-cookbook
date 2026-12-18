@@ -28,7 +28,7 @@ jobs:
       - run: node tools/validate.mjs
 
   build:
-    # Full loop: hyperframes check -> render vi/en -> poster, contact sheet -> baseline SSIM -> clip probe -> mount probe -> site.
+    # Full loop: hyperframes check / tsc / fframes inspect -> render vi/en -> poster, contact sheet -> baseline SSIM -> clip probe -> mount probe -> site.
     # Baselines in git were rendered on macOS. Linux font rasterisation differs slightly, so the first
     # run on a new runner image may need `npm run build:baseline` committed from that image.
     needs: validate
@@ -43,6 +43,21 @@ jobs:
       # Remotion entries build with the pinned harness in engines/remotion (Remotion License: free for
       # individuals and teams of up to 3; see https://www.remotion.dev/docs/license).
       - run: npm ci --prefix engines/remotion
+      # fframes entries (Rust, MIT) build as crates into one shared target dir, engines/fframes/target.
+      # Their first build downloads prebuilt Skia and FFmpeg archives from GitHub releases (the FFmpeg
+      # ones are cached in ~/Library/Caches/ffmpeg-sys-fframes); later builds are incremental.
+      - uses: dtolnay/rust-toolchain@stable
+      - run: brew install pkg-config x264 x265 opus nasm ninja
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            ~/Library/Caches/ffmpeg-sys-fframes
+            engines/fframes/target
+          key: fframes-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('entries/*/demo/Cargo.lock') }}
+          restore-keys: fframes-${{ runner.os }}-${{ runner.arch }}-
       - run: node tools/build.mjs
       - run: node tools/catalog.mjs
         if: always()

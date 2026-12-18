@@ -1,0 +1,215 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "logo-sting-remotion",
+  "same_brief_as": "logo-sting",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Logo xuất hiện (Remotion)",
+    "en": "Logo sting (Remotion)"
+  },
+  "summary": {
+    "vi": "Cùng brief với mục logo-sting, dựng bằng Remotion: biểu tượng tự vẽ nét, đổ màu, năm vạch sóng âm nảy lên; tên thương hiệu trượt ra từ sau biểu tượng, câu khẩu hiệu hiện theo. Kết bằng logo đứng yên. Cài thẳng vào dự án Remotion như một Element.",
+    "en": "The logo-sting brief built in Remotion: the mark draws its outline, fills, and five sound bars beat up; the wordmark slides out from behind it and a tagline follows. It ends on a still lockup. Installs into a Remotion project as an Element."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối có quầng sáng màu nhấn rất nhẹ. Đường viền hình vuông bo góc tự vẽ theo chiều kim đồng hồ, lòng hình nở ra từ tâm, năm vạch tối nảy lên như một nhịp sóng âm. Biểu tượng trượt sang trái về đúng chỗ trong logo, chữ \"Nhịp\" (184 px, đậm 800) trượt ra từ phía sau nó. Câu khẩu hiệu hiện theo từng từ, rồi cả logo đứng yên đến hết.",
+      "en": "A dark ground with a very soft accent glow. A rounded-square outline draws itself clockwise, its fill grows from the centre, and five dark bars beat up like a sound wave. The mark slides left into its place in the lockup and the \"Nhịp\" wordmark (184 px, weight 800) slides out from behind it. The tagline arrives word by word, then the whole lockup holds still to the end."
+    },
+    "what_to_change": {
+      "vi": "Tên thương hiệu, màu nhấn và ngôn ngữ là props của component; câu khẩu hiệu nằm trong đối tượng COPY, mỗi ngôn ngữ một câu. Biểu tượng là SVG viết tay trong component: thay mảng BARS bằng hình của bạn, giữ khung 200×200. Kéo dài Sequence thì logo đứng yên lâu hơn; mọi nhịp tính từ đầu Sequence. Tên dài hơn khoảng 8 chữ cần giảm fontSize 184 của mặt nạ.",
+      "en": "Wordmark text, accent colour and language are component props; the tagline lives in the COPY object, one line per language. The mark is hand-written SVG in the component: swap the BARS array for your own shape inside the 200×200 box. Stretch the Sequence and the lockup holds longer; every beat counts from the start of the Sequence. Names longer than about 8 letters need a smaller mask fontSize than 184."
+    },
+    "how_built": {
+      "vi": "Một component React, một file, không phụ thuộc gì ngoài remotion và @remotion/google-fonts. Mỗi giá trị tính từ useCurrentFrame() qua interpolate() và các hàm easing viết lại theo GSAP (expo.inOut, power3.inOut…), nên chuyển động khớp bản HyperFrames. Đường viền dùng pathLength=1 và strokeDashoffset nên tốc độ vẽ không phụ thuộc kích thước. Biểu tượng nằm trong một lớp rộng đúng bằng khoảng cách cộng tên thương hiệu, nên dịch 50% lớp đó là đưa biểu tượng về giữa khung với tên dài ngắn bất kỳ, không cần đo chữ. Mặt nạ của tên chừa 0,32 em phía trên và 0,22 em phía dưới cho dấu nặng của \"ị\" và chân chữ \"p\". Mọi chuỗi được chuẩn hoá NFC; font Be Vietnam Pro nạp từ Google Fonts với bộ con \"vietnamese\".",
+      "en": "One React component in one file, depending only on remotion and @remotion/google-fonts. Every value comes from useCurrentFrame() through interpolate() and GSAP-style easing functions (expo.inOut, power3.inOut…), so the motion matches the HyperFrames entry. The outline uses pathLength=1 and strokeDashoffset, so the draw speed does not depend on size. The mark sits in a layer exactly as wide as the gap plus the wordmark, so moving that layer by 50% centres the mark for a name of any length without measuring text. The wordmark mask keeps 0.32 em above and 0.22 em below for the dot under \"ị\" and the \"p\" descender. Every string is NFC-normalised; Be Vietnam Pro loads from Google Fonts with the \"vietnamese\" subset."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Mở đầu hoặc kết thúc video sản phẩm",
+      "Đoạn nhận diện trước mỗi tập podcast hoặc bài giảng",
+      "Ảnh bìa có logo cho video mạng xã hội"
+    ],
+    "en": [
+      "The opening or closing seconds of a product video",
+      "An ident before each podcast episode or lesson",
+      "A logo poster frame for a social video"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Logo của bạn là file ảnh có chi tiết phức tạp (cần vẽ lại bằng SVG nét đơn giản)",
+      "Tên thương hiệu dài trên một dòng ở cỡ chữ lớn",
+      "Công ty từ 4 người trở lên chưa có giấy phép Remotion"
+    ],
+    "en": [
+      "A detailed image logo (it needs redrawing as simple SVG strokes)",
+      "Brand names too long for one line at display size",
+      "Companies of 4 or more people without a Remotion license"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Biểu tượng dạng SVG đơn giản, khung vuông",
+      "Tên thương hiệu",
+      "Một câu khẩu hiệu cho mỗi ngôn ngữ",
+      "Màu thương hiệu"
+    ],
+    "en": [
+      "A simple square SVG mark",
+      "The brand name",
+      "A one-line tagline per language",
+      "Your brand colour"
+    ]
+  },
+  "tags": [
+    "logo",
+    "brand",
+    "lockup",
+    "svg-stroke",
+    "mask-reveal",
+    "ident",
+    "remotion-element"
+  ],
+  "video_type": [
+    "logo"
+  ],
+  "engine": "remotion",
+  "engine_reason": {
+    "vi": "Khi video của bạn đã là một dự án React/Remotion: logo vào như một component có props, kéo vào Studio hoặc cài bằng `remotion elements use`, và thời lượng giữ đi theo Sequence. Bản HyperFrames cùng brief nhẹ hơn nếu bạn chưa dùng React.",
+    "en": "When your video is already a React/Remotion project: the sting arrives as a component with props, dropped into Studio or installed with `remotion elements use`, and the hold follows the Sequence. The HyperFrames version of the same brief is lighter if you don't use React yet."
+  },
+  "engine_version": "4.0.550",
+  "libraries": [
+    "@remotion/google-fonts@4.0.550"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 4,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    },
+    {
+      "id": "brand",
+      "type": "string",
+      "default": "Nhịp",
+      "label": {
+        "vi": "Tên thương hiệu",
+        "en": "Wordmark text"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0.1,
+      "vi": "Đường viền hình vuông bo góc tự vẽ theo chiều kim đồng hồ",
+      "en": "The rounded-square outline draws itself clockwise"
+    },
+    {
+      "at": 0.66,
+      "vi": "Lòng biểu tượng nở ra từ tâm và đổ đầy màu nhấn",
+      "en": "The fill grows from the centre in the accent colour"
+    },
+    {
+      "at": 0.84,
+      "vi": "Năm vạch sóng âm nảy lên từ trái sang phải",
+      "en": "Five sound bars beat up from left to right"
+    },
+    {
+      "at": 1.3,
+      "vi": "Biểu tượng trượt sang trái về chỗ trong logo",
+      "en": "The mark slides left into its place in the lockup"
+    },
+    {
+      "at": 1.78,
+      "vi": "[Tên thương hiệu] trượt ra qua mặt nạ, ngay sau biểu tượng",
+      "en": "[Brand name] slides out through its mask, right behind the mark"
+    },
+    {
+      "at": 1.88,
+      "vi": "[Câu khẩu hiệu] hiện theo từng từ",
+      "en": "[Tagline] appears word by word"
+    },
+    {
+      "at": 2.8,
+      "vi": "Logo đứng yên đến hết video",
+      "en": "The lockup holds still to the end"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Tên thương hiệu (prop brand)",
+      "Màu nhấn (prop accent)",
+      "Câu khẩu hiệu (trong COPY)",
+      "Hình bên trong biểu tượng (mảng BARS)",
+      "Thời lượng giữ: kéo dài Sequence"
+    ],
+    "en": [
+      "Brand name (brand prop)",
+      "Accent colour (accent prop)",
+      "Tagline (in COPY)",
+      "The shape inside the mark (BARS array)",
+      "Hold length: stretch the Sequence"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 3.4,
+    "baseline_at": [
+      3.0,
+      3.8
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 2,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  }
+}

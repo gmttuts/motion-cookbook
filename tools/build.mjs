@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { validateEntry, listEntries } from "./validate.mjs";
 import { hostProject } from "./blockify.mjs";
 import * as remotion from "./remotion.mjs";
+import * as fframes from "./fframes.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -62,8 +63,32 @@ function buildEntry(id) {
   const v = validateEntry(id);
   report.validate = { ok: v.errors.length === 0, errors: v.errors };
   for (const e of v.errors) if (!e.startsWith("baseline/")) problem(`validate: ${e}`);
-  if (!["hyperframes", "remotion"].includes(entry.engine)) { problem(`engine ${entry.engine} has no builder yet`); return finish(); }
+  if (!["hyperframes", "remotion", "fframes"].includes(entry.engine)) { problem(`engine ${entry.engine} has no builder yet`); return finish(); }
   const isRemotion = entry.engine === "remotion";
+  const isFFrames = entry.engine === "fframes";
+  const isHF = !isRemotion && !isFFrames;
+  let ff = null; // fframes: the entry's binary in the shared target directory
+  if (isFFrames) {
+    // 1. cargo build --release --locked (engines/fframes/target, shared by every fframes entry), then
+    //    `inspect` once per language: missing fonts or glyphs, font fallbacks (how a missing Vietnamese
+    //    glyph shows up), text off the canvas and panics in every frame, without rendering pixels.
+    const b = fframes.build(demo);
+    if (!b.ok) { report.check = { ok: false, tool: "fframes inspect", errors: [{ code: "cargo-build", message: (b.error ?? "").slice(-300) }], warning_codes: [], unreviewed_warnings: [], seconds: 0 }; problem(`cargo build failed: ${(b.error ?? "").slice(-600)}`); return finish(); }
+    ff = b;
+    report.check = { ok: true, tool: "fframes inspect", errors: [], warning_codes: [], unreviewed_warnings: [], seconds: 0, compile_seconds: b.seconds, by_lang: {} };
+    for (const lang of entry.languages) {
+      const c = fframes.inspect(ff.bin, { lang });
+      const codes = [...new Set(c.warnings.map((w) => w.code))].sort();
+      report.check.by_lang[lang] = { ok: c.ok, errors: c.errors.length, warning_codes: codes, checked_frames: c.checked_frames ?? null, seconds: c.seconds };
+      report.check.ok &&= c.ok;
+      report.check.errors.push(...c.errors.map((e) => ({ ...e, lang })));
+      report.check.warning_codes = [...new Set([...report.check.warning_codes, ...codes])].sort();
+      report.check.seconds = +(report.check.seconds + c.seconds).toFixed(2);
+      if (!c.ok) problem(`inspect ${lang} failed: ${c.error ?? c.errors.map((e) => `${e.code}: ${e.message}`).join(" | ")}`);
+    }
+    report.check.unreviewed_warnings = report.check.warning_codes.filter((c) => !new Set((entry.accepted_warnings ?? []).map((w) => w.code)).has(c));
+    console.log(`   cargo build in ${b.seconds}s, inspect ${report.check.ok ? "ok" : "FAILED"} (${Object.keys(report.check.by_lang).join("+")}) in ${report.check.seconds}s, warnings: ${report.check.warning_codes.join(", ") || "none"}`);
+  }
   let rm = null; // Remotion: harness dir and bundle
   if (isRemotion) {
     if (entry.engine_version !== remotion.REMOTION_VERSION) problem(`engine_version ${entry.engine_version} differs from the harness (engines/remotion: ${remotion.REMOTION_VERSION})`);
@@ -82,8 +107,8 @@ function buildEntry(id) {
   //    check has no --variables flag and lints the defaults, so other languages run on a copy whose
   //    lang default is switched. English copy is often longer and overflows where Vietnamese fits.
   const accepted = new Set((entry.accepted_warnings ?? []).map((w) => w.code));
-  if (!isRemotion) report.check = { ok: true, errors: [], warning_codes: [], unreviewed_warnings: [], seconds: 0, by_lang: {} };
-  if (!isRemotion) for (const lang of entry.languages) {
+  if (isHF) report.check = { ok: true, errors: [], warning_codes: [], unreviewed_warnings: [], seconds: 0, by_lang: {} };
+  if (isHF) for (const lang of entry.languages) {
     const cwd = lang === "vi" ? demo : withDefaultLang(demo, join(dist, `.check-${lang}`), lang);
     const c = run("npx", [...hf, "check", "--json"], { cwd });
     if (cwd !== demo) rmSync(cwd, { recursive: true, force: true });
@@ -99,8 +124,8 @@ function buildEntry(id) {
     report.check.seconds = +(report.check.seconds + c.seconds).toFixed(2);
     if (check.ok !== true) problem(`check ${lang} failed: ${errors.map((e) => `${e.code}: ${e.message}`).join(" | ") || "see hyperframes check"}`);
   }
-  if (!isRemotion) report.check.unreviewed_warnings = report.check.warning_codes.filter((c) => !accepted.has(c));
-  if (!isRemotion) console.log(`   check ${report.check.ok ? "ok" : "FAILED"} (${Object.keys(report.check.by_lang).join("+")}) in ${report.check.seconds}s, warnings: ${report.check.warning_codes.join(", ") || "none"}${report.check.unreviewed_warnings.length ? `  (unreviewed: ${report.check.unreviewed_warnings.join(", ")})` : ""}`);
+  if (isHF) report.check.unreviewed_warnings = report.check.warning_codes.filter((c) => !accepted.has(c));
+  if (isHF) console.log(`   check ${report.check.ok ? "ok" : "FAILED"} (${Object.keys(report.check.by_lang).join("+")}) in ${report.check.seconds}s, warnings: ${report.check.warning_codes.join(", ") || "none"}${report.check.unreviewed_warnings.length ? `  (unreviewed: ${report.check.unreviewed_warnings.join(", ")})` : ""}`);
 
   // 2. Render each language with the same composition, only the lang variable changes
   report.render = {};
@@ -110,8 +135,10 @@ function buildEntry(id) {
       rmSync(out, { force: true });
       const r = isRemotion
         ? remotion.renderVideo(rm.bundle, { lang }, out)
-        : run("npx", [...hf, "render", "--quiet", "--strict-variables", "--variables", JSON.stringify({ lang }), "-o", out], { cwd: demo });
-      if ((isRemotion ? !r.ok : r.status !== 0) || !existsSync(out)) { problem(`render ${lang} failed: ${(r.error || r.stderr || r.stdout || "").slice(-600)}`); report.render[lang] = { ok: false }; continue; }
+        : isFFrames
+          ? fframes.renderVideo(ff.bin, { lang }, out)
+          : run("npx", [...hf, "render", "--quiet", "--strict-variables", "--variables", JSON.stringify({ lang }), "-o", out], { cwd: demo });
+      if ((isRemotion || isFFrames ? !r.ok : r.status !== 0) || !existsSync(out)) { problem(`render ${lang} failed: ${(r.error || r.stderr || r.stdout || "").slice(-600)}`); report.render[lang] = { ok: false }; continue; }
       report.render[lang] = { ok: true, seconds: r.seconds };
     } else report.render[lang] = { ok: true, seconds: null, reused: true };
     const probe = run("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=width,height,codec_type", "-of", "json", out]);
@@ -155,13 +182,18 @@ function buildEntry(id) {
   // 5. Clip probe: hyperframes check measures boxes, not glyphs, so a clip-path or overflow mask that
   //    cuts accents or descenders inside its own box passes. Re-render the held poster frame with every
   //    clip turned off; on a held frame nothing should change, so any difference is a clipped glyph.
-  if (entry.languages.includes("vi") && report.render?.vi?.ok) report.clip_probe = isRemotion ? remotionClipProbe(entry, dist, rm) : clipProbe(entry, demo, dist, hf);
-  if (report.clip_probe && !report.clip_probe.ok) problem(`clip probe: ${report.clip_probe.strong_pixels} pixels change at ${entry.demo.poster_at}s with clips off (see dist/${id}/clip-probe-vi.png)`);
+  //    fframes: not applicable. The picture is an SVG tree drawn by Skia, with no CSS overflow, clip-path
+  //    or mask to switch off from outside, so the probe is recorded as not run (never as a pass).
+  if (isFFrames) report.clip_probe = notApplicable("fframes draws an SVG tree with Skia; there are no CSS clips to switch off from outside the crate. Check the mask padding (0.32em above, 0.18em below) in the contact sheet and at the first frame of each reveal.");
+  else if (entry.languages.includes("vi") && report.render?.vi?.ok) report.clip_probe = isRemotion ? remotionClipProbe(entry, dist, rm) : clipProbe(entry, demo, dist, hf);
+  if (report.clip_probe && report.clip_probe.applicable !== false && !report.clip_probe.ok) problem(`clip probe: ${report.clip_probe.strong_pixels} pixels change at ${entry.demo.poster_at}s with clips off (see dist/${id}/clip-probe-vi.png)`);
 
   // 6. Mount probe: the block from the registry must look the same mounted in someone else's project.
   //    Remotion: the Element source from the payload, inserted in a <Sequence> on a grey host composition.
-  if (!NO_MOUNT) report.mount_probe = isRemotion ? remotionMountProbe(entry, dist, rm) : mountProbe(entry, demo, dist, hf);
-  if (report.mount_probe && !report.mount_probe.ok) problem(`mount probe: ${report.mount_probe.strong_pixels ?? report.mount_probe.error} pixels differ between standalone and mounted ${isRemotion ? "Element" : "block"} (see dist/${id}/mount-probe.png)`);
+  //    fframes: not applicable. An fframes entry ships as a standalone crate, not a block mounted in a host project.
+  if (isFFrames) report.mount_probe = notApplicable("an fframes entry ships as a standalone Rust crate, not as a block or component mounted in someone else's project.");
+  else if (!NO_MOUNT) report.mount_probe = isRemotion ? remotionMountProbe(entry, dist, rm) : mountProbe(entry, demo, dist, hf);
+  if (report.mount_probe && report.mount_probe.applicable !== false && !report.mount_probe.ok) problem(`mount probe: ${report.mount_probe.strong_pixels ?? report.mount_probe.error} pixels differ between standalone and mounted ${isRemotion ? "Element" : "block"} (see dist/${id}/mount-probe.png)`);
 
   const scored = (report.baseline?.frames ?? []).filter((f) => f.ssim !== null);
   if (report.baseline) report.baseline.min_ssim = scored.length ? Math.min(...scored.map((f) => f.ssim)) : null;
@@ -182,7 +214,11 @@ function buildEntry(id) {
       clip_probe_strong_pixels: report.clip_probe?.strong_pixels ?? null,
       mount_probe_strong_pixels: report.mount_probe?.strong_pixels ?? null,
       check_tool: report.check?.tool ?? "hyperframes check",
-      vietnamese: report.check?.ok && report.clip_probe?.ok ? "auto-pass" : "fail",
+      // Probes that do not apply to the engine (fframes): name and reason, so nothing reads null as a pass.
+      ...(report.clip_probe?.applicable === false || report.mount_probe?.applicable === false
+        ? { probes_not_applicable: Object.fromEntries([["clip_probe", report.clip_probe], ["mount_probe", report.mount_probe]].filter(([, p]) => p?.applicable === false).map(([k, p]) => [k, p.reason])) }
+        : {}),
+      vietnamese: report.check?.ok && report.clip_probe?.ok ? "auto-pass" : report.check?.ok && report.clip_probe?.applicable === false ? "auto-pass-fonts-only" : "fail",
       human_review: false,
       problems: report.problems,
     };
@@ -190,6 +226,9 @@ function buildEntry(id) {
     return report;
   }
 }
+
+/** A probe that does not apply to an engine: recorded with its reason, never counted as a pass. */
+const notApplicable = (reason) => ({ applicable: false, ok: null, strong_pixels: null, reason });
 
 /** Copy a demo and change variable defaults, for tools that only read defaults (check, snapshot). */
 function withDefaults(demo, dir, values) {

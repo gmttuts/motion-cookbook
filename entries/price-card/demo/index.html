@@ -154,7 +154,7 @@
       ROOT.querySelectorAll(".perk").forEach((row, i) => {
         const t = 1.45 + i * 0.22;
         tl.fromTo(row.querySelector(".ic"), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "expo.out" }, t)
-          .fromTo(row.querySelector(".ic path"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.38, ease: "power2.out" }, t + 0.12)
+          .fromTo(row.querySelector(".ic path"), { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.38, ease: "power2.out" }, t + 0.12)
           .fromTo(row.querySelector(".perk-text"), { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, t + 0.06);
       });
       tl.fromTo("#cta", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 2.35)

@@ -22,7 +22,8 @@ const power2In: Ease = (t) => t * t * t;
 const power2Out: Ease = (t) => 1 - (1 - t) ** 3;
 const power3In: Ease = (t) => t ** 4;
 const power3Out: Ease = (t) => 1 - (1 - t) ** 4;
-const expoOut: Ease = (t) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t));
+const expoIn: Ease = (p) => 2 ** (10 * (p - 1)) * p + p ** 6 * (1 - p); // GSAP 3.15 Expo
+const expoOut: Ease = (t) => 1 - expoIn(1 - t);
 const sineOut: Ease = (t) => Math.sin((t * Math.PI) / 2);
 const sineInOut: Ease = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
 // elastic.out(1, 0.55), as GSAP builds it.

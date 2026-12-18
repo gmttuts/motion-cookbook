@@ -92,7 +92,7 @@ const card = (i) => {
         <dt data-i18n-vi="Không hợp" data-i18n-en="Not for">Không hợp</dt><dd data-i18n-vi="${esc(i._not_for.vi.join(" · "))}" data-i18n-en="${esc(i._not_for.en.join(" · "))}">${esc(i._not_for.vi.join(" · "))}</dd>
         <dt data-i18n-vi="Biến" data-i18n-en="Variables">Biến</dt><dd><code>${i.variables.map((x) => esc(x.id)).join("</code> <code>")}</code></dd>
         <dt data-i18n-vi="Nguồn và giấy phép" data-i18n-en="Source and licence">Nguồn và giấy phép</dt><dd>${esc(i.relationship)} · ${esc(i.license)}${i.upstream ? ` · <a href="${esc(i.upstream.url)}">${esc(i.upstream.repo)}</a>` : ""}</dd>
-        <dt data-i18n-vi="Kiểm tra" data-i18n-en="Checks">Kiểm tra</dt><dd>${v ? `check ${v.check?.ok ? "ok" : "✗"} · baseline SSIM ${v.baseline_min_ssim ?? "—"} · clip probe ${v.clip_probe_strong_pixels ?? "—"} px · ${esc(v.checked_at)}` : "—"}</dd>
+        <dt data-i18n-vi="Kiểm tra" data-i18n-en="Checks">Kiểm tra</dt><dd>${v ? `check ${v.check?.ok ? "ok" : "✗"} · baseline SSIM ${v.baseline_min_ssim ?? "—"} · clip probe ${v.probes_not_applicable?.clip_probe ? "n/a" : `${v.clip_probe_strong_pixels ?? "—"} px`} · ${esc(v.checked_at)}` : "—"}</dd>
       </dl>
       <p class="files"><code>${esc(i.paths.demo)}</code> <code>${esc(i.paths.prompt)}</code></p>
     </details>

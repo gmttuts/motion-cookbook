@@ -1,14 +1,14 @@
 ---
 name: motion-cookbook
-description: Find a ready-made motion template (title, logo sting, stat, chart, price card, feature list, steps, testimonial, lower third, captions, end card, app UI) in Motion Cookbook, the bilingual Vietnamese/English motion library, and install it into a HyperFrames or Remotion project, then customise and render it. Use when someone wants a product-video scene and a tested template would beat writing one from scratch, or names an entry from the library.
+description: Find a ready-made motion template (title, logo sting, stat, chart, price card, feature list, steps, testimonial, lower third, captions, end card, app UI) in Motion Cookbook, the bilingual Vietnamese/English motion library, and install it into a HyperFrames or Remotion project (or render an fframes Rust crate), then customise and render it. Use when someone wants a product-video scene and a tested template would beat writing one from scratch, or names an entry from the library.
 ---
 
 # Motion Cookbook
 
-The library is a set of HyperFrames compositions and Remotion components for product videos. Each entry's `engine` says which. Some briefs exist on both engines (`same_brief` lists the other entry): pick the one that matches the person's project. Every entry:
-- renders in Vietnamese and English from one file, switched by the `lang` variable (a prop in Remotion);
+The library is a set of HyperFrames compositions, Remotion components and fframes (Rust) crates for product videos. Each entry's `engine` says which. Some briefs exist on several engines (`same_brief` lists the other entries): pick the one that matches the person's project. Every entry:
+- renders in Vietnamese and English from one file, switched by the `lang` variable (a prop in Remotion, a `--lang` flag in fframes);
 - exposes its copy and colours as variables;
-- is re-checked on every build: layout in both languages, baseline frames, a probe for cut diacritics, and a probe that it still works mounted as a block.
+- is re-checked on every build: layout in both languages, baseline frames, a probe for cut diacritics, and a probe that it still works mounted as a block (the two probes do not apply to fframes entries, and `verification.probes_not_applicable` says why).
 
 ## Find an entry
 
@@ -52,6 +52,14 @@ The entry's `install` object holds the exact commands. Pick one path.
 4. With no project yet, use path B: the zip is a complete Remotion project (`npm install`, then the commands in `install.zip_steps`).
 5. Tell the person once that Remotion has its own licence: free for individuals, teams of up to 3 and non-profits; companies of 4 or more need a Company License (`install.engine_license.url`).
 
+### F. An fframes entry (engine "fframes", Rust)
+
+There is nothing to mount: the entry is a standalone Rust crate, licensed MIT (fframes) plus the entry's own licence.
+1. Needs Rust (https://rustup.rs) and the system libraries in `install.prerequisites` (macOS: `brew install pkg-config ffmpeg x264 x265 opus nasm ninja`). The first build downloads prebuilt Skia and FFmpeg and takes a few minutes.
+2. Download and unzip `install.zip` into its own new folder, then run `install.zip_steps`: `cargo run --release -- render --lang vi -o out.mp4`.
+3. Variables are command-line flags (`install.flags`), for example `--lang en --product "Nhịp" --accent "#ff8a3d"`; the rest of the copy is in the `VI` and `EN` tables in `src/lib.rs`.
+4. `cargo run --release -- preview` opens a real-time preview; `cargo run --release -- inspect --lang vi` checks fonts and clipped text.
+
 ### B. As a standalone video
 
 1. Download `install.zip`.
@@ -71,7 +79,7 @@ The entry's `install` object holds the exact commands. Pick one path.
 
 ## Check before you deliver
 
-1. HyperFrames: run `npx --yes hyperframes@0.10.46 check --json` in the project and fix every error. Remotion: run `npx tsc --noEmit` and `npx remotion still <composition> --frame=<poster frame>`.
+1. HyperFrames: run `npx --yes hyperframes@0.10.46 check --json` in the project and fix every error. Remotion: run `npx tsc --noEmit` and `npx remotion still <composition> --frame=<poster frame>`. fframes: run `cargo run --release -- inspect --lang <lang>` and `cargo run --release -- frame <poster>s --lang <lang>`.
 2. Snapshot the poster frame (`demo.poster_at`) in each language you use and look at it.
 3. Check that no diacritic is clipped and no line overflows.
 
