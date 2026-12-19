@@ -100,9 +100,15 @@
   "fetched": "2026-12-19"
  },
  "barty-bart-motion-graphics": {
-  "file": null,
-  "source": "cover",
-  "skip": "blank frame"
+  "file": "barty-bart-motion-graphics.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/Barty-Bart/motion-graphics/3d83d987d658601d8a1269eb691622bdcd427335/docs/explainer-default.gif",
+  "pick": {
+   "path": "docs/explainer-default.gif",
+   "at": 0.45
+  },
+  "credit": "github.com/Barty-Bart/motion-graphics",
+  "fetched": "2026-12-19"
  },
  "beutl": {
   "file": "beutl.webp",
@@ -129,9 +135,15 @@
   "skip": "dark crop"
  },
  "blender-skills-el4cteo": {
-  "file": null,
-  "source": "cover",
-  "skip": "banner text cropped"
+  "file": "blender-skills-el4cteo.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/EL4CTEO/blender-skills/164b01d081a3a45920402b527c0dddb4b02a3b14/docs/comparison/media/bed-1-skills.mp4",
+  "pick": {
+   "path": "docs/comparison/media/bed-1-skills.mp4",
+   "at": 0.4
+  },
+  "credit": "github.com/EL4CTEO/blender-skills",
+  "fetched": "2026-12-19"
  },
  "brag": {
   "file": "brag.webp",
@@ -245,9 +257,15 @@
   "fetched": "2026-12-19"
  },
  "claude-shorts-skills": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "claude-shorts-skills.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/fahniazz/claude-shorts-skills/e744eb1d06f87517d308531440c524c904ce0b24/docs/demo/invented-lighthouse.gif",
+  "pick": {
+   "path": "docs/demo/invented-lighthouse.gif",
+   "at": 0.4
+  },
+  "credit": "github.com/fahniazz/claude-shorts-skills",
+  "fetched": "2026-12-19"
  },
  "claude-video-effects": {
   "file": null,
@@ -394,7 +412,8 @@
  "herk-edit-kit": {
   "file": null,
   "source": "cover",
-  "checked": "2026-12-19"
+  "skip": "demo reel shows the author on camera in most frames",
+  "checked": "2026-12-20"
  },
  "html-video-templates": {
   "file": "html-video-templates.webp",
@@ -560,9 +579,21 @@
   "fetched": "2026-12-19"
  },
  "manim-mcp-server": {
-  "file": null,
-  "source": "cover",
-  "skip": "blank screenshot"
+  "file": "manim-mcp-server.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/abhiemj/manim-mcp-server/da23214426a56ce3ba4da39b0718d64cf97cd23c/Demo-manim-mcp.gif",
+  "pick": {
+   "path": "Demo-manim-mcp.gif",
+   "at": 0.8,
+   "crop": [
+    0.2,
+    0.015,
+    0.667,
+    0.915
+   ]
+  },
+  "credit": "github.com/abhiemj/manim-mcp-server",
+  "fetched": "2026-12-19"
  },
  "manim-skill-adithya": {
   "file": null,
@@ -672,9 +703,15 @@
   "fetched": "2026-12-19"
  },
  "oil-motion": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "oil-motion.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/oil-oil/oil-motion/e89f2344c6f532d3da2c71e66ddf84c801cc1662/assets/demo/oil-motion-demo.mp4",
+  "pick": {
+   "path": "assets/demo/oil-motion-demo.mp4",
+   "at": 0.5
+  },
+  "credit": "github.com/oil-oil/oil-motion",
+  "fetched": "2026-12-19"
  },
  "onetake": {
   "file": null,
@@ -743,9 +780,15 @@
   "checked": "2026-12-19"
  },
  "pixel2motion": {
-  "file": null,
-  "source": "cover",
-  "skip": "logo only"
+  "file": "pixel2motion.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/nolangz/pixel2motion/79e1304f1e6f8bebcb89ea31ca014c4ff0964d4c/docs/gifs/claude-focus.gif",
+  "pick": {
+   "path": "docs/gifs/claude-focus.gif",
+   "at": 0.65
+  },
+  "credit": "github.com/nolangz/pixel2motion",
+  "fetched": "2026-12-19"
  },
  "pixelfx": {
   "file": "pixelfx.webp",
@@ -795,9 +838,15 @@
   "fetched": "2026-12-19"
  },
  "reanimate": {
-  "file": null,
-  "source": "cover",
-  "skip": "mostly blank"
+  "file": "reanimate.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/NiazMorshed2007/reanimate/3f7a55a2986a84ca2173e86ee9127eefe31d046d/site/public/demo.mp4",
+  "pick": {
+   "path": "site/public/demo.mp4",
+   "at": 0.4
+  },
+  "credit": "github.com/NiazMorshed2007/reanimate",
+  "fetched": "2026-12-19"
  },
  "remocn": {
   "file": "remocn.webp",
@@ -831,9 +880,15 @@
   "fetched": "2026-12-19"
  },
  "remotion-mcp-app": {
-  "file": null,
-  "source": "cover",
-  "skip": "blank screenshot"
+  "file": "remotion-mcp-app.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/mcp-use/remotion-mcp-app/84815888157a0403768b79a911563874d1aa014d/assets/demo-claude.mp4",
+  "pick": {
+   "path": "assets/demo-claude.mp4",
+   "at": 0.65
+  },
+  "credit": "github.com/mcp-use/remotion-mcp-app",
+  "fetched": "2026-12-19"
  },
  "remotion-prompt-showcase": {
   "file": null,

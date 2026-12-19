@@ -115,6 +115,9 @@ const LINKFIX = `
 })();
 `;
 
+const COVER_JS = readFileSync(new URL("../web/cover.js", import.meta.url), "utf8");
+const COVER_CSS = readFileSync(new URL("../web/cover.css", import.meta.url), "utf8");
+
 function patchJs(js, name, ctx) {
   const must = (from, to, label) => {
     const before = js;
@@ -129,7 +132,11 @@ function patchJs(js, name, ctx) {
   must(/fmtDate\("\d{4}-\d{2}-\d{2}"\)/g, "fmtDate(window.MC_BUILD)", "build date");
   if (name === "prompt") must('MC.params().get("id") ||', '(window.MC_ID || MC.params().get("id")) ||', "prompt id");
   if (name === "recipe") must('const id = p.get("id") || DEFAULT_ID;', "const id = window.MC_ID || p.get(\"id\") || DEFAULT_ID;", "recipe id");
-  return js + LINKFIX;
+  // Generated covers (web/cover.js): text-only prompt tiles get the motif under their text, and the
+  // palette preview of an item without an image gets the motif instead of its initials.
+  must('return `<div class="textonly" data-excerpt="${esc(it.id)}">', 'return `<div class="textonly mc-tx" data-excerpt="${esc(it.id)}" style="--cv-h:${MC_COVER.hue(it)}">${MC_COVER.svg(it.id)}', "text tile cover");
+  must('`<div style="position:absolute;inset:0;display:grid;place-items:center;font:600 28px var(--mono);color:var(--ink-3)">${esc(initials(it))}</div>`', "MC_COVER.fill(it)", "palette cover");
+  return COVER_JS + "\n" + js + LINKFIX;
 }
 
 /* ---------- template parsing ---------- */
@@ -196,8 +203,8 @@ export function buildWeb(ctx) {
     const { css, js, body } = parseTemplate(`${root}/web/templates/${name}.html`);
     const dict = strings(js);
     const outJs = patchJs(js, name, ctx);
-    const v = createHash("sha1").update(css + outJs).digest("hex").slice(0, 10);
-    write(`assets/d/${name}.css`, fontCss + "\n" + css);
+    const v = createHash("sha1").update(css + COVER_CSS + outJs).digest("hex").slice(0, 10);
+    write(`assets/d/${name}.css`, fontCss + "\n" + css + "\n" + COVER_CSS);
     write(`assets/d/${name}.js`, outJs);
     T[name] = { body, dict, v };
   }

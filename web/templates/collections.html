@@ -1430,7 +1430,7 @@ const langCodes = (c) => c.language.map((x) => x.toUpperCase()).join(" · ");
 const kindTag = (c) => `<span class="kindtag${c._src ? " inlib" : ""}">${c._src ? `<svg class="ic" style="width:12px;height:12px"><use href="#i-lib"/></svg>` : ""}${esc(cap(lab("kind", c.kind)))}</span>`;
 function shotHTML(c, { drawer = false } = {}) {
   const pv = PREV[c.id]; const v = !drawer && c._src?.sample?.preview;
-  if (!pv) return `<div class="shot cover"><span class="cv-name">${esc(c.name)}</span><span class="cv-host">${esc(shortUrl(c))}</span></div>`;
+  if (!pv) return window.MC_COVER ? MC_COVER.card(c, { name: c.name, host: shortUrl(c), cls: "shot cover" }) : `<div class="shot cover"><span class="cv-name">${esc(c.name)}</span><span class="cv-host">${esc(shortUrl(c))}</span></div>`;
   const imgCredit = `${t("image")} ${pv[1]} · ${t("imgFrom")[pv[0]] || ""}`;
   const vc = v ? `${t("video")}: ${MC.creatorOf(v)} · ${lab("madeShort", v.made)}` : "";
   return `<div class="shot${v ? " media" : ""}"${v ? ` data-video="${esc(v.video)}"` : ""}${drawer ? "" : ` title="${esc(v ? `${imgCredit} · ${vc}` : imgCredit)}"`}><img src="${MC.skillThumb(c.id)}" alt="${esc(t("shotAlt", c.name))}" loading="lazy" decoding="async" width="640" height="360">${v ? `<span class="vtag"><svg class="ic"><use href="#i-play"/></svg>${esc(t("vidTag"))}</span><button class="play" type="button" aria-label="${esc(t("playPrev"))}: ${esc(c.name)}"><svg class="ic"><use href="#i-play"/></svg></button>` : ""}${drawer ? `<span class="credit" title="${esc(v ? v.credit : imgCredit)}"><span class="ci">${esc(imgCredit)}</span>${v ? `<span class="cv">${esc(vc)}</span>` : ""}</span>` : ""}</div>`;

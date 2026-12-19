@@ -10,6 +10,11 @@
 //   3. readme      the first image in the README that is stored in the repository itself, and only
 //                  when the repository is under a permissive licence. Images that show other people's
 //                  videos (collections that store covers named after post ids) are skipped.
+//   4. repo-demo   a demo GIF or video stored in the repository, picked by hand, permissive licence only.
+//                  Set "pick": {"path": "<file in the repo>", "at": 0.4, "crop": [x, y, w, h]} on the
+//                  item's entry (at = how far into the clip, crop = fractions of the frame), then run
+//                  with --only <id>. The file is read at the repository's current commit, which is kept
+//                  in "from". Portrait clips are centred on a blurred copy of themselves at 16:9.
 // Items with none of these get the generated cover the site draws on its own.
 //
 //   node tools/directory-previews.mjs            fetch items that have no preview yet
@@ -97,7 +102,7 @@ async function siteOg(url) {
 }
 
 // Any input image -> 640px-wide WebP, first visible frame for animations.
-function toWebp(buf, out) {
+function toWebp(buf, out, { at = 0.4, crop = null, wide = false } = {}) {
   const tmp = mkdtempSync(join(tmpdir(), "mc-prev-"));
   try {
     const src = join(tmp, "in");
@@ -116,7 +121,12 @@ function toWebp(buf, out) {
     } else {
       // Animations: a frame 40% of the way in, since first frames of demos are often blank or a fade-in.
       const n = Number(run("ffprobe", ["-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", src]).toString().trim()) || 1;
-      run("ffmpeg", ["-v", "error", "-y", "-i", src, "-vf", `select=gte(n\\,${Math.floor(n * 0.4)}),scale='min(1280,iw)':-2`, "-frames:v", "1", png]);
+      const cut = crop ? `crop=iw*${crop[2]}:ih*${crop[3]}:iw*${crop[0]}:ih*${crop[1]},` : "";
+      // wide: a portrait or square clip sits centred on a blurred, darkened copy of itself at 16:9.
+      const vf = wide
+        ? `select=gte(n\\,${Math.floor(n * at)}),${cut}split[a][b];[a]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,boxblur=24:2,eq=brightness=-0.12[bg];[b]scale=-2:720[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2`
+        : `select=gte(n\\,${Math.floor(n * at)}),${cut}scale='min(1280,iw)':-2`;
+      run("ffmpeg", ["-v", "error", "-y", "-i", src, wide ? "-filter_complex" : "-vf", vf, "-frames:v", "1", png]);
     }
     run("cwebp", ["-quiet", "-q", "72", "-m", "6", "-resize", "640", "0", png, "-o", out]);
     return statSync(out).size;
@@ -124,12 +134,17 @@ function toWebp(buf, out) {
 }
 
 // An entry with "skip" (a reason) was looked at and rejected: keep the generated cover even on --refresh.
-const todo = items.filter((d) => !meta[d.id]?.skip && (only ? only.has(d.id) : refresh || !meta[d.id]));
+const todo = items.filter((d) => (meta[d.id]?.pick || !meta[d.id]?.skip) && (only ? only.has(d.id) : refresh || !meta[d.id]));
 const repos = [...new Set(todo.filter((d) => d.repo).map((d) => d.repo))];
 const og = repos.length ? await repoOg(repos) : {};
 let done = 0, none = 0;
 for (const d of todo) {
   const cands = [];
+  const pick = meta[d.id]?.pick;
+  if (pick && d.repo && licenseGroup(d.license) === "permissive") {
+    const sha = gh(["api", `repos/${d.repo}/commits/HEAD`]).sha;
+    cands.push(["repo-demo", `https://raw.githubusercontent.com/${d.repo}/${sha}/${pick.path.split("/").map(encodeURIComponent).join("/")}`]);
+  }
   if (d.repo && og[d.repo]?.usesCustomOpenGraphImage) cands.push(["github-og", og[d.repo].openGraphImageUrl]);
   if (!d.url.startsWith("https://github.com/")) { const s = await siteOg(d.url); if (s) cands.push(["site-og", s]); }
   if (d.repo && licenseGroup(d.license) === "permissive") { const r = readmeImage(d.repo); if (r) cands.push(["readme", r]); }
@@ -138,8 +153,9 @@ for (const d of todo) {
     try {
       const { buf } = await get(from);
       const file = `${d.id}.webp`;
-      const size = toWebp(buf, join(OUT, file));
-      meta[d.id] = { file, source, from, credit: d.repo ? `github.com/${d.repo}` : new URL(d.url).host, fetched: new Date().toISOString().slice(0, 10) };
+      const wide = source === "repo-demo" && (() => { const t = mkdtempSync(join(tmpdir(), "mc-dim-")); try { writeFileSync(join(t, "in"), buf); const [w, h] = run("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", join(t, "in")]).toString().trim().split(",").map(Number); return w / h < 1.3; } finally { rmSync(t, { recursive: true, force: true }); } })();
+      const size = toWebp(buf, join(OUT, file), source === "repo-demo" ? { at: pick.at ?? 0.4, crop: pick.crop || null, wide } : {});
+      meta[d.id] = { file, source, from, ...(source === "repo-demo" ? { pick } : {}), credit: d.repo ? `github.com/${d.repo}` : new URL(d.url).host, fetched: new Date().toISOString().slice(0, 10) };
       console.log(`${d.id}: ${source} ${(size / 1024).toFixed(0)} KB`);
       ok = true; done++;
       break;

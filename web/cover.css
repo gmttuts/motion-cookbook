@@ -1,0 +1,27 @@
+/* Generated covers (web/cover.js). --cv-h is the engine's hue. */
+.mc-cv{position:relative;overflow:hidden;background:hsl(var(--cv-h) 46% 94%)!important;--cv-ink:hsl(var(--cv-h) 52% 17%);--cv-line:hsl(var(--cv-h) 62% 42%)}
+[data-theme=dark] .mc-cv{background:hsl(var(--cv-h) 26% 13%)!important;--cv-ink:hsl(var(--cv-h) 55% 90%);--cv-line:hsl(var(--cv-h) 70% 64%)}
+.mc-cv .cv-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mc-cv .cv-ln,.mc-cv .cv-tr{fill:none;stroke:var(--cv-line);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.mc-cv .cv-tr{stroke-width:2}
+.mc-cv .cv-dt{fill:var(--cv-line)}
+.mc-cv .cv-name,.mc-cv .cv-host{position:relative;z-index:1}
+.mc-cv .cv-name{color:var(--cv-ink)!important}
+.mc-cv .cv-host{color:var(--cv-ink)!important;opacity:.72}
+.mc-fill{position:absolute;inset:0}
+/* a card cover that the page did not lay out itself (skills grid, drawer) */
+.mc-cv.mc-card{display:flex!important;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:4px;padding:14px 16px 13px;text-align:left;font:inherit!important}
+.mc-cv.mc-card .cv-name{font-size:19px;line-height:1.15;font-weight:700;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
+.mc-cv.mc-card .cv-host{font:500 11px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* text-only prompt tiles keep the prompt text; the motif runs underneath it, faint */
+.textonly.mc-tx{position:relative;overflow:hidden}
+.textonly.mc-tx>*:not(.cv-svg){position:relative;z-index:1}
+.textonly.mc-tx .cv-svg{position:absolute;left:0;right:0;bottom:0;top:auto;width:100%;height:34%;opacity:.6;pointer-events:none}
+.textonly.mc-tx .t-line{-webkit-line-clamp:3!important}
+@media (max-width:760px){.textonly.mc-tx .t-line{-webkit-line-clamp:2!important}.textonly.mc-tx .cv-svg{height:30%}}
+.textonly.mc-tx .cv-ln,.textonly.mc-tx .cv-tr{fill:none;stroke:hsl(var(--cv-h) 62% 46%);stroke-width:2.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.textonly.mc-tx .cv-tr{stroke-width:1.6}
+.textonly.mc-tx .cv-dt{fill:hsl(var(--cv-h) 62% 46%)}
+[data-theme=dark] .textonly.mc-tx .cv-ln,[data-theme=dark] .textonly.mc-tx .cv-tr{stroke:hsl(var(--cv-h) 70% 62%)}
+[data-theme=dark] .textonly.mc-tx .cv-dt{fill:hsl(var(--cv-h) 70% 62%)}
+@media (max-width:420px){.mc-cv.mc-card .cv-name{font-size:17px}}
