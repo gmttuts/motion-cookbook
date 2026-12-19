@@ -22,7 +22,7 @@ Dùng skill HyperFrames. Làm video dọc 1080×1920, 30 fps, có phụ đề ka
 **Dựng:**
 - Chữ hiển thị lấy từ kịch bản, không lấy từ chữ Whisper nghe được: Whisper hay nghe sai dấu thanh ("ma, mà, má…" thành "ma ma ma"). Ghép từ kịch bản với từ Whisper bằng `difflib.SequenceMatcher` trên khoá đã bỏ dấu (đổi "đ" thành "d", tách NFD, bỏ dấu kết hợp), rồi ghi cứng thành mảng tĩnh `[từ, bắt đầu, kết thúc]`.
 - `<audio id="vo" class="clip" data-start="0" data-duration="…" src="assets/audio/…">`.
-- Mỗi cụm là một clip có `data-start`, `data-duration`, `data-track-kind="captions"`; kết thúc bằng `tl.set(cap, { opacity: 0, visibility: "hidden" }, end)`.
+- Mỗi cụm là một clip có `data-start`, `data-duration`, `data-track-kind="captions"`; kết thúc bằng `tl.set(cap, { opacity: 0 }, end - 0.02)`. Đừng thêm `visibility: "hidden"`: khi render bằng Chrome không GPU (máy Linux của GitHub), HyperFrames 0.10.49 ẩn luôn cả cụm.
 - Mọi chữ, kể cả nội dung đưa vào bằng biến, chuẩn hoá NFC.
 - Chữ đọc được nằm trong vùng mà TikTok, Reels và Shorts cùng chừa trống: y từ 288 đến 1248; x từ 120 đến 888 khi ở trên y = 840, và từ 120 đến 780 khi ở dưới. Căn trái ở x = 120, phụ đề rộng 660 px, đáy cụm ở y = 1200.
 - Không dùng `overflow: hidden` quanh phụ đề; giãn dòng 1,3 để dấu chồng (Ứ, Ễ) không đụng dòng trên.
@@ -52,7 +52,7 @@ Use the HyperFrames skill. Make a 1080×1920 vertical video at 30 fps with Vietn
 **Build:**
 - Shown text comes from the script, never from what Whisper heard: Whisper often loses tones ("ma, mà, má…" becomes "ma ma ma"). Match script words to Whisper words with `difflib.SequenceMatcher` on tone-stripped keys ("đ" to "d", NFD, drop combining marks), then bake a static `[word, start, end]` array.
 - `<audio id="vo" class="clip" data-start="0" data-duration="…" src="assets/audio/…">`.
-- Each group is a clip with `data-start`, `data-duration` and `data-track-kind="captions"`, ending with `tl.set(cap, { opacity: 0, visibility: "hidden" }, end)`.
+- Each group is a clip with `data-start`, `data-duration` and `data-track-kind="captions"`, ending with `tl.set(cap, { opacity: 0 }, end - 0.02)`. Leave out `visibility: "hidden"`: in software Chrome renders (GitHub Linux runners) HyperFrames 0.10.49 then hides the whole group.
 - NFC-normalise every string, including variable values.
 - Keep readable text inside the area TikTok, Reels and Shorts all leave clear: y 288 to 1248; x 120 to 888 above y = 840 and 120 to 780 below it. Left-align at x = 120, 660 px wide captions, group bottom at y = 1200.
 - No `overflow: hidden` around captions; line height 1.3 so stacked marks (Ứ, Ễ) never touch the line above.

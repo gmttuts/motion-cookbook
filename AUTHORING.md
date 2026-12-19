@@ -46,6 +46,7 @@ Other lessons from the first 12 entries:
 - **Reading time:** `check`'s `line_unread` counts each Vietnamese syllable as a word, so Vietnamese lines need roughly twice the hold time of their English equivalents. Time the demo for the Vietnamese copy.
 - **Vertical video:** `check` tests text against the TikTok, Reels and Shorts safe zones together. The common safe band is about y 288–1248, narrowing to x 120–780 below y 840.
 - **Captions:** show the script's words with the recogniser's timings. Whisper hears tones and numbers wrongly ("ma" six times for the six tones; "25/12" as "25 tháng 12"). Align on tone-stripped keys.
+- **Caption hard kill:** write `tl.set(el, { opacity: 0 }, end - 0.02)`, without `visibility: "hidden"`. On hyperframes 0.10.49 with software, screenshot capture (GitHub Linux runners, or `--low-memory-mode --no-browser-gpu`) a set that wrote visibility hid the caption group for its whole clip, while macOS renders looked right. Reproduce CI locally with those two flags.
 - **SVG stroke drawing:** tweening the CSS property `strokeDashoffset` on a `pathLength="1"` path jumps from hidden to whole in one frame. Tween the attribute instead (`attr: { "stroke-dashoffset": 1 }` → `0`), or use lengths from `getTotalLength()`.
 - **Gradients:** large radial glows in saturated colours over near-black can band after encoding. Check the poster at full size.
 

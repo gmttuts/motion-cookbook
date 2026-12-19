@@ -1,7 +1,7 @@
 {
   "engine": "hyperframes",
   "engine_version": "0.10.49",
-  "checked_at": "2026-12-18",
+  "checked_at": "2026-12-19",
   "status": "ok",
   "check": {
     "ok": true,
@@ -13,11 +13,11 @@
   "render": {
     "vi": {
       "ok": true,
-      "seconds": 13.62
+      "seconds": 6.93
     },
     "en": {
       "ok": true,
-      "seconds": 20.36
+      "seconds": 6.52
     }
   },
   "baseline_min_ssim": 1,

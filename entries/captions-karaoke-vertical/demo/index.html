@@ -161,7 +161,9 @@
         tl.fromTo(cap, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, start);
         if (gi < GROUPS.length - 1) {
           tl.to(cap, { opacity: 0, y: -18, duration: 0.18, ease: "power2.in" }, end - 0.2);
-          tl.set(cap, { opacity: 0, visibility: "hidden" }, end - 0.02); // hard kill: no stale group
+          // Hard kill: opacity only. On hyperframes 0.10.49 with software, screenshot capture (Linux runners)
+          // a set that also wrote visibility: "hidden" hid the group for its whole clip.
+          tl.set(cap, { opacity: 0 }, end - 0.02);
         }
       });
 
