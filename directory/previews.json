@@ -52,9 +52,11 @@
   "checked": "2026-12-19"
  },
  "anthropic-slack-gif-creator": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "anthropic-slack-gif-creator.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/76263028?v=4&s=400",
+  "credit": "github.com/anthropics",
+  "fetched": "2026-12-19"
  },
  "anything2explainer": {
   "file": null,
@@ -347,9 +349,11 @@
   "fetched": "2026-12-19"
  },
  "figma-motion-skills": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "figma-motion-skills.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/5155369?v=4&s=400",
+  "credit": "github.com/figma",
+  "fetched": "2026-12-19"
  },
  "fliki-claude-motion-graphics": {
   "file": "fliki-claude-motion-graphics.webp",
@@ -359,9 +363,11 @@
   "fetched": "2026-12-19"
  },
  "flowith-awesome-gpt-6-3-astra": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "flowith-awesome-gpt-6-3-astra.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/268911718?v=4&s=400",
+  "credit": "github.com/flowith-ai",
+  "fetched": "2026-12-19"
  },
  "fxhoudinimcp": {
   "file": "fxhoudinimcp.webp",
@@ -390,14 +396,18 @@
   "checked": "2026-12-19"
  },
  "gsap-framer-scroll-animation-copilot": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "gsap-framer-scroll-animation-copilot.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/9919?v=4&s=400",
+  "credit": "github.com/github",
+  "fetched": "2026-12-19"
  },
  "gsap-skills": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "gsap-skills.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/2386673?v=4&s=400",
+  "credit": "github.com/greensock",
+  "fetched": "2026-12-19"
  },
  "guanmo-awesome-ai-motion": {
   "file": null,
@@ -451,9 +461,11 @@
   "fetched": "2026-12-19"
  },
  "hyperframes-community-skills": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "hyperframes-community-skills.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/65394575?v=4&s=400",
+  "credit": "github.com/heygen-com",
+  "fetched": "2026-12-19"
  },
  "hyperframes-mcp": {
   "file": "hyperframes-mcp.webp",
@@ -550,19 +562,25 @@
   "fetched": "2026-12-19"
  },
  "lottiefiles-creator-plugin": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "lottiefiles-creator-plugin.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/30947444?v=4&s=400",
+  "credit": "github.com/LottieFiles",
+  "fetched": "2026-12-19"
  },
  "lottiefiles-generative-icons": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "lottiefiles-generative-icons.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/30947444?v=4&s=400",
+  "credit": "github.com/LottieFiles",
+  "fetched": "2026-12-19"
  },
  "lottiefiles-motion-design-skill": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "lottiefiles-motion-design-skill.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/30947444?v=4&s=400",
+  "credit": "github.com/LottieFiles",
+  "fetched": "2026-12-19"
  },
  "lucian-uxui-prompt": {
   "file": "lucian-uxui-prompt.webp",
@@ -646,9 +664,11 @@
   "fetched": "2026-12-19"
  },
  "motion-ai-kit": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "motion-ai-kit.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/84441432?v=4&s=400",
+  "credit": "github.com/motiondivision",
+  "fetched": "2026-12-19"
  },
  "motion-graphics-org": {
   "file": "motion-graphics-org.webp",
@@ -856,14 +876,18 @@
   "fetched": "2026-12-19"
  },
  "remotion-claude-code-plugin": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "remotion-claude-code-plugin.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/85344006?v=4&s=400",
+  "credit": "github.com/remotion-dev",
+  "fetched": "2026-12-19"
  },
  "remotion-dev-skills": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "remotion-dev-skills.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/85344006?v=4&s=400",
+  "credit": "github.com/remotion-dev",
+  "fetched": "2026-12-19"
  },
  "remotion-elements": {
   "file": "remotion-elements.webp",
@@ -891,9 +915,12 @@
   "fetched": "2026-12-19"
  },
  "remotion-prompt-showcase": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "remotion-prompt-showcase.webp",
+  "source": "site-og",
+  "from": "https://remotion.media/docs/generated/articles-prompts-gallery.png",
+  "logo": "remotion-dev",
+  "credit": "www.remotion.dev",
+  "fetched": "2026-12-19"
  },
  "remotion-studio-webmcp": {
   "file": "remotion-studio-webmcp.webp",
@@ -903,9 +930,11 @@
   "fetched": "2026-12-19"
  },
  "remotion-superpowers": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "remotion-superpowers.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/187146327?v=4&s=400",
+  "credit": "github.com/DojoCodingLabs",
+  "fetched": "2026-12-19"
  },
  "rive-editor-mcp": {
   "file": "rive-editor-mcp.webp",
@@ -915,9 +944,11 @@
   "fetched": "2026-12-19"
  },
  "rive-skills": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "rive-skills.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/58453772?v=4&s=400",
+  "credit": "github.com/rive-app",
+  "fetched": "2026-12-19"
  },
  "roo-newsletter-motion-prompts": {
   "file": "roo-newsletter-motion-prompts.webp",
@@ -962,14 +993,17 @@
   "fetched": "2026-12-19"
  },
  "snapcn": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "snapcn.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/278042933?v=4&s=400",
+  "credit": "github.com/shadcn-labs",
+  "fetched": "2026-12-19"
  },
  "spine-animation-ai": {
   "file": null,
   "source": "cover",
-  "checked": "2026-12-19"
+  "skip": "organisation avatar is GitHub default identicon, not a logo",
+  "checked": "2026-12-20"
  },
  "stickman-video-director": {
   "file": "stickman-video-director.webp",
@@ -979,9 +1013,11 @@
   "fetched": "2026-12-19"
  },
  "stitch-skills-remotion": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "stitch-skills-remotion.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/161364575?v=4&s=400",
+  "credit": "github.com/google-labs-code",
+  "fetched": "2026-12-19"
  },
  "taste-skill": {
   "file": "taste-skill.webp",
@@ -1003,9 +1039,11 @@
   "fetched": "2026-12-19"
  },
  "vibe-motion-skills": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "vibe-motion-skills.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/268959773?v=4&s=400",
+  "credit": "github.com/vibe-motion",
+  "fetched": "2026-12-19"
  },
  "video-explainer-petergyang": {
   "file": "video-explainer-petergyang.webp",
@@ -1046,9 +1084,11 @@
   "fetched": "2026-12-19"
  },
  "videozero-motion-canvas": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "videozero-motion-canvas.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/243437058?v=4&s=400",
+  "credit": "github.com/VideoZero",
+  "fetched": "2026-12-19"
  },
  "vox-director": {
   "file": "vox-director.webp",

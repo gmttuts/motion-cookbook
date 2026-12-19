@@ -15,6 +15,9 @@
 //                  item's entry (at = how far into the clip, crop = fractions of the frame), then run
 //                  with --only <id>. The file is read at the repository's current commit, which is kept
 //                  in "from". Portrait clips are centred on a blurred copy of themselves at 16:9.
+//   5. org-logo    the GitHub avatar of the organisation that owns the repository (never a person's
+//                  avatar), centred on a 16:9 field of its own edge colour. Items without a repository
+//                  can name the organisation with "logo": "<github login>" on their entry.
 // Items with none of these get the generated cover the site draws on its own.
 //
 //   node tools/directory-previews.mjs            fetch items that have no preview yet
@@ -134,7 +137,33 @@ function toWebp(buf, out, { at = 0.4, crop = null, wide = false } = {}) {
 }
 
 // An entry with "skip" (a reason) was looked at and rejected: keep the generated cover even on --refresh.
-const todo = items.filter((d) => (meta[d.id]?.pick || !meta[d.id]?.skip) && (only ? only.has(d.id) : refresh || !meta[d.id]));
+// The organisation that owns a login, or null for a person's account.
+const ownerCache = {};
+function orgOwner(login) {
+  if (!(login in ownerCache)) {
+    try { const o = gh(["api", `users/${login}`]); ownerCache[login] = o.type === "Organization" ? { login: o.login, avatarUrl: o.avatar_url } : null; } catch { ownerCache[login] = null; }
+  }
+  return ownerCache[login];
+}
+
+// A square logo -> 640x360 WebP: the logo at 60% of the height, centred on its own edge colour.
+function logoWebp(buf, out) {
+  const tmp = mkdtempSync(join(tmpdir(), "mc-logo-"));
+  try {
+    const src = join(tmp, "in"), flat = join(tmp, "flat.png"), png = join(tmp, "out.png");
+    writeFileSync(src, buf);
+    // Transparent logos sit on white.
+    run("ffmpeg", ["-v", "error", "-y", "-i", src, "-filter_complex", "color=white:s=400x400[w];[0]scale=400:400,format=rgba[l];[w][l]overlay=format=auto,format=rgb24", "-frames:v", "1", flat]);
+    const px = run("ffmpeg", ["-v", "error", "-i", flat, "-vf", "crop=8:8:4:4,scale=1:1:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]);
+    const hex = [...px.subarray(0, 3)].map((v) => v.toString(16).padStart(2, "0")).join("");
+    run("ffmpeg", ["-v", "error", "-y", "-i", flat, "-filter_complex", `color=0x${hex}:s=1280x720[bg];[0]scale=432:432[l];[bg][l]overlay=(W-w)/2:(H-h)/2`, "-frames:v", "1", png]);
+    run("cwebp", ["-quiet", "-q", "80", "-m", "6", "-resize", "640", "0", png, "-o", out]);
+    return statSync(out).size;
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+}
+
+// An entry with "skip" only tries the hand-picked demo and the organisation logo.
+const todo = items.filter((d) => (meta[d.id]?.pick || meta[d.id]?.logo || !meta[d.id]?.skip || only?.has(d.id)) && (only ? only.has(d.id) : refresh || !meta[d.id]));
 const repos = [...new Set(todo.filter((d) => d.repo).map((d) => d.repo))];
 const og = repos.length ? await repoOg(repos) : {};
 let done = 0, none = 0;
@@ -145,17 +174,21 @@ for (const d of todo) {
     const sha = gh(["api", `repos/${d.repo}/commits/HEAD`]).sha;
     cands.push(["repo-demo", `https://raw.githubusercontent.com/${d.repo}/${sha}/${pick.path.split("/").map(encodeURIComponent).join("/")}`]);
   }
-  if (d.repo && og[d.repo]?.usesCustomOpenGraphImage) cands.push(["github-og", og[d.repo].openGraphImageUrl]);
-  if (!d.url.startsWith("https://github.com/")) { const s = await siteOg(d.url); if (s) cands.push(["site-og", s]); }
-  if (d.repo && licenseGroup(d.license) === "permissive") { const r = readmeImage(d.repo); if (r) cands.push(["readme", r]); }
+  const skipped = !!meta[d.id]?.skip;
+  if (!skipped && d.repo && og[d.repo]?.usesCustomOpenGraphImage) cands.push(["github-og", og[d.repo].openGraphImageUrl]);
+  if (!skipped && !d.url.startsWith("https://github.com/")) { const s = await siteOg(d.url); if (s) cands.push(["site-og", s]); }
+  if (!skipped && d.repo && licenseGroup(d.license) === "permissive") { const r = readmeImage(d.repo); if (r) cands.push(["readme", r]); }
+  const login = meta[d.id]?.logo || d.repo?.split("/")[0];
+  const owner = login ? orgOwner(login) : null;
+  if (owner) cands.push(["org-logo", owner.avatarUrl + (owner.avatarUrl.includes("?") ? "&" : "?") + "s=400"]);
   let ok = false;
   for (const [source, from] of cands) {
     try {
       const { buf } = await get(from);
       const file = `${d.id}.webp`;
       const wide = source === "repo-demo" && (() => { const t = mkdtempSync(join(tmpdir(), "mc-dim-")); try { writeFileSync(join(t, "in"), buf); const [w, h] = run("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", join(t, "in")]).toString().trim().split(",").map(Number); return w / h < 1.3; } finally { rmSync(t, { recursive: true, force: true }); } })();
-      const size = toWebp(buf, join(OUT, file), source === "repo-demo" ? { at: pick.at ?? 0.4, crop: pick.crop || null, wide } : {});
-      meta[d.id] = { file, source, from, ...(source === "repo-demo" ? { pick } : {}), credit: d.repo ? `github.com/${d.repo}` : new URL(d.url).host, fetched: new Date().toISOString().slice(0, 10) };
+      const size = source === "org-logo" ? logoWebp(buf, join(OUT, file)) : toWebp(buf, join(OUT, file), source === "repo-demo" ? { at: pick.at ?? 0.4, crop: pick.crop || null, wide } : {});
+      meta[d.id] = { file, source, from, ...(source === "repo-demo" ? { pick } : {}), ...(meta[d.id]?.logo ? { logo: meta[d.id].logo } : {}), credit: source === "org-logo" ? `github.com/${owner.login}` : d.repo ? `github.com/${d.repo}` : new URL(d.url).host, fetched: new Date().toISOString().slice(0, 10) };
       console.log(`${d.id}: ${source} ${(size / 1024).toFixed(0)} KB`);
       ok = true; done++;
       break;
