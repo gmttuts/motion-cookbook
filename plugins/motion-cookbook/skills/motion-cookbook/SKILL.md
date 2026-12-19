@@ -14,7 +14,7 @@ The library is a set of HyperFrames compositions, Remotion components and fframe
 
 Use the first source that works:
 
-1. **MCP.** If the `motion-cookbook` MCP tools are connected, call `search_entries` with the scene you need, then `get_entry`. The search ignores Vietnamese diacritics.
+1. **MCP.** If the `motion-cookbook` MCP tools are connected, call `search_entries` with the scene you need, then `get_entry`. The search ignores Vietnamese diacritics. When the library has no fitting entry, or the user asks which skill or prompt collection to use for an engine or kind of video, call `search_directory` (kind `skills` or `prompts`): it lists third-party motion skills, plugins, MCP servers and prompt galleries with install commands and licences. Recommend those by link; do not copy their content. When the user wants a ready prompt for a motion effect (a button animation, a camera move, a kinetic-type style, a 16:9 motion piece), call `search_prompts` (set `vietnamese: true` for Vietnamese text), then `get_prompt`; keep its `attribution` line with the prompt when you reuse or adapt it.
 2. **HTTP.** Read `<library>/api/catalog.json`, then `<library>/api/entries/<id>.json`. `<library>/install/<id>.md` has the same content as text.
 3. **Overview.** `<library>/llms.txt` lists every entry in one line each.
 

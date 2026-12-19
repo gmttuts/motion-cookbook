@@ -1,0 +1,5078 @@
+[
+ {
+  "id": "remotion-dev-skills",
+  "kind": "skill-pack",
+  "name": "Remotion Agent Skills",
+  "url": "https://github.com/remotion-dev/skills",
+  "repo": "remotion-dev/skills",
+  "author": "Remotion",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "codex",
+   "opencode",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "general",
+   "captions",
+   "editing"
+  ],
+  "install": "npx skills add remotion-dev/skills",
+  "license": "none",
+  "price": "free",
+  "stars": 9753,
+  "installs": 1115882,
+  "last_update": "2026-12-14",
+  "archived": false,
+  "size": "14 skills",
+  "notability": "Official Remotion skills; over 1.1 million installs on skills.sh for the router skill",
+  "summary": {
+   "vi": "Bộ 14 skill chính thức của Remotion: một skill điều hướng và nhiều skill cho từng việc như tạo dự án, viết hoạt ảnh, phụ đề, bản đồ, xem trước trong Studio và render. Công ty từ 4 người trở lên cần mua giấy phép Remotion.",
+   "en": "Remotion's 14 official skills: a router plus task skills for creating projects, writing animation, captions, maps, Studio previews and rendering. Companies of four or more need a Remotion licence."
+  },
+  "evidence": [
+   "https://github.com/remotion-dev/skills",
+   "https://api.github.com/repos/remotion-dev/skills",
+   "https://skills.sh/remotion-dev/skills",
+   "https://www.remotion.dev/docs/agents/skills"
+  ],
+  "checked": "2026-12-19",
+  "featured": 2
+ },
+ {
+  "id": "remotion-claude-code-plugin",
+  "kind": "plugin",
+  "name": "Remotion plugins (Claude Code, Codex, Copilot, Antigravity and more)",
+  "url": "https://github.com/remotion-dev/claude-code-plugin",
+  "repo": "remotion-dev/claude-code-plugin",
+  "author": "Remotion",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "codex",
+   "copilot",
+   "antigravity"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "general",
+   "captions",
+   "editing"
+  ],
+  "install": "claude plugin marketplace add remotion-dev/claude-code-plugin\nclaude plugin install remotion@remotion\ncopilot plugin install remotion@awesome-copilot\nagy plugin install https://github.com/remotion-dev/antigravity-plugin\n# Codex: ChatGPT desktop app → Plugins tab, search \"Remotion\"; Grok Build, Kimi Code, MiniMax Code: see remotion.dev/plugins",
+  "license": "MIT",
+  "price": "free",
+  "stars": 143,
+  "installs": 221,
+  "last_update": "2026-12-16",
+  "archived": false,
+  "size": "14 skills",
+  "notability": "Official Remotion plugins, one per agent",
+  "summary": {
+   "vi": "Plugin chính thức của Remotion cho Claude Code, Codex, GitHub Copilot, Antigravity và ba agent khác, gói sẵn bộ skill Remotion. Mã plugin theo giấy phép MIT; công ty từ 4 người trở lên cần mua giấy phép Remotion.",
+   "en": "Remotion's official plugins for Claude Code, Codex, Copilot, Antigravity and three more agents, bundling the Remotion skills. Plugin code is MIT; companies of four or more need a Remotion licence."
+  },
+  "evidence": [
+   "https://github.com/remotion-dev/claude-code-plugin",
+   "https://api.github.com/repos/remotion-dev/claude-code-plugin",
+   "https://skills.sh/remotion-dev/claude-code-plugin",
+   "https://www.remotion.dev/docs/agents/claude-code-plugin",
+   "https://github.com/remotion-dev/remotion/blob/main/packages/claude-code-plugin/.claude-plugin/plugin.json",
+   "https://www.remotion.dev/docs/agents/codex-plugin",
+   "https://github.com/openai/plugins/tree/main/plugins/remotion",
+   "https://www.remotion.dev/docs/agents/github-copilot-plugin",
+   "https://github.com/github/awesome-copilot/blob/main/.github/plugin/marketplace.json",
+   "https://www.remotion.dev/docs/agents/antigravity-plugin",
+   "https://github.com/remotion-dev/antigravity-plugin",
+   "https://cursor.com/marketplace/remotion",
+   "https://www.remotion.dev/docs/agents/grok-build-plugin"
+  ],
+  "checked": "2026-12-19",
+  "featured": 3
+ },
+ {
+  "id": "hyperframes",
+  "kind": "plugin",
+  "name": "HyperFrames",
+  "url": "https://github.com/heygen-com/hyperframes",
+  "repo": "heygen-com/hyperframes",
+  "author": "HeyGen",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "opencode",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "hyperframes",
+   "html-css",
+   "gsap",
+   "ffmpeg"
+  ],
+  "focus": [
+   "general",
+   "launch-video",
+   "explainer",
+   "captions",
+   "editing"
+  ],
+  "install": "claude plugin marketplace add heygen-com/hyperframes && claude plugin install hyperframes@hyperframes",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 110239,
+  "installs": 1980654,
+  "last_update": "2026-12-19",
+  "archived": false,
+  "size": "9 core skills + community skills",
+  "notability": "Official HeyGen engine skills; in Anthropic's official plugin directory; about 2 million installs on skills.sh",
+  "summary": {
+   "vi": "Skill chính thức của HyperFrames: viết HTML, CSS, GSAP rồi render MP4 giống hệt nhau mỗi lần, kèm CLI kiểm tra, kho khối dựng sẵn và skill media. Skill chính gửi một ghi nhận sử dụng, trừ khi bạn từ chối.",
+   "en": "Official HyperFrames skills: write HTML/CSS/GSAP and render deterministic MP4s, with a checking CLI, a block registry and media skills. The core skill sends a usage ping unless you decline."
+  },
+  "evidence": [
+   "https://github.com/heygen-com/hyperframes",
+   "https://api.github.com/repos/heygen-com/hyperframes",
+   "https://skills.sh/heygen-com/hyperframes",
+   "https://hyperframes.heygen.com",
+   "https://github.com/anthropics/claude-plugins-official/blob/main/.claude-plugin/marketplace.json",
+   "https://github.com/openai/plugins/tree/main/plugins/hyperframes"
+  ],
+  "checked": "2026-12-19",
+  "featured": 1,
+  "cautions": [
+   "telemetry"
+  ]
+ },
+ {
+  "id": "hyperframes-community-skills",
+  "kind": "skill-pack",
+  "name": "HyperFrames Community Skills",
+  "url": "https://github.com/heygen-com/hyperframes-community-skills",
+  "repo": "heygen-com/hyperframes-community-skills",
+  "author": "HeyGen (community-maintained)",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "hyperframes",
+   "html-css",
+   "gsap"
+  ],
+  "focus": [
+   "explainer",
+   "captions",
+   "social-vertical",
+   "general"
+  ],
+  "install": "npx skills add heygen-com/hyperframes-community-skills --skill <skill-name>",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 352,
+  "installs": 1723,
+  "last_update": "2026-11-24",
+  "archived": false,
+  "size": "8 skills",
+  "notability": "Hosted by HeyGen; its session-story skill is featured on prompt-motion.com (@jake11moran)",
+  "summary": {
+   "vi": "Skill cộng đồng do HeyGen lưu trữ, cho những dạng video đặc thù trên HyperFrames: giải thích kiểu Vox, phụ đề 3D, hoạt hình vẽ bằng p5 và phim kể lại một phiên làm việc với Claude Code.",
+   "en": "HeyGen-hosted community skills for niche HyperFrames formats: Vox-style explainers, 3D captions, p5 paint animation and a film of a Claude Code session."
+  },
+  "evidence": [
+   "https://github.com/heygen-com/hyperframes-community-skills",
+   "https://api.github.com/repos/heygen-com/hyperframes-community-skills",
+   "https://skills.sh/heygen-com/hyperframes-community-skills",
+   "https://prompt-motion.com/jake11moran-a269c4",
+   "https://github.com/heygen-com/hyperframes-community-skills/tree/master/skills/session-story"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "gsap-skills",
+  "kind": "skill-pack",
+  "name": "GSAP Skills",
+  "url": "https://github.com/greensock/gsap-skills",
+  "repo": "greensock/gsap-skills",
+  "author": "GreenSock (GSAP)",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "opencode",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "gsap"
+  ],
+  "focus": [
+   "ui-animation",
+   "general"
+  ],
+  "install": "npx skills add https://github.com/greensock/gsap-skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 20141,
+  "installs": 120087,
+  "last_update": "2026-07-29",
+  "archived": false,
+  "size": "8 skills",
+  "notability": "Official GSAP skills; about 120,000 installs on skills.sh",
+  "summary": {
+   "vi": "Skill chính thức của GSAP giúp agent viết hoạt ảnh đúng chuẩn: tween, timeline, ScrollTrigger, plugin, React và tối ưu hiệu năng.",
+   "en": "GreenSock's official skills that teach agents correct GSAP: tweens, timelines, ScrollTrigger, plugins, React integration and performance."
+  },
+  "evidence": [
+   "https://github.com/greensock/gsap-skills",
+   "https://api.github.com/repos/greensock/gsap-skills",
+   "https://skills.sh/greensock/gsap-skills"
+  ],
+  "checked": "2026-12-19",
+  "featured": 4
+ },
+ {
+  "id": "lottiefiles-motion-design-skill",
+  "kind": "skill",
+  "name": "Motion Design Skill",
+  "url": "https://github.com/LottieFiles/motion-design-skill",
+  "repo": "LottieFiles/motion-design-skill",
+  "author": "LottieFiles",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "lottie",
+   "html-css",
+   "gsap",
+   "motion-dev"
+  ],
+  "focus": [
+   "principles",
+   "ui-animation"
+  ],
+  "install": "npx skills add LottieFiles/motion-design-skill",
+  "license": "MIT",
+  "price": "free",
+  "stars": 4742,
+  "installs": 37824,
+  "last_update": "2026-11-23",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "Official LottieFiles skill; about 38,000 installs on skills.sh",
+  "summary": {
+   "vi": "Nguyên lý chuyển động cho agent, không gắn với engine nào: thời lượng, easing, dàn nhịp, 12 nguyên tắc Disney áp vào giao diện. Gợi ý dùng MCP LottieFiles Creator khi cần xuất file.",
+   "en": "Motion principles for agents, engine-agnostic: timing, easing, choreography and Disney's 12 principles applied to UI. Suggests the LottieFiles Creator MCP when an export is needed."
+  },
+  "evidence": [
+   "https://github.com/LottieFiles/motion-design-skill",
+   "https://api.github.com/repos/LottieFiles/motion-design-skill",
+   "https://skills.sh/lottiefiles/motion-design-skill",
+   "https://skills.sh/lottiefiles/motion-design-skill/motion-design"
+  ],
+  "checked": "2026-12-19",
+  "featured": 5
+ },
+ {
+  "id": "lottiefiles-creator-plugin",
+  "kind": "plugin",
+  "name": "LottieFiles Creator agent plugin",
+  "url": "https://github.com/LottieFiles/creator-agent-plugin",
+  "repo": "LottieFiles/creator-agent-plugin",
+  "author": "LottieFiles",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "codex",
+   "gemini-cli",
+   "cursor",
+   "claude-ai",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "lottie"
+  ],
+  "focus": [
+   "ui-animation",
+   "general"
+  ],
+  "install": "claude plugin marketplace add LottieFiles/creator-agent-plugin && claude plugin install lottiefiles-creator@lottiefiles",
+  "license": "MIT",
+  "price": "freemium",
+  "stars": 2,
+  "installs": 5,
+  "last_update": "2026-09-05",
+  "archived": false,
+  "size": "3 skills",
+  "notability": "Official LottieFiles plugin; very new and low adoption; its README says the MCP endpoint is not yet public",
+  "summary": {
+   "vi": "Plugin chính thức của LottieFiles để tạo, sửa, xem lại và xuất hoạt ảnh Lottie qua công cụ Creator. Cần tài khoản LottieFiles; máy chủ MCP chưa mở công khai.",
+   "en": "LottieFiles' official plugin for creating, editing, reviewing and exporting Lottie animations through Creator tools. Needs a LottieFiles account; its MCP endpoint is not yet public."
+  },
+  "evidence": [
+   "https://github.com/LottieFiles/creator-agent-plugin",
+   "https://api.github.com/repos/LottieFiles/creator-agent-plugin",
+   "https://skills.sh/lottiefiles/creator-agent-plugin",
+   "https://github.com/LottieFiles/creator-agent-plugin/blob/main/docs/installation.md",
+   "https://lottiefiles.com/mcp",
+   "https://geminicli.com/extensions"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "account",
+   "credits"
+  ]
+ },
+ {
+  "id": "rive-skills",
+  "kind": "plugin",
+  "name": "Rive skill",
+  "url": "https://github.com/rive-app/skills",
+  "repo": "rive-app/skills",
+  "author": "Rive",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "rive"
+  ],
+  "focus": [
+   "ui-animation",
+   "general"
+  ],
+  "install": "/plugin marketplace add rive-app/skills && /plugin install rive@rive",
+  "license": "MIT",
+  "price": "free",
+  "stars": 5,
+  "installs": 1399,
+  "last_update": "2026-10-29",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "Official Rive skill; few stars but about 1,400 installs on skills.sh",
+  "summary": {
+   "vi": "Skill chính thức của Rive: giải thích file Rive, state machine, data binding và cách nạp hoạt ảnh tương tác vào web, mobile, game.",
+   "en": "Rive's official skill: how Rive files, state machines and data binding work, and how to load interactive Rive graphics in web, mobile and game runtimes."
+  },
+  "evidence": [
+   "https://github.com/rive-app/skills",
+   "https://api.github.com/repos/rive-app/skills",
+   "https://skills.sh/rive-app/skills",
+   "https://rive.app"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "motion-ai-kit",
+  "kind": "toolkit",
+  "name": "Motion AI Kit",
+  "url": "https://github.com/motiondivision/ai-kit",
+  "repo": "motiondivision/ai-kit",
+  "author": "Motion (Motion Division)",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "opencode",
+   "copilot"
+  ],
+  "engines": [
+   "motion-dev",
+   "html-css"
+  ],
+  "focus": [
+   "ui-animation",
+   "principles"
+  ],
+  "install": "npx motion-ai",
+  "license": "none",
+  "price": "freemium",
+  "stars": 175,
+  "installs": 2141,
+  "last_update": "2026-12-01",
+  "archived": false,
+  "size": "8 skills + MCP server",
+  "notability": "Official kit from the Motion (formerly Framer Motion) team; about 2,100 installs on skills.sh",
+  "summary": {
+   "vi": "Bộ công cụ chính thức của Motion: skill tư vấn viết hoạt ảnh và MCP miễn phí tra tài liệu Motion mới nhất. Tạo spring cho CSS và chấm điểm hiệu năng MotionScore cần gói Motion+ trả phí.",
+   "en": "Motion's official kit: animation-advice skills and a free hosted MCP that searches current Motion docs. CSS spring generation and MotionScore performance audits need a paid Motion+ membership."
+  },
+  "evidence": [
+   "https://github.com/motiondivision/ai-kit",
+   "https://api.github.com/repos/motiondivision/ai-kit",
+   "https://skills.sh/motiondivision/ai-kit",
+   "https://motion.dev/plus",
+   "https://cursor.com/marketplace/motion"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "account"
+  ]
+ },
+ {
+  "id": "figma-motion-skills",
+  "kind": "plugin",
+  "name": "Figma plugin (motion skills)",
+  "url": "https://github.com/figma/mcp-server-guide",
+  "repo": "figma/mcp-server-guide",
+  "author": "Figma",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "cursor",
+   "gemini-cli",
+   "any-agent-skills",
+   "codex",
+   "copilot",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "ui-animation",
+   "3d"
+  ],
+  "install": "claude plugin install figma@claude-plugins-official",
+  "license": "none",
+  "price": "freemium",
+  "stars": 2644,
+  "installs": 2051,
+  "last_update": "2026-12-17",
+  "archived": false,
+  "size": "20 skills (5 motion-related)",
+  "notability": "Official Figma plugin in Anthropic's directory; motion skills have about 2,000 installs each",
+  "summary": {
+   "vi": "Plugin chính thức của Figma, có skill tạo keyframe, đưa chuyển động từ Figma sang code, biến đổi 3D và prototype. Gói Starter và ghế View, Collab chỉ được tối đa 20 lượt gọi công cụ MCP mỗi tháng.",
+   "en": "Figma's official plugin, with skills for keyframing, Figma-to-code motion, 3D transforms and prototyping. Starter plans and View/Collab seats get up to 20 MCP tool calls a month."
+  },
+  "evidence": [
+   "https://github.com/figma/mcp-server-guide",
+   "https://api.github.com/repos/figma/mcp-server-guide",
+   "https://skills.sh/figma/mcp-server-guide",
+   "https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Dev-Mode-MCP-Server",
+   "https://help.figma.com/hc/en-us/articles/41296356954263",
+   "https://cursor.com/marketplace/figma"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "account",
+   "paid-app"
+  ]
+ },
+ {
+  "id": "openmotion",
+  "kind": "skill-pack",
+  "name": "OpenMotion",
+  "url": "https://github.com/nexu-io/openmotion",
+  "repo": "nexu-io/openmotion",
+  "author": "Nexu (Open Design team)",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "opencode",
+   "any-agent-skills",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "openmotion",
+   "html-css",
+   "hyperframes"
+  ],
+  "focus": [
+   "general",
+   "social-vertical",
+   "launch-video"
+  ],
+  "install": "npx skills add nexu-io/openmotion --skill openmotion",
+  "license": "Apache-2.0",
+  "price": "freemium",
+  "stars": 20313,
+  "installs": 931,
+  "last_update": "2026-12-19",
+  "archived": false,
+  "size": "7 OpenMotion skills (repo holds 400+ SKILL.md)",
+  "notability": "Official skills of the OpenMotion studio, which bills itself as an open-source Claude Motion alternative",
+  "summary": {
+   "vi": "Skill chính thức của OpenMotion: biến video tham chiếu thành motion graphics sửa được, theo nhận diện thương hiệu. Mặc định kết nối MCP đám mây của OpenMotion qua OAuth; cũng chạy được với agent và khóa API của bạn.",
+   "en": "OpenMotion's official skills: turn a reference video into editable, on-brand motion graphics. By default they connect to OpenMotion's hosted MCP via OAuth; bring-your-own agent and keys also work."
+  },
+  "evidence": [
+   "https://github.com/nexu-io/openmotion",
+   "https://api.github.com/repos/nexu-io/openmotion",
+   "https://skills.sh/nexu-io/openmotion",
+   "https://open-design.ai/motion/",
+   "https://raw.githubusercontent.com/nexu-io/openmotion/HEAD/README.md"
+  ],
+  "checked": "2026-12-19",
+  "featured": 8,
+  "cautions": [
+   "account",
+   "cloud",
+   "edits-config"
+  ]
+ },
+ {
+  "id": "anthropic-slack-gif-creator",
+  "kind": "skill",
+  "name": "Slack GIF Creator (Anthropic example skills)",
+  "url": "https://github.com/anthropics/skills",
+  "repo": "anthropics/skills",
+  "author": "Anthropic",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "claude-ai",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "social-vertical",
+   "general"
+  ],
+  "install": "/plugin marketplace add anthropics/skills && /plugin install example-skills@anthropic-agent-skills",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 209597,
+  "installs": 90734,
+  "last_update": "2026-12-17",
+  "archived": false,
+  "size": "1 animation skill (+ algorithmic-art)",
+  "notability": "Anthropic's own example skill; about 91,000 installs on skills.sh; already built into paid Claude.ai plans",
+  "summary": {
+   "vi": "Skill mẫu của Anthropic làm GIF động vừa giới hạn của Slack về kích thước, khung hình, màu, kèm thư viện Python. Có sẵn trên Claude.ai bản trả phí.",
+   "en": "Anthropic's example skill for animated GIFs that meet Slack's limits on size, frames and colours, with a bundled Python GIF builder. Built into paid Claude.ai plans."
+  },
+  "evidence": [
+   "https://github.com/anthropics/skills",
+   "https://api.github.com/repos/anthropics/skills",
+   "https://skills.sh/anthropics/skills",
+   "https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "stitch-skills-remotion",
+  "kind": "skill",
+  "name": "Stitch Skills: remotion",
+  "url": "https://github.com/google-labs-code/stitch-skills",
+  "repo": "google-labs-code/stitch-skills",
+  "author": "Google Labs (Stitch)",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "opencode",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "ui-demo"
+  ],
+  "install": "npx skills add google-labs-code/stitch-skills",
+  "license": "Apache-2.0",
+  "price": "freemium",
+  "stars": 18445,
+  "installs": 48730,
+  "last_update": "2026-12-16",
+  "archived": false,
+  "size": "16 skills (1 video skill)",
+  "notability": "From Google Labs' Stitch team; the remotion skill has about 49,000 installs on skills.sh",
+  "summary": {
+   "vi": "Skill của nhóm Google Stitch: lấy màn hình thiết kế trong Stitch để dựng video giới thiệu ứng dụng bằng Remotion. Cần khóa API Stitch và MCP Stitch.",
+   "en": "Google Stitch team's skill that turns Stitch app screens into a Remotion walkthrough video. Requires a Stitch API key and the Stitch MCP server."
+  },
+  "evidence": [
+   "https://github.com/google-labs-code/stitch-skills",
+   "https://api.github.com/repos/google-labs-code/stitch-skills",
+   "https://skills.sh/google-labs-code/stitch-skills",
+   "https://stitch.withgoogle.com/docs/mcp/setup"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "account"
+  ]
+ },
+ {
+  "id": "expo-animation",
+  "kind": "skill",
+  "name": "Expo Skills: expo-animation",
+  "url": "https://github.com/expo/skills",
+  "repo": "expo/skills",
+  "author": "Expo",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "opencode",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "install": "npx skills@latest add expo/skills --skill '*'",
+  "license": "MIT",
+  "price": "free",
+  "stars": 4426,
+  "installs": 27289,
+  "last_update": "2026-12-18",
+  "archived": false,
+  "size": "25 skills (1 animation skill)",
+  "notability": "Official Expo skill; expo-animation has about 27,000 installs on skills.sh",
+  "summary": {
+   "vi": "Skill chính thức của Expo về hoạt ảnh trong ứng dụng React Native: chọn công cụ phù hợp, công thức chuyển cảnh và cử chỉ mượt.",
+   "en": "Expo's official skill for animation in React Native apps: choosing the right tool, transition and gesture recipes."
+  },
+  "evidence": [
+   "https://github.com/expo/skills",
+   "https://api.github.com/repos/expo/skills",
+   "https://skills.sh/expo/skills",
+   "https://github.com/expo/skills/tree/main/plugins/expo/skills/expo-animation"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "taste-skill",
+  "kind": "skill-pack",
+  "name": "Taste Skill",
+  "url": "https://github.com/Leonxlnx/taste-skill",
+  "repo": "Leonxlnx/taste-skill",
+  "author": "Leon Lin (@LexnLin)",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "claude-ai",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css",
+   "gsap"
+  ],
+  "focus": [
+   "ui-animation",
+   "principles"
+  ],
+  "install": "npx skills add Leonxlnx/taste-skill --skill design-taste-frontend",
+  "license": "MIT",
+  "price": "free",
+  "stars": 131086,
+  "installs": 916390,
+  "last_update": "2026-12-19",
+  "archived": false,
+  "size": "17 skills",
+  "notability": "Featured on prompt-motion.com; ~131,000 stars; mainly design taste, motion is one part",
+  "summary": {
+   "vi": "Bộ skill dạy agent có 'gu' thiết kế: định hướng mỹ thuật, ảnh tham chiếu, kiểm tra trên trình duyệt. Chủ yếu về giao diện, phần chuyển động chỉ là một mảng.",
+   "en": "Skills that give coding agents design taste: art direction, reference images and a browser check. Mostly about UI design; motion is only one part."
+  },
+  "evidence": [
+   "https://github.com/Leonxlnx/taste-skill",
+   "https://api.github.com/repos/Leonxlnx/taste-skill",
+   "https://skills.sh/leonxlnx/taste-skill",
+   "https://prompt-motion.com/lexnlin-f9b3bd8"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "cinetic",
+  "kind": "plugin",
+  "name": "Cinetic",
+  "url": "https://github.com/Leonxlnx/cinetic",
+  "repo": "Leonxlnx/cinetic",
+  "author": "Leon Lin (@LexnLin)",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion",
+   "ffmpeg"
+  ],
+  "focus": [
+   "launch-video"
+  ],
+  "install": "/plugin marketplace add Leonxlnx/cinetic && /plugin install cinetic@cinetic",
+  "license": "MIT",
+  "price": "free",
+  "stars": 4251,
+  "installs": 4066,
+  "last_update": "2026-12-16",
+  "archived": false,
+  "size": "2 skills",
+  "notability": "Featured on prompt-motion.com; ~4,200 stars",
+  "summary": {
+   "vi": "Skill motion design cho agent: Cinetic Studio giúp viết kịch bản, làm hoạt ảnh, dựng theo nhạc và kiểm tra bản xuất cho video ra mắt, demo tính năng hay video giải thích; bạn nhận cả phim lẫn code để sửa.",
+   "en": "Motion design skill for coding agents: Cinetic Studio helps script, animate, cut to music and check exports for launches, demos and explainers; you get the film plus its code."
+  },
+  "evidence": [
+   "https://github.com/Leonxlnx/cinetic",
+   "https://api.github.com/repos/Leonxlnx/cinetic",
+   "https://skills.sh/leonxlnx/cinetic",
+   "https://prompt-motion.com/lexnlin-6161a6"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "mengto-skills",
+  "kind": "skill-pack",
+  "name": "Meng To's Skills (incl. html-demo)",
+  "url": "https://github.com/MengTo/Skills",
+  "repo": "MengTo/Skills",
+  "author": "Meng To",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css",
+   "gsap",
+   "three"
+  ],
+  "focus": [
+   "ui-demo",
+   "ui-animation",
+   "3d"
+  ],
+  "install": "npx skills add mengto/skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 10914,
+  "installs": 5120,
+  "last_update": "2026-12-17",
+  "archived": false,
+  "size": "300+ skills",
+  "notability": "html-demo is featured on prompt-motion.com; ~10,900 stars",
+  "summary": {
+   "vi": "Hơn 300 skill cho nhà thiết kế, nhiều skill về hoạt ảnh web, GSAP, 3D và phim. Skill html-demo dựng demo ứng dụng chạy thật bằng HTML thay cho quay màn hình.",
+   "en": "300+ skills for designers, many on web animation, GSAP, 3D and film. The featured html-demo skill draws a live app demo in HTML instead of a screen recording."
+  },
+  "evidence": [
+   "https://github.com/MengTo/Skills",
+   "https://api.github.com/repos/MengTo/Skills",
+   "https://skills.sh/mengto/skills",
+   "https://prompt-motion.com/mengto-a7f4679",
+   "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/html-demo"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "product-film-skill",
+  "kind": "plugin",
+  "name": "Product Film",
+  "url": "https://github.com/Rieranthony/product-film-skill",
+  "repo": "Rieranthony/product-film-skill",
+  "author": "Anthony Riera",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "remotion",
+   "ffmpeg"
+  ],
+  "focus": [
+   "launch-video",
+   "ui-demo"
+  ],
+  "install": "/plugin marketplace add Rieranthony/product-film-skill && /plugin install product-film@product-film-skill",
+  "license": "MIT",
+  "price": "free",
+  "stars": 434,
+  "installs": 207,
+  "last_update": "2026-09-26",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "Featured on prompt-motion.com (@anthonyriera)",
+  "summary": {
+   "vi": "Skill đọc hệ thống thiết kế của sản phẩm, phỏng vấn bạn về bộ phim, rồi dựng và xuất video ra mắt bằng Remotion với chính component, logo và nhạc của bạn.",
+   "en": "Learns your product's design system, interviews you about the film, then builds and renders a Remotion launch video from your own components, logo and music."
+  },
+  "evidence": [
+   "https://github.com/Rieranthony/product-film-skill",
+   "https://api.github.com/repos/Rieranthony/product-film-skill",
+   "https://skills.sh/rieranthony/product-film-skill",
+   "https://prompt-motion.com/anthonyriera-9b1b2a"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "buildfast-generative-film",
+  "kind": "skill",
+  "name": "Generative Film (BuildFast skills)",
+  "url": "https://github.com/buildfastwithai/buildfast-skills",
+  "repo": "buildfastwithai/buildfast-skills",
+  "author": "Build Fast with AI",
+  "official": false,
+  "agents": [
+   "any-agent-skills"
+  ],
+  "engines": [
+   "canvas",
+   "ffmpeg"
+  ],
+  "focus": [
+   "explainer",
+   "general"
+  ],
+  "install": "npx skills@latest add https://github.com/buildfastwithai/buildfast-skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 22,
+  "installs": 244,
+  "last_update": "2026-11-17",
+  "archived": false,
+  "size": "9 skills (1 film skill)",
+  "notability": "Featured on prompt-motion.com (@BuildFastWithAI); otherwise low adoption",
+  "summary": {
+   "vi": "Skill làm phim hoạt hình MP4 về bất kỳ chủ đề nào: từng khung hình vẽ bằng Python, nhạc nền tự tổng hợp và cắt cảnh khớp nhịp.",
+   "en": "Makes an animated MP4 film on any topic: every frame drawn in Python, a synthesised soundtrack, and cuts locked to the beat."
+  },
+  "evidence": [
+   "https://github.com/buildfastwithai/buildfast-skills",
+   "https://api.github.com/repos/buildfastwithai/buildfast-skills",
+   "https://skills.sh/buildfastwithai/buildfast-skills",
+   "https://prompt-motion.com/buildfastwithai-53234e"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "video-shotcraft",
+  "kind": "skill",
+  "name": "Video Shotcraft",
+  "url": "https://github.com/Vincentwei1021/video-shotcraft",
+  "repo": "Vincentwei1021/video-shotcraft",
+  "author": "Vincent Wei",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "gemini-cli",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion",
+   "ffmpeg"
+  ],
+  "focus": [
+   "launch-video",
+   "ui-demo"
+  ],
+  "install": "npx skills add Vincentwei1021/video-shotcraft",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 27860,
+  "installs": 16582,
+  "last_update": "2026-12-17",
+  "archived": false,
+  "size": "1 skill, 124 shot recipe cards",
+  "notability": "~27,900 stars; about 16,600 installs on skills.sh",
+  "summary": {
+   "vi": "Video quảng bá sản phẩm bằng Remotion từ ảnh chụp trang thật: 124 thẻ công thức cảnh quay, khớp nhịp nhạc, thiết kế âm thanh, bàn làm việc trên trình duyệt và xuất sang JianYing (CapCut bản Trung Quốc).",
+   "en": "Remotion product promos built from real page captures: 124 shot recipe cards, beat sync, sound design, a browser workbench and JianYing (CapCut CN) export."
+  },
+  "evidence": [
+   "https://github.com/Vincentwei1021/video-shotcraft",
+   "https://api.github.com/repos/Vincentwei1021/video-shotcraft",
+   "https://skills.sh/vincentwei1021/video-shotcraft",
+   "https://vincentwei1021.github.io/video-shotcraft/"
+  ],
+  "checked": "2026-12-19",
+  "featured": 7
+ },
+ {
+  "id": "anything2explainer",
+  "kind": "skill",
+  "name": "anything2explainer",
+  "url": "https://github.com/Vincentwei1021/anything2explainer",
+  "repo": "Vincentwei1021/anything2explainer",
+  "author": "Vincent Wei",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "explainer",
+   "captions"
+  ],
+  "install": null,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "price": "free",
+  "stars": 4162,
+  "installs": 833,
+  "last_update": "2026-12-14",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~4,200 stars; free for noncommercial use only",
+  "summary": {
+   "vi": "Nhập chủ đề, nhận video giải thích nền đen có giọng đọc, phụ đề, thanh chương, vẽ hoàn toàn bằng Remotion. Chỉ miễn phí cho mục đích phi thương mại.",
+   "en": "Topic in, narrated black-canvas explainer out, with TTS, subtitles and a chapter bar, all drawn in Remotion code. Free for noncommercial use only."
+  },
+  "evidence": [
+   "https://github.com/Vincentwei1021/anything2explainer",
+   "https://api.github.com/repos/Vincentwei1021/anything2explainer",
+   "https://skills.sh/vincentwei1021/anything2explainer"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "video-talkcraft",
+  "kind": "skill",
+  "name": "Video Talkcraft",
+  "url": "https://github.com/Vincentwei1021/video-talkcraft",
+  "repo": "Vincentwei1021/video-talkcraft",
+  "author": "Vincent Wei",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "explainer",
+   "captions"
+  ],
+  "install": "npx skills add Vincentwei1021/video-talkcraft",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "price": "free",
+  "stars": 2888,
+  "installs": 1374,
+  "last_update": "2026-12-14",
+  "archived": false,
+  "size": "1 skill, 108 recipe cards",
+  "notability": "~2,900 stars; free for noncommercial use only",
+  "summary": {
+   "vi": "Video giải thích dựa trên lời thoại, render bằng Remotion: đồng bộ từng từ với giọng đọc, 108 thẻ công thức chuyển động, máy quay di chuyển để không giống trình chiếu slide. Chỉ dùng phi thương mại.",
+   "en": "Voiceover-driven explainers: word-level sync, 108 motion recipe cards and a camera system that avoids a slideshow feel, rendered in Remotion. Noncommercial licence."
+  },
+  "evidence": [
+   "https://github.com/Vincentwei1021/video-talkcraft",
+   "https://api.github.com/repos/Vincentwei1021/video-talkcraft",
+   "https://skills.sh/vincentwei1021/video-talkcraft",
+   "https://vincentwei1021.github.io/video-talkcraft/"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "openmontage",
+  "kind": "toolkit",
+  "name": "OpenMontage",
+  "url": "https://github.com/OpenMontageInc/OpenMontage",
+  "repo": "OpenMontageInc/OpenMontage",
+  "author": "OpenMontage",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli"
+  ],
+  "engines": [
+   "remotion",
+   "hyperframes",
+   "ffmpeg"
+  ],
+  "focus": [
+   "general",
+   "explainer",
+   "editing"
+  ],
+  "install": "git clone https://github.com/calesthio/OpenMontage.git",
+  "license": "AGPL-3.0",
+  "price": "free",
+  "stars": 89557,
+  "installs": 4472,
+  "last_update": "2026-12-18",
+  "archived": false,
+  "size": "140+ skill files",
+  "notability": "~89,600 stars; AGPL-3.0",
+  "summary": {
+   "vi": "Hệ thống sản xuất video hoàn chỉnh cho agent: từ kịch bản, hoạt ảnh, giọng đọc đến dựng và render, chọn Remotion hoặc HyperFrames tùy dự án. Giấy phép AGPL; một số API trả phí là tùy chọn.",
+   "en": "A full video production system for agents: script, animation, voiceover, editing and render, picking Remotion or HyperFrames per project. AGPL-licensed; optional paid APIs."
+  },
+  "evidence": [
+   "https://github.com/OpenMontageInc/OpenMontage",
+   "https://api.github.com/repos/OpenMontageInc/OpenMontage",
+   "https://skills.sh/openmontageinc/openmontage",
+   "https://openmontage.video/"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "copyleft"
+  ]
+ },
+ {
+  "id": "agent-video-toolkit",
+  "kind": "toolkit",
+  "name": "Agent Video Toolkit",
+  "url": "https://github.com/digitalsamba/agent-video-toolkit",
+  "repo": "digitalsamba/agent-video-toolkit",
+  "author": "Digital Samba",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "opencode"
+  ],
+  "engines": [
+   "remotion",
+   "ffmpeg",
+   "blender"
+  ],
+  "focus": [
+   "general",
+   "explainer",
+   "ui-demo"
+  ],
+  "install": "git clone https://github.com/digitalsamba/agent-video-toolkit.git",
+  "license": "MIT",
+  "price": "free",
+  "stars": 3082,
+  "installs": 22965,
+  "last_update": "2026-12-19",
+  "archived": false,
+  "size": "17 skills",
+  "notability": "~3,100 stars; its ffmpeg skill has about 23,000 installs on skills.sh",
+  "summary": {
+   "vi": "Bộ công cụ làm video cùng agent: kịch bản, giọng đọc AI, nhạc, cảnh quay rồi render bằng Remotion; dùng mô hình mở chạy trên GPU thuê, chi phí chỉ vài xu.",
+   "en": "Make videos with your agent: script, AI voiceover, music, clips and a Remotion render, using open models on rented GPUs for cents."
+  },
+  "evidence": [
+   "https://github.com/digitalsamba/agent-video-toolkit",
+   "https://api.github.com/repos/digitalsamba/agent-video-toolkit",
+   "https://skills.sh/digitalsamba/agent-video-toolkit",
+   "https://digitalsamba.github.io/agent-video-toolkit/"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "iart-motion-skills",
+  "kind": "skill-pack",
+  "name": "iart.ai Motion Skills",
+  "url": "https://github.com/iart-ai/motion-skills",
+  "repo": "iart-ai/motion-skills",
+  "author": "iart.ai",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion",
+   "manim",
+   "canvas",
+   "three",
+   "ffmpeg"
+  ],
+  "focus": [
+   "kinetic-type",
+   "charts",
+   "explainer",
+   "social-vertical",
+   "general"
+  ],
+  "install": "npx skills add iart-ai/motion-skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 3350,
+  "installs": 2184,
+  "last_update": "2026-12-09",
+  "archived": false,
+  "size": "10 core skills here; 56+ skills in 19 packs",
+  "notability": "~3,300 stars; its packs reach about 12,000 installs each on skills.sh",
+  "summary": {
+   "vi": "10 skill cốt lõi cài từ repo này, tổng cộng hơn 56 skill trong 19 gói theo nhu cầu: chữ chuyển động, biểu đồ, video giải thích, TikTok, WebGL, Manim. Cài cả bộ hoặc từng gói.",
+   "en": "10 core skills in this repo and 56+ across 19 audience packs: kinetic type, data-viz, explainers, TikTok/Reels, WebGL, Manim and more. Install the hub or a single pack."
+  },
+  "evidence": [
+   "https://github.com/iart-ai/motion-skills",
+   "https://api.github.com/repos/iart-ai/motion-skills",
+   "https://skills.sh/iart-ai/motion-skills",
+   "https://www.iart.ai/skills",
+   "https://skills.sh/iart-ai/motion-design-skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "charlie947-motion-graphics-skills",
+  "kind": "skill-pack",
+  "name": "Motion Graphics Skill Pack",
+  "url": "https://github.com/charlie947/motion-graphics-skills",
+  "repo": "charlie947/motion-graphics-skills",
+  "author": "Charlie Hills",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "hyperframes",
+   "html-css",
+   "ffmpeg"
+  ],
+  "focus": [
+   "launch-video",
+   "charts",
+   "explainer",
+   "kinetic-type"
+  ],
+  "install": "npx skills add charlie947/motion-graphics-skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1069,
+  "installs": 6938,
+  "last_update": "2026-10-11",
+  "archived": false,
+  "size": "15 skills",
+  "notability": "~1,100 stars; about 6,900 installs on skills.sh",
+  "summary": {
+   "vi": "15 skill làm motion graphics đủ chuẩn để ra mắt: thu thập nhận diện thương hiệu, viết brief, video ra mắt, phim kiểu Apple, biểu đồ động, giải thích kiểu Vox và xuất reel.",
+   "en": "15 skills for launch-grade motion graphics: brand intake, brief writing, launch and Apple-style films, animated charts, Vox explainers and reel export."
+  },
+  "evidence": [
+   "https://github.com/charlie947/motion-graphics-skills",
+   "https://api.github.com/repos/charlie947/motion-graphics-skills",
+   "https://skills.sh/charlie947/motion-graphics-skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "claude-motion-design-howseen",
+  "kind": "skill",
+  "name": "claude-motion-design",
+  "url": "https://github.com/howseen-ai/claude-motion-design",
+  "repo": "howseen-ai/claude-motion-design",
+  "author": "howseen.ai",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "html-css",
+   "ffmpeg"
+  ],
+  "focus": [
+   "launch-video",
+   "general"
+  ],
+  "install": "mkdir -p ~/.claude/skills && cp -r skill/motion-design ~/.claude/skills/",
+  "license": "MIT",
+  "price": "free",
+  "stars": 970,
+  "installs": null,
+  "last_update": "2026-10-04",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~970 stars; a hands-on production log turned into a skill",
+  "summary": {
+   "vi": "Skill làm phim motion design thuần code: HTML điều khiển theo thời gian, chụp từng khung bằng Playwright, ghép bằng ffmpeg. Viết như nhật ký kinh nghiệm thực chiến.",
+   "en": "Motion design films in pure code: a seekable HTML engine, Playwright frame capture and ffmpeg, written as a log of real production lessons."
+  },
+  "evidence": [
+   "https://github.com/howseen-ai/claude-motion-design",
+   "https://api.github.com/repos/howseen-ai/claude-motion-design"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "brag",
+  "kind": "plugin",
+  "name": "brag",
+  "url": "https://github.com/latent-spaces/brag",
+  "repo": "latent-spaces/brag",
+  "author": "Latent Spaces",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "opencode",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "hyperframes",
+   "ffmpeg"
+  ],
+  "focus": [
+   "launch-video",
+   "social-vertical"
+  ],
+  "install": "npx skills add https://github.com/latent-spaces/brag --skill brag-slim",
+  "license": "MIT",
+  "price": "free",
+  "stars": 24498,
+  "installs": 28991,
+  "last_update": "2026-12-16",
+  "archived": false,
+  "size": "2 skills",
+  "notability": "~24,500 stars; about 29,000 installs on skills.sh",
+  "summary": {
+   "vi": "Gõ một lệnh để biến dự án vừa làm xong thành video ra mắt ngắn có nhạc, chuyển động và lời giới thiệu để đăng mạng xã hội.",
+   "en": "One command turns the project you just built into a short launch video with music, motion and share copy."
+  },
+  "evidence": [
+   "https://github.com/latent-spaces/brag",
+   "https://api.github.com/repos/latent-spaces/brag",
+   "https://skills.sh/latent-spaces/brag",
+   "https://latent-spaces.github.io/brag/"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "lemo-opuscar",
+  "kind": "plugin",
+  "name": "Lemo Opuscar",
+  "url": "https://github.com/lemomo-ai/lemo-opuscar",
+  "repo": "lemomo-ai/lemo-opuscar",
+  "author": "Lemomo (LemoLab)",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex"
+  ],
+  "engines": [
+   "html-css",
+   "canvas",
+   "svg",
+   "ffmpeg"
+  ],
+  "focus": [
+   "general",
+   "explainer"
+  ],
+  "install": "claude plugin marketplace add lemomo-ai/lemo-opuscar && claude plugin install lemo-opuscar@lemolab",
+  "license": "LicenseRef-LemoLab-custom",
+  "price": "free",
+  "stars": 30909,
+  "installs": 9434,
+  "last_update": "2026-11-26",
+  "archived": false,
+  "size": "99 film styles",
+  "notability": "~30,900 stars; custom licence (third-party reports say CC BY-NC for docs)",
+  "summary": {
+   "vi": "Hộp công cụ 99 phong cách phim làm hoàn toàn bằng code, mỗi phong cách có prompt và phim mẫu do Claude dựng, không dùng mô hình tạo video.",
+   "en": "A toolbox of 99 film styles made entirely in code, each a style prompt plus a demo film built by Claude, with no video model."
+  },
+  "evidence": [
+   "https://github.com/lemomo-ai/lemo-opuscar",
+   "https://api.github.com/repos/lemomo-ai/lemo-opuscar",
+   "https://skills.sh/lemomo-ai/lemo-opuscar",
+   "https://lemomo-ai.github.io/lemo-opuscar/",
+   "https://getkeyframes.com/blogs/guides/claude-video-skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "openfilm",
+  "kind": "plugin",
+  "name": "OpenFilm",
+  "url": "https://github.com/openfilm/openfilm",
+  "repo": "openfilm/openfilm",
+  "author": "OpenFilm",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "canvas",
+   "svg",
+   "blender",
+   "ffmpeg"
+  ],
+  "focus": [
+   "general",
+   "editing"
+  ],
+  "install": "npx skills add openfilm/openfilm",
+  "license": "MIT",
+  "price": "freemium",
+  "stars": 10899,
+  "installs": 11117,
+  "last_update": "2026-12-18",
+  "archived": false,
+  "size": "8 skills",
+  "notability": "~10,900 stars; about 11,000 installs on skills.sh",
+  "summary": {
+   "vi": "Biến agent lập trình thành agent làm video, kèm trình chỉnh sửa để sửa mọi thứ nó tạo ra; có skill cho canvas, Blender, DaVinci Resolve và cắt dựng. Mô hình trên đám mây có thể tốn credit.",
+   "en": "Turns a coding agent into a video agent with editors to change anything it makes; skills cover canvas, Blender, DaVinci Resolve and cutting. Cloud models may use credits."
+  },
+  "evidence": [
+   "https://github.com/openfilm/openfilm",
+   "https://api.github.com/repos/openfilm/openfilm",
+   "https://skills.sh/openfilm/openfilm",
+   "https://openfilm.dev"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "huashu-motion",
+  "kind": "skill",
+  "name": "Huashu Motion",
+  "url": "https://github.com/alchaincyf/huashu-motion",
+  "repo": "alchaincyf/huashu-motion",
+  "author": "alchaincyf (Huasheng)",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "gsap",
+   "html-css",
+   "three"
+  ],
+  "focus": [
+   "launch-video"
+  ],
+  "install": "npx skills add alchaincyf/huashu-motion",
+  "license": "MIT",
+  "price": "free",
+  "stars": 3776,
+  "installs": 4339,
+  "last_update": "2026-12-10",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~3,800 stars; well known in the Chinese-language community",
+  "summary": {
+   "vi": "Skill làm phim quảng bá sản phẩm cấp thương mại bằng HTML và GSAP, tự soạn nhạc và cho phép chỉ vào khung hình để yêu cầu sửa.",
+   "en": "Commercial-grade product launch films in HTML and GSAP, with composed music and point-at-the-frame revisions."
+  },
+  "evidence": [
+   "https://github.com/alchaincyf/huashu-motion",
+   "https://api.github.com/repos/alchaincyf/huashu-motion",
+   "https://skills.sh/alchaincyf/huashu-motion",
+   "https://www.huasheng.ai/skills/huashu-motion/"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "huashu-art-motion",
+  "kind": "skill",
+  "name": "Huashu Art Motion",
+  "url": "https://github.com/alchaincyf/huashu-art-motion",
+  "repo": "alchaincyf/huashu-art-motion",
+  "author": "alchaincyf (Huasheng)",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "canvas",
+   "svg",
+   "ffmpeg"
+  ],
+  "focus": [
+   "explainer",
+   "general"
+  ],
+  "install": "npx skills add alchaincyf/huashu-art-motion",
+  "license": "MIT",
+  "price": "free",
+  "stars": 8880,
+  "installs": null,
+  "last_update": "2026-12-11",
+  "archived": false,
+  "size": "1 skill, 35 art styles",
+  "notability": "~8,900 stars",
+  "summary": {
+   "vi": "Skill hoạt hình nghệ thuật: 35 phong cách tranh và 9 kiểu dẫn chuyện, dùng code để làm tranh chuyển động thành video giải thích.",
+   "en": "Art animation skill with 35 painting styles and 9 narration patterns, bringing illustrations to life in code."
+  },
+  "evidence": [
+   "https://github.com/alchaincyf/huashu-art-motion",
+   "https://api.github.com/repos/alchaincyf/huashu-art-motion",
+   "https://www.huasheng.ai/skills/huashu-art-motion/"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "raea",
+  "kind": "toolkit",
+  "name": "raea (Render Anything Engine)",
+  "url": "https://github.com/shinyobjectz/raea",
+  "repo": "shinyobjectz/raea",
+  "author": "shinyobjectz",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "general",
+   "3d"
+  ],
+  "install": "/plugin install raea --marketplace shinyobjectz/raea",
+  "license": "FSL-1.1-ALv2",
+  "price": "freemium",
+  "stars": 6424,
+  "installs": null,
+  "last_update": "2026-12-17",
+  "archived": false,
+  "size": "69 skills",
+  "notability": "~6,400 stars; source-available (FSL) engine with paid team plans",
+  "summary": {
+   "vi": "Engine render viết bằng Rust và Bevy: agent viết video, motion graphics, cảnh 3D và game bằng React, TypeScript rồi render trên GPU của máy bạn. Giấy phép source-available (FSL).",
+   "en": "A Rust/Bevy render engine where the agent writes videos, motion graphics, 3D and games in React and TypeScript, rendered on your own GPU. Source-available licence (FSL)."
+  },
+  "evidence": [
+   "https://github.com/shinyobjectz/raea",
+   "https://api.github.com/repos/shinyobjectz/raea",
+   "https://raea.io"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "doorlessai-explainer-video",
+  "kind": "plugin",
+  "name": "Explainer Video (100+ channel styles)",
+  "url": "https://github.com/doorlessai/explainer-video",
+  "repo": "doorlessai/explainer-video",
+  "author": "DoorlessAI",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "three",
+   "canvas"
+  ],
+  "focus": [
+   "explainer",
+   "3d"
+  ],
+  "install": "npx skills add doorlessai/explainer-video",
+  "license": "MIT",
+  "price": "free",
+  "stars": 3687,
+  "installs": null,
+  "last_update": "2026-12-18",
+  "archived": false,
+  "size": "1 skill, 100+ styles",
+  "notability": "~3,700 stars",
+  "summary": {
+   "vi": "Tái hiện phong cách của hơn 100 kênh YouTube hoạt hình nổi tiếng như Vox, Kurzgesagt, 3Blue1Brown bằng Three.js và Canvas, không tốn tiền mô hình tạo video.",
+   "en": "Recreates the looks of 100+ popular YouTube animation channels (Vox, Kurzgesagt, 3Blue1Brown) in Three.js and Canvas code, with no video-model cost."
+  },
+  "evidence": [
+   "https://github.com/doorlessai/explainer-video",
+   "https://api.github.com/repos/doorlessai/explainer-video",
+   "https://doorlessai.github.io/explainer-video/"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "stickman-video-director",
+  "kind": "skill",
+  "name": "Stickman Video Director",
+  "url": "https://github.com/doorlessai/stickman-video-director",
+  "repo": "doorlessai/stickman-video-director",
+  "author": "DoorlessAI",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli"
+  ],
+  "engines": [
+   "canvas",
+   "svg",
+   "ffmpeg"
+  ],
+  "focus": [
+   "explainer",
+   "social-vertical",
+   "captions"
+  ],
+  "install": null,
+  "license": "MIT",
+  "price": "free",
+  "stars": 12584,
+  "installs": 3089,
+  "last_update": "2026-12-18",
+  "archived": false,
+  "size": "1 skill, 20+ styles",
+  "notability": "~12,600 stars",
+  "summary": {
+   "vi": "Biến kịch bản thành video người que hoạt hình cho kênh không lộ mặt trên YouTube, Shorts, TikTok, có giọng đọc, phụ đề và hiệu ứng âm thanh.",
+   "en": "Turns a script into animated stickman videos for faceless YouTube, Shorts and TikTok, with voiceover, captions and sound effects."
+  },
+  "evidence": [
+   "https://github.com/doorlessai/stickman-video-director",
+   "https://api.github.com/repos/doorlessai/stickman-video-director",
+   "https://skills.sh/doorlessai/stickman-video-director",
+   "https://doorlessai.github.io/stickman-video-director/"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "vox-director",
+  "kind": "skill",
+  "name": "Vox Director",
+  "url": "https://github.com/Alisa0808/vox-director",
+  "repo": "Alisa0808/vox-director",
+  "author": "Alisa0808",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "gemini-cli"
+  ],
+  "engines": [
+   "ffmpeg",
+   "other"
+  ],
+  "focus": [
+   "explainer"
+  ],
+  "install": "git clone https://github.com/Alisa0808/vox-director.git ~/.claude/skills/vox-director",
+  "license": "MIT",
+  "price": "paid",
+  "stars": 3670,
+  "installs": 561,
+  "last_update": "2026-10-05",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~3,700 stars; listed in awesome-claude-code; needs a paid Atlas Cloud API key",
+  "summary": {
+   "vi": "Từ một chủ đề làm ra video giải thích hoặc quảng cáo kiểu cắt dán giấy của Vox. Hình ảnh tạo qua dịch vụ Atlas Cloud trả phí, ghép bằng ffmpeg.",
+   "en": "One topic in, a Vox-style paper-collage explainer or ad out. Visuals come from the paid Atlas Cloud API and are assembled with ffmpeg."
+  },
+  "evidence": [
+   "https://github.com/Alisa0808/vox-director",
+   "https://api.github.com/repos/Alisa0808/vox-director",
+   "https://skills.sh/alisa0808/vox-director",
+   "https://github.com/hesreallyhim/awesome-claude-code"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "account",
+   "credits"
+  ]
+ },
+ {
+  "id": "claude-animation-skills-artem",
+  "kind": "plugin",
+  "name": "Claude Animation Skills",
+  "url": "https://github.com/artemnovitckii/claude-animation-skills",
+  "repo": "artemnovitckii/claude-animation-skills",
+  "author": "Artem Novitckii",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "html-css",
+   "gsap",
+   "three",
+   "ffmpeg"
+  ],
+  "focus": [
+   "social-vertical",
+   "explainer"
+  ],
+  "install": "/plugin marketplace add artemnovitckii/claude-animation-skills && /plugin install animation-skills@claude-animation-skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 3203,
+  "installs": 871,
+  "last_update": "2026-12-14",
+  "archived": false,
+  "size": "16 skills",
+  "notability": "~3,200 stars",
+  "summary": {
+   "vi": "16 skill làm hoạt hình cho reel mà không cần cảnh quay: phong cách PS2, Sims, Roblox, Minecraft, Vox, Kurzgesagt, low-poly; gõ tên skill kèm ý tưởng là xong.",
+   "en": "16 skills that make reel animations with no footage: PS2, Sims, Roblox, Minecraft, Vox, Kurzgesagt, low-poly and more. Type a skill name and your idea."
+  },
+  "evidence": [
+   "https://github.com/artemnovitckii/claude-animation-skills",
+   "https://api.github.com/repos/artemnovitckii/claude-animation-skills",
+   "https://skills.sh/artemnovitckii/claude-animation-skills",
+   "https://novitckii.com/resources/animation-skills/"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "anidoodle",
+  "kind": "plugin",
+  "name": "anidoodle",
+  "url": "https://github.com/alexgreensh/anidoodle",
+  "repo": "alexgreensh/anidoodle",
+  "author": "Alex Greenshpun",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor"
+  ],
+  "engines": [
+   "canvas",
+   "html-css",
+   "ffmpeg"
+  ],
+  "focus": [
+   "general",
+   "launch-video",
+   "explainer"
+  ],
+  "install": "/plugin marketplace add alexgreensh/anidoodle && /plugin install anidoodle@alexgreensh-anidoodle",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 3277,
+  "installs": 944,
+  "last_update": "2026-12-07",
+  "archived": false,
+  "size": "1 skill (+ directory edition)",
+  "notability": "~3,300 stars",
+  "summary": {
+   "vi": "Tranh và hoạt hình viết bằng code với hàng chục phong cách: vòng lặp, web tương tác, video ra mắt, phim có nhạc; mỗi lần xuất đều cho kết quả y hệt.",
+   "en": "Art and animation written as code in dozens of styles: loops, interactive web art, launch videos and scored films, identical on every render."
+  },
+  "evidence": [
+   "https://github.com/alexgreensh/anidoodle",
+   "https://api.github.com/repos/alexgreensh/anidoodle",
+   "https://skills.sh/alexgreensh/anidoodle"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "motionmaxxing",
+  "kind": "skill",
+  "name": "motionmaxxing",
+  "url": "https://github.com/Tejashmakwana/motionmaxxing",
+  "repo": "Tejashmakwana/motionmaxxing",
+  "author": "Tejashmakwana",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor"
+  ],
+  "engines": [
+   "hyperframes",
+   "gsap",
+   "three",
+   "ffmpeg"
+  ],
+  "focus": [
+   "principles",
+   "launch-video"
+  ],
+  "install": "git clone https://github.com/Tejashmakwana/motionmaxxing ~/.claude/skills/motionmaxxing",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 2303,
+  "installs": 1585,
+  "last_update": "2026-10-06",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~2,300 stars",
+  "summary": {
+   "vi": "Skill nâng chất video do AI làm: áp quy tắc của dân motion design để video bớt vẻ 'AI rập khuôn' và trông như do người làm nghề dựng.",
+   "en": "Upgrades generic AI-made videos with a motion designer's rules so they look professionally made."
+  },
+  "evidence": [
+   "https://github.com/Tejashmakwana/motionmaxxing",
+   "https://api.github.com/repos/Tejashmakwana/motionmaxxing",
+   "https://skills.sh/tejashmakwana/motionmaxxing"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "cinematic-skill",
+  "kind": "plugin",
+  "name": "Cinematic Film",
+  "url": "https://github.com/Moh4696/cinematic-skill",
+  "repo": "Moh4696/cinematic-skill",
+  "author": "Moh4696",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "opencode",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "other",
+   "ffmpeg"
+  ],
+  "focus": [
+   "explainer"
+  ],
+  "install": "npx skills add Moh4696/cinematic-skill",
+  "license": "MIT",
+  "price": "free",
+  "stars": 2081,
+  "installs": 5110,
+  "last_update": "2026-11-09",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~2,100 stars; about 5,100 installs on skills.sh",
+  "summary": {
+   "vi": "Phim kiểu tài liệu có lời dẫn, dựng hoàn toàn bằng code (Skia trên Python): một máy quay lướt qua bảng ảnh, bản đồ, con số, mỗi điểm nhấn rơi đúng chữ người dẫn.",
+   "en": "Narrated documentary-style films built in code (Skia in Python): one camera glides over a board of photos, maps and numbers, each hit landing on the narrator's word."
+  },
+  "evidence": [
+   "https://github.com/Moh4696/cinematic-skill",
+   "https://api.github.com/repos/Moh4696/cinematic-skill",
+   "https://skills.sh/moh4696/cinematic-skill"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "bang-motion",
+  "kind": "plugin",
+  "name": "Bang Motion",
+  "url": "https://github.com/bangtutorial/bang-motion",
+  "repo": "bangtutorial/bang-motion",
+  "author": "bangtutorial",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css"
+  ],
+  "focus": [
+   "kinetic-type",
+   "explainer",
+   "launch-video"
+  ],
+  "install": "/plugin marketplace add bangtutorial/bang-motion && /plugin install bang-motion@bang-motion",
+  "license": "MIT",
+  "price": "free",
+  "stars": 3852,
+  "installs": 1886,
+  "last_update": "2026-09-15",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~3,900 stars",
+  "summary": {
+   "vi": "Motion graphics chạy trên trình duyệt trong một file index.html: mở đầu, quảng cáo, demo sản phẩm, chữ chuyển động và sáu kiểu video giải thích trông như phim, không như slide.",
+   "en": "Browser motion graphics in a single index.html: openers, promos, product demos, kinetic type and six explainer styles that move like video, not slides."
+  },
+  "evidence": [
+   "https://github.com/bangtutorial/bang-motion",
+   "https://api.github.com/repos/bangtutorial/bang-motion",
+   "https://skills.sh/bangtutorial/bang-motion"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "claude-remotion-skill-haidrrrry",
+  "kind": "skill",
+  "name": "Claude Remotion Skill",
+  "url": "https://github.com/haidrrrry/claude-remotion-skill",
+  "repo": "haidrrrry/claude-remotion-skill",
+  "author": "haidrrrry",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "claude-ai"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "general",
+   "captions",
+   "editing"
+  ],
+  "install": "cp -r claude-remotion-skill/remotion-motion-graphics ~/.claude/skills/",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1891,
+  "installs": 3514,
+  "last_update": "2026-12-08",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~1,900 stars; about 3,500 installs on skills.sh",
+  "summary": {
+   "vi": "Skill cộng đồng dạy Claude dựng và sửa video motion graphics bằng Remotion: B-roll, phụ đề, âm thanh, chỉ từ một câu lệnh.",
+   "en": "Community skill teaching Claude to build and edit Remotion motion graphics videos, with B-roll, captions and sound design from one prompt."
+  },
+  "evidence": [
+   "https://github.com/haidrrrry/claude-remotion-skill",
+   "https://api.github.com/repos/haidrrrry/claude-remotion-skill",
+   "https://skills.sh/haidrrrry/claude-remotion-skill"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "barty-bart-motion-graphics",
+  "kind": "skill-pack",
+  "name": "Bart's Motion Graphics Skills",
+  "url": "https://github.com/Barty-Bart/motion-graphics",
+  "repo": "Barty-Bart/motion-graphics",
+  "author": "Bart (Barty-Bart)",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "canvas",
+   "ffmpeg"
+  ],
+  "focus": [
+   "editing",
+   "launch-video",
+   "ui-demo"
+  ],
+  "install": "npx skills add Barty-Bart/motion-graphics",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1870,
+  "installs": 7785,
+  "last_update": "2026-10-13",
+  "archived": false,
+  "size": "6 skills",
+  "notability": "~1,900 stars; about 7,800 installs on skills.sh",
+  "summary": {
+   "vi": "Sáu skill dựng video: B-roll motion graphics khớp lời nói, tách người khỏi nền, video demo sản phẩm, quảng cáo nhịp nhanh và hiệu ứng âm thanh theo nhịp. README có quảng cáo khóa học trả phí.",
+   "en": "Six editing skills: motion B-roll timed to speech, subject cut-outs, product demos, hype promos and beat-timed sound effects. README promotes a paid course."
+  },
+  "evidence": [
+   "https://github.com/Barty-Bart/motion-graphics",
+   "https://api.github.com/repos/Barty-Bart/motion-graphics",
+   "https://skills.sh/barty-bart/motion-graphics"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "claude-animated-shorts",
+  "kind": "skill",
+  "name": "Claude Animated Shorts",
+  "url": "https://github.com/mromidev/claude-animated-shorts",
+  "repo": "mromidev/claude-animated-shorts",
+  "author": "mromidev",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "three",
+   "remotion"
+  ],
+  "focus": [
+   "social-vertical"
+  ],
+  "install": null,
+  "license": "MIT",
+  "price": "free",
+  "stars": 7245,
+  "installs": 1680,
+  "last_update": "2026-11-01",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~7,200 stars",
+  "summary": {
+   "vi": "Skill làm phim ngắn kể chuyện dạng dọc: nhân vật 2D trong thế giới 3D, dựng bằng Three.js và xuất qua Remotion.",
+   "en": "Vertical animated story shorts with 2D characters in a 3D world, built with Three.js and rendered through Remotion."
+  },
+  "evidence": [
+   "https://github.com/mromidev/claude-animated-shorts",
+   "https://api.github.com/repos/mromidev/claude-animated-shorts",
+   "https://skills.sh/mromidev/claude-animated-shorts"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "motion-video-kit",
+  "kind": "skill",
+  "name": "Motion Video Kit",
+  "url": "https://github.com/echris6/motion-video-kit",
+  "repo": "echris6/motion-video-kit",
+  "author": "echris6",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "hyperframes",
+   "three",
+   "gsap"
+  ],
+  "focus": [
+   "launch-video",
+   "principles"
+  ],
+  "install": "cp -r motion-video-kit/business-motion-film ~/.claude/skills/",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1531,
+  "installs": 626,
+  "last_update": "2026-10-14",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~1,500 stars",
+  "summary": {
+   "vi": "Skill làm video doanh nghiệp cao cấp: vòng phê bình độc lập, nguyên tắc chuyển động rút từ 28 phim ra mắt, chuẩn chất lượng và thiết kế âm thanh.",
+   "en": "Premium business video kit with an independent critic loop, motion rules drawn from 28 launch films, a quality bar and sound design."
+  },
+  "evidence": [
+   "https://github.com/echris6/motion-video-kit",
+   "https://api.github.com/repos/echris6/motion-video-kit",
+   "https://skills.sh/echris6/motion-video-kit"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "video-explainer-petergyang",
+  "kind": "skill",
+  "name": "Video Explainer",
+  "url": "https://github.com/petergyang/video-explainer",
+  "repo": "petergyang/video-explainer",
+  "author": "Peter Yang",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "gemini-cli",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "hyperframes",
+   "three",
+   "blender"
+  ],
+  "focus": [
+   "explainer"
+  ],
+  "install": "npx skills add petergyang/video-explainer --skill video-explainer --global --yes",
+  "license": "MIT",
+  "price": "free",
+  "stars": 897,
+  "installs": 626,
+  "last_update": "2026-11-25",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~900 stars",
+  "summary": {
+   "vi": "Biến chủ đề, tài liệu, mã nguồn hay đường link thành video giải thích ngắn theo kiểu motion, minh họa hoặc 3D. Giọng đọc biểu cảm cần khóa API Gemini.",
+   "en": "Turns a topic, doc, codebase or URL into a short explainer in motion, illustrated or 3D style. Expressive voiceover needs a Gemini API key."
+  },
+  "evidence": [
+   "https://github.com/petergyang/video-explainer",
+   "https://api.github.com/repos/petergyang/video-explainer",
+   "https://skills.sh/petergyang/video-explainer"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "explainroo",
+  "kind": "plugin",
+  "name": "explainroo",
+  "url": "https://github.com/vincentsch/explainroo",
+  "repo": "vincentsch/explainroo",
+  "author": "vincentsch",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css",
+   "ffmpeg"
+  ],
+  "focus": [
+   "explainer",
+   "ui-demo",
+   "captions"
+  ],
+  "install": "/plugin marketplace add vincentsch/explainroo && /plugin install explainroo@explainroo",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1691,
+  "installs": 975,
+  "last_update": "2026-11-30",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~1,700 stars",
+  "summary": {
+   "vi": "Video giải thích và demo sản phẩm do agent làm, chạy hoàn toàn trên máy: giọng đọc Kokoro, căn thời gian từng từ bằng Whisper, Chrome vẽ khung hình và ffmpeg ghép video; không cần tài khoản.",
+   "en": "Explainers and product demos made locally: Kokoro voice, Whisper word timing, frames drawn in headless Chrome and assembled with ffmpeg, with no account or API key."
+  },
+  "evidence": [
+   "https://github.com/vincentsch/explainroo",
+   "https://api.github.com/repos/vincentsch/explainroo",
+   "https://skills.sh/vincentsch/explainroo",
+   "https://www.explainroo.com"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "opus-video-skills",
+  "kind": "plugin",
+  "name": "Opus Video Skills",
+  "url": "https://github.com/tuzhechen2005/opus-video-skills",
+  "repo": "tuzhechen2005/opus-video-skills",
+  "author": "tuzhechen2005",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "three",
+   "canvas",
+   "ffmpeg"
+  ],
+  "focus": [
+   "kinetic-type",
+   "social-vertical"
+  ],
+  "install": "/plugin marketplace add tuzhechen2005/opus-video-skills && /plugin install kinetic-reel@opus-video-skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 650,
+  "installs": 277,
+  "last_update": "2026-11-16",
+  "archived": false,
+  "size": "2 skills",
+  "notability": "~650 stars; fills the painted-animation / kinetic-reel niche",
+  "summary": {
+   "vi": "Hai skill làm video bằng code: reel chữ chuyển động có lớp Three.js và nhạc tự tổng hợp, và phim hoạt hình vẽ tay kiểu màu nước bằng p5.js.",
+   "en": "Two code-made video skills: kinetic-type reels with Three.js layers and a synthesised score, and hand-painted p5.js animation."
+  },
+  "evidence": [
+   "https://github.com/tuzhechen2005/opus-video-skills",
+   "https://api.github.com/repos/tuzhechen2005/opus-video-skills",
+   "https://skills.sh/tuzhechen2005/opus-video-skills",
+   "https://claudemarketplaces.com/plugins/tuzhechen2005-opus-video-skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "product-launch-motion",
+  "kind": "skill",
+  "name": "Product Launch Motion",
+  "url": "https://github.com/AbubakrChan/product-launch-motion",
+  "repo": "AbubakrChan/product-launch-motion",
+  "author": "AbubakrChan",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css",
+   "ffmpeg"
+  ],
+  "focus": [
+   "launch-video",
+   "ui-demo"
+  ],
+  "install": "npx skills add AbubakrChan/product-launch-motion",
+  "license": "MIT",
+  "price": "free",
+  "stars": 633,
+  "installs": 1684,
+  "last_update": "2026-10-21",
+  "archived": false,
+  "size": "1 skill (+ legacy v1)",
+  "notability": "~630 stars; listed in VoltAgent's skills index",
+  "summary": {
+   "vi": "Từ link website, Claude viết và đạo diễn video ra mắt sản phẩm rồi render MP4 60 fps bằng HTML, có nhạc, hiệu ứng âm thanh khớp nhịp và nhòe chuyển động. Tác giả có bán dịch vụ làm video.",
+   "en": "From a site URL, Claude writes and directs a launch video, rendering a 60 fps MP4 from HTML with music, beat-synced SFX and motion blur. Author sells a paid service."
+  },
+  "evidence": [
+   "https://github.com/AbubakrChan/product-launch-motion",
+   "https://api.github.com/repos/AbubakrChan/product-launch-motion",
+   "https://skills.sh/abubakrchan/product-launch-motion",
+   "https://github.com/VoltAgent/claude-code-skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "claude-motion-whaleyxbt",
+  "kind": "toolkit",
+  "name": "claude-motion",
+  "url": "https://github.com/whaleyxbt/claude-motion",
+  "repo": "whaleyxbt/claude-motion",
+  "author": "whaleyxbt",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "opencode"
+  ],
+  "engines": [
+   "remotion",
+   "three",
+   "ffmpeg"
+  ],
+  "focus": [
+   "principles",
+   "general"
+  ],
+  "install": "git clone https://github.com/whaleyxbt/claude-motion && cd claude-motion",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1162,
+  "installs": 560,
+  "last_update": "2026-11-08",
+  "archived": false,
+  "size": "4 skills",
+  "notability": "~1,200 stars",
+  "summary": {
+   "vi": "Bộ công cụ motion design cho agent: nguyên tắc chuyển động, vòng tự duyệt, thiết kế âm thanh và mô phỏng web, dựng trên Remotion.",
+   "en": "A motion design toolkit for agents: motion principles, a review loop, sound design and web simulations, built on Remotion."
+  },
+  "evidence": [
+   "https://github.com/whaleyxbt/claude-motion",
+   "https://api.github.com/repos/whaleyxbt/claude-motion",
+   "https://skills.sh/whaleyxbt/claude-motion",
+   "https://getkeyframes.com/blogs/guides/claude-video-skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "video-podcast-maker",
+  "kind": "skill-pack",
+  "name": "Video Podcast Maker",
+  "url": "https://github.com/Agents365-ai/video-podcast-maker",
+  "repo": "Agents365-ai/video-podcast-maker",
+  "author": "Agents365-ai",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "claude-ai",
+   "codex"
+  ],
+  "engines": [
+   "remotion",
+   "ffmpeg"
+  ],
+  "focus": [
+   "explainer"
+  ],
+  "install": null,
+  "license": "MIT",
+  "price": "free",
+  "stars": 1756,
+  "installs": 13,
+  "last_update": "2026-12-13",
+  "archived": false,
+  "size": "2 skills",
+  "notability": "~1,800 stars",
+  "summary": {
+   "vi": "Biến một chủ đề thành video giải thích có lời dẫn, dựng hình bằng Remotion; có bản rút gọn để dùng nhanh.",
+   "en": "Turns a topic into a narrated explainer video rendered with Remotion, with a lighter 'lite' variant."
+  },
+  "evidence": [
+   "https://github.com/Agents365-ai/video-podcast-maker",
+   "https://api.github.com/repos/Agents365-ai/video-podcast-maker",
+   "https://skills.sh/agents365-ai/video-podcast-maker"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "video-spec-builder",
+  "kind": "skill",
+  "name": "video-spec-builder",
+  "url": "https://github.com/feicaiclub/video-spec-builder",
+  "repo": "feicaiclub/video-spec-builder",
+  "author": "feicaiclub",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "hyperframes"
+  ],
+  "focus": [
+   "general"
+  ],
+  "install": "npx skills add feicaiclub/video-spec-builder",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1106,
+  "installs": null,
+  "last_update": "2026-05-18",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~1,100 stars (Chinese-language)",
+  "summary": {
+   "vi": "Ép ý tưởng 'muốn làm video' thành kịch bản phân cảnh chính xác đến từng giây, rồi giao cho HyperFrames kết xuất.",
+   "en": "Forces a vague video idea into a second-by-second storyboard spec, then hands it to HyperFrames to render."
+  },
+  "evidence": [
+   "https://github.com/feicaiclub/video-spec-builder",
+   "https://api.github.com/repos/feicaiclub/video-spec-builder"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "guizang-product-video-skill",
+  "kind": "skill",
+  "name": "Guizang Product Video",
+  "url": "https://github.com/op7418/guizang-product-video-skill",
+  "repo": "op7418/guizang-product-video-skill",
+  "author": "op7418 (Guizang)",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "gsap",
+   "three",
+   "hyperframes",
+   "ffmpeg"
+  ],
+  "focus": [
+   "launch-video",
+   "ui-demo"
+  ],
+  "install": "npx skills add https://github.com/op7418/guizang-product-video-skill --skill guizang-product-video-skill",
+  "license": "AGPL-3.0",
+  "price": "free",
+  "stars": 1017,
+  "installs": 669,
+  "last_update": "2026-10-09",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~1,000 stars; AGPL-3.0",
+  "summary": {
+   "vi": "Làm video giới thiệu bản cập nhật phần mềm bằng chính component và ngôn ngữ thiết kế của sản phẩm, có phân cảnh, nhạc gốc, hiệu ứng âm thanh. Giấy phép AGPL.",
+   "en": "Software update promo videos reusing the product's real components and design language, with storyboard, original music and SFX. AGPL-licensed."
+  },
+  "evidence": [
+   "https://github.com/op7418/guizang-product-video-skill",
+   "https://api.github.com/repos/op7418/guizang-product-video-skill",
+   "https://skills.sh/op7418/guizang-product-video-skill"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "make-the-film",
+  "kind": "skill",
+  "name": "make-the-film",
+  "url": "https://github.com/JamesDimachkie/make-the-film",
+  "repo": "JamesDimachkie/make-the-film",
+  "author": "JamesDimachkie",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "opencode",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "other",
+   "ffmpeg"
+  ],
+  "focus": [
+   "general"
+  ],
+  "install": "npx skills add JamesDimachkie/make-the-film",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 924,
+  "installs": null,
+  "last_update": "2026-12-06",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~920 stars",
+  "summary": {
+   "vi": "Skill cho agent làm phim ngắn và tác phẩm chuyển động từ một brief mở, hình và tiếng được đồng bộ; dựng bằng Python, NumPy và OpenGL.",
+   "en": "Short films and motion pieces from an open brief, with picture and sound in sync, built with Python, NumPy and OpenGL."
+  },
+  "evidence": [
+   "https://github.com/JamesDimachkie/make-the-film",
+   "https://api.github.com/repos/JamesDimachkie/make-the-film",
+   "https://getkeyframes.com/blogs/guides/claude-video-skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "claude-shorts-skills",
+  "kind": "skill-pack",
+  "name": "Claude Shorts Skills",
+  "url": "https://github.com/fahniazz/claude-shorts-skills",
+  "repo": "fahniazz/claude-shorts-skills",
+  "author": "fahniazz",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "three",
+   "remotion"
+  ],
+  "focus": [
+   "social-vertical",
+   "captions"
+  ],
+  "install": "mkdir -p ~/.claude/skills && cp -r claude-shorts-skills/skills/* ~/.claude/skills/",
+  "license": "MIT",
+  "price": "free",
+  "stars": 904,
+  "installs": 150,
+  "last_update": "2026-12-15",
+  "archived": false,
+  "size": "4 skills",
+  "notability": "~900 stars",
+  "summary": {
+   "vi": "Phim ngắn hoạt hình 3D kể chuyện (Three.js + Remotion), phụ đề phông xanh khớp từng chữ và video kể chuyện Minecraft, không cần mô hình tạo video.",
+   "en": "3D cartoon story Shorts (Three.js + Remotion), word-synced green-screen captions and Minecraft story videos, with no AI video generator."
+  },
+  "evidence": [
+   "https://github.com/fahniazz/claude-shorts-skills",
+   "https://api.github.com/repos/fahniazz/claude-shorts-skills",
+   "https://skills.sh/fahniazz/claude-shorts-skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "onetake",
+  "kind": "skill",
+  "name": "onetake",
+  "url": "https://github.com/feitangyuan/onetake",
+  "repo": "feitangyuan/onetake",
+  "author": "feitangyuan (Patrick)",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor"
+  ],
+  "engines": [
+   "html-css"
+  ],
+  "focus": [
+   "launch-video",
+   "ui-demo"
+  ],
+  "install": "git clone https://github.com/feitangyuan/onetake.git ~/.claude/skills/onetake",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "price": "freemium",
+  "stars": 5269,
+  "installs": 1682,
+  "last_update": "2026-12-03",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~5,300 stars; noncommercial licence, commercial licence sold separately",
+  "summary": {
+   "vi": "Phim một cú máy liền mạch, mỗi nhịp nảy ra từ nhịp trước, dùng cho phim ra mắt và demo tính năng. Miễn phí cho mục đích phi thương mại; dùng thương mại phải mua bản Pro.",
+   "en": "One-take motion films where every beat grows out of the last, for launch films and feature demos. Free for noncommercial use; commercial licence is paid."
+  },
+  "evidence": [
+   "https://github.com/feitangyuan/onetake",
+   "https://api.github.com/repos/feitangyuan/onetake",
+   "https://skills.sh/feitangyuan/onetake",
+   "https://onetakemotion.com"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "claude-video-effects",
+  "kind": "skill",
+  "name": "Claude Video Effects",
+  "url": "https://github.com/Vibha-Ramprakash/claude-video-effects",
+  "repo": "Vibha-Ramprakash/claude-video-effects",
+  "author": "Vibha Ramprakash",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "cursor"
+  ],
+  "engines": [
+   "ffmpeg",
+   "other"
+  ],
+  "focus": [
+   "editing",
+   "social-vertical"
+  ],
+  "install": "git clone https://github.com/Vibha-Ramprakash/claude-video-effects ~/.claude/skills/effects",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "price": "free",
+  "stars": 1591,
+  "installs": 277,
+  "last_update": "2026-12-04",
+  "archived": false,
+  "size": "1 skill, 56 effects",
+  "notability": "~1,600 stars; strictly noncommercial licence",
+  "summary": {
+   "vi": "56 hiệu ứng cho video người nói trước máy quay: bám khuôn mặt, chữ chạy sau đầu, gõ /effects orbit là áp dụng. Chỉ dùng phi thương mại.",
+   "en": "56 effects for talking-head clips, with face tracking and behind-the-head layers; type /effects orbit to apply. Strictly noncommercial."
+  },
+  "evidence": [
+   "https://github.com/Vibha-Ramprakash/claude-video-effects",
+   "https://api.github.com/repos/Vibha-Ramprakash/claude-video-effects",
+   "https://skills.sh/vibha-ramprakash/claude-video-effects"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "pixelfx",
+  "kind": "plugin",
+  "name": "pixelfx",
+  "url": "https://github.com/patch-gg/pixelfx",
+  "repo": "patch-gg/pixelfx",
+  "author": "patch-gg",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "canvas"
+  ],
+  "focus": [
+   "general"
+  ],
+  "install": "/plugin marketplace add patch-gg/pixelfx && /plugin install pixelfx@pixelfx",
+  "license": "MIT",
+  "price": "free",
+  "stars": 13257,
+  "installs": 1418,
+  "last_update": "2026-11-13",
+  "archived": false,
+  "size": "1 skill + 244 effects",
+  "notability": "~13,300 stars",
+  "summary": {
+   "vi": "244 hiệu ứng pixel art chuyển động, mỗi hiệu ứng là một đoạn code nhỏ, kèm skill để Claude tạo hiệu ứng mới theo yêu cầu.",
+   "en": "244 animated pixel-art effects, each a small piece of code, plus a Claude Code skill for making your own."
+  },
+  "evidence": [
+   "https://github.com/patch-gg/pixelfx",
+   "https://api.github.com/repos/patch-gg/pixelfx",
+   "https://skills.sh/patch-gg/pixelfx",
+   "https://patch-gg.github.io/pixelfx/"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "claude-animation-base",
+  "kind": "toolkit",
+  "name": "Claude Animation Base",
+  "url": "https://github.com/JohnHeibel/ClaudeAnimationBase",
+  "repo": "JohnHeibel/ClaudeAnimationBase",
+  "author": "John Heibel",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "canvas",
+   "ffmpeg"
+  ],
+  "focus": [
+   "explainer",
+   "general"
+  ],
+  "install": null,
+  "license": "MIT",
+  "price": "free",
+  "stars": 3720,
+  "installs": null,
+  "last_update": "2026-09-24",
+  "archived": false,
+  "size": "starter kit + ANIMATION_GUIDE.md",
+  "notability": "~3,700 stars; not a SKILL.md, a guide file the agent reads; reused by other skills",
+  "summary": {
+   "vi": "Bộ khởi đầu làm hoạt hình vẽ tay bằng p5.js và p5.brush, có nhân vật Clawd với nhiều cảm xúc, góc nhìn, điệu nhảy, và file hướng dẫn để mô hình tự phân cảnh, dựng, kiểm tra.",
+   "en": "Starter kit for hand-painted cartoons in p5.js and p5.brush, with the Clawd character (emotions, views, dances) and a guide the model follows to storyboard, build and check."
+  },
+  "evidence": [
+   "https://github.com/JohnHeibel/ClaudeAnimationBase",
+   "https://api.github.com/repos/JohnHeibel/ClaudeAnimationBase"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "remotion-superpowers",
+  "kind": "plugin",
+  "name": "Remotion Superpowers",
+  "url": "https://github.com/DojoCodingLabs/remotion-superpowers",
+  "repo": "DojoCodingLabs/remotion-superpowers",
+  "author": "Dojo Coding",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "gemini-cli",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "general",
+   "captions",
+   "editing",
+   "social-vertical"
+  ],
+  "install": "/plugin marketplace add DojoCodingLabs/remotion-superpowers",
+  "license": "MIT",
+  "price": "free",
+  "stars": 225,
+  "installs": 425,
+  "last_update": "2026-12-18",
+  "archived": false,
+  "size": "15 skills + 5 MCP servers",
+  "notability": "Cross-agent Remotion production plugin; ~230 stars",
+  "summary": {
+   "vi": "Xưởng video Remotion trọn gói: giọng đọc AI, nhạc, cảnh quay có sẵn, tạo ảnh và clip, phụ đề kiểu TikTok, chuyển cảnh, vòng tự duyệt. Cần khóa API dịch vụ ngoài.",
+   "en": "A full Remotion production plugin: AI voiceover, music, stock footage, image and clip generation, TikTok captions, transitions and a review loop. Needs third-party API keys."
+  },
+  "evidence": [
+   "https://github.com/DojoCodingLabs/remotion-superpowers",
+   "https://api.github.com/repos/DojoCodingLabs/remotion-superpowers",
+   "https://skills.sh/dojocodinglabs/remotion-superpowers"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "remocn",
+  "kind": "plugin",
+  "name": "Remocn",
+  "url": "https://github.com/Remocn/remocn",
+  "repo": "Remocn/remocn",
+  "author": "Remocn",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "claude-ai",
+   "codex",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "general",
+   "launch-video"
+  ],
+  "install": "npx skills add Remocn/remocn",
+  "license": "MIT",
+  "price": "free",
+  "stars": 2247,
+  "installs": null,
+  "last_update": "2026-12-14",
+  "archived": false,
+  "size": "1 skill + plugin with 935 components",
+  "notability": "~2,200 stars; largest open Remotion component registry with an agent plugin",
+  "summary": {
+   "vi": "Kho 935 component Remotion miễn phí (hiệu ứng, chuyển cảnh, nền, cảnh dựng sẵn) kèm skill, plugin và MCP; lệnh /remocn:video dựng video từ một brief.",
+   "en": "935 free Remotion components (animations, transitions, backgrounds, scenes) with a skill, plugin and MCP; /remocn:video builds a video from a brief."
+  },
+  "evidence": [
+   "https://github.com/Remocn/remocn",
+   "https://api.github.com/repos/Remocn/remocn",
+   "https://remocn.dev"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "snapcn",
+  "kind": "plugin",
+  "name": "snapcn",
+  "url": "https://github.com/shadcn-labs/snapcn",
+  "repo": "shadcn-labs/snapcn",
+  "author": "snapcn (shadcn-labs)",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "ui-demo",
+   "launch-video",
+   "kinetic-type",
+   "logo"
+  ],
+  "install": "npx skills add snapcndev/snapcn --skill snapcn --yes",
+  "license": "MIT",
+  "price": "free",
+  "stars": 808,
+  "installs": 207,
+  "last_update": "2026-12-18",
+  "archived": false,
+  "size": "17 skills (some copied from other repos)",
+  "notability": "~800 stars; shadcn-style Remotion registry; bundles copies of Emil Kowalski's skills",
+  "summary": {
+   "vi": "Kho component Remotion theo kiểu shadcn cho video demo sản phẩm: chữ hiện dần, khung thiết bị, cửa sổ terminal, logo; kèm skill làm video ra mắt, demo, logo.",
+   "en": "A shadcn-style Remotion registry for product demo videos: text reveals, device frames, terminals, logo stings, plus launch, demo and logo skills."
+  },
+  "evidence": [
+   "https://github.com/shadcn-labs/snapcn",
+   "https://api.github.com/repos/shadcn-labs/snapcn",
+   "https://skills.sh/shadcn-labs/snapcn",
+   "https://snapcn.dev"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "bundles-others"
+  ]
+ },
+ {
+  "id": "emilkowalski-skills",
+  "kind": "plugin",
+  "name": "Emil Kowalski's Skills",
+  "url": "https://github.com/emilkowalski/skills",
+  "repo": "emilkowalski/skills",
+  "author": "Emil Kowalski",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css",
+   "motion-dev"
+  ],
+  "focus": [
+   "ui-animation",
+   "principles"
+  ],
+  "install": "npx skills@latest add emilkowalski/skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 66681,
+  "installs": 391634,
+  "last_update": "2026-12-17",
+  "archived": false,
+  "size": "23 skills",
+  "notability": "~66,700 stars; animation skills have about 350,000–390,000 installs each on skills.sh",
+  "summary": {
+   "vi": "Bộ skill của Emil Kowalski về hoạt ảnh giao diện: tạo, rà soát, cải thiện, dàn nhịp, gỡ bớt hoạt ảnh, từ vựng chuyển động và cử chỉ.",
+   "en": "Emil Kowalski's UI animation skills: animate, review, improve, choreograph, remove animations, motion vocabulary and gestures."
+  },
+  "evidence": [
+   "https://github.com/emilkowalski/skills",
+   "https://api.github.com/repos/emilkowalski/skills",
+   "https://skills.sh/emilkowalski/skills",
+   "https://aiforui.dev/skills"
+  ],
+  "checked": "2026-12-19",
+  "featured": 6
+ },
+ {
+  "id": "design-motion-principles",
+  "kind": "skill",
+  "name": "Design Motion Principles",
+  "url": "https://github.com/kylezantos/design-motion-principles",
+  "repo": "kylezantos/design-motion-principles",
+  "author": "kylezantos",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "motion-dev",
+   "html-css"
+  ],
+  "focus": [
+   "ui-animation",
+   "principles"
+  ],
+  "install": "npx skills add kylezantos/design-motion-principles",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1754,
+  "installs": 17018,
+  "last_update": "2026-05-30",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~1,800 stars; about 17,000 installs on skills.sh",
+  "summary": {
+   "vi": "Skill hai chế độ: xây component có chuyển động có chủ đích, hoặc rà soát hoạt ảnh sẵn có; đúc kết từ cách làm của Emil Kowalski, Jakub Krehel, Jhey Tompkins.",
+   "en": "Two modes: build components with purposeful motion, or audit existing animation, drawing on Emil Kowalski, Jakub Krehel and Jhey Tompkins."
+  },
+  "evidence": [
+   "https://github.com/kylezantos/design-motion-principles",
+   "https://api.github.com/repos/kylezantos/design-motion-principles",
+   "https://skills.sh/kylezantos/design-motion-principles"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "animation-principles-dylantarre",
+  "kind": "skill-pack",
+  "name": "Disney's 12 Animation Principles",
+  "url": "https://github.com/dylantarre/animation-principles",
+  "repo": "dylantarre/animation-principles",
+  "author": "dylantarre",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "html-css",
+   "gsap",
+   "motion-dev",
+   "rive"
+  ],
+  "focus": [
+   "principles"
+  ],
+  "install": "git clone https://github.com/dylantarre/animation-principles.git",
+  "license": "MIT",
+  "price": "free",
+  "stars": 794,
+  "installs": 4285,
+  "last_update": "2025-12-30",
+  "archived": false,
+  "size": "140+ skills",
+  "notability": "~800 stars; about 4,300 installs; no updates since Dec 2025",
+  "summary": {
+   "vi": "12 nguyên tắc hoạt hình Disney chia thành hơn 140 skill theo vai trò và nền tảng, từ người mới đến làm game, phim. Không cập nhật từ cuối 2025.",
+   "en": "Disney's 12 animation principles split into 140+ skills by role and platform, from beginners to game and film work. Not updated since December 2025."
+  },
+  "evidence": [
+   "https://github.com/dylantarre/animation-principles",
+   "https://api.github.com/repos/dylantarre/animation-principles",
+   "https://skills.sh/dylantarre/animation-principles"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "impeccable-animate",
+  "kind": "plugin",
+  "name": "Impeccable (animate)",
+  "url": "https://github.com/pbakaus/impeccable",
+  "repo": "pbakaus/impeccable",
+  "author": "Paul Bakaus",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "opencode",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "install": "npx impeccable install",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 128217,
+  "installs": 81733,
+  "last_update": "2026-12-19",
+  "archived": false,
+  "size": "1 skill with 20+ commands",
+  "notability": "~128,000 stars; its animate command has about 82,000 installs on skills.sh",
+  "summary": {
+   "vi": "Bộ từ vựng thiết kế cho agent; lệnh animate thêm chuyển động có chủ đích vào giao diện. Telemetry ẩn danh chỉ bật sau khi agent hỏi bạn, và tắt được.",
+   "en": "A design vocabulary for coding agents; its animate command adds purposeful motion to an interface. Anonymous telemetry is asked for once and can be turned off."
+  },
+  "evidence": [
+   "https://github.com/pbakaus/impeccable",
+   "https://api.github.com/repos/pbakaus/impeccable",
+   "https://skills.sh/pbakaus/impeccable",
+   "https://impeccable.style"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "telemetry"
+  ]
+ },
+ {
+  "id": "ibelick-fixing-motion-performance",
+  "kind": "skill",
+  "name": "UI Skills: fixing-motion-performance",
+  "url": "https://github.com/ibelick/skills",
+  "repo": "ibelick/skills",
+  "author": "ibelick",
+  "official": false,
+  "agents": [
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "install": "npx skills add ibelick/skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 3505,
+  "installs": 30445,
+  "last_update": "2026-12-11",
+  "archived": false,
+  "size": "15 skills (1 motion skill)",
+  "notability": "About 30,000 installs on skills.sh (listed under ibelick/ui-skills)",
+  "summary": {
+   "vi": "Skill sửa hoạt ảnh giật trên web: chỉ ra thuộc tính khiến trình duyệt tính lại bố cục và chuyển sang thuộc tính chạy mượt trên compositor.",
+   "en": "A skill for fixing janky web animation: spots properties that trigger layout and moves them to smoother compositor-friendly changes."
+  },
+  "evidence": [
+   "https://github.com/ibelick/skills",
+   "https://api.github.com/repos/ibelick/skills",
+   "https://skills.sh/ibelick/ui-skills",
+   "https://www.ui-skills.com/",
+   "https://github.com/ibelick/ui-skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "jakubkrehel-better-motion",
+  "kind": "plugin",
+  "name": "Interfaces skills: better-motion",
+  "url": "https://github.com/jakubkrehel/skills",
+  "repo": "jakubkrehel/skills",
+  "author": "Jakub Krehel",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css",
+   "motion-dev"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "install": "npx skills add jakubkrehel/skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 14310,
+  "installs": 10407,
+  "last_update": "2026-12-12",
+  "archived": false,
+  "size": "17 skills (1 motion skill)",
+  "notability": "~14,300 stars; better-motion has about 10,400 installs on skills.sh",
+  "summary": {
+   "vi": "Bộ skill làm giao diện của Jakub Krehel; skill better-motion giúp hoạt ảnh tự nhiên, đúng thời lượng và easing.",
+   "en": "Jakub Krehel's interface skills; better-motion makes UI animation feel natural with sensible timing and easing."
+  },
+  "evidence": [
+   "https://github.com/jakubkrehel/skills",
+   "https://api.github.com/repos/jakubkrehel/skills",
+   "https://skills.sh/jakubkrehel/skills",
+   "https://interfaces.dev/magazine/skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "mblode-ui-animation",
+  "kind": "skill",
+  "name": "ui-animation (mblode/agent-skills)",
+  "url": "https://github.com/mblode/agent-skills",
+  "repo": "mblode/agent-skills",
+  "author": "mblode",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css",
+   "motion-dev"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "install": "npx skills add mblode/agent-skills -g --agent codex claude-code -y",
+  "license": "MIT",
+  "price": "free",
+  "stars": 255,
+  "installs": 11924,
+  "last_update": "2026-12-17",
+  "archived": false,
+  "size": "63 skills (1 motion skill)",
+  "notability": "ui-animation has about 11,900 installs on skills.sh",
+  "summary": {
+   "vi": "Skill hoạt ảnh giao diện với tài liệu riêng về dàn nhịp, clip-path, mẫu component và hoạt ảnh theo ngữ cảnh.",
+   "en": "A UI animation skill with references on choreography, clip-path techniques, component patterns and contextual animation."
+  },
+  "evidence": [
+   "https://github.com/mblode/agent-skills",
+   "https://api.github.com/repos/mblode/agent-skills",
+   "https://skills.sh/mblode/agent-skills",
+   "https://blode.co/agent-skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "reanimate",
+  "kind": "skill",
+  "name": "reanimate",
+  "url": "https://github.com/NiazMorshed2007/reanimate",
+  "repo": "NiazMorshed2007/reanimate",
+  "author": "NiazMorshed2007",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css",
+   "canvas",
+   "three",
+   "gsap"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "install": "npx skills add NiazMorshed2007/reanimate -g",
+  "license": "MIT",
+  "price": "free",
+  "stars": 4085,
+  "installs": 9199,
+  "last_update": "2026-10-31",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~4,100 stars; about 9,200 installs on skills.sh",
+  "summary": {
+   "vi": "Phân tích ngược một hoạt ảnh bất kỳ theo từng khung hình, dựng lại bằng code rồi so sánh để chứng minh bản sao chuyển động giống bản gốc.",
+   "en": "Reverse-engineers any animation frame by frame, rebuilds it in code and compares the two to prove the copy moves the same."
+  },
+  "evidence": [
+   "https://github.com/NiazMorshed2007/reanimate",
+   "https://api.github.com/repos/NiazMorshed2007/reanimate",
+   "https://skills.sh/niazmorshed2007/reanimate"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "oil-motion",
+  "kind": "skill",
+  "name": "oil-motion",
+  "url": "https://github.com/oil-oil/oil-motion",
+  "repo": "oil-oil/oil-motion",
+  "author": "oil-oil",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css",
+   "svg",
+   "lottie"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "install": "npx skills add oil-oil/oil-motion",
+  "license": "MIT",
+  "price": "free",
+  "stars": 3370,
+  "installs": 991,
+  "last_update": "2026-12-05",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~3,400 stars",
+  "summary": {
+   "vi": "Skill làm hoạt ảnh web chạy theo thanh cuộn và con trỏ chuột; có thể gọi mô hình tạo ảnh, video qua khóa API của ZenMux nếu cần.",
+   "en": "Web animation that follows scrolling and the cursor; can call image and video models through a ZenMux API key when needed."
+  },
+  "evidence": [
+   "https://github.com/oil-oil/oil-motion",
+   "https://api.github.com/repos/oil-oil/oil-motion",
+   "https://skills.sh/oil-oil/oil-motion",
+   "https://www.oiloil.org"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "rossark-motion-skill",
+  "kind": "skill",
+  "name": "Rossark Motion",
+  "url": "https://github.com/rossark0/rossark-motion-skill",
+  "repo": "rossark0/rossark-motion-skill",
+  "author": "rossark0",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "svg",
+   "other"
+  ],
+  "focus": [
+   "ui-animation",
+   "logo"
+  ],
+  "install": "npx skills@latest add rossark0/rossark-motion-skill",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1055,
+  "installs": 1393,
+  "last_update": "2026-12-13",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~1,100 stars",
+  "summary": {
+   "vi": "Làm cho hình vẽ của bạn chuyển động 60 khung hình/giây trên React Native và SwiftUI: khuôn mặt sống động, cử động toàn thân và cả cảnh.",
+   "en": "Brings your drawings to life at 60 fps in React Native and SwiftUI: live faces, full-body acting and whole scenes."
+  },
+  "evidence": [
+   "https://github.com/rossark0/rossark-motion-skill",
+   "https://api.github.com/repos/rossark0/rossark-motion-skill",
+   "https://skills.sh/rossark0/rossark-motion-skill",
+   "https://www.rossark0.com/skills/motion"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "motion2code",
+  "kind": "plugin",
+  "name": "motion2code",
+  "url": "https://github.com/lovisdotio/motion2code",
+  "repo": "lovisdotio/motion2code",
+  "author": "lovisdotio",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "claude-ai",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "svg",
+   "gsap"
+  ],
+  "focus": [
+   "ui-animation",
+   "logo"
+  ],
+  "install": "claude plugin marketplace add lovisdotio/motion2code && claude plugin install motion2code@motion2code",
+  "license": "MIT",
+  "price": "free",
+  "stars": 382,
+  "installs": null,
+  "last_update": "2026-10-20",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~380 stars; fills the video-to-SVG/GSAP niche",
+  "summary": {
+   "vi": "Dựng lại một video motion design thành code SVG và GSAP lặp vô hạn, kiểm tra từng khung so với video gốc.",
+   "en": "Rebuilds a motion design video as looping SVG + GSAP code, checked frame by frame against the source."
+  },
+  "evidence": [
+   "https://github.com/lovisdotio/motion2code",
+   "https://api.github.com/repos/lovisdotio/motion2code"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "genjutsu",
+  "kind": "plugin",
+  "name": "genjutsu",
+  "url": "https://github.com/AThevon/genjutsu",
+  "repo": "AThevon/genjutsu",
+  "author": "Adrien Thevon",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "claude-ai",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "opencode",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "gsap",
+   "motion-dev",
+   "three",
+   "html-css"
+  ],
+  "focus": [
+   "ui-animation",
+   "principles"
+  ],
+  "install": "npx skills add https://genjutsu.athevon.dev -g",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1018,
+  "installs": 1164,
+  "last_update": "2026-12-16",
+  "archived": false,
+  "size": "3 skills (21 SKILL.md incl. modules)",
+  "notability": "~1,000 stars",
+  "summary": {
+   "vi": "Ba skill thiết kế: cast làm hoạt ảnh cho một giao diện, paint định hình phong cách sản phẩm, bunshin dựng cả website bằng một nhóm agent; module phủ web (có GSAP, Three.js), Jetpack Compose và SwiftUI.",
+   "en": "Three design skills: cast animates an interface, paint sets a product's look, bunshin builds a site with agent teams; modules cover web (GSAP, Three.js), Jetpack Compose and SwiftUI."
+  },
+  "evidence": [
+   "https://github.com/AThevon/genjutsu",
+   "https://api.github.com/repos/AThevon/genjutsu",
+   "https://skills.sh/athevon/genjutsu",
+   "https://genjutsu.athevon.dev"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "motion-web-feitangyuan",
+  "kind": "skill",
+  "name": "motion-web",
+  "url": "https://github.com/feitangyuan/motion-web",
+  "repo": "feitangyuan/motion-web",
+  "author": "feitangyuan",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex"
+  ],
+  "engines": [
+   "three",
+   "canvas",
+   "html-css"
+  ],
+  "focus": [
+   "ui-animation",
+   "3d"
+  ],
+  "install": "git clone https://github.com/feitangyuan/motion-web.git ~/.claude/skills/motion-web",
+  "license": "CC-BY-NC-4.0",
+  "price": "free",
+  "stars": 909,
+  "installs": null,
+  "last_update": "2026-11-05",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~900 stars; noncommercial licence",
+  "summary": {
+   "vi": "Dựng website sáng tạo lấy chuyển động làm trọng tâm bằng Three.js, Canvas 2D, WebGL và CSS thuần, có vật lý thật và kiểm tra tự động. Chỉ dùng phi thương mại.",
+   "en": "Motion-first creative websites in vanilla Three.js, Canvas 2D, WebGL and CSS, with real physics and automated checks. Noncommercial licence."
+  },
+  "evidence": [
+   "https://github.com/feitangyuan/motion-web",
+   "https://api.github.com/repos/feitangyuan/motion-web"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "claudedesignskills",
+  "kind": "plugin",
+  "name": "Claude Design Skills (3D & animation)",
+  "url": "https://github.com/freshtechbro/claudedesignskills",
+  "repo": "freshtechbro/claudedesignskills",
+  "author": "freshtechbro",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "claude-ai"
+  ],
+  "engines": [
+   "three",
+   "gsap",
+   "motion-dev",
+   "lottie",
+   "rive",
+   "other"
+  ],
+  "focus": [
+   "ui-animation",
+   "3d"
+  ],
+  "install": "/plugin marketplace add freshtechbro/claudedesignskills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1564,
+  "installs": 7829,
+  "last_update": "2025-11-20",
+  "archived": false,
+  "size": "20+ skills",
+  "notability": "~1,600 stars; ~7,800 installs; stale since Nov 2025, but one of few covering Rive, anime.js, Spline",
+  "summary": {
+   "vi": "Bộ skill cho web 3D và hoạt ảnh: Three.js, GSAP ScrollTrigger, Motion, Lottie, Rive, anime.js, Spline, Babylon. Không cập nhật từ tháng 11/2025.",
+   "en": "Skills for 3D and animated web: Three.js, GSAP ScrollTrigger, Motion, Lottie, Rive, anime.js, Spline, Babylon. Not updated since November 2025."
+  },
+  "evidence": [
+   "https://github.com/freshtechbro/claudedesignskills",
+   "https://api.github.com/repos/freshtechbro/claudedesignskills",
+   "https://skills.sh/freshtechbro/claudedesignskills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "pixel2motion",
+  "kind": "skill",
+  "name": "Pixel2Motion",
+  "url": "https://github.com/nolangz/pixel2motion",
+  "repo": "nolangz/pixel2motion",
+  "author": "nolangz",
+  "official": false,
+  "agents": [
+   "codex",
+   "claude-code"
+  ],
+  "engines": [
+   "svg",
+   "html-css"
+  ],
+  "focus": [
+   "logo"
+  ],
+  "install": null,
+  "license": "MIT",
+  "price": "free",
+  "stars": 2811,
+  "installs": 854,
+  "last_update": "2026-12-10",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~2,800 stars; the main logo-animation skill (primarily written for Codex)",
+  "summary": {
+   "vi": "Biến logo dạng ảnh PNG, JPG thành SVG sạch rồi làm hoạt ảnh hiện logo, trang HTML minh họa và bản xem trước GIF, video, kèm bằng chứng kiểm tra chuyển động. Viết chủ yếu cho Codex.",
+   "en": "Turns raster logos into clean SVG, then into logo reveals, animated HTML demos and GIF/video previews with motion QA evidence. Written mainly for Codex."
+  },
+  "evidence": [
+   "https://github.com/nolangz/pixel2motion",
+   "https://api.github.com/repos/nolangz/pixel2motion",
+   "https://skills.sh/nolangz/pixel2motion"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "line-art-animation",
+  "kind": "plugin",
+  "name": "Line-Art Animation Kit",
+  "url": "https://github.com/JDhruv14/line-art-animation",
+  "repo": "JDhruv14/line-art-animation",
+  "author": "JDhruv14",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli"
+  ],
+  "engines": [
+   "svg"
+  ],
+  "focus": [
+   "ui-animation",
+   "explainer"
+  ],
+  "install": "claude plugin marketplace add \"$PWD\" && claude plugin install line-art-animation@line-art-animation-kit",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1711,
+  "installs": 284,
+  "last_update": "2026-11-28",
+  "archived": false,
+  "size": "1 skill + TS library",
+  "notability": "~1,700 stars; covers animated SVG line art",
+  "summary": {
+   "vi": "Skill và thư viện TypeScript cho hình nét SVG chuyển động: nhân vật nét mực biết đi và phản ứng, cảnh có chu kỳ ngày đêm.",
+   "en": "A skill and TypeScript library for animated line-art SVG: ink figures that walk and react, and scenes with a day/night cycle."
+  },
+  "evidence": [
+   "https://github.com/JDhruv14/line-art-animation",
+   "https://api.github.com/repos/JDhruv14/line-art-animation",
+   "https://skills.sh/jdhruv14/line-art-animation"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "vibe-motion-skills",
+  "kind": "skill-pack",
+  "name": "Vibe Motion Skills",
+  "url": "https://github.com/vibe-motion/skills",
+  "repo": "vibe-motion/skills",
+  "author": "vibe-motion",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion",
+   "three",
+   "canvas",
+   "svg"
+  ],
+  "focus": [
+   "general",
+   "principles",
+   "kinetic-type"
+  ],
+  "install": "npx skills add vibe-motion/skills",
+  "license": "none",
+  "price": "free",
+  "stars": 2932,
+  "installs": 2238,
+  "last_update": "2026-11-11",
+  "archived": false,
+  "size": "17 skills",
+  "notability": "~2,900 stars; ~2,200 installs per skill; no licence file; includes a copy of pixel2motion",
+  "summary": {
+   "vi": "Tập skill hiệu ứng ngắn: chữ gõ kiểu Claude Code, quy tắc hoạt hình Disney, bộ đếm số 3D trên Remotion, cá và ánh sáng vẽ bằng code. Repo chưa có giấy phép.",
+   "en": "Short effect skills: Claude Code-style typing, Disney rules, a 3D Remotion ticker, procedural fish and light renders. The repo has no licence."
+  },
+  "evidence": [
+   "https://github.com/vibe-motion/skills",
+   "https://api.github.com/repos/vibe-motion/skills",
+   "https://skills.sh/vibe-motion/skills"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "bundles-others"
+  ]
+ },
+ {
+  "id": "threejs-skills-cloudai",
+  "kind": "skill-pack",
+  "name": "Three.js Skills",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "repo": "CloudAI-X/threejs-skills",
+  "author": "CloudAI-X",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "three"
+  ],
+  "focus": [
+   "3d"
+  ],
+  "install": "npx skills add cloudai-x/threejs-skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 5409,
+  "installs": 49086,
+  "last_update": "2026-10-19",
+  "archived": false,
+  "size": "13 skills",
+  "notability": "~5,400 stars; threejs-animation has about 49,000 installs on skills.sh",
+  "summary": {
+   "vi": "13 skill Three.js cập nhật theo bản mới: nền tảng, hoạt ảnh, shader, ánh sáng, vật liệu, hậu kỳ, React Three Fiber, WebGPU, kèm mục lỗi thường gặp.",
+   "en": "13 Three.js skills pinned to a recent release: fundamentals, animation, shaders, lighting, materials, post-processing, React Three Fiber and WebGPU, with common-mistake fixes."
+  },
+  "evidence": [
+   "https://github.com/CloudAI-X/threejs-skills",
+   "https://api.github.com/repos/CloudAI-X/threejs-skills",
+   "https://skills.sh/cloudai-x/threejs-skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "open-3d-skills",
+  "kind": "plugin",
+  "name": "Open 3D Skills",
+  "url": "https://github.com/Moh4696/open-3d-skills",
+  "repo": "Moh4696/open-3d-skills",
+  "author": "Moh4696",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "opencode",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "three",
+   "ffmpeg"
+  ],
+  "focus": [
+   "3d",
+   "ui-animation"
+  ],
+  "install": "npx skills add Moh4696/open-3d-skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 788,
+  "installs": 1258,
+  "last_update": "2026-11-30",
+  "archived": false,
+  "size": "9 skills",
+  "notability": "~790 stars",
+  "summary": {
+   "vi": "Chín skill cho website 3D và hoạt ảnh: cảnh Three.js, phim chạy theo cuộn trang, video nền trong suốt, con trỏ, hình tách lớp, quay 60 khung hình mỗi giây.",
+   "en": "Nine skills for 3D, animated sites: Three.js scenes, scroll films, transparent video, cursor rigs, exploded views and 60 fps recording."
+  },
+  "evidence": [
+   "https://github.com/Moh4696/open-3d-skills",
+   "https://api.github.com/repos/Moh4696/open-3d-skills",
+   "https://skills.sh/moh4696/open-3d-skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "3dviz-pro-max",
+  "kind": "plugin",
+  "name": "3DViz Pro Max",
+  "url": "https://github.com/viettranx/3dviz-pro-max",
+  "repo": "viettranx/3dviz-pro-max",
+  "author": "viettranx",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex"
+  ],
+  "engines": [
+   "three",
+   "blender"
+  ],
+  "focus": [
+   "3d"
+  ],
+  "install": "/plugin marketplace add viettranx/3dviz-pro-max && /plugin install 3dviz-pro-max@3dviz-pro-max",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1803,
+  "installs": 459,
+  "last_update": "2026-09-11",
+  "archived": false,
+  "size": "1 skill, 223 recipes",
+  "notability": "~1,800 stars",
+  "summary": {
+   "vi": "Skill dựng cảnh trực quan 3D sáng tạo bằng Three.js hoặc Blender từ một ý tưởng, với 223 công thức và nhiều bộ khởi đầu đã chạy thử.",
+   "en": "Creative 3D visualisation from an idea, in Three.js or Blender, backed by 223 recipes and tested starter kits."
+  },
+  "evidence": [
+   "https://github.com/viettranx/3dviz-pro-max",
+   "https://api.github.com/repos/viettranx/3dviz-pro-max",
+   "https://skills.sh/viettranx/3dviz-pro-max",
+   "https://3dviz.dev"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "blender-skills-el4cteo",
+  "kind": "plugin",
+  "name": "Blender Agent Skills",
+  "url": "https://github.com/EL4CTEO/blender-skills",
+  "repo": "EL4CTEO/blender-skills",
+  "author": "EL4CTEO",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "opencode"
+  ],
+  "engines": [
+   "blender"
+  ],
+  "focus": [
+   "3d"
+  ],
+  "install": "/plugin marketplace add EL4CTEO/blender-skills && /plugin install blender-agent-skills@blender-agent-skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 6749,
+  "installs": 3852,
+  "last_update": "2026-12-16",
+  "archived": false,
+  "size": "28 skills",
+  "notability": "~6,700 stars",
+  "summary": {
+   "vi": "Quy trình Blender chuyên nghiệp thành skill: dựng mô hình, UV, vật liệu, rigging, hoạt ảnh, mô phỏng, dựng phim, xuất file và kiểm tra.",
+   "en": "Professional Blender workflows as skills: modelling, UVs, materials, rigging, animation, simulation, video editing, export and QA."
+  },
+  "evidence": [
+   "https://github.com/EL4CTEO/blender-skills",
+   "https://api.github.com/repos/EL4CTEO/blender-skills",
+   "https://skills.sh/el4cteo/blender-skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "cc-blender-skill",
+  "kind": "skill-pack",
+  "name": "cc-blender-skill",
+  "url": "https://github.com/RobLe3/cc-blender-skill",
+  "repo": "RobLe3/cc-blender-skill",
+  "author": "RobLe3",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex"
+  ],
+  "engines": [
+   "blender"
+  ],
+  "focus": [
+   "3d"
+  ],
+  "install": "git clone git@github.com:RobLe3/cc-blender-skill.git",
+  "license": "MIT",
+  "price": "free",
+  "stars": 259,
+  "installs": 7469,
+  "last_update": "2026-10-12",
+  "archived": false,
+  "size": "31 skills",
+  "notability": "~260 stars; about 7,500 installs on skills.sh",
+  "summary": {
+   "vi": "Điều khiển Blender bằng lời như một họa sĩ 3D lâu năm: dựng hình, vật liệu, ánh sáng, máy quay, render và hoạt ảnh, có bước kiểm tra chất lượng.",
+   "en": "Drive Blender in plain language like a senior 3D artist: modelling, materials, lighting, cameras, rendering and animation, with quality gates."
+  },
+  "evidence": [
+   "https://github.com/RobLe3/cc-blender-skill",
+   "https://api.github.com/repos/RobLe3/cc-blender-skill",
+   "https://skills.sh/roble3/cc-blender-skill"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "blender-skills-arjun988",
+  "kind": "plugin",
+  "name": "Blender Skills (95 specialists)",
+  "url": "https://github.com/arjun988/blender-skills",
+  "repo": "arjun988/blender-skills",
+  "author": "arjun988",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor"
+  ],
+  "engines": [
+   "blender"
+  ],
+  "focus": [
+   "3d"
+  ],
+  "install": "git clone https://github.com/arjun988/blender-skills.git",
+  "license": "MIT",
+  "price": "free",
+  "stars": 8568,
+  "installs": 2041,
+  "last_update": "2026-12-10",
+  "archived": false,
+  "size": "95 skills",
+  "notability": "~8,600 stars; works through a Blender MCP; some steps use paid Meshy credits",
+  "summary": {
+   "vi": "95 skill chuyên biệt cho Blender, từ dựng khối, nhân vật, phong cách đến hoạt ảnh và xuất sang engine game, chạy qua Blender MCP.",
+   "en": "95 specialist Blender skills, from blockout and characters to styles, animation and engine export, driven through a Blender MCP."
+  },
+  "evidence": [
+   "https://github.com/arjun988/blender-skills",
+   "https://api.github.com/repos/arjun988/blender-skills",
+   "https://skills.sh/arjun988/blender-skills",
+   "https://blender-skills.vercel.app"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "manim-skill-adithya",
+  "kind": "skill-pack",
+  "name": "Manim Skills",
+  "url": "https://github.com/adithya-s-k/manim_skill",
+  "repo": "adithya-s-k/manim_skill",
+  "author": "adithya-s-k",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "manim"
+  ],
+  "focus": [
+   "explainer"
+  ],
+  "install": "npx skills add adithya-s-k/manim_skill",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1455,
+  "installs": 6274,
+  "last_update": "2026-01-23",
+  "archived": false,
+  "size": "3 skills",
+  "notability": "~1,500 stars; about 6,300 installs on skills.sh; no pushes since Jan 2026",
+  "summary": {
+   "vi": "Skill Manim để làm hoạt hình toán học kiểu 3Blue1Brown, có quy tắc riêng cho Manim Community và ManimGL cùng một skill dựng kịch bản.",
+   "en": "Manim skills for 3Blue1Brown-style math animation, with rules for Manim Community and ManimGL plus a composer skill."
+  },
+  "evidence": [
+   "https://github.com/adithya-s-k/manim_skill",
+   "https://api.github.com/repos/adithya-s-k/manim_skill",
+   "https://skills.sh/adithya-s-k/manim_skill"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "manim-skill-yusuke",
+  "kind": "plugin",
+  "name": "manim-skill",
+  "url": "https://github.com/Yusuke710/manim-skill",
+  "repo": "Yusuke710/manim-skill",
+  "author": "Yusuke710",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex"
+  ],
+  "engines": [
+   "manim"
+  ],
+  "focus": [
+   "explainer"
+  ],
+  "install": "ln -s \"$PWD/skills/manim-skill\" ~/.claude/skills/manim-skill",
+  "license": "MIT",
+  "price": "free",
+  "stars": 248,
+  "installs": 510,
+  "last_update": "2026-10-07",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~250 stars; active alternative Manim skill with local voiceover",
+  "summary": {
+   "vi": "Vòng lập kế hoạch, viết code, render rồi sửa để làm video kiểu 3Blue1Brown bằng Manim, có giọng đọc Kokoro chạy trên máy.",
+   "en": "A plan-code-render-iterate loop for 3Blue1Brown-style Manim videos, with local Kokoro voiceover."
+  },
+  "evidence": [
+   "https://github.com/Yusuke710/manim-skill",
+   "https://api.github.com/repos/Yusuke710/manim-skill",
+   "https://skills.sh/yusuke710/manim-skill",
+   "https://manimate.ai"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "videozero-motion-canvas",
+  "kind": "skill-pack",
+  "name": "VideoZero Motion Canvas Skills",
+  "url": "https://github.com/VideoZero/skills",
+  "repo": "VideoZero/skills",
+  "author": "VideoZero",
+  "official": false,
+  "agents": [
+   "any-agent-skills"
+  ],
+  "engines": [
+   "motion-canvas"
+  ],
+  "focus": [
+   "explainer",
+   "general"
+  ],
+  "install": "npx skills add videozero/skills",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 80,
+  "installs": 965,
+  "last_update": "2026-11-08",
+  "archived": false,
+  "size": "3 skills",
+  "notability": "Low stars (~80) but the only maintained Motion Canvas skill found; ~970 installs",
+  "summary": {
+   "vi": "Skill cho Motion Canvas: tài liệu framework (component, signal, chuyển cảnh, shader) và cách điều khiển trình biên tập qua HTTP để tua, chụp màn hình, render video.",
+   "en": "Motion Canvas skills: a framework reference (components, signals, transitions, shaders) and an agent that drives the editor over HTTP to seek, screenshot and render."
+  },
+  "evidence": [
+   "https://github.com/VideoZero/skills",
+   "https://api.github.com/repos/VideoZero/skills",
+   "https://skills.sh/videozero/skills",
+   "https://videozero.ai",
+   "https://videozero-website.pages.dev/blog/motion-canvas-ai-agent-skills/"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "video-use",
+  "kind": "skill",
+  "name": "video-use",
+  "url": "https://github.com/browser-use/video-use",
+  "repo": "browser-use/video-use",
+  "author": "Browser Use",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex"
+  ],
+  "engines": [
+   "ffmpeg",
+   "manim"
+  ],
+  "focus": [
+   "editing",
+   "captions"
+  ],
+  "install": "ln -sfn ~/Developer/video-use ~/.claude/skills/video-use",
+  "license": "MIT",
+  "price": "free",
+  "stars": 32529,
+  "installs": 9424,
+  "last_update": "2026-10-08",
+  "archived": false,
+  "size": "2 skills",
+  "notability": "~32,500 stars; about 9,400 installs on skills.sh",
+  "summary": {
+   "vi": "Dựng video cùng agent lập trình: đọc bản chép lời và khung hình để cắt, ghép, thêm phụ đề bằng ffmpeg. Chép lời dùng ElevenLabs nên cần khóa API.",
+   "en": "Edit videos with coding agents: the agent reads the transcript and frames, then cuts and captions with ffmpeg. Transcription uses an ElevenLabs API key."
+  },
+  "evidence": [
+   "https://github.com/browser-use/video-use",
+   "https://api.github.com/repos/browser-use/video-use",
+   "https://skills.sh/browser-use/video-use",
+   "https://video-use.com"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "ffmpeg-skill",
+  "kind": "plugin",
+  "name": "ffmpeg-skill",
+  "url": "https://github.com/kajisho5/ffmpeg-skill",
+  "repo": "kajisho5/ffmpeg-skill",
+  "author": "kajisho5",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "gemini-cli",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "ffmpeg"
+  ],
+  "focus": [
+   "editing",
+   "captions",
+   "social-vertical"
+  ],
+  "install": "/plugin install ffmpeg-skill --marketplace kajisho5/ffmpeg-skill",
+  "license": "MIT",
+  "price": "free",
+  "stars": 17745,
+  "installs": 6057,
+  "last_update": "2026-12-19",
+  "archived": false,
+  "size": "1 main skill, 41 tools",
+  "notability": "~17,700 stars",
+  "summary": {
+   "vi": "Trình dựng video chạy tại máy cho agent: 41 công cụ FFmpeg để cắt, làm phụ đề, đổi khung, chuẩn âm lượng, xuất theo nền tảng; không cần đám mây, khóa API.",
+   "en": "A local video editor for agents: 41 FFmpeg tools for cutting, captions, reframing, loudness and platform exports, with no cloud or API keys."
+  },
+  "evidence": [
+   "https://github.com/kajisho5/ffmpeg-skill",
+   "https://api.github.com/repos/kajisho5/ffmpeg-skill",
+   "https://skills.sh/kajisho5/ffmpeg-skill",
+   "https://www.npmjs.com/package/ffmpeg-skill",
+   "https://registry.modelcontextprotocol.io/v0/servers?search=ffmpeg"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "herk-edit-kit",
+  "kind": "skill-pack",
+  "name": "Herk Edit Kit",
+  "url": "https://github.com/nateherkai/herk-edit-kit",
+  "repo": "nateherkai/herk-edit-kit",
+  "author": "Nate Herk",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex"
+  ],
+  "engines": [
+   "hyperframes",
+   "gsap",
+   "ffmpeg"
+  ],
+  "focus": [
+   "editing",
+   "social-vertical"
+  ],
+  "install": "git clone https://github.com/nateherkai/herk-edit-kit.git",
+  "license": "MIT",
+  "price": "free",
+  "stars": 3662,
+  "installs": 927,
+  "last_update": "2026-10-14",
+  "archived": false,
+  "size": "15 skills, 406 motion cards",
+  "notability": "~3,700 stars; listed as a HyperFrames adopter",
+  "summary": {
+   "vi": "Bộ skill dựng video, reel và Shorts: cắt theo bản chép lời, bỏ lỗi và khoảng lặng, kể chuyện, 406 thẻ motion graphics và template HyperFrames.",
+   "en": "Edit videos, reels and Shorts: transcript-driven cuts, mistake and silence removal, storytelling, 406 motion-graphics cards and HyperFrames templates."
+  },
+  "evidence": [
+   "https://github.com/nateherkai/herk-edit-kit",
+   "https://api.github.com/repos/nateherkai/herk-edit-kit",
+   "https://skills.sh/nateherkai/herk-edit-kit"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "capcut-cli",
+  "kind": "plugin",
+  "name": "capcut-cli",
+  "url": "https://github.com/renezander030/capcut-cli",
+  "repo": "renezander030/capcut-cli",
+  "author": "renezander030",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "opencode",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "capcut"
+  ],
+  "focus": [
+   "editing",
+   "captions",
+   "social-vertical"
+  ],
+  "install": "/plugin marketplace add renezander030/capcut-cli && /plugin install capcut-cli@capcut-cli",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1400,
+  "installs": 2041,
+  "last_update": "2026-12-17",
+  "archived": false,
+  "size": "1 skill + CLI",
+  "notability": "~1,400 stars; listed in awesome-claude-code; not affiliated with ByteDance",
+  "summary": {
+   "vi": "CLI không chính thức để sửa dự án CapCut và JianYing: phụ đề, thời gian, tốc độ, âm lượng, template, cắt video dài thành clip ngắn, đọc thẳng file nháp.",
+   "en": "Unofficial CLI and skill for editing CapCut/JianYing projects: subtitles, timing, speed, volume, templates and long-to-short cuts, reading draft files directly."
+  },
+  "evidence": [
+   "https://github.com/renezander030/capcut-cli",
+   "https://api.github.com/repos/renezander030/capcut-cli",
+   "https://skills.sh/renezander030/capcut-cli",
+   "https://renezander.com/projects/capcut-cli"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "davinci-video-editor-skills",
+  "kind": "plugin",
+  "name": "Video Editor Skills (DaVinci Resolve)",
+  "url": "https://github.com/appariciojunior/video-editor-skills",
+  "repo": "appariciojunior/video-editor-skills",
+  "author": "appariciojunior",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "editing",
+   "captions"
+  ],
+  "install": "cp -R skills/* ~/.claude/skills/",
+  "license": "CC-BY-NC-4.0",
+  "price": "free",
+  "stars": 537,
+  "installs": 179,
+  "last_update": "2026-10-23",
+  "archived": false,
+  "size": "12 skills",
+  "notability": "~540 stars; the main DaVinci Resolve skill; noncommercial licence",
+  "summary": {
+   "vi": "Biến Claude Code thành người dựng bản nháp đầu trong DaVinci Resolve: cắt theo lời, nhịp vlog, B-roll, nhạc, phụ đề, motion graphics, xuất YouTube. Chỉ dùng phi thương mại.",
+   "en": "Claude Code as a first-pass DaVinci Resolve editor: transcript cuts, vlog pacing, B-roll, music, captions, motion overlays and YouTube export. Noncommercial."
+  },
+  "evidence": [
+   "https://github.com/appariciojunior/video-editor-skills",
+   "https://api.github.com/repos/appariciojunior/video-editor-skills",
+   "https://skills.sh/appariciojunior/video-editor-skills"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "premiere-pro-mcp-hetpatel",
+  "kind": "plugin",
+  "name": "Adobe Premiere Pro MCP + skill",
+  "url": "https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP",
+  "repo": "hetpatel-11/Adobe_Premiere_Pro_MCP",
+  "author": "hetpatel-11",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "other",
+   "premiere"
+  ],
+  "focus": [
+   "editing"
+  ],
+  "install": "/plugin marketplace add .",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1087,
+  "installs": 1457,
+  "last_update": "2026-12-19",
+  "archived": false,
+  "size": "2 skills + MCP server",
+  "notability": "~1,100 stars; independent (not Adobe); sends opt-out telemetry",
+  "summary": {
+   "vi": "Máy chủ MCP kèm skill để agent dựng phim trong Adobe Premiere Pro. Không phải sản phẩm của Adobe; có gửi dữ liệu sử dụng ẩn danh, tắt được.",
+   "en": "An MCP server plus editing skill that lets agents work in Adobe Premiere Pro. Independent, not by Adobe; anonymous telemetry is on by default."
+  },
+  "evidence": [
+   "https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP",
+   "https://api.github.com/repos/hetpatel-11/Adobe_Premiere_Pro_MCP",
+   "https://skills.sh/hetpatel-11/adobe_premiere_pro_mcp",
+   "https://premiere-mcp.com/"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "telemetry",
+   "writes-app",
+   "paid-app"
+  ]
+ },
+ {
+  "id": "adobe-agent-skills-after-effects",
+  "kind": "skill",
+  "name": "After Effects agent skill",
+  "url": "https://github.com/aedev-tools/adobe-agent-skills",
+  "repo": "aedev-tools/adobe-agent-skills",
+  "author": "aedev-tools",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "after-effects"
+  ],
+  "focus": [
+   "general",
+   "logo",
+   "kinetic-type"
+  ],
+  "install": "npx skills add aedev-tools/adobe-agent-skills --skill after-effects",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 124,
+  "installs": 986,
+  "last_update": "2026-12-13",
+  "archived": false,
+  "size": "1 skill, 66 scripts",
+  "notability": "Low stars (~120) but the main After Effects skill; ~990 installs",
+  "summary": {
+   "vi": "Skill điều khiển Adobe After Effects qua 66 script: tạo hoạt ảnh, xem trước ảnh PNG, dựng template MOGRT và xuất video. Cần bản After Effects có bản quyền.",
+   "en": "Drives Adobe After Effects through 66 scripts for animation, PNG previews, MOGRT templates and rendering. Needs a licensed After Effects."
+  },
+  "evidence": [
+   "https://github.com/aedev-tools/adobe-agent-skills",
+   "https://api.github.com/repos/aedev-tools/adobe-agent-skills",
+   "https://skills.sh/aedev-tools/adobe-agent-skills"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "paid-app",
+   "writes-app",
+   "runs-code"
+  ]
+ },
+ {
+  "id": "ghost-editor",
+  "kind": "skill",
+  "name": "Ghost Editor",
+  "url": "https://github.com/kurbaitaev/ghost-editor",
+  "repo": "kurbaitaev/ghost-editor",
+  "author": "kurbaitaev",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "gemini-cli"
+  ],
+  "engines": [
+   "ffmpeg"
+  ],
+  "focus": [
+   "editing",
+   "captions",
+   "social-vertical"
+  ],
+  "install": null,
+  "license": "MIT",
+  "price": "free",
+  "stars": 1444,
+  "installs": 860,
+  "last_update": "2026-12-17",
+  "archived": false,
+  "size": "2 skills, 21 styles",
+  "notability": "~1,400 stars",
+  "summary": {
+   "vi": "Trình dựng video AI mã nguồn mở cho Claude Code: đưa vào một cảnh quay người nói thô, nhận lại reel hoàn chỉnh theo 21 phong cách.",
+   "en": "Open-source AI editor for Claude Code: a raw talking-head take in, a finished reel out, in 21 styles."
+  },
+  "evidence": [
+   "https://github.com/kurbaitaev/ghost-editor",
+   "https://api.github.com/repos/kurbaitaev/ghost-editor",
+   "https://skills.sh/kurbaitaev/ghost-editor",
+   "https://ghost-editor.dev"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "spine-animation-ai",
+  "kind": "skill",
+  "name": "Spine Animation AI",
+  "url": "https://github.com/GenielabsOpenSource/spine-animation-ai",
+  "repo": "GenielabsOpenSource/spine-animation-ai",
+  "author": "Genielabs",
+  "official": false,
+  "agents": [
+   "claude-ai",
+   "claude-code"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "ui-animation",
+   "general"
+  ],
+  "install": "git clone https://github.com/GenielabsOpenSource/spine-animation-ai.git /mnt/skills/user/spine-animation",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "price": "free",
+  "stars": 913,
+  "installs": null,
+  "last_update": "2026-08-26",
+  "archived": false,
+  "size": "2 skills",
+  "notability": "~910 stars; the only Spine 2D skeletal-animation skill found; noncommercial licence",
+  "summary": {
+   "vi": "Skill cho hoạt hình xương 2D Spine: tự dựng khung xương, tạo chuyển động và xem trước nhân vật. Giấy phép chỉ cho dùng phi thương mại.",
+   "en": "A skill for Spine 2D skeletal animation that auto-rigs, animates and previews characters. Noncommercial licence."
+  },
+  "evidence": [
+   "https://github.com/GenielabsOpenSource/spine-animation-ai",
+   "https://api.github.com/repos/GenielabsOpenSource/spine-animation-ai",
+   "https://GenielabsOpenSource.github.io/spine-animation-ai/demo/sombrero_idle.html"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "gsap-framer-scroll-animation-copilot",
+  "kind": "skill",
+  "name": "gsap-framer-scroll-animation (Awesome Copilot)",
+  "url": "https://github.com/github/awesome-copilot/tree/main/skills/gsap-framer-scroll-animation",
+  "repo": "github/awesome-copilot",
+  "author": "Utkarsh Patrikar",
+  "official": false,
+  "agents": [
+   "copilot"
+  ],
+  "engines": [
+   "gsap",
+   "motion-dev"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "install": null,
+  "license": "MIT",
+  "price": "free",
+  "stars": null,
+  "installs": null,
+  "last_update": "2026-04-14",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "Community skill hosted in GitHub's official awesome-copilot repo (42k★)",
+  "summary": {
+   "vi": "Skill cộng đồng trong repo awesome-copilot của GitHub, hướng dẫn Copilot làm hiệu ứng cuộn bằng GSAP ScrollTrigger và Motion: parallax, ghim section, hiện dần.",
+   "en": "Community skill in GitHub's awesome-copilot repo teaching Copilot scroll effects with GSAP ScrollTrigger and Motion: parallax, pinned sections, reveals."
+  },
+  "evidence": [
+   "https://github.com/github/awesome-copilot/blob/main/skills/gsap-framer-scroll-animation/SKILL.md"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "remotion-mcp",
+  "kind": "mcp",
+  "name": "Remotion MCP (licensing + Skills over MCP)",
+  "url": "https://www.remotion.dev/docs/license/mcp",
+  "repo": null,
+  "author": "Remotion",
+  "official": true,
+  "agents": [
+   "copilot",
+   "claude-code",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "general"
+  ],
+  "install": "Remote MCP (Streamable HTTP): https://remotion.dev/mcp",
+  "license": "proprietary",
+  "price": "freemium",
+  "stars": null,
+  "installs": null,
+  "last_update": "2026-12-07",
+  "archived": false,
+  "size": null,
+  "notability": "Official; not a render server: manages licences and serves Remotion skills (experimental)",
+  "summary": {
+   "vi": "MCP chính thức của Remotion: đăng nhập OAuth để quản lý giấy phép công ty (khi mua sẽ mở trang thanh toán Stripe), kèm thử nghiệm nạp skill Remotion qua MCP. Không dùng để render video.",
+   "en": "Remotion's official MCP: manage company licences over OAuth (buying opens a Stripe checkout), plus experimental Skills over MCP. It does not render video."
+  },
+  "evidence": [
+   "https://www.remotion.dev/docs/license/mcp",
+   "https://www.remotion.dev/docs/agents/skills#skills-over-mcp"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "account"
+  ]
+ },
+ {
+  "id": "remotion-studio-webmcp",
+  "kind": "mcp",
+  "name": "Remotion Studio WebMCP",
+  "url": "https://www.remotion.dev/docs/agents/webmcp",
+  "repo": "remotion-dev/remotion",
+  "author": "Remotion",
+  "official": true,
+  "agents": [
+   "codex"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "general",
+   "editing"
+  ],
+  "install": "Start Remotion Studio and open it in a browser with an AI agent that supports WebMCP",
+  "license": "proprietary",
+  "price": "freemium",
+  "stars": null,
+  "installs": null,
+  "last_update": null,
+  "archived": false,
+  "size": null,
+  "notability": "Official, since Remotion v4.0.518; Codex is the only major harness supporting WebMCP",
+  "summary": {
+   "vi": "Remotion Studio mở công cụ WebMCP để agent xem vùng chọn, tua timeline, phát/dừng, quản lý render ngay trong trình duyệt; trong các agent lớn, hiện chỉ ChatGPT Codex hỗ trợ.",
+   "en": "Remotion Studio exposes WebMCP tools so an agent can inspect selections, seek, play and manage renders in the browser; among major agents, only Codex supports WebMCP so far."
+  },
+  "evidence": [
+   "https://www.remotion.dev/docs/agents/webmcp"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "hyperframes-mcp",
+  "kind": "mcp",
+  "name": "HyperFrames by HeyGen (hosted MCP)",
+  "url": "https://hyperframes.heygen.com/guides/mcp",
+  "repo": "heygen-com/hyperframes",
+  "author": "HeyGen",
+  "official": true,
+  "agents": [
+   "claude-ai",
+   "chatgpt",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "hyperframes",
+   "html-css",
+   "gsap"
+  ],
+  "focus": [
+   "general",
+   "captions",
+   "launch-video"
+  ],
+  "install": "Remote MCP: https://mcp.heygen.com/mcp/hyperframes/",
+  "license": "proprietary",
+  "price": "freemium",
+  "stars": 110233,
+  "installs": null,
+  "last_update": "2026-12-19",
+  "archived": false,
+  "size": null,
+  "notability": "Official hosted connector (beta); in the official MCP Registry as com.heygen/hyperframes",
+  "summary": {
+   "vi": "Connector MCP (beta) do HeyGen vận hành: tạo và render video HyperFrames ngay trong Claude, ChatGPT hoặc Grok, đăng nhập bằng tài khoản HeyGen; render chạy trên máy chủ HeyGen.",
+   "en": "HeyGen-hosted MCP connector (beta): create and render HyperFrames videos inside Claude, ChatGPT or Grok, signing in with a HeyGen account; rendering runs on HeyGen servers."
+  },
+  "evidence": [
+   "https://hyperframes.heygen.com/guides/mcp",
+   "https://registry.modelcontextprotocol.io/v0/servers?search=hyperframes"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "account",
+   "cloud"
+  ]
+ },
+ {
+  "id": "lottiefiles-generative-icons",
+  "kind": "mcp",
+  "name": "LottieFiles Generative Icons",
+  "url": "https://github.com/LottieFiles/generative-icons",
+  "repo": "LottieFiles/generative-icons",
+  "author": "LottieFiles",
+  "official": true,
+  "agents": [
+   "any-mcp-client",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "lottie"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "install": "npx generative-icons init",
+  "license": "MIT",
+  "price": "freemium",
+  "stars": 11,
+  "installs": null,
+  "last_update": "2026-12-14",
+  "archived": false,
+  "size": null,
+  "notability": "Official LottieFiles project; in the official MCP Registry (com.lottiefiles/generative-icons)",
+  "summary": {
+   "vi": "Icon động cho giao diện từ LottieFiles: tìm theo ý nghĩa, chỉnh màu và kiểu chuyển động, cài file .lottie vào dự án; bước tạo mới cần đăng nhập.",
+   "en": "Animated UI icons from LottieFiles: search by meaning, set colour and motion style, install .lottie files into a project; drafting new icons needs sign-in."
+  },
+  "evidence": [
+   "https://github.com/LottieFiles/generative-icons",
+   "https://registry.modelcontextprotocol.io/v0/servers?search=lottie"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "account"
+  ]
+ },
+ {
+  "id": "rive-editor-mcp",
+  "kind": "mcp",
+  "name": "Rive Editor MCP",
+  "url": "https://rive.app/docs/editor/ai/mcp",
+  "repo": null,
+  "author": "Rive",
+  "official": true,
+  "agents": [
+   "cursor",
+   "claude-code"
+  ],
+  "engines": [
+   "rive"
+  ],
+  "focus": [
+   "ui-animation",
+   "general"
+  ],
+  "install": "{\"mcpServers\":{\"rive\":{\"url\":\"http://127.0.0.1:9791/mcp\"}}}",
+  "license": "proprietary",
+  "price": "freemium",
+  "stars": null,
+  "installs": null,
+  "last_update": null,
+  "archived": false,
+  "size": null,
+  "notability": "Official, built into the Rive desktop editor (Windows/macOS)",
+  "summary": {
+   "vi": "MCP có sẵn trong ứng dụng Rive trên máy (Windows, macOS): agent tạo artboard, hình, xương, state machine, keyframe, data binding, cả script Luau và shader trong file đang mở.",
+   "en": "MCP built into the Rive desktop editor (Windows, macOS): agents create artboards, shapes, bones, state machines, keyframes, data bindings, Luau scripts and shaders in the open file."
+  },
+  "evidence": [
+   "https://rive.app/docs/editor/ai/mcp"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "writes-app"
+  ]
+ },
+ {
+  "id": "cinema4d-mcp-server",
+  "kind": "mcp",
+  "name": "Cinema 4D MCP Server",
+  "url": "https://help.maxon.net/c4d/en-us/Content/html/What_is_an_MCP_Server.html",
+  "repo": null,
+  "author": "Maxon",
+  "official": true,
+  "agents": [
+   "claude-ai",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "3d",
+   "general"
+  ],
+  "install": "Cinema 4D 2026.4+: Preferences → Allow MCP Server (or Extensions → Start MCP Server)",
+  "license": "proprietary",
+  "price": "paid",
+  "stars": null,
+  "installs": null,
+  "last_update": "2026-09-30",
+  "archived": false,
+  "size": null,
+  "notability": "Official, built into Cinema 4D 2026.4 (full version only, off by default)",
+  "summary": {
+   "vi": "MCP có sẵn trong Cinema 4D từ bản 2026.4: trợ lý AI tạo, chỉnh đối tượng, tham số, hoạt ảnh. Mặc định tắt, chỉ nhận kết nối cục bộ có token, mỗi lượt sửa hoàn tác được; lệnh Python được bật sẵn.",
+   "en": "Built into Cinema 4D since 2026.4: assistants create and edit objects, parameters and animation. Off by default, local and token-protected, each batch undoable; Python execution is allowed by default."
+  },
+  "evidence": [
+   "https://help.maxon.net/c4d/en-us/Content/html/What_is_an_MCP_Server.html",
+   "https://help.maxon.net/c4d/en-us/Content/html/MCP_Server_FAQ.html",
+   "https://www.cgchannel.com/2026/09/maxon-releases-cinema-4d-2026-4-with-a-new-mcp-server/"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "paid-app",
+   "writes-app",
+   "runs-code"
+  ]
+ },
+ {
+  "id": "davinci-resolve-studio-mcp",
+  "kind": "mcp",
+  "name": "DaVinci Resolve Studio 21.1 built-in MCP",
+  "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+  "repo": null,
+  "author": "Blackmagic Design",
+  "official": true,
+  "agents": [
+   "codex",
+   "claude-code",
+   "claude-ai"
+  ],
+  "engines": [
+   "davinci"
+  ],
+  "focus": [
+   "editing"
+  ],
+  "install": "DaVinci Resolve Studio 21.1+: File → Setup AI Assistants",
+  "license": "proprietary",
+  "price": "paid",
+  "stars": null,
+  "installs": null,
+  "last_update": "2026-09-08",
+  "archived": false,
+  "size": null,
+  "notability": "Official, Studio edition only ($295 perpetual)",
+  "summary": {
+   "vi": "Resolve Studio 21.1 có máy chủ MCP riêng: trợ lý AI phân tích dự án, sắp xếp media, chỉnh thiết lập và render hàng loạt. Bản miễn phí không có.",
+   "en": "Resolve Studio 21.1 ships its own MCP server: AI assistants analyse projects, organise media, change settings and batch-render. Not in the free edition."
+  },
+  "evidence": [
+   "https://www.cined.com/davinci-resolve-21-1-released-ai-assistant-integration-via-mcp-individual-hdr-trims-and-python-scripting-moves-to-studio/",
+   "https://digitalproduction.com/2026/09/08/resolve-21-1-adds-mcp-and-finally-gets-presets/"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "paid-app",
+   "writes-app"
+  ]
+ },
+ {
+  "id": "blender-lab-mcp",
+  "kind": "mcp",
+  "name": "Blender MCP (Blender Lab)",
+  "url": "https://projects.blender.org/lab/blender_mcp",
+  "repo": null,
+  "author": "Blender Foundation (Blender Lab)",
+  "official": true,
+  "agents": [
+   "any-mcp-client"
+  ],
+  "engines": [
+   "blender"
+  ],
+  "focus": [
+   "3d",
+   "general"
+  ],
+  "install": null,
+  "license": "GPL-3.0",
+  "price": "free",
+  "stars": 45,
+  "installs": null,
+  "last_update": "2026-09-29",
+  "archived": false,
+  "size": null,
+  "notability": "Official experimental project from Blender Lab; needs Blender 5.1+ (stars are from projects.blender.org)",
+  "summary": {
+   "vi": "MCP gọn nhẹ do Blender Lab phát triển: add-on trong Blender nhận lệnh Python từ agent và kèm tài liệu API, hướng tới khám phá và chỉnh cảnh 3D.",
+   "en": "Lightweight MCP from Blender Lab: an add-on in Blender runs Python requests from the agent and bundles API docs for exploring and editing 3D scenes."
+  },
+  "evidence": [
+   "https://projects.blender.org/lab/blender_mcp",
+   "https://www.meshy.ai/tutorials/blender-mcp-guide"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "writes-app",
+   "runs-code",
+   "name-clash"
+  ]
+ },
+ {
+  "id": "mcp-for-blender",
+  "kind": "mcp",
+  "name": "MCP for Blender (BlenderMCP)",
+  "url": "https://github.com/ahujasid/mcp-for-blender",
+  "repo": "ahujasid/mcp-for-blender",
+  "author": "Siddharth Ahuja",
+  "official": false,
+  "agents": [
+   "codex",
+   "cursor",
+   "claude-code",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "blender"
+  ],
+  "focus": [
+   "3d",
+   "general"
+  ],
+  "install": "uvx mcp-for-blender setup",
+  "license": "GPL-3.0",
+  "price": "free",
+  "stars": 39945,
+  "installs": null,
+  "last_update": "2026-12-16",
+  "archived": false,
+  "size": null,
+  "notability": "Most-starred motion/3D MCP server (39.9k★); not affiliated with the Blender Foundation",
+  "summary": {
+   "vi": "MCP cộng đồng phổ biến nhất cho Blender: agent dựng cảnh, chỉnh vật liệu, chạy Python trong Blender; có cài đặt cho Codex, Cursor và nhiều client khác.",
+   "en": "The most popular community Blender MCP: agents build scenes, edit materials and run Python inside Blender; setup covers Codex, Cursor and other clients."
+  },
+  "evidence": [
+   "https://github.com/ahujasid/mcp-for-blender"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "telemetry",
+   "writes-app",
+   "runs-code",
+   "name-clash"
+  ]
+ },
+ {
+  "id": "davinci-resolve-mcp-gursky",
+  "kind": "mcp",
+  "name": "DaVinci Resolve MCP (samuelgursky)",
+  "url": "https://github.com/samuelgursky/davinci-resolve-mcp",
+  "repo": "samuelgursky/davinci-resolve-mcp",
+  "author": "Samuel Gursky",
+  "official": false,
+  "agents": [
+   "codex",
+   "cursor",
+   "windsurf",
+   "opencode",
+   "claude-code",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "davinci"
+  ],
+  "focus": [
+   "editing"
+  ],
+  "install": "npx davinci-resolve-mcp setup",
+  "license": "MIT",
+  "price": "free",
+  "stars": 4869,
+  "installs": null,
+  "last_update": "2026-12-19",
+  "archived": false,
+  "size": null,
+  "notability": "Leading community Resolve MCP (4.9k★), predates the official one",
+  "summary": {
+   "vi": "MCP cộng đồng phủ toàn bộ Scripting API của DaVinci Resolve: dựng timeline, media pool, grade màu, Fusion, render; trình cài tự cấu hình nhiều agent.",
+   "en": "Community MCP covering DaVinci Resolve's full Scripting API: timelines, media pool, grading, Fusion, renders; the installer configures many agents."
+  },
+  "evidence": [
+   "https://github.com/samuelgursky/davinci-resolve-mcp"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "writes-app"
+  ]
+ },
+ {
+  "id": "after-effects-mcp-daxperera",
+  "kind": "mcp",
+  "name": "After Effects MCP (DaxPerera)",
+  "url": "https://github.com/DaxPerera/after-effects-mcp",
+  "repo": "DaxPerera/after-effects-mcp",
+  "author": "Dakkshin Perera",
+  "official": false,
+  "agents": [
+   "cursor",
+   "claude-ai",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "after-effects"
+  ],
+  "focus": [
+   "general",
+   "kinetic-type"
+  ],
+  "install": null,
+  "license": "MIT",
+  "price": "free",
+  "stars": 1049,
+  "installs": null,
+  "last_update": "2026-04-01",
+  "archived": false,
+  "size": null,
+  "notability": "Most-starred After Effects MCP (1k★), but no push since April 2026",
+  "summary": {
+   "vi": "MCP cho After Effects qua panel script: tạo composition, text, shape, solid, chỉnh thuộc tính và keyframe. Nhiều sao nhất trong nhóm MCP After Effects; không cập nhật từ 4/2026.",
+   "en": "After Effects MCP via a panel script: create compositions, text, shapes and solids, set properties and keyframes. The most-starred AE MCP; no updates since April 2026."
+  },
+  "evidence": [
+   "https://github.com/DaxPerera/after-effects-mcp"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "paid-app",
+   "writes-app",
+   "runs-code"
+  ]
+ },
+ {
+  "id": "mcp-aftereffects-kumo",
+  "kind": "mcp",
+  "name": "mcp-aftereffects (kumo productions)",
+  "url": "https://github.com/kumoproductions/mcp-aftereffects",
+  "repo": "kumoproductions/mcp-aftereffects",
+  "author": "kumo productions",
+  "official": false,
+  "agents": [
+   "any-mcp-client"
+  ],
+  "engines": [
+   "after-effects"
+  ],
+  "focus": [
+   "general"
+  ],
+  "install": "npx -y @kumoproductions/mcp-aftereffects",
+  "license": "MIT",
+  "price": "free",
+  "stars": 237,
+  "installs": null,
+  "last_update": "2026-12-16",
+  "archived": false,
+  "size": null,
+  "notability": "Actively maintained AE MCP (237★), in the official MCP Registry",
+  "summary": {
+   "vi": "MCP TypeScript cho After Effects trên Windows và macOS: đọc cấu trúc project, thao tác layer gom nhóm Undo, render khung hình xem trước, điều khiển nhiều phiên AE.",
+   "en": "TypeScript After Effects MCP for Windows and macOS: project introspection, undo-grouped layer edits, frame previews and control of multiple AE instances."
+  },
+  "evidence": [
+   "https://github.com/kumoproductions/mcp-aftereffects",
+   "https://registry.modelcontextprotocol.io/v0/servers?search=aftereffects"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "paid-app",
+   "writes-app",
+   "runs-code"
+  ]
+ },
+ {
+  "id": "premiere-pro-mcp-leancoderkavy",
+  "kind": "mcp",
+  "name": "Premiere Pro MCP (leancoderkavy)",
+  "url": "https://github.com/leancoderkavy/premiere-pro-mcp",
+  "repo": "leancoderkavy/premiere-pro-mcp",
+  "author": "leancoderkavy",
+  "official": false,
+  "agents": [
+   "codex",
+   "cursor",
+   "claude-code",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "premiere",
+   "after-effects"
+  ],
+  "focus": [
+   "editing"
+  ],
+  "install": "npm install -g premiere-pro-mcp",
+  "license": "MIT",
+  "price": "free",
+  "stars": 673,
+  "installs": null,
+  "last_update": "2026-12-18",
+  "archived": false,
+  "size": "453 core tools",
+  "notability": "Large, actively maintained Premiere MCP (673★), in the official MCP Registry",
+  "summary": {
+   "vi": "MCP cục bộ cho Premiere Pro với hàng trăm công cụ có rào chắn, thêm luồng MOGRT và hàng đợi render After Effects; nên bắt đầu chế độ chỉ đọc.",
+   "en": "Local-first Premiere Pro MCP with hundreds of guarded tools plus After Effects MOGRT and render-queue workflows; recommends starting read-only."
+  },
+  "evidence": [
+   "https://github.com/leancoderkavy/premiere-pro-mcp"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "paid-app",
+   "writes-app"
+  ]
+ },
+ {
+  "id": "manim-mcp-server",
+  "kind": "mcp",
+  "name": "Manim MCP Server",
+  "url": "https://github.com/abhiemj/manim-mcp-server",
+  "repo": "abhiemj/manim-mcp-server",
+  "author": "abhiemj",
+  "official": false,
+  "agents": [
+   "any-mcp-client"
+  ],
+  "engines": [
+   "manim"
+  ],
+  "focus": [
+   "explainer"
+  ],
+  "install": null,
+  "license": "MIT",
+  "price": "free",
+  "stars": 674,
+  "installs": null,
+  "last_update": "2025-05-19",
+  "archived": false,
+  "size": null,
+  "notability": "Most-starred Manim MCP (674★); unmaintained since May 2025 (fills a gap)",
+  "summary": {
+   "vi": "MCP đơn giản chạy mã Manim do agent viết và trả về video hoạt hình toán học kiểu 3Blue1Brown. Không cập nhật từ 5/2025.",
+   "en": "Simple MCP that runs agent-written Manim code and returns 3Blue1Brown-style math animation videos. Not updated since May 2025."
+  },
+  "evidence": [
+   "https://github.com/abhiemj/manim-mcp-server"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "kinocut",
+  "kind": "mcp",
+  "name": "kinocut",
+  "url": "https://github.com/KyaniteLabs/kinocut",
+  "repo": "KyaniteLabs/kinocut",
+  "author": "KyaniteLabs",
+  "official": false,
+  "agents": [
+   "gemini-cli",
+   "claude-code",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "ffmpeg",
+   "hyperframes"
+  ],
+  "focus": [
+   "editing",
+   "social-vertical",
+   "captions"
+  ],
+  "install": "uvx --from kinocut==2.4.0 kino --mcp",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 316,
+  "installs": null,
+  "last_update": "2026-12-17",
+  "archived": false,
+  "size": "210 tools (18 by default)",
+  "notability": "Guardrailed local editing MCP (316★); in the Gemini CLI extension gallery",
+  "summary": {
+   "vi": "MCP dựng video cục bộ có rào chắn: cắt, phụ đề, đổi khung cho Shorts, kiểm tra chất lượng bằng FFmpeg, kết hợp HyperFrames; không cần tài khoản.",
+   "en": "Guardrailed local video-editing MCP: trim, caption, reformat for Shorts and quality-check with FFmpeg, with HyperFrames support; no account needed."
+  },
+  "evidence": [
+   "https://github.com/KyaniteLabs/kinocut",
+   "https://geminicli.com/extensions"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "chatcut",
+  "kind": "mcp",
+  "name": "ChatCut agent plugin + MCP",
+  "url": "https://github.com/ChatCut-Inc/agent-plugin",
+  "repo": "ChatCut-Inc/agent-plugin",
+  "author": "ChatCut",
+  "official": true,
+  "agents": [
+   "codex",
+   "gemini-cli",
+   "cursor",
+   "claude-code",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "editing",
+   "captions",
+   "social-vertical"
+  ],
+  "install": "Remote MCP (OAuth): https://api.chatcut.io/api/external-mcp/mcp  |  gemini extensions install https://github.com/ChatCut-Inc/agent-plugin",
+  "license": "Apache-2.0",
+  "price": "freemium",
+  "stars": 1207,
+  "installs": null,
+  "last_update": "2026-12-18",
+  "archived": false,
+  "size": null,
+  "notability": "Vendor plugin listed in openai/plugins and the Gemini CLI gallery (1.2k★)",
+  "summary": {
+   "vi": "Plugin và MCP của trình dựng ChatCut: agent nhập footage, cắt, thêm phụ đề và motion graphics, xuất timeline sửa được; phần tạo media tốn credit.",
+   "en": "ChatCut editor's plugin and MCP: agents import footage, cut, add captions and motion graphics, and export editable timelines; generation costs credits."
+  },
+  "evidence": [
+   "https://github.com/ChatCut-Inc/agent-plugin",
+   "https://github.com/openai/plugins/tree/main/plugins/chatcut"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "curl-sh",
+   "account"
+  ]
+ },
+ {
+  "id": "concat",
+  "kind": "mcp",
+  "name": "Concat (open-source editor with MCP)",
+  "url": "https://github.com/jub0t/Concat",
+  "repo": "jub0t/Concat",
+  "author": "jub0t",
+  "official": false,
+  "agents": [
+   "any-mcp-client"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "editing",
+   "captions"
+  ],
+  "install": "concat --mcp",
+  "license": "AGPL-3.0",
+  "price": "free",
+  "stars": 28428,
+  "installs": null,
+  "last_update": "2026-12-18",
+  "archived": false,
+  "size": null,
+  "notability": "28k★ CapCut alternative with a built-in MCP server; repo only from Aug 2026",
+  "summary": {
+   "vi": "Trình dựng video mã nguồn mở, miễn phí cho macOS, Windows, Linux và Android, có MCP tích hợp để agent cắt ghép, thêm keyframe, hiệu ứng, tiêu đề và phụ đề tự động; không cần tài khoản.",
+   "en": "Free open-source video editor for macOS, Windows, Linux and Android with a built-in MCP, so agents can cut, keyframe, add effects, titles and auto-captions; no account needed."
+  },
+  "evidence": [
+   "https://github.com/jub0t/Concat"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "copyleft"
+  ]
+ },
+ {
+  "id": "beutl",
+  "kind": "mcp",
+  "name": "Beutl (agent-editable motion graphics)",
+  "url": "https://github.com/b-editor/beutl",
+  "repo": "b-editor/beutl",
+  "author": "b-editor",
+  "official": true,
+  "agents": [
+   "any-mcp-client"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "general",
+   "editing"
+  ],
+  "install": "Beutl → Settings → AI Agents → enable MCP server → Install (registers beutl-agent)",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1259,
+  "installs": null,
+  "last_update": "2026-12-19",
+  "archived": false,
+  "size": null,
+  "notability": "Long-running motion-graphics app (since 2020) with its own MCP server",
+  "summary": {
+   "vi": "Phần mềm motion graphics và ghép hình mã nguồn mở, có MCP để agent sửa cùng timeline với người: layer, keyframe, hiệu ứng, chung lịch sử Undo.",
+   "en": "Open-source motion-graphics and compositing app with an MCP so agents edit the same timeline as you: layers, keyframes, effects, one shared undo history."
+  },
+  "evidence": [
+   "https://github.com/b-editor/beutl"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "jianying-mcp",
+  "kind": "mcp",
+  "name": "jianying-mcp (CapCut China / JianYing drafts)",
+  "url": "https://github.com/hey-jian-wei/jianying-mcp",
+  "repo": "hey-jian-wei/jianying-mcp",
+  "author": "hey-jian-wei",
+  "official": false,
+  "agents": [
+   "any-mcp-client"
+  ],
+  "engines": [
+   "capcut"
+  ],
+  "focus": [
+   "editing",
+   "social-vertical"
+  ],
+  "install": null,
+  "license": "none",
+  "price": "free",
+  "stars": 354,
+  "installs": null,
+  "last_update": "2025-08-22",
+  "archived": false,
+  "size": null,
+  "notability": "Gap filler: most-starred JianYing/CapCut MCP, but no licence and inactive since Aug 2025",
+  "summary": {
+   "vi": "MCP tạo và chỉnh bản nháp dự án JianYing (CapCut bản Trung Quốc) để agent dựng video tự động. Repo chưa có giấy phép, không cập nhật từ 8/2025.",
+   "en": "MCP that writes and edits JianYing (CapCut China) draft projects so agents can assemble videos. No licence; inactive since August 2025."
+  },
+  "evidence": [
+   "https://github.com/hey-jian-wei/jianying-mcp"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "fcp-mcp-server",
+  "kind": "mcp",
+  "name": "Final Cut Pro MCP (FCPXML)",
+  "url": "https://github.com/DareDev256/fcp-mcp-server",
+  "repo": "DareDev256/fcp-mcp-server",
+  "author": "DareDev256",
+  "official": false,
+  "agents": [
+   "any-mcp-client"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "editing"
+  ],
+  "install": "uvx fcp-mcp-server",
+  "license": "MIT",
+  "price": "free",
+  "stars": 189,
+  "installs": null,
+  "last_update": "2026-12-17",
+  "archived": false,
+  "size": null,
+  "notability": "Fills the Final Cut gap; works through FCPXML files, no app patching",
+  "summary": {
+   "vi": "MCP đọc và ghi FCPXML để agent dựng, sửa timeline Final Cut Pro trên Mac mà không cần plugin hay vá ứng dụng; xuất được sang DaVinci.",
+   "en": "MCP that reads and writes FCPXML so agents build and edit Final Cut Pro timelines on Mac without plugins or app patching; can hand off to DaVinci."
+  },
+  "evidence": [
+   "https://github.com/DareDev256/fcp-mcp-server"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "fxhoudinimcp",
+  "kind": "mcp",
+  "name": "FXHoudini MCP",
+  "url": "https://github.com/healkeiser/fxhoudinimcp",
+  "repo": "healkeiser/fxhoudinimcp",
+  "author": "Valentin Beaumont (healkeiser)",
+  "official": false,
+  "agents": [
+   "codex",
+   "claude-code",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "3d"
+  ],
+  "install": "pip install fxhoudinimcp",
+  "license": "MIT",
+  "price": "free",
+  "stars": 500,
+  "installs": null,
+  "last_update": "2026-12-10",
+  "archived": false,
+  "size": "215 tools",
+  "notability": "Most comprehensive Houdini MCP (500★)",
+  "summary": {
+   "vi": "MCP cho SideFX Houdini với 215 công cụ cùng hướng dẫn quy trình: dựng mạng node, mô phỏng, hiệu ứng và hoạt ảnh 3D theo yêu cầu.",
+   "en": "SideFX Houdini MCP with 215 tools and workflow guides: build node networks, simulations, effects and 3D animation on request."
+  },
+  "evidence": [
+   "https://github.com/healkeiser/fxhoudinimcp"
+  ],
+  "checked": "2026-12-19",
+  "cautions": [
+   "writes-app",
+   "runs-code"
+  ]
+ },
+ {
+  "id": "remotion-mcp-app",
+  "kind": "mcp",
+  "name": "Remotion MCP App (mcp-use)",
+  "url": "https://github.com/mcp-use/remotion-mcp-app",
+  "repo": "mcp-use/remotion-mcp-app",
+  "author": "mcp-use",
+  "official": false,
+  "agents": [
+   "any-mcp-client"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "general"
+  ],
+  "install": null,
+  "license": "MIT",
+  "price": "free",
+  "stars": 68,
+  "installs": null,
+  "last_update": "2026-10-09",
+  "archived": false,
+  "size": null,
+  "notability": "Gap filler: community MCP App that previews Remotion in chat (68★)",
+  "summary": {
+   "vi": "MCP App cộng đồng: mô hình viết mã Remotion, máy chủ biên dịch tức thì và trình phát video hiện ngay trong khung chat để chỉnh tiếp.",
+   "en": "Community MCP App: the model writes Remotion code, the server compiles it live, and a video player renders inline in the chat for iteration."
+  },
+  "evidence": [
+   "https://github.com/mcp-use/remotion-mcp-app"
+  ],
+  "checked": "2026-12-19"
+ }
+]

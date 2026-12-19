@@ -27,6 +27,8 @@ jobs:
       - run: npm ci
       - run: npm ci --prefix engines/remotion # validate reads the Element rules from its packages
       - run: node tools/validate.mjs
+      - run: node tools/directory.mjs
+      - run: node tools/prompt-library.mjs
 
   build:
     # Full loop: hyperframes check / tsc / fframes inspect -> render vi/en -> poster, contact sheet -> baseline SSIM -> clip probe -> mount probe -> site.

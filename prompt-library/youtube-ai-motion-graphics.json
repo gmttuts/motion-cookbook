@@ -1,0 +1,542 @@
+{
+ "source": {
+  "id": "youtube-ai-motion-graphics",
+  "name": "YouTube AI Motion Graphics (TEIN AI)",
+  "url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics",
+  "author": "TEIN AI",
+  "license": "MIT",
+  "license_url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics/blob/52b5b94e063439adf083c2a935dc6f727dd7adc7/LICENSE",
+  "license_evidence": "GitHub licence API: MIT; LICENSE \"Copyright (c) 2026 TEIN AI\"; README: \"MIT. Use it, change it, ship it.\"",
+  "attribution": "From sirioberati/YouTube-AI-Motion-Graphics, MIT, © 2026 TEIN AI",
+  "snapshot": {
+   "date": "2026-12-19",
+   "commit": "52b5b94e063439adf083c2a935dc6f727dd7adc7"
+  },
+  "notes": "Imported the 13 copy-paste prompts in prompts/ (one item per fenced prompt; 03-canvas-in-numbers.md holds two). Skipped prompts/01-references.md (says \"No prompt yet\"). The 74 boards in boards/ are HTML+GSAP templates, not prompts, so they are not items here; they are MIT and could become code entries later. AGENTS.md is addressed to AI agents; treated as data and ignored.",
+  "rank": 5
+ },
+ "items": [
+  {
+   "id": "ytmg-find-your-style",
+   "title": {
+    "en": "Find your board style from references",
+    "vi": "Tìm phong cách bảng từ tham chiếu"
+   },
+   "summary": {
+    "en": "Asks a design AI to merge your reference clips into three distinct visual directions for 16:9 explainer boards.",
+    "vi": "Yêu cầu một AI thiết kế gộp các clip tham chiếu của bạn thành ba hướng hình ảnh riêng biệt cho các bảng giải thích 16:9."
+   },
+   "prompt": {
+    "orig": "Here are my references. My use case: boards that explain something while I'm talking\n(16:9, for YouTube). I want it to feel: <three words, e.g. calm, sharp, friendly>.\nTake the ideas from my references and suggest how I can create something unique\nby combining everything together. Give me 3 directions.",
+    "lang": "en",
+    "vi": "Đây là các tham chiếu của tôi. Trường hợp sử dụng: những bảng giải thích một điều gì đó trong lúc tôi nói\n(16:9, cho YouTube). Tôi muốn cảm giác: <ba từ, ví dụ điềm tĩnh, sắc sảo, thân thiện>.\nLấy ý tưởng từ các tham chiếu và gợi ý cách tôi tạo ra thứ gì đó độc đáo\nbằng cách kết hợp tất cả lại. Cho tôi 3 hướng."
+   },
+   "code": null,
+   "source_url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics/blob/52b5b94e063439adf083c2a935dc6f727dd7adc7/prompts/02-find-your-style.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 52b5b94e063439adf083c2a935dc6f727dd7adc7",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "youtube-ai-motion-graphics",
+    "explainer-boards",
+    "style",
+    "references",
+    "workflow",
+    "youtube"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML + GSAP boards, Whisper, Chrome + FFmpeg",
+    "aspect": "16:9",
+    "duration_s": null
+   }
+  },
+  {
+   "id": "ytmg-canvas-template",
+   "title": {
+    "en": "Canvas template with a camera box",
+    "vi": "Template canvas có ô camera"
+   },
+   "summary": {
+    "en": "Defines the 1920×1080 board canvas in exact numbers, reserving an empty corner for the presenter's webcam.",
+    "vi": "Định nghĩa canvas bảng 1920×1080 bằng con số chính xác, chừa trống một góc cho webcam của người dẫn."
+   },
+   "prompt": {
+    "orig": "Make my canvas template. 1920 × 1080, white background.\nKeep a 480 × 270 box empty in the bottom-right corner (x 1400, y 770) for my camera.\n60 px padding on every side; nothing readable outside it.\nTitles start at x 60, y 64. Nothing readable inside the camera box, ever.",
+    "lang": "en",
+    "vi": "Làm template canvas cho tôi. 1920 × 1080, nền trắng.\nChừa trống một ô 480 × 270 ở góc dưới bên phải (x 1400, y 770) cho camera của tôi.\nLề 60 px ở mọi phía; không có gì đọc được nằm ngoài lề đó.\nTiêu đề bắt đầu tại x 60, y 64. Tuyệt đối không có gì đọc được bên trong ô camera."
+   },
+   "code": null,
+   "source_url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics/blob/52b5b94e063439adf083c2a935dc6f727dd7adc7/prompts/03-canvas-in-numbers.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 52b5b94e063439adf083c2a935dc6f727dd7adc7",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "youtube-ai-motion-graphics",
+    "explainer-boards",
+    "canvas",
+    "layout",
+    "safe-area",
+    "youtube"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML + GSAP boards, Whisper, Chrome + FFmpeg",
+    "aspect": "16:9",
+    "duration_s": null
+   }
+  },
+  {
+   "id": "ytmg-end-screen",
+   "title": {
+    "en": "YouTube end screen layout",
+    "vi": "Bố cục màn hình kết YouTube"
+   },
+   "summary": {
+    "en": "Requests a final 20-second end screen with slots for a suggested video, subscribe button and community card.",
+    "vi": "Yêu cầu một màn hình kết 20 giây ở cuối, có ô cho video gợi ý, nút đăng ký và thẻ cộng đồng."
+   },
+   "prompt": {
+    "orig": "Make my end screen: the last 20 seconds, a 16:9 slot top-right for the suggested\nvideo and a circle for the subscribe button, my community card bottom-left.",
+    "lang": "en",
+    "vi": "Làm màn hình kết cho tôi: 20 giây cuối, một ô 16:9 ở góc trên bên phải cho video\ngợi ý và một hình tròn cho nút đăng ký, thẻ cộng đồng của tôi ở góc dưới bên trái."
+   },
+   "code": null,
+   "source_url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics/blob/52b5b94e063439adf083c2a935dc6f727dd7adc7/prompts/03-canvas-in-numbers.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 52b5b94e063439adf083c2a935dc6f727dd7adc7",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "youtube-ai-motion-graphics",
+    "explainer-boards",
+    "end-screen",
+    "layout",
+    "youtube"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML + GSAP boards, Whisper, Chrome + FFmpeg",
+    "aspect": "16:9",
+    "duration_s": null
+   }
+  },
+  {
+   "id": "ytmg-checks-file",
+   "title": {
+    "en": "Start a checks file of corrections",
+    "vi": "Lập file checks ghi các lần sửa"
+   },
+   "summary": {
+    "en": "Sets up a running rules file where every board correction is saved as a do or don't.",
+    "vi": "Thiết lập một file quy tắc cập nhật liên tục, mọi chỉnh sửa trên bảng đều được lưu thành một điều nên hoặc không nên làm."
+   },
+   "prompt": {
+    "orig": "Create an empty file called checks.md. Every time I correct a board,\nadd the fix there as a DO or a DON'T. Every fix gets saved in that one file.",
+    "lang": "en",
+    "vi": "Tạo một file trống tên checks.md. Mỗi lần tôi sửa một bảng,\nthêm chỗ sửa đó vào file dưới dạng một điều NÊN hoặc KHÔNG NÊN. Mọi chỗ sửa đều lưu trong đúng file đó."
+   },
+   "code": null,
+   "source_url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics/blob/52b5b94e063439adf083c2a935dc6f727dd7adc7/prompts/04-checks-file.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 52b5b94e063439adf083c2a935dc6f727dd7adc7",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "youtube-ai-motion-graphics",
+    "explainer-boards",
+    "workflow",
+    "qa",
+    "rules"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML + GSAP boards, Whisper, Chrome + FFmpeg",
+    "aspect": "16:9",
+    "duration_s": null
+   }
+  },
+  {
+   "id": "ytmg-fix-too-much-text",
+   "title": {
+    "en": "Fix a board with too much text",
+    "vi": "Sửa bảng có quá nhiều chữ"
+   },
+   "summary": {
+    "en": "Example correction that swaps a wordy board for a drawn single idea and records the rule.",
+    "vi": "Ví dụ một lần sửa: thay bảng nhiều chữ bằng một ý duy nhất được vẽ ra, rồi ghi lại quy tắc."
+   },
+   "prompt": {
+    "orig": "There's too much text on this board. Draw it instead and make sure it shows\none central idea. Fix it and add a rule to checks.md so this never happens again.",
+    "lang": "en",
+    "vi": "Bảng này quá nhiều chữ. Hãy vẽ ra thay vì viết, và đảm bảo nó thể hiện\nmột ý trung tâm. Sửa nó và thêm một quy tắc vào checks.md để chuyện này không bao giờ lặp lại."
+   },
+   "code": null,
+   "source_url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics/blob/52b5b94e063439adf083c2a935dc6f727dd7adc7/prompts/04b-too-much-text.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 52b5b94e063439adf083c2a935dc6f727dd7adc7",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "youtube-ai-motion-graphics",
+    "explainer-boards",
+    "fix",
+    "qa",
+    "simplify"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML + GSAP boards, Whisper, Chrome + FFmpeg",
+    "aspect": "16:9",
+    "duration_s": null
+   }
+  },
+  {
+   "id": "ytmg-board-qa",
+   "title": {
+    "en": "Frame-by-frame QA of every board",
+    "vi": "QA từng khung hình của mọi bảng"
+   },
+   "summary": {
+    "en": "Has the agent screenshot each board frame and check text size, camera box, single idea and stillness limits.",
+    "vi": "Cho agent chụp màn hình từng khung hình của mỗi bảng và kiểm tra cỡ chữ, ô camera, nguyên tắc một ý, giới hạn thời gian đứng yên."
+   },
+   "prompt": {
+    "orig": "QA every board. Open each one in Chrome and screenshot every frame.\nGo through every frame and check it against checks.md:\n- every readable word is 28 px or more\n- nothing readable inside the camera box\n- one idea per board, real content only (no invented numbers or logos)\n- nothing sits still for more than 5 seconds, nothing is cut off\nList every miss with the board, the frame and what's wrong. Then fix it,\nand add every new kind of miss to checks.md as a rule.",
+    "lang": "en",
+    "vi": "QA mọi bảng. Mở từng bảng trong Chrome và chụp màn hình mọi khung hình.\nDuyệt qua từng khung hình và đối chiếu với checks.md:\n- mọi chữ đọc được đều từ 28 px trở lên\n- không có gì đọc được bên trong ô camera\n- mỗi bảng một ý, chỉ nội dung thật (không bịa số liệu hay logo)\n- không có gì đứng yên quá 5 giây, không có gì bị cắt mất\nLiệt kê mọi lỗi kèm bảng, khung hình và chỗ sai. Rồi sửa,\nvà thêm mọi loại lỗi mới vào checks.md thành quy tắc."
+   },
+   "code": null,
+   "source_url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics/blob/52b5b94e063439adf083c2a935dc6f727dd7adc7/prompts/04c-qa.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 52b5b94e063439adf083c2a935dc6f727dd7adc7",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "youtube-ai-motion-graphics",
+    "explainer-boards",
+    "qa",
+    "checklist",
+    "frames"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML + GSAP boards, Whisper, Chrome + FFmpeg",
+    "aspect": "16:9",
+    "duration_s": null
+   }
+  },
+  {
+   "id": "ytmg-make-template",
+   "title": {
+    "en": "Turn a board into a reusable template",
+    "vi": "Biến bảng thành template dùng lại được"
+   },
+   "summary": {
+    "en": "Converts a finished board into a named, categorised template that keeps layout and motion but uses placeholder text.",
+    "vi": "Biến một bảng đã hoàn thành thành template có tên và phân loại, giữ bố cục và chuyển động nhưng dùng chữ giữ chỗ."
+   },
+   "prompt": {
+    "orig": "Turn this board into a template. Give it a short name and a category\n(charts, diagrams, motion, screens, comparisons…). Keep the layout and the motion;\nreplace the content with clear placeholder text.",
+    "lang": "en",
+    "vi": "Biến bảng này thành template. Đặt cho nó một tên ngắn và một danh mục\n(biểu đồ, sơ đồ, chuyển động, màn hình, so sánh…). Giữ bố cục và chuyển động;\nthay nội dung bằng chữ giữ chỗ rõ ràng."
+   },
+   "code": null,
+   "source_url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics/blob/52b5b94e063439adf083c2a935dc6f727dd7adc7/prompts/05-templates.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 52b5b94e063439adf083c2a935dc6f727dd7adc7",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "youtube-ai-motion-graphics",
+    "explainer-boards",
+    "template",
+    "workflow"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML + GSAP boards, Whisper, Chrome + FFmpeg",
+    "aspect": "16:9",
+    "duration_s": null
+   }
+  },
+  {
+   "id": "ytmg-make-the-skill",
+   "title": {
+    "en": "Turn your boards into a skill",
+    "vi": "Biến các bảng thành skill"
+   },
+   "summary": {
+    "en": "Packages style, canvas, rules and a tagged board catalogue into an agent skill matched to spoken words.",
+    "vi": "Đóng gói phong cách, canvas, quy tắc và một danh mục bảng có gắn tag thành skill cho agent, khớp theo lời nói."
+   },
+   "prompt": {
+    "orig": "Turn everything we did into a skill.\nFirst, write down my style, my canvas and every rule in my checks file.\nThen open every HTML board and log it in a table: the name, what it shows,\nwhat kind of sentence it's for, how it moves, and its tags.\nWrite the tags in the words I actually say in a video, so when we sync to my voice\nyou can find the right board. If two boards do the same job, tell me which to keep.",
+    "lang": "en",
+    "vi": "Biến mọi thứ chúng ta đã làm thành một skill.\nTrước tiên, ghi lại phong cách, canvas và mọi quy tắc trong file checks của tôi.\nSau đó mở từng bảng HTML và ghi vào một bảng: tên, nội dung thể hiện,\ndùng cho kiểu câu nào, chuyển động ra sao, và các tag.\nViết tag bằng chính những từ tôi thật sự nói trong video, để khi đồng bộ với giọng tôi\nbạn tìm được đúng bảng. Nếu hai bảng làm cùng một việc, cho tôi biết nên giữ bảng nào."
+   },
+   "code": null,
+   "source_url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics/blob/52b5b94e063439adf083c2a935dc6f727dd7adc7/prompts/06-make-the-skill.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 52b5b94e063439adf083c2a935dc6f727dd7adc7",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "youtube-ai-motion-graphics",
+    "explainer-boards",
+    "skill",
+    "catalog",
+    "workflow"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML + GSAP boards, Whisper, Chrome + FFmpeg",
+    "aspect": "16:9",
+    "duration_s": null
+   }
+  },
+  {
+   "id": "ytmg-download-boards",
+   "title": {
+    "en": "Export boards from Claude Design",
+    "vi": "Xuất bảng từ Claude Design"
+   },
+   "summary": {
+    "en": "Collects all HTML boards and saved notes into one folder so they can be used in a coding agent.",
+    "vi": "Gom mọi bảng HTML và ghi chú đã lưu vào một thư mục để dùng được trong agent lập trình."
+   },
+   "prompt": {
+    "orig": "Download my boards: every HTML file plus every MD file I've saved, in one folder,\nso I can use everything in Claude Code.",
+    "lang": "en",
+    "vi": "Tải các bảng của tôi về: mọi file HTML cùng mọi file MD tôi đã lưu, trong một thư mục,\nđể tôi dùng được tất cả trong Claude Code."
+   },
+   "code": null,
+   "source_url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics/blob/52b5b94e063439adf083c2a935dc6f727dd7adc7/prompts/06b-download.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 52b5b94e063439adf083c2a935dc6f727dd7adc7",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "youtube-ai-motion-graphics",
+    "explainer-boards",
+    "export",
+    "workflow"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML + GSAP boards, Whisper, Chrome + FFmpeg",
+    "aspect": "16:9",
+    "duration_s": null
+   }
+  },
+  {
+   "id": "ytmg-transcribe",
+   "title": {
+    "en": "Word-level transcript with Whisper",
+    "vi": "Bản chép lời theo từng từ bằng Whisper"
+   },
+   "summary": {
+    "en": "Transcribes the video with Whisper and keeps a timestamp for each word, the basis for syncing boards.",
+    "vi": "Chép lời video bằng Whisper và giữ timestamp cho từng từ, làm nền tảng để đồng bộ bảng."
+   },
+   "prompt": {
+    "orig": "Transcribe my video with Whisper, with timestamps for every word.",
+    "lang": "en",
+    "vi": "Chép lời video của tôi bằng Whisper, có timestamp cho từng từ."
+   },
+   "code": null,
+   "source_url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics/blob/52b5b94e063439adf083c2a935dc6f727dd7adc7/prompts/07-transcribe.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 52b5b94e063439adf083c2a935dc6f727dd7adc7",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer",
+    "captions"
+   ],
+   "tags": [
+    "youtube-ai-motion-graphics",
+    "explainer-boards",
+    "whisper",
+    "transcript",
+    "timing"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML + GSAP boards, Whisper, Chrome + FFmpeg",
+    "aspect": "16:9",
+    "duration_s": null
+   }
+  },
+  {
+   "id": "ytmg-board-brief",
+   "title": {
+    "en": "Plan boards from the transcript",
+    "vi": "Lên kế hoạch bảng từ bản chép lời"
+   },
+   "summary": {
+    "en": "Groups lines that need visuals into one-idea boards and matches each to an existing template by tags.",
+    "vi": "Gom các câu cần hình minh hoạ thành những bảng một ý, rồi ghép mỗi bảng với template có sẵn theo tag."
+   },
+   "prompt": {
+    "orig": "Run the board-brief skill on my transcript. For every line, ask: can someone\nunderstand this just by listening? Group the lines that can't into boards,\none idea per board. Then match each board to my templates using the tags\nin my board catalog, and build the boards from what I actually said.",
+    "lang": "en",
+    "vi": "Chạy skill board-brief trên bản chép lời của tôi. Với từng câu, hãy hỏi: người ta có\nhiểu được chỉ bằng cách nghe không? Gom những câu không hiểu được thành các bảng,\nmỗi bảng một ý. Sau đó ghép mỗi bảng với template của tôi bằng các tag\ntrong danh mục bảng, và dựng bảng từ chính những gì tôi đã nói."
+   },
+   "code": null,
+   "source_url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics/blob/52b5b94e063439adf083c2a935dc6f727dd7adc7/prompts/07b-board-brief.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 52b5b94e063439adf083c2a935dc6f727dd7adc7",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "youtube-ai-motion-graphics",
+    "explainer-boards",
+    "planning",
+    "brief",
+    "transcript"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML + GSAP boards, Whisper, Chrome + FFmpeg",
+    "aspect": "16:9",
+    "duration_s": null
+   }
+  },
+  {
+   "id": "ytmg-sync-to-voice",
+   "title": {
+    "en": "Sync boards to the voice",
+    "vi": "Đồng bộ bảng với giọng nói"
+   },
+   "summary": {
+    "en": "Times every board element to appear on the spoken word that names it, with no long still moments.",
+    "vi": "Canh để mọi phần tử của bảng xuất hiện đúng lúc nói từ gọi tên nó, không có khoảng đứng yên dài."
+   },
+   "prompt": {
+    "orig": "Sync every board to my transcript. Everything shows up on the word that names it,\nand nothing sits still for more than 5 seconds.",
+    "lang": "en",
+    "vi": "Đồng bộ mọi bảng với bản chép lời của tôi. Mọi thứ xuất hiện đúng lúc nói từ gọi tên nó,\nvà không có gì đứng yên quá 5 giây."
+   },
+   "code": null,
+   "source_url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics/blob/52b5b94e063439adf083c2a935dc6f727dd7adc7/prompts/08-sync.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 52b5b94e063439adf083c2a935dc6f727dd7adc7",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "youtube-ai-motion-graphics",
+    "explainer-boards",
+    "sync",
+    "voiceover",
+    "timing"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML + GSAP boards, Whisper, Chrome + FFmpeg",
+    "aspect": "16:9",
+    "duration_s": null
+   }
+  },
+  {
+   "id": "ytmg-export-mp4",
+   "title": {
+    "en": "Frame-exact MP4 export",
+    "vi": "Xuất MP4 chính xác từng khung hình"
+   },
+   "summary": {
+    "en": "Renders each board frame by frame on a virtual clock in Chrome, joins frames and voice with FFmpeg in parallel parts.",
+    "vi": "Render từng bảng theo từng khung hình bằng đồng hồ ảo trong Chrome, ghép khung hình và giọng nói bằng FFmpeg theo nhiều phần song song."
+   },
+   "prompt": {
+    "orig": "Export the video. Open each board in Chrome and record every single frame at\n30 fps on a virtual clock (no screen recording, it drops frames). Then join the\nframes into a video with FFmpeg, with my voice.\nSplit the render into parts and run 6 workers at once. Save each part as MKV,\nnot MP4, so a stopped render can still be opened.\nRender the first 60 seconds first so I can check it.\nAt the end, check the number of frames matches the length of the video.",
+    "lang": "en",
+    "vi": "Xuất video. Mở từng bảng trong Chrome và ghi lại từng khung hình ở\n30 fps bằng đồng hồ ảo (không quay màn hình, cách đó làm rớt khung hình). Sau đó ghép\ncác khung hình thành video bằng FFmpeg, kèm giọng của tôi.\nChia việc render thành nhiều phần và chạy 6 worker cùng lúc. Lưu mỗi phần dạng MKV,\nkhông phải MP4, để bản render bị dừng giữa chừng vẫn mở được.\nRender 60 giây đầu trước để tôi kiểm tra.\nCuối cùng, kiểm tra số khung hình có khớp với độ dài video không."
+   },
+   "code": null,
+   "source_url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics/blob/52b5b94e063439adf083c2a935dc6f727dd7adc7/prompts/09-export.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 52b5b94e063439adf083c2a935dc6f727dd7adc7",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "youtube-ai-motion-graphics",
+    "explainer-boards",
+    "export",
+    "ffmpeg",
+    "render",
+    "chrome"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML + GSAP boards, Whisper, Chrome + FFmpeg",
+    "aspect": "16:9",
+    "duration_s": null
+   }
+  }
+ ]
+}

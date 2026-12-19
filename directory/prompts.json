@@ -1,0 +1,2028 @@
+[
+ {
+  "id": "prompt-motion",
+  "kind": "gallery",
+  "name": "Prompt Motion",
+  "url": "https://prompt-motion.com/",
+  "repo": null,
+  "author": "@p4nthera_ (independent curator)",
+  "official": false,
+  "agents": [
+   "claude",
+   "chatgpt"
+  ],
+  "engines": [
+   "mixed",
+   "html-css",
+   "remotion",
+   "hyperframes",
+   "three"
+  ],
+  "focus": [
+   "launch-video",
+   "kinetic-type",
+   "ui-demo",
+   "charts",
+   "showreel",
+   "general"
+  ],
+  "size": "~248 videos with prompt or skill (244 Claude, 4 ChatGPT) + 2 tested templates",
+  "license": "terms",
+  "reuse_terms": "Videos and prompts belong to their creators, linked on each entry.",
+  "can_adapt": false,
+  "price": "free",
+  "stars": null,
+  "last_update": null,
+  "language": [
+   "en"
+  ],
+  "notability": "The original and most-cited Claude motion prompt gallery; hand-checked entries, ~20k visits/day and 18k+ subscribers (self-reported).",
+  "summary": {
+   "vi": "Tự nhận là thư viện prompt motion AI đầu tiên: 248 video (244 từ Claude), mỗi video kèm prompt hoặc skill của tác giả, có bộ lọc chủ đề và 2 template đã chạy thử. Gói Pro trả phí mới mở danh sách chờ.",
+   "en": "Calls itself the original AI motion prompt library: 248 videos (244 from Claude), each with its creator's prompt or skill, topic filters and two tested templates. Paid Pro is waitlisted."
+  },
+  "evidence": [
+   "https://prompt-motion.com/",
+   "https://prompt-motion.com/about",
+   "https://prompt-motion.com/templates"
+  ],
+  "checked": "2026-12-19",
+  "featured": 1
+ },
+ {
+  "id": "ai-css-animations-motion-prompts",
+  "kind": "gallery",
+  "name": "AI CSS Animations — Motion Prompts directory",
+  "url": "https://www.aicssanimations.com/directory/Motion-Prompts",
+  "repo": null,
+  "author": "AI CSS Animations (solo developer)",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "canvas",
+   "three",
+   "svg",
+   "html-css",
+   "remotion",
+   "hyperframes"
+  ],
+  "focus": [
+   "kinetic-type",
+   "3d",
+   "ui-animation",
+   "launch-video",
+   "explainer",
+   "charts",
+   "logo"
+  ],
+  "size": "661 entries: 430 in-house (free ones CC0, some Premium), the rest community links",
+  "license": "terms",
+  "reuse_terms": "The free ones are CC0, no credit needed.",
+  "can_adapt": true,
+  "price": "freemium",
+  "stars": null,
+  "last_update": "2026-12-07",
+  "language": [
+   "en"
+  ],
+  "notability": "Largest library of original, self-rendered prompts; engine label and licence on every card; CC0 subset is the cleanest source to adapt.",
+  "summary": {
+   "vi": "Thư mục 661 prompt motion, trong đó 430 prompt do chính trang viết và render; mỗi thẻ ghi engine, prompt nội bộ miễn phí dùng CC0, phần cộng đồng chỉ dẫn link về nguồn.",
+   "en": "661 motion prompts, 430 written and rendered in-house; each card names its engine, free in-house prompts are CC0, and community entries link to their source."
+  },
+  "evidence": [
+   "https://www.aicssanimations.com/directory/Motion-Prompts",
+   "https://www.aicssanimations.com/directory/Motion-Prompts/swiss-grid-typography"
+  ],
+  "checked": "2026-12-19",
+  "featured": 2
+ },
+ {
+  "id": "awesome-claude-motion-graphics",
+  "kind": "gallery",
+  "name": "Awesome Claude — Claude Motion Graphics",
+  "url": "https://awesomeclaude.ai/claude-motion-graphics",
+  "repo": "webfuse-com/awesome-claude",
+  "author": "Awesome Claude (webfuse-com)",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed",
+   "html-css",
+   "canvas",
+   "svg",
+   "three"
+  ],
+  "focus": [
+   "launch-video",
+   "explainer",
+   "3d",
+   "showreel",
+   "kinetic-type",
+   "general"
+  ],
+  "size": "487 videos by 396 creators; 125 creator prompts + site-written 'make one like it' prompts; 14 prompt templates and a free skill",
+  "license": "unclear",
+  "reuse_terms": "Videos and their prompts belong to their creators.",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 1759,
+  "last_update": "2026-11-30",
+  "language": [
+   "en"
+  ],
+  "notability": "Big curated page with model split and a free motion-graphics skill plus a 14-template prompt builder written by the site.",
+  "summary": {
+   "vi": "Trang tuyển chọn 487 video motion làm bằng Claude, chia theo loại và model; kèm skill miễn phí và bộ tạo prompt với 14 template do chính trang viết.",
+   "en": "Curated page of 487 Claude-made motion videos by type and model, plus a free skill and a prompt builder with 14 templates written by the site."
+  },
+  "evidence": [
+   "https://awesomeclaude.ai/claude-motion-graphics",
+   "https://awesomeclaude.ai/opus-video-prompts",
+   "https://github.com/webfuse-com/awesome-claude"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "beyond-media-motion-library",
+  "kind": "gallery",
+  "name": "Beyond Media — Motion Library",
+  "url": "https://beyond-media.ai/motion-library",
+  "repo": null,
+  "author": "Beyond Media (@0xMovez)",
+  "official": false,
+  "agents": [
+   "claude",
+   "gemini",
+   "chatgpt",
+   "codex",
+   "cursor",
+   "any"
+  ],
+  "engines": [
+   "mixed",
+   "three",
+   "canvas",
+   "remotion",
+   "hyperframes"
+  ],
+  "focus": [
+   "general",
+   "3d",
+   "explainer",
+   "showreel"
+  ],
+  "size": "2,286 X posts (≈722 with prompt, 96 with repo); newest item 2026-10-24",
+  "license": "unclear",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "free",
+  "stars": null,
+  "last_update": "2026-10-24",
+  "language": [
+   "en"
+  ],
+  "notability": "Largest X-post browser with a 3D helix UI and engagement metrics; same dataset as Skillry, not refreshed since late October.",
+  "summary": {
+   "vi": "Kho duyệt hơn 2.000 bài đăng X về sản phẩm làm bằng Claude và AI khác, giao diện xoắn ốc 3D; chỉ khoảng một phần ba có prompt.",
+   "en": "Browser of 2,000+ X posts showing builds made with Claude and other AIs, in a 3D helix UI; only about a third include a prompt."
+  },
+  "evidence": [
+   "https://beyond-media.ai/motion-library",
+   "https://beyond-media.ai/"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "skillry-ai-videos",
+  "kind": "gallery",
+  "name": "Skillry — AI Videos",
+  "url": "https://skillry.dev/ai-videos",
+  "repo": null,
+  "author": "Skillry (Yihui, @yihui_indie)",
+  "official": false,
+  "agents": [
+   "claude",
+   "gemini",
+   "chatgpt",
+   "any"
+  ],
+  "engines": [
+   "mixed",
+   "svg",
+   "gsap",
+   "canvas",
+   "three"
+  ],
+  "focus": [
+   "general",
+   "launch-video",
+   "explainer",
+   "3d"
+  ],
+  "size": "1,325 videos across 5 model galleries (Opus 5.5: 418 with prompts)",
+  "license": "terms",
+  "reuse_terms": "Prompts free to copy.",
+  "can_adapt": false,
+  "price": "freemium",
+  "stars": null,
+  "last_update": null,
+  "language": [
+   "en"
+  ],
+  "notability": "Shows each original next to Skillry's own remake; free gallery that funnels into a paid skills store.",
+  "summary": {
+   "vi": "Thư viện 1.325 video do AI viết code tạo ra, chia thành 5 bộ theo model; sao chép prompt miễn phí, không cần tài khoản; skill có loại miễn phí và loại trả phí.",
+   "en": "1,325 code-made AI videos in five model galleries; prompts are free to copy without an account, and skills come in free and paid tiers."
+  },
+  "evidence": [
+   "https://skillry.dev/ai-videos"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "yihui-awesome-opus5-5-videos",
+  "kind": "prompt-repo",
+  "name": "Awesome Opus 5.5 Videos (yihui-dev)",
+  "url": "https://github.com/yihui-dev/awesome-opus5-5-videos",
+  "repo": "yihui-dev/awesome-opus5-5-videos",
+  "author": "yihui-dev (Skillry team)",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed",
+   "svg",
+   "gsap",
+   "canvas",
+   "three"
+  ],
+  "focus": [
+   "general",
+   "explainer",
+   "3d"
+  ],
+  "size": "703 prompts in prompts/*.md and data/videos.json; 418 with a Skillry remake",
+  "license": "MIT",
+  "reuse_terms": "Every video and prompt belongs to its creator",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 17983,
+  "last_update": "2026-12-18",
+  "language": [
+   "en"
+  ],
+  "notability": "Most-starred motion prompt repo; MIT covers structure only. Siblings for Fable 5.5, Gemini 4 Argon and GPT-6.3 Astra.",
+  "summary": {
+   "vi": "Repo GitHub nhiều sao nhất về prompt video Opus 5.5, có dữ liệu JSON; giấy phép MIT chỉ áp cho cấu trúc repo, prompt vẫn thuộc tác giả gốc.",
+   "en": "Most-starred GitHub repo of Opus 5.5 video prompts with a JSON dataset; MIT covers the repo structure only, prompts stay with their creators."
+  },
+  "evidence": [
+   "https://github.com/yihui-dev/awesome-opus5-5-videos",
+   "https://github.com/yihui-dev/awesome-fable5-5-videos",
+   "https://github.com/yihui-dev/awesome-gemini4-argon-videos",
+   "https://github.com/yihui-dev/awesome-gpt-astra-6-3"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "zhuyansen-awesome-opus-5-5-video",
+  "kind": "awesome-list",
+  "name": "Awesome Claude 5.5 Video (JasonZhu.AI)",
+  "url": "https://jasonzhu.ai/en/prompts/claude-opus-5-5",
+  "repo": "zhuyansen/awesome-opus-5.5-video",
+  "author": "Jason Zhu (JasonZhu.AI)",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed",
+   "three",
+   "blender",
+   "remotion",
+   "hyperframes"
+  ],
+  "focus": [
+   "general",
+   "explainer",
+   "3d",
+   "launch-video"
+  ],
+  "size": "3,347 works (≥5,000 views), 723 with a prompt (364 full)",
+  "license": "none",
+  "reuse_terms": "inclusion grants no license",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 376,
+  "last_update": "2026-12-18",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Largest structured dataset (cases.json) with an inclusion rule and daily view snapshots; links to prompts instead of copying them.",
+  "summary": {
+   "vi": "Danh sách 3.347 tác phẩm làm bằng các model Claude 5.5 (phần lớn là Opus 5.5), mỗi tác phẩm từ 5.000 lượt xem, có dữ liệu cấu trúc; 723 tác phẩm kèm prompt chép nguyên văn và link nguồn. Không cấp quyền tái sử dụng.",
+   "en": "3,347 works made with Claude 5.5 models (mostly Opus 5.5), each with 5,000+ views and structured data; 723 include the prompt, quoted verbatim with its source. Grants no reuse licence."
+  },
+  "evidence": [
+   "https://github.com/zhuyansen/awesome-opus-5.5-video",
+   "https://jasonzhu.ai/en/prompts/claude-opus-5-5"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "leadde-awesome-opus-5-5-video-prompts",
+  "kind": "prompt-repo",
+  "name": "Awesome Opus 5.5 Video Prompts (Leadde Open Lab)",
+  "url": "https://leaddeopenlab.github.io/awesome-opus-5-5-video-prompts/",
+  "repo": "LeaddeOpenLab/awesome-opus-5-5-video-prompts",
+  "author": "Leadde Open Lab (Leadde.ai)",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed",
+   "three",
+   "manim"
+  ],
+  "focus": [
+   "general",
+   "explainer",
+   "3d",
+   "kinetic-type"
+  ],
+  "size": "751 prompts (banner dated 2026-11-02) by use case, with setup notes",
+  "license": "none",
+  "reuse_terms": "All works and prompts belong to their linked creators.",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 211,
+  "last_update": "2026-11-13",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Use-case collections with required inputs and tools per prompt; no licence file.",
+  "summary": {
+   "vi": "Tuyển tập prompt video Opus 5.5 theo mục đích sử dụng, ghi rõ đầu vào và công cụ cần cho từng prompt; chưa có giấy phép.",
+   "en": "Opus 5.5 video prompts grouped by use case, listing the inputs and tools each one needs; no licence file."
+  },
+  "evidence": [
+   "https://github.com/LeaddeOpenLab/awesome-opus-5-5-video-prompts"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "athemeroy-awesome-claude-5-5-videos",
+  "kind": "awesome-list",
+  "name": "Awesome Claude 5.5 Videos (field guide)",
+  "url": "https://github.com/athemeroy/awesome-claude-5-5-videos",
+  "repo": "athemeroy/awesome-claude-5-5-videos",
+  "author": "athemeroy",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed",
+   "blender",
+   "three",
+   "remotion",
+   "manim"
+  ],
+  "focus": [
+   "general",
+   "3d",
+   "explainer"
+  ],
+  "size": "597 verified X source posts incl. 173 Fable 5.2 works; playbooks and a study of 1,119 files",
+  "license": "CC-BY-4.0",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "free",
+  "stars": 1133,
+  "last_update": "2026-11-16",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Goes beyond links: model-selection guide, cost benchmarks and prompt playbooks; used as a source by Awesome Claude.",
+  "summary": {
+   "vi": "Không chỉ là danh sách link: có hướng dẫn chọn model, so sánh chi phí và cẩm nang viết prompt cho video làm bằng Claude 5.5.",
+   "en": "More than a link list: model-selection guide, cost comparisons and prompt playbooks for videos made with Claude 5.5."
+  },
+  "evidence": [
+   "https://github.com/athemeroy/awesome-claude-5-5-videos"
+  ],
+  "checked": "2026-12-19",
+  "featured": 5
+ },
+ {
+  "id": "li-evan-awesome-opus-5-5-video-prompts",
+  "kind": "prompt-repo",
+  "name": "Awesome Opus 5.5 Video Prompts (Li-Evan)",
+  "url": "https://li-evan.github.io/awesome-opus-5.5-video-prompts/",
+  "repo": "Li-Evan/awesome-opus-5.5-video-prompts",
+  "author": "Li-Evan",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "showreel",
+   "launch-video",
+   "explainer",
+   "general"
+  ],
+  "size": "334 verbatim prompts from 302 creators, each with zh/en translation",
+  "license": "CC-BY-4.0",
+  "reuse_terms": "Prompts, videos and thumbnails belong to their creators",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 70,
+  "last_update": "2026-12-01",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Every prompt checked against the creator's own post; bilingual; CC BY covers only curation, translations and toolkit.",
+  "summary": {
+   "vi": "Prompt chép nguyên văn và đối chiếu với bài đăng gốc, có bản dịch Anh–Trung và bộ công cụ đạo diễn; prompt vẫn thuộc tác giả.",
+   "en": "Prompts copied word for word and checked against the original post, with English–Chinese translations and a director's toolkit; prompts stay the creators'."
+  },
+  "evidence": [
+   "https://github.com/Li-Evan/awesome-opus-5.5-video-prompts"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "guanmo-awesome-ai-motion",
+  "kind": "awesome-list",
+  "name": "Awesome AI Motion (guanmo-ai)",
+  "url": "https://guanmo-ai.github.io/awesome-ai-motion/",
+  "repo": "guanmo-ai/awesome-ai-motion",
+  "author": "guanmo-ai",
+  "official": false,
+  "agents": [
+   "claude",
+   "any"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "general",
+   "3d",
+   "ui-animation"
+  ],
+  "size": "2,129 works; ~112 prompt files",
+  "license": "unclear",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "free",
+  "stars": 763,
+  "last_update": "2026-11-15",
+  "language": [
+   "zh",
+   "en"
+  ],
+  "notability": "Large Chinese-first gallery of AI motion and interactive art with source and prompt links; GitHub reads licence as NOASSERTION, README says MIT.",
+  "summary": {
+   "vi": "Bộ sưu tập lớn ưu tiên tiếng Trung về motion, video sáng tạo và nghệ thuật tương tác làm bằng AI, kèm link mã nguồn và prompt.",
+   "en": "Large Chinese-first collection of AI-made motion, creative video and interactive art, linking source code and prompts."
+  },
+  "evidence": [
+   "https://github.com/guanmo-ai/awesome-ai-motion"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "joeseesun-opus-video-prompts",
+  "kind": "prompt-repo",
+  "name": "Opus 5.5 Video Prompts (joeseesun)",
+  "url": "https://github.com/joeseesun/opus-video-prompts",
+  "repo": "joeseesun/opus-video-prompts",
+  "author": "joeseesun",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed",
+   "canvas",
+   "three",
+   "remotion",
+   "manim",
+   "blender"
+  ],
+  "focus": [
+   "launch-video",
+   "explainer",
+   "general"
+  ],
+  "size": "18 full prompts, 54 public cases, 9 technical routes (first week of Opus 5.5)",
+  "license": "none",
+  "reuse_terms": "所有提示词和视频作品的版权归原作者所有",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 1446,
+  "last_update": "2026-09-27",
+  "language": [
+   "zh",
+   "en"
+  ],
+  "notability": "Popular Chinese starter guide: only creator-published prompts, plus setup and writing tips; not updated since launch week.",
+  "summary": {
+   "vi": "Hướng dẫn nhập môn tiếng Trung được ưa chuộng: chỉ gom prompt tác giả tự công bố, kèm cách cài đặt và mẹo viết; ngừng cập nhật từ tuần đầu.",
+   "en": "Popular Chinese starter guide: only creator-published prompts, with setup steps and writing tips; not updated since launch week."
+  },
+  "evidence": [
+   "https://github.com/joeseesun/opus-video-prompts"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "xianyu110-awesome-claude-opus-5-5",
+  "kind": "awesome-list",
+  "name": "Awesome Claude Opus 5.5 (xianyu110 / Skilloop)",
+  "url": "https://github.com/xianyu110/awesome-claude-opus-5.5",
+  "repo": "xianyu110/awesome-claude-opus-5.5",
+  "author": "xianyu110",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "general",
+   "3d",
+   "explainer"
+  ],
+  "size": "491 picks from 1,019 X posts, with prompts where found",
+  "license": "none",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "free",
+  "stars": 145,
+  "last_update": "2026-10-26",
+  "language": [
+   "zh",
+   "en"
+  ],
+  "notability": "Chinese curated list feeding the Skilloop site; no licence; links rather than mirrors videos.",
+  "summary": {
+   "vi": "Danh sách tiếng Trung chọn lọc 491 tác phẩm Opus 5.5 từ hơn 1.000 bài đăng X, kèm prompt nếu tìm được; có link sang trang Skilloop.",
+   "en": "Chinese list of 491 Opus 5.5 works picked from 1,000+ X posts, with prompts where available; links to the Skilloop site."
+  },
+  "evidence": [
+   "https://github.com/xianyu110/awesome-claude-opus-5.5"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "opusvideo-awesome-claude-video",
+  "kind": "awesome-list",
+  "name": "Awesome Claude Video (opusvideo)",
+  "url": "https://github.com/opusvideo/awesome-claude-video",
+  "repo": "opusvideo/awesome-claude-video",
+  "author": "opusvideo",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "general",
+   "explainer",
+   "3d"
+  ],
+  "size": "Curated Opus 5.5 cases with implementation guides for each disclosed prompt",
+  "license": "none",
+  "reuse_terms": "All works belong to their original creators.",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 261,
+  "last_update": "2026-10-26",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Adds step-by-step implementation guides for each case whose prompt was published.",
+  "summary": {
+   "vi": "Tuyển chọn video và hoạt hình làm bằng Opus 5.5, có hướng dẫn thực hiện chi tiết cho từng trường hợp đã công bố prompt.",
+   "en": "Curated Opus 5.5 videos and animations, with a step-by-step implementation guide for every case whose prompt was published."
+  },
+  "evidence": [
+   "https://github.com/opusvideo/awesome-claude-video"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "tripo-awesome-opus-5-5-prompts",
+  "kind": "prompt-repo",
+  "name": "Awesome Opus 5.5 Prompts (Tripo)",
+  "url": "https://github.com/TripoGrowthLab/awesome-opus-5-5-prompts",
+  "repo": "TripoGrowthLab/awesome-opus-5-5-prompts",
+  "author": "Tripo (TripoGrowthLab)",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "three",
+   "canvas"
+  ],
+  "focus": [
+   "3d",
+   "general"
+  ],
+  "size": "Source-linked Opus 5.5 prompts for 3D scenes, games and simulations; 14 languages",
+  "license": "unclear",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "free",
+  "stars": 122,
+  "last_update": "2026-10-02",
+  "language": [
+   "en",
+   "zh",
+   "ja",
+   "ko"
+  ],
+  "notability": "3D-focused, multilingual; marketing for a 3D-model service; licence NOASSERTION.",
+  "summary": {
+   "vi": "Prompt Opus 5.5 cho cảnh 3D, trò chơi và mô phỏng, có link nguồn và 14 ngôn ngữ; thiên về 3D hơn motion graphics.",
+   "en": "Opus 5.5 prompts for 3D scenes, games and simulations, source-linked and in 14 languages; leans 3D rather than motion graphics."
+  },
+  "evidence": [
+   "https://github.com/TripoGrowthLab/awesome-opus-5-5-prompts"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "flowith-awesome-gpt-6-3-astra",
+  "kind": "awesome-list",
+  "name": "Awesome GPT-6.3 Astra (Flowith)",
+  "url": "https://github.com/flowith-ai/awesome-gpt-6.3-astra",
+  "repo": "flowith-ai/awesome-gpt-6.3-astra",
+  "author": "Flowith",
+  "official": false,
+  "agents": [
+   "chatgpt",
+   "codex"
+  ],
+  "engines": [
+   "mixed",
+   "three",
+   "blender"
+  ],
+  "focus": [
+   "general",
+   "3d"
+  ],
+  "size": "2,896 Astra works from X; 364 with code, demo, prompt or recipe; 46 resources",
+  "license": "CC0-1.0",
+  "reuse_terms": "The works, posts, covers and videos belong to their authors",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 740,
+  "last_update": "2026-12-14",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Best-maintained ChatGPT/Codex-side counterpart (numbers re-read daily); CC0 covers list text only.",
+  "summary": {
+   "vi": "Danh sách 2.896 tác phẩm làm bằng GPT-6.3 Astra lấy từ X, 364 tác phẩm có mã nguồn, demo, prompt hoặc công thức, xem được theo công nghệ; CC0 chỉ áp cho phần chữ của danh sách.",
+   "en": "2,896 works made with GPT-6.3 Astra, from X; 364 have code, a demo, a prompt or a recipe, with by-stack views. CC0 covers only the list text."
+  },
+  "evidence": [
+   "https://github.com/flowith-ai/awesome-gpt-6.3-astra"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "mg-styles-15",
+  "kind": "template-pack",
+  "name": "15 Motion Design Styles (mg-styles-15)",
+  "url": "https://vincentwei1021.github.io/mg-styles-15/",
+  "repo": "Vincentwei1021/mg-styles-15",
+  "author": "Vincentwei1021",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "html-css",
+   "canvas",
+   "three",
+   "mixed"
+  ],
+  "focus": [
+   "general",
+   "kinetic-type",
+   "social-vertical",
+   "3d"
+  ],
+  "size": "15 styles, each a 10-s film with style notes, full prompt and complete source",
+  "license": "MIT",
+  "reuse_terms": "prompts, docs and films made for this project are released under the MIT License",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 4975,
+  "last_update": "2026-12-14",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Original prompts with full source and sound, fully MIT; reused by other packs.",
+  "summary": {
+   "vi": "15 phong cách motion design, mỗi phong cách một phim 10 giây kèm ghi chú, prompt đầy đủ và toàn bộ mã nguồn; giấy phép MIT.",
+   "en": "15 motion design styles, each a 10-second film with notes, the full prompt and complete source code; MIT licensed."
+  },
+  "evidence": [
+   "https://github.com/Vincentwei1021/mg-styles-15"
+  ],
+  "checked": "2026-12-19",
+  "featured": 4
+ },
+ {
+  "id": "lemo-opuscar",
+  "kind": "template-pack",
+  "name": "Lemo-Opuscar",
+  "url": "https://lemomo-ai.github.io/lemo-opuscar/",
+  "repo": "lemomo-ai/lemo-opuscar",
+  "author": "Lemomo (LemoLab, @lemomo_ai)",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed",
+   "html-css",
+   "three",
+   "canvas",
+   "blender"
+  ],
+  "focus": [
+   "general",
+   "explainer",
+   "charts",
+   "3d"
+  ],
+  "size": "99 film styles in 15 categories, each with STYLE.md and a code-made demo film",
+  "license": "LicenseRef-LemoLab-custom",
+  "reuse_terms": "Docs: CC BY-NC 4.0",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 30907,
+  "last_update": "2026-11-26",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Most-starred style toolbox for code-made films; style docs/prompts are non-commercial (CC BY-NC), code MIT, films CC BY.",
+  "summary": {
+   "vi": "Hộp công cụ 99 phong cách phim làm hoàn toàn bằng code: chọn phong cách, đưa câu chuyện, agent dựng phim. Tài liệu phong cách chỉ dùng phi thương mại.",
+   "en": "Toolbox of 99 code-made film styles for agents: pick a style, bring a story, the agent builds the film. Style docs are non-commercial licensed."
+  },
+  "evidence": [
+   "https://github.com/lemomo-ai/lemo-opuscar",
+   "https://lemomo-ai.github.io/lemo-opuscar/"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "godgod126-86-styles-in-motion",
+  "kind": "template-pack",
+  "name": "Opus 5.5 — 86 Styles in Motion",
+  "url": "https://github.com/GODGOD126/opus-5-5-86-styles-in-motion",
+  "repo": "GODGOD126/opus-5-5-86-styles-in-motion",
+  "author": "GODGOD126",
+  "official": false,
+  "agents": [
+   "codex"
+  ],
+  "engines": [
+   "html-css",
+   "mixed"
+  ],
+  "focus": [
+   "explainer",
+   "general"
+  ],
+  "size": "86 visual styles (+2 extensions) with reference clips, as a Codex skill",
+  "license": "none",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "free",
+  "stars": 135,
+  "last_update": "2026-10-30",
+  "language": [
+   "zh",
+   "en"
+  ],
+  "notability": "Style picker with a 20-second sample-and-approve loop for explainers; no licence.",
+  "summary": {
+   "vi": "Skill cho Codex chọn trong 86 phong cách cho video giải thích dạng HTML, xem bản thử 20 giây rồi mới làm bản đầy đủ; repo chưa có giấy phép.",
+   "en": "Codex skill to pick from 86 styles for HTML explainers, review a 20-second sample, then build the full film; no licence."
+  },
+  "evidence": [
+   "https://github.com/GODGOD126/opus-5-5-86-styles-in-motion"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "showheyohtaki-motion-prompt",
+  "kind": "prompt-repo",
+  "name": "motion-prompt (named motion vocabulary)",
+  "url": "https://showheyohtaki.github.io/motion-prompt/",
+  "repo": "showheyohtaki/motion-prompt",
+  "author": "Shohei Ohtaki (@showheyohtaki)",
+  "official": false,
+  "agents": [
+   "any"
+  ],
+  "engines": [
+   "canvas"
+  ],
+  "focus": [
+   "ui-animation",
+   "kinetic-type",
+   "general"
+  ],
+  "size": "264 named motion moves in 11 packs, each with Canvas demo, numeric spec and copyable prompt",
+  "license": "MIT",
+  "reuse_terms": "MIT",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 3005,
+  "last_update": "2026-11-25",
+  "language": [
+   "en",
+   "ja",
+   "es",
+   "zh"
+  ],
+  "notability": "Best-engineered vocabulary pack: stable IDs, multilingual fields, static JSON/TSV API and a skill.",
+  "summary": {
+   "vi": "Từ điển 264 kiểu chuyển động có tên gọi, mỗi kiểu có demo Canvas, thông số cụ thể và prompt sao chép được; đa ngôn ngữ, giấy phép MIT.",
+   "en": "Dictionary of 264 named motion moves, each with a Canvas demo, numeric spec and copyable prompt; multilingual and MIT licensed."
+  },
+  "evidence": [
+   "https://github.com/showheyohtaki/motion-prompt",
+   "https://github.com/showheyohtaki/motion-prompt/blob/main/FORMAT.md"
+  ],
+  "checked": "2026-12-19",
+  "featured": 3
+ },
+ {
+  "id": "sirioberati-youtube-ai-motion-graphics",
+  "kind": "template-pack",
+  "name": "YouTube AI Motion Graphics (explainer boards)",
+  "url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics",
+  "repo": "sirioberati/YouTube-AI-Motion-Graphics",
+  "author": "Sirio Berati (TEIN AI)",
+  "official": false,
+  "agents": [
+   "claude",
+   "any"
+  ],
+  "engines": [
+   "html-css"
+  ],
+  "focus": [
+   "explainer",
+   "charts"
+  ],
+  "size": "74 animated HTML explainer boards with prompts and skills",
+  "license": "MIT",
+  "reuse_terms": "MIT. Use it, change it, ship it.",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 309,
+  "last_update": "2026-10-27",
+  "language": [
+   "en"
+  ],
+  "notability": "Ready boards for YouTube explainers (charts, diagrams, timelines), fully MIT.",
+  "summary": {
+   "vi": "74 bảng giải thích HTML có chuyển động cho video YouTube: biểu đồ, sơ đồ, dòng thời gian, kèm prompt và skill; giấy phép MIT.",
+   "en": "74 animated HTML explainer boards for YouTube videos — charts, diagrams, timelines — with prompts and skills; MIT licensed."
+  },
+  "evidence": [
+   "https://github.com/sirioberati/YouTube-AI-Motion-Graphics"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "cindyxu-motion-graphics-prompt-bank",
+  "kind": "prompt-repo",
+  "name": "Motion Prompt Bank (动效 Prompt 银行)",
+  "url": "https://github.com/cindyxu1030/motion-graphics-prompt-bank",
+  "repo": "cindyxu1030/motion-graphics-prompt-bank",
+  "author": "cindyxu1030",
+  "official": false,
+  "agents": [
+   "claude",
+   "codex"
+  ],
+  "engines": [
+   "hyperframes",
+   "html-css"
+  ],
+  "focus": [
+   "logo",
+   "launch-video",
+   "charts",
+   "captions"
+  ],
+  "size": "Prompt + GIF pairs for logo, product ads, data and captions; every GIF rendered from its prompt",
+  "license": "CC-BY-NC-SA-4.0",
+  "reuse_terms": "use and remix with credit, non-commercial",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 33,
+  "last_update": "2026-07-14",
+  "language": [
+   "zh",
+   "en"
+  ],
+  "notability": "Small but honest: each preview is a real render of the shown prompt in HyperFrames.",
+  "summary": {
+   "vi": "Ngân hàng prompt motion song ngữ Trung–Anh cho logo, quảng cáo sản phẩm, dữ liệu và phụ đề; mỗi GIF đều được render thật từ prompt bên cạnh.",
+   "en": "Bilingual Chinese–English bank of motion prompts for logos, product ads, data and captions; every GIF is a real render of its prompt."
+  },
+  "evidence": [
+   "https://github.com/cindyxu1030/motion-graphics-prompt-bank"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "apenasdouglas-ai-motion-library",
+  "kind": "prompt-repo",
+  "name": "Biblioteca de Motion apenasdouglas",
+  "url": "https://apenasdouglas.github.io/ai-motion-library/",
+  "repo": "apenasdouglas/ai-motion-library",
+  "author": "Douglas Januário (@douglasjanuario)",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "hyperframes"
+  ],
+  "focus": [
+   "explainer",
+   "general"
+  ],
+  "size": "24 named motion effects with ask terms, scene recipes and a Claude Code skill",
+  "license": "MIT",
+  "reuse_terms": "Pode usar, copiar, adaptar e redistribuir, inclusive em projeto comercial",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 99,
+  "last_update": "2026-10-14",
+  "language": [
+   "pt",
+   "en"
+  ],
+  "notability": "Portuguese-language effect vocabulary for faceless YouTube channels, rendered in HyperFrames; MIT.",
+  "summary": {
+   "vi": "Thư viện 24 hiệu ứng motion bằng tiếng Bồ Đào Nha cho kênh YouTube không lộ mặt, kèm thuật ngữ để ra lệnh cho AI và skill Claude Code.",
+   "en": "Portuguese library of 24 motion effects for faceless YouTube channels, with the terms to ask an AI for each and a Claude Code skill."
+  },
+  "evidence": [
+   "https://github.com/apenasdouglas/ai-motion-library"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "montaj-turkish",
+  "kind": "showcase",
+  "name": "Montaj (Turkish launch-video reference desk)",
+  "url": "https://muhammedsevimli.com/montaj",
+  "repo": "muhammedsevimli/montaj",
+  "author": "Muhammed Sevimli",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "hyperframes",
+   "remotion"
+  ],
+  "focus": [
+   "launch-video"
+  ],
+  "size": "260 launch videos filterable by style, tempo and technique + Turkish prompt builder",
+  "license": "MIT",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "free",
+  "stars": 19,
+  "last_update": "2026-09-27",
+  "language": [
+   "tr"
+  ],
+  "notability": "Rare non-English tool: builds a Turkish prompt for HyperFrames or Remotion from chosen references.",
+  "summary": {
+   "vi": "Bàn tham chiếu tiếng Thổ Nhĩ Kỳ: lọc 260 video ra mắt sản phẩm theo phong cách, nhịp, kỹ thuật rồi tự soạn prompt cho HyperFrames hoặc Remotion.",
+   "en": "Turkish reference desk: filter 260 launch videos by style, tempo and technique, then build a prompt for HyperFrames or Remotion."
+  },
+  "evidence": [
+   "https://github.com/muhammedsevimli/montaj"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "lucian-uxui-prompt",
+  "kind": "template-pack",
+  "name": "Lucian UX/UI Prompt",
+  "url": "https://lucianlabs.dev/uxui-prompt/",
+  "repo": "Seokwoooo/lucian-uxui-prompt",
+  "author": "Seokwoooo (Lucian Labs)",
+  "official": false,
+  "agents": [
+   "any"
+  ],
+  "engines": [
+   "html-css",
+   "svg"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "size": "480 interactive UI elements (200 website sections & motion) copyable as AI prompt or code",
+  "license": "MIT",
+  "reuse_terms": "You can use the elements in personal and commercial projects.",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 565,
+  "last_update": "2026-11-23",
+  "language": [
+   "en",
+   "ko"
+  ],
+  "notability": "Prompt-or-code catalogue of UI motion; keep the credit comment; motion-prompt borrowed its CLI and static-API layout.",
+  "summary": {
+   "vi": "480 component giao diện tương tác, gồm 200 phần trang web và chuyển động, sao chép được dưới dạng prompt cho AI hoặc mã; giấy phép MIT.",
+   "en": "480 interactive UI elements, including 200 website sections and motions, copyable as an AI prompt or working code; MIT licensed."
+  },
+  "evidence": [
+   "https://github.com/Seokwoooo/lucian-uxui-prompt"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "adunext-adu-motion-video",
+  "kind": "template-pack",
+  "name": "Adu Motion Video (阿杜的 AI 剪辑 Skill)",
+  "url": "https://motiongit.com/@adunext",
+  "repo": "adunext/adu-motion-video",
+  "author": "阿杜实验室 (adunext)",
+  "official": false,
+  "agents": [
+   "claude",
+   "codex"
+  ],
+  "engines": [
+   "html-css",
+   "mixed"
+  ],
+  "focus": [
+   "explainer",
+   "social-vertical",
+   "captions"
+  ],
+  "size": "Opus-made animation templates for talking-head and explainer videos, now shipped as MotionGit .motion files",
+  "license": "MIT",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "free",
+  "stars": 1272,
+  "last_update": "2026-11-14",
+  "language": [
+   "zh"
+  ],
+  "notability": "Popular Chinese template set; templates moved to the MotionGit .motion format whose terms were not readable.",
+  "summary": {
+   "vi": "Bộ template hoạt hình tiếng Trung cho video nói trước ống kính và video giải thích kiến thức, dùng với Codex hoặc Claude Code; nay phát hành dưới dạng file .motion.",
+   "en": "Chinese animation templates for talking-head and knowledge videos, used with Codex or Claude Code; now distributed as .motion files."
+  },
+  "evidence": [
+   "https://github.com/adunext/adu-motion-video"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "motionpromptgallery",
+  "kind": "gallery",
+  "name": "MotionPromptGallery",
+  "url": "https://motionpromptgallery.pages.dev",
+  "repo": "mikenevermiss/motionpromptgallery",
+  "author": "mikenevermiss",
+  "official": false,
+  "agents": [
+   "claude",
+   "chatgpt",
+   "any"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "general"
+  ],
+  "size": "178 entries across Opus 5.5, Kimi K3, Fable 5 and GPT-6 Astra",
+  "license": "MIT",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "free",
+  "stars": 74,
+  "last_update": "2026-10-19",
+  "language": [
+   "en"
+  ],
+  "notability": "Small multi-model gallery with an explicit duplicate-removal log; MIT covers code only.",
+  "summary": {
+   "vi": "Trang trưng bày 178 tác phẩm motion từ bốn model (Opus 5.5, Kimi K3, Fable 5, GPT-6 Astra), đặt cạnh prompt hoặc skill tạo ra chúng; mã nguồn MIT, nội dung thuộc tác giả.",
+   "en": "Gallery of 178 motion pieces from four models (Opus 5.5, Kimi K3, Fable 5, GPT-6 Astra) beside the prompts or skills behind them; code is MIT, content belongs to creators."
+  },
+  "evidence": [
+   "https://github.com/mikenevermiss/motionpromptgallery"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "motionvideo-xyz",
+  "kind": "gallery",
+  "name": "MotionVideo",
+  "url": "https://motionvideo.xyz/",
+  "repo": "motionvideohq/motionvideo.xyz",
+  "author": "Aniket (aniketpawar.com)",
+  "official": false,
+  "agents": [
+   "claude",
+   "any"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "general",
+   "launch-video"
+  ],
+  "size": "Gallery of AI motion videos with prompts, named techniques and agent skills; Pro prompts paid",
+  "license": "MIT",
+  "reuse_terms": "Pro agent skill, and Pro prompts are not covered by this license",
+  "can_adapt": false,
+  "price": "freemium",
+  "stars": 220,
+  "last_update": "2026-12-15",
+  "language": [
+   "en"
+  ],
+  "notability": "Open-source gallery site with paid Pro prompts; sibling repos for Fable 5.5 and Gemini 4 Neon motion design.",
+  "summary": {
+   "vi": "Thư mục video motion làm bằng AI và code, kèm prompt, kỹ thuật có tên và skill cho agent; prompt Pro phải trả phí.",
+   "en": "Directory of motion videos made with AI and code, with prompts, named techniques and agent skills; Pro prompts are paid."
+  },
+  "evidence": [
+   "https://motionvideo.xyz/",
+   "https://github.com/motionvideohq/motionvideo.xyz"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "fliki-claude-motion-graphics",
+  "kind": "gallery",
+  "name": "Fliki — Claude Motion Graphics",
+  "url": "https://fliki.ai/features/claude-motion-graphics",
+  "repo": null,
+  "author": "Fliki (Nine Thirty Five)",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "showreel",
+   "launch-video",
+   "explainer"
+  ],
+  "size": "83 Opus 5.5 videos with exact creator prompts (effort setting where stated)",
+  "license": "terms",
+  "reuse_terms": "Videos and prompts belong to their creators, credited and linked on every card.",
+  "can_adapt": false,
+  "price": "free",
+  "stars": null,
+  "last_update": null,
+  "language": [
+   "en"
+  ],
+  "notability": "Clean credit-and-link gallery that records effort level; a funnel for Fliki's hosted video tool.",
+  "summary": {
+   "vi": "83 video Opus 5.5 kèm nguyên văn prompt của tác giả và mức effort nếu tác giả có ghi; ghi công rõ ràng, có link sang công cụ video của Fliki.",
+   "en": "83 Opus 5.5 videos with each creator's exact prompt, plus the effort setting where stated; clear credits and links to Fliki's own video tool."
+  },
+  "evidence": [
+   "https://fliki.ai/features/claude-motion-graphics"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "youmind-opus-5-5-prompts",
+  "kind": "gallery",
+  "name": "YouMind — Opus 5.5 Motion Prompts",
+  "url": "https://youmind.com/opus-5-5-prompts",
+  "repo": null,
+  "author": "YouMind",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed",
+   "svg",
+   "canvas",
+   "three"
+  ],
+  "focus": [
+   "kinetic-type",
+   "ui-demo",
+   "explainer",
+   "general"
+  ],
+  "size": "~835 prompts (unlabelled counter) with 'Use this prompt' hand-off",
+  "license": "terms",
+  "reuse_terms": "Primarily sourced from public Twitter/𝕏 selections.",
+  "can_adapt": false,
+  "price": "freemium",
+  "stars": null,
+  "last_update": null,
+  "language": [
+   "en"
+  ],
+  "notability": "Large X-sourced prompt list with one-click generation; browsing free, creating needs credits.",
+  "summary": {
+   "vi": "Khoảng 835 prompt motion Opus 5.5, chủ yếu lấy từ X; nút 'Use this prompt' chuyển sang trình tạo của YouMind. Xem và sao chép miễn phí, tạo video tốn credit theo gói trả phí.",
+   "en": "About 835 Opus 5.5 motion prompts, mostly from X; 'Use this prompt' hands off to YouMind's creator. Browsing and copying are free; creating uses credits from paid plans."
+  },
+  "evidence": [
+   "https://youmind.com/opus-5-5-prompts"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "carat-prompt-gallery",
+  "kind": "gallery",
+  "name": "Carat Prompt Gallery",
+  "url": "https://carat.im/en/prompt-gallery",
+  "repo": null,
+  "author": "Paradot.Inc",
+  "official": false,
+  "agents": [
+   "claude",
+   "any"
+  ],
+  "engines": [
+   "mixed",
+   "hyperframes",
+   "gsap"
+  ],
+  "focus": [
+   "kinetic-type",
+   "general"
+  ],
+  "size": "Thousands of image and video prompts across many models; 224 Claude Opus 5.5 video prompts",
+  "license": "terms",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "freemium",
+  "stars": null,
+  "last_update": null,
+  "language": [
+   "en",
+   "ja",
+   "zh",
+   "ko"
+  ],
+  "notability": "Multi-model prompt gallery with motion and kinetic-type tags, credited X sources, several languages.",
+  "summary": {
+   "vi": "Thư viện prompt đa model, có mục video Claude Opus 5.5 gắn thẻ motion và chữ chuyển động, ghi nguồn bài đăng X; có nhiều ngôn ngữ.",
+   "en": "Multi-model prompt gallery with a Claude Opus 5.5 video section tagged motion and kinetic type, crediting X sources; several languages."
+  },
+  "evidence": [
+   "https://carat.im/en/prompt-gallery",
+   "https://carat.im/en/prompt-gallery/p/42331"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "motion-graphics-org",
+  "kind": "gallery",
+  "name": "motion-graphics.org",
+  "url": "https://motion-graphics.org/",
+  "repo": null,
+  "author": "Unnamed (independent)",
+  "official": false,
+  "agents": [
+   "claude",
+   "codex",
+   "any"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "showreel",
+   "launch-video",
+   "explainer",
+   "kinetic-type",
+   "logo"
+  ],
+  "size": "180 videos (X + YouTube), 50 creator prompts; stats checked 2026-11-17",
+  "license": "unclear",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "free",
+  "stars": null,
+  "last_update": "2026-11-17",
+  "language": [
+   "en"
+  ],
+  "notability": "Ranks by views and adds a 'How it's made' tutorial category; flags entries with no collected prompt.",
+  "summary": {
+   "vi": "Xếp hạng 180 video motion làm bằng Claude, Codex và công cụ khác theo lượt xem, kèm 50 prompt của tác giả và mục video hướng dẫn cách làm.",
+   "en": "Ranks 180 motion videos made with Claude, Codex and other tools by views, with 50 creator prompts and a how-it's-made tutorial category."
+  },
+  "evidence": [
+   "https://motion-graphics.org/",
+   "https://motion-graphics.org/prompts"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "remotion-prompt-showcase",
+  "kind": "showcase",
+  "name": "Remotion Prompt Showcase",
+  "url": "https://www.remotion.dev/prompts",
+  "repo": null,
+  "author": "Remotion AG",
+  "official": true,
+  "agents": [
+   "claude",
+   "codex",
+   "any"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "launch-video",
+   "ui-demo",
+   "charts",
+   "general"
+  ],
+  "size": "25 community prompts (3 pages), each detail page with prompt, tool and model",
+  "license": "terms",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "free",
+  "stars": null,
+  "last_update": null,
+  "language": [
+   "en"
+  ],
+  "notability": "Official engine gallery: full prompt, author, agent and model on every entry.",
+  "summary": {
+   "vi": "Trang của Remotion trưng bày 25 video cộng đồng làm bằng Remotion Skills và agent, mỗi video có prompt đầy đủ, công cụ và model.",
+   "en": "Remotion's gallery of 25 community videos made with Remotion Skills and coding agents, each with the full prompt, tool and model."
+  },
+  "evidence": [
+   "https://www.remotion.dev/prompts",
+   "https://www.remotion.dev/prompts/news-article-headline-highlight"
+  ],
+  "checked": "2026-12-19",
+  "featured": 6
+ },
+ {
+  "id": "remotion-elements",
+  "kind": "template-pack",
+  "name": "Remotion Elements",
+  "url": "https://www.remotion.dev/elements",
+  "repo": null,
+  "author": "Remotion AG",
+  "official": true,
+  "agents": [
+   "any"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "captions",
+   "charts",
+   "kinetic-type",
+   "general"
+  ],
+  "size": "45 first-party Elements in 11 categories; open Element Library format",
+  "license": "terms",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "freemium",
+  "stars": null,
+  "last_update": null,
+  "language": [
+   "en"
+  ],
+  "notability": "Official agent-installable building blocks; Remotion needs a company licence for teams of 4+.",
+  "summary": {
+   "vi": "45 khối dựng video chính thức của Remotion (phụ đề, biểu đồ, hiệu ứng chữ, bản đồ…), agent cài bằng một lệnh; công ty từ 4 người trở lên cần mua giấy phép.",
+   "en": "45 official Remotion building blocks (captions, charts, text effects, maps…) an agent installs with one command; companies of four or more need a company licence."
+  },
+  "evidence": [
+   "https://www.remotion.dev/elements",
+   "https://www.remotion.dev/elements/libraries"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "hyperframes-catalog",
+  "kind": "template-pack",
+  "name": "HyperFrames Catalog (registry)",
+  "url": "https://hyperframes.heygen.com/catalog",
+  "repo": "heygen-com/hyperframes",
+  "author": "HeyGen",
+  "official": true,
+  "agents": [
+   "claude",
+   "codex",
+   "any"
+  ],
+  "engines": [
+   "hyperframes",
+   "gsap",
+   "html-css",
+   "three"
+  ],
+  "focus": [
+   "captions",
+   "charts",
+   "kinetic-type",
+   "3d",
+   "ui-demo",
+   "general"
+  ],
+  "size": "456 registry items (238 components, 210 blocks, 8 examples)",
+  "license": "Apache-2.0",
+  "reuse_terms": "Apache 2.0 license, with no per-render fees or commercial-use thresholds.",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 110231,
+  "last_update": "2026-12-19",
+  "language": [
+   "en"
+  ],
+  "notability": "Official, largest open block library; manifests include an optional sourcePrompt field.",
+  "summary": {
+   "vi": "Thư viện chính thức của HyperFrames với khoảng 450 khối và component (chuyển cảnh, phụ đề, biểu đồ, 3D…), cài thành mã nguồn sửa được; Apache-2.0.",
+   "en": "HyperFrames' official library of about 450 blocks and components (transitions, captions, charts, 3D…) installed as editable source; Apache-2.0."
+  },
+  "evidence": [
+   "https://hyperframes.heygen.com/catalog",
+   "https://github.com/heygen-com/hyperframes/blob/main/registry/registry.json"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "hyperframes-showcase",
+  "kind": "showcase",
+  "name": "HyperFrames Showcase / Launch videos",
+  "url": "https://hyperframes.heygen.com/showcase",
+  "repo": null,
+  "author": "HeyGen",
+  "official": true,
+  "agents": [
+   "claude",
+   "codex",
+   "any"
+  ],
+  "engines": [
+   "hyperframes"
+  ],
+  "focus": [
+   "launch-video",
+   "showreel",
+   "captions"
+  ],
+  "size": "Launch films, talking-head edits, 1:1 recreations; 12 top blocks + 9 project templates",
+  "license": "unclear",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "free",
+  "stars": null,
+  "last_update": null,
+  "language": [
+   "en"
+  ],
+  "notability": "Official proof gallery; no per-video prompt or source, but 'Try in Studio' links carry starter prompts.",
+  "summary": {
+   "vi": "Trang trưng bày chính thức của HyperFrames: phim ra mắt, video nói chuyện đã biên tập, bản dựng lại 1:1 (tính năng của gói Pro); không công bố prompt cho từng video.",
+   "en": "HyperFrames' official showcase: launch films, edited talking-head videos and 1:1 recreations (a HyperFrames Pro feature); no per-video prompt is published."
+  },
+  "evidence": [
+   "https://hyperframes.heygen.com/showcase",
+   "https://hyperframes.heygen.com/launch-videos"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "openmotion-templates",
+  "kind": "template-pack",
+  "name": "OpenMotion templates & Motion.md guides",
+  "url": "https://github.com/nexu-io/openmotion",
+  "repo": "nexu-io/openmotion",
+  "author": "nexu-io (Open Design team)",
+  "official": true,
+  "agents": [
+   "claude",
+   "codex",
+   "any"
+  ],
+  "engines": [
+   "openmotion",
+   "hyperframes",
+   "gsap"
+  ],
+  "focus": [
+   "launch-video",
+   "social-vertical",
+   "general"
+  ],
+  "size": "300+ Motion.md guides; ~21 README examples with recreate prompts",
+  "license": "Apache-2.0",
+  "reuse_terms": null,
+  "can_adapt": true,
+  "price": "free",
+  "stars": 20312,
+  "last_update": "2026-12-19",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Open alternative to Claude Motion; guides adaptable under Apache-2.0, but reference footage and brands keep their own rights.",
+  "summary": {
+   "vi": "Thư viện template của OpenMotion: hơn 300 hướng dẫn Motion.md để dựng lại video tham chiếu thành motion graphics theo bộ nhận diện thương hiệu; Apache-2.0.",
+   "en": "OpenMotion's template library: 300+ Motion.md guides to recreate reference videos as on-brand motion graphics; Apache-2.0."
+  },
+  "evidence": [
+   "https://github.com/nexu-io/openmotion"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "open-design-prompts",
+  "kind": "gallery",
+  "name": "Open Design — Design Prompt Library",
+  "url": "https://open-design.ai/prompts/",
+  "repo": null,
+  "author": "OpenDesign (nexu-io)",
+  "official": false,
+  "agents": [
+   "any"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "general",
+   "ui-animation"
+  ],
+  "size": "930 prompts, 420 in Motion",
+  "license": "unclear",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "freemium",
+  "stars": null,
+  "last_update": null,
+  "language": [
+   "en"
+  ],
+  "notability": "Large prompt list with a big Motion section; engine and prompt licence not stated on the listing.",
+  "summary": {
+   "vi": "Thư viện prompt thiết kế lớn, trong đó 420 prompt thuộc mục Motion, mỗi prompt có ảnh minh họa và nút sao chép; chưa ghi giấy phép.",
+   "en": "Large design prompt library with 420 prompts in its Motion section, each with a preview image and copy button; licence not stated."
+  },
+  "evidence": [
+   "https://open-design.ai/prompts/"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "html-video-templates",
+  "kind": "template-pack",
+  "name": "html-video templates",
+  "url": "https://github.com/nexu-io/html-video",
+  "repo": "nexu-io/html-video",
+  "author": "nexu-io (Open Design team)",
+  "official": true,
+  "agents": [
+   "claude",
+   "codex",
+   "gemini",
+   "cursor",
+   "any"
+  ],
+  "engines": [
+   "hyperframes",
+   "html-css"
+  ],
+  "focus": [
+   "launch-video",
+   "charts",
+   "general"
+  ],
+  "size": "21 templates, each with a manifest of use, inputs and licence",
+  "license": "Apache-2.0",
+  "reuse_terms": null,
+  "can_adapt": true,
+  "price": "free",
+  "stars": 5035,
+  "last_update": "2026-11-17",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Only open template layer planning several render engines; per-template licence manifest.",
+  "summary": {
+   "vi": "21 template video HTML, mỗi template có tệp mô tả cách dùng, đầu vào và giấy phép, chạy được với nhiều agent; định hướng hỗ trợ nhiều engine render.",
+   "en": "21 HTML video templates, each with a manifest of use, inputs and licence, working with many agents; aims to support several render engines."
+  },
+  "evidence": [
+   "https://github.com/nexu-io/html-video"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "remocn",
+  "kind": "template-pack",
+  "name": "Remocn",
+  "url": "https://remocn.dev/",
+  "repo": "Remocn/remocn",
+  "author": "Remocn (independent)",
+  "official": false,
+  "agents": [
+   "claude",
+   "codex",
+   "cursor",
+   "any"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "kinetic-type",
+   "logo",
+   "captions",
+   "ui-demo",
+   "general"
+  ],
+  "size": "935 Remotion components + 5 templates; MCP with plan_video",
+  "license": "MIT",
+  "reuse_terms": null,
+  "can_adapt": true,
+  "price": "free",
+  "stars": 2247,
+  "last_update": "2026-12-14",
+  "language": [
+   "en"
+  ],
+  "notability": "Largest open Remotion component registry with a full agent surface (MCP, skill, plugin).",
+  "summary": {
+   "vi": "Kho 935 component Remotion mã nguồn mở (chữ, số liệu, chuyển cảnh, logo, phụ đề…), có MCP lên kế hoạch video cho agent; giấy phép MIT.",
+   "en": "935 open Remotion components (type, numbers, transitions, logos, captions…) with an MCP that plans videos for agents; MIT licensed."
+  },
+  "evidence": [
+   "https://remocn.dev/",
+   "https://github.com/Remocn/remocn"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "scenes-design",
+  "kind": "marketplace",
+  "name": "Scenes",
+  "url": "https://scenes.design/",
+  "repo": null,
+  "author": "DeepQuery Ltd (UK)",
+  "official": false,
+  "agents": [
+   "claude",
+   "chatgpt",
+   "codex"
+  ],
+  "engines": [
+   "hyperframes",
+   "gsap",
+   "three"
+  ],
+  "focus": [
+   "explainer",
+   "3d",
+   "launch-video",
+   "general"
+  ],
+  "size": "≈400 finished HyperFrames scenes, each with the prompt that made it",
+  "license": "terms",
+  "reuse_terms": "Client work needs the Studio plan.",
+  "can_adapt": false,
+  "price": "freemium",
+  "stars": null,
+  "last_update": null,
+  "language": [
+   "en"
+  ],
+  "notability": "Finished code scenes with prompts, delivered via MCP connector and skill; copies metered by plan.",
+  "summary": {
+   "vi": "Thư viện khoảng 400 cảnh motion hoàn chỉnh làm bằng HyperFrames, mỗi cảnh kèm prompt; xem miễn phí, sao chép theo gói trả phí.",
+   "en": "About 400 finished HyperFrames motion scenes, each with its prompt; browsing is free, copying is metered by paid plan."
+  },
+  "evidence": [
+   "https://scenes.design/",
+   "https://scenes.design/llms.txt"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "autoae-prompt-world",
+  "kind": "marketplace",
+  "name": "AutoAE — Prompt World",
+  "url": "https://autoae.online/ai-prompts",
+  "repo": null,
+  "author": "AutoAE",
+  "official": false,
+  "agents": [
+   "claude",
+   "any"
+  ],
+  "engines": [
+   "mixed",
+   "remotion",
+   "three"
+  ],
+  "focus": [
+   "social-vertical",
+   "launch-video",
+   "kinetic-type",
+   "explainer"
+  ],
+  "size": "86 resources, each a skill with a short prompt",
+  "license": "terms",
+  "reuse_terms": "You may not resell the Skill, its prompt or the files it includes",
+  "can_adapt": false,
+  "price": "freemium",
+  "stars": null,
+  "last_update": null,
+  "language": [
+   "en"
+  ],
+  "notability": "Original designer-built skill+prompt pairs; unlocked per item with credits.",
+  "summary": {
+   "vi": "86 tài nguyên, mỗi cái gồm skill và prompt ngắn cho agent: video ngắn, ra mắt sản phẩm, chữ chuyển động, đồ họa thông tin. Mở khóa bằng credit trong 24 giờ; gói miễn phí có watermark, chỉ dùng phi thương mại.",
+   "en": "86 skill-and-prompt resources for shorts, launches, titles and infographics, unlocked with credits for 24 hours; the free tier adds a watermark and is noncommercial only."
+  },
+  "evidence": [
+   "https://autoae.online/ai-prompts"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "keyframes-packs",
+  "kind": "template-pack",
+  "name": "Keyframes packs",
+  "url": "https://getkeyframes.com/",
+  "repo": null,
+  "author": "KAIROTECHNOLOGIES FZCO",
+  "official": false,
+  "agents": [
+   "claude",
+   "codex",
+   "cursor",
+   "gemini",
+   "any"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "social-vertical",
+   "explainer",
+   "ui-demo"
+  ],
+  "size": "4 packs, $39–$249 on sale",
+  "license": "terms",
+  "reuse_terms": "Every pack includes commercial use.",
+  "can_adapt": false,
+  "price": "paid",
+  "stars": null,
+  "last_update": null,
+  "language": [
+   "en"
+  ],
+  "notability": "Closed paid packs an agent runs locally to make vertical explainer reels.",
+  "summary": {
+   "vi": "Gói trả phí ($39–$249) là thư mục tải về để agent chạy trên máy, làm reel giải thích kiến thức hoặc demo sản phẩm; mọi gói đều cho phép dùng thương mại.",
+   "en": "Paid packs ($39–$249): a downloadable folder your coding agent runs locally to make explainer or product-demo reels; every pack allows commercial use."
+  },
+  "evidence": [
+   "https://getkeyframes.com/"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "roo-newsletter-motion-prompts",
+  "kind": "newsletter",
+  "name": "Roo's Newsletter — Claude motion graphics prompts",
+  "url": "https://roo.beehiiv.com/p/claude-motion-graphics-prompts",
+  "repo": null,
+  "author": "Ved Vyas (Roo's Newsletter)",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "hyperframes",
+   "remotion"
+  ],
+  "focus": [
+   "kinetic-type",
+   "charts",
+   "captions",
+   "launch-video",
+   "social-vertical"
+  ],
+  "size": "24 prompt blocks (21 prompts + 3 follow-ups; 4 render-tested) + 46-prompt paid pack",
+  "license": "none",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "freemium",
+  "stars": null,
+  "last_update": "2026-11-28",
+  "language": [
+   "en"
+  ],
+  "notability": "Rare honest test log of first renders; includes Hindi/festival templates.",
+  "summary": {
+   "vi": "Bài bản tin với 24 khối prompt (21 prompt tạo video và 3 tin nhắn rà soát) cho chữ chuyển động, biểu đồ, lower third, video dọc; có nhật ký render thử thật và gói trả phí.",
+   "en": "Newsletter post with 24 copy-ready blocks (21 prompts, 3 review follow-ups) for kinetic type, charts, lower thirds and vertical video; includes a real render test log and a paid pack."
+  },
+  "evidence": [
+   "https://roo.beehiiv.com/p/claude-motion-graphics-prompts"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "openmontage-prompt-gallery",
+  "kind": "prompt-repo",
+  "name": "OpenMontage Prompt Gallery",
+  "url": "https://github.com/OpenMontageInc/OpenMontage/blob/main/PROMPT_GALLERY.md",
+  "repo": "OpenMontageInc/OpenMontage",
+  "author": "OpenMontage",
+  "official": false,
+  "agents": [
+   "claude",
+   "codex",
+   "any"
+  ],
+  "engines": [
+   "remotion",
+   "hyperframes",
+   "genai-video"
+  ],
+  "focus": [
+   "explainer",
+   "launch-video",
+   "charts",
+   "kinetic-type"
+  ],
+  "size": "21 prompts in 6 sections + 3 zero-key demos",
+  "license": "AGPL-3.0",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "free",
+  "stars": 89551,
+  "last_update": "2026-12-18",
+  "language": [
+   "en"
+  ],
+  "notability": "Prompt gallery of a very popular open video system; mixes code motion with generative clips.",
+  "summary": {
+   "vi": "Bộ 21 prompt mẫu của hệ thống làm video OpenMontage: video giải thích dữ liệu, pitch khởi nghiệp, chữ chuyển động, kết hợp motion bằng code với clip AI.",
+   "en": "21 sample prompts from the OpenMontage video system: data explainers, startup pitches, kinetic type, mixing code motion with AI-generated clips."
+  },
+  "evidence": [
+   "https://raw.githubusercontent.com/calesthio/OpenMontage/main/PROMPT_GALLERY.md"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "awesome-code-video",
+  "kind": "awesome-list",
+  "name": "Awesome Code Video",
+  "url": "https://awesomecodevideo.com/",
+  "repo": "imjszhang/awesome-code-video",
+  "author": "imjszhang",
+  "official": false,
+  "agents": [
+   "any"
+  ],
+  "engines": [
+   "remotion",
+   "hyperframes",
+   "mixed"
+  ],
+  "focus": [
+   "launch-video",
+   "explainer",
+   "charts",
+   "general"
+  ],
+  "size": "267 reusable examples, recipes and styles with reuse notes",
+  "license": "CC0-1.0",
+  "reuse_terms": "Only public, inspectable resources with clear reuse permissions are included.",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 19,
+  "last_update": "2026-12-16",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Small but licence-aware list: excludes non-commercial or unclear sources.",
+  "summary": {
+   "vi": "Danh sách tài nguyên làm video bằng AI và code: mẫu, công thức, phong cách, có ghi chú quyền tái sử dụng; chỉ nhận nguồn có giấy phép rõ ràng.",
+   "en": "List of resources for making video with AI and code — templates, recipes, styles — with reuse notes; only includes clearly licensed sources."
+  },
+  "evidence": [
+   "https://github.com/imjszhang/awesome-code-video"
+  ],
+  "checked": "2026-12-19"
+ },
+ {
+  "id": "motionsites-ai",
+  "kind": "marketplace",
+  "name": "MotionSites",
+  "url": "https://motionsites.ai/",
+  "repo": null,
+  "author": "Viktor Oddy (sole trader)",
+  "official": false,
+  "agents": [
+   "any"
+  ],
+  "engines": [
+   "html-css",
+   "three"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "size": "AI website prompts and 3D templates (13 pages of listings); free + Unlimited plan",
+  "license": "terms",
+  "reuse_terms": null,
+  "can_adapt": false,
+  "price": "freemium",
+  "stars": null,
+  "last_update": null,
+  "language": [
+   "en"
+  ],
+  "notability": "Popular source of animated-hero website prompts; a GitHub mirror was removed by DMCA in Sept 2026.",
+  "summary": {
+   "vi": "Kho prompt và template website có chuyển động, hero 3D để dán vào AI; có bản miễn phí và gói trả phí. Đã có thông báo DMCA gửi tới một repo GitHub sao chép prompt trả phí của trang.",
+   "en": "Prompts and templates for animated, 3D-hero websites to paste into an AI; free and paid tiers. A DMCA notice was filed against a GitHub repo copying its paid prompts."
+  },
+  "evidence": [
+   "https://motionsites.ai/",
+   "https://github.com/github/dmca/blob/master/2026/09/2026-09-09-motionsites.md"
+  ],
+  "checked": "2026-12-19"
+ }
+]

@@ -10,6 +10,8 @@
 //   r/registry.json, r/blocks/<id>/...        HyperFrames registry: `hyperframes add <id>`
 //   r/elements/<id>.json                      Remotion Element payloads (also embedded in the entry pages)
 //   compare/, en/compare/                     the same brief on two engines, side by side
+//   skills/, prompts/ (+ en/)                 directory of third-party motion skills and prompt collections (links only)
+//   prompt-library/, p/<id>/ (+ en/)          openly licensed motion prompts with Vietnamese translations, credited to their source
 //   api/catalog.json, api/entries/<id>.json   public JSON
 //   install/<id>.md, llms.txt, llms-full.txt, sitemap.xml, robots.txt
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, cpSync, readdirSync, statSync } from "node:fs";
@@ -20,6 +22,8 @@ import { listEntries } from "./validate.mjs";
 import { blockHtml, assetFiles, declaredVariables, mountSnippet } from "./blockify.mjs";
 import * as remotion from "./remotion.mjs";
 import * as fframes from "./fframes.mjs";
+import { loadDirectory, licenseGroup } from "./directory.mjs";
+import { loadPromptLibrary } from "./prompt-library.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -158,6 +162,52 @@ const T = {
     sameBrief: "Same brief on another engine", similarity: "Poster frame similarity (SSIM)", renderTime: "Render (vi)", fileSize: "MP4 (vi)", codeSize: "Source", installVia: "Install with",
     open: "Open entry", lines: "lines", engineCount: "engines",
     elements: "Remotion Elements", elementsLead: "The library's Remotion entries, each one a Remotion Element. Add the library to Remotion Studio to preview and drag them in, or install one with its command.", addLibrary: "Add the library to Remotion Studio (Remotion ≥ 4.0.547):",
+  },
+};
+
+// Directory strings (third-party skills and prompt collections).
+const DT = {
+  vi: {
+    skills: "Skill Motion", prompts: "Kho prompt Motion", recipes: "Công thức có demo", navSkills: "Skill", navPrompts: "Kho prompt", navCompare: "So sánh",
+    skillsLead: "Skill, plugin và MCP về motion, hoạt hình và video bằng code cho Claude, Codex, Gemini, Cursor. Sắp theo mức đáng chú ý: của chính hãng engine trước, rồi theo số sao GitHub và lượt cài.",
+    promptsLead: "Thư viện, kho GitHub và bộ sưu tập prompt để AI làm motion graphics, video ra mắt sản phẩm, chữ động và hoạt hình giao diện.",
+    recipesLead: "Công thức do Motion Cookbook tự viết: mỗi mục có demo tiếng Việt và tiếng Anh render từ mã, kiểm tra ở mỗi lần build, cài bằng một lệnh.",
+    linksOnly: "Motion Cookbook chỉ liên kết tới các mục này và tự viết phần mô tả; nội dung thuộc về tác giả của chúng. Số sao và ngày cập nhật lấy từ GitHub vào ngày kiểm tra.",
+    kind: "Loại", agent: "Agent", engine: "Engine", focus: "Dùng cho", license: "Giấy phép", price: "Giá",
+    official: "chính hãng", stars: "sao", installs: "lượt cài", updated: "cập nhật", checked: "kiểm tra", open: "Mở", repo: "Mã nguồn", install: "Cài",
+    seeAll: (n, what) => `Xem tất cả ${n} ${what}`, items: "mục", none: "Không có mục nào khớp.",
+    licenseGroups: { permissive: "Mở (MIT, Apache, CC0…)", copyleft: "Copyleft (GPL, AGPL…)", none: "Không ghi giấy phép", other: "Khác / điều khoản riêng" },
+    prices: { free: "Miễn phí", freemium: "Có bản trả phí", paid: "Trả phí" },
+    kinds: { skill: "skill", "skill-pack": "bộ skill", plugin: "plugin", toolkit: "bộ công cụ", extension: "extension", rules: "rules", mcp: "MCP", gallery: "thư viện video", "prompt-repo": "kho GitHub", "awesome-list": "danh sách awesome", "template-pack": "bộ template", marketplace: "chợ prompt", newsletter: "bản tin", showcase: "trưng bày" },
+    noLicense: "Repo không ghi giấy phép: chỉ xem và học, đừng chép mã khi chưa hỏi tác giả.",
+    pl: "Thư viện prompt Motion", navPl: "Prompt", plDoor: "prompt Motion giấy phép mở",
+    plLead: "Prompt motion có giấy phép mở (CC0, MIT, Apache, CC BY) gom từ các kho khác. Mỗi prompt ghi rõ nguồn, tác giả và giấy phép; bản dịch dùng cùng giấy phép với bản gốc.",
+    plViCount: (n, all) => `${n}/${all} prompt đã có bản dịch tiếng Việt đầy đủ; các prompt còn lại có tiêu đề và mô tả tiếng Việt, nội dung giữ bản gốc.`,
+    plVi: "Prompt tiếng Việt", plOrig: "Bản gốc", plCode: "Mã đi kèm", plSource: "Nguồn và giấy phép", plTranslated: "Bản dịch tiếng Việt do Motion Cookbook thực hiện, dùng cùng giấy phép với bản gốc. Khi có chỗ khác nhau, bản gốc là chuẩn.",
+    plNoVi: "Chưa có bản tiếng Việt.", plFrom: "Từ", plAuthor: "Tác giả", plLicense: "Giấy phép", plOriginal: "Xem bản gốc và video", plLicenseText: "Toàn văn giấy phép", plSourceF: "Nguồn",
+    langNames: { en: "tiếng Anh", pt: "tiếng Bồ Đào Nha", ja: "tiếng Nhật", ko: "tiếng Hàn", zh: "tiếng Trung", vi: "tiếng Việt" },
+    cautions: { account: "cần tài khoản", cloud: "chạy trên máy chủ của hãng", credits: "tốn credit", "paid-app": "cần phần mềm trả phí", "writes-app": "sửa trực tiếp dự án trong app", "runs-code": "chạy được mã tuỳ ý", telemetry: "gửi telemetry, tắt được", "edits-config": "tự sửa cấu hình MCP của agent", "curl-sh": "cài bằng curl | sh", "name-clash": "trùng tên với server khác", "bundles-others": "chứa bản chép skill của người khác", copyleft: "giấy phép copyleft" },
+  },
+  en: {
+    skills: "Motion skills", prompts: "Motion prompt collections", recipes: "Recipes with demos", navSkills: "Skills", navPrompts: "Collections", navCompare: "Compare",
+    skillsLead: "Skills, plugins and MCP servers for motion, animation and video made with code, for Claude, Codex, Gemini and Cursor. Strongest first: engine vendors' own, then by GitHub stars and installs.",
+    promptsLead: "Galleries, GitHub repos and collections of prompts for AI-made motion graphics, product launch videos, kinetic type and UI animation.",
+    recipesLead: "Recipes written by Motion Cookbook: each has Vietnamese and English demos rendered from code, checked on every build, installable with one command.",
+    linksOnly: "Motion Cookbook only links to these items and writes its own descriptions; their content belongs to their authors. Stars and update dates come from GitHub on the check date.",
+    kind: "Kind", agent: "Agent", engine: "Engine", focus: "Good for", license: "Licence", price: "Price",
+    official: "official", stars: "stars", installs: "installs", updated: "updated", checked: "checked", open: "Open", repo: "Source", install: "Install",
+    seeAll: (n, what) => `See all ${n} ${what}`, items: "items", none: "No items match.",
+    licenseGroups: { permissive: "Open (MIT, Apache, CC0…)", copyleft: "Copyleft (GPL, AGPL…)", none: "No licence stated", other: "Other / own terms" },
+    prices: { free: "Free", freemium: "Has paid tier", paid: "Paid" },
+    kinds: { skill: "skill", "skill-pack": "skill pack", plugin: "plugin", toolkit: "toolkit", extension: "extension", rules: "rules", mcp: "MCP", gallery: "video gallery", "prompt-repo": "GitHub repo", "awesome-list": "awesome list", "template-pack": "template pack", marketplace: "marketplace", newsletter: "newsletter", showcase: "showcase" },
+    noLicense: "No licence in the repo: read and learn, but don't copy code without asking the author.",
+    pl: "Motion prompt library", navPl: "Prompts", plDoor: "openly licensed prompts",
+    plLead: "Openly licensed motion prompts (CC0, MIT, Apache, CC BY) gathered from other collections. Each prompt names its source, author and licence; Vietnamese translations carry the original's licence.",
+    plViCount: (n, all) => `${n} of ${all} prompts have a full Vietnamese translation; the rest have Vietnamese titles and summaries.`,
+    plVi: "Vietnamese prompt", plOrig: "Original", plCode: "Code that comes with it", plSource: "Source and licence", plTranslated: "Vietnamese translation by Motion Cookbook, under the same licence as the original. Where they differ, the original wins.",
+    plNoVi: "No Vietnamese translation yet.", plFrom: "From", plAuthor: "Author", plLicense: "Licence", plOriginal: "See the original and its video", plLicenseText: "Full licence text", plSourceF: "Source",
+    langNames: { en: "English", pt: "Portuguese", ja: "Japanese", ko: "Korean", zh: "Chinese", vi: "Vietnamese" },
+    cautions: { account: "needs an account", cloud: "runs on the vendor's servers", credits: "uses credits", "paid-app": "needs paid software", "writes-app": "edits live projects in the app", "runs-code": "can run arbitrary code", telemetry: "sends telemetry, can opt out", "edits-config": "edits the agent's MCP config", "curl-sh": "installs with curl | sh", "name-clash": "name clashes with another server", "bundles-others": "bundles copies of others' skills", copyleft: "copyleft licence" },
   },
 };
 // Search ignores case and Vietnamese marks ("so" finds "số"); the page script folds the query the same way.
@@ -396,6 +446,32 @@ const compareUrl = (lang) => (lang === "vi" ? "/compare/" : "/en/compare/");
 const pairs = api.filter((a) => a.same_brief.length && !byId[a.id].e.same_brief_as).map((a) => [a.id, ...a.same_brief]);
 const elementsUrl = (lang) => (lang === "vi" ? "/elements/" : "/en/elements/");
 const relements = api.filter((a) => a.engine === "remotion");
+const DIR = loadDirectory(ROOT);
+if (DIR.errors.length) { console.error(DIR.errors.join("\n")); process.exit(1); }
+const dirUrl = (lang, kind) => (lang === "vi" ? `/${kind}/` : `/en/${kind}/`);
+const KINDS = ["skills", "prompts"];
+// Strongest first: vendor-made, then featured, then GitHub stars / skills.sh installs.
+// Skills: vendor-made first. Prompt collections: the hand-picked featured ones first (vendor registries are not prompt collections first and foremost).
+const score = (d) => (d.featured ? 4e9 - d.featured * 1e7 : (d.official ? 1e9 : 0) + (d.stars || 0) + (d.installs || 0) / 5);
+for (const k of KINDS) DIR[k].sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
+const PL = loadPromptLibrary(ROOT);
+if (PL.errors.length) { console.error(PL.errors.join("\n")); process.exit(1); }
+{
+  const rank = (id) => PL.sources.find((x) => x.id === id)?.rank ?? 99;
+  PL.sources.sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
+  PL.items.sort((a, b) => rank(a.source) - rank(b.source));
+}
+const plUrl = (lang) => (lang === "vi" ? "/prompt-library/" : "/en/prompt-library/");
+const pUrl = (lang, id) => (lang === "vi" ? `/p/${id}/` : `/en/p/${id}/`);
+const plSource = Object.fromEntries(PL.sources.map((x) => [x.id, x]));
+const plIndex = (it) => ({ id: it.id, title: it.title, summary: it.summary, source: it.source, license: it.license || plSource[it.source].license, lang: it.prompt.lang, has_vi: Boolean(it.prompt.vi), engines: it.engines, focus: it.focus, tags: it.tags || [], url: abs(pUrl("en", it.id)), json: abs(`/api/prompt-library/${it.id}.json`), source_url: it.source_url });
+if (PL.items.length) {
+  write("api/prompt-library.json", JSON.stringify({ name: `${config.name.en}: motion prompt library`, url: abs(plUrl("en")), note: "Openly licensed prompts imported from other collections, each with its source link and licence; Vietnamese translations by Motion Cookbook under the same licence as the original.", sources: PL.sources.map(({ notes, ...x }) => x), count: PL.items.length, items: PL.items.map(plIndex) }, null, 2) + "\n");
+  for (const it of PL.items) write(`api/prompt-library/${it.id}.json`, JSON.stringify({ ...it, license: it.license || plSource[it.source].license, attribution: plSource[it.source].attribution, source_info: { name: plSource[it.source].name, url: plSource[it.source].url, license_url: plSource[it.source].license_url } }, null, 2) + "\n");
+  if (existsSync(join(ROOT, "prompt-library", "licenses"))) cpSync(join(ROOT, "prompt-library", "licenses"), join(OUT, "prompt-library", "licenses"), { recursive: true });
+}
+const dirApi = (d) => ({ ...d, license_group: licenseGroup(d.license) });
+for (const k of KINDS) write(`api/${k}.json`, JSON.stringify({ name: `${config.name.en}: ${k === "skills" ? "motion skills" : "motion prompt collections"}`, url: abs(dirUrl("en", k)), note: "Third-party items. Motion Cookbook links to them and describes them in its own words; their content belongs to their authors.", count: DIR[k].length, items: DIR[k].map(dirApi) }, null, 2) + "\n");
 // Remotion Element library: a gallery page without payloads (per Remotion's docs) and a Markdown index for agents.
 if (relements.length) write("elements/llms.txt", `# ${config.name.en}: Remotion Elements
 
@@ -570,6 +646,18 @@ How to use it as an agent:
 - One entry as a standalone video: ${abs("/dl/{id}.zip")} (HyperFrames project, a Remotion project: npm install, then npx remotion render, or an fframes crate: cargo run --release -- render)
 - Everything in one file: ${abs("/llms-full.txt")}
 
+## Prompt library (openly licensed, with Vietnamese translations)
+
+- ${PL.items.length} motion prompts from ${PL.sources.length} openly licensed collections (${PL.sources.map((x) => `${x.name}, ${x.license}`).join("; ")}), each with its original text, a Vietnamese translation and its source link: ${abs(plUrl("en"))}; index JSON ${abs("/api/prompt-library.json")}; one prompt ${abs("/api/prompt-library/{id}.json")}
+
+## Directory (third-party, links only)
+
+- Motion skills, plugins and MCP servers for coding agents (${DIR.skills.length}): ${abs(dirUrl("en", "skills"))}, JSON ${abs("/api/skills.json")}
+- Motion prompt collections and galleries (${DIR.prompts.length}): ${abs(dirUrl("en", "prompts"))}, JSON ${abs("/api/prompts.json")}
+
+${DIR.skills.map((d) => `- [${d.name}](${d.url}) (skill; ${d.agents.join(", ")}; ${d.engines.join(", ")}; ${d.license})${d.install ? `: \`${d.install}\`` : ""}. ${d.summary.en}`).join("\n")}
+${DIR.prompts.map((d) => `- [${d.name}](${d.url}) (prompt collection; ${d.size || ""}; ${d.license}). ${d.summary.en}`).join("\n")}
+
 ## Entries
 
 ${api.map((a) => `- [${a.title.en}](${abs(`/install/${a.id}.md`)}): ${a.summary.en} (${a.engine}; ${a.video_type.join(", ")}; ${a.format.width}×${a.format.height}, ${a.format.duration_s} s; ${a.license})`).join("\n")}
@@ -586,6 +674,8 @@ write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${abs("/sitemap.xml")}\n`
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${LANGS.map((l) => `  <url><loc>${abs(pageUrl(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(pageUrl(o))}"/>`).join("")}</url>`).join("\n")}
+${PL.items.length ? [plUrl, ...PL.items.map((it) => (l) => pUrl(l, it.id))].flatMap((u) => LANGS.map((l) => `  <url><loc>${abs(u(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(u(o))}"/>`).join("")}</url>`)).join("\n") : ""}
+${KINDS.filter((k) => DIR[k].length).flatMap((k) => LANGS.map((l) => `  <url><loc>${abs(dirUrl(l, k))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(dirUrl(o, k))}"/>`).join("")}</url>`)).join("\n")}
 ${relements.length ? LANGS.map((l) => `  <url><loc>${abs(elementsUrl(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(elementsUrl(o))}"/>`).join("")}</url>`).join("\n") : ""}
 ${pairs.length ? LANGS.map((l) => `  <url><loc>${abs(compareUrl(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(compareUrl(o))}"/>`).join("")}</url>`).join("\n") : ""}
 ${api.flatMap((a) => LANGS.map((l) => `  <url><loc>${abs(pageUrl(l, a.id))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(pageUrl(o, a.id))}"/>`).join("")}
@@ -606,7 +696,7 @@ header.top{border-bottom:1px solid var(--line);background:rgba(13,15,19,.9);posi
 header.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
 .brand{font-weight:800;color:var(--ink);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
 .brand i{width:22px;height:22px;border-radius:6px;background:var(--accent);display:inline-block}
-.spacer{flex:1}.navlink{color:var(--muted);font-size:14px}
+.spacer{flex:1}.navlink{color:var(--muted);font-size:14px;white-space:nowrap}
 .hero{padding:44px 0 18px}.hero h1{font-size:40px;line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}.hero p{color:var(--soft);max-width:760px;margin:0;font-size:17px}
 .toolbar{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(6,minmax(110px,1fr));gap:10px;padding:18px 0 8px}
 .toolbar input,.toolbar select{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px}
@@ -664,6 +754,16 @@ dl.kv{display:grid;grid-template-columns:200px 1fr;gap:8px 14px;margin:0}dl.kv d
 .pair.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.pair.n3.tall{grid-template-columns:repeat(3,minmax(0,300px))}
 .na{color:var(--muted)}
 .cmp{margin:26px 0 40px}.cmp h2{font-size:22px;margin:0 0 10px}.cmp table{margin-top:10px}
+.doors{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 4px}.door{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;color:var(--soft);min-width:190px}
+.door b{font-size:28px;color:var(--ink);line-height:1.1}.door:hover{border-color:var(--accent);text-decoration:none}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.shead h2 a{color:var(--ink)}
+.home-dir{margin:26px 0 10px}.home-dir .grid{padding-bottom:0;margin-top:12px}
+.dgrid{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.dcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column}.dcard .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px}.dcard h2{font-size:18px;margin:0}.dcard p{margin:0;color:var(--soft);font-size:14px}
+.dcard h2 a{color:var(--ink)}.dcard .by{color:var(--muted);font-size:13px}.dcard pre{font-size:12px;padding:9px 60px 9px 11px}
+.pcard{color:inherit}.pcard:hover{border-color:#3a4150;text-decoration:none}.pcard h2{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:4px}.tag{font-size:11.5px;color:var(--muted);background:var(--panel2);border-radius:6px;padding:0 7px}
+.chip.warn{color:#e8b04a;border-color:rgba(232,176,74,.35)}.small{font-size:12.5px}.links{font-size:14px;margin-top:2px!important}
 @media (max-width:600px){.navlink.machine{display:none}}
 @media (max-width:900px){.toolbar{grid-template-columns:1fr 1fr}.cols,.about,.art,.pair,.pair.n3,.pair.n3.tall{grid-template-columns:1fr}.demos{grid-template-columns:1fr}.files{columns:1}dl.kv{grid-template-columns:1fr}.hero h1{font-size:30px}}
 `;
@@ -732,8 +832,11 @@ ${head}
 <header class="top"><div class="wrap">
   <a class="brand" href="${href(pageUrl(lang))}"><i></i>${esc(config.name[lang])}</a>
   <span class="spacer"></span>
-  ${pairs.length ? `<a class="navlink" href="${href(compareUrl(lang))}">${t.compare}</a>` : ""}
-  ${relements.length ? `<a class="navlink" href="${href(elementsUrl(lang))}">${t.elements}</a>` : ""}
+  ${PL.items.length ? `<a class="navlink" href="${href(plUrl(lang))}">${DT[lang].navPl}</a>` : ""}
+  ${DIR.skills.length ? `<a class="navlink" href="${href(dirUrl(lang, "skills"))}">${DT[lang].navSkills}</a>` : ""}
+  ${DIR.prompts.length ? `<a class="navlink" href="${href(dirUrl(lang, "prompts"))}">${DT[lang].navPrompts}</a>` : ""}
+  ${pairs.length ? `<a class="navlink" href="${href(compareUrl(lang))}">${DT[lang].navCompare}</a>` : ""}
+  ${relements.length ? `<a class="navlink" href="${href(elementsUrl(lang))}">Elements</a>` : ""}
   <a class="navlink machine" href="${href("/llms.txt")}">llms.txt</a>
   <a class="navlink machine" href="${href("/api/catalog.json")}">JSON</a>
   <a class="navlink" href="${href(alt[lang === "vi" ? "en" : "vi"])}" hreflang="${lang === "vi" ? "en" : "vi"}">${t.other}</a>
@@ -767,7 +870,12 @@ function gallery(lang) {
 </a>`;
   }).join("\n");
   const body = `<main class="wrap">
-<div class="hero"><h1>${esc(config.name[lang])}</h1><p>${esc(config.tagline[lang])}</p></div>
+<div class="hero"><h1>${esc(config.name[lang])}</h1><p>${esc(config.tagline[lang])}</p>
+<div class="doors">${PL.items.length ? `<a class="door" href="${href(plUrl(lang))}"><b>${PL.items.length}</b>${DT[lang].plDoor}</a>` : ""}${DIR.skills.length ? `<a class="door" href="${href(dirUrl(lang, "skills"))}"><b>${DIR.skills.length}</b>${DT[lang].skills}</a>` : ""}${DIR.prompts.length ? `<a class="door" href="${href(dirUrl(lang, "prompts"))}"><b>${DIR.prompts.length}</b>${DT[lang].prompts}</a>` : ""}<a class="door" href="#recipes"><b>${api.length}</b>${DT[lang].recipes}</a></div></div>
+${plTeaser(lang)}
+${dirTeaser(lang, "skills")}
+${dirTeaser(lang, "prompts")}
+<section class="s" id="recipes"><div class="shead"><h2>${DT[lang].recipes}</h2></div><p class="muted">${esc(DT[lang].recipesLead)}</p></section>
 <div class="toolbar">
   <label>${lang === "vi" ? "Tìm" : "Search"}<input id="q" type="search" placeholder="${esc(t.search)}" autocomplete="off"></label>
   ${select("engine", t.engine, uniq((a) => [a.engine]))}
@@ -930,6 +1038,151 @@ ${row(t.installVia, install)}
 ${isNaN(sim) ? "" : `<tr><td>${t.similarity}</td><td colspan="${xs.length}">${sim.toFixed(3)}</td></tr>`}${ref ? `\n${row(t.similarityTo, simTo)}` : ""}
 </tbody></table></div>`;
 }
+const kfmt = (n) => (n >= 950000 ? `${(n / 1e6).toFixed(1).replace(/\.0$/, "")}M` : n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "")}k` : String(n));
+const dfmt = (lang, d) => (d ? (lang === "vi" ? d.split("-").reverse().join("/") : d) : "");
+/** One directory item as a card. `filter` adds the data attributes the page script filters on. */
+function dirCard(lang, d, filter) {
+  const t = DT[lang];
+  const lg = licenseGroup(d.license);
+  const text = fold([d.name, d.author, d.repo, d.summary.vi, d.summary.en, ...d.agents, ...d.engines, ...d.focus].join(" "));
+  const attrs = filter ? ` data-text="${esc(text)}" data-kind="${d.kind}" data-agent="${d.agents.join(" ")}" data-engine="${d.engines.join(" ")}" data-focus="${d.focus.join(" ")}" data-license="${lg}" data-price="${d.price}"` : "";
+  const chips = [
+    d.official ? `<span class="chip ok">✓ ${t.official}</span>` : "",
+    `<span class="chip">${esc(t.kinds[d.kind] || d.kind)}</span>`,
+    d.stars != null ? `<span class="chip">★ ${kfmt(d.stars)}</span>` : "",
+    d.installs ? `<span class="chip">↓ ${kfmt(d.installs)} ${t.installs}</span>` : "",
+    d.size && d.size.length <= 32 ? `<span class="chip">${esc(d.size)}</span>` : "",
+    `<span class="chip${lg === "permissive" ? "" : " warn"}">${esc(d.license === "none" ? t.licenseGroups.none : d.license === "terms" ? t.licenseGroups.other : d.license)}</span>`,
+    d.price !== "free" ? `<span class="chip warn">${t.prices[d.price]}</span>` : "",
+    ...(d.cautions || []).map((c) => `<span class="chip warn">⚠ ${esc(t.cautions[c])}</span>`),
+  ].join("");
+  const tags = [...d.agents, ...d.engines].map((v) => `<span class="tag">${esc(v)}</span>`).join("");
+  const iid = `inst-${d.id}`;
+  return `<article class="${filter ? "card " : ""}dcard"${attrs}>
+  <div class="body">
+    <h2><a href="${esc(d.url)}" rel="noopener">${esc(d.name)}</a></h2>
+    <p class="by">${esc(d.author)}${d.last_update ? ` · ${t.updated} ${dfmt(lang, d.last_update)}` : ""}</p>
+    <div class="chips">${chips}</div>
+    <p>${esc(d.summary[lang])}</p>
+    <div class="tags">${tags}</div>
+    ${d.install ? `<div class="copyrow"><pre id="${iid}">${esc(d.install)}</pre><button class="copybtn" data-copy="${iid}" data-done="${T[lang].copied}">${T[lang].copy}</button></div>` : ""}
+    ${lg === "none" && d.repo ? `<p class="muted small">${esc(t.noLicense)}</p>` : ""}
+    <p class="links"><a href="${esc(d.url)}" rel="noopener">${t.open} ↗</a>${d.repo && !d.url.includes(d.repo) ? ` · <a href="https://github.com/${esc(d.repo)}" rel="noopener">${t.repo} ↗</a>` : ""}</p>
+  </div>
+</article>`;
+}
+function directoryPage(lang, kind) {
+  const t = DT[lang];
+  const items = DIR[kind];
+  const uniq = (f) => [...new Set(items.flatMap(f))].sort();
+  const select = (key, label, values, fmt = (v) => v) => `<label>${label}<select data-f="${key}"><option value="">${T[lang].all}</option>${values.map((v) => `<option value="${esc(v)}">${esc(fmt(v))}</option>`).join("")}</select></label>`;
+  const checked = items.map((d) => d.checked).sort().pop();
+  const body = `<main class="wrap">
+<div class="hero"><h1>${t[kind]}</h1><p>${esc(t[kind + "Lead"])}</p></div>
+<div class="toolbar">
+  <label>${lang === "vi" ? "Tìm" : "Search"}<input id="q" type="search" placeholder="${esc(T[lang].search)}" autocomplete="off"></label>
+  ${select("kind", t.kind, uniq((d) => [d.kind]), (v) => t.kinds[v] || v)}
+  ${select("agent", t.agent, uniq((d) => d.agents))}
+  ${select("engine", t.engine, uniq((d) => d.engines))}
+  ${select("focus", t.focus, uniq((d) => d.focus))}
+  ${select("license", t.license, uniq((d) => [licenseGroup(d.license)]), (v) => t.licenseGroups[v])}
+  ${select("price", t.price, uniq((d) => [d.price]), (v) => t.prices[v])}
+</div>
+<div class="count" id="count" data-unit="${t.items}">${items.length} ${t.items}</div>
+<div class="grid dgrid">${items.map((d) => dirCard(lang, d, true)).join("\n")}</div>
+<p class="empty" id="empty">${t.none}</p>
+<p class="muted small" style="padding-bottom:40px">${esc(t.linksOnly)} ${t.checked}: ${dfmt(lang, checked)}. JSON: <a href="${href(`/api/${kind}.json`)}">api/${kind}.json</a></p>
+</main>`;
+  return layout(lang, { title: `${t[kind]} · ${config.name[lang]}`, description: t[kind + "Lead"], path: dirUrl(lang, kind), alt: { vi: dirUrl("vi", kind), en: dirUrl("en", kind) }, body });
+}
+/** Home page block: the top few items of one directory list and a link to the rest. */
+function dirTeaser(lang, kind, n = 6) {
+  const t = DT[lang];
+  const items = DIR[kind];
+  if (!items.length) return "";
+  return `<section class="s home-dir"><div class="shead"><h2><a href="${href(dirUrl(lang, kind))}">${t[kind]}</a></h2><a href="${href(dirUrl(lang, kind))}">${t.seeAll(items.length, t.items)} →</a></div>
+<p class="muted">${esc(t[kind + "Lead"])}</p>
+<div class="grid dgrid">${items.slice(0, n).map((d) => dirCard(lang, d, false)).join("\n")}</div></section>`;
+}
+const pick = (o, lang) => (o && (o[lang] || o.en)) || "";
+function plCard(lang, it, filter) {
+  const t = DT[lang];
+  const src = plSource[it.source];
+  const lic = it.license || src.license;
+  const text = fold([it.id, it.title.en, it.title.vi, it.summary.en, it.summary.vi, src.name, ...(it.tags || []), ...it.engines, ...it.focus].join(" "));
+  const attrs = filter ? ` data-text="${esc(text)}" data-source="${it.source}" data-engine="${it.engines.join(" ")}" data-focus="${it.focus.join(" ")}" data-license="${lic}" data-vi="${it.prompt.vi ? "yes" : "no"}"` : "";
+  return `<a class="${filter ? "card " : ""}dcard pcard" href="${href(pUrl(lang, it.id))}"${attrs}>
+  <div class="body">
+    <h2>${esc(pick(it.title, lang))}</h2>
+    <p class="by">${esc(src.name)}</p>
+    <p>${esc(pick(it.summary, lang))}</p>
+    <div class="chips"><span class="chip">${esc(lic)}</span>${it.prompt.vi ? `<span class="chip ok">VI</span>` : ""}${it.prompt.lang !== "en" ? `<span class="chip">${esc(it.prompt.lang)}</span>` : ""}${[...it.engines, ...it.focus].slice(0, 4).map((v) => `<span class="tag">${esc(v)}</span>`).join("")}</div>
+  </div>
+</a>`;
+}
+function plIndexPage(lang) {
+  const t = DT[lang];
+  const uniq = (f) => [...new Set(PL.items.flatMap(f))].sort();
+  const select = (key, label, values, fmt = (v) => v) => `<label>${label}<select data-f="${key}"><option value="">${T[lang].all}</option>${values.map((v) => `<option value="${esc(v)}">${esc(fmt(v))}</option>`).join("")}</select></label>`;
+  const body = `<main class="wrap">
+<div class="hero"><h1>${t.pl}</h1><p>${esc(t.plLead)}</p><p class="muted">${esc(t.plViCount(PL.items.filter((i) => i.prompt.vi).length, PL.items.length))}</p></div>
+<div class="toolbar">
+  <label>${lang === "vi" ? "Tìm" : "Search"}<input id="q" type="search" placeholder="${esc(T[lang].search)}" autocomplete="off"></label>
+  ${select("source", t.plSourceF, PL.sources.map((x) => x.id), (v) => plSource[v].name)}
+  ${select("engine", t.engine, uniq((i) => i.engines))}
+  ${select("focus", t.focus, uniq((i) => i.focus))}
+  ${select("license", t.license, uniq((i) => [i.license || plSource[i.source].license]))}
+  ${select("vi", "VI", ["yes", "no"], (v) => (lang === "vi" ? (v === "yes" ? "Có bản tiếng Việt" : "Chưa dịch") : v === "yes" ? "Translated" : "Not yet"))}
+</div>
+<div class="count" id="count" data-unit="${t.items}">${PL.items.length} ${t.items}</div>
+<div class="grid dgrid">${PL.items.map((it) => plCard(lang, it, true)).join("\n")}</div>
+<p class="empty" id="empty">${t.none}</p>
+<section class="s"><h2>${t.plSource}</h2><table><thead><tr><th>${t.plSourceF}</th><th>${t.plAuthor}</th><th>${t.plLicense}</th><th>${t.items}</th></tr></thead><tbody>
+${PL.sources.map((x) => `<tr><td><a href="${esc(x.url)}" rel="noopener">${esc(x.name)}</a></td><td>${esc(x.author)}</td><td><a href="${esc(x.license_url)}" rel="noopener">${esc(x.license)}</a>${existsSync(join(ROOT, "prompt-library", "licenses", `${x.id}.txt`)) ? ` · <a href="${href(`/prompt-library/licenses/${x.id}.txt`)}">${t.plLicenseText}</a>` : ""}</td><td>${x.count}</td></tr>`).join("\n")}
+</tbody></table><p class="muted small" style="margin-top:10px">${esc(t.plTranslated)} JSON: <a href="${href("/api/prompt-library.json")}">api/prompt-library.json</a></p></section>
+</main>`;
+  return layout(lang, { title: `${t.pl} · ${config.name[lang]}`, description: t.plLead, path: plUrl(lang), alt: { vi: plUrl("vi"), en: plUrl("en") }, body });
+}
+function promptPage(lang, it) {
+  const t = DT[lang];
+  const src = plSource[it.source];
+  const lic = it.license || src.license;
+  const block = (id, title, text, note = "") => `<section class="s"><h2>${title}</h2>${note}<div class="copyrow prompt"><pre id="${id}">${esc(text)}</pre><button class="copybtn" data-copy="${id}" data-done="${T[lang].copied}">${T[lang].copy}</button></div></section>`;
+  const origName = t.langNames[it.prompt.lang] || it.prompt.lang;
+  const blocks = [];
+  if (lang === "vi") {
+    blocks.push(it.prompt.vi ? block("pvi", t.plVi, it.prompt.vi) : `<p class="muted">${t.plNoVi}</p>`);
+    blocks.push(block("porig", `${t.plOrig} (${origName})`, it.prompt.orig));
+  } else {
+    if (it.prompt.lang !== "en" && it.prompt.en) blocks.push(block("pen", "Prompt (English)", it.prompt.en));
+    blocks.push(block("porig", it.prompt.lang === "en" ? "Prompt" : `${t.plOrig} (${origName})`, it.prompt.orig));
+    if (it.prompt.vi) blocks.push(block("pvi", t.plVi, it.prompt.vi));
+  }
+  if (it.code) blocks.push(block("pcode", t.plCode, it.code, src.code_note ? `<p class="muted">${esc(pick(src.code_note, lang))}</p>` : ""));
+  const licText = existsSync(join(ROOT, "prompt-library", "licenses", `${src.id}.txt`)) ? ` · <a href="${href(`/prompt-library/licenses/${src.id}.txt`)}">${t.plLicenseText}</a>` : "";
+  const body = `<main class="wrap">
+<div class="crumbs"><a href="${href(plUrl(lang))}">${t.pl}</a> / ${esc(src.name)}</div>
+<div class="ehead"><h1>${esc(pick(it.title, lang))}</h1><p>${esc(pick(it.summary, lang))}</p>
+<div class="chips"><span class="chip">${esc(lic)}</span>${[...it.engines, ...it.focus, ...(it.tags || [])].map((v) => `<span class="chip">${esc(v)}</span>`).join("")}</div></div>
+${blocks.join("\n")}
+<section class="s"><h2>${t.plSource}</h2><div class="box"><dl class="kv">
+<dt>${t.plFrom}</dt><dd><a href="${esc(src.url)}" rel="noopener">${esc(src.name)}</a></dd>
+<dt>${t.plAuthor}</dt><dd>${esc(src.author)}</dd>
+<dt>${t.plLicense}</dt><dd><a href="${esc(src.license_url)}" rel="noopener">${esc(lic)}</a>${licText}</dd>
+<dt>${t.plOriginal}</dt><dd><a href="${esc(it.source_url)}" rel="noopener">${esc(it.source_url)}</a></dd>
+</dl><p class="muted small" style="margin-top:10px">${esc(src.attribution)}. ${esc(t.plTranslated)}</p></div></section>
+</main>`;
+  return layout(lang, { title: `${pick(it.title, lang)} · ${t.pl}`, description: pick(it.summary, lang), path: pUrl(lang, it.id), alt: { vi: pUrl("vi", it.id), en: pUrl("en", it.id) }, body });
+}
+function plTeaser(lang, n = 6) {
+  if (!PL.items.length) return "";
+  const t = DT[lang];
+  const firsts = PL.sources.map((x) => PL.items.find((i) => i.source === x.id && i.prompt.vi) || PL.items.find((i) => i.source === x.id)).filter(Boolean);
+  const pickList = [...firsts, ...PL.items.filter((i) => i.prompt.vi && !firsts.includes(i))].slice(0, n);
+  return `<section class="s home-dir"><div class="shead"><h2><a href="${href(plUrl(lang))}">${t.pl}</a></h2><a href="${href(plUrl(lang))}">${t.seeAll(PL.items.length, t.items)} →</a></div>
+<p class="muted">${esc(t.plLead)}</p>
+<div class="grid dgrid">${pickList.map((it) => plCard(lang, it, false)).join("\n")}</div></section>`;
+}
 function elementsPage(lang) {
   const t = T[lang];
   const cmd = `npx remotion elements add-library ${abs(elementsUrl("en"))}`;
@@ -960,6 +1213,11 @@ for (const lang of LANGS) {
   if (pairs.length) write(`${compareUrl(lang).slice(1)}index.html`, comparePage(lang));
   if (relements.length) write(`${elementsUrl(lang).slice(1)}index.html`, elementsPage(lang));
   write(`${pageUrl(lang).slice(1)}index.html`, gallery(lang));
+  for (const k of KINDS) if (DIR[k].length) write(`${dirUrl(lang, k).slice(1)}index.html`, directoryPage(lang, k));
+  if (PL.items.length) {
+    write(`${plUrl(lang).slice(1)}index.html`, plIndexPage(lang));
+    for (const it of PL.items) write(`${pUrl(lang, it.id).slice(1)}index.html`, promptPage(lang, it));
+  }
   for (const a of api) write(`${pageUrl(lang, a.id).slice(1)}index.html`, entryPage(lang, a));
 }
 write("404.html", layout("vi", { title: "404", description: "", path: "/404.html", alt: { vi: "/", en: "/en/" }, body: `<main class="wrap"><div class="hero"><h1>404</h1><p><a href="${href("/")}">${config.name.vi}</a> · <a href="${href("/en/")}">${config.name.en}</a></p></div></main>` }));
@@ -971,4 +1229,4 @@ const skillPath = join(PLUGIN, "skills", "motion-cookbook", "SKILL.md");
 writeFileSync(skillPath, readFileSync(skillPath, "utf8").replace(/(<!-- library-url -->)[^<]*(<!-- \/library-url -->)/, `$1${SITE}$2`));
 
 const size = spawnSync("du", ["-sh", OUT], { encoding: "utf8" }).stdout.split("\t")[0];
-console.log(`site: ${api.length} entries (${api.filter((a) => a.engine === "remotion").length} Remotion, ${api.filter((a) => a.engine === "fframes").length} fframes), ${pairs.length} comparisons, ${api.length * 2 + 2 + (pairs.length ? 2 : 0)} pages, ${size} -> site/ (SITE_URL ${SITE})`);
+console.log(`site: ${api.length} entries (${api.filter((a) => a.engine === "remotion").length} Remotion, ${api.filter((a) => a.engine === "fframes").length} fframes), ${pairs.length} comparisons, directory ${DIR.skills.length} skills + ${DIR.prompts.length} prompt collections, prompt library ${PL.items.length} prompts, ${api.length * 2 + 2 + (pairs.length ? 2 : 0)} pages, ${size} -> site/ (SITE_URL ${SITE})`);

@@ -4,8 +4,8 @@
     "en": "Motion Cookbook"
   },
   "tagline": {
-    "vi": "Mẫu motion cho video sản phẩm, có demo tiếng Việt và tiếng Anh, mã nguồn mở và cài được bằng một lệnh.",
-    "en": "Motion templates for product videos, with Vietnamese and English demos, open source and installable with one command."
+    "vi": "Thư mục skill và kho prompt Motion cho Claude, Codex, Gemini, cùng các công thức video sản phẩm có demo tiếng Việt và tiếng Anh, mã nguồn mở, cài bằng một lệnh.",
+    "en": "A directory of motion skills and prompt collections for Claude, Codex and Gemini, plus product-video recipes with Vietnamese and English demos, open source and installable with one command."
   },
   "siteUrl": "https://gmtcity.com/motion-cookbook",
   "repoUrl": "https://github.com/gmttuts/motion-cookbook",

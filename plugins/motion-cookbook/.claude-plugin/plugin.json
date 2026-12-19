@@ -1,6 +1,6 @@
 {
   "name": "motion-cookbook",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Find, install and customise tested HyperFrames motion templates for product videos, with Vietnamese and English demos. Skill plus a read-only MCP (search_entries, get_entry).",
   "author": {
     "name": "Motion Cookbook",

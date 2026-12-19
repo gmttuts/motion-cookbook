@@ -1,0 +1,351 @@
+{
+ "source": {
+  "id": "athemeroy",
+  "name": "Awesome Claude 5.5 Videos (athemeroy)",
+  "url": "https://github.com/athemeroy/awesome-claude-5-5-videos",
+  "author": "athemeroy (GitHub user; display name \"Oddly Useful\")",
+  "license": "CC-BY-4.0",
+  "license_url": "https://github.com/athemeroy/awesome-claude-5-5-videos/blob/cf970396622ebe3e0338f5db5678c0614fc99a76/LICENSE",
+  "license_evidence": "GitHub licence API: CC-BY-4.0; LICENSE is the CC BY 4.0 legal code; THIRD_PARTY.md: the licence covers only the repo's original writing, not creator prompts. docs/prompt-playbook.zh-CN.md states its templates were rewritten for the survey and are not copied from X authors' prompts.",
+  "attribution": "From athemeroy/awesome-claude-5-5-videos (\"Awesome Claude 5.5 Videos\" by athemeroy), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ — translated/adapted by Motion Cookbook",
+  "snapshot": {
+   "date": "2026-12-19",
+   "commit": "cf970396622ebe3e0338f5db5678c0614fc99a76"
+  },
+  "notes": "Imported only text the repo author wrote: the 7 templates in docs/prompt-playbook.zh-CN.md (Chinese; the author says they are rewritten templates, not creators' prompts) and the English production-brief template in docs/production-brief.md. Excluded: the 17 creator-published Fable prompts (docs/fable-5-2.md), the 88-case prompt matrix (paraphrases of third-party prompts), case notes and stills. CC BY 4.0 requires credit, a licence link and a note of changes (say when the text is translated).",
+  "rank": 6
+ },
+ "items": [
+  {
+   "id": "acv-zero-asset-canvas",
+   "title": {
+    "en": "Zero-asset code animation (Canvas 2D)",
+    "vi": "Hoạt ảnh bằng code không dùng tài nguyên (Canvas 2D)"
+   },
+   "summary": {
+    "en": "Plans and renders a short Canvas 2D film with no outside visuals: storyboard first, deterministic frames, a 5-second test, then the full cut.",
+    "vi": "Lên kế hoạch và render một phim ngắn Canvas 2D không dùng hình ảnh bên ngoài: phân cảnh trước, khung hình tất định, thử 5 giây, rồi mới làm bản đầy đủ."
+   },
+   "prompt": {
+    "orig": "用 JavaScript + Canvas 2D 制作一支 [45] 秒、[9:16] 的短片，主题是 [主题]，面向 [受众]。\n不要使用外部图片、视频、字体或视觉模型；可用的音效来源仅为 [自己生成的 Web Audio / 我提供并有权使用的音频列表]。\n先给我 6–8 个镜头的分镜，每镜写明开始/结束时间、画面主体、动作、字幕和转场。确定一个角色造型与有限配色，在全片保持一致。\n把画面绘制为确定性帧，输出一个可重复渲染的源文件和 MP4。先渲染前 5 秒样片，检查文字溢出、角色连续性和运动速度；修正后再渲染整片。最后列出确实使用的素材、代码文件、音轨和人工尚需复核的问题。",
+    "lang": "zh",
+    "vi": "Dùng JavaScript + Canvas 2D làm một phim ngắn [45] giây, [9:16], chủ đề [chủ đề], dành cho [khán giả].\nKhông dùng hình ảnh, video, font hay mô hình hình ảnh bên ngoài; nguồn hiệu ứng âm thanh chỉ được là [Web Audio tự tạo / danh sách âm thanh tôi cung cấp và có quyền sử dụng].\nTrước tiên đưa tôi phân cảnh 6–8 cảnh, mỗi cảnh ghi rõ thời gian bắt đầu/kết thúc, chủ thể khung hình, hành động, phụ đề và chuyển cảnh. Chốt một tạo hình nhân vật và một bảng màu giới hạn, giữ nhất quán suốt phim.\nVẽ hình thành các khung hình tất định, xuất một file nguồn render lại được và MP4. Render trước mẫu 5 giây đầu, kiểm tra chữ tràn, tính liên tục của nhân vật và tốc độ chuyển động; sửa xong mới render cả phim. Cuối cùng liệt kê tư liệu, file code, track âm thanh thực sự đã dùng và những vấn đề còn cần người duyệt lại."
+   },
+   "code": null,
+   "source_url": "https://github.com/athemeroy/awesome-claude-5-5-videos/blob/cf970396622ebe3e0338f5db5678c0614fc99a76/docs/prompt-playbook.zh-CN.md",
+   "license": "CC-BY-4.0",
+   "license_evidence": "LICENSE at commit cf970396622ebe3e0338f5db5678c0614fc99a76",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "general",
+    "social-vertical"
+   ],
+   "tags": [
+    "athemeroy",
+    "playbook",
+    "template",
+    "canvas",
+    "zero-asset",
+    "storyboard",
+    "deterministic"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.5",
+    "stack": null,
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "acv-education-explainer",
+   "title": {
+    "en": "Educational explainer (Manim or Remotion)",
+    "vi": "Video giải thích giáo dục (Manim hoặc Remotion)"
+   },
+   "summary": {
+    "en": "Builds a fact-checked lesson video from a course outline, with sources, a shot script, TTS narration and matching subtitles.",
+    "vi": "Dựng video bài học đã kiểm chứng dữ kiện từ đề cương khoá học, kèm nguồn, kịch bản cảnh quay, lời dẫn TTS và phụ đề khớp."
+   },
+   "prompt": {
+    "orig": "根据我提供的 [课程提纲/可信资料链接]，做一支 [3–5] 分钟的 [知识点] 入门视频。受众是 [年级/背景]；目标是让观众能解释 [三项学习目标]。\n先列事实主张、来源和可能有争议或需要我确认的地方。再写逐镜讲稿与图解计划。画面用 [Manim/Remotion]，旁白用 [已配置的 TTS]，字幕由同一份时间轴生成。\n导出 MP4、源代码、讲稿、来源清单和字幕文件。检查画面是否遮挡公式、字幕是否与时间轴一致、音轨是否存在且不削波；如果你不能真正听懂成片，请明确标记“旁白发音未由模型试听”，让我人工听一遍后再发布。禁止把未经核对的公式/史实当作确定事实。",
+    "lang": "zh",
+    "vi": "Dựa trên [đề cương khoá học/link tài liệu đáng tin] tôi cung cấp, làm một video nhập môn [3–5] phút về [kiến thức]. Khán giả là [lớp/nền tảng]; mục tiêu là giúp người xem giải thích được [ba mục tiêu học tập].\nTrước tiên liệt kê các tuyên bố dữ kiện, nguồn và những chỗ có thể gây tranh cãi hoặc cần tôi xác nhận. Sau đó viết lời thoại từng cảnh và kế hoạch minh hoạ. Hình dùng [Manim/Remotion], lời dẫn dùng [TTS đã cấu hình], phụ đề sinh từ cùng một timeline.\nXuất MP4, mã nguồn, lời thoại, danh sách nguồn và file phụ đề. Kiểm tra hình có che công thức không, phụ đề có khớp timeline không, track âm thanh có tồn tại và không bị clipping không; nếu bạn không thật sự nghe được thành phẩm, hãy ghi rõ “phát âm lời dẫn chưa được mô hình nghe thử”, để tôi nghe lại một lượt trước khi phát hành. Không được trình bày công thức/sự kiện lịch sử chưa kiểm chứng như sự thật chắc chắn."
+   },
+   "code": null,
+   "source_url": "https://github.com/athemeroy/awesome-claude-5-5-videos/blob/cf970396622ebe3e0338f5db5678c0614fc99a76/docs/prompt-playbook.zh-CN.md",
+   "license": "CC-BY-4.0",
+   "license_evidence": "LICENSE at commit cf970396622ebe3e0338f5db5678c0614fc99a76",
+   "engines": [
+    "manim",
+    "remotion"
+   ],
+   "focus": [
+    "explainer",
+    "captions"
+   ],
+   "tags": [
+    "athemeroy",
+    "playbook",
+    "template",
+    "education",
+    "manim",
+    "tts",
+    "fact-check"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.5",
+    "stack": null,
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "acv-product-promo-from-repo",
+   "title": {
+    "en": "Promo video from an existing product repo",
+    "vi": "Video quảng bá từ repo sản phẩm có sẵn"
+   },
+   "summary": {
+    "en": "Makes a short Remotion promo using only the product's real screens, assets and verified features, with a preview before final render.",
+    "vi": "Làm video quảng bá Remotion ngắn chỉ dùng màn hình, tài nguyên và tính năng đã xác minh thật của sản phẩm, có bản xem trước trước khi render cuối."
+   },
+   "prompt": {
+    "orig": "请根据这个产品仓库 [目录]、我提供的 [截图/品牌规范]，做一支 [20] 秒、[16:9/9:16] 的宣传片，目标观众是 [人群]。只能使用仓库中有权使用的图标、字体、截图和文案，不要自行编造产品功能、用户数据或评价。\n先读代码与产品说明，列出实际可展示的三项能力；写 5 镜分镜，每镜一句核心信息和相应的真实界面证据。使用 Remotion 渲染，并保留可编辑工程。\n先发低分辨率预览供我确认准确性，确认后输出 MP4。交付时列出复用的现有资产、模型新写的图形/动画、第三方音频和仍需法务/产品人员核实的说法。",
+    "lang": "zh",
+    "vi": "Dựa trên repo sản phẩm [thư mục] này và [ảnh chụp màn hình/quy chuẩn thương hiệu] tôi cung cấp, làm một video quảng bá [20] giây, [16:9/9:16], khán giả mục tiêu là [nhóm người]. Chỉ dùng icon, font, ảnh chụp màn hình và nội dung chữ trong repo mà bạn có quyền dùng, không tự bịa tính năng sản phẩm, dữ liệu người dùng hay đánh giá.\nTrước tiên đọc code và mô tả sản phẩm, liệt kê ba năng lực thực sự trình diễn được; viết phân cảnh 5 cảnh, mỗi cảnh một câu thông điệp chính và bằng chứng giao diện thật tương ứng. Render bằng Remotion và giữ lại dự án có thể chỉnh sửa.\nGửi bản xem trước độ phân giải thấp để tôi xác nhận độ chính xác trước, xác nhận xong mới xuất MP4. Khi bàn giao, liệt kê tài nguyên có sẵn được dùng lại, đồ hoạ/hoạt ảnh do mô hình mới viết, âm thanh bên thứ ba và những tuyên bố còn cần bộ phận pháp lý/sản phẩm xác minh."
+   },
+   "code": null,
+   "source_url": "https://github.com/athemeroy/awesome-claude-5-5-videos/blob/cf970396622ebe3e0338f5db5678c0614fc99a76/docs/prompt-playbook.zh-CN.md",
+   "license": "CC-BY-4.0",
+   "license_evidence": "LICENSE at commit cf970396622ebe3e0338f5db5678c0614fc99a76",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "ui-demo"
+   ],
+   "tags": [
+    "athemeroy",
+    "playbook",
+    "template",
+    "promo",
+    "product",
+    "remotion",
+    "real-assets"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.5",
+    "stack": null,
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "acv-3d-scene",
+   "title": {
+    "en": "3D scene: build first, then film",
+    "vi": "Cảnh 3D: dựng trước, quay sau"
+   },
+   "summary": {
+    "en": "Separates modelling from camera work for a short Blender or Three.js shot, starting with grey-box previews and an asset list.",
+    "vi": "Tách việc dựng mô hình khỏi việc quay camera cho một cảnh ngắn Blender hoặc Three.js, bắt đầu bằng bản xem trước grey-box và danh sách tài nguyên."
+   },
+   "prompt": {
+    "orig": "在 [Blender/Three.js] 中制作 [主题] 的 [15] 秒三维镜头。先列出需要建模的物体、材质、光源、相机轨迹和每秒事件；标明哪些资产由你程序生成，哪些来自我提供的可使用文件。不要默默下载未经授权的模型。\n先出灰模和镜头预览，再做最终材质/光照；保留工程文件及资产清单。最终输出 MP4，并把帧率、分辨率、渲染耗时、已知穿模/闪烁/物理问题写进交付说明。若展示的是实时交互场景录屏，请明确标成“演示录屏”。",
+    "lang": "zh",
+    "vi": "Làm một cảnh ba chiều [15] giây về [chủ đề] trong [Blender/Three.js]. Trước tiên liệt kê các vật thể cần dựng mô hình, chất liệu, nguồn sáng, quỹ đạo camera và sự kiện từng giây; ghi rõ tài nguyên nào do bạn sinh bằng code, tài nguyên nào lấy từ file tôi cung cấp và được phép dùng. Đừng âm thầm tải các mô hình chưa được cấp phép.\nLàm grey-box và bản xem trước cảnh quay trước, rồi mới làm chất liệu/ánh sáng cuối; giữ lại file dự án và danh sách tài nguyên. Xuất MP4 cuối, ghi tốc độ khung hình, độ phân giải, thời gian render, các lỗi xuyên mô hình/nhấp nháy/vật lý đã biết vào ghi chú bàn giao. Nếu nội dung là bản quay màn hình cảnh tương tác thời gian thực, hãy ghi rõ là “bản quay màn hình demo”."
+   },
+   "code": null,
+   "source_url": "https://github.com/athemeroy/awesome-claude-5-5-videos/blob/cf970396622ebe3e0338f5db5678c0614fc99a76/docs/prompt-playbook.zh-CN.md",
+   "license": "CC-BY-4.0",
+   "license_evidence": "LICENSE at commit cf970396622ebe3e0338f5db5678c0614fc99a76",
+   "engines": [
+    "three",
+    "other"
+   ],
+   "focus": [
+    "3d"
+   ],
+   "tags": [
+    "athemeroy",
+    "playbook",
+    "template",
+    "blender",
+    "three.js",
+    "3d",
+    "previz"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.5",
+    "stack": null,
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "acv-director-plus-video-model",
+   "title": {
+    "en": "Opus directs, a video model renders",
+    "vi": "Opus đạo diễn, mô hình video render"
+   },
+   "summary": {
+    "en": "The agent writes continuity sheets and per-shot prompts for an external video model, then edits the clips and logs every generation.",
+    "vi": "Agent viết bảng liên tục và prompt cho từng cảnh để gửi một mô hình video bên ngoài, rồi dựng các clip và ghi log mọi lần tạo."
+   },
+   "prompt": {
+    "orig": "我有权使用以下素材：[概念图、角色图、音轨、品牌资料清单]。请你担任 [30] 秒视频的编剧与导演，最终片段由 [视频模型名称] 生成。\n先设计角色连续性表、每镜首帧/末帧描述、镜头运动、节奏和声音计划；再为视频模型写逐镜提示词。每个镜头记录使用的参考图、模型与版本、生成次数和挑选理由。把片段剪成完整视频，检查人物/物件连续性、字幕和声音同步。\n交付 MP4、分镜、提示词、素材来源、生成日志与实际服务费用。公开发布时，请写明“Opus 负责策划/编排；[视频模型] 负责生成画面”，并注明仍有人选片或修改的地方。",
+    "lang": "zh",
+    "vi": "Tôi có quyền dùng các tư liệu sau: [ảnh concept, ảnh nhân vật, track âm thanh, danh sách tài liệu thương hiệu]. Hãy làm biên kịch và đạo diễn cho một video [30] giây, các đoạn cuối cùng do [tên mô hình video] tạo.\nTrước tiên thiết kế bảng liên tục nhân vật, mô tả khung hình đầu/cuối của mỗi cảnh, chuyển động camera, nhịp và kế hoạch âm thanh; sau đó viết prompt từng cảnh cho mô hình video. Mỗi cảnh ghi lại ảnh tham chiếu đã dùng, mô hình và phiên bản, số lần tạo và lý do chọn. Dựng các đoạn thành video hoàn chỉnh, kiểm tra tính liên tục của nhân vật/đồ vật, đồng bộ phụ đề và âm thanh.\nBàn giao MP4, phân cảnh, prompt, nguồn tư liệu, log tạo và chi phí dịch vụ thực tế. Khi phát hành công khai, hãy ghi rõ “Opus phụ trách lên kế hoạch/điều phối; [mô hình video] phụ trách tạo hình ảnh”, và nêu những chỗ vẫn có người chọn cảnh hoặc chỉnh sửa."
+   },
+   "code": null,
+   "source_url": "https://github.com/athemeroy/awesome-claude-5-5-videos/blob/cf970396622ebe3e0338f5db5678c0614fc99a76/docs/prompt-playbook.zh-CN.md",
+   "license": "CC-BY-4.0",
+   "license_evidence": "LICENSE at commit cf970396622ebe3e0338f5db5678c0614fc99a76",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "athemeroy",
+    "playbook",
+    "template",
+    "video-model",
+    "directing",
+    "storyboard",
+    "disclosure"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.5",
+    "stack": null,
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "acv-restyle-existing-video",
+   "title": {
+    "en": "Restyle an existing video",
+    "vi": "Đổi phong cách video có sẵn"
+   },
+   "summary": {
+    "en": "Remakes footage you own in a new visual style while keeping chosen elements such as voice, subtitles and length, starting with a 10-second test.",
+    "vi": "Làm lại video bạn sở hữu theo phong cách hình ảnh mới mà vẫn giữ các yếu tố đã chọn như giọng nói, phụ đề và thời lượng, bắt đầu bằng bản thử 10 giây."
+   },
+   "prompt": {
+    "orig": "请以我提供且有权使用的 [原视频路径] 为唯一影像起点，制作 [目标风格] 的改编版。先探测片长、画幅、帧率、音轨与字幕，并列出我要求保持不变的要素：[原声/字幕/时长/人物身份/信息顺序]。\n写一份逐时间段改造计划：原片中是什么、改编画面是什么、需要补画或修复的元素是什么。先做 10 秒样片，检查与原声和字幕的同步，再完成全片。若使用 After Effects，请交付可编辑工程及所用插件清单；若用代码覆画，请交付源码和渲染命令。\n导出 MP4，并列出原片来源、外部视频/音频模型的实际使用、人工挑选或修订步骤。不要将源片中已有的表演、声音或图像说成从零生成。",
+    "lang": "zh",
+    "vi": "Lấy [đường dẫn video gốc] do tôi cung cấp và có quyền sử dụng làm điểm khởi đầu hình ảnh duy nhất, làm bản chuyển thể theo [phong cách mục tiêu]. Trước tiên dò thời lượng, khung hình, tốc độ khung hình, track âm thanh và phụ đề, rồi liệt kê các yếu tố tôi yêu cầu giữ nguyên: [âm thanh gốc/phụ đề/thời lượng/danh tính nhân vật/thứ tự thông tin].\nViết kế hoạch cải biên theo từng đoạn thời gian: trong bản gốc có gì, hình chuyển thể là gì, yếu tố nào cần vẽ bù hoặc sửa. Làm mẫu 10 giây trước, kiểm tra đồng bộ với âm thanh gốc và phụ đề, rồi mới hoàn thành cả phim. Nếu dùng After Effects, hãy bàn giao dự án có thể chỉnh sửa và danh sách plugin đã dùng; nếu vẽ phủ bằng code, hãy bàn giao mã nguồn và lệnh render.\nXuất MP4, liệt kê nguồn video gốc, việc dùng thực tế các mô hình video/âm thanh bên ngoài, các bước chọn hoặc chỉnh sửa thủ công. Đừng mô tả phần diễn xuất, âm thanh hay hình ảnh vốn có trong video nguồn như thể được tạo từ con số không."
+   },
+   "code": null,
+   "source_url": "https://github.com/athemeroy/awesome-claude-5-5-videos/blob/cf970396622ebe3e0338f5db5678c0614fc99a76/docs/prompt-playbook.zh-CN.md",
+   "license": "CC-BY-4.0",
+   "license_evidence": "LICENSE at commit cf970396622ebe3e0338f5db5678c0614fc99a76",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "athemeroy",
+    "playbook",
+    "template",
+    "restyle",
+    "footage",
+    "post-production",
+    "after-effects"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.5",
+    "stack": null,
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "acv-trigger-existing-skill",
+   "title": {
+    "en": "Short trigger for an existing production skill",
+    "vi": "Câu kích hoạt ngắn cho skill sản xuất có sẵn"
+   },
+   "summary": {
+    "en": "Calls a prepared video-making skill for a brand video, asking it to list tools and costs first and to sample-check before final export.",
+    "vi": "Gọi một skill làm video có sẵn để làm video thương hiệu, yêu cầu nó liệt kê công cụ và chi phí trước, kiểm tra mẫu trước khi xuất bản cuối."
+   },
+   "prompt": {
+    "orig": "请调用项目中的 [已命名的制作 skill／引擎]，为 [品牌／主题] 制作 [时长] 秒、[画幅] 的视频。脚本或事实材料在 [路径]，已授权的图片、logo、声音及字体在 [目录]。\n开始前先列出该 skill 将调用的程序、渲染器、外部服务、已存在的模板和费用来源；检查脚本中的事实与品牌称谓，不能自行改写未经确认的产品声明。\n按 skill 的既有流程做低清样片，抽查每个镜头的起中末画面和字幕／音频对齐；记录修订原因，再导出完整 MP4 和可编辑工程。交付时分别列出这次人类输入、预置 skill 及既有素材的贡献，避免把这条短触发词描述成空白环境中的完整制作说明。",
+    "lang": "zh",
+    "vi": "Hãy gọi [skill／engine sản xuất đã đặt tên] trong dự án để làm video [thời lượng] giây, [khung hình] cho [thương hiệu／chủ đề]. Kịch bản hoặc tư liệu dữ kiện nằm ở [đường dẫn], ảnh, logo, âm thanh và font đã được cấp phép nằm ở [thư mục].\nTrước khi bắt đầu, liệt kê các chương trình, renderer, dịch vụ bên ngoài, template có sẵn và nguồn chi phí mà skill đó sẽ gọi; kiểm tra dữ kiện và cách gọi tên thương hiệu trong kịch bản, không được tự viết lại tuyên bố sản phẩm chưa được xác nhận.\nLàm mẫu độ phân giải thấp theo quy trình sẵn có của skill, kiểm tra ngẫu nhiên khung hình đầu, giữa, cuối của từng cảnh và độ khớp phụ đề／âm thanh; ghi lại lý do chỉnh sửa, rồi mới xuất MP4 hoàn chỉnh và dự án có thể chỉnh sửa. Khi bàn giao, liệt kê riêng phần đóng góp của đầu vào con người lần này, skill dựng sẵn và tư liệu có sẵn, tránh mô tả câu lệnh kích hoạt ngắn này như một bản hướng dẫn sản xuất đầy đủ trong môi trường trống."
+   },
+   "code": null,
+   "source_url": "https://github.com/athemeroy/awesome-claude-5-5-videos/blob/cf970396622ebe3e0338f5db5678c0614fc99a76/docs/prompt-playbook.zh-CN.md",
+   "license": "CC-BY-4.0",
+   "license_evidence": "LICENSE at commit cf970396622ebe3e0338f5db5678c0614fc99a76",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "athemeroy",
+    "playbook",
+    "template",
+    "skill",
+    "pipeline",
+    "checklist",
+    "disclosure"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.5",
+    "stack": null,
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "acv-production-brief",
+   "title": {
+    "en": "Copyable video production brief",
+    "vi": "Brief sản xuất video để sao chép"
+   },
+   "summary": {
+    "en": "A fill-in production brief covering goals, asset rights, roles, shot states, acceptance gates, claims to verify and real costs.",
+    "vi": "Bản brief sản xuất điền sẵn ô trống, gồm mục tiêu, quyền dùng tài nguyên, vai trò, trạng thái cảnh, cổng nghiệm thu, các tuyên bố cần kiểm chứng và chi phí thực."
+   },
+   "prompt": {
+    "orig": "# [Working title] — production brief\n\n## Goal and delivery\n- Audience and one thing they should understand or feel: [ ]\n- Where it will appear; duration; aspect ratio; resolution; frame rate; language: [ ]\n- Acceptance owner and deadline: [ ]\n- Deliverables: [MP4, editable project, render command, subtitles/audio, asset and cost log]\n- Must remain exact (product claims, names, logo, text, identity, facts): [ ]\n\n## Inputs and rights\n| Asset, data, or reference | File/URL and version | Owner, license, permitted use | How it enters the film |\n|---|---|---|---|\n| [ ] | [ ] | [ ] | [ ] |\n- Missing assets, rights, or facts that require a human decision: [ ]\n\n## Who does what\n- Opus 5.5: [planning / storyboard / rendering code / tool calls / review; record actual work]\n- Frame source: [Canvas/SVG/WebGL/Three.js/Blender/Manim/Remotion, existing footage, or image/video model + version; specify each shot]\n- Audio and captions: [recording / TTS / music / sound tools, source and version]\n- Human work and approvals: [brief, asset preparation, shot selection, revisions, final review]\n\n## Shots and visible states\n| Shot and time | Start state | Visible action/change | End state | Exact text, fact, or asset |\n|---|---|---|---|---|\n| [01, 00:00–00:00] | [ ] | [ ] | [ ] | [ ] |\n| [02, 00:00–00:00] | [ ] | [ ] | [ ] | [ ] |\n- Continuity rules (character, product, camera, lighting, timing, loop seam): [ ]\n\n## Acceptance gates — record result and reviewer at each gate\n1. **Storyboard and keyframes:** [required frames/states, text and asset checks]; result/reviewer: [ ]\n2. **Hardest 2–4 second sample:** [adjacent frames, occlusion/contact, motion, seek-order repeatability or baked simulation, audio/caption sync]; result/reviewer: [ ]\n3. **Whole film:** [watch and listen throughout; duration, frame rate, resolution, exact text, sound levels, sync, rights, reproducible render]; result/reviewer: [ ]\n\n## Factual or physical claims (N/A for a purely illustrative effect)\n- Claim and intended public wording: [ ]\n- Checkable reference: [source data/formula, version, units, boundary conditions, license]\n- Test and tolerance; independent reviewer/result: [ ]\n- If unchecked, label the result as an illustration, not a validated simulation: [ ]\n\n## Actual work, cost, and disclosure\n- Model calls and usage: [attempts, input/output/cache usage, actual bill or labeled estimate]\n- Other services, assets, and compute: [tool/version, attempts, bill or estimate, render time]\n- Human work: [who changed what, revision count, review time]; elapsed start-to-accepted time: [ ]\n- Failed renders and remaining defects: [ ]; unverified claims or unavailable evidence: [ ]\n- Public credit: [what Opus did, what rendered pixels/audio, supplied material, human contribution]",
+    "lang": "en",
+    "vi": "# [Tên tạm] — brief sản xuất\n\n## Mục tiêu và bàn giao\n- Khán giả và một điều họ cần hiểu hoặc cảm nhận: [ ]\n- Nơi phát hành; thời lượng; tỉ lệ khung hình; độ phân giải; tốc độ khung hình; ngôn ngữ: [ ]\n- Người nghiệm thu và hạn chót: [ ]\n- Sản phẩm bàn giao: [MP4, dự án có thể chỉnh sửa, lệnh render, phụ đề/âm thanh, log tài nguyên và chi phí]\n- Phải giữ chính xác (tuyên bố sản phẩm, tên, logo, chữ, nhận diện, dữ kiện): [ ]\n\n## Đầu vào và quyền sử dụng\n| Tài nguyên, dữ liệu hoặc tham chiếu | File/URL và phiên bản | Chủ sở hữu, giấy phép, phạm vi được dùng | Cách đưa vào phim |\n|---|---|---|---|\n| [ ] | [ ] | [ ] | [ ] |\n- Tài nguyên, quyền hoặc dữ kiện còn thiếu cần con người quyết định: [ ]\n\n## Ai làm gì\n- Opus 5.5: [lập kế hoạch / phân cảnh / code render / gọi công cụ / duyệt; ghi lại công việc thực tế]\n- Nguồn khung hình: [Canvas/SVG/WebGL/Three.js/Blender/Manim/Remotion, video có sẵn, hoặc mô hình ảnh/video + phiên bản; ghi rõ từng cảnh]\n- Âm thanh và phụ đề: [thu âm / TTS / nhạc / công cụ âm thanh, nguồn và phiên bản]\n- Việc của con người và phê duyệt: [brief, chuẩn bị tài nguyên, chọn cảnh, chỉnh sửa, duyệt cuối]\n\n## Các cảnh và trạng thái nhìn thấy\n| Cảnh và thời gian | Trạng thái đầu | Hành động/thay đổi nhìn thấy | Trạng thái cuối | Chữ, dữ kiện hoặc tài nguyên chính xác |\n|---|---|---|---|---|\n| [01, 00:00–00:00] | [ ] | [ ] | [ ] | [ ] |\n| [02, 00:00–00:00] | [ ] | [ ] | [ ] | [ ] |\n- Quy tắc liên tục (nhân vật, sản phẩm, camera, ánh sáng, nhịp thời gian, đường nối vòng lặp): [ ]\n\n## Cổng nghiệm thu — ghi kết quả và người duyệt ở mỗi cổng\n1. **Phân cảnh và keyframe:** [các khung hình/trạng thái bắt buộc, kiểm tra chữ và tài nguyên]; kết quả/người duyệt: [ ]\n2. **Mẫu 2–4 giây khó nhất:** [các khung hình liền kề, che khuất/tiếp xúc, chuyển động, khả năng lặp lại khi tua theo thứ tự hoặc mô phỏng đã bake, đồng bộ âm thanh/phụ đề]; kết quả/người duyệt: [ ]\n3. **Toàn bộ phim:** [xem và nghe từ đầu đến cuối; thời lượng, tốc độ khung hình, độ phân giải, chữ chính xác, mức âm lượng, đồng bộ, quyền sử dụng, render tái lập được]; kết quả/người duyệt: [ ]\n\n## Tuyên bố dữ kiện hoặc vật lý (N/A nếu chỉ là hiệu ứng minh hoạ)\n- Tuyên bố và cách diễn đạt dự kiến công bố: [ ]\n- Tham chiếu kiểm tra được: [dữ liệu/công thức nguồn, phiên bản, đơn vị, điều kiện biên, giấy phép]\n- Phép thử và dung sai; người duyệt độc lập/kết quả: [ ]\n- Nếu chưa kiểm tra, ghi nhãn kết quả là minh hoạ, không phải mô phỏng đã kiểm chứng: [ ]\n\n## Công việc thực tế, chi phí và công bố\n- Lượt gọi mô hình và mức dùng: [số lần thử, mức dùng input/output/cache, hoá đơn thực hoặc ước tính có ghi nhãn]\n- Dịch vụ, tài nguyên và tài nguyên tính toán khác: [công cụ/phiên bản, số lần thử, hoá đơn hoặc ước tính, thời gian render]\n- Việc của con người: [ai đổi gì, số lần chỉnh sửa, thời gian duyệt]; thời gian từ lúc bắt đầu đến khi được chấp nhận: [ ]\n- Các lần render hỏng và lỗi còn lại: [ ]; tuyên bố chưa kiểm chứng hoặc bằng chứng không có: [ ]\n- Ghi công công khai: [Opus đã làm gì, cái gì render ra pixel/âm thanh, tư liệu được cung cấp, đóng góp của con người]"
+   },
+   "code": null,
+   "source_url": "https://github.com/athemeroy/awesome-claude-5-5-videos/blob/cf970396622ebe3e0338f5db5678c0614fc99a76/docs/production-brief.md",
+   "license": "CC-BY-4.0",
+   "license_evidence": "LICENSE at commit cf970396622ebe3e0338f5db5678c0614fc99a76",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "athemeroy",
+    "template",
+    "brief",
+    "production",
+    "rights"
+   ],
+   "meta": {
+    "model": null,
+    "stack": null,
+    "aspect": null,
+    "duration_s": null
+   }
+  }
+ ]
+}

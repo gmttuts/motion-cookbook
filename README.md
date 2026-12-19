@@ -4,7 +4,11 @@ Thư viện motion song ngữ cho video sản phẩm · A bilingual motion libra
 
 **Site:** https://gmtcity.com/motion-cookbook/ · **Cho agent · For agents:** https://gmtcity.com/motion-cookbook/llms.txt
 
-Mẫu motion graphics cho video giới thiệu sản phẩm. Mỗi mục có demo tiếng Việt và tiếng Anh được render thật, mã nguồn tái tạo đúng từng khung hình, và một prompt để agent làm bản tương tự.
+Thư mục skill Motion (Claude, Codex, Gemini, Cursor, MCP) và kho prompt Motion, chỉ liên kết và tự viết mô tả: [skills](https://gmtcity.com/motion-cookbook/skills/), [prompts](https://gmtcity.com/motion-cookbook/prompts/). A directory of motion skills and prompt collections, links only with our own descriptions. Dữ liệu ở `directory/` · data in `directory/`.
+
+Thư viện prompt Motion: khoảng 900 prompt có giấy phép mở (CC0, MIT, CC BY) lấy từ AI CSS Animations, motion-prompt, mg-styles-15, Lucian UX/UI Prompt và các kho khác, 504 prompt có bản dịch tiếng Việt đầy đủ: [prompt-library](https://gmtcity.com/motion-cookbook/prompt-library/). Mỗi prompt ghi nguồn, tác giả và giấy phép; bản dịch dùng cùng giấy phép với bản gốc. A library of openly licensed motion prompts with Vietnamese translations, each credited to its source. Dữ liệu ở `prompt-library/` · data in `prompt-library/`; giấy phép gốc ở `prompt-library/licenses/`.
+
+Cùng với đó là các công thức motion graphics cho video giới thiệu sản phẩm. Mỗi mục có demo tiếng Việt và tiếng Anh được render thật, mã nguồn tái tạo đúng từng khung hình, và một prompt để agent làm bản tương tự.
 
 Motion-graphics templates for product videos. Every entry has a rendered Vietnamese and English demo, source that reproduces it frame for frame, and a prompt that lets an agent make something like it.
 
@@ -48,7 +52,7 @@ Một mục · one entry: `node tools/build.mjs kinetic-title`. Cập nhật bas
 - **Chưa có dự án, hoặc ghép nhiều cảnh · No project yet, or several scenes:** `<site>/dl/starter.zip`.
 - **Tải dự án chạy được · Download a runnable project:** `<site>/dl/<id>.zip`.
 - **Cho agent · For agents:** `<site>/llms.txt`, `<site>/api/catalog.json`, `<site>/install/<id>.md`.
-- **Plugin Claude Code** (skill và MCP chỉ đọc `search_entries`, `get_entry` · skill plus a read-only MCP):
+- **Plugin Claude Code** (skill và MCP chỉ đọc `search_entries`, `get_entry`, `search_directory`, `search_prompts`, `get_prompt` · skill plus a read-only MCP):
 
   ```
   /plugin install motion-cookbook --marketplace gmttuts/motion-cookbook

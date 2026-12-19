@@ -1,0 +1,1464 @@
+{
+ "source": {
+  "id": "ai-motion-library",
+  "name": "Biblioteca de Motion apenasdouglas (AI Motion Library)",
+  "url": "https://github.com/apenasdouglas/ai-motion-library",
+  "author": "Douglas Januário",
+  "license": "MIT",
+  "license_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/LICENSE",
+  "license_evidence": "GitHub licence API: MIT; LICENSE \"Copyright (c) 2026 Douglas Januário\"; README: MIT, keep the licence notice. Idea credited as inspired by @showheyohtaki; the table text is the author's own Portuguese.",
+  "attribution": "From apenasdouglas/ai-motion-library, MIT, © 2026 Douglas Januário",
+  "snapshot": {
+   "date": "2026-12-19",
+   "commit": "f415cbf71105ff001a133294e4c69c3cd5fe16b1"
+  },
+  "notes": "Prompts are the Portuguese \"Exemplo de pedido\" requests from README.md: 24 effects, 10 scene recipes and the Ken Burns tip. They are short requests; the default parameters (durations, eases) live in the skill versoes/documental/biblioteca-de-motion-documental/SKILL.md and were not merged into the prompt text. README.en.md has the author's own English versions of the 24 effect prompts (useful as a translation reference). GIF demos not imported.",
+  "rank": 7
+ },
+ "items": [
+  {
+   "id": "aml-01-fade-in",
+   "title": {
+    "en": "Fade in",
+    "vi": "Fade in"
+   },
+   "summary": {
+    "en": "Text or an image appears softly by raising opacity; a quiet default entrance.",
+    "vi": "Chữ hoặc ảnh hiện ra nhẹ nhàng bằng cách tăng opacity; kiểu xuất hiện mặc định, tinh tế."
+   },
+   "prompt": {
+    "orig": "faz o título surgir com fade in em 0,4 s",
+    "lang": "pt",
+    "vi": "cho tiêu đề hiện ra bằng fade in trong 0,4 s"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "entrance",
+    "fade"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-02-slide-in",
+   "title": {
+    "en": "Slide in",
+    "vi": "Slide in"
+   },
+   "summary": {
+    "en": "A card, caption or picture glides in from one side while fading up.",
+    "vi": "Thẻ, chú thích hoặc ảnh lướt vào từ một bên trong khi mờ dần hiện lên."
+   },
+   "prompt": {
+    "orig": "faz o card deslizar da direita (slide in) em 0,5 s",
+    "lang": "pt",
+    "vi": "cho thẻ trượt vào từ bên phải (slide in) trong 0,5 s"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "entrance",
+    "slide"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-03-pop-in",
+   "title": {
+    "en": "Pop in",
+    "vi": "Pop in"
+   },
+   "summary": {
+    "en": "A badge, icon or number springs to full size with a small overshoot to grab attention.",
+    "vi": "Huy hiệu, icon hoặc con số bật lên đủ kích thước với chút vượt quá để thu hút sự chú ý."
+   },
+   "prompt": {
+    "orig": "faz o botão de inscrever aparecer com pop in no fim do vídeo",
+    "lang": "pt",
+    "vi": "cho nút đăng ký xuất hiện bằng pop in ở cuối video"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "entrance",
+    "pop",
+    "overshoot"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-04-scale-up",
+   "title": {
+    "en": "Scale up",
+    "vi": "Scale up"
+   },
+   "summary": {
+    "en": "Something central grows slightly into place to give it weight, such as a map.",
+    "vi": "Một thứ ở trung tâm, như bản đồ, phóng to nhẹ vào vị trí để tạo sức nặng."
+   },
+   "prompt": {
+    "orig": "faz o mapa crescer com scale up de 80% para 100%",
+    "lang": "pt",
+    "vi": "cho bản đồ lớn dần bằng scale up từ 80% lên 100%"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "entrance",
+    "scale"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-05-blur-in",
+   "title": {
+    "en": "Blur in",
+    "vi": "Blur in"
+   },
+   "summary": {
+    "en": "A line goes from out of focus to sharp as it appears, for a refined entrance.",
+    "vi": "Một dòng chữ chuyển từ mờ nét sang sắc nét khi xuất hiện, cho kiểu xuất hiện tinh tế."
+   },
+   "prompt": {
+    "orig": "faz a frase entrar com blur in, do desfocado ao nítido",
+    "lang": "pt",
+    "vi": "cho câu chữ vào bằng blur in, từ mờ sang nét"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "kinetic-type"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "entrance",
+    "blur",
+    "focus"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-06-stagger",
+   "title": {
+    "en": "Stagger",
+    "vi": "So le (stagger)"
+   },
+   "summary": {
+    "en": "List or grid items enter one after another with a short fixed gap.",
+    "vi": "Các mục trong danh sách hoặc lưới lần lượt xuất hiện cách nhau một khoảng ngắn cố định."
+   },
+   "prompt": {
+    "orig": "faz os 5 tópicos do vídeo entrarem em cascata (stagger), 0,08 s entre cada um",
+    "lang": "pt",
+    "vi": "cho 5 chủ đề của video vào theo kiểu so le (stagger), mỗi cái cách nhau 0,08 s"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "entrance",
+    "stagger",
+    "list"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-07-overshoot",
+   "title": {
+    "en": "Overshoot",
+    "vi": "Overshoot"
+   },
+   "summary": {
+    "en": "A moving block passes its target and settles back, adding energy to arrows or buttons.",
+    "vi": "Một khối di chuyển vượt qua đích rồi dội về ổn định, tăng năng lượng cho mũi tên hoặc nút."
+   },
+   "prompt": {
+    "orig": "move o bloco até a marca com overshoot",
+    "lang": "pt",
+    "vi": "di chuyển khối tới vạch mốc với overshoot"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "easing",
+    "overshoot"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-08-bounce",
+   "title": {
+    "en": "Bounce",
+    "vi": "Nảy (bounce)"
+   },
+   "summary": {
+    "en": "A dropped object hits the floor and bounces to rest, for a light tone.",
+    "vi": "Một vật rơi chạm sàn và nảy đến khi dừng hẳn, cho cảm giác nhẹ nhàng vui tươi."
+   },
+   "prompt": {
+    "orig": "faz a bola cair e quicar (bounce) até parar",
+    "lang": "pt",
+    "vi": "cho quả bóng rơi xuống và nảy (bounce) đến khi dừng"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "easing",
+    "bounce"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-09-spring",
+   "title": {
+    "en": "Spring",
+    "vi": "Spring"
+   },
+   "summary": {
+    "en": "Motion with spring physics that stretches and settles, suited to interface elements.",
+    "vi": "Chuyển động theo vật lý spring, co giãn rồi ổn định, hợp với các phần tử giao diện."
+   },
+   "prompt": {
+    "orig": "anima com spring, rigidez média e pouco amortecimento",
+    "lang": "pt",
+    "vi": "tạo hoạt ảnh bằng spring, độ cứng trung bình và giảm chấn ít"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "easing",
+    "spring"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-10-ease-in-out",
+   "title": {
+    "en": "Ease in-out",
+    "vi": "Ease in-out"
+   },
+   "summary": {
+    "en": "A move between two points that speeds up and slows down instead of running linear.",
+    "vi": "Di chuyển giữa hai điểm, tăng tốc rồi giảm tốc thay vì chạy tuyến tính."
+   },
+   "prompt": {
+    "orig": "move de A para B com ease in-out em 0,8 s",
+    "lang": "pt",
+    "vi": "di chuyển từ A đến B với ease in-out trong 0,8 s"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "easing",
+    "ease-in-out"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-11-elastic",
+   "title": {
+    "en": "Elastic",
+    "vi": "Elastic"
+   },
+   "summary": {
+    "en": "A number snaps in and wobbles before stopping, for cartoonish emphasis.",
+    "vi": "Một con số bật vào và rung lắc trước khi dừng, để nhấn mạnh kiểu hoạt hình."
+   },
+   "prompt": {
+    "orig": "faz o número entrar com elastic, vibrando antes de parar",
+    "lang": "pt",
+    "vi": "cho con số vào bằng elastic, rung lên trước khi dừng"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "easing",
+    "elastic"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-12-pulse",
+   "title": {
+    "en": "Pulse",
+    "vi": "Nhấp nháy theo nhịp (pulse)"
+   },
+   "summary": {
+    "en": "A looping gentle scale beat that keeps attention on a marker already on screen.",
+    "vi": "Nhịp scale nhẹ lặp lại, giữ sự chú ý vào một điểm đánh dấu đã có trên màn hình."
+   },
+   "prompt": {
+    "orig": "faz o marcador da cidade pulsar (pulse) no mapa",
+    "lang": "pt",
+    "vi": "cho điểm đánh dấu thành phố nhấp nháy theo nhịp (pulse) trên bản đồ"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "loop",
+    "pulse",
+    "attention"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-13-typewriter",
+   "title": {
+    "en": "Typewriter",
+    "vi": "Máy đánh chữ (typewriter)"
+   },
+   "summary": {
+    "en": "Characters appear one at a time, as if typed, for quotes, code or scripts.",
+    "vi": "Các ký tự hiện ra từng cái một như đang gõ, dùng cho trích dẫn, code hoặc kịch bản."
+   },
+   "prompt": {
+    "orig": "escreve a citação letra por letra (typewriter), como num documento antigo",
+    "lang": "pt",
+    "vi": "viết câu trích dẫn từng chữ cái một (typewriter), như trong tài liệu cổ"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "kinetic-type"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "text",
+    "typewriter"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-14-count-up",
+   "title": {
+    "en": "Count-up",
+    "vi": "Đếm tăng (count-up)"
+   },
+   "summary": {
+    "en": "A statistic rolls from zero to its value in a second or two.",
+    "vi": "Một con số thống kê chạy từ số không lên giá trị của nó trong một hai giây."
+   },
+   "prompt": {
+    "orig": "faz o número contar de 0 até 1.500 anos (count-up) em 1,5 s",
+    "lang": "pt",
+    "vi": "cho con số đếm từ 0 lên 1.500 năm (count-up) trong 1,5 s"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "charts",
+    "kinetic-type"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "numbers",
+    "count-up",
+    "stats"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-15-word-reveal",
+   "title": {
+    "en": "Word reveal",
+    "vi": "Hiện từng từ (word reveal)"
+   },
+   "summary": {
+    "en": "A sentence appears word by word, ideally timed to the narration.",
+    "vi": "Một câu hiện ra từng từ, tốt nhất là canh theo lời dẫn."
+   },
+   "prompt": {
+    "orig": "revela a frase palavra por palavra (word reveal), junto com a fala",
+    "lang": "pt",
+    "vi": "hé lộ câu từng từ một (word reveal), khớp với lời nói"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "captions",
+    "kinetic-type"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "text",
+    "captions",
+    "word-by-word"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-16-ticker",
+   "title": {
+    "en": "Ticker",
+    "vi": "Ticker"
+   },
+   "summary": {
+    "en": "A news-style strip of text scrolls continuously along the bottom of the frame.",
+    "vi": "Một dải chữ kiểu bản tin chạy liên tục dọc mép dưới khung hình."
+   },
+   "prompt": {
+    "orig": "coloca um ticker rolando na base com os temas do canal",
+    "lang": "pt",
+    "vi": "đặt một dải ticker chạy ở mép dưới với các chủ đề của kênh"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "kinetic-type"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "text",
+    "ticker",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-17-highlight",
+   "title": {
+    "en": "Highlight",
+    "vi": "Tô sáng (highlight)"
+   },
+   "summary": {
+    "en": "A marker band sweeps across a key word from left to right.",
+    "vi": "Một dải bút dạ quét qua từ khoá từ trái sang phải."
+   },
+   "prompt": {
+    "orig": "grifa a palavra 'abandonada' com highlight da esquerda para a direita",
+    "lang": "pt",
+    "vi": "tô sáng từ 'bị bỏ hoang' bằng highlight từ trái sang phải"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "kinetic-type"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "text",
+    "highlight",
+    "emphasis"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-18-text-swap",
+   "title": {
+    "en": "Text swap",
+    "vi": "Đổi chữ (text swap)"
+   },
+   "summary": {
+    "en": "The last word of a line cycles through options, sliding out and in behind a mask.",
+    "vi": "Từ cuối của dòng chữ lần lượt đổi qua các lựa chọn, trượt ra và vào sau một mặt nạ (mask)."
+   },
+   "prompt": {
+    "orig": "troca a palavra a cada 1 s (text swap) entre mistério, história e ciência",
+    "lang": "pt",
+    "vi": "đổi từ mỗi 1 s (text swap) giữa bí ẩn, lịch sử và khoa học"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "kinetic-type"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "text",
+    "swap",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-19-draw-on",
+   "title": {
+    "en": "Draw-on",
+    "vi": "Tự vẽ nét (draw-on)"
+   },
+   "summary": {
+    "en": "A route, line chart or signature draws itself along its path.",
+    "vi": "Một lộ trình, biểu đồ đường hoặc chữ ký tự vẽ mình dọc theo đường path."
+   },
+   "prompt": {
+    "orig": "desenha a rota da expedição no mapa com draw-on em 2 s",
+    "lang": "pt",
+    "vi": "vẽ lộ trình của cuộc thám hiểm trên bản đồ bằng draw-on trong 2 s"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "charts",
+    "explainer"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "stroke",
+    "draw-on",
+    "map"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-20-mask-reveal",
+   "title": {
+    "en": "Mask reveal",
+    "vi": "Hé lộ qua mặt nạ (mask reveal)"
+   },
+   "summary": {
+    "en": "A year or image is uncovered cleanly through a moving mask.",
+    "vi": "Một năm hoặc một hình ảnh được hé lộ gọn gàng qua mặt nạ (mask) di chuyển."
+   },
+   "prompt": {
+    "orig": "revela o ano 1969 por máscara (mask reveal) de baixo para cima",
+    "lang": "pt",
+    "vi": "hé lộ năm 1969 bằng mặt nạ (mask reveal) từ dưới lên"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "kinetic-type",
+    "transition"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "reveal",
+    "mask"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-21-wipe",
+   "title": {
+    "en": "Wipe",
+    "vi": "Wipe"
+   },
+   "summary": {
+    "en": "A block or clip edge crosses the frame to switch scenes or show before and after.",
+    "vi": "Một khối hoặc cạnh clip quét ngang khung hình để chuyển cảnh hoặc cho thấy trước và sau."
+   },
+   "prompt": {
+    "orig": "mostra o antes e o depois da cidade com wipe da esquerda para a direita",
+    "lang": "pt",
+    "vi": "cho thấy thành phố trước và sau bằng wipe từ trái sang phải"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "transition"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "transition",
+    "wipe",
+    "before-after"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-22-punch-zoom",
+   "title": {
+    "en": "Punch zoom",
+    "vi": "Punch zoom"
+   },
+   "summary": {
+    "en": "A fast zoom jolt on a key number or phrase, landing on the beat or word.",
+    "vi": "Một cú zoom giật nhanh vào con số hoặc cụm từ chính, rơi đúng nhịp hoặc đúng chữ."
+   },
+   "prompt": {
+    "orig": "dá um punch zoom no '8 milhões' quando o narrador falar o número",
+    "lang": "pt",
+    "vi": "đánh punch zoom vào '8 triệu' khi người dẫn chuyện nói đến con số đó"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "kinetic-type",
+    "transition"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "zoom",
+    "impact",
+    "emphasis"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-23-bar-grow",
+   "title": {
+    "en": "Bar grow",
+    "vi": "Cột mọc lên (bar grow)"
+   },
+   "summary": {
+    "en": "Chart bars rise from the baseline one after another for comparisons over time.",
+    "vi": "Các cột biểu đồ lần lượt mọc lên từ đường gốc để so sánh theo thời gian."
+   },
+   "prompt": {
+    "orig": "faz as barras da população por década crescerem (bar grow) em cascata",
+    "lang": "pt",
+    "vi": "cho các cột dân số theo từng thập kỷ mọc lên (bar grow) theo kiểu so le"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "charts"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "chart",
+    "bars",
+    "stagger"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-24-morph",
+   "title": {
+    "en": "Morph",
+    "vi": "Biến hình (morph)"
+   },
+   "summary": {
+    "en": "One shape turns smoothly into another, for transformations or changing icons.",
+    "vi": "Một hình biến mượt thành hình khác, cho các phép biến đổi hoặc icon thay đổi."
+   },
+   "prompt": {
+    "orig": "faz o quadrado virar círculo com morph",
+    "lang": "pt",
+    "vi": "biến hình vuông thành hình tròn bằng morph"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "transition"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "morph",
+    "shape",
+    "svg"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request; skill defaults use GSAP eases",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-recipe-opening-hook",
+   "title": {
+    "en": "Opening hook",
+    "vi": "Câu móc mở đầu"
+   },
+   "summary": {
+    "en": "Recipe: reveal the hook line word by word and hit the key word with a punch zoom.",
+    "vi": "Công thức: hé lộ câu móc từng từ một và đánh punch zoom vào từ khoá."
+   },
+   "prompt": {
+    "orig": "revela a frase do gancho palavra por palavra e dá um punch zoom em 'sumiu'",
+    "lang": "pt",
+    "vi": "hé lộ câu móc từng từ một và đánh punch zoom vào 'biến mất'"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer",
+    "kinetic-type"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "recipe",
+    "hook",
+    "word-by-word",
+    "punch-zoom"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-recipe-date-or-era",
+   "title": {
+    "en": "Date or era",
+    "vi": "Ngày tháng hoặc thời đại"
+   },
+   "summary": {
+    "en": "Recipe: uncover the year through a mask and bring the subtitle in from a blur.",
+    "vi": "Công thức: hé lộ năm qua mặt nạ (mask) và đưa phụ đề vào từ trạng thái mờ (blur)."
+   },
+   "prompt": {
+    "orig": "revela 1969 por máscara e faz o subtítulo entrar com blur in",
+    "lang": "pt",
+    "vi": "hé lộ 1969 bằng mặt nạ và cho phụ đề vào bằng blur in"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer",
+    "kinetic-type"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "recipe",
+    "date",
+    "mask-reveal",
+    "blur-in"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-recipe-impact-number",
+   "title": {
+    "en": "Impact number",
+    "vi": "Con số gây ấn tượng"
+   },
+   "summary": {
+    "en": "Recipe: count a big figure up and punch-zoom when it lands.",
+    "vi": "Công thức: đếm một con số lớn tăng dần và punch zoom khi nó dừng."
+   },
+   "prompt": {
+    "orig": "conta até 8 milhões e dá um punch zoom quando parar",
+    "lang": "pt",
+    "vi": "đếm đến 8 triệu và đánh punch zoom khi dừng"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer",
+    "charts"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "recipe",
+    "count-up",
+    "punch-zoom"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-recipe-map-and-journey",
+   "title": {
+    "en": "Map and journey",
+    "vi": "Bản đồ và hành trình"
+   },
+   "summary": {
+    "en": "Recipe: draw the route on a map, then pulse the destination marker.",
+    "vi": "Công thức: vẽ lộ trình trên bản đồ, rồi cho điểm đến nhấp nháy theo nhịp."
+   },
+   "prompt": {
+    "orig": "desenha a rota no mapa e faz o ponto de chegada pulsar",
+    "lang": "pt",
+    "vi": "vẽ lộ trình trên bản đồ và cho điểm đến nhấp nháy theo nhịp"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "recipe",
+    "map",
+    "draw-on",
+    "pulse"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-recipe-before-and-after",
+   "title": {
+    "en": "Before and after",
+    "vi": "Trước và sau"
+   },
+   "summary": {
+    "en": "Recipe: compare an old and a current photo with a wipe.",
+    "vi": "Công thức: so sánh ảnh cũ và ảnh hiện tại bằng một cú wipe."
+   },
+   "prompt": {
+    "orig": "mostra a foto antiga e a atual com wipe",
+    "lang": "pt",
+    "vi": "cho thấy ảnh cũ và ảnh hiện tại bằng wipe"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer",
+    "transition"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "recipe",
+    "wipe",
+    "before-after"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-recipe-data-over-time",
+   "title": {
+    "en": "Data over time",
+    "vi": "Dữ liệu theo thời gian"
+   },
+   "summary": {
+    "en": "Recipe: bars per decade growing in a staggered sequence.",
+    "vi": "Công thức: các cột theo từng thập kỷ mọc lên so le (stagger)."
+   },
+   "prompt": {
+    "orig": "barras por década crescendo em cascata",
+    "lang": "pt",
+    "vi": "các cột theo từng thập kỷ mọc lên theo kiểu so le"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer",
+    "charts"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "recipe",
+    "bar-grow",
+    "stagger"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-recipe-quote-or-document",
+   "title": {
+    "en": "Quote or document",
+    "vi": "Trích dẫn hoặc tài liệu"
+   },
+   "summary": {
+    "en": "Recipe: type out a quote letter by letter, then highlight its key passage.",
+    "vi": "Công thức: gõ ra một câu trích dẫn từng chữ cái, rồi tô sáng đoạn quan trọng."
+   },
+   "prompt": {
+    "orig": "escreve a citação letra por letra e grifa o trecho principal",
+    "lang": "pt",
+    "vi": "viết câu trích dẫn từng chữ cái một và tô sáng đoạn chính"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer",
+    "kinetic-type"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "recipe",
+    "typewriter",
+    "highlight",
+    "quote"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-recipe-video-topics",
+   "title": {
+    "en": "Video topics",
+    "vi": "Các chủ đề của video"
+   },
+   "summary": {
+    "en": "Recipe: the video's topics slide in from the left in a stagger.",
+    "vi": "Công thức: các chủ đề của video trượt vào từ bên trái theo kiểu so le (stagger)."
+   },
+   "prompt": {
+    "orig": "os 5 tópicos entram em cascata deslizando da esquerda",
+    "lang": "pt",
+    "vi": "5 chủ đề vào theo kiểu so le, trượt từ bên trái"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "recipe",
+    "stagger",
+    "slide-in",
+    "list"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-recipe-chapter-change",
+   "title": {
+    "en": "Chapter change",
+    "vi": "Chuyển chương"
+   },
+   "summary": {
+    "en": "Recipe: change chapter with a wipe and reveal the chapter title through a mask.",
+    "vi": "Công thức: chuyển chương bằng wipe và hé lộ tên chương qua mặt nạ (mask)."
+   },
+   "prompt": {
+    "orig": "troca de capítulo com wipe e revela o título por máscara",
+    "lang": "pt",
+    "vi": "chuyển chương bằng wipe và hé lộ tiêu đề bằng mặt nạ"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer",
+    "transition"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "recipe",
+    "chapter",
+    "wipe",
+    "mask-reveal"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-recipe-end-of-video",
+   "title": {
+    "en": "End of video",
+    "vi": "Cuối video"
+   },
+   "summary": {
+    "en": "Recipe: the subscribe button pops in and keeps pulsing.",
+    "vi": "Công thức: nút đăng ký bật ra rồi tiếp tục nhấp nháy theo nhịp."
+   },
+   "prompt": {
+    "orig": "o botão de inscrever aparece com pop in e fica pulsando",
+    "lang": "pt",
+    "vi": "nút đăng ký xuất hiện bằng pop in và tiếp tục nhấp nháy theo nhịp"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "recipe",
+    "end-screen",
+    "pop-in",
+    "pulse"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "aml-recipe-ken-burns",
+   "title": {
+    "en": "Ken Burns on a still photo",
+    "vi": "Ken Burns trên ảnh tĩnh"
+   },
+   "summary": {
+    "en": "A slow push-in of about five percent over several seconds on a still photo, common in documentaries.",
+    "vi": "Đẩy vào chậm khoảng năm phần trăm trong vài giây trên một ảnh tĩnh, rất phổ biến trong phim tài liệu."
+   },
+   "prompt": {
+    "orig": "faz um Ken Burns lento na foto, aproximando uns 5% em 6 s",
+    "lang": "pt",
+    "vi": "làm Ken Burns chậm trên ảnh, phóng gần khoảng 5% trong 6 s"
+   },
+   "code": null,
+   "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit f415cbf71105ff001a133294e4c69c3cd5fe16b1",
+   "engines": [
+    "html-css",
+    "gsap"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "ai-motion-library",
+    "documentary",
+    "faceless",
+    "ken-burns",
+    "zoom",
+    "photo"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "engine-agnostic request",
+    "aspect": null,
+    "duration_s": null
+   }
+  }
+ ]
+}
