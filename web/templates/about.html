@@ -1,0 +1,1627 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<script>(()=>{let t;try{t=localStorage.getItem("mc-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(new URLSearchParams(location.search).get("lang")==="en")document.documentElement.lang="en"})()</script>
+<style>
+/* Motion Cookbook — Direction B "Registry". Shared tokens + components. */
+:root{
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --r-xs:4px;--r-sm:6px;--r:8px;--r-lg:12px;
+  --wrap:1320px;--gut:32px;--head:56px;
+  color-scheme:light;
+}
+:root,[data-theme=light]{
+  --bg:#ffffff;--bg-sub:#f6f6f4;--bg-hover:#f1f1ee;--surface:#ffffff;--sunken:#f3f3f0;
+  --line:#e6e5e1;--line-2:#d5d3cd;
+  --ink:#141416;--ink-2:#45454c;--ink-3:#66666e;
+  --accent:#c2410c;--accent-soft:#fff1e8;--accent-line:#f4c3a4;
+  --sel:#fff4ec;
+  --ok:#157a3c;--ok-soft:#eaf6ee;--ok-line:#b8dec5;
+  --warn:#9a5b00;--warn-soft:#fdf4e2;--warn-line:#ecd39c;
+  --bad:#b42318;--bad-soft:#fdf0ee;--bad-line:#f0c4bf;
+  --info:#2f5aa8;--info-soft:#eef3fc;--info-line:#c6d5f0;
+  --btn-ink:#141416;--btn-ink-fg:#ffffff;
+  --shadow-pop:0 1px 2px rgba(20,20,22,.06),0 12px 32px -8px rgba(20,20,22,.18);
+  --scrim:rgba(20,20,22,.32);
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0f1012;--bg-sub:#15161a;--bg-hover:#1b1c21;--surface:#16171b;--sunken:#121316;
+  --line:#25262c;--line-2:#34363d;
+  --ink:#ededef;--ink-2:#b7b8bf;--ink-3:#8f909a;
+  --accent:#ff8a3d;--accent-soft:#2a1a10;--accent-line:#5c3418;
+  --sel:#1f1712;
+  --ok:#4cc38a;--ok-soft:#10241a;--ok-line:#1f4a33;
+  --warn:#e5a545;--warn-soft:#2a1f0d;--warn-line:#54401b;
+  --bad:#f0857a;--bad-soft:#2b1513;--bad-line:#5a2622;
+  --info:#8fb1ef;--info-soft:#121c2e;--info-line:#26385c;
+  --btn-ink:#ededef;--btn-ink-fg:#0f1012;
+  --shadow-pop:0 1px 2px rgba(0,0,0,.4),0 16px 40px -8px rgba(0,0,0,.6);
+  --scrim:rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-xs)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--mono);font-feature-settings:"zero" 0}
+.muted{color:var(--ink-3)}
+.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor;stroke:none}
+.tnum{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--btn-ink);color:var(--btn-ink-fg);padding:8px 12px;border-radius:var(--r)}
+.skip:focus{top:8px}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
+.top .wrap{height:var(--head);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.015em;font-size:15.5px;white-space:nowrap}
+.brand i{width:18px;height:18px;border-radius:5px;background:var(--accent);display:inline-block;position:relative}
+.brand i::after{content:"";position:absolute;inset:5px 4px 5px 7px;background:var(--bg);clip-path:polygon(0 0,100% 50%,0 100%)}
+.nav{display:flex;align-items:center;gap:2px;margin-left:8px}
+.nav a{position:relative;padding:7px 10px;border-radius:var(--r-sm);color:var(--ink-2);font-size:14px;font-weight:500;white-space:nowrap;transition:color .15s ease,background-color .15s ease}
+.nav a:hover{color:var(--ink);background:var(--bg-hover)}
+.nav a[aria-current=page]{color:var(--ink)}
+.nav a[aria-current=page]::after{content:"";position:absolute;left:10px;right:10px;bottom:-11px;height:2px;background:var(--accent);border-radius:2px}
+.nav a.cta{margin-left:6px;border:1px solid var(--line-2);color:var(--ink)}
+.nav a.cta:hover{border-color:var(--ink-3)}
+.top .spacer{flex:1}
+.searchbtn{display:flex;align-items:center;gap:8px;height:34px;width:300px;padding:0 6px 0 10px;border:1px solid var(--line);background:var(--bg-sub);border-radius:var(--r);color:var(--ink-3);font-size:13.5px;text-align:left;transition:border-color .15s ease,background-color .15s ease}
+.searchbtn:hover{border-color:var(--line-2);color:var(--ink-2)}
+.searchbtn span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:6px}
+.iconbtn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:var(--r);border:1px solid transparent;background:none;color:var(--ink-2);transition:background-color .15s ease,color .15s ease,transform .12s var(--ease-out)}
+.iconbtn:hover{background:var(--bg-hover);color:var(--ink)}
+.iconbtn:active{transform:scale(.96)}
+.langsw{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);padding:2px;height:34px;align-items:center}
+.langsw button{border:0;background:none;height:28px;min-width:32px;padding:0 7px;border-radius:5px;font:500 12px var(--mono);color:var(--ink-3)}
+.langsw button[aria-pressed=true]{background:var(--bg-hover);color:var(--ink)}
+.menubtn{display:none}
+[data-theme=light] .i-sun,[data-theme=dark] .i-moon{display:none}
+
+/* ---------- kbd, badge, chip ---------- */
+kbd,.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:var(--r-xs);background:var(--bg);font:500 11px/1 var(--mono);color:var(--ink-3);white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 6px;border:1px solid var(--line);border-radius:var(--r-xs);font:500 11.5px/1 var(--mono);color:var(--ink-2);background:var(--bg);white-space:nowrap}
+.badge .ic{width:12px;height:12px}
+.badge.ok{color:var(--ok);border-color:var(--ok-line);background:var(--ok-soft)}
+.badge.warn{color:var(--warn);border-color:var(--warn-line);background:var(--warn-soft)}
+.badge.bad{color:var(--bad);border-color:var(--bad-line);background:var(--bad-soft)}
+.badge.info{color:var(--info);border-color:var(--info-line);background:var(--info-soft)}
+.badge.ghost{border-style:dashed;color:var(--ink-3);background:transparent}
+.badge.vi{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.lic-permissive{color:var(--ok);border-color:var(--ok-line);background:var(--ok-soft)}
+.lic-copyleft{color:var(--warn);border-color:var(--warn-line);background:var(--warn-soft)}
+.lic-none{color:var(--bad);border-color:var(--bad-line);background:transparent;border-style:dashed}
+.lic-other{color:var(--info);border-color:var(--info-line);background:var(--info-soft)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 12px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:500;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,transform .12s var(--ease-out)}
+.btn:hover{background:var(--bg-hover);border-color:var(--ink-3)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--btn-ink);color:var(--btn-ink-fg);border-color:var(--btn-ink)}
+.btn.primary:hover{background:color-mix(in srgb,var(--btn-ink) 86%,var(--bg))}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink-2)}
+.btn.ghost:hover{background:var(--bg-hover);color:var(--ink)}
+.btn.sm{height:28px;padding:0 9px;font-size:12.5px;border-radius:var(--r-sm)}
+.btn.lg{height:42px;padding:0 16px;font-size:14.5px}
+.btn .lbl{display:inline-grid}
+.btn .lbl>*{grid-area:1/1;transition:opacity .15s ease,filter .15s ease}
+.btn .lbl .done{opacity:0;filter:blur(2px)}
+.btn.copied .lbl .idle{opacity:0;filter:blur(2px)}
+.btn.copied .lbl .done{opacity:1;filter:none}
+.btn.copied{color:var(--ok)}
+.btn.primary.copied{color:var(--btn-ink-fg)}
+a.link{color:var(--accent);text-underline-offset:3px}
+a.link:hover{text-decoration:underline}
+.more{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}
+.more .ic{transition:transform .2s var(--ease-out)}
+.more:hover .ic{transform:translateX(2px)}
+.more:hover{color:var(--accent)}
+
+/* ---------- inputs ---------- */
+.field{position:relative;display:flex;align-items:center}
+.field>.ic{position:absolute;left:11px;color:var(--ink-3);pointer-events:none}
+.field input{width:100%;height:38px;padding:0 44px 0 34px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);font-size:14.5px;transition:border-color .15s ease,box-shadow .15s ease}
+.field input::placeholder{color:var(--ink-3)}
+.field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.field kbd{position:absolute;right:9px}
+.select{appearance:none;-webkit-appearance:none;height:34px;padding:0 30px 0 10px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2388888f' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;font-size:13.5px;cursor:pointer}
+.select:hover{border-color:var(--ink-3)}
+.seg{display:inline-flex;padding:2px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-sub)}
+.seg button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 9px;border:0;border-radius:6px;background:none;color:var(--ink-3);font-size:13px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+
+/* ---------- section scaffolding ---------- */
+.sec{padding:56px 0 0}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:18px}
+.sec-h h2{font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.sec-h p{color:var(--ink-3);font-size:14px;margin-top:4px;max-width:640px}
+.pagehead{padding:32px 0 18px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--ink-3);margin-bottom:10px}
+.crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.crumbs .sep{opacity:.6}
+.pagehead h1{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.022em;text-wrap:balance}
+.pagehead .lead{color:var(--ink-2);margin-top:6px;max-width:720px;font-size:15px}
+.counts{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font:500 12.5px var(--mono);color:var(--ink-3)}
+.counts b{color:var(--ink);font-weight:600}
+
+/* ---------- media (poster → hover video) ---------- */
+.media{position:relative;overflow:hidden;background:var(--sunken);aspect-ratio:16/9;border-radius:var(--r)}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media video{opacity:0;transition:opacity .2s ease}
+.media.playing video{opacity:1}
+.media .play{position:absolute;left:8px;bottom:8px;display:none;align-items:center;gap:5px;height:28px;padding:0 9px 0 7px;border-radius:14px;border:0;background:rgba(10,10,12,.72);color:#fff;font:500 11.5px var(--mono)}
+.media .play .ic{width:13px;height:13px}
+.media .dur{position:absolute;right:7px;bottom:7px;padding:2px 5px;border-radius:4px;background:rgba(10,10,12,.66);color:#fff;font:500 11px/1.3 var(--mono)}
+@media (hover:none),(prefers-reduced-motion:reduce){.media .play{display:inline-flex}}
+.textonly{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14px;aspect-ratio:16/9;border-radius:var(--r);background:var(--sunken);border:1px dashed var(--line-2);overflow:hidden}
+.textonly .t-src{font:500 11px var(--mono);color:var(--ink-3)}
+.textonly .t-title{font-size:17px;line-height:1.25;font-weight:700;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.textonly .t-line{font:400 11.5px/1.5 var(--mono);color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
+.textonly .t-line:empty::before{content:"";display:block;height:.7em;margin-top:.35em;width:82%;background:var(--line);border-radius:3px}
+.textonly .t-top{display:flex;justify-content:space-between;gap:8px;min-width:0}
+.textonly .t-src{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.textonly .t-tag{flex:none;font:500 10.5px var(--mono);color:var(--ink-3);padding:1px 5px;border:1px solid var(--line-2);border-radius:3px}
+.credit{font-size:11.5px;line-height:1.45;color:var(--ink-3)}
+
+/* ---------- prompt card (grid) ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px}
+.pcard{position:relative;display:flex;flex-direction:column;gap:9px;min-width:0}
+.pcard .media,.pcard .textonly{transition:box-shadow .2s ease}
+.pcard:hover .media,.pcard:focus-within .media{box-shadow:0 0 0 1px var(--line-2)}
+.pcard h3{font-size:14.5px;line-height:1.35;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard h3 a::after{content:"";position:absolute;inset:0}
+.pcard h3 a:focus-visible{outline:none}
+.pcard:has(h3 a:focus-visible){outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r)}
+.pcard .meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;font-size:12.5px;color:var(--ink-3)}
+.pcard .meta{flex-wrap:nowrap}.pcard .meta .who{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .meta .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+.pcard .acts{position:absolute;top:8px;right:8px;z-index:2;display:flex;gap:6px;opacity:0;transform:translateY(-2px);transition:opacity .15s ease,transform .2s var(--ease-out)}
+.pcard:hover .acts,.pcard:focus-within .acts{opacity:1;transform:none}
+.pcard .acts .btn{background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(6px)}
+@media (hover:none){.pcard .acts{display:none}}
+
+/* ---------- toast ---------- */
+.toasts{position:fixed;left:50%;bottom:24px;z-index:90;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateX(-50%);pointer-events:none}
+.toast{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:var(--r);background:var(--btn-ink);color:var(--btn-ink-fg);font-size:13.5px;font-weight:500;box-shadow:var(--shadow-pop);transition:opacity .35s ease,transform .35s ease}
+.toast .ic{color:var(--ok)}
+[data-theme=light] .toast .ic{color:#6ee7a3}
+.toast[data-state=enter],.toast[data-state=exit]{opacity:0;transform:translateY(8px)}
+
+/* ---------- command palette (no open/close animation: used many times a day) ---------- */
+.cmdk{position:fixed;inset:0;z-index:80;display:none}
+.cmdk[open],.cmdk.open{display:block}
+.cmdk .scrim{position:absolute;inset:0;background:var(--scrim)}
+.cmdk .panel{position:relative;margin:10vh auto 0;width:min(880px,calc(100vw - 32px));height:min(560px,78vh);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);box-shadow:var(--shadow-pop);overflow:hidden}
+.cmdk .qrow{display:flex;align-items:center;gap:10px;padding:0 14px;height:54px;border-bottom:1px solid var(--line)}
+.cmdk .qrow>.ic{width:18px;height:18px;color:var(--ink-3)}
+.cmdk .qrow input{flex:1;min-width:0;height:100%;border:0;background:none;font-size:16px;outline:none}
+.cmdk .qrow input::placeholder{color:var(--ink-3)}
+.cmdk .scopes{display:flex;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.cmdk .scopes button{flex:none;height:26px;padding:0 9px;border-radius:13px;border:1px solid var(--line);background:none;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.cmdk .scopes button[aria-pressed=true]{background:var(--btn-ink);color:var(--btn-ink-fg);border-color:var(--btn-ink)}
+.cmdk .scopes .n{font:500 11px var(--mono);opacity:.7;margin-left:4px}
+.cmdk .body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
+.cmdk .list{overflow-y:auto;padding:6px;overscroll-behavior:contain;border-right:1px solid var(--line)}
+.cmdk .grp{padding:10px 8px 4px;font-size:12px;font-weight:600;color:var(--ink-3);display:flex;justify-content:space-between}
+.cmdk .grp .n{font:500 11px var(--mono)}
+.opt{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:var(--r-sm);cursor:pointer;min-height:44px}
+.opt[aria-selected=true]{background:var(--sel);box-shadow:inset 2px 0 0 var(--accent)}
+.opt .th{flex:none;width:56px;height:32px;border-radius:4px;background:var(--sunken);overflow:hidden;display:grid;place-items:center;font:600 11px var(--mono);color:var(--ink-3);border:1px solid var(--line)}
+.opt .th img{width:100%;height:100%;object-fit:cover}
+.opt .th.txt{border-style:dashed;font-weight:500;font-size:10px}
+.opt .tx{flex:1;min-width:0}
+.opt .t1,.opt .t2{display:block}
+.opt .t1{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt .t2{font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt mark{background:none;color:var(--accent);font-weight:600}
+.opt .end{flex:none;display:flex;gap:4px;align-items:center}
+.opt.action .th{border:0;background:none;color:var(--ink-2)}
+.cmdk .pv{overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg-sub)}
+.cmdk .pv h3{font-size:15px;line-height:1.35;font-weight:600}
+.cmdk .pv p{font-size:13px;color:var(--ink-2)}
+.cmdk .pv dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:12.5px}
+.cmdk .pv dt{color:var(--ink-3)}
+.cmdk .pv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.cmdk .pv pre{margin:0;padding:10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);font:12px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:120px;overflow:auto}
+.cmdk .pv .row{display:flex;gap:6px;flex-wrap:wrap}
+.cmdk .foot{display:flex;align-items:center;gap:16px;height:40px;padding:0 14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+.cmdk .foot span{display:inline-flex;align-items:center;gap:6px}
+.cmdk .foot .spacer{flex:1}
+.cmdk .empty{padding:28px 16px;text-align:center;color:var(--ink-2);font-size:14px}
+.cmdk .empty .sugg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:15px;background:var(--surface);font-size:13px;color:var(--ink-2);white-space:nowrap;transition:border-color .15s ease,background-color .15s ease,color .15s ease}
+.chip:hover{border-color:var(--ink-3);color:var(--ink)}
+.chip .n{font:500 11.5px var(--mono);color:var(--ink-3)}
+.chip[aria-pressed=true]{background:var(--btn-ink);border-color:var(--btn-ink);color:var(--btn-ink-fg)}
+.chip[aria-pressed=true] .n{color:inherit;opacity:.72}
+.chip .x{width:12px;height:12px;opacity:.7}
+
+/* ---------- footer ---------- */
+.foot-site{margin-top:88px;border-top:1px solid var(--line);background:var(--bg-sub)}
+.foot-site .wrap{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px;padding-top:36px;padding-bottom:28px}
+.foot-site h4{font-size:13px;font-weight:600;margin-bottom:10px}
+.foot-site ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13.5px;color:var(--ink-2)}
+.foot-site ul a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.foot-site .about{font-size:13.5px;color:var(--ink-2);max-width:380px}
+.foot-site .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+
+/* ---------- mobile menu sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:70;display:none}
+.sheet.open{display:block}
+.sheet .scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;transition:opacity .24s ease}
+.sheet.shown .scrim{opacity:1}
+.sheet .sheet-p{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow-y:auto;background:var(--surface);border-radius:16px 16px 0 0;border-top:1px solid var(--line-2);padding:8px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .32s var(--ease-drawer)}
+.sheet.shown .sheet-p{transform:none}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:var(--line-2);margin:4px auto 10px}
+.sheet .sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sheet .sheet-h h2{font-size:17px;font-weight:700}
+.sheet nav a{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-bottom:1px solid var(--line);font-size:16px;font-weight:500}
+.sheet nav a[aria-current=page]{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.sheet .sheet-p{transition:none}.toast{transition:opacity .2s ease}.toast[data-state=enter],.toast[data-state=exit]{transform:none}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){.searchbtn{width:220px}.nav a{padding:7px 8px}}
+@media (max-width:1020px){.nav,.top .tools .gh{display:none}.menubtn{display:inline-grid}.searchbtn{width:auto;flex:1;max-width:420px}.top .spacer{display:none}}
+@media (max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-site .wrap{grid-template-columns:1fr 1fr}.cmdk .body{grid-template-columns:1fr}.cmdk .pv{display:none}}
+@media (max-width:640px){
+  :root{--gut:16px}
+  .top .wrap{gap:8px}
+  .searchbtn{height:36px;font-size:13px}
+  .searchbtn kbd{display:none}
+  .brand b{display:none}
+  .sec{padding-top:44px}
+  .pagehead{padding:20px 0 12px}
+  .pagehead h1{font-size:24px}
+  .foot-site .wrap{grid-template-columns:1fr;gap:24px}
+  .cmdk .panel{margin:0;width:100vw;height:100dvh;border-radius:0;border:0}
+  .cmdk .foot{display:none}
+  .iconbtn,.langsw{height:40px}
+  .iconbtn{width:40px}
+}
+@media (pointer:coarse){.btn{min-height:40px}.chip{height:36px}}
+.notice{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--warn-line);background:var(--warn-soft);color:var(--warn);border-radius:var(--r);font-size:13.5px;margin-top:10px}
+@media (max-width:640px){.top .tools .theme-t{display:none}.langsw button{min-width:30px;padding:0 5px}}
+@media (max-width:640px){.top .tools{gap:2px}.top .wrap{gap:6px}}
+
+[hidden]{display:none!important}
+.chip[data-zero]{opacity:.5}
+@media (max-width:640px){.textonly{padding:10px;gap:6px}.textonly .t-tag{display:none}.textonly .t-title{font-size:14.5px}}
+/* D: media grid (from A) — edge-to-edge 16:10 tiles, one line of title, credit always visible */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:26px 16px}
+.mgrid .pcard{gap:7px}
+.mgrid .media,.mgrid .textonly{aspect-ratio:16/10!important}
+.mgrid .media .dur{top:7px;bottom:auto}
+.mgrid .pcard h3{-webkit-line-clamp:1;font-size:14px;margin-top:2px}
+.pcard .cr{font-size:11.5px;line-height:1.4;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:-3px}
+.mgrid .pcard .acts{top:auto;bottom:8px;right:8px}
+.mgrid .textonly{border-style:solid;background:linear-gradient(180deg,var(--sunken),var(--bg-sub))}
+/* the title already sits under the tile, so the tile shows the prompt itself: the honest preview of a text-only prompt */
+.mgrid .textonly{justify-content:flex-start;gap:12px}
+.mgrid .textonly .t-title{display:none}
+.mgrid .textonly .t-line{font-size:12px;line-height:1.6;color:var(--ink);-webkit-line-clamp:5;min-height:0}
+.mgrid .textonly .t-line:empty::before{width:90%;box-shadow:0 1.6em 0 var(--line),0 3.2em 0 var(--line)}
+@media (max-width:760px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.mgrid .textonly{padding:10px}.mgrid .textonly .t-line{font-size:11px;-webkit-line-clamp:4}.mgrid .textonly .t-tag{display:none}.mgrid .pcard .acts{display:none}}
+
+/* round icon-only play button (touch / reduced motion) so it never covers a poster's own caption */
+.mgrid .media .play,.shelf .media .play{left:auto;right:7px;bottom:7px;width:34px;height:34px;padding:0;gap:0;justify-content:center;font-size:0;border-radius:50%}
+.mgrid .media .play::after,.shelf .media .play::after{content:"";position:absolute;inset:-6px}
+.mgrid .media .play .ic,.shelf .media .play .ic{width:14px;height:14px}
+.shelf .media .dur{top:7px;bottom:auto}
+
+/* ---------- Shared header (from home 5b): never overflows ---------- */
+   never overflows (nav folds into the menu at ≤1180 px, the search may shrink to nothing but its icon). */
+.top .wrap{gap:16px}
+.top .spacer{display:none}
+.searchbtn{flex:0 1 460px;width:auto;min-width:0;height:38px;margin:0 auto;padding:0 6px 0 12px;gap:10px;border-color:var(--line-2);background:var(--surface);color:var(--ink-3);font-size:14px;box-shadow:0 1px 2px rgba(20,20,22,.05)}
+.searchbtn:hover{border-color:var(--ink-3);color:var(--ink-2)}
+.searchbtn .ic{width:17px;height:17px;color:var(--ink-2)}
+.searchbtn span{min-width:0}
+.searchbtn kbd{flex:none}
+.tools{flex:none}
+@media (max-width:1180px){
+  .nav,.top .tools .gh{display:none}
+  .menubtn{display:inline-grid}
+  .searchbtn{flex:1 1 auto;max-width:480px;width:auto}
+}
+@media (max-width:640px){
+  .top .wrap{gap:8px}
+  .searchbtn{height:38px;flex:1 1 0;max-width:none;font-size:13.5px}
+}
+</style>
+<title>Giới thiệu và phương pháp · Motion Cookbook</title>
+<meta name="description" content="Motion Cookbook là thư viện motion miễn phí, song ngữ Việt–Anh. Cách chúng tôi thu thập prompt, làm video xem trước, bảng nguồn và giấy phép, cách gỡ nội dung.">
+<style>/* ---------- Docs layout (agents + about): content column + sticky in-page TOC ---------- */
+.docs{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:64px;align-items:start}
+.doc{min-width:0}
+.toc{position:sticky;top:calc(var(--head) + 28px);max-height:calc(100vh - var(--head) - 56px);overflow-y:auto;padding:2px 0 12px 0;scrollbar-width:thin}
+.toc h2{font-size:12px;font-weight:600;color:var(--ink-3);margin:0 0 10px;letter-spacing:.01em}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:block;padding:5px 0 5px 14px;margin-left:-1px;border-left:2px solid transparent;font-size:13.5px;line-height:1.4;color:var(--ink-3);transition:color .15s ease,border-color .15s ease}
+.toc a:hover{color:var(--ink)}
+.toc a[aria-current=true]{color:var(--ink);border-left-color:var(--accent);font-weight:500}
+.toc .toc-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:13px}
+.toc .toc-foot a{border:0;padding:0;margin:0;display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+.toc .toc-foot a:hover{color:var(--accent)}
+.toc .toc-foot .ic{width:14px;height:14px}
+.mtoc{display:none}
+.dsec{padding-top:52px;scroll-margin-top:calc(var(--head) + 16px)}
+.dsec:first-child{padding-top:8px}
+.dsec>h2{display:flex;align-items:center;gap:8px;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.dsec>h2 .anc{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:var(--r-sm);color:var(--ink-3);opacity:0;transition:opacity .15s ease,background-color .15s ease}
+.dsec>h2:hover .anc,.dsec>h2 .anc:focus-visible{opacity:1}
+.dsec>h2 .anc:hover{background:var(--bg-hover);color:var(--ink)}
+.dsec>h2 .anc .ic{width:15px;height:15px}
+.dsec>.sub{color:var(--ink-2);margin-top:8px;max-width:72ch;font-size:15px}
+.dsec h3{font-size:15.5px;font-weight:650;letter-spacing:-.005em;margin:28px 0 10px}
+.prose p{color:var(--ink-2);max-width:72ch}
+.prose p+p{margin-top:10px}
+.prose a,.inl a{color:var(--accent);text-underline-offset:3px}
+.prose a:hover,.inl a:hover{text-decoration:underline}
+code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:var(--bg-sub);border:1px solid var(--line);overflow-wrap:anywhere}
+.eyebrow{font:500 12px var(--mono);color:var(--ink-3);letter-spacing:.02em}
+
+/* facts row under the page title */
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fact{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:15px;background:var(--bg-sub);font-size:13px;color:var(--ink-2);white-space:nowrap}
+.fact .ic{width:14px;height:14px;color:var(--ok)}
+.fact b{font:600 12.5px var(--mono);color:var(--ink)}
+
+/* command block */
+.cmd{border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);overflow:hidden;min-width:0}
+.cmd+.cmd{margin-top:10px}
+.cmd .h{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding:4px 5px 4px 12px;border-bottom:1px solid var(--line);background:var(--bg-sub);font-size:12.5px;color:var(--ink-3)}
+.cmd .h>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmd .h .where{font:500 11.5px var(--mono)}
+.cmd pre{margin:0;padding:12px 14px;font:13px/1.65 var(--mono);white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;color:var(--ink)}
+.cmd pre .ln{display:block;padding-left:1.4em;text-indent:-1.4em}
+.cmd pre.sh .ln::before{content:"$ ";color:var(--ink-3)}
+.cmd pre.sl .ln::before{content:"› ";color:var(--accent)}
+.cmd pre .cm{color:var(--ink-3)}
+.cmd pre .k{color:var(--info)}
+.cmd pre .s{color:var(--ok)}
+.cmd .ft{padding:8px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);background:var(--bg-sub)}
+.cmd .ft a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cmd .ft a:hover{color:var(--accent)}
+
+/* numbered steps */
+.steps{list-style:none;margin:16px 0 0;padding:0;counter-reset:st}
+.steps>li{position:relative;padding:0 0 22px 40px;counter-increment:st}
+.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);display:grid;place-items:center;font:600 12px var(--mono);color:var(--ink-2)}
+.steps>li::after{content:"";position:absolute;left:13px;top:30px;bottom:6px;width:1px;background:var(--line)}
+.steps>li:last-child{padding-bottom:0}
+.steps>li:last-child::after{display:none}
+.steps .st-h{font-size:15px;font-weight:600;line-height:26px}
+.steps .st-p{font-size:14px;color:var(--ink-2);margin:2px 0 10px;max-width:72ch}
+.steps .st-p a{color:var(--accent)}
+
+/* callouts */
+.callout{display:flex;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-sub);font-size:13.5px;color:var(--ink-2);margin-top:14px}
+.callout>.ic{flex:none;margin-top:2px;color:var(--ink-3)}
+.callout.warn{border-color:var(--warn-line);background:var(--warn-soft);color:var(--ink)}
+.callout.warn>.ic{color:var(--warn)}
+.callout.info{border-color:var(--info-line);background:var(--info-soft);color:var(--ink)}
+.callout.info>.ic{color:var(--info)}
+.callout a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.callout b{font-weight:600}
+
+/* data tables */
+.dtw{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+.dtw.scroll{overflow-x:auto}
+.dt{width:100%;border-collapse:collapse;font-size:13.5px}
+.dt th{text-align:left;font-weight:600;font-size:12.5px;color:var(--ink-3);padding:10px 14px;background:var(--bg-sub);border-bottom:1px solid var(--line);white-space:nowrap}
+.dt td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.dt tr:first-child td{border-top:0}
+.dt td.num{font:500 13px var(--mono);text-align:right;white-space:nowrap}
+.dt th.num{text-align:right}
+.dt .mono{font-size:12.5px}
+.dt a.nm{font-weight:600;color:var(--ink)}
+.dt a.nm:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.dt .sm{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.yes{display:inline-flex;align-items:center;gap:5px;color:var(--ok);font-weight:500}
+.yes .ic{width:14px;height:14px}
+.no{color:var(--ink-3)}
+.part{display:inline-flex;align-items:center;gap:5px;color:var(--warn);font-weight:500}
+.part .ic{width:14px;height:14px}
+
+/* small helpers */
+.tabs{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--bg-sub);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs [role=tab]{flex:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border:0;border-radius:7px;background:none;color:var(--ink-2);font-size:14px;font-weight:500;white-space:nowrap}
+.tabs [role=tab]:hover{color:var(--ink)}
+.tabs [role=tab][aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+.tabs [role=tab] .dot{width:7px;height:7px;border-radius:50%;background:var(--line-2)}
+.tabs [role=tab] .dot.ok{background:var(--ok)}
+.tabpanel{margin-top:18px}
+.tabpanel:focus-visible{outline-offset:6px}
+.copyurl{display:inline-flex;align-items:center;gap:6px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:0;font-size:13.5px}
+.kv dt{color:var(--ink-3)}
+.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.skel{display:inline-block;width:3ch;height:.9em;border-radius:3px;background:var(--line);vertical-align:-1px}
+@media (prefers-reduced-motion:no-preference){.skel{animation:skel 1.2s ease-in-out infinite alternate}@keyframes skel{to{opacity:.45}}}
+
+@media (max-width:1100px){
+  .docs{grid-template-columns:minmax(0,1fr);gap:0}
+  .toc{display:none}
+  .mtoc{display:flex;gap:4px;position:sticky;top:var(--head);z-index:15;margin:0 calc(-1 * var(--gut));padding:8px var(--gut);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .mtoc::-webkit-scrollbar{display:none}
+  .mtoc a{flex:none;display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:15px;font-size:13px;color:var(--ink-2);white-space:nowrap;border:1px solid transparent}
+  .mtoc a[aria-current=true]{background:var(--btn-ink);color:var(--btn-ink-fg)}
+  .dsec{scroll-margin-top:calc(var(--head) + 64px)}
+  html{scroll-padding-top:calc(var(--head) + 64px)}
+}
+@media (max-width:640px){
+  .dsec{padding-top:40px}
+  .dsec>h2{font-size:19.5px}
+  .dsec>h2 .anc{display:none}
+  .dt th,.dt td{padding:9px 10px}
+  .steps>li{padding-left:36px}
+  .cmd pre{font-size:12.5px;padding:10px 12px}
+  .mtoc a{height:34px}
+}
+@media (pointer:coarse){.mtoc a{height:36px}}
+
+/* ---------- about page ---------- */
+.ab-head{padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.ab-head .lead{max-width:760px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-top:18px;background:var(--surface)}
+.kpis a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-left:1px solid var(--line);transition:background-color .15s ease}
+.kpis a:first-child{border-left:0}
+.kpis a:hover{background:var(--bg-sub)}
+.kpis b{font:600 22px/1.2 var(--mono);letter-spacing:-.02em;color:var(--ink)}
+.kpis span{font-size:12.5px;color:var(--ink-3);line-height:1.35}
+.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.princ div{padding:16px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-sub)}
+.princ h3{margin:0 0 6px;font-size:15px}
+.princ p{font-size:13.5px;color:var(--ink-2)}
+.licmix{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.snap{font:500 12px var(--mono);color:var(--ink-3)}
+.snap a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.snap a:hover{color:var(--accent)}
+
+/* preview provenance */
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:18px;background:var(--sunken);gap:2px}
+.bar span{display:block;min-width:3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;border-radius:3px;flex:none}
+.legend b{font:600 12.5px var(--mono);color:var(--ink)}
+.sw-rendered{background:var(--accent)}
+.sw-recorded-demo{background:var(--info)}
+.sw-author-film{background:var(--ok)}
+.sw-author-gif{background:var(--warn)}
+.sw-none{background:repeating-linear-gradient(135deg,var(--line-2) 0 3px,transparent 3px 6px);border:1px solid var(--line-2)}
+.howgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.how{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+.how .media{border-radius:0;aspect-ratio:16/9!important}
+.how .b{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.how .hrow{display:flex;align-items:center;gap:8px}
+.how .hrow i{width:10px;height:10px;border-radius:3px;flex:none}
+.how h3{margin:0;font-size:15px;flex:1}
+.how .n{font:600 14px var(--mono)}
+.how p{font-size:13.5px;color:var(--ink-2)}
+.how .src{font-size:12.5px;color:var(--ink-3)}
+.how .src a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.how .cap{font-size:12px;color:var(--ink-3);padding-top:8px;border-top:1px solid var(--line);margin-top:auto}
+.novid{margin-top:14px;border:1px dashed var(--line-2);border-radius:var(--r-lg);padding:14px 16px}
+.novid h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+.novid ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.novid li{display:grid;grid-template-columns:minmax(150px,220px) 64px minmax(0,1fr);gap:12px;font-size:13.5px;color:var(--ink-2);align-items:baseline}
+.novid li b{color:var(--ink);font-weight:600}
+.novid li .num{font:500 13px var(--mono);text-align:right;color:var(--ink)}
+
+/* checks list */
+.checks{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.checks li{display:flex;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:13.5px;color:var(--ink-2)}
+.checks li .ic{color:var(--ok);margin-top:2px}
+.checks li b{display:block;color:var(--ink);font-weight:600;margin-bottom:1px}
+.checks code{font:500 12px var(--mono)}
+
+/* sources tables */
+.st-imp td:nth-child(1){min-width:220px}
+.st-imp details{margin-top:6px;font-size:12.5px;color:var(--ink-3)}
+.st-imp details summary{cursor:pointer;width:max-content;max-width:100%;border-radius:4px}
+.st-imp details summary:hover{color:var(--ink)}
+.st-imp details p{margin-top:6px;max-width:60ch;color:var(--ink-2);line-height:1.5}
+.st-state{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.st-state.imp{color:var(--ok)}
+.st-state.lnk{color:var(--info)}
+.st-state .ic{width:13px;height:13px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px}
+.st-col .lic .badge{max-width:150px;overflow:hidden;text-overflow:ellipsis;display:inline-block;line-height:18px}
+.st-col .k{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.st-col tr[hidden]{display:none}
+.st-more{display:flex;justify-content:center;padding:12px;border-top:1px solid var(--line)}
+.lgbars{display:grid;gap:8px;margin-top:14px;max-width:640px}
+.lgbars a{display:grid;grid-template-columns:200px minmax(0,1fr) 48px;align-items:center;gap:12px;font-size:13.5px;color:var(--ink-2);padding:4px 6px;margin:0 -6px;border-radius:var(--r-sm)}
+.lgbars a:hover{background:var(--bg-sub);color:var(--ink)}
+.lgbars .tr{height:8px;border-radius:4px;background:var(--sunken);overflow:hidden}
+.lgbars .tr i{display:block;height:100%;border-radius:4px}
+.lgbars .num{font:500 13px var(--mono);text-align:right;color:var(--ink)}
+.g-permissive{background:var(--ok)}.g-copyleft{background:var(--warn)}.g-none{background:var(--bad)}.g-other{background:var(--info)}
+
+/* licence cards */
+.lcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.lcard{padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.lcard .hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lcard h3{margin:0;font-size:14.5px}
+.lcard p{font-size:13.5px;color:var(--ink-2)}
+.lcard a{color:var(--accent);font-size:13px}
+.lcard a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* takedown */
+.tk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.tkc{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-sub)}
+.tkc h3{margin:0;font-size:16px}
+.tkc p,.tkc li{font-size:13.5px;color:var(--ink-2)}
+.tkc ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.tkc .btn{align-self:flex-start;margin-top:auto}
+
+@media (max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis a:nth-child(4){border-left:0}.kpis a:nth-child(n+4){border-top:1px solid var(--line)}}
+@media (max-width:900px){.princ,.howgrid,.lcards,.tk,.checks{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis a{border-left:1px solid var(--line)!important;border-top:1px solid var(--line)}
+  .kpis a:nth-child(odd){border-left:0!important}
+  .kpis a:nth-child(-n+2){border-top:0}
+  .kpis b{font-size:19px}
+  .st-imp thead,.st-col thead{display:none}
+  .st-imp,.st-imp tbody,.st-imp tr,.st-imp td,.st-col,.st-col tbody,.st-col tr,.st-col td{display:block}
+  .st-imp tr,.st-col tr{padding:12px 14px;border-top:1px solid var(--line)}
+  .st-imp tr:first-child,.st-col tr:first-child{border-top:0}
+  .st-imp td,.st-col td{border:0;padding:2px 0;text-align:left!important;min-width:0!important}
+  .st-imp td[data-l],.st-col td[data-l]{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+  .st-imp td[data-l]::before,.st-col td[data-l]::before{content:attr(data-l);color:var(--ink-3);font:400 13px var(--font)}
+  .st-col tr[hidden]{display:none}
+  .novid li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+  .novid li span:last-child{grid-column:1/-1}
+  .lgbars a{grid-template-columns:130px minmax(0,1fr) 40px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Bỏ qua tới nội dung</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1-4.3-4.3 6.1-.9L12 3Z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v13M6 11l6 6 6-6M5 20h14"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="m5 8 4 4-4 4M12 17h7"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-keep-lang><i aria-hidden="true"></i><b>Motion Cookbook</b></a>
+    <nav class="nav" aria-label="Chính" data-i18n-attr="aria-label:nav.label">
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a>
+      <a data-nav="skills" href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a>
+      <a data-nav="collections" href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a>
+      <a data-nav="recipes" href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a>
+      <a data-nav="agents" class="cta" href="agents.html" data-keep-lang data-i18n="nav.agents">Dùng với agent</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="searchbtn" type="button" data-open-cmdk aria-haspopup="dialog">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <span data-i18n="search.btn">Tìm prompt, skill, bộ sưu tập…</span>
+      <kbd data-kbd-mod>⌘K</kbd>
+    </button>
+    <div class="tools">
+      <div class="langsw" role="group" aria-label="Ngôn ngữ" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang="vi" aria-pressed="true" lang="vi">VI</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <button class="iconbtn theme-t" type="button" data-theme-toggle aria-label="Đổi giao diện sáng/tối" data-i18n-attr="aria-label:theme.toggle">
+        <svg class="ic i-sun"><use href="#i-sun"/></svg><svg class="ic i-moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="iconbtn gh" href="https://github.com/gmttuts/motion-cookbook" rel="noopener" aria-label="GitHub: gmttuts/motion-cookbook"><svg class="ic"><use href="#i-gh"/></svg></a>
+      <button class="iconbtn menubtn" type="button" data-open-menu aria-label="Mở menu" data-i18n-attr="aria-label:menu.open" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-labelledby="menu-h">
+  <div class="scrim" data-close></div>
+  <div class="sheet-p">
+    <div class="grab"></div>
+    <div class="sheet-h"><h2 id="menu-h">Motion Cookbook</h2><button class="iconbtn" type="button" data-close aria-label="Đóng" data-i18n-attr="aria-label:close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <nav aria-label="Chính" data-i18n-attr="aria-label:nav.label">
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Prompt</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Bộ sưu tập</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="recipes" href="recipes.html" data-keep-lang><span data-i18n="nav.recipes">Công thức</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Dùng với agent</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
+    </nav>
+    <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px">
+      <span data-i18n="theme.label">Giao diện</span>
+      <button class="btn" type="button" data-theme-toggle><svg class="ic i-sun"><use href="#i-sun"/></svg><svg class="ic i-moon"><use href="#i-moon"/></svg><span data-theme-name>Sáng</span></button>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <div class="wrap">
+    <header class="pagehead ab-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-keep-lang data-i18n="crumb.home">Trang chủ</a><span class="sep">/</span><span data-i18n="ab.crumb">Giới thiệu</span></nav>
+      <h1 data-i18n="ab.h1">Giới thiệu và phương pháp</h1>
+      <p class="lead" data-i18n="ab.lead">Motion Cookbook là thư viện motion miễn phí, song ngữ Việt–Anh, dành cho người làm hoạt hình và video bằng AI agent. Trang này kể chúng tôi lấy nội dung từ đâu, làm video xem trước thế nào, và mỗi thứ thuộc giấy phép nào.</p>
+    </header>
+    <nav class="mtoc" id="mtoc" aria-label="Trên trang này" data-i18n-attr="aria-label:toc.h"></nav>
+    <div class="docs">
+      <div class="doc">
+        <section class="dsec" id="mission" aria-labelledby="h-mission">
+          <h2 id="h-mission"><span data-i18n="ab.s.mission">Sứ mệnh</span></h2>
+          <div class="prose" style="margin-top:8px"><p data-i18n="ab.missionP">Gom những prompt, skill và công thức motion tốt nhất về một chỗ, đọc được bằng tiếng Việt, dùng được miễn phí, và không bao giờ giấu chúng đến từ đâu.</p></div>
+          <div class="kpis" id="kpis"></div>
+          <div class="princ" id="princ"></div>
+        </section>
+        <section class="dsec" id="method" aria-labelledby="h-gather">
+          <h2 id="h-gather"><span data-i18n="ab.s.gather">Cách thu thập prompt</span></h2>
+          <p class="sub" data-i18n="ab.gatherP">Mỗi nguồn được đọc một lần, tại một thời điểm cố định, và chỉ được nhập khi giấy phép cho phép.</p>
+          <ol class="steps" id="gather"></ol>
+        </section>
+        <section class="dsec" id="previews" aria-labelledby="h-previews">
+          <h2 id="h-previews"><span data-i18n="ab.s.previews">Cách làm video xem trước</span></h2>
+          <p class="sub" data-i18n="ab.previewsP">Chỉ làm video khi nó cho thấy chính tác phẩm của tác giả, không phải phỏng đoán của chúng tôi. Mỗi video ghi rõ được làm bằng cách nào.</p>
+          <div id="pv-bar"></div>
+          <div class="howgrid" id="howgrid"></div>
+          <div class="novid" id="novid"></div>
+        </section>
+        <section class="dsec" id="recipes" aria-labelledby="h-recipes">
+          <h2 id="h-recipes"><span data-i18n="ab.s.recipes">Công thức và “kiểm tra khi build”</span></h2>
+          <p class="sub" id="rec-sub"></p>
+          <ul class="checks" id="checks"></ul>
+        </section>
+        <section class="dsec" id="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources"><span data-i18n="ab.s.sources">Nguồn và giấy phép</span></h2>
+          <p class="sub" data-i18n="ab.sourcesP">Hai loại nguồn: nguồn đã nhập, có nội dung nằm trên trang này kèm giấy phép gốc; và nguồn chỉ liên kết, nơi chúng tôi chỉ viết mô tả riêng và dẫn người đọc sang trang của tác giả.</p>
+          <h3 id="h-imp"></h3>
+          <div class="dtw scroll"><table class="dt st-imp" id="t-imp" aria-labelledby="h-imp"></table></div>
+          <h3 id="h-col"></h3>
+          <div class="prose"><p class="inl" data-h="ab.colP"></p></div>
+          <div class="fchips" id="col-f" role="group" aria-label="Giấy phép" data-i18n-attr="aria-label:license"></div>
+          <div class="dtw"><table class="dt st-col" id="t-col" aria-labelledby="h-col"></table><div class="st-more" id="col-more"></div></div>
+          <h3 id="h-sk"></h3>
+          <div class="prose"><p class="inl" data-h="ab.skP"></p></div>
+          <div class="lgbars" id="lgbars"></div>
+          <div class="callout info" id="linkonly"></div>
+        </section>
+        <section class="dsec" id="license" aria-labelledby="h-license">
+          <h2 id="h-license"><span data-i18n="ab.s.license">Giấy phép của Motion Cookbook</span></h2>
+          <p class="sub" data-i18n="ab.licenseP">Theo README và file LICENSE trong repo gmttuts/motion-cookbook.</p>
+          <div class="lcards" id="lcards"></div>
+        </section>
+        <section class="dsec" id="takedown" aria-labelledby="h-takedown">
+          <h2 id="h-takedown"><span data-i18n="ab.s.takedown">Gỡ nội dung và đề xuất</span></h2>
+          <p class="sub" data-i18n="ab.takedownP">Cả hai đi qua issue trên GitHub, để mọi thay đổi đều công khai.</p>
+          <div class="tk" id="tk"></div>
+        </section>
+      </div>
+      <aside class="toc" aria-labelledby="toc-h">
+        <h2 id="toc-h" data-i18n="toc.h">Trên trang này</h2>
+        <ol id="toc"></ol>
+        <div class="toc-foot">
+          <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>gmttuts/motion-cookbook</a>
+          <a href="https://github.com/gmttuts/motion-cookbook/issues" rel="noopener"><svg class="ic"><use href="#i-warn"/></svg><span data-i18n="foot.takedown">Yêu cầu gỡ nội dung</span></a>
+          <a href="agents.html" data-keep-lang><svg class="ic"><use href="#i-term"/></svg><span data-i18n="nav.agents">Dùng với agent</span></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="foot-site">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html" data-keep-lang><i aria-hidden="true"></i><b>Motion Cookbook</b></a>
+      <p class="about" style="margin-top:10px" data-i18n="foot.about">Thư mục skill, bộ sưu tập và thư viện prompt motion, cùng các công thức video có demo tiếng Việt và tiếng Anh. Mỗi mục ghi rõ nguồn và giấy phép.</p>
+    </div>
+    <div>
+      <h4 data-i18n="foot.browse">Duyệt</h4>
+      <ul>
+        <li><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a></li>
+        <li><a href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a></li>
+        <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a></li>
+        <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="foot.agents">Cho agent</h4>
+      <ul>
+        <li><a href="agents.html" data-keep-lang data-i18n="foot.plugin">Plugin và MCP</a></li>
+        <li><a class="mono" href="../site/llms.txt">llms.txt</a></li>
+        <li><a class="mono" href="../site/llms-full.txt">llms-full.txt</a></li>
+        <li><a class="mono" href="../site/api/catalog.json">/api/*.json</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="foot.project">Dự án</h4>
+      <ul>
+        <li><a href="about.html#method" data-keep-lang data-i18n="foot.method">Giới thiệu và phương pháp</a></li>
+        <li><a href="about.html#sources" data-keep-lang data-i18n="foot.sources">Nguồn và giấy phép</a></li>
+        <li><a href="https://github.com/gmttuts/motion-cookbook/issues" rel="noopener" data-i18n="foot.takedown">Yêu cầu gỡ nội dung</a></li>
+        <li><a href="https://github.com/gmttuts/motion-cookbook/issues/new" rel="noopener" data-i18n="foot.suggest">Đề xuất prompt hoặc skill</a></li>
+        <li><a href="https://github.com/gmttuts/motion-cookbook" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <div class="base">
+      <span data-build-line>—</span>
+      <span data-i18n="foot.links">Các mục bên ngoài chỉ là liên kết; mô tả do Motion Cookbook viết, nội dung thuộc về tác giả.</span>
+    </div>
+  </div>
+</footer>
+<div class="toasts" aria-live="polite" aria-atomic="false"></div>
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Tìm kiếm" data-i18n-attr="aria-label:search.dialog">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="qrow">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input id="cmdk-q" type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Tìm prompt, skill, bộ sưu tập, công thức…" data-i18n-attr="placeholder:search.ph">
+      <button class="btn sm ghost" type="button" data-close><kbd>Esc</kbd></button>
+    </div>
+    <div class="scopes" role="group" aria-label="Phạm vi" data-i18n-attr="aria-label:search.scope"></div>
+    <div class="body">
+      <div class="list" id="cmdk-list" role="listbox" aria-label="Kết quả" data-i18n-attr="aria-label:search.results"></div>
+      <aside class="pv" aria-live="off"></aside>
+    </div>
+    <div class="foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="k.move">chọn</span></span>
+      <span><kbd>↵</kbd> <span data-i18n="k.open">mở</span></span>
+      <span><kbd data-kbd-mod-enter>⌘↵</kbd> <span data-i18n="k.copy">chép prompt / lệnh cài</span></span>
+      <span><kbd>Tab</kbd> <span data-i18n="k.scope">đổi phạm vi</span></span>
+      <span class="k-btns"><kbd>⇧Tab</kbd> <span data-i18n="k.btns">tới các nút</span></span>
+      <span class="spacer"></span>
+      <span class="mono" data-cmdk-count></span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Motion Cookbook — Direction B shared runtime: i18n, theme, data, search, palette, media, copy. */
+(() => {
+const SITE = "../site";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fold = (x) => String(x ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+const fixUrl = (u) => (u ? String(u).replace(/^https?:\/\/(127\.0\.0\.1:\d+|localhost:\d+|gmtcity\.com\/motion-cookbook)/, SITE) : u);
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const canHover = matchMedia("(hover: hover) and (pointer: fine)");
+const params = () => new URLSearchParams(location.search);
+
+/* ---------- strings ---------- */
+const S = {
+  vi: {
+    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Prompt", "nav.skills": "Skill", "nav.collections": "Bộ sưu tập", "nav.recipes": "Công thức", "nav.agents": "Dùng với agent",
+    "search.btn": "Tìm prompt, skill, bộ sưu tập…", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
+    "lang.label": "Ngôn ngữ", "theme.toggle": "Đổi giao diện sáng/tối", "theme.label": "Giao diện", "theme.light": "Sáng", "theme.dark": "Tối", "menu.open": "Mở menu", close: "Đóng",
+    "k.move": "chọn", "k.open": "mở", "k.copy": "chép prompt / lệnh cài", "k.scope": "đổi phạm vi", "k.btns": "tới các nút",
+    "foot.about": "Thư mục skill, bộ sưu tập và thư viện prompt motion, cùng các công thức video có demo tiếng Việt và tiếng Anh. Mỗi mục ghi rõ nguồn và giấy phép.",
+    "foot.browse": "Duyệt", "foot.agents": "Cho agent", "foot.plugin": "Plugin và MCP", "foot.project": "Dự án", "foot.method": "Giới thiệu và phương pháp", "foot.sources": "Nguồn và giấy phép",
+    "foot.takedown": "Yêu cầu gỡ nội dung", "foot.suggest": "Đề xuất prompt hoặc skill", "foot.links": "Các mục bên ngoài chỉ là liên kết; mô tả do Motion Cookbook viết, nội dung thuộc về tác giả.",
+    build: (d) => `Bản dựng ${d} · dữ liệu kiểm tra ngày ${d}`,
+    scopeAll: "Tất cả", scopePrompt: "Prompt", scopeSkill: "Skill", scopeCol: "Bộ sưu tập", scopeRecipe: "Công thức",
+    grpPrompt: "Prompt", grpSkill: "Skill", grpCol: "Bộ sưu tập", grpRecipe: "Công thức",
+    seeAllPrompts: (n, q) => `Xem tất cả ${n} prompt cho “${q}”`, seeAllSkills: (n, q) => `Xem ${n} skill cho “${q}”`,
+    noResults: (q) => `Không có kết quả cho “${q}”.`, tryUse: "Thử duyệt theo mục đích:",
+    recent: "Gợi ý để bắt đầu", loading: "Đang tải dữ liệu…", loadErr: "Không tải được dữ liệu. Thử tải lại trang.",
+    copy: "Chép", copied: "Đã chép", copyPrompt: "Chép prompt", copyInstall: "Chép lệnh cài", copyLink: "Chép liên kết", open: "Mở", openDetail: "Mở trang chi tiết",
+    toastPrompt: "Đã chép prompt vào bộ nhớ tạm", toastInstall: "Đã chép lệnh cài", toastLink: "Đã chép liên kết", toastCmd: "Đã chép lệnh",
+    noPreview: "Chưa có video", byAuthor: "Prompt:", textOnly: "chỉ văn bản", viBadge: "VI", hasVi: "Có bản tiếng Việt",
+    official: "chính hãng", stars: "sao", installs: "lượt cài", updated: "cập nhật", checked: "kiểm tra",
+    by: "của", prompts: "prompt", withVideo: "có video", items: "mục", skillsN: "skill", collectionsN: "bộ sưu tập", recipesN: "công thức",
+    source: "Nguồn", author: "Tác giả", license: "Giấy phép", use: "Dùng cho", engine: "Engine", lang: "Ngôn ngữ gốc", kind: "Loại", agents: "Agent", price: "Giá",
+    video: "Video", image: "Ảnh:", verified: "Kiểm tra khi build", engineCmp: "so sánh engine",
+    noInstall: "Không có lệnh cài một dòng",
+  },
+  en: {
+    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Prompts", "nav.skills": "Skills", "nav.collections": "Collections", "nav.recipes": "Recipes", "nav.agents": "Use with agents",
+    "search.btn": "Search prompts, skills, collections…", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
+    "lang.label": "Language", "theme.toggle": "Toggle light/dark theme", "theme.label": "Theme", "theme.light": "Light", "theme.dark": "Dark", "menu.open": "Open menu", close: "Close",
+    "k.move": "select", "k.open": "open", "k.copy": "copy prompt / install", "k.scope": "change scope", "k.btns": "to the buttons",
+    "foot.about": "A directory of motion skills, collections and a prompt library, plus video recipes with Vietnamese and English demos. Every item names its source and licence.",
+    "foot.browse": "Browse", "foot.agents": "For agents", "foot.plugin": "Plugin and MCP", "foot.project": "Project", "foot.method": "About and method", "foot.sources": "Sources and licences",
+    "foot.takedown": "Takedown request", "foot.suggest": "Suggest a prompt or skill", "foot.links": "External items are links only; descriptions are ours, content belongs to its authors.",
+    build: (d) => `Built ${d} · data checked ${d}`,
+    scopeAll: "All", scopePrompt: "Prompts", scopeSkill: "Skills", scopeCol: "Collections", scopeRecipe: "Recipes",
+    grpPrompt: "Prompts", grpSkill: "Skills", grpCol: "Collections", grpRecipe: "Recipes",
+    seeAllPrompts: (n, q) => `See all ${n} prompts for “${q}”`, seeAllSkills: (n, q) => `See ${n} skills for “${q}”`,
+    noResults: (q) => `No results for “${q}”.`, tryUse: "Try browsing by use:",
+    recent: "Good places to start", loading: "Loading data…", loadErr: "Couldn't load the data. Try reloading the page.",
+    copy: "Copy", copied: "Copied", copyPrompt: "Copy prompt", copyInstall: "Copy install", copyLink: "Copy link", open: "Open", openDetail: "Open detail page",
+    toastPrompt: "Prompt copied to clipboard", toastInstall: "Install command copied", toastLink: "Link copied", toastCmd: "Command copied",
+    noPreview: "No video yet", byAuthor: "Prompt:", textOnly: "text only", viBadge: "VI", hasVi: "Has Vietnamese",
+    official: "official", stars: "stars", installs: "installs", updated: "updated", checked: "checked",
+    by: "by", prompts: "prompts", withVideo: "with video", items: "items", skillsN: "skills", collectionsN: "collections", recipesN: "recipes",
+    source: "Source", author: "Author", license: "Licence", use: "Use", engine: "Engine", lang: "Original language", kind: "Kind", agents: "Agents", price: "Price",
+    video: "Video", image: "Image:", verified: "Verified on build", engineCmp: "engine comparisons",
+    noInstall: "No one-line install",
+  },
+};
+const L = {
+  focus: {
+    vi: { "ui-animation": "Hoạt ảnh giao diện", "kinetic-type": "Chữ động", general: "Đa dụng", explainer: "Video giải thích", "3d": "3D", "ui-demo": "Demo giao diện", charts: "Biểu đồ", "launch-video": "Video ra mắt", transition: "Chuyển cảnh", logo: "Logo", background: "Nền động", captions: "Phụ đề", showreel: "Showreel", "social-vertical": "Video dọc", editing: "Dựng video", principles: "Nguyên lý motion" },
+    en: { "ui-animation": "UI animation", "kinetic-type": "Kinetic type", general: "General", explainer: "Explainer", "3d": "3D", "ui-demo": "UI demo", charts: "Charts", "launch-video": "Launch video", transition: "Transition", logo: "Logo", background: "Background", captions: "Captions", showreel: "Showreel", "social-vertical": "Vertical social", editing: "Editing", principles: "Motion principles" },
+  },
+  engine: { canvas: "Canvas 2D", "html-css": "HTML/CSS", three: "Three.js", svg: "SVG", gsap: "GSAP", other: { vi: "Khác", en: "Other" }, remotion: "Remotion", manim: "Manim", hyperframes: "HyperFrames", ffmpeg: "FFmpeg", "motion-dev": "Motion", blender: "Blender", lottie: "Lottie", rive: "Rive", "after-effects": "After Effects", davinci: "DaVinci Resolve", capcut: "CapCut", premiere: "Premiere Pro", openmotion: "OpenMotion", "motion-canvas": "Motion Canvas", mixed: { vi: "Nhiều engine", en: "Mixed" }, fframes: "fframes" },
+  agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Cursor", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
+  kind: {
+    vi: { skill: "skill", "skill-pack": "bộ skill", plugin: "plugin", toolkit: "bộ công cụ", mcp: "MCP", gallery: "thư viện video", "prompt-repo": "kho GitHub", "awesome-list": "danh sách awesome", "template-pack": "bộ template", marketplace: "chợ prompt", newsletter: "bản tin", showcase: "trưng bày" },
+    en: { skill: "skill", "skill-pack": "skill pack", plugin: "plugin", toolkit: "toolkit", mcp: "MCP", gallery: "video gallery", "prompt-repo": "GitHub repo", "awesome-list": "awesome list", "template-pack": "template pack", marketplace: "marketplace", newsletter: "newsletter", showcase: "showcase" },
+  },
+  licGroup: { vi: { permissive: "Mở", copyleft: "Copyleft", none: "Không ghi giấy phép", other: "Điều khoản riêng" }, en: { permissive: "Open", copyleft: "Copyleft", none: "No licence", other: "Own terms" } },
+  licGroupLong: { vi: { permissive: "Mở (MIT, Apache, CC0…)", copyleft: "Copyleft (GPL, AGPL…)", none: "Không ghi giấy phép", other: "Khác / điều khoản riêng" }, en: { permissive: "Open (MIT, Apache, CC0…)", copyleft: "Copyleft (GPL, AGPL…)", none: "No licence stated", other: "Other / own terms" } },
+  price: { vi: { free: "Miễn phí", freemium: "Có bản trả phí", paid: "Trả phí" }, en: { free: "Free", freemium: "Has paid tier", paid: "Paid" } },
+  caution: {
+    vi: { account: "cần tài khoản", cloud: "chạy trên máy chủ của hãng", credits: "tốn credit", "paid-app": "cần phần mềm trả phí", "writes-app": "sửa trực tiếp dự án trong app", "runs-code": "chạy được mã tuỳ ý", telemetry: "gửi telemetry, tắt được", "edits-config": "tự sửa cấu hình MCP của agent", "curl-sh": "cài bằng curl | sh", "name-clash": "trùng tên với server khác", "bundles-others": "chứa bản chép skill của người khác", copyleft: "giấy phép copyleft" },
+    en: { account: "needs an account", cloud: "runs on the vendor's servers", credits: "uses credits", "paid-app": "needs paid software", "writes-app": "edits live projects in the app", "runs-code": "can run arbitrary code", telemetry: "sends telemetry, can opt out", "edits-config": "edits the agent's MCP config", "curl-sh": "installs with curl | sh", "name-clash": "name clashes with another server", "bundles-others": "bundles copies of others' skills", copyleft: "copyleft licence" },
+  },
+  made: {
+    vi: { rendered: "Video do Motion Cookbook render từ mã tham chiếu của chính tác giả (MIT), chạy đúng như viết.", "author-film": "Phim gốc của tác giả (MIT), thu nhỏ và tắt tiếng vì nhạc nền có giấy phép riêng.", "recorded-demo": "Bản demo tự chạy của chính tác giả (MIT); Motion Cookbook chỉ quay lại một lượt.", "author-gif": "Ô tương ứng cắt từ ảnh GIF demo của chính tác giả (MIT)." },
+    en: { rendered: "Rendered by Motion Cookbook from the author's own reference code (MIT), run exactly as written.", "author-film": "The author's own film (MIT), scaled down and muted because its soundtrack has its own licences.", "recorded-demo": "The author's own self-running demo (MIT); Motion Cookbook only recorded one run.", "author-gif": "This effect's cell, cut from the author's own demo GIF (MIT)." },
+  },
+  madeShort: { vi: { rendered: "render từ mã MIT của tác giả", "author-film": "phim của tác giả", "recorded-demo": "demo do tác giả ghi", "author-gif": "cắt từ GIF của tác giả" }, en: { rendered: "rendered from author's MIT code", "author-film": "author's film", "recorded-demo": "author's recorded demo", "author-gif": "cut from author's GIF" } },
+  langName: { vi: { en: "tiếng Anh", pt: "tiếng Bồ Đào Nha", zh: "tiếng Trung", vi: "tiếng Việt", ja: "tiếng Nhật" }, en: { en: "English", pt: "Portuguese", zh: "Chinese", vi: "Vietnamese", ja: "Japanese" } },
+  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library" },
+  lic: { "CC0-1.0": "CC0 1.0", "CC-BY-4.0": "CC BY 4.0" },
+};
+let lang = params().get("lang") === "en" ? "en" : "vi";
+const t = (k, ...a) => { const v = S[lang][k] ?? S.vi[k] ?? k; return typeof v === "function" ? v(...a) : v; };
+const lab = (map, k) => { const m = L[map]; if (!m) return k; const byLang = m[lang] || m; const v = byLang[k] ?? m[k]; if (v == null) return k; return typeof v === "object" ? v[lang] : v; };
+const fmtDate = (iso) => { if (!iso) return "—"; const [y, m, d] = iso.split("-"); return lang === "vi" ? `${d}/${m}/${y}` : new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
+const fmtNum = (n) => { if (n == null) return "—"; const dec = lang === "vi" ? "," : "."; const f = (x, u) => { const s = x >= 100 ? Math.round(x).toString() : (Math.round(x * 10) / 10).toString(); return s.replace(".", dec) + u; }; if (n >= 1e6) return f(n / 1e6, "M"); if (n >= 1e3) return f(n / 1e3, "k"); return String(n); };
+const fmtInt = (n) => n.toLocaleString(lang === "vi" ? "vi-VN" : "en-US");
+const pick = (o) => (o && typeof o === "object" ? o[lang] || o.en || o.vi : o);
+
+/* ---------- url helpers (state lives in the URL; language survives) ---------- */
+function withLang(href) {
+  if (!href || /^(https?:|mailto:|#)/.test(href) || href.startsWith("../site")) return href;
+  const [path, hash = ""] = href.split("#");
+  const [p, q = ""] = path.split("?");
+  const sp = new URLSearchParams(q);
+  if (lang === "en") sp.set("lang", "en"); else sp.delete("lang");
+  const qs = sp.toString();
+  return p + (qs ? "?" + qs : "") + (hash ? "#" + hash : "");
+}
+function setParams(obj, replace = true) {
+  const sp = params();
+  for (const [k, v] of Object.entries(obj)) { if (v == null || v === "" || (Array.isArray(v) && !v.length)) sp.delete(k); else sp.set(k, Array.isArray(v) ? v.join(",") : v); }
+  const qs = sp.toString();
+  history[replace ? "replaceState" : "pushState"](null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+}
+
+/* ---------- theme ---------- */
+function themeNow() { return document.documentElement.dataset.theme; }
+function applyThemeLabels() { $$("[data-theme-name]").forEach((el) => (el.textContent = themeNow() === "dark" ? t("theme.dark") : t("theme.light"))); }
+function toggleTheme() { const n = themeNow() === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; try { localStorage.setItem("mc-theme", n); } catch {} applyThemeLabels(); }
+
+/* ---------- i18n apply ---------- */
+const listeners = [];
+function applyI18n() {
+  document.documentElement.lang = lang;
+  $$("[data-i18n]").forEach((el) => { const v = t(el.dataset.i18n); if (typeof v === "string") el.textContent = v; });
+  $$("[data-i18n-attr]").forEach((el) => el.dataset.i18nAttr.split(";").forEach((pair) => { const [a, k] = pair.split(":"); el.setAttribute(a, t(k)); }));
+  $$("[data-keep-lang]").forEach((a) => { a.dataset.base ??= a.getAttribute("href"); a.setAttribute("href", withLang(a.dataset.base)); });
+  $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  $$("[data-kbd-mod]").forEach((k) => (k.textContent = isMac ? "⌘K" : "Ctrl K"));
+  $$("[data-kbd-mod-enter]").forEach((k) => (k.textContent = isMac ? "⌘↵" : "Ctrl ↵"));
+  applyThemeLabels();
+  const bl = $("[data-build-line]"); if (bl) bl.textContent = t("build", fmtDate("2026-12-19"));
+}
+function setLang(l) {
+  if (l === lang) return;
+  lang = l; setParams({ lang: l === "en" ? "en" : null });
+  applyI18n(); listeners.forEach((f) => f(lang));
+  if (palette.isOpen) palette.render();
+}
+
+/* ---------- data ---------- */
+const cache = {};
+function load(name) {
+  return (cache[name] ||= fetch(`${SITE}/api/${name}.json`).then((r) => { if (!r.ok) throw new Error(name + " " + r.status); return r.json(); }));
+}
+function loadPrompt(id) {
+  return (cache["p:" + id] ||= fetch(`${SITE}/api/prompt-library/${encodeURIComponent(id)}.json`).then((r) => { if (!r.ok) throw new Error(id); return r.json(); }));
+}
+const srcRank = {}, srcAuthor = {};
+// "Element and demo by Seokwoooo (MIT); …" → "Seokwoooo". Production: site.mjs would emit preview.creator.
+const creatorOf = (p) => (/by (.+?) \(/.exec(p?.credit || "") || [])[1] || "";
+async function prompts() {
+  const d = await load("prompt-library");
+  if (!d._prepared) {
+    d.sources.forEach((s) => { srcRank[s.id] = s.rank; srcAuthor[s.id] = s.author.replace(/ \(.*$/, ""); });
+    d.items.forEach((it, i) => { it._i = i; if (it.preview) { it.preview.video = fixUrl(it.preview.video); it.preview.poster = fixUrl(it.preview.poster); } });
+    d._prepared = true;
+  }
+  return d;
+}
+const recScore = (a, b) => (!!b.preview - !!a.preview) || (b.has_vi - a.has_vi) || ((srcRank[a.source] ?? 9) - (srcRank[b.source] ?? 9)) || a._i - b._i;
+// "Đề xuất" order: items with video first, then the rest. Inside each tier the sources take turns
+// (round-robin in source-rank order), so no single collection fills the first screen. Deterministic:
+// within a source, full-VI items first, then original order.
+function recOrder(list) {
+  const out = [];
+  for (const tier of [list.filter((x) => x.preview), list.filter((x) => !x.preview)]) {
+    const by = new Map();
+    tier.slice().sort((a, b) => ((srcRank[a.source] ?? 9) - (srcRank[b.source] ?? 9)) || (b.has_vi - a.has_vi) || a._i - b._i)
+      .forEach((x) => { if (!by.has(x.source)) by.set(x.source, []); by.get(x.source).push(x); });
+    const qs = [...by.values()]; let k = 0;
+    while (qs.some((q) => k < q.length)) { qs.forEach((q) => { if (k < q.length) out.push(q[k]); }); k++; }
+  }
+  return out;
+}
+const skillThumb = (id) => `${SITE}/directory/previews/${id}.webp`;
+const hostPath = (u) => String(u || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+// 99 directory items ship a real screenshot; the rest get an honest initial tile. Known ids are probed once.
+// Which directory items ship a real screenshot is known at build time (site.mjs would emit a `thumb` field).
+const THUMBS = new Set(["3dviz-pro-max","adobe-agent-skills-after-effects","adunext-adu-motion-video","agent-video-toolkit","ai-css-animations-motion-prompts","anidoodle","apenasdouglas-ai-motion-library","awesome-claude-motion-graphics","awesome-code-video","bang-motion","beutl","beyond-media-motion-library","brag","buildfast-generative-film","capcut-cli","carat-prompt-gallery","charlie947-motion-graphics-skills","chatcut","cinematic-skill","cinetic","claude-animation-base","claude-animation-skills-artem","claude-motion-design-howseen","claude-motion-whaleyxbt","claude-remotion-skill-haidrrrry","concat","davinci-resolve-mcp-gursky","doorlessai-explainer-video","explainroo","expo-animation","fcp-mcp-server","ffmpeg-skill","fliki-claude-motion-graphics","fxhoudinimcp","genjutsu","ghost-editor","html-video-templates","huashu-art-motion","huashu-motion","hyperframes-catalog","hyperframes-mcp","hyperframes-showcase","hyperframes","iart-motion-skills","ibelick-fixing-motion-performance","impeccable-animate","jakubkrehel-better-motion","keyframes-packs","kinocut","leadde-awesome-opus-5-5-video-prompts","lemo-opuscar","li-evan-awesome-opus-5-5-video-prompts","line-art-animation","lucian-uxui-prompt","make-the-film","manim-skill-yusuke","mcp-aftereffects-kumo","mengto-skills","mg-styles-15","montaj-turkish","motion-graphics-org","motion2code","motionmaxxing","motionpromptgallery","motionsites-ai","motionvideo-xyz","open-3d-skills","open-design-prompts","openfilm","openmontage-prompt-gallery","openmontage","openmotion-templates","openmotion","opus-video-skills","pixelfx","premiere-pro-mcp-hetpatel","premiere-pro-mcp-leancoderkavy","product-launch-motion","prompt-motion","raea","remocn","remotion-elements","remotion-mcp","remotion-studio-webmcp","rive-editor-mcp","roo-newsletter-motion-prompts","rossark-motion-skill","scenes-design","showheyohtaki-motion-prompt","sirioberati-youtube-ai-motion-graphics","skillry-ai-videos","stickman-video-director","taste-skill","tripo-awesome-opus-5-5-prompts","video-explainer-petergyang","video-podcast-maker","video-shotcraft","video-use","vox-director"]);
+function probeThumb(id) { return Promise.resolve(THUMBS.has(id)); }
+const initials = (it) => { const o = (it.repo || it.author || it.name || "?").split("/")[0].replace(/[^A-Za-z0-9]/g, ""); return (o.slice(0, 2) || "?").toLowerCase(); };
+
+/* ---------- search ---------- */
+let index = null;
+async function searchIndex() {
+  if (index) return index;
+  const [pl, sk, co, ca] = await Promise.all([prompts(), load("skills"), load("prompts"), load("catalog")]);
+  const docs = [];
+  const fl = (it) => (it.focus || []).map((f) => L.focus.vi[f] + " " + L.focus.en[f]).join(" ");
+  pl.items.forEach((it) => docs.push({ type: "prompt", it, ti: fold(it.title.vi + " " + it.title.en), h: fold([it.summary.vi, it.summary.en, it.tags.join(" "), fl(it), it.engines.join(" "), L.srcShort[it.source], it.id].join(" ")), boost: (it.preview ? 2 : 0) + (it.has_vi ? 1 : 0) }));
+  sk.items.forEach((it, i) => docs.push({ type: "skill", it, ti: fold(it.name), h: fold([it.author, it.repo, it.summary.vi, it.summary.en, it.agents.join(" "), it.engines.join(" "), fl(it), it.kind].join(" ")), boost: (it.official ? 3 : 0) + (it.featured ? 4 : 0) + Math.max(0, 2 - i / 40) }));
+  co.items.forEach((it, i) => docs.push({ type: "collection", it, ti: fold(it.name), h: fold([it.author, it.summary.vi, it.summary.en, it.kind, fl(it), (it.engines || []).join(" ")].join(" ")), boost: (it.featured ? 3 : 0) + Math.max(0, 2 - i / 20) }));
+  ca.items.forEach((it) => docs.push({ type: "recipe", it, ti: fold(it.title.vi + " " + it.title.en), h: fold([it.summary.vi, it.summary.en, it.tags.join(" "), it.engine, (it.video_type || []).join(" ")].join(" ")), boost: 1 }));
+  index = { docs, pl, sk, co, ca };
+  return index;
+}
+function scoreDoc(d, toks) {
+  let s = 0;
+  for (const tk of toks) {
+    const i = d.ti.indexOf(tk);
+    if (i >= 0) s += i === 0 ? 30 : d.ti[i - 1] === " " || d.ti[i - 1] === "(" ? 20 : 10;
+    else { const j = d.h.indexOf(tk); if (j < 0) return 0; s += j === 0 || /[\s,(/-]/.test(d.h[j - 1]) ? 6 : 2; }
+  }
+  return s + d.boost;
+}
+function search(q, type) {
+  const toks = fold(q).split(/\s+/).filter(Boolean);
+  if (!index || !toks.length) return [];
+  const out = [];
+  for (const d of index.docs) { if (type && d.type !== type) continue; const s = scoreDoc(d, toks); if (s) out.push([s, d]); }
+  out.sort((a, b) => b[0] - a[0]);
+  return out.map((x) => x[1]);
+}
+function hl(text, q) {
+  const toks = fold(q).split(/\s+/).filter((x) => x.length > 0);
+  if (!toks.length) return esc(text);
+  const f = fold(text); const marks = new Array(text.length).fill(false);
+  for (const tk of toks) { let i = f.indexOf(tk); while (i >= 0) { for (let k = i; k < i + tk.length; k++) marks[k] = true; i = f.indexOf(tk, i + tk.length); } }
+  let out = "", on = false;
+  for (let i = 0; i < text.length; i++) { if (marks[i] !== on) { out += marks[i] ? "<mark>" : "</mark>"; on = marks[i]; } out += esc(text[i]); }
+  return out + (on ? "</mark>" : "");
+}
+
+/* ---------- copy + toast ---------- */
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} ta.remove(); return ok; }
+}
+function toast(msg) {
+  const box = $(".toasts"); if (!box) return;
+  const el = document.createElement("div"); el.className = "toast"; el.dataset.state = "enter";
+  el.innerHTML = `<svg class="ic"><use href="#i-check"/></svg><span>${esc(msg)}</span>`;
+  box.append(el); requestAnimationFrame(() => requestAnimationFrame(() => (el.dataset.state = "")));
+  setTimeout(() => { el.dataset.state = "exit"; setTimeout(() => el.remove(), 360); }, 2200);
+}
+function flashBtn(btn) { if (!btn) return; btn.classList.add("copied"); clearTimeout(btn._t); btn._t = setTimeout(() => btn.classList.remove("copied"), 1600); }
+const copyLabel = (idle, icon = "i-copy") => `<svg class="ic"><use href="#${icon}"/></svg><span class="lbl"><span class="idle">${esc(idle)}</span><span class="done">${esc(t("copied"))} ✓</span></span>`;
+async function promptCopyText(id) {
+  const p = await loadPrompt(id);
+  const body = (lang === "vi" && p.prompt?.vi) || p.prompt?.orig || p.code || "";
+  return p.license === "CC-BY-4.0" ? `${body}\n\n— ${p.attribution}` : body;
+}
+async function copyPrompt(id, btn) { const txt = await promptCopyText(id); if (await copyText(txt)) { flashBtn(btn); toast(t("toastPrompt")); } }
+async function copyInstall(cmd, btn) { if (await copyText(cmd)) { flashBtn(btn); toast(t("toastInstall")); } }
+
+/* ---------- media: poster first, video on hover/focus/selection; max one playing ---------- */
+let playing = null;
+function playMedia(m) {
+  if (!m || !m.dataset.video) return;
+  if (playing && playing !== m) stopMedia(playing);
+  let v = m.querySelector("video");
+  if (!v) { v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.setAttribute("aria-hidden", "true"); v.src = m.dataset.video; m.append(v); }
+  playing = m;
+  const p = v.play(); if (p) p.then(() => m.classList.add("playing")).catch(() => {});
+}
+function stopMedia(m) { const v = m?.querySelector("video"); if (v) v.pause(); m?.classList.remove("playing"); if (playing === m) playing = null; }
+const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) stopMedia(e.target); }), { threshold: 0 }) : null;
+function bindMedia(root = document) {
+  $$(".media[data-video]:not([data-bound])", root).forEach((m) => {
+    m.dataset.bound = "1"; io?.observe(m);
+    const host = m.closest("[data-hover-host]") || m;
+    if (canHover.matches && !reduced.matches) {
+      host.addEventListener("pointerenter", () => playMedia(m));
+      host.addEventListener("pointerleave", () => stopMedia(m));
+      host.addEventListener("focusin", () => playMedia(m));
+      host.addEventListener("focusout", (e) => { if (!host.contains(e.relatedTarget)) stopMedia(m); });
+    }
+    const pb = m.querySelector(".play");
+    pb?.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); m.classList.contains("playing") ? stopMedia(m) : playMedia(m); });
+  });
+}
+const playBtn = () => `<button class="play" type="button" aria-label="${lang === "vi" ? "Phát video xem trước" : "Play preview"}"><svg class="ic"><use href="#i-play"/></svg>${lang === "vi" ? "Phát" : "Play"}</button>`;
+function mediaHTML(it, { eager = false } = {}) {
+  const p = it.preview; const title = pick(it.title);
+  if (!p) return "";
+  return `<div class="media" data-video="${esc(p.video)}" style="aspect-ratio:${p.width}/${p.height}"><img src="${esc(p.poster)}" alt="${esc(title)}" loading="${eager ? "eager" : "lazy"}" decoding="async" width="${p.width}" height="${p.height}">${playBtn()}<span class="dur">${String(p.duration_s).replace(".", lang === "vi" ? "," : ".")} s</span></div>`;
+}
+function textOnlyHTML(it) {
+  return `<div class="textonly" data-excerpt="${esc(it.id)}"><span class="t-top"><span class="t-src">${esc(L.srcShort[it.source] || it.source)}</span><span class="t-tag">${esc(t("textOnly"))}</span></span><span class="t-title">${esc(pick(it.title))}</span><span class="t-line"></span></div>`;
+}
+// Lazy-load the first prompt line for text-only tiles that scroll into view (ships as an `excerpt` field in production).
+const exIO = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach(async (e) => {
+  if (!e.isIntersecting) return; exIO.unobserve(e.target);
+  const id = e.target.dataset.excerpt; try { const p = await loadPrompt(id); const body = (lang === "vi" && p.prompt?.vi) || p.prompt?.orig || p.code || ""; const line = body.split("\n").map((s) => s.trim()).filter(Boolean).find((s) => s.length > 12) || ""; const el = e.target.querySelector(".t-line"); if (el) el.textContent = line; } catch {}
+}), { rootMargin: "200px" }) : null;
+function bindExcerpts(root = document) { $$("[data-excerpt]:not([data-ex])", root).forEach((el) => { el.dataset.ex = "1"; exIO?.observe(el); }); }
+
+function promptCardHTML(it, opts = {}) {
+  const href = withLang(`prompt.html?id=${encodeURIComponent(it.id)}`);
+  const f = it.focus[0];
+  return `<article class="pcard" data-hover-host>
+    ${it.preview ? mediaHTML(it) : textOnlyHTML(it)}
+    <div class="acts"><button class="btn sm" type="button" data-copy-prompt="${esc(it.id)}" aria-label="${esc(t("copyPrompt"))}: ${esc(pick(it.title))}">${copyLabel(t("copy"))}</button></div>
+    <h3><a href="${href}">${esc(pick(it.title))}</a></h3>
+    <div class="meta"><span class="who">${esc(L.srcShort[it.source])} · ${esc(lab("focus", f))}</span>${it.has_vi ? `<span class="badge vi" title="${esc(t("hasVi"))}">VI</span>` : ""}<span class="badge" title="${esc(t("license"))}">${esc(L.lic[it.license] || it.license)}</span></div>
+    ${opts.credit ? `<div class="cr" title="${esc(it.preview ? it.preview.credit : "")}">${it.preview ? `${esc(t("video"))}: ${esc(creatorOf(it.preview))} · ${esc(lab("madeShort", it.preview.made))}` : `${esc(t("byAuthor"))} ${esc(srcAuthor[it.source] || L.srcShort[it.source])} · ${esc(t("noPreview"))}`}</div>` : ""}
+  </article>`;
+}
+
+/* ---------- delegated actions ---------- */
+document.addEventListener("click", (e) => {
+  const cp = e.target.closest("[data-copy-prompt]"); if (cp) { e.preventDefault(); copyPrompt(cp.dataset.copyPrompt, cp); return; }
+  const ci = e.target.closest("[data-copy-install]"); if (ci) { e.preventDefault(); copyInstall(ci.dataset.copyInstall, ci); return; }
+  const cc = e.target.closest("[data-copy-text]"); if (cc) { e.preventDefault(); copyText(cc.dataset.copyText).then((ok) => { if (ok) { flashBtn(cc); toast(cc.dataset.toast || t("toastCmd")); } }); return; }
+  const lb = e.target.closest("[data-lang]"); if (lb && lb.closest(".langsw")) { setLang(lb.dataset.lang); return; }
+  if (e.target.closest("[data-theme-toggle]")) { toggleTheme(); return; }
+  if (e.target.closest("[data-open-cmdk]")) { palette.open(e.target.closest("[data-open-cmdk]").dataset.scope || ""); return; }
+  if (e.target.closest("[data-open-menu]")) { openSheet($("#menu-sheet"), e.target.closest("[data-open-menu]")); return; }
+});
+
+/* ---------- bottom sheets (menu, filters) ---------- */
+let lastSheetTrigger = null;
+function openSheet(sh, trigger) {
+  if (!sh) return; lastSheetTrigger = trigger || document.activeElement;
+  sh.classList.add("open"); trigger?.setAttribute("aria-expanded", "true");
+  requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add("shown")));
+  document.body.style.overflow = "hidden";
+  setTimeout(() => (sh.querySelector("[data-autofocus]") || sh.querySelector("button,a,input"))?.focus(), 30);
+  sh._close = () => { sh.classList.remove("shown"); trigger?.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; setTimeout(() => sh.classList.remove("open"), reduced.matches ? 0 : 280); lastSheetTrigger?.focus?.(); };
+  sh.querySelectorAll("[data-close]").forEach((b) => (b.onclick = sh._close));
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const sh = $(".sheet.open"); if (sh && sh._close) sh._close(); } });
+
+/* ---------- command palette ---------- */
+const palette = {
+  isOpen: false, scope: "", sel: 0, rows: [], q: "", lastFocus: null,
+  get el() { return $("#cmdk"); },
+  async open(scope = "", q = "") {
+    const el = this.el; if (!el) return;
+    this.lastFocus = document.activeElement; this.isOpen = true; this.scope = scope; el.classList.add("open"); document.body.style.overflow = "hidden"; setInert(true);
+    const inp = $("#cmdk-q"); inp.value = q || ""; this.q = inp.value; inp.focus(); inp.select();
+    this.sel = 0; this.render();
+    try { await searchIndex(); } catch { $(".list", el).innerHTML = `<div class="empty">${esc(t("loadErr"))}</div>`; return; }
+    if (this.isOpen) this.render();
+  },
+  close() { const el = this.el; this.isOpen = false; el.classList.remove("open"); setInert(false); document.body.style.overflow = ""; $$("video", el).forEach((v) => v.pause()); this.lastFocus?.focus?.(); },
+  scopes() { return [["", t("scopeAll")], ["prompt", t("scopePrompt")], ["skill", t("scopeSkill")], ["collection", t("scopeCol")], ["recipe", t("scopeRecipe")]]; },
+  render() {
+    const el = this.el; const q = this.q.trim();
+    const sc = $(".scopes", el);
+    const counts = index ? { "": null, prompt: index.pl.items.length, skill: index.sk.items.length, collection: index.co.items.length, recipe: index.ca.items.length } : {};
+    const res = index && q ? search(q) : [];
+    const byType = (ty) => res.filter((d) => d.type === ty);
+    if (q && index) { counts[""] = res.length; ["prompt", "skill", "collection", "recipe"].forEach((ty) => (counts[ty] = byType(ty).length)); }
+    sc.innerHTML = this.scopes().map(([k, v]) => `<button type="button" data-scope="${k}" aria-pressed="${this.scope === k}">${esc(v)}${counts[k] != null ? `<span class="n">${counts[k]}</span>` : ""}</button>`).join("");
+    const list = $(".list", el); const rows = [];
+    if (!index) { list.innerHTML = `<div class="empty">${esc(t("loading"))}</div>`; $(".pv", el).innerHTML = ""; return; }
+    const groups = [["prompt", t("grpPrompt")], ["skill", t("grpSkill")], ["collection", t("grpCol")], ["recipe", t("grpRecipe")]];
+    let html = "";
+    if (!q) {
+      // Empty query: real starting points, no invented "trending".
+      const starts = [
+        ...recOrder(index.pl.items).slice(0, 4).map((it) => ({ type: "prompt", it })),
+        ...index.sk.items.filter((x) => x.featured).slice(0, 3).map((it) => ({ type: "skill", it })),
+        ...index.co.items.filter((x) => x.featured).slice(0, 2).map((it) => ({ type: "collection", it })),
+      ].filter((d) => !this.scope || d.type === this.scope);
+      const pool = this.scope ? (this.scope === "prompt" ? recOrder(index.pl.items).slice(0, 12).map((it) => ({ type: "prompt", it })) : this.scope === "skill" ? index.sk.items.slice(0, 12).map((it) => ({ type: "skill", it })) : this.scope === "collection" ? index.co.items.slice(0, 12).map((it) => ({ type: "collection", it })) : index.ca.items.slice(0, 12).map((it) => ({ type: "recipe", it }))) : starts;
+      html += `<div class="grp" role="presentation"><span>${esc(t("recent"))}</span></div>`;
+      pool.forEach((d) => { rows.push(d); html += this.optHTML(d, rows.length - 1, ""); });
+    } else if (!res.length) {
+      const sugg = ["ui-animation", "kinetic-type", "charts", "launch-video", "3d", "logo"];
+      list.innerHTML = `<div class="empty">${esc(t("noResults", q))}<div style="margin-top:6px;color:var(--ink-3);font-size:13px">${esc(t("tryUse"))}</div><div class="sugg">${sugg.map((f) => `<a class="chip" href="${withLang("prompt-library.html?use=" + f)}">${esc(lab("focus", f))}</a>`).join("")}</div></div>`;
+      $(".pv", el).innerHTML = ""; this.rows = []; $("[data-cmdk-count]", el).textContent = "0"; $("#cmdk-q").removeAttribute("aria-activedescendant"); return;
+    } else {
+      for (const [ty, name] of groups) {
+        if (this.scope && this.scope !== ty) continue;
+        const g = byType(ty); if (!g.length) continue;
+        const lim = this.scope ? 60 : ty === "prompt" ? 6 : 4;
+        html += `<div class="grp" role="presentation"><span>${esc(name)}</span><span class="n">${g.length}</span></div>`;
+        g.slice(0, lim).forEach((d) => { rows.push(d); html += this.optHTML(d, rows.length - 1, q); });
+        if (ty === "prompt") { const a = { type: "action", href: withLang(`prompt-library.html?q=${encodeURIComponent(q)}`), label: t("seeAllPrompts", g.length, q) }; rows.push(a); html += this.optHTML(a, rows.length - 1, q); }
+        if (ty === "skill" && g.length > lim) { const a = { type: "action", href: withLang(`skills.html?q=${encodeURIComponent(q)}`), label: t("seeAllSkills", g.length, q) }; rows.push(a); html += this.optHTML(a, rows.length - 1, q); }
+      }
+    }
+    this.rows = rows; if (this.sel >= rows.length) this.sel = 0;
+    list.innerHTML = html;
+    $("[data-cmdk-count]", el).textContent = q ? `${res.length}` : "";
+    this.select(this.sel, false);
+  },
+  optHTML(d, i, q) {
+    const id = `cmdk-o${i}`;
+    if (d.type === "action") return `<div class="opt action" role="option" id="${id}" data-i="${i}" aria-selected="false"><span class="th"><svg class="ic"><use href="#i-right"/></svg></span><span class="tx"><span class="t1">${esc(d.label)}</span></span><span class="end"><kbd>↵</kbd></span></div>`;
+    const it = d.it; let th, t1, t2, end = "";
+    if (d.type === "prompt") {
+      th = it.preview ? `<span class="th"><img src="${esc(it.preview.poster)}" alt="" loading="lazy"></span>` : `<span class="th txt">${lang === "vi" ? "văn bản" : "text"}</span>`;
+      t1 = hl(pick(it.title), q); t2 = `${esc(L.srcShort[it.source])} · ${esc(lab("focus", it.focus[0]))}`;
+      end = `${it.has_vi ? '<span class="badge vi">VI</span>' : ""}<span class="badge">${esc(L.lic[it.license] || it.license)}</span>`;
+    } else if (d.type === "skill") {
+      th = `<span class="th" data-thumb="${esc(it.id)}">${esc(initials(it))}</span>`;
+      t1 = hl(it.name, q); t2 = `${esc(it.author)} · ${esc(lab("kind", it.kind))}${it.stars != null ? ` · ★ ${fmtNum(it.stars)}` : ""}`;
+      end = it.official ? `<span class="badge ok"><svg class="ic"><use href="#i-check"/></svg>${esc(t("official"))}</span>` : "";
+    } else if (d.type === "collection") {
+      th = `<span class="th" data-thumb="${esc(it.id)}">${esc(initials(it))}</span>`;
+      t1 = hl(it.name, q); t2 = `${esc(lab("kind", it.kind))} · ${esc(lab("price", it.price))}`; end = `<svg class="ic" style="color:var(--ink-3)"><use href="#i-ext"/></svg>`;
+    } else {
+      th = `<span class="th"><img src="${esc(fixUrl(it.poster))}" alt="" loading="lazy"></span>`;
+      t1 = hl(pick(it.title), q); t2 = `${esc(lab("engine", it.engine))} · ${it.format.duration_s} s · ${esc(it.format.aspect)}`; end = `<span class="badge">${esc(it.license)}</span>`;
+    }
+    return `<div class="opt" role="option" id="${id}" data-i="${i}" aria-selected="false">${th}<span class="tx"><span class="t1">${t1}</span><span class="t2">${t2}</span></span><span class="end">${end}</span></div>`;
+  },
+  select(i, scroll = true) {
+    const el = this.el; if (!this.rows.length) return;
+    this.sel = (i + this.rows.length) % this.rows.length;
+    $$(".opt", el).forEach((o) => o.setAttribute("aria-selected", String(+o.dataset.i === this.sel)));
+    const cur = $(`#cmdk-o${this.sel}`, el); $("#cmdk-q").setAttribute("aria-activedescendant", cur?.id || "");
+    if (scroll) cur?.scrollIntoView({ block: "nearest" });
+    hydrateThumbs(el);
+    clearTimeout(this._pv); this._pv = setTimeout(() => this.preview(this.rows[this.sel]), 40);
+  },
+  async preview(d) {
+    const pv = $(".pv", this.el); if (!d || d.type === "action") { pv.innerHTML = ""; return; }
+    const it = d.it; let h = "";
+    if (d.type === "prompt") {
+      const p = it.preview;
+      h += p ? `<div class="media${reduced.matches ? "" : " auto"}" data-video="${esc(p.video)}" style="aspect-ratio:${p.width}/${p.height}"><img src="${esc(p.poster)}" alt="${esc(pick(it.title))}">${playBtn()}</div><p class="credit">${esc(t("video"))}: ${esc(p.credit)}</p>` : textOnlyHTML(it);
+      h += `<h3>${esc(pick(it.title))}</h3><p>${esc(pick(it.summary))}</p>`;
+      h += `<dl><dt>${esc(t("source"))}</dt><dd>${esc(L.srcShort[it.source])}</dd><dt>${esc(t("use"))}</dt><dd>${it.focus.map((f) => esc(lab("focus", f))).join(", ")}</dd><dt>${esc(t("license"))}</dt><dd class="mono">${esc(it.license)}</dd></dl>`;
+      h += `<div class="row"><button class="btn sm primary" type="button" data-copy-prompt="${esc(it.id)}">${copyLabel(t("copyPrompt"))}</button><a class="btn sm" href="${withLang("prompt.html?id=" + encodeURIComponent(it.id))}">${esc(t("open"))}</a></div>`;
+    } else if (d.type === "skill" || d.type === "collection") {
+      h += `<div class="media" data-thumb-media="${esc(it.id)}" style="aspect-ratio:16/9"></div><p class="credit">${esc(t("image"))} ${esc(hostPath(it.url))}</p>`;
+      h += `<h3>${esc(it.name)}</h3><p>${esc(pick(it.summary))}</p>`;
+      if (d.type === "skill") {
+        h += `<dl><dt>${esc(t("author"))}</dt><dd>${esc(it.author)}</dd><dt>${esc(t("stars"))}</dt><dd class="mono">${fmtNum(it.stars)}</dd><dt>${esc(t("installs"))}</dt><dd class="mono">${fmtNum(it.installs)}</dd><dt>${esc(t("license"))}</dt><dd class="mono">${esc(it.license)}</dd></dl>`;
+        h += it.install ? `<pre>${esc(it.install)}</pre><div class="row"><button class="btn sm primary" type="button" data-copy-install="${esc(it.install)}">${copyLabel(t("copyInstall"))}</button><a class="btn sm" href="${withLang("skills.html?id=" + encodeURIComponent(it.id))}">${esc(t("open"))}</a></div>` : `<p class="muted">${esc(t("noInstall"))}</p>`;
+      } else h += `<div class="row"><a class="btn sm" href="${esc(it.url)}" rel="noopener">${esc(t("open"))} ↗</a></div>`;
+    } else {
+      h += `<div class="media" style="aspect-ratio:16/9"><img src="${esc(fixUrl(it.poster))}" alt="${esc(pick(it.title))}"></div><h3>${esc(pick(it.title))}</h3><p>${esc(pick(it.summary))}</p><dl><dt>${esc(t("engine"))}</dt><dd>${esc(lab("engine", it.engine))}</dd><dt>${esc(t("verified"))}</dt><dd class="mono">${fmtDate(it.checked_at)}</dd></dl>`;
+    }
+    pv.innerHTML = h;
+    const tm = $("[data-thumb-media]", pv); if (tm) { const id = tm.dataset.thumbMedia; probeThumb(id).then((ok) => { tm.innerHTML = ok ? `<img src="${skillThumb(id)}" alt="">` : `<div style="position:absolute;inset:0;display:grid;place-items:center;font:600 28px var(--mono);color:var(--ink-3)">${esc(initials(it))}</div>`; if (!ok) pv.querySelector(".credit")?.remove(); }); }
+    bindMedia(pv); bindExcerpts(pv);
+    const m = $(".media.auto", pv); if (m) playMedia(m);
+  },
+  activate(d, mod) {
+    if (!d) return;
+    if (d.type === "action") { location.href = d.href; return; }
+    if (mod) { if (d.type === "prompt") copyPrompt(d.it.id); else if (d.type === "skill" && d.it.install) copyInstall(d.it.install); return; }
+    const it = d.it;
+    if (d.type === "prompt") location.href = withLang(`prompt.html?id=${encodeURIComponent(it.id)}`);
+    else if (d.type === "skill") location.href = withLang(`skills.html?id=${encodeURIComponent(it.id)}`);
+    else if (d.type === "collection") window.open(it.url, "_blank", "noopener");
+    else location.href = withLang(`recipe.html?id=${encodeURIComponent(it.id)}`);
+  },
+};
+function hydrateThumbs(root) {
+  $$("[data-thumb]:not([data-th])", root).forEach((el) => { el.dataset.th = "1"; probeThumb(el.dataset.thumb).then((ok) => { if (ok) el.innerHTML = `<img src="${skillThumb(el.dataset.thumb)}" alt="" loading="lazy">`; }); });
+}
+function bindPalette() {
+  const el = $("#cmdk"); if (!el) return;
+  const inp = $("#cmdk-q");
+  inp.addEventListener("input", () => { palette.q = inp.value; palette.sel = 0; palette.render(); });
+  inp.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); palette.select(palette.sel + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); palette.select(palette.sel - 1); }
+    else if (e.key === "Enter") { e.preventDefault(); palette.activate(palette.rows[palette.sel], e.metaKey || e.ctrlKey); }
+    else if (e.key === "Tab") { e.preventDefault(); const ks = palette.scopes().map((x) => x[0]); const i = ks.indexOf(palette.scope); palette.scope = ks[(i + (e.shiftKey ? ks.length - 1 : 1)) % ks.length]; palette.sel = 0; palette.render(); }
+    else if (e.key === "Escape") { e.preventDefault(); palette.close(); }
+  });
+  el.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]")) { palette.close(); return; }
+    const s = e.target.closest("[data-scope]"); if (s) { palette.scope = s.dataset.scope; palette.sel = 0; palette.render(); inp.focus(); return; }
+    const o = e.target.closest(".opt"); if (o) palette.activate(palette.rows[+o.dataset.i], e.metaKey || e.ctrlKey);
+  });
+  el.addEventListener("pointermove", (e) => { const o = e.target.closest(".opt"); if (o && +o.dataset.i !== palette.sel) palette.select(+o.dataset.i, false); });
+  // Focus trap: background is inert while open; Tab/Shift+Tab cycle inside the panel.
+  // In the input, Tab switches scope (documented in the footer) and Shift+Tab moves to the panel's buttons.
+  el.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || (e.target === inp && !e.shiftKey)) return;
+    const f = $$("input,button,a[href]", $(".panel", el)).filter((x) => x.offsetParent && !x.disabled);
+    if (!f.length) return; e.preventDefault();
+    let i = f.indexOf(document.activeElement);
+    if (e.target === inp) i = f.indexOf(inp);
+    const n = f[(i + (e.shiftKey ? f.length - 1 : 1) + f.length) % f.length]; n.focus();
+  });
+  document.addEventListener("focusin", (e) => { if (palette.isOpen && !el.contains(e.target)) inp.focus(); });
+  // Fetch the index on intent (hover/focus of a search trigger), never on page load.
+  const intent = (e) => { if (e.target.closest?.("[data-open-cmdk]")) searchIndex().catch(() => {}); };
+  document.addEventListener("pointerover", intent, { passive: true });
+  document.addEventListener("focusin", intent);
+}
+function setInert(on) {
+  [...document.body.children].forEach((c) => { if (c.id === "cmdk" || c.classList.contains("toasts") || c.tagName === "SCRIPT") return; if (on) { if (!c.inert) { c.inert = true; c.dataset.inerted = "1"; } } else if (c.dataset.inerted) { c.inert = false; delete c.dataset.inerted; } });
+}
+document.addEventListener("keydown", (e) => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); palette.isOpen ? palette.close() : palette.open(); }
+  else if (e.key === "/" && !typing && !palette.isOpen) { const local = $("[data-slash-focus]"); e.preventDefault(); if (local) { local.focus(); local.select?.(); } else palette.open(); }
+});
+
+/* ---------- boot ---------- */
+function boot(page) {
+  document.body.dataset.page = page;
+  $$(`[data-nav="${page}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
+  applyI18n(); bindPalette();
+  window.addEventListener("popstate", () => { const l = params().get("lang") === "en" ? "en" : "vi"; if (l !== lang) { lang = l; applyI18n(); listeners.forEach((f) => f(lang)); } });
+  // No idle warm-up: the ~1.2 MB prompt index loads on first palette open (or on hover/focus of the search button).
+}
+
+window.MC = { THUMBS, $, $$, esc, fold, fixUrl, t, lab, L, S, get lang() { return lang; }, onLang: (f) => listeners.push(f), fmtDate, fmtNum, fmtInt, pick, withLang, setParams, params, load, loadPrompt, prompts, recScore, recOrder, srcRank, srcAuthor, creatorOf, skillThumb, probeThumb, hostPath, initials, search, searchIndex, hl, copyText, toast, flashBtn, copyLabel, copyPrompt, copyInstall, promptCopyText, bindMedia, playMedia, stopMedia, mediaHTML, textOnlyHTML, bindExcerpts, promptCardHTML, palette, openSheet, hydrateThumbs, reduced, canHover, isMac, boot, SITE };
+})();
+
+</script>
+<script>
+(() => {
+const { $, $$, esc, t, pick, withLang, fmtDate, fmtInt, L } = MC;
+const REPO = "https://github.com/gmttuts/motion-cookbook";
+const ICON = (id) => `<svg class="ic"><use href="#${id}"/></svg>`;
+const HOWS = ["rendered", "recorded-demo", "author-film", "author-gif"];
+
+Object.assign(MC.S.vi, {
+  "crumb.home": "Trang chủ", "toc.h": "Trên trang này", "ab.crumb": "Giới thiệu",
+  "ab.h1": "Giới thiệu và phương pháp",
+  "ab.lead": "Motion Cookbook là thư viện motion miễn phí, song ngữ Việt–Anh, dành cho người làm hoạt hình và video bằng AI agent. Trang này kể chúng tôi lấy nội dung từ đâu, làm video xem trước thế nào, và mỗi thứ thuộc giấy phép nào.",
+  "ab.s.mission": "Sứ mệnh", "ab.missionP": "Gom những prompt, skill và công thức motion tốt nhất về một chỗ, đọc được bằng tiếng Việt, dùng được miễn phí, và không bao giờ giấu chúng đến từ đâu.",
+  "ab.s.gather": "Cách thu thập prompt", "ab.gatherP": "Mỗi nguồn được đọc một lần, tại một thời điểm cố định, và chỉ được nhập khi giấy phép cho phép.",
+  "ab.s.previews": "Cách làm video xem trước", "ab.previewsP": "Chỉ làm video khi nó cho thấy chính tác phẩm của tác giả, không phải phỏng đoán của chúng tôi. Mỗi video ghi rõ được làm bằng cách nào.",
+  "ab.s.recipes": "Công thức và “kiểm tra khi build”", "ab.s.sources": "Nguồn và giấy phép",
+  "ab.sourcesP": "Hai loại nguồn: nguồn đã nhập, có nội dung nằm trên trang này kèm giấy phép gốc; và nguồn chỉ liên kết, nơi chúng tôi chỉ viết mô tả riêng và dẫn người đọc sang trang của tác giả.",
+  "ab.s.license": "Giấy phép của Motion Cookbook", "ab.licenseP": "Theo README và file LICENSE trong repo gmttuts/motion-cookbook.",
+  "ab.s.takedown": "Gỡ nội dung và đề xuất", "ab.takedownP": "Cả hai đi qua issue trên GitHub, để mọi thay đổi đều công khai.",
+  "ab.toc.mission": "Sứ mệnh", "ab.toc.method": "Cách thu thập prompt", "ab.toc.previews": "Video xem trước", "ab.toc.recipes": "Công thức", "ab.toc.sources": "Nguồn và giấy phép", "ab.toc.license": "Giấy phép của trang", "ab.toc.takedown": "Gỡ và đề xuất",
+  "ab.k.prompts": (n) => `prompt từ ${n} nguồn mở`, "ab.k.video": "prompt có video xem trước", "ab.k.vi": "prompt dịch đủ tiếng Việt", "ab.k.skills": "skill, plugin, MCP", "ab.k.cols": "bộ sưu tập prompt", "ab.k.recipes": "công thức tự làm",
+  "ab.p1": "Miễn phí, không cần tài khoản", "ab.p1p": "Mọi trang, prompt, công thức và API đều mở. Không có gói trả phí, không quảng cáo, không thu thập dữ liệu người dùng.",
+  "ab.p2": "Tiếng Việt trước", "ab.p2p": "Tiếng Việt là ngôn ngữ mặc định. Công thức có demo tiếng Việt và tiếng Anh render từ cùng một file; prompt có bản dịch dùng cùng giấy phép với bản gốc.",
+  "ab.p3": "Rõ nguồn gốc", "ab.p3p": "Mọi prompt, video và ảnh chụp ghi tác giả và giấy phép ngay bên cạnh. Mục của bên thứ ba chỉ là liên kết, mô tả do chúng tôi tự viết.",
+  "ab.g1": "Chỉ nhận nguồn có giấy phép mở ghi rõ", "ab.g1p": "Với repo GitHub, giấy phép được kiểm ở bốn chỗ: API giấy phép của GitHub, file LICENSE, README và ghi chú bên thứ ba. Với website, kiểm dữ liệu giấy phép trên từng trang prompt và dòng giấy phép hiển thị. Văn bản giấy phép được chép nguyên văn vào <code class=\"c\">prompt-library/licenses/</code>.",
+  "ab.g2": "Đọc tại một thời điểm cố định", "ab.g2p": "Mỗi repo được đọc tại một commit cố định, website tại một ngày cố định. Không clone, không cài, không chạy mã của nguồn: chữ trong repo chỉ được đọc như dữ liệu.",
+  "ab.g2s": (d, c, n) => `Bản chụp ngày ${d} · ${c}/${n} nguồn ghi commit`,
+  "ab.g3": "Giữ nguyên văn", "ab.g3p": "Nội dung prompt giữ nguyên, chỉ cắt khoảng trắng đầu cuối và chuẩn hoá Unicode NFC. Phần tóm tắt là câu mới do chúng tôi viết.",
+  "ab.g4": "Chỉ lấy phần thuộc phạm vi", "ab.g4p": "Với AI CSS Animations, chỉ lấy prompt miễn phí do chính trang viết, bỏ prompt Premium và bài của cộng đồng. Với motion-prompt, bỏ hai gói về ảnh tĩnh và phong cách vẽ vì không phải motion.",
+  "ab.g5": "Dịch sang tiếng Việt", "ab.g5p": (n, all) => `${fmtInt(n)}/${fmtInt(all)} prompt có bản dịch tiếng Việt đầy đủ; các prompt còn lại có tiêu đề và tóm tắt tiếng Việt, nội dung giữ ngôn ngữ gốc. Bản dịch dùng cùng giấy phép với bản gốc.`,
+  "ab.g5s": "Ngôn ngữ gốc:",
+  "ab.g6": "Ghi công trên từng prompt", "ab.g6p": "Mỗi prompt mang tên nguồn, tác giả, giấy phép và liên kết tới bản gốc. Khi chép một prompt CC BY, dòng ghi công được tự thêm vào cuối.",
+  "ab.how.rendered": "Render từ mã của tác giả", "ab.how.recorded-demo": "Quay demo tự chạy của tác giả", "ab.how.author-film": "Phim gốc của tác giả", "ab.how.author-gif": "Cắt từ GIF của tác giả", "ab.how.none": "Chưa có video",
+  "ab.hp.rendered": (d) => `Mỗi hiệu ứng có một bản cài đặt Canvas 2D tham chiếu, là hàm thuần theo thời gian. Chúng tôi vẽ lại từng khung đúng như tác giả viết và mã hoá thành video ${d}.`,
+  "ab.hp.recorded-demo": (d) => `Gallery của repo được build từ bản checkout. Mỗi phần tử tự chạy các bước demo của chính nó (con trỏ có kịch bản) trong Chrome headless; chúng tôi quay đúng một lượt rồi cắt khung quanh phần tử, ${d}.`,
+  "ab.hp.author-film": (d) => `Phim do chính tác giả làm, thu về ${d}. Âm thanh bị bỏ vì nhạc nền dùng mẫu âm thanh có giấy phép riêng.`,
+  "ab.hp.author-gif": (d) => `Ảnh GIF demo của tác giả là lưới nhiều ô, mỗi ô một hiệu ứng. Mỗi hiệu ứng lấy đúng ô của nó và phóng to gấp đôi, ${d}.`,
+  "ab.from": "Nguồn:", "ab.example": "Ví dụ:", "ab.seeAllVideo": (n) => `Xem ${fmtInt(n)} prompt có video`,
+  "ab.nv.h": (n) => `${fmtInt(n)} prompt chưa có video, và vì sao`,
+  "ab.nv.ai-css-animations": "Video trên trang không nằm trong tuyên bố CC0 dành cho prompt, nên chỉ liên kết, không chép.",
+  "ab.nv.youtube-ai-motion-graphics": "Prompt về quy trình, không có demo riêng cho từng prompt.",
+  "ab.nv.athemeroy": "Prompt nghiên cứu và mẫu viết, không có demo riêng cho từng prompt.",
+  "ab.nv.ai-motion-library": "Các công thức cảnh không có demo của tác giả.",
+  "ab.rec.sub": (n, eng, d) => `${fmtInt(n)} công thức do Motion Cookbook tự làm: ${eng}. Mỗi công thức render tiếng Việt và tiếng Anh từ cùng một composition, và được kiểm lại mỗi lần build; lần gần nhất ngày ${d}.`,
+  "ab.c1": "Đúng schema", "ab.c1p": "entry.json đúng schema, biến khớp demo, chuỗi ở dạng NFC, mỗi font có file phủ tiếng Việt, không tải tài nguyên mạng ngoài GSAP đã ghim.",
+  "ab.c2": "Kiểm bố cục và kiểu", "ab.c2p": "HyperFrames: hyperframes check (lint, chữ tràn khung, độ tương phản). Remotion: tsc --strict. fframes: cargo build rồi inspect từng khung.",
+  "ab.c3": "Render cả hai ngôn ngữ", "ab.c3p": "Từ cùng một composition, chỉ đổi biến lang.",
+  "ab.c4": "So khung tham chiếu", "ab.c4p": "So SSIM các khung giữ yên với bản trong git, ngưỡng 0,97.",
+  "ab.c5": "Dò dấu bị cắt", "ab.c5p": "Chụp lại khung poster khi tắt mọi overflow, clip-path và mask; nét chữ nào đổi nghĩa là đang bị cắt.",
+  "ab.c6": "Gắn thử như một block", "ab.c6p": "So khung poster khi đứng riêng và khi gắn vào dự án khác với biến đã đổi; hai ảnh phải khớp. Không áp dụng cho fframes.",
+  "ab.rec.link": "Xem các công thức",
+  "ab.imp.h": (n) => `Prompt đã nhập · ${n} nguồn`, "ab.col.h": (n) => `Chỉ liên kết · ${n} bộ sưu tập`, "ab.sk.h": (n) => `Chỉ liên kết · ${n} skill, plugin và MCP server`,
+  "ab.th.src": "Nguồn", "ab.th.lic": "Giấy phép", "ab.th.n": "Prompt", "ab.th.v": "Có video", "ab.th.snap": "Bản chụp", "ab.th.state": "Trạng thái", "ab.th.col": "Bộ sưu tập", "ab.th.kind": "Loại", "ab.th.reuse": "Dùng lại", "ab.th.checked": "Kiểm tra",
+  "ab.evidence": "Bằng chứng giấy phép", "ab.browse": "Xem prompt", "ab.website": "website, không có commit",
+  "ab.st.imp": "Đã nhập", "ab.st.lnk": "Chỉ liên kết", "ab.st.vlink": "video chỉ liên kết",
+  "ab.reuse.yes": "Cho phỏng theo", "ab.reuse.no": "Chỉ xem",
+  "ab.lic.terms": "Điều khoản riêng", "ab.lic.none": "Không ghi", "ab.lic.unclear": "Chưa rõ", "ab.lic.custom": "Giấy phép riêng",
+  "ab.colP": "Chúng tôi chỉ viết mô tả và dẫn liên kết, không chép nội dung. Cột “Dùng lại” theo điều khoản của chính nguồn. <a href=\"collections.html\" data-keep-lang>Xem tất cả bộ sưu tập</a>.",
+  "ab.skP": "Mô tả do chúng tôi viết; số sao và lượt cài lấy từ GitHub và skills.sh vào ngày kiểm tra. Nhóm theo giấy phép: <a href=\"skills.html\" data-keep-lang>xem tất cả skill</a>.",
+  "ab.all": "Tất cả", "ab.showAll": (n) => `Hiện cả ${n} bộ sưu tập`,
+  "ab.lo": (list) => `<b>Chỉ liên kết, không chép:</b> ${list} (không chép chữ của prompt), cùng video của AI CSS Animations. Repo không ghi giấy phép thì chỉ được học nguyên tắc, không chép mã hay tài sản.`,
+  "ab.l1": "Mã và công thức", "ab.l1p": (n) => `Mã của Motion Cookbook và ${n} công thức dùng Apache-2.0, trừ khi entry.json của một công thức ghi khác.`, "ab.l1a": "Đọc LICENSE",
+  "ab.l2": "Font Be Vietnam Pro", "ab.l2p": "Đi kèm mỗi công thức cùng file giấy phép OFL, vì nó phủ đủ dấu tiếng Việt.",
+  "ab.l3": "Prompt đã nhập", "ab.l3p": "Giữ giấy phép của nguồn. Văn bản giấy phép gốc của từng nguồn nằm trong prompt-library/licenses/.", "ab.l3a": "Xem thư mục licenses",
+  "ab.l4": "Bản dịch tiếng Việt", "ab.l4p": "Do Motion Cookbook dịch, phát hành cùng giấy phép với bản gốc.",
+  "ab.l5": "Mục bên ngoài", "ab.l5p": "Skill và bộ sưu tập chỉ là liên kết. Mô tả do chúng tôi viết, nội dung thuộc về tác giả.",
+  "ab.l6": "Remotion", "ab.l6p": "Công thức Remotion chạy trên Remotion, có giấy phép riêng: miễn phí cho cá nhân và nhóm tới 3 người; công ty từ 4 người cần Company License.",
+  "ab.tk1": "Yêu cầu gỡ nội dung", "ab.tk1p": "Mở issue trên GitHub, ghi đường dẫn tới mục và lý do. Mục được gỡ trong khi xem xét.",
+  "ab.tk1a": "Tác giả muốn gỡ mục của mình khỏi thư mục: gỡ ngay.", "ab.tk1b": "Không muốn ảnh xem trước của mình hiện ở đây: ảnh được gỡ ngay.", "ab.tk1btn": "Mở issue gỡ nội dung",
+  "ab.tk2": "Đề xuất prompt, skill hoặc bộ sưu tập", "ab.tk2p": "Mở một issue mới kèm liên kết và lý do. Một mục được thêm khi:",
+  "ab.tk2a": "do chính hãng engine hoặc công cụ làm;", "ab.tk2b": "hoặc có khoảng 100 sao GitHub hay 100 lượt cài trở lên;", "ab.tk2c": "hoặc được cộng đồng motion nhắc nhiều;", "ab.tk2d": "hoặc là lựa chọn duy nhất cho một engine.",
+  "ab.tk2e": "Không nhận trang sao chép, bản mirror trái phép hay kho bán lại prompt của người khác.", "ab.tk2btn": "Mở issue đề xuất",
+  "ab.anchor": "Chép liên kết tới mục này", toastLink: "Đã chép liên kết",
+});
+Object.assign(MC.S.en, {
+  "crumb.home": "Home", "toc.h": "On this page", "ab.crumb": "About",
+  "ab.h1": "About and method",
+  "ab.lead": "Motion Cookbook is a free motion library in Vietnamese and English for people who make animation and video with AI agents. This page explains where the content comes from, how the preview videos are made and what licence covers each part.",
+  "ab.s.mission": "Mission", "ab.missionP": "Bring the best motion prompts, skills and recipes together in one place, readable in Vietnamese, free to use, and never hiding where they come from.",
+  "ab.s.gather": "How prompts are gathered", "ab.gatherP": "Each source is read once, at a fixed point in time, and imported only when its licence allows it.",
+  "ab.s.previews": "How preview videos are made", "ab.previewsP": "A video is made only when it shows the author's own work, not our guess at it. Every video says how it was made.",
+  "ab.s.recipes": "Recipes and “verified on build”", "ab.s.sources": "Sources and licences",
+  "ab.sourcesP": "Two kinds of source: imported ones, whose content lives on this site with its original licence; and link-only ones, where we write our own description and send readers to the author.",
+  "ab.s.license": "Motion Cookbook's licence", "ab.licenseP": "As stated in the README and the LICENSE file in the gmttuts/motion-cookbook repo.",
+  "ab.s.takedown": "Takedown and suggestions", "ab.takedownP": "Both go through GitHub issues, so every change is public.",
+  "ab.toc.mission": "Mission", "ab.toc.method": "How prompts are gathered", "ab.toc.previews": "Preview videos", "ab.toc.recipes": "Recipes", "ab.toc.sources": "Sources and licences", "ab.toc.license": "Site licence", "ab.toc.takedown": "Takedown and suggestions",
+  "ab.k.prompts": (n) => `prompts from ${n} open sources`, "ab.k.video": "prompts with a preview video", "ab.k.vi": "prompts fully in Vietnamese", "ab.k.skills": "skills, plugins, MCP", "ab.k.cols": "prompt collections", "ab.k.recipes": "recipes we made",
+  "ab.p1": "Free, no account", "ab.p1p": "Every page, prompt, recipe and API is open. No paid tier, no ads, no user tracking.",
+  "ab.p2": "Vietnamese first", "ab.p2p": "Vietnamese is the default language. Recipes have Vietnamese and English demos rendered from one file; translated prompts carry the original's licence.",
+  "ab.p3": "Honest about sources", "ab.p3p": "Every prompt, video and screenshot names its author and licence right beside it. Third-party items are links only, with descriptions in our own words.",
+  "ab.g1": "Only sources with a clear open licence", "ab.g1p": "For GitHub repos the licence is checked in four places: GitHub's licence API, the LICENSE file, the README and any third-party notice. For websites, the licence data on each prompt page and the visible licence line. The licence text is copied verbatim into <code class=\"c\">prompt-library/licenses/</code>.",
+  "ab.g2": "Read at a fixed point", "ab.g2p": "Each repo is read at a fixed commit, each website on a fixed date. Nothing is cloned, installed or run: repository text is read as data only.",
+  "ab.g2s": (d, c, n) => `Snapshot ${d} · ${c}/${n} sources pinned to a commit`,
+  "ab.g3": "Kept verbatim", "ab.g3p": "Prompt text is unchanged except for trimmed whitespace and Unicode NFC. Summaries are new sentences we wrote.",
+  "ab.g4": "Only what is in scope", "ab.g4p": "From AI CSS Animations, only the site's own free prompts; Premium and community entries are left out. From motion-prompt, the still-photo and art-style packs are left out because they are not motion.",
+  "ab.g5": "Translated into Vietnamese", "ab.g5p": (n, all) => `${fmtInt(n)} of ${fmtInt(all)} prompts have a full Vietnamese translation; the rest have Vietnamese titles and summaries with the body in its original language. Translations carry the original's licence.`,
+  "ab.g5s": "Original language:",
+  "ab.g6": "Credit on every prompt", "ab.g6p": "Each prompt carries its source, author, licence and a link to the original. Copying a CC BY prompt appends its attribution line.",
+  "ab.how.rendered": "Rendered from the author's code", "ab.how.recorded-demo": "Author's self-running demo, recorded", "ab.how.author-film": "The author's own film", "ab.how.author-gif": "Cut from the author's GIF", "ab.how.none": "No video yet",
+  "ab.hp.rendered": (d) => `Each effect ships a Canvas 2D reference implementation that is a pure function of time. We draw every frame exactly as the author wrote it and encode it to video, ${d}.`,
+  "ab.hp.recorded-demo": (d) => `The repo's own gallery is built from a checkout. Each element runs its own demo steps (a scripted cursor) in headless Chrome; we record one run and crop it to the element, ${d}.`,
+  "ab.hp.author-film": (d) => `Films the author made, scaled to ${d}. Audio is dropped because the soundtracks use samples under their own licences.`,
+  "ab.hp.author-gif": (d) => `The author's demo GIFs are grids, one cell per effect. Each effect gets its own cell, scaled up 2×, ${d}.`,
+  "ab.from": "Source:", "ab.example": "Example:", "ab.seeAllVideo": (n) => `See the ${fmtInt(n)} prompts with video`,
+  "ab.nv.h": (n) => `${fmtInt(n)} prompts without video, and why`,
+  "ab.nv.ai-css-animations": "The site's videos are not covered by its CC0 statement for prompts, so they are linked, not copied.",
+  "ab.nv.youtube-ai-motion-graphics": "Pipeline prompts with no per-prompt demo of their own.",
+  "ab.nv.athemeroy": "Research prompts and templates with no per-prompt demo of their own.",
+  "ab.nv.ai-motion-library": "The scene recipes have no demo from the author.",
+  "ab.rec.sub": (n, eng, d) => `${fmtInt(n)} recipes made by Motion Cookbook: ${eng}. Each renders in Vietnamese and English from one composition and is re-checked on every build; the latest was ${d}.`,
+  "ab.c1": "Schema checks", "ab.c1p": "entry.json matches the schema, variables match the demo, strings are NFC, every font has a file covering Vietnamese, no network resources except pinned GSAP.",
+  "ab.c2": "Layout and types", "ab.c2p": "HyperFrames: hyperframes check (lint, text overflow, contrast). Remotion: tsc --strict. fframes: cargo build, then inspect on every frame.",
+  "ab.c3": "Render both languages", "ab.c3p": "From one composition; only the lang variable changes.",
+  "ab.c4": "Baseline frames", "ab.c4p": "SSIM of held frames against the copies in git, threshold 0.97.",
+  "ab.c5": "Clipped-diacritic probe", "ab.c5p": "Re-snapshots the poster frame with every overflow, clip-path and mask turned off; any glyph that changes was being cut.",
+  "ab.c6": "Mounted-block probe", "ab.c6p": "Compares the poster frame standalone and mounted in another project with changed variables; the two must match. Not applicable to fframes.",
+  "ab.rec.link": "Browse the recipes",
+  "ab.imp.h": (n) => `Imported prompts · ${n} sources`, "ab.col.h": (n) => `Link only · ${n} collections`, "ab.sk.h": (n) => `Link only · ${n} skills, plugins and MCP servers`,
+  "ab.th.src": "Source", "ab.th.lic": "Licence", "ab.th.n": "Prompts", "ab.th.v": "With video", "ab.th.snap": "Snapshot", "ab.th.state": "Status", "ab.th.col": "Collection", "ab.th.kind": "Kind", "ab.th.reuse": "Reuse", "ab.th.checked": "Checked",
+  "ab.evidence": "Licence evidence", "ab.browse": "Browse prompts", "ab.website": "website, no commit",
+  "ab.st.imp": "Imported", "ab.st.lnk": "Link only", "ab.st.vlink": "videos linked only",
+  "ab.reuse.yes": "May adapt", "ab.reuse.no": "View only",
+  "ab.lic.terms": "Own terms", "ab.lic.none": "None stated", "ab.lic.unclear": "Unclear", "ab.lic.custom": "Custom licence",
+  "ab.colP": "We write a description and link out; no content is copied. “Reuse” follows each source's own terms. <a href=\"collections.html\" data-keep-lang>Browse all collections</a>.",
+  "ab.skP": "Descriptions are ours; stars and installs come from GitHub and skills.sh on the check date. Grouped by licence: <a href=\"skills.html\" data-keep-lang>browse all skills</a>.",
+  "ab.all": "All", "ab.showAll": (n) => `Show all ${n} collections`,
+  "ab.lo": (list) => `<b>Linked, never copied:</b> ${list} (no prompt text is copied), and AI CSS Animations' videos. Repos with no licence are studied for principles only; no code or assets are copied.`,
+  "ab.l1": "Code and recipes", "ab.l1p": (n) => `Motion Cookbook's code and its ${n} recipes are Apache-2.0 unless a recipe's entry.json says otherwise.`, "ab.l1a": "Read the LICENSE",
+  "ab.l2": "Be Vietnam Pro font", "ab.l2p": "Shipped with each recipe together with its OFL licence file, because it covers every Vietnamese mark.",
+  "ab.l3": "Imported prompts", "ab.l3p": "Keep their source's licence. Each source's original licence text is in prompt-library/licenses/.", "ab.l3a": "See the licenses folder",
+  "ab.l4": "Vietnamese translations", "ab.l4p": "Made by Motion Cookbook and released under the same licence as the original.",
+  "ab.l5": "External items", "ab.l5p": "Skills and collections are links only. Descriptions are ours; the content belongs to its authors.",
+  "ab.l6": "Remotion", "ab.l6p": "Remotion recipes run on Remotion, which has its own licence: free for individuals and teams of up to 3; companies of 4 or more need a Company License.",
+  "ab.tk1": "Takedown request", "ab.tk1p": "Open a GitHub issue with the path to the item and the reason. The item is removed while it is reviewed.",
+  "ab.tk1a": "Authors who want their item removed from the directory: removed at once.", "ab.tk1b": "Don't want your preview image shown here: it goes at once.", "ab.tk1btn": "Open a takedown issue",
+  "ab.tk2": "Suggest a prompt, skill or collection", "ab.tk2p": "Open a new issue with the link and the reason. An item goes in when it is:",
+  "ab.tk2a": "made by the engine or tool vendor;", "ab.tk2b": "or has about 100+ GitHub stars or skills.sh installs;", "ab.tk2c": "or is widely cited in the motion community;", "ab.tk2d": "or is the only option for an engine.",
+  "ab.tk2e": "Not accepted: lookalikes of other libraries, unauthorised mirrors, resellers of others' prompts.", "ab.tk2btn": "Open a suggestion issue",
+  "ab.anchor": "Copy a link to this section", toastLink: "Link copied",
+});
+
+const D = {};
+const licLabel = (l) => ({ terms: t("ab.lic.terms"), none: t("ab.lic.none"), unclear: t("ab.lic.unclear") }[l] || (/^LicenseRef-/.test(l) ? t("ab.lic.custom") : L.lic[l] || l));
+const licClass = (g) => ({ permissive: "lic-permissive", copyleft: "lic-copyleft", none: "lic-none", other: "lic-other" }[g] || "");
+const dims = (it) => `${it.preview.width}×${it.preview.height}`;
+const ghCommit = (s) => s.snapshot.commit && /github\.com/.test(s.url) ? `${s.url.replace(/\/$/, "")}/tree/${s.snapshot.commit}` : null;
+const fixLinks = (root) => $$("[data-keep-lang]", root).forEach((a) => { a.dataset.base ??= a.getAttribute("href"); a.setAttribute("href", withLang(a.dataset.base)); });
+
+function renderMission() {
+  const { pl, sk, co, ca } = D; const items = pl.items;
+  const k = [
+    [items.length, t("ab.k.prompts", pl.sources.length), "prompt-library.html"],
+    [items.filter((x) => x.preview).length, t("ab.k.video"), "prompt-library.html?media=video"],
+    [items.filter((x) => x.has_vi).length, t("ab.k.vi"), "prompt-library.html?vi=1"],
+    [sk.items.length, t("ab.k.skills"), "skills.html"],
+    [co.items.length, t("ab.k.cols"), "collections.html"],
+    [ca.items.length, t("ab.k.recipes"), "recipes.html"],
+  ];
+  $("#kpis").innerHTML = k.map(([n, l, h]) => `<a href="${withLang(h)}"><b>${fmtInt(n)}</b><span>${esc(l)}</span></a>`).join("");
+  $("#princ").innerHTML = [1, 2, 3].map((i) => `<div><h3>${esc(t("ab.p" + i))}</h3><p>${esc(t("ab.p" + i + "p"))}</p></div>`).join("");
+}
+
+function renderGather() {
+  const { pl } = D; const items = pl.items;
+  const lic = {}; items.forEach((x) => (lic[x.license] = (lic[x.license] || 0) + 1));
+  const lng = {}; items.forEach((x) => (lng[x.lang] = (lng[x.lang] || 0) + 1));
+  const dates = [...new Set(pl.sources.map((s) => s.snapshot.date))];
+  const pinned = pl.sources.filter((s) => s.snapshot.commit).length;
+  const nvi = items.filter((x) => x.has_vi).length;
+  const st = (h, p, extra = "") => `<li><div class="st-h">${esc(h)}</div><p class="st-p inl">${p}</p>${extra}</li>`;
+  $("#gather").innerHTML = [
+    st(t("ab.g1"), t("ab.g1p"), `<div class="licmix">${Object.entries(lic).sort((a, b) => b[1] - a[1]).map(([l, n]) => `<span class="badge lic-permissive">${esc(L.lic[l] || l)} · ${fmtInt(n)}</span>`).join("")}</div>`),
+    st(t("ab.g2"), esc(t("ab.g2p")), `<p class="snap">${esc(t("ab.g2s", dates.map(fmtDate).join(", "), pinned, pl.sources.length))}</p>`),
+    st(t("ab.g3"), esc(t("ab.g3p"))),
+    st(t("ab.g4"), esc(t("ab.g4p"))),
+    st(t("ab.g5"), esc(t("ab.g5p", nvi, items.length)), `<p class="snap">${esc(t("ab.g5s"))} ${Object.entries(lng).sort((a, b) => b[1] - a[1]).map(([l, n]) => `${esc(MC.lab("langName", l))} ${fmtInt(n)}`).join(" · ")}</p>`),
+    st(t("ab.g6"), esc(t("ab.g6p"))),
+  ].join("");
+}
+
+function renderPreviews() {
+  const { pl } = D; const items = pl.items; const total = items.length;
+  const cnt = { none: 0 }; HOWS.forEach((h) => (cnt[h] = 0));
+  items.forEach((x) => (x.preview ? cnt[x.preview.made]++ : cnt.none++));
+  const order = [...HOWS, "none"];
+  $("#pv-bar").innerHTML = `<div class="bar" role="img" aria-label="${esc(order.map((h) => `${t("ab.how." + h)}: ${cnt[h]}`).join("; "))}">${order.map((h) => `<span class="sw-${h}" style="flex:${cnt[h]}"></span>`).join("")}</div>
+    <div class="legend">${order.map((h) => `<span><i class="sw-${h}"></i>${esc(t("ab.how." + h))} <b>${fmtInt(cnt[h])}</b></span>`).join("")}<span class="muted">/ ${fmtInt(total)}</span></div>`;
+  const srcName = (id) => pl.sources.find((s) => s.id === id);
+  $("#howgrid").innerHTML = HOWS.map((h) => {
+    const list = items.filter((x) => x.preview?.made === h);
+    const ex = list[0]; const srcs = [...new Set(list.map((x) => x.source))].map(srcName);
+    return `<article class="how" data-hover-host>
+      ${MC.mediaHTML(ex)}
+      <div class="b">
+        <div class="hrow"><i class="sw-${h}" aria-hidden="true"></i><h3>${esc(t("ab.how." + h))}</h3><span class="n">${fmtInt(list.length)}</span></div>
+        <p>${esc(t("ab.hp." + h, dims(ex)))}</p>
+        <p class="src">${esc(t("ab.from"))} ${srcs.map((s) => `<a href="${withLang("prompt-library.html?src=" + s.id)}">${esc(s.name)}</a> (${esc(s.license)})`).join(", ")}</p>
+        <p class="cap">${esc(t("ab.example"))} <a class="link" href="${withLang("prompt.html?id=" + encodeURIComponent(ex.id))}">${esc(pick(ex.title))}</a>. ${esc(MC.lab("made", h))}</p>
+      </div></article>`;
+  }).join("");
+  MC.bindMedia($("#howgrid"));
+  const nv = pl.sources.map((s) => [s, items.filter((x) => x.source === s.id && !x.preview).length]).filter(([, n]) => n);
+  $("#novid").innerHTML = `<h3><i class="sw-none" style="width:10px;height:10px;border-radius:3px;display:inline-block"></i>${esc(t("ab.nv.h", cnt.none))}</h3><ul>${nv.map(([s, n]) => `<li><b>${esc(s.name)}</b><span class="num">${fmtInt(n)}</span><span>${esc(t("ab.nv." + s.id))}</span></li>`).join("")}</ul>
+    <p style="margin-top:12px"><a class="more" href="${withLang("prompt-library.html?media=video")}"><span>${esc(t("ab.seeAllVideo", total - cnt.none))}</span>${ICON("i-right")}</a></p>`;
+}
+
+function renderRecipes() {
+  const { ca } = D; const eng = {}; ca.items.forEach((x) => (eng[x.engine] = (eng[x.engine] || 0) + 1));
+  const last = ca.items.map((x) => x.checked_at).sort().pop();
+  $("#rec-sub").innerHTML = `${esc(t("ab.rec.sub", ca.items.length, Object.entries(eng).map(([e, n]) => `${MC.lab("engine", e)} ${n}`).join(", "), fmtDate(last)))} <a class="link" href="${withLang("recipes.html")}">${esc(t("ab.rec.link"))} →</a>`;
+  $("#checks").innerHTML = [1, 2, 3, 4, 5, 6].map((i) => `<li>${ICON("i-check")}<span><b>${esc(t("ab.c" + i))}</b>${esc(t("ab.c" + i + "p"))}</span></li>`).join("");
+}
+
+let colFilter = "", colAll = false;
+function renderSources() {
+  const { pl, co, sk } = D; const items = pl.items;
+  $("#h-imp").textContent = t("ab.imp.h", pl.sources.length);
+  const H = (k) => esc(t(k));
+  $("#t-imp").innerHTML = `<thead><tr><th scope="col">${H("ab.th.src")}</th><th scope="col">${H("ab.th.lic")}</th><th scope="col" class="num">${H("ab.th.n")}</th><th scope="col" class="num">${H("ab.th.v")}</th><th scope="col">${H("ab.th.snap")}</th><th scope="col">${H("ab.th.state")}</th></tr></thead><tbody>${pl.sources.map((s) => {
+    const n = items.filter((x) => x.source === s.id).length; const v = items.filter((x) => x.source === s.id && x.preview).length; const c = ghCommit(s);
+    return `<tr><td><a class="nm" href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a><div class="sm">${esc(s.author)} · <a class="link" href="${withLang("prompt-library.html?src=" + s.id)}">${H("ab.browse")}</a></div><details><summary>${H("ab.evidence")}</summary><p lang="en">${esc(s.license_evidence)}</p></details></td>
+      <td data-l="${H("ab.th.lic")}"><a class="badge lic-permissive" href="${esc(s.license_url)}" rel="noopener">${esc(L.lic[s.license] || s.license)}</a></td>
+      <td class="num" data-l="${H("ab.th.n")}">${fmtInt(n)}</td><td class="num" data-l="${H("ab.th.v")}">${v ? fmtInt(v) : "—"}</td>
+      <td data-l="${H("ab.th.snap")}"><span class="snap">${esc(fmtDate(s.snapshot.date))}<br>${c ? `<a href="${esc(c)}" rel="noopener">${esc(s.snapshot.commit.slice(0, 7))}</a>` : esc(t("ab.website"))}</span></td>
+      <td data-l="${H("ab.th.state")}"><span class="st-state imp">${ICON("i-check")}${H("ab.st.imp")}</span>${!v && s.id === "ai-css-animations" ? `<div class="sm">${H("ab.st.vlink")}</div>` : ""}</td></tr>`;
+  }).join("")}</tbody>`;
+
+  $("#h-col").textContent = t("ab.col.h", co.items.length);
+  const groups = ["permissive", "other", "none", "copyleft"];
+  const gc = {}; co.items.forEach((x) => (gc[x.license_group] = (gc[x.license_group] || 0) + 1));
+  $("#col-f").innerHTML = [["", t("ab.all"), co.items.length], ...groups.filter((g) => gc[g]).map((g) => [g, MC.lab("licGroup", g), gc[g]])].map(([g, l, n]) => `<button class="chip" type="button" data-lg="${g}" aria-pressed="${colFilter === g}">${esc(l)}<span class="n">${n}</span></button>`).join("");
+  const rows = co.items.filter((x) => !colFilter || x.license_group === colFilter);
+  const LIM = 12; const show = colAll || colFilter ? rows : rows.slice(0, LIM);
+  $("#t-col").innerHTML = `<thead><tr><th scope="col">${H("ab.th.col")}</th><th scope="col">${H("ab.th.kind")}</th><th scope="col">${H("ab.th.lic")}</th><th scope="col">${H("ab.th.reuse")}</th><th scope="col">${H("ab.th.checked")}</th><th scope="col">${H("ab.th.state")}</th></tr></thead><tbody>${show.map((x) => `<tr>
+    <td><a class="nm" href="${esc(x.url)}" rel="noopener">${esc(x.name)} <span aria-hidden="true">↗</span></a><div class="sm">${esc(x.author)}</div></td>
+    <td class="k" data-l="${H("ab.th.kind")}">${esc(MC.lab("kind", x.kind))}</td>
+    <td class="lic" data-l="${H("ab.th.lic")}"><span class="badge ${licClass(x.license_group)}" title="${esc(x.license)}">${esc(licLabel(x.license))}</span></td>
+    <td class="k" data-l="${H("ab.th.reuse")}">${x.can_adapt ? `<span class="yes">${ICON("i-check")}${H("ab.reuse.yes")}</span>` : `<span class="muted">${H("ab.reuse.no")}</span>`}</td>
+    <td class="k mono" data-l="${H("ab.th.checked")}">${esc(fmtDate(x.checked))}</td>
+    <td data-l="${H("ab.th.state")}"><span class="st-state lnk">${ICON("i-link")}${H("ab.st.lnk")}</span></td></tr>`).join("")}</tbody>`;
+  $("#col-more").hidden = colAll || !!colFilter || rows.length <= LIM;
+  $("#col-more").innerHTML = `<button class="btn" type="button" id="col-all">${esc(t("ab.showAll", rows.length))}</button>`;
+
+  $("#h-sk").textContent = t("ab.sk.h", sk.items.length);
+  const sg = {}; sk.items.forEach((x) => (sg[x.license_group] = (sg[x.license_group] || 0) + 1));
+  const max = Math.max(...Object.values(sg));
+  $("#lgbars").innerHTML = groups.filter((g) => sg[g]).sort((a, b) => sg[b] - sg[a]).map((g) => `<a href="${withLang("skills.html?lic=" + g)}"><span>${esc(MC.lab("licGroupLong", g))}</span><span class="tr"><i class="g-${g}" style="width:${(sg[g] / max) * 100}%"></i></span><span class="num">${sg[g]}</span></a>`).join("");
+  const lo = ["scenes-design", "skillry-ai-videos", "keyframes-packs", "prompt-motion"].map((id) => co.items.find((x) => x.id === id)).filter(Boolean);
+  $("#linkonly").innerHTML = `${ICON("i-link")}<span>${t("ab.lo", lo.map((x) => `<a href="${esc(x.url)}" rel="noopener">${esc(x.name)}</a>`).join(", "))}</span>`;
+  $$("[data-h]").forEach((el) => (el.innerHTML = t(el.dataset.h)));
+  fixLinks($("#sources"));
+}
+$("#col-f").addEventListener("click", (e) => { const b = e.target.closest("[data-lg]"); if (!b) return; colFilter = b.dataset.lg; renderSources(); $(`#col-f [data-lg="${colFilter}"]`)?.focus(); });
+$("#col-more").addEventListener("click", (e) => { if (!e.target.closest("#col-all")) return; colAll = true; renderSources(); $("#t-col tbody tr:nth-child(13) a")?.focus(); });
+
+function renderLicense() {
+  const { ca } = D;
+  const card = (h, badge, p, link) => `<div class="lcard"><div class="hrow"><h3>${esc(h)}</h3>${badge}</div><p>${esc(p)}</p>${link || ""}</div>`;
+  $("#lcards").innerHTML = [
+    card(t("ab.l1"), `<span class="badge lic-permissive">Apache-2.0</span>`, t("ab.l1p", ca.items.length), `<a href="${REPO}/blob/main/LICENSE" rel="noopener">${esc(t("ab.l1a"))} ↗</a>`),
+    card(t("ab.l2"), `<span class="badge lic-permissive">OFL-1.1</span>`, t("ab.l2p")),
+    card(t("ab.l3"), `<span class="badge lic-permissive">MIT · CC0 · CC BY</span>`, t("ab.l3p"), `<a href="${REPO}/tree/main/prompt-library/licenses" rel="noopener">${esc(t("ab.l3a"))} ↗</a>`),
+    card(t("ab.l4"), `<span class="badge vi">VI</span>`, t("ab.l4p")),
+    card(t("ab.l5"), `<span class="badge info">${esc(t("ab.st.lnk"))}</span>`, t("ab.l5p")),
+    card(t("ab.l6"), `<span class="badge lic-other">Remotion License</span>`, t("ab.l6p"), `<a href="https://www.remotion.dev/docs/license" rel="noopener">remotion.dev/docs/license ↗</a>`),
+  ].join("");
+}
+
+function renderTakedown() {
+  $("#tk").innerHTML = `<div class="tkc"><h3>${esc(t("ab.tk1"))}</h3><p>${esc(t("ab.tk1p"))}</p><ul><li>${esc(t("ab.tk1a"))}</li><li>${esc(t("ab.tk1b"))}</li></ul><a class="btn primary" href="${REPO}/issues" rel="noopener">${ICON("i-gh")}<span>${esc(t("ab.tk1btn"))}</span></a></div>
+  <div class="tkc"><h3>${esc(t("ab.tk2"))}</h3><p>${esc(t("ab.tk2p"))}</p><ul><li>${esc(t("ab.tk2a"))}</li><li>${esc(t("ab.tk2b"))}</li><li>${esc(t("ab.tk2c"))}</li><li>${esc(t("ab.tk2d"))}</li></ul><p class="muted" style="font-size:13px">${esc(t("ab.tk2e"))}</p><a class="btn" href="${REPO}/issues/new" rel="noopener">${ICON("i-gh")}<span>${esc(t("ab.tk2btn"))}</span></a></div>`;
+}
+
+/* ---------- TOC + scrollspy + heading anchors ---------- */
+const SECS = [["mission", "ab.toc.mission"], ["method", "ab.toc.method"], ["previews", "ab.toc.previews"], ["recipes", "ab.toc.recipes"], ["sources", "ab.toc.sources"], ["license", "ab.toc.license"], ["takedown", "ab.toc.takedown"]];
+function renderToc() {
+  $("#toc").innerHTML = SECS.map(([id, k]) => `<li><a href="#${id}" data-sec="${id}">${esc(t(k))}</a></li>`).join("");
+  $("#mtoc").innerHTML = SECS.map(([id, k]) => `<a href="#${id}" data-sec="${id}">${esc(t(k))}</a>`).join("");
+  $$(".dsec>h2").forEach((h) => { h.querySelector(".anc")?.remove(); h.insertAdjacentHTML("beforeend", `<a class="anc" href="#${h.parentElement.id}" aria-label="${esc(t("ab.anchor"))}">${ICON("i-link")}</a>`); });
+  cur = ""; spy();
+}
+let cur = "";
+function spy() {
+  const y = (window.innerWidth <= 1100 ? 120 : 90) + 40; let id = SECS[0][0];
+  for (const [s] of SECS) { const el = document.getElementById(s); if (el && el.getBoundingClientRect().top <= y) id = s; }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) id = SECS[SECS.length - 1][0];
+  if (id === cur) return; cur = id;
+  $$("[data-sec]").forEach((a) => a.setAttribute("aria-current", String(a.dataset.sec === id)));
+  const m = $(`#mtoc [data-sec="${id}"]`), bar = $("#mtoc");
+  if (m && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: m.offsetLeft - 16, behavior: MC.reduced.matches ? "auto" : "smooth" });
+}
+let raf = 0; addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; spy(); }); }, { passive: true });
+document.addEventListener("click", (e) => {
+  const a = e.target.closest(".anc"); if (!a) return;
+  e.preventDefault(); history.replaceState(null, "", a.getAttribute("href"));
+  MC.copyText(location.href).then((ok) => ok && MC.toast(t("toastLink")));
+});
+
+function renderAll() {
+  document.title = (MC.lang === "vi" ? "Giới thiệu và phương pháp" : "About and method") + " · Motion Cookbook";
+  renderToc();
+  if (!D.pl) return;
+  renderMission(); renderGather(); renderPreviews(); renderRecipes(); renderSources(); renderLicense(); renderTakedown(); spy();
+}
+MC.onLang(renderAll);
+MC.boot("about");
+renderAll();
+Promise.all([MC.prompts(), MC.load("skills"), MC.load("prompts"), MC.load("catalog")]).then(([pl, sk, co, ca]) => {
+  Object.assign(D, { pl, sk, co, ca }); renderAll();
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}).catch(() => { $("#kpis").outerHTML = `<div class="callout warn">${ICON("i-warn")}<span>${esc(t("loadErr"))}</span></div>`; });
+})();
+</script>
+</body>
+</html>

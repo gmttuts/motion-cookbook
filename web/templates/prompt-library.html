@@ -1,0 +1,1384 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<script>(()=>{let t;try{t=localStorage.getItem("mc-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(new URLSearchParams(location.search).get("lang")==="en")document.documentElement.lang="en"})()</script>
+<style>
+/* Motion Cookbook — Direction B "Registry". Shared tokens + components. */
+:root{
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --r-xs:4px;--r-sm:6px;--r:8px;--r-lg:12px;
+  --wrap:1320px;--gut:32px;--head:56px;
+  color-scheme:light;
+}
+:root,[data-theme=light]{
+  --bg:#ffffff;--bg-sub:#f6f6f4;--bg-hover:#f1f1ee;--surface:#ffffff;--sunken:#f3f3f0;
+  --line:#e6e5e1;--line-2:#d5d3cd;
+  --ink:#141416;--ink-2:#45454c;--ink-3:#66666e;
+  --accent:#c2410c;--accent-soft:#fff1e8;--accent-line:#f4c3a4;
+  --sel:#fff4ec;
+  --ok:#157a3c;--ok-soft:#eaf6ee;--ok-line:#b8dec5;
+  --warn:#9a5b00;--warn-soft:#fdf4e2;--warn-line:#ecd39c;
+  --bad:#b42318;--bad-soft:#fdf0ee;--bad-line:#f0c4bf;
+  --info:#2f5aa8;--info-soft:#eef3fc;--info-line:#c6d5f0;
+  --btn-ink:#141416;--btn-ink-fg:#ffffff;
+  --shadow-pop:0 1px 2px rgba(20,20,22,.06),0 12px 32px -8px rgba(20,20,22,.18);
+  --scrim:rgba(20,20,22,.32);
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0f1012;--bg-sub:#15161a;--bg-hover:#1b1c21;--surface:#16171b;--sunken:#121316;
+  --line:#25262c;--line-2:#34363d;
+  --ink:#ededef;--ink-2:#b7b8bf;--ink-3:#8f909a;
+  --accent:#ff8a3d;--accent-soft:#2a1a10;--accent-line:#5c3418;
+  --sel:#1f1712;
+  --ok:#4cc38a;--ok-soft:#10241a;--ok-line:#1f4a33;
+  --warn:#e5a545;--warn-soft:#2a1f0d;--warn-line:#54401b;
+  --bad:#f0857a;--bad-soft:#2b1513;--bad-line:#5a2622;
+  --info:#8fb1ef;--info-soft:#121c2e;--info-line:#26385c;
+  --btn-ink:#ededef;--btn-ink-fg:#0f1012;
+  --shadow-pop:0 1px 2px rgba(0,0,0,.4),0 16px 40px -8px rgba(0,0,0,.6);
+  --scrim:rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-xs)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--mono);font-feature-settings:"zero" 0}
+.muted{color:var(--ink-3)}
+.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor;stroke:none}
+.tnum{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--btn-ink);color:var(--btn-ink-fg);padding:8px 12px;border-radius:var(--r)}
+.skip:focus{top:8px}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
+.top .wrap{height:var(--head);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.015em;font-size:15.5px;white-space:nowrap}
+.brand i{width:18px;height:18px;border-radius:5px;background:var(--accent);display:inline-block;position:relative}
+.brand i::after{content:"";position:absolute;inset:5px 4px 5px 7px;background:var(--bg);clip-path:polygon(0 0,100% 50%,0 100%)}
+.nav{display:flex;align-items:center;gap:2px;margin-left:8px}
+.nav a{position:relative;padding:7px 10px;border-radius:var(--r-sm);color:var(--ink-2);font-size:14px;font-weight:500;white-space:nowrap;transition:color .15s ease,background-color .15s ease}
+.nav a:hover{color:var(--ink);background:var(--bg-hover)}
+.nav a[aria-current=page]{color:var(--ink)}
+.nav a[aria-current=page]::after{content:"";position:absolute;left:10px;right:10px;bottom:-11px;height:2px;background:var(--accent);border-radius:2px}
+.nav a.cta{margin-left:6px;border:1px solid var(--line-2);color:var(--ink)}
+.nav a.cta:hover{border-color:var(--ink-3)}
+.top .spacer{flex:1}
+.searchbtn{display:flex;align-items:center;gap:8px;height:34px;width:300px;padding:0 6px 0 10px;border:1px solid var(--line);background:var(--bg-sub);border-radius:var(--r);color:var(--ink-3);font-size:13.5px;text-align:left;transition:border-color .15s ease,background-color .15s ease}
+.searchbtn:hover{border-color:var(--line-2);color:var(--ink-2)}
+.searchbtn span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:6px}
+.iconbtn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:var(--r);border:1px solid transparent;background:none;color:var(--ink-2);transition:background-color .15s ease,color .15s ease,transform .12s var(--ease-out)}
+.iconbtn:hover{background:var(--bg-hover);color:var(--ink)}
+.iconbtn:active{transform:scale(.96)}
+.langsw{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);padding:2px;height:34px;align-items:center}
+.langsw button{border:0;background:none;height:28px;min-width:32px;padding:0 7px;border-radius:5px;font:500 12px var(--mono);color:var(--ink-3)}
+.langsw button[aria-pressed=true]{background:var(--bg-hover);color:var(--ink)}
+.menubtn{display:none}
+[data-theme=light] .i-sun,[data-theme=dark] .i-moon{display:none}
+
+/* ---------- kbd, badge, chip ---------- */
+kbd,.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:var(--r-xs);background:var(--bg);font:500 11px/1 var(--mono);color:var(--ink-3);white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 6px;border:1px solid var(--line);border-radius:var(--r-xs);font:500 11.5px/1 var(--mono);color:var(--ink-2);background:var(--bg);white-space:nowrap}
+.badge .ic{width:12px;height:12px}
+.badge.ok{color:var(--ok);border-color:var(--ok-line);background:var(--ok-soft)}
+.badge.warn{color:var(--warn);border-color:var(--warn-line);background:var(--warn-soft)}
+.badge.bad{color:var(--bad);border-color:var(--bad-line);background:var(--bad-soft)}
+.badge.info{color:var(--info);border-color:var(--info-line);background:var(--info-soft)}
+.badge.ghost{border-style:dashed;color:var(--ink-3);background:transparent}
+.badge.vi{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.lic-permissive{color:var(--ok);border-color:var(--ok-line);background:var(--ok-soft)}
+.lic-copyleft{color:var(--warn);border-color:var(--warn-line);background:var(--warn-soft)}
+.lic-none{color:var(--bad);border-color:var(--bad-line);background:transparent;border-style:dashed}
+.lic-other{color:var(--info);border-color:var(--info-line);background:var(--info-soft)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 12px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:500;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,transform .12s var(--ease-out)}
+.btn:hover{background:var(--bg-hover);border-color:var(--ink-3)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--btn-ink);color:var(--btn-ink-fg);border-color:var(--btn-ink)}
+.btn.primary:hover{background:color-mix(in srgb,var(--btn-ink) 86%,var(--bg))}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink-2)}
+.btn.ghost:hover{background:var(--bg-hover);color:var(--ink)}
+.btn.sm{height:28px;padding:0 9px;font-size:12.5px;border-radius:var(--r-sm)}
+.btn.lg{height:42px;padding:0 16px;font-size:14.5px}
+.btn .lbl{display:inline-grid}
+.btn .lbl>*{grid-area:1/1;transition:opacity .15s ease,filter .15s ease}
+.btn .lbl .done{opacity:0;filter:blur(2px)}
+.btn.copied .lbl .idle{opacity:0;filter:blur(2px)}
+.btn.copied .lbl .done{opacity:1;filter:none}
+.btn.copied{color:var(--ok)}
+.btn.primary.copied{color:var(--btn-ink-fg)}
+a.link{color:var(--accent);text-underline-offset:3px}
+a.link:hover{text-decoration:underline}
+.more{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}
+.more .ic{transition:transform .2s var(--ease-out)}
+.more:hover .ic{transform:translateX(2px)}
+.more:hover{color:var(--accent)}
+
+/* ---------- inputs ---------- */
+.field{position:relative;display:flex;align-items:center}
+.field>.ic{position:absolute;left:11px;color:var(--ink-3);pointer-events:none}
+.field input{width:100%;height:38px;padding:0 44px 0 34px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);font-size:14.5px;transition:border-color .15s ease,box-shadow .15s ease}
+.field input::placeholder{color:var(--ink-3)}
+.field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.field kbd{position:absolute;right:9px}
+.select{appearance:none;-webkit-appearance:none;height:34px;padding:0 30px 0 10px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2388888f' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;font-size:13.5px;cursor:pointer}
+.select:hover{border-color:var(--ink-3)}
+.seg{display:inline-flex;padding:2px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-sub)}
+.seg button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 9px;border:0;border-radius:6px;background:none;color:var(--ink-3);font-size:13px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+
+/* ---------- section scaffolding ---------- */
+.sec{padding:56px 0 0}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:18px}
+.sec-h h2{font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.sec-h p{color:var(--ink-3);font-size:14px;margin-top:4px;max-width:640px}
+.pagehead{padding:32px 0 18px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--ink-3);margin-bottom:10px}
+.crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.crumbs .sep{opacity:.6}
+.pagehead h1{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.022em;text-wrap:balance}
+.pagehead .lead{color:var(--ink-2);margin-top:6px;max-width:720px;font-size:15px}
+.counts{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font:500 12.5px var(--mono);color:var(--ink-3)}
+.counts b{color:var(--ink);font-weight:600}
+
+/* ---------- media (poster → hover video) ---------- */
+.media{position:relative;overflow:hidden;background:var(--sunken);aspect-ratio:16/9;border-radius:var(--r)}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media video{opacity:0;transition:opacity .2s ease}
+.media.playing video{opacity:1}
+.media .play{position:absolute;left:8px;bottom:8px;display:none;align-items:center;gap:5px;height:28px;padding:0 9px 0 7px;border-radius:14px;border:0;background:rgba(10,10,12,.72);color:#fff;font:500 11.5px var(--mono)}
+.media .play .ic{width:13px;height:13px}
+.media .dur{position:absolute;right:7px;bottom:7px;padding:2px 5px;border-radius:4px;background:rgba(10,10,12,.66);color:#fff;font:500 11px/1.3 var(--mono)}
+@media (hover:none),(prefers-reduced-motion:reduce){.media .play{display:inline-flex}}
+.textonly{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14px;aspect-ratio:16/9;border-radius:var(--r);background:var(--sunken);border:1px dashed var(--line-2);overflow:hidden}
+.textonly .t-src{font:500 11px var(--mono);color:var(--ink-3)}
+.textonly .t-title{font-size:17px;line-height:1.25;font-weight:700;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.textonly .t-line{font:400 11.5px/1.5 var(--mono);color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
+.textonly .t-line:empty::before{content:"";display:block;height:.7em;margin-top:.35em;width:82%;background:var(--line);border-radius:3px}
+.textonly .t-top{display:flex;justify-content:space-between;gap:8px;min-width:0}
+.textonly .t-src{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.textonly .t-tag{flex:none;font:500 10.5px var(--mono);color:var(--ink-3);padding:1px 5px;border:1px solid var(--line-2);border-radius:3px}
+.credit{font-size:11.5px;line-height:1.45;color:var(--ink-3)}
+
+/* ---------- prompt card (grid) ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px}
+.pcard{position:relative;display:flex;flex-direction:column;gap:9px;min-width:0}
+.pcard .media,.pcard .textonly{transition:box-shadow .2s ease}
+.pcard:hover .media,.pcard:focus-within .media{box-shadow:0 0 0 1px var(--line-2)}
+.pcard h3{font-size:14.5px;line-height:1.35;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard h3 a::after{content:"";position:absolute;inset:0}
+.pcard h3 a:focus-visible{outline:none}
+.pcard:has(h3 a:focus-visible){outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r)}
+.pcard .meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;font-size:12.5px;color:var(--ink-3)}
+.pcard .meta{flex-wrap:nowrap}.pcard .meta .who{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .meta .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+.pcard .acts{position:absolute;top:8px;right:8px;z-index:2;display:flex;gap:6px;opacity:0;transform:translateY(-2px);transition:opacity .15s ease,transform .2s var(--ease-out)}
+.pcard:hover .acts,.pcard:focus-within .acts{opacity:1;transform:none}
+.pcard .acts .btn{background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(6px)}
+@media (hover:none){.pcard .acts{display:none}}
+
+/* ---------- toast ---------- */
+.toasts{position:fixed;left:50%;bottom:24px;z-index:90;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateX(-50%);pointer-events:none}
+.toast{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:var(--r);background:var(--btn-ink);color:var(--btn-ink-fg);font-size:13.5px;font-weight:500;box-shadow:var(--shadow-pop);transition:opacity .35s ease,transform .35s ease}
+.toast .ic{color:var(--ok)}
+[data-theme=light] .toast .ic{color:#6ee7a3}
+.toast[data-state=enter],.toast[data-state=exit]{opacity:0;transform:translateY(8px)}
+
+/* ---------- command palette (no open/close animation: used many times a day) ---------- */
+.cmdk{position:fixed;inset:0;z-index:80;display:none}
+.cmdk[open],.cmdk.open{display:block}
+.cmdk .scrim{position:absolute;inset:0;background:var(--scrim)}
+.cmdk .panel{position:relative;margin:10vh auto 0;width:min(880px,calc(100vw - 32px));height:min(560px,78vh);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);box-shadow:var(--shadow-pop);overflow:hidden}
+.cmdk .qrow{display:flex;align-items:center;gap:10px;padding:0 14px;height:54px;border-bottom:1px solid var(--line)}
+.cmdk .qrow>.ic{width:18px;height:18px;color:var(--ink-3)}
+.cmdk .qrow input{flex:1;min-width:0;height:100%;border:0;background:none;font-size:16px;outline:none}
+.cmdk .qrow input::placeholder{color:var(--ink-3)}
+.cmdk .scopes{display:flex;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.cmdk .scopes button{flex:none;height:26px;padding:0 9px;border-radius:13px;border:1px solid var(--line);background:none;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.cmdk .scopes button[aria-pressed=true]{background:var(--btn-ink);color:var(--btn-ink-fg);border-color:var(--btn-ink)}
+.cmdk .scopes .n{font:500 11px var(--mono);opacity:.7;margin-left:4px}
+.cmdk .body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
+.cmdk .list{overflow-y:auto;padding:6px;overscroll-behavior:contain;border-right:1px solid var(--line)}
+.cmdk .grp{padding:10px 8px 4px;font-size:12px;font-weight:600;color:var(--ink-3);display:flex;justify-content:space-between}
+.cmdk .grp .n{font:500 11px var(--mono)}
+.opt{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:var(--r-sm);cursor:pointer;min-height:44px}
+.opt[aria-selected=true]{background:var(--sel);box-shadow:inset 2px 0 0 var(--accent)}
+.opt .th{flex:none;width:56px;height:32px;border-radius:4px;background:var(--sunken);overflow:hidden;display:grid;place-items:center;font:600 11px var(--mono);color:var(--ink-3);border:1px solid var(--line)}
+.opt .th img{width:100%;height:100%;object-fit:cover}
+.opt .th.txt{border-style:dashed;font-weight:500;font-size:10px}
+.opt .tx{flex:1;min-width:0}
+.opt .t1,.opt .t2{display:block}
+.opt .t1{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt .t2{font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt mark{background:none;color:var(--accent);font-weight:600}
+.opt .end{flex:none;display:flex;gap:4px;align-items:center}
+.opt.action .th{border:0;background:none;color:var(--ink-2)}
+.cmdk .pv{overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg-sub)}
+.cmdk .pv h3{font-size:15px;line-height:1.35;font-weight:600}
+.cmdk .pv p{font-size:13px;color:var(--ink-2)}
+.cmdk .pv dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:12.5px}
+.cmdk .pv dt{color:var(--ink-3)}
+.cmdk .pv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.cmdk .pv pre{margin:0;padding:10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);font:12px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:120px;overflow:auto}
+.cmdk .pv .row{display:flex;gap:6px;flex-wrap:wrap}
+.cmdk .foot{display:flex;align-items:center;gap:16px;height:40px;padding:0 14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+.cmdk .foot span{display:inline-flex;align-items:center;gap:6px}
+.cmdk .foot .spacer{flex:1}
+.cmdk .empty{padding:28px 16px;text-align:center;color:var(--ink-2);font-size:14px}
+.cmdk .empty .sugg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:15px;background:var(--surface);font-size:13px;color:var(--ink-2);white-space:nowrap;transition:border-color .15s ease,background-color .15s ease,color .15s ease}
+.chip:hover{border-color:var(--ink-3);color:var(--ink)}
+.chip .n{font:500 11.5px var(--mono);color:var(--ink-3)}
+.chip[aria-pressed=true]{background:var(--btn-ink);border-color:var(--btn-ink);color:var(--btn-ink-fg)}
+.chip[aria-pressed=true] .n{color:inherit;opacity:.72}
+.chip .x{width:12px;height:12px;opacity:.7}
+
+/* ---------- footer ---------- */
+.foot-site{margin-top:88px;border-top:1px solid var(--line);background:var(--bg-sub)}
+.foot-site .wrap{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px;padding-top:36px;padding-bottom:28px}
+.foot-site h4{font-size:13px;font-weight:600;margin-bottom:10px}
+.foot-site ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13.5px;color:var(--ink-2)}
+.foot-site ul a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.foot-site .about{font-size:13.5px;color:var(--ink-2);max-width:380px}
+.foot-site .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+
+/* ---------- mobile menu sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:70;display:none}
+.sheet.open{display:block}
+.sheet .scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;transition:opacity .24s ease}
+.sheet.shown .scrim{opacity:1}
+.sheet .sheet-p{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow-y:auto;background:var(--surface);border-radius:16px 16px 0 0;border-top:1px solid var(--line-2);padding:8px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .32s var(--ease-drawer)}
+.sheet.shown .sheet-p{transform:none}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:var(--line-2);margin:4px auto 10px}
+.sheet .sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sheet .sheet-h h2{font-size:17px;font-weight:700}
+.sheet nav a{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-bottom:1px solid var(--line);font-size:16px;font-weight:500}
+.sheet nav a[aria-current=page]{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.sheet .sheet-p{transition:none}.toast{transition:opacity .2s ease}.toast[data-state=enter],.toast[data-state=exit]{transform:none}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){.searchbtn{width:220px}.nav a{padding:7px 8px}}
+@media (max-width:1020px){.nav,.top .tools .gh{display:none}.menubtn{display:inline-grid}.searchbtn{width:auto;flex:1;max-width:420px}.top .spacer{display:none}}
+@media (max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-site .wrap{grid-template-columns:1fr 1fr}.cmdk .body{grid-template-columns:1fr}.cmdk .pv{display:none}}
+@media (max-width:640px){
+  :root{--gut:16px}
+  .top .wrap{gap:8px}
+  .searchbtn{height:36px;font-size:13px}
+  .searchbtn kbd{display:none}
+  .brand b{display:none}
+  .sec{padding-top:44px}
+  .pagehead{padding:20px 0 12px}
+  .pagehead h1{font-size:24px}
+  .foot-site .wrap{grid-template-columns:1fr;gap:24px}
+  .cmdk .panel{margin:0;width:100vw;height:100dvh;border-radius:0;border:0}
+  .cmdk .foot{display:none}
+  .iconbtn,.langsw{height:40px}
+  .iconbtn{width:40px}
+}
+@media (pointer:coarse){.btn{min-height:40px}.chip{height:36px}}
+.notice{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--warn-line);background:var(--warn-soft);color:var(--warn);border-radius:var(--r);font-size:13.5px;margin-top:10px}
+@media (max-width:640px){.top .tools .theme-t{display:none}.langsw button{min-width:30px;padding:0 5px}}
+@media (max-width:640px){.top .tools{gap:2px}.top .wrap{gap:6px}}
+
+[hidden]{display:none!important}
+.chip[data-zero]{opacity:.5}
+@media (max-width:640px){.textonly{padding:10px;gap:6px}.textonly .t-tag{display:none}.textonly .t-title{font-size:14.5px}}
+/* D: media grid (from A) — edge-to-edge 16:10 tiles, one line of title, credit always visible */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:26px 16px}
+.mgrid .pcard{gap:7px}
+.mgrid .media,.mgrid .textonly{aspect-ratio:16/10!important}
+.mgrid .media .dur{top:7px;bottom:auto}
+.mgrid .pcard h3{-webkit-line-clamp:1;font-size:14px;margin-top:2px}
+.pcard .cr{font-size:11.5px;line-height:1.4;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:-3px}
+.mgrid .pcard .acts{top:auto;bottom:8px;right:8px}
+.mgrid .textonly{border-style:solid;background:linear-gradient(180deg,var(--sunken),var(--bg-sub))}
+/* the title already sits under the tile, so the tile shows the prompt itself: the honest preview of a text-only prompt */
+.mgrid .textonly{justify-content:flex-start;gap:12px}
+.mgrid .textonly .t-title{display:none}
+.mgrid .textonly .t-line{font-size:12px;line-height:1.6;color:var(--ink);-webkit-line-clamp:5;min-height:0}
+.mgrid .textonly .t-line:empty::before{width:90%;box-shadow:0 1.6em 0 var(--line),0 3.2em 0 var(--line)}
+@media (max-width:760px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.mgrid .textonly{padding:10px}.mgrid .textonly .t-line{font-size:11px;-webkit-line-clamp:4}.mgrid .textonly .t-tag{display:none}.mgrid .pcard .acts{display:none}}
+
+/* round icon-only play button (touch / reduced motion) so it never covers a poster's own caption */
+.mgrid .media .play,.shelf .media .play{left:auto;right:7px;bottom:7px;width:34px;height:34px;padding:0;gap:0;justify-content:center;font-size:0;border-radius:50%}
+.mgrid .media .play::after,.shelf .media .play::after{content:"";position:absolute;inset:-6px}
+.mgrid .media .play .ic,.shelf .media .play .ic{width:14px;height:14px}
+.shelf .media .dur{top:7px;bottom:auto}
+
+/* ---------- Shared header (from home 5b): never overflows ---------- */
+   never overflows (nav folds into the menu at ≤1180 px, the search may shrink to nothing but its icon). */
+.top .wrap{gap:16px}
+.top .spacer{display:none}
+.searchbtn{flex:0 1 460px;width:auto;min-width:0;height:38px;margin:0 auto;padding:0 6px 0 12px;gap:10px;border-color:var(--line-2);background:var(--surface);color:var(--ink-3);font-size:14px;box-shadow:0 1px 2px rgba(20,20,22,.05)}
+.searchbtn:hover{border-color:var(--ink-3);color:var(--ink-2)}
+.searchbtn .ic{width:17px;height:17px;color:var(--ink-2)}
+.searchbtn span{min-width:0}
+.searchbtn kbd{flex:none}
+.tools{flex:none}
+@media (max-width:1180px){
+  .nav,.top .tools .gh{display:none}
+  .menubtn{display:inline-grid}
+  .searchbtn{flex:1 1 auto;max-width:480px;width:auto}
+}
+@media (max-width:640px){
+  .top .wrap{gap:8px}
+  .searchbtn{height:38px;flex:1 1 0;max-width:none;font-size:13.5px}
+}
+</style>
+<title>Thư viện prompt motion · Motion Cookbook</title>
+<meta name="description" content="874 prompt motion có giấy phép mở, 472 prompt có video xem trước, 504 prompt có bản tiếng Việt đầy đủ.">
+<style>
+.tb{position:sticky;top:var(--head);z-index:20;background:var(--bg);padding:12px 0 0;border-bottom:1px solid var(--line)}
+.tb-row{display:flex;gap:8px;align-items:center}
+.tb-row .field{flex:1;max-width:560px}
+.tb-row .grow{flex:1}
+.fbtn .n{font:600 11px var(--mono);min-width:18px;height:18px;border-radius:9px;background:var(--btn-ink);color:var(--btn-ink-fg);display:none;place-items:center;padding:0 5px}
+.fbtn .n.on{display:inline-grid}
+.uses-row{display:flex;gap:6px;padding:12px 0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.uses-row::-webkit-scrollbar{display:none}
+.uses-row .chip{flex:none}
+.act-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 0;min-height:52px}
+.act-row .count{font:500 13px var(--mono);color:var(--ink-2);margin-right:6px}
+.act-row .count b{color:var(--ink)}
+.act-row .chip{height:28px;font-size:12.5px;background:var(--bg-sub)}
+.act-row .clear{font-size:13px;color:var(--accent);background:none;border:0;padding:4px 6px;border-radius:var(--r-xs)}
+.act-row .clear:hover{text-decoration:underline;text-underline-offset:3px}
+.act-row .grow{flex:1}
+.mobile-only{display:none}
+.vseg button{width:40px;height:40px;padding:0;justify-content:center}
+
+.browse{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:28px;align-items:start;padding-top:8px}
+.browse>*{min-width:0}
+.browse.grid{grid-template-columns:1fr}
+.browse.grid .pane{display:none}
+.list{outline:none;border-top:1px solid var(--line)}
+.list:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r)}
+.prow{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 10px 10px 8px;border-bottom:1px solid var(--line);cursor:default}
+.prow:hover{background:var(--bg-sub)}
+.prow[aria-selected=true]{background:var(--sel);box-shadow:inset 2px 0 0 var(--accent)}
+.prow .th{position:relative;width:104px;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:var(--sunken);border:1px solid var(--line)}
+.prow .th img{width:100%;height:100%;object-fit:cover}
+.prow .th.txt{display:grid;place-items:center;border-style:dashed;font:500 10.5px var(--mono);color:var(--ink-3);text-align:center;padding:4px}
+.prow .th .media{position:absolute;inset:0;border-radius:0;aspect-ratio:auto!important}
+.prow .th .media .play{left:4px;bottom:4px;height:24px;padding:0 7px 0 5px}
+.prow .th .media .dur{display:none}
+.prow .tx{min-width:0}
+.prow .ttl{font-size:14.5px;font-weight:600;line-height:1.35;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.prow .ttl:focus-visible{outline-offset:1px}
+.prow .m{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden}
+.prow .m .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6;flex:none}
+.prow .sum{font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.prow .bd{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.prow .bd .dur{font:500 11.5px var(--mono);color:var(--ink-3);width:44px;text-align:right}
+.prow .cp{opacity:0;transition:opacity .15s ease}
+.prow:hover .cp,.prow[aria-selected=true] .cp,.prow:focus-within .cp{opacity:1}
+.skel .th,.skel .ttl,.skel .m{background:var(--sunken);border-radius:4px;color:transparent;border-color:transparent}
+.skel .ttl{height:14px;width:60%}
+.skel .m{height:11px;width:40%;margin-top:8px}
+@media (prefers-reduced-motion:no-preference){.skel .th,.skel .ttl,.skel .m{animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.55}}}
+
+.pane{position:sticky;top:calc(var(--head) + 140px);max-height:calc(100vh - var(--head) - 156px);overflow-y:auto;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);display:flex;flex-direction:column}
+.pane .ph{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--ink-3)}
+.pane .pb{padding:14px;display:flex;flex-direction:column;gap:12px}
+.pane .media{border-radius:var(--r)}
+.pane h2{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.pane .sum{font-size:14px;color:var(--ink-2)}
+.pane dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:13px}
+.pane dt{color:var(--ink-3)}
+.pane dd{margin:0;min-width:0}
+.ex{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-sub)}
+.ex .exh{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+.ex pre{margin:0;padding:10px 12px;font:12px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:168px;overflow:hidden;color:var(--ink-2);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.pane .acts{display:flex;gap:8px}
+.pane .acts .btn.primary{flex:1}
+.pane .keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink-3);padding:10px 14px;border-top:1px solid var(--line);margin-top:auto}
+.pane .keys span{display:inline-flex;align-items:center;gap:4px}
+
+.pager{display:flex;align-items:center;justify-content:center;gap:14px;padding:20px 0 0;font:500 12.5px var(--mono);color:var(--ink-3)}
+.gridv .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.empty-st{padding:40px 20px;text-align:center;border:1px dashed var(--line-2);border-radius:var(--r-lg);margin-top:8px}
+.empty-st h2{font-size:17px;font-weight:600}
+.empty-st p{color:var(--ink-3);font-size:14px;margin-top:6px}
+.empty-st .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.notice{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--warn-line);background:var(--warn-soft);color:var(--warn);border-radius:var(--r);font-size:13.5px;margin-top:10px}
+
+.srcs{margin-top:48px;border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:260px 1fr;gap:28px}
+.srcs>*{min-width:0}
+.srcs h2{font-size:15px;font-weight:600}
+.srcs p{font-size:13px;color:var(--ink-3);margin-top:4px}
+.srcs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.srcs li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.srcs li a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srcs li a:hover{text-decoration:underline;text-underline-offset:3px}
+.srcs li .n{font:500 12.5px var(--mono);color:var(--ink-3)}
+
+/* filter panel: popover on desktop, bottom sheet on mobile */
+.fp h3{font-size:13px;font-weight:600;color:var(--ink-2);margin:14px 0 8px}
+.fp h3:first-of-type{margin-top:4px}
+.fp .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fp .opts .chip{height:30px;font-size:12.5px}
+.fp .fbar{position:sticky;bottom:-16px;display:flex;justify-content:space-between;gap:8px;margin:16px -16px -16px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}
+.fp .m-only{display:none}
+@media (min-width:761px){
+  #fsheet .scrim{background:transparent}
+  #fsheet .sheet-p{position:absolute;left:var(--fx,0);top:var(--fy,0);bottom:auto;right:auto;width:560px;max-height:min(70vh,560px);border:1px solid var(--line-2);border-radius:var(--r-lg);box-shadow:var(--shadow-pop);padding:16px;opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top left;transition:opacity .16s ease,transform .2s var(--ease-out)}
+  #fsheet.shown .sheet-p{opacity:1;transform:none}
+  #fsheet .grab{display:none}
+}
+@media (max-width:1180px){.browse{grid-template-columns:minmax(0,1fr) 380px}.gridv .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  .browse{grid-template-columns:1fr}
+  .pane{display:none}
+  .desk-only{display:none!important}
+  .mobile-only{display:inline-flex}
+  .tb{padding-top:10px}
+  .tb-row .field{max-width:none}
+  .uses-row{margin:0 calc(-1 * var(--gut));padding:10px var(--gut)}
+  .act-row{padding:8px 0;min-height:44px}
+  .act-row .chip{display:none}
+  .prow{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:10px 0}
+  .prow[aria-selected=true]{background:none;box-shadow:none}
+  .prow .th{width:112px}
+  .prow .ttl{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:14.5px}
+  .prow .ttl::after{content:"";position:absolute;inset:0}
+  .prow .th .media .play{z-index:3}
+  .prow .th .media{z-index:2}
+  .prow .bd{grid-column:2;justify-content:flex-start;margin-top:-4px}
+  .prow .bd .dur{width:auto;text-align:left}
+  .prow .sum{display:none}
+  .prow .cp{display:none}
+  .gridv .pgrid{grid-template-columns:1fr 1fr;gap:16px 10px}
+  .srcs{grid-template-columns:1fr;gap:12px}
+  .srcs ul{grid-template-columns:minmax(0,1fr)}
+  .fp .m-only{display:block}
+  .fp .sheet-h.m-only{display:flex}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Bỏ qua tới nội dung</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1-4.3-4.3 6.1-.9L12 3Z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v13M6 11l6 6 6-6M5 20h14"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="m5 8 4 4-4 4M12 17h7"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-keep-lang><i aria-hidden="true"></i><b>Motion Cookbook</b></a>
+    <nav class="nav" aria-label="Chính" data-i18n-attr="aria-label:nav.label">
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a>
+      <a data-nav="skills" href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a>
+      <a data-nav="collections" href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a>
+      <a data-nav="recipes" href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a>
+      <a data-nav="agents" class="cta" href="agents.html" data-keep-lang data-i18n="nav.agents">Dùng với agent</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="searchbtn" type="button" data-open-cmdk aria-haspopup="dialog">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <span data-i18n="search.btn">Tìm prompt, skill, bộ sưu tập…</span>
+      <kbd data-kbd-mod>⌘K</kbd>
+    </button>
+    <div class="tools">
+      <div class="langsw" role="group" aria-label="Ngôn ngữ" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang="vi" aria-pressed="true" lang="vi">VI</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <button class="iconbtn theme-t" type="button" data-theme-toggle aria-label="Đổi giao diện sáng/tối" data-i18n-attr="aria-label:theme.toggle">
+        <svg class="ic i-sun"><use href="#i-sun"/></svg><svg class="ic i-moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="iconbtn gh" href="https://github.com/gmttuts/motion-cookbook" rel="noopener" aria-label="GitHub: gmttuts/motion-cookbook"><svg class="ic"><use href="#i-gh"/></svg></a>
+      <button class="iconbtn menubtn" type="button" data-open-menu aria-label="Mở menu" data-i18n-attr="aria-label:menu.open" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-labelledby="menu-h">
+  <div class="scrim" data-close></div>
+  <div class="sheet-p">
+    <div class="grab"></div>
+    <div class="sheet-h"><h2 id="menu-h">Motion Cookbook</h2><button class="iconbtn" type="button" data-close aria-label="Đóng" data-i18n-attr="aria-label:close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <nav aria-label="Chính" data-i18n-attr="aria-label:nav.label">
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Prompt</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Bộ sưu tập</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="recipes" href="recipes.html" data-keep-lang><span data-i18n="nav.recipes">Công thức</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Dùng với agent</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
+    </nav>
+    <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px">
+      <span data-i18n="theme.label">Giao diện</span>
+      <button class="btn" type="button" data-theme-toggle><svg class="ic i-sun"><use href="#i-sun"/></svg><svg class="ic i-moon"><use href="#i-moon"/></svg><span data-theme-name>Sáng</span></button>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <div class="wrap">
+    <header class="pagehead">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-keep-lang data-i18n="crumb.home">Trang chủ</a><span class="sep">/</span><span data-i18n="nav.prompts">Prompt</span></nav>
+      <h1 data-i18n="pl.title">Thư viện prompt motion</h1>
+      <p class="lead" data-i18n="pl.lead">Prompt có giấy phép mở (CC0, MIT, CC BY) gom từ các kho khác. Mỗi prompt ghi rõ nguồn, tác giả và giấy phép; bản dịch dùng cùng giấy phép với bản gốc.</p>
+      <div class="counts" id="counts"></div>
+    </header>
+  </div>
+  <div class="tb">
+    <div class="wrap">
+      <div class="tb-row">
+        <label class="field">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <span class="sr" data-i18n="pl.searchLabel">Tìm prompt</span>
+          <input id="q" type="search" autocomplete="off" spellcheck="false" data-slash-focus placeholder="Tìm theo tên, mô tả, thẻ…" data-i18n-attr="placeholder:pl.ph" aria-controls="list">
+          <kbd>/</kbd>
+        </label>
+        <button class="btn fbtn" type="button" id="fbtn" aria-haspopup="dialog" aria-expanded="false"><svg class="ic"><use href="#i-filter"/></svg><span class="desk-only" data-i18n="pl.more">Bộ lọc khác</span><span class="mobile-only" data-i18n="pl.filters">Bộ lọc</span><span class="n" id="fbtn-n"></span></button>
+        <span class="grow desk-only"></span>
+        <label class="desk-only"><span class="sr" data-i18n="pl.sort">Sắp xếp</span><select class="select" id="sort"></select></label>
+        <div class="seg desk-only" role="group" aria-label="Kiểu xem" data-i18n-attr="aria-label:pl.view">
+          <button type="button" data-view="grid" aria-pressed="true"><svg class="ic"><use href="#i-grid"/></svg><span data-i18n="pl.grid">Lưới</span></button>
+          <button type="button" data-view="list" aria-pressed="false"><svg class="ic"><use href="#i-list"/></svg><span data-i18n="pl.list">Danh sách</span></button>
+        </div>
+      </div>
+      <div class="uses-row" id="uses" role="group" aria-label="Dùng cho" data-i18n-attr="aria-label:use"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="act-row" id="act" aria-live="polite"></div>
+    <div id="notice"></div>
+    <div class="browse" id="browse">
+      <div>
+        <div id="results"></div>
+        <div class="pager" id="pager"></div>
+      </div>
+      <aside class="pane" id="pane" aria-label="Xem trước" data-i18n-attr="aria-label:pl.preview"></aside>
+    </div>
+    <section class="srcs" aria-labelledby="srcs-h">
+      <div><h2 id="srcs-h" data-i18n="pl.srcs">Nguồn và giấy phép</h2><p id="srcs-p"></p><p style="margin-top:8px"><a class="link" href="about.html" data-keep-lang data-i18n="pl.method">Cách chúng tôi chọn và kiểm tra nguồn →</a></p></div>
+      <ul id="srcs"></ul>
+    </section>
+  </div>
+</main>
+<div class="sheet" id="fsheet" role="dialog" aria-modal="true" aria-labelledby="fsheet-h">
+  <div class="scrim" data-close></div>
+  <div class="sheet-p fp">
+    <div class="grab"></div>
+    <div class="sheet-h m-only"><h2 id="fsheet-h" data-i18n="pl.filters">Bộ lọc</h2><button class="iconbtn" type="button" data-close aria-label="Đóng" data-i18n-attr="aria-label:close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div id="fp-body"></div>
+    <div class="fbar"><button class="btn ghost" type="button" id="fp-clear" data-i18n="pl.clear">Xoá tất cả</button><button class="btn primary" type="button" data-close id="fp-done"></button></div>
+  </div>
+</div>
+<footer class="foot-site">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html" data-keep-lang><i aria-hidden="true"></i><b>Motion Cookbook</b></a>
+      <p class="about" style="margin-top:10px" data-i18n="foot.about">Thư mục skill, bộ sưu tập và thư viện prompt motion, cùng các công thức video có demo tiếng Việt và tiếng Anh. Mỗi mục ghi rõ nguồn và giấy phép.</p>
+    </div>
+    <div>
+      <h4 data-i18n="foot.browse">Duyệt</h4>
+      <ul>
+        <li><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a></li>
+        <li><a href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a></li>
+        <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a></li>
+        <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="foot.agents">Cho agent</h4>
+      <ul>
+        <li><a href="agents.html" data-keep-lang data-i18n="foot.plugin">Plugin và MCP</a></li>
+        <li><a class="mono" href="../site/llms.txt">llms.txt</a></li>
+        <li><a class="mono" href="../site/llms-full.txt">llms-full.txt</a></li>
+        <li><a class="mono" href="../site/api/catalog.json">/api/*.json</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="foot.project">Dự án</h4>
+      <ul>
+        <li><a href="about.html#method" data-keep-lang data-i18n="foot.method">Giới thiệu và phương pháp</a></li>
+        <li><a href="about.html#sources" data-keep-lang data-i18n="foot.sources">Nguồn và giấy phép</a></li>
+        <li><a href="https://github.com/gmttuts/motion-cookbook/issues" rel="noopener" data-i18n="foot.takedown">Yêu cầu gỡ nội dung</a></li>
+        <li><a href="https://github.com/gmttuts/motion-cookbook/issues/new" rel="noopener" data-i18n="foot.suggest">Đề xuất prompt hoặc skill</a></li>
+        <li><a href="https://github.com/gmttuts/motion-cookbook" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <div class="base">
+      <span data-build-line>—</span>
+      <span data-i18n="foot.links">Các mục bên ngoài chỉ là liên kết; mô tả do Motion Cookbook viết, nội dung thuộc về tác giả.</span>
+    </div>
+  </div>
+</footer>
+<div class="toasts" aria-live="polite" aria-atomic="false"></div>
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Tìm kiếm" data-i18n-attr="aria-label:search.dialog">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="qrow">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input id="cmdk-q" type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Tìm prompt, skill, bộ sưu tập, công thức…" data-i18n-attr="placeholder:search.ph">
+      <button class="btn sm ghost" type="button" data-close><kbd>Esc</kbd></button>
+    </div>
+    <div class="scopes" role="group" aria-label="Phạm vi" data-i18n-attr="aria-label:search.scope"></div>
+    <div class="body">
+      <div class="list" id="cmdk-list" role="listbox" aria-label="Kết quả" data-i18n-attr="aria-label:search.results"></div>
+      <aside class="pv" aria-live="off"></aside>
+    </div>
+    <div class="foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="k.move">chọn</span></span>
+      <span><kbd>↵</kbd> <span data-i18n="k.open">mở</span></span>
+      <span><kbd data-kbd-mod-enter>⌘↵</kbd> <span data-i18n="k.copy">chép prompt / lệnh cài</span></span>
+      <span><kbd>Tab</kbd> <span data-i18n="k.scope">đổi phạm vi</span></span>
+      <span class="k-btns"><kbd>⇧Tab</kbd> <span data-i18n="k.btns">tới các nút</span></span>
+      <span class="spacer"></span>
+      <span class="mono" data-cmdk-count></span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Motion Cookbook — Direction B shared runtime: i18n, theme, data, search, palette, media, copy. */
+(() => {
+const SITE = "../site";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fold = (x) => String(x ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+const fixUrl = (u) => (u ? String(u).replace(/^https?:\/\/(127\.0\.0\.1:\d+|localhost:\d+|gmtcity\.com\/motion-cookbook)/, SITE) : u);
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const canHover = matchMedia("(hover: hover) and (pointer: fine)");
+const params = () => new URLSearchParams(location.search);
+
+/* ---------- strings ---------- */
+const S = {
+  vi: {
+    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Prompt", "nav.skills": "Skill", "nav.collections": "Bộ sưu tập", "nav.recipes": "Công thức", "nav.agents": "Dùng với agent",
+    "search.btn": "Tìm prompt, skill, bộ sưu tập…", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
+    "lang.label": "Ngôn ngữ", "theme.toggle": "Đổi giao diện sáng/tối", "theme.label": "Giao diện", "theme.light": "Sáng", "theme.dark": "Tối", "menu.open": "Mở menu", close: "Đóng",
+    "k.move": "chọn", "k.open": "mở", "k.copy": "chép prompt / lệnh cài", "k.scope": "đổi phạm vi", "k.btns": "tới các nút",
+    "foot.about": "Thư mục skill, bộ sưu tập và thư viện prompt motion, cùng các công thức video có demo tiếng Việt và tiếng Anh. Mỗi mục ghi rõ nguồn và giấy phép.",
+    "foot.browse": "Duyệt", "foot.agents": "Cho agent", "foot.plugin": "Plugin và MCP", "foot.project": "Dự án", "foot.method": "Giới thiệu và phương pháp", "foot.sources": "Nguồn và giấy phép",
+    "foot.takedown": "Yêu cầu gỡ nội dung", "foot.suggest": "Đề xuất prompt hoặc skill", "foot.links": "Các mục bên ngoài chỉ là liên kết; mô tả do Motion Cookbook viết, nội dung thuộc về tác giả.",
+    build: (d) => `Bản dựng ${d} · dữ liệu kiểm tra ngày ${d}`,
+    scopeAll: "Tất cả", scopePrompt: "Prompt", scopeSkill: "Skill", scopeCol: "Bộ sưu tập", scopeRecipe: "Công thức",
+    grpPrompt: "Prompt", grpSkill: "Skill", grpCol: "Bộ sưu tập", grpRecipe: "Công thức",
+    seeAllPrompts: (n, q) => `Xem tất cả ${n} prompt cho “${q}”`, seeAllSkills: (n, q) => `Xem ${n} skill cho “${q}”`,
+    noResults: (q) => `Không có kết quả cho “${q}”.`, tryUse: "Thử duyệt theo mục đích:",
+    recent: "Gợi ý để bắt đầu", loading: "Đang tải dữ liệu…", loadErr: "Không tải được dữ liệu. Thử tải lại trang.",
+    copy: "Chép", copied: "Đã chép", copyPrompt: "Chép prompt", copyInstall: "Chép lệnh cài", copyLink: "Chép liên kết", open: "Mở", openDetail: "Mở trang chi tiết",
+    toastPrompt: "Đã chép prompt vào bộ nhớ tạm", toastInstall: "Đã chép lệnh cài", toastLink: "Đã chép liên kết", toastCmd: "Đã chép lệnh",
+    noPreview: "Chưa có video", byAuthor: "Prompt:", textOnly: "chỉ văn bản", viBadge: "VI", hasVi: "Có bản tiếng Việt",
+    official: "chính hãng", stars: "sao", installs: "lượt cài", updated: "cập nhật", checked: "kiểm tra",
+    by: "của", prompts: "prompt", withVideo: "có video", items: "mục", skillsN: "skill", collectionsN: "bộ sưu tập", recipesN: "công thức",
+    source: "Nguồn", author: "Tác giả", license: "Giấy phép", use: "Dùng cho", engine: "Engine", lang: "Ngôn ngữ gốc", kind: "Loại", agents: "Agent", price: "Giá",
+    video: "Video", image: "Ảnh:", verified: "Kiểm tra khi build", engineCmp: "so sánh engine",
+    noInstall: "Không có lệnh cài một dòng",
+  },
+  en: {
+    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Prompts", "nav.skills": "Skills", "nav.collections": "Collections", "nav.recipes": "Recipes", "nav.agents": "Use with agents",
+    "search.btn": "Search prompts, skills, collections…", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
+    "lang.label": "Language", "theme.toggle": "Toggle light/dark theme", "theme.label": "Theme", "theme.light": "Light", "theme.dark": "Dark", "menu.open": "Open menu", close: "Close",
+    "k.move": "select", "k.open": "open", "k.copy": "copy prompt / install", "k.scope": "change scope", "k.btns": "to the buttons",
+    "foot.about": "A directory of motion skills, collections and a prompt library, plus video recipes with Vietnamese and English demos. Every item names its source and licence.",
+    "foot.browse": "Browse", "foot.agents": "For agents", "foot.plugin": "Plugin and MCP", "foot.project": "Project", "foot.method": "About and method", "foot.sources": "Sources and licences",
+    "foot.takedown": "Takedown request", "foot.suggest": "Suggest a prompt or skill", "foot.links": "External items are links only; descriptions are ours, content belongs to its authors.",
+    build: (d) => `Built ${d} · data checked ${d}`,
+    scopeAll: "All", scopePrompt: "Prompts", scopeSkill: "Skills", scopeCol: "Collections", scopeRecipe: "Recipes",
+    grpPrompt: "Prompts", grpSkill: "Skills", grpCol: "Collections", grpRecipe: "Recipes",
+    seeAllPrompts: (n, q) => `See all ${n} prompts for “${q}”`, seeAllSkills: (n, q) => `See ${n} skills for “${q}”`,
+    noResults: (q) => `No results for “${q}”.`, tryUse: "Try browsing by use:",
+    recent: "Good places to start", loading: "Loading data…", loadErr: "Couldn't load the data. Try reloading the page.",
+    copy: "Copy", copied: "Copied", copyPrompt: "Copy prompt", copyInstall: "Copy install", copyLink: "Copy link", open: "Open", openDetail: "Open detail page",
+    toastPrompt: "Prompt copied to clipboard", toastInstall: "Install command copied", toastLink: "Link copied", toastCmd: "Command copied",
+    noPreview: "No video yet", byAuthor: "Prompt:", textOnly: "text only", viBadge: "VI", hasVi: "Has Vietnamese",
+    official: "official", stars: "stars", installs: "installs", updated: "updated", checked: "checked",
+    by: "by", prompts: "prompts", withVideo: "with video", items: "items", skillsN: "skills", collectionsN: "collections", recipesN: "recipes",
+    source: "Source", author: "Author", license: "Licence", use: "Use", engine: "Engine", lang: "Original language", kind: "Kind", agents: "Agents", price: "Price",
+    video: "Video", image: "Image:", verified: "Verified on build", engineCmp: "engine comparisons",
+    noInstall: "No one-line install",
+  },
+};
+const L = {
+  focus: {
+    vi: { "ui-animation": "Hoạt ảnh giao diện", "kinetic-type": "Chữ động", general: "Đa dụng", explainer: "Video giải thích", "3d": "3D", "ui-demo": "Demo giao diện", charts: "Biểu đồ", "launch-video": "Video ra mắt", transition: "Chuyển cảnh", logo: "Logo", background: "Nền động", captions: "Phụ đề", showreel: "Showreel", "social-vertical": "Video dọc", editing: "Dựng video", principles: "Nguyên lý motion" },
+    en: { "ui-animation": "UI animation", "kinetic-type": "Kinetic type", general: "General", explainer: "Explainer", "3d": "3D", "ui-demo": "UI demo", charts: "Charts", "launch-video": "Launch video", transition: "Transition", logo: "Logo", background: "Background", captions: "Captions", showreel: "Showreel", "social-vertical": "Vertical social", editing: "Editing", principles: "Motion principles" },
+  },
+  engine: { canvas: "Canvas 2D", "html-css": "HTML/CSS", three: "Three.js", svg: "SVG", gsap: "GSAP", other: { vi: "Khác", en: "Other" }, remotion: "Remotion", manim: "Manim", hyperframes: "HyperFrames", ffmpeg: "FFmpeg", "motion-dev": "Motion", blender: "Blender", lottie: "Lottie", rive: "Rive", "after-effects": "After Effects", davinci: "DaVinci Resolve", capcut: "CapCut", premiere: "Premiere Pro", openmotion: "OpenMotion", "motion-canvas": "Motion Canvas", mixed: { vi: "Nhiều engine", en: "Mixed" }, fframes: "fframes" },
+  agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Cursor", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
+  kind: {
+    vi: { skill: "skill", "skill-pack": "bộ skill", plugin: "plugin", toolkit: "bộ công cụ", mcp: "MCP", gallery: "thư viện video", "prompt-repo": "kho GitHub", "awesome-list": "danh sách awesome", "template-pack": "bộ template", marketplace: "chợ prompt", newsletter: "bản tin", showcase: "trưng bày" },
+    en: { skill: "skill", "skill-pack": "skill pack", plugin: "plugin", toolkit: "toolkit", mcp: "MCP", gallery: "video gallery", "prompt-repo": "GitHub repo", "awesome-list": "awesome list", "template-pack": "template pack", marketplace: "marketplace", newsletter: "newsletter", showcase: "showcase" },
+  },
+  licGroup: { vi: { permissive: "Mở", copyleft: "Copyleft", none: "Không ghi giấy phép", other: "Điều khoản riêng" }, en: { permissive: "Open", copyleft: "Copyleft", none: "No licence", other: "Own terms" } },
+  licGroupLong: { vi: { permissive: "Mở (MIT, Apache, CC0…)", copyleft: "Copyleft (GPL, AGPL…)", none: "Không ghi giấy phép", other: "Khác / điều khoản riêng" }, en: { permissive: "Open (MIT, Apache, CC0…)", copyleft: "Copyleft (GPL, AGPL…)", none: "No licence stated", other: "Other / own terms" } },
+  price: { vi: { free: "Miễn phí", freemium: "Có bản trả phí", paid: "Trả phí" }, en: { free: "Free", freemium: "Has paid tier", paid: "Paid" } },
+  caution: {
+    vi: { account: "cần tài khoản", cloud: "chạy trên máy chủ của hãng", credits: "tốn credit", "paid-app": "cần phần mềm trả phí", "writes-app": "sửa trực tiếp dự án trong app", "runs-code": "chạy được mã tuỳ ý", telemetry: "gửi telemetry, tắt được", "edits-config": "tự sửa cấu hình MCP của agent", "curl-sh": "cài bằng curl | sh", "name-clash": "trùng tên với server khác", "bundles-others": "chứa bản chép skill của người khác", copyleft: "giấy phép copyleft" },
+    en: { account: "needs an account", cloud: "runs on the vendor's servers", credits: "uses credits", "paid-app": "needs paid software", "writes-app": "edits live projects in the app", "runs-code": "can run arbitrary code", telemetry: "sends telemetry, can opt out", "edits-config": "edits the agent's MCP config", "curl-sh": "installs with curl | sh", "name-clash": "name clashes with another server", "bundles-others": "bundles copies of others' skills", copyleft: "copyleft licence" },
+  },
+  made: {
+    vi: { rendered: "Video do Motion Cookbook render từ mã tham chiếu của chính tác giả (MIT), chạy đúng như viết.", "author-film": "Phim gốc của tác giả (MIT), thu nhỏ và tắt tiếng vì nhạc nền có giấy phép riêng.", "recorded-demo": "Bản demo tự chạy của chính tác giả (MIT); Motion Cookbook chỉ quay lại một lượt.", "author-gif": "Ô tương ứng cắt từ ảnh GIF demo của chính tác giả (MIT)." },
+    en: { rendered: "Rendered by Motion Cookbook from the author's own reference code (MIT), run exactly as written.", "author-film": "The author's own film (MIT), scaled down and muted because its soundtrack has its own licences.", "recorded-demo": "The author's own self-running demo (MIT); Motion Cookbook only recorded one run.", "author-gif": "This effect's cell, cut from the author's own demo GIF (MIT)." },
+  },
+  madeShort: { vi: { rendered: "render từ mã MIT của tác giả", "author-film": "phim của tác giả", "recorded-demo": "demo do tác giả ghi", "author-gif": "cắt từ GIF của tác giả" }, en: { rendered: "rendered from author's MIT code", "author-film": "author's film", "recorded-demo": "author's recorded demo", "author-gif": "cut from author's GIF" } },
+  langName: { vi: { en: "tiếng Anh", pt: "tiếng Bồ Đào Nha", zh: "tiếng Trung", vi: "tiếng Việt", ja: "tiếng Nhật" }, en: { en: "English", pt: "Portuguese", zh: "Chinese", vi: "Vietnamese", ja: "Japanese" } },
+  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library" },
+  lic: { "CC0-1.0": "CC0 1.0", "CC-BY-4.0": "CC BY 4.0" },
+};
+let lang = params().get("lang") === "en" ? "en" : "vi";
+const t = (k, ...a) => { const v = S[lang][k] ?? S.vi[k] ?? k; return typeof v === "function" ? v(...a) : v; };
+const lab = (map, k) => { const m = L[map]; if (!m) return k; const byLang = m[lang] || m; const v = byLang[k] ?? m[k]; if (v == null) return k; return typeof v === "object" ? v[lang] : v; };
+const fmtDate = (iso) => { if (!iso) return "—"; const [y, m, d] = iso.split("-"); return lang === "vi" ? `${d}/${m}/${y}` : new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
+const fmtNum = (n) => { if (n == null) return "—"; const dec = lang === "vi" ? "," : "."; const f = (x, u) => { const s = x >= 100 ? Math.round(x).toString() : (Math.round(x * 10) / 10).toString(); return s.replace(".", dec) + u; }; if (n >= 1e6) return f(n / 1e6, "M"); if (n >= 1e3) return f(n / 1e3, "k"); return String(n); };
+const fmtInt = (n) => n.toLocaleString(lang === "vi" ? "vi-VN" : "en-US");
+const pick = (o) => (o && typeof o === "object" ? o[lang] || o.en || o.vi : o);
+
+/* ---------- url helpers (state lives in the URL; language survives) ---------- */
+function withLang(href) {
+  if (!href || /^(https?:|mailto:|#)/.test(href) || href.startsWith("../site")) return href;
+  const [path, hash = ""] = href.split("#");
+  const [p, q = ""] = path.split("?");
+  const sp = new URLSearchParams(q);
+  if (lang === "en") sp.set("lang", "en"); else sp.delete("lang");
+  const qs = sp.toString();
+  return p + (qs ? "?" + qs : "") + (hash ? "#" + hash : "");
+}
+function setParams(obj, replace = true) {
+  const sp = params();
+  for (const [k, v] of Object.entries(obj)) { if (v == null || v === "" || (Array.isArray(v) && !v.length)) sp.delete(k); else sp.set(k, Array.isArray(v) ? v.join(",") : v); }
+  const qs = sp.toString();
+  history[replace ? "replaceState" : "pushState"](null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+}
+
+/* ---------- theme ---------- */
+function themeNow() { return document.documentElement.dataset.theme; }
+function applyThemeLabels() { $$("[data-theme-name]").forEach((el) => (el.textContent = themeNow() === "dark" ? t("theme.dark") : t("theme.light"))); }
+function toggleTheme() { const n = themeNow() === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; try { localStorage.setItem("mc-theme", n); } catch {} applyThemeLabels(); }
+
+/* ---------- i18n apply ---------- */
+const listeners = [];
+function applyI18n() {
+  document.documentElement.lang = lang;
+  $$("[data-i18n]").forEach((el) => { const v = t(el.dataset.i18n); if (typeof v === "string") el.textContent = v; });
+  $$("[data-i18n-attr]").forEach((el) => el.dataset.i18nAttr.split(";").forEach((pair) => { const [a, k] = pair.split(":"); el.setAttribute(a, t(k)); }));
+  $$("[data-keep-lang]").forEach((a) => { a.dataset.base ??= a.getAttribute("href"); a.setAttribute("href", withLang(a.dataset.base)); });
+  $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  $$("[data-kbd-mod]").forEach((k) => (k.textContent = isMac ? "⌘K" : "Ctrl K"));
+  $$("[data-kbd-mod-enter]").forEach((k) => (k.textContent = isMac ? "⌘↵" : "Ctrl ↵"));
+  applyThemeLabels();
+  const bl = $("[data-build-line]"); if (bl) bl.textContent = t("build", fmtDate("2026-12-19"));
+}
+function setLang(l) {
+  if (l === lang) return;
+  lang = l; setParams({ lang: l === "en" ? "en" : null });
+  applyI18n(); listeners.forEach((f) => f(lang));
+  if (palette.isOpen) palette.render();
+}
+
+/* ---------- data ---------- */
+const cache = {};
+function load(name) {
+  return (cache[name] ||= fetch(`${SITE}/api/${name}.json`).then((r) => { if (!r.ok) throw new Error(name + " " + r.status); return r.json(); }));
+}
+function loadPrompt(id) {
+  return (cache["p:" + id] ||= fetch(`${SITE}/api/prompt-library/${encodeURIComponent(id)}.json`).then((r) => { if (!r.ok) throw new Error(id); return r.json(); }));
+}
+const srcRank = {}, srcAuthor = {};
+// "Element and demo by Seokwoooo (MIT); …" → "Seokwoooo". Production: site.mjs would emit preview.creator.
+const creatorOf = (p) => (/by (.+?) \(/.exec(p?.credit || "") || [])[1] || "";
+async function prompts() {
+  const d = await load("prompt-library");
+  if (!d._prepared) {
+    d.sources.forEach((s) => { srcRank[s.id] = s.rank; srcAuthor[s.id] = s.author.replace(/ \(.*$/, ""); });
+    d.items.forEach((it, i) => { it._i = i; if (it.preview) { it.preview.video = fixUrl(it.preview.video); it.preview.poster = fixUrl(it.preview.poster); } });
+    d._prepared = true;
+  }
+  return d;
+}
+const recScore = (a, b) => (!!b.preview - !!a.preview) || (b.has_vi - a.has_vi) || ((srcRank[a.source] ?? 9) - (srcRank[b.source] ?? 9)) || a._i - b._i;
+// "Đề xuất" order: items with video first, then the rest. Inside each tier the sources take turns
+// (round-robin in source-rank order), so no single collection fills the first screen. Deterministic:
+// within a source, full-VI items first, then original order.
+function recOrder(list) {
+  const out = [];
+  for (const tier of [list.filter((x) => x.preview), list.filter((x) => !x.preview)]) {
+    const by = new Map();
+    tier.slice().sort((a, b) => ((srcRank[a.source] ?? 9) - (srcRank[b.source] ?? 9)) || (b.has_vi - a.has_vi) || a._i - b._i)
+      .forEach((x) => { if (!by.has(x.source)) by.set(x.source, []); by.get(x.source).push(x); });
+    const qs = [...by.values()]; let k = 0;
+    while (qs.some((q) => k < q.length)) { qs.forEach((q) => { if (k < q.length) out.push(q[k]); }); k++; }
+  }
+  return out;
+}
+const skillThumb = (id) => `${SITE}/directory/previews/${id}.webp`;
+const hostPath = (u) => String(u || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+// 99 directory items ship a real screenshot; the rest get an honest initial tile. Known ids are probed once.
+// Which directory items ship a real screenshot is known at build time (site.mjs would emit a `thumb` field).
+const THUMBS = new Set(["3dviz-pro-max","adobe-agent-skills-after-effects","adunext-adu-motion-video","agent-video-toolkit","ai-css-animations-motion-prompts","anidoodle","apenasdouglas-ai-motion-library","awesome-claude-motion-graphics","awesome-code-video","bang-motion","beutl","beyond-media-motion-library","brag","buildfast-generative-film","capcut-cli","carat-prompt-gallery","charlie947-motion-graphics-skills","chatcut","cinematic-skill","cinetic","claude-animation-base","claude-animation-skills-artem","claude-motion-design-howseen","claude-motion-whaleyxbt","claude-remotion-skill-haidrrrry","concat","davinci-resolve-mcp-gursky","doorlessai-explainer-video","explainroo","expo-animation","fcp-mcp-server","ffmpeg-skill","fliki-claude-motion-graphics","fxhoudinimcp","genjutsu","ghost-editor","html-video-templates","huashu-art-motion","huashu-motion","hyperframes-catalog","hyperframes-mcp","hyperframes-showcase","hyperframes","iart-motion-skills","ibelick-fixing-motion-performance","impeccable-animate","jakubkrehel-better-motion","keyframes-packs","kinocut","leadde-awesome-opus-5-5-video-prompts","lemo-opuscar","li-evan-awesome-opus-5-5-video-prompts","line-art-animation","lucian-uxui-prompt","make-the-film","manim-skill-yusuke","mcp-aftereffects-kumo","mengto-skills","mg-styles-15","montaj-turkish","motion-graphics-org","motion2code","motionmaxxing","motionpromptgallery","motionsites-ai","motionvideo-xyz","open-3d-skills","open-design-prompts","openfilm","openmontage-prompt-gallery","openmontage","openmotion-templates","openmotion","opus-video-skills","pixelfx","premiere-pro-mcp-hetpatel","premiere-pro-mcp-leancoderkavy","product-launch-motion","prompt-motion","raea","remocn","remotion-elements","remotion-mcp","remotion-studio-webmcp","rive-editor-mcp","roo-newsletter-motion-prompts","rossark-motion-skill","scenes-design","showheyohtaki-motion-prompt","sirioberati-youtube-ai-motion-graphics","skillry-ai-videos","stickman-video-director","taste-skill","tripo-awesome-opus-5-5-prompts","video-explainer-petergyang","video-podcast-maker","video-shotcraft","video-use","vox-director"]);
+function probeThumb(id) { return Promise.resolve(THUMBS.has(id)); }
+const initials = (it) => { const o = (it.repo || it.author || it.name || "?").split("/")[0].replace(/[^A-Za-z0-9]/g, ""); return (o.slice(0, 2) || "?").toLowerCase(); };
+
+/* ---------- search ---------- */
+let index = null;
+async function searchIndex() {
+  if (index) return index;
+  const [pl, sk, co, ca] = await Promise.all([prompts(), load("skills"), load("prompts"), load("catalog")]);
+  const docs = [];
+  const fl = (it) => (it.focus || []).map((f) => L.focus.vi[f] + " " + L.focus.en[f]).join(" ");
+  pl.items.forEach((it) => docs.push({ type: "prompt", it, ti: fold(it.title.vi + " " + it.title.en), h: fold([it.summary.vi, it.summary.en, it.tags.join(" "), fl(it), it.engines.join(" "), L.srcShort[it.source], it.id].join(" ")), boost: (it.preview ? 2 : 0) + (it.has_vi ? 1 : 0) }));
+  sk.items.forEach((it, i) => docs.push({ type: "skill", it, ti: fold(it.name), h: fold([it.author, it.repo, it.summary.vi, it.summary.en, it.agents.join(" "), it.engines.join(" "), fl(it), it.kind].join(" ")), boost: (it.official ? 3 : 0) + (it.featured ? 4 : 0) + Math.max(0, 2 - i / 40) }));
+  co.items.forEach((it, i) => docs.push({ type: "collection", it, ti: fold(it.name), h: fold([it.author, it.summary.vi, it.summary.en, it.kind, fl(it), (it.engines || []).join(" ")].join(" ")), boost: (it.featured ? 3 : 0) + Math.max(0, 2 - i / 20) }));
+  ca.items.forEach((it) => docs.push({ type: "recipe", it, ti: fold(it.title.vi + " " + it.title.en), h: fold([it.summary.vi, it.summary.en, it.tags.join(" "), it.engine, (it.video_type || []).join(" ")].join(" ")), boost: 1 }));
+  index = { docs, pl, sk, co, ca };
+  return index;
+}
+function scoreDoc(d, toks) {
+  let s = 0;
+  for (const tk of toks) {
+    const i = d.ti.indexOf(tk);
+    if (i >= 0) s += i === 0 ? 30 : d.ti[i - 1] === " " || d.ti[i - 1] === "(" ? 20 : 10;
+    else { const j = d.h.indexOf(tk); if (j < 0) return 0; s += j === 0 || /[\s,(/-]/.test(d.h[j - 1]) ? 6 : 2; }
+  }
+  return s + d.boost;
+}
+function search(q, type) {
+  const toks = fold(q).split(/\s+/).filter(Boolean);
+  if (!index || !toks.length) return [];
+  const out = [];
+  for (const d of index.docs) { if (type && d.type !== type) continue; const s = scoreDoc(d, toks); if (s) out.push([s, d]); }
+  out.sort((a, b) => b[0] - a[0]);
+  return out.map((x) => x[1]);
+}
+function hl(text, q) {
+  const toks = fold(q).split(/\s+/).filter((x) => x.length > 0);
+  if (!toks.length) return esc(text);
+  const f = fold(text); const marks = new Array(text.length).fill(false);
+  for (const tk of toks) { let i = f.indexOf(tk); while (i >= 0) { for (let k = i; k < i + tk.length; k++) marks[k] = true; i = f.indexOf(tk, i + tk.length); } }
+  let out = "", on = false;
+  for (let i = 0; i < text.length; i++) { if (marks[i] !== on) { out += marks[i] ? "<mark>" : "</mark>"; on = marks[i]; } out += esc(text[i]); }
+  return out + (on ? "</mark>" : "");
+}
+
+/* ---------- copy + toast ---------- */
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} ta.remove(); return ok; }
+}
+function toast(msg) {
+  const box = $(".toasts"); if (!box) return;
+  const el = document.createElement("div"); el.className = "toast"; el.dataset.state = "enter";
+  el.innerHTML = `<svg class="ic"><use href="#i-check"/></svg><span>${esc(msg)}</span>`;
+  box.append(el); requestAnimationFrame(() => requestAnimationFrame(() => (el.dataset.state = "")));
+  setTimeout(() => { el.dataset.state = "exit"; setTimeout(() => el.remove(), 360); }, 2200);
+}
+function flashBtn(btn) { if (!btn) return; btn.classList.add("copied"); clearTimeout(btn._t); btn._t = setTimeout(() => btn.classList.remove("copied"), 1600); }
+const copyLabel = (idle, icon = "i-copy") => `<svg class="ic"><use href="#${icon}"/></svg><span class="lbl"><span class="idle">${esc(idle)}</span><span class="done">${esc(t("copied"))} ✓</span></span>`;
+async function promptCopyText(id) {
+  const p = await loadPrompt(id);
+  const body = (lang === "vi" && p.prompt?.vi) || p.prompt?.orig || p.code || "";
+  return p.license === "CC-BY-4.0" ? `${body}\n\n— ${p.attribution}` : body;
+}
+async function copyPrompt(id, btn) { const txt = await promptCopyText(id); if (await copyText(txt)) { flashBtn(btn); toast(t("toastPrompt")); } }
+async function copyInstall(cmd, btn) { if (await copyText(cmd)) { flashBtn(btn); toast(t("toastInstall")); } }
+
+/* ---------- media: poster first, video on hover/focus/selection; max one playing ---------- */
+let playing = null;
+function playMedia(m) {
+  if (!m || !m.dataset.video) return;
+  if (playing && playing !== m) stopMedia(playing);
+  let v = m.querySelector("video");
+  if (!v) { v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.setAttribute("aria-hidden", "true"); v.src = m.dataset.video; m.append(v); }
+  playing = m;
+  const p = v.play(); if (p) p.then(() => m.classList.add("playing")).catch(() => {});
+}
+function stopMedia(m) { const v = m?.querySelector("video"); if (v) v.pause(); m?.classList.remove("playing"); if (playing === m) playing = null; }
+const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) stopMedia(e.target); }), { threshold: 0 }) : null;
+function bindMedia(root = document) {
+  $$(".media[data-video]:not([data-bound])", root).forEach((m) => {
+    m.dataset.bound = "1"; io?.observe(m);
+    const host = m.closest("[data-hover-host]") || m;
+    if (canHover.matches && !reduced.matches) {
+      host.addEventListener("pointerenter", () => playMedia(m));
+      host.addEventListener("pointerleave", () => stopMedia(m));
+      host.addEventListener("focusin", () => playMedia(m));
+      host.addEventListener("focusout", (e) => { if (!host.contains(e.relatedTarget)) stopMedia(m); });
+    }
+    const pb = m.querySelector(".play");
+    pb?.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); m.classList.contains("playing") ? stopMedia(m) : playMedia(m); });
+  });
+}
+const playBtn = () => `<button class="play" type="button" aria-label="${lang === "vi" ? "Phát video xem trước" : "Play preview"}"><svg class="ic"><use href="#i-play"/></svg>${lang === "vi" ? "Phát" : "Play"}</button>`;
+function mediaHTML(it, { eager = false } = {}) {
+  const p = it.preview; const title = pick(it.title);
+  if (!p) return "";
+  return `<div class="media" data-video="${esc(p.video)}" style="aspect-ratio:${p.width}/${p.height}"><img src="${esc(p.poster)}" alt="${esc(title)}" loading="${eager ? "eager" : "lazy"}" decoding="async" width="${p.width}" height="${p.height}">${playBtn()}<span class="dur">${String(p.duration_s).replace(".", lang === "vi" ? "," : ".")} s</span></div>`;
+}
+function textOnlyHTML(it) {
+  return `<div class="textonly" data-excerpt="${esc(it.id)}"><span class="t-top"><span class="t-src">${esc(L.srcShort[it.source] || it.source)}</span><span class="t-tag">${esc(t("textOnly"))}</span></span><span class="t-title">${esc(pick(it.title))}</span><span class="t-line"></span></div>`;
+}
+// Lazy-load the first prompt line for text-only tiles that scroll into view (ships as an `excerpt` field in production).
+const exIO = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach(async (e) => {
+  if (!e.isIntersecting) return; exIO.unobserve(e.target);
+  const id = e.target.dataset.excerpt; try { const p = await loadPrompt(id); const body = (lang === "vi" && p.prompt?.vi) || p.prompt?.orig || p.code || ""; const line = body.split("\n").map((s) => s.trim()).filter(Boolean).find((s) => s.length > 12) || ""; const el = e.target.querySelector(".t-line"); if (el) el.textContent = line; } catch {}
+}), { rootMargin: "200px" }) : null;
+function bindExcerpts(root = document) { $$("[data-excerpt]:not([data-ex])", root).forEach((el) => { el.dataset.ex = "1"; exIO?.observe(el); }); }
+
+function promptCardHTML(it, opts = {}) {
+  const href = withLang(`prompt.html?id=${encodeURIComponent(it.id)}`);
+  const f = it.focus[0];
+  return `<article class="pcard" data-hover-host>
+    ${it.preview ? mediaHTML(it) : textOnlyHTML(it)}
+    <div class="acts"><button class="btn sm" type="button" data-copy-prompt="${esc(it.id)}" aria-label="${esc(t("copyPrompt"))}: ${esc(pick(it.title))}">${copyLabel(t("copy"))}</button></div>
+    <h3><a href="${href}">${esc(pick(it.title))}</a></h3>
+    <div class="meta"><span class="who">${esc(L.srcShort[it.source])} · ${esc(lab("focus", f))}</span>${it.has_vi ? `<span class="badge vi" title="${esc(t("hasVi"))}">VI</span>` : ""}<span class="badge" title="${esc(t("license"))}">${esc(L.lic[it.license] || it.license)}</span></div>
+    ${opts.credit ? `<div class="cr" title="${esc(it.preview ? it.preview.credit : "")}">${it.preview ? `${esc(t("video"))}: ${esc(creatorOf(it.preview))} · ${esc(lab("madeShort", it.preview.made))}` : `${esc(t("byAuthor"))} ${esc(srcAuthor[it.source] || L.srcShort[it.source])} · ${esc(t("noPreview"))}`}</div>` : ""}
+  </article>`;
+}
+
+/* ---------- delegated actions ---------- */
+document.addEventListener("click", (e) => {
+  const cp = e.target.closest("[data-copy-prompt]"); if (cp) { e.preventDefault(); copyPrompt(cp.dataset.copyPrompt, cp); return; }
+  const ci = e.target.closest("[data-copy-install]"); if (ci) { e.preventDefault(); copyInstall(ci.dataset.copyInstall, ci); return; }
+  const cc = e.target.closest("[data-copy-text]"); if (cc) { e.preventDefault(); copyText(cc.dataset.copyText).then((ok) => { if (ok) { flashBtn(cc); toast(cc.dataset.toast || t("toastCmd")); } }); return; }
+  const lb = e.target.closest("[data-lang]"); if (lb && lb.closest(".langsw")) { setLang(lb.dataset.lang); return; }
+  if (e.target.closest("[data-theme-toggle]")) { toggleTheme(); return; }
+  if (e.target.closest("[data-open-cmdk]")) { palette.open(e.target.closest("[data-open-cmdk]").dataset.scope || ""); return; }
+  if (e.target.closest("[data-open-menu]")) { openSheet($("#menu-sheet"), e.target.closest("[data-open-menu]")); return; }
+});
+
+/* ---------- bottom sheets (menu, filters) ---------- */
+let lastSheetTrigger = null;
+function openSheet(sh, trigger) {
+  if (!sh) return; lastSheetTrigger = trigger || document.activeElement;
+  sh.classList.add("open"); trigger?.setAttribute("aria-expanded", "true");
+  requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add("shown")));
+  document.body.style.overflow = "hidden";
+  setTimeout(() => (sh.querySelector("[data-autofocus]") || sh.querySelector("button,a,input"))?.focus(), 30);
+  sh._close = () => { sh.classList.remove("shown"); trigger?.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; setTimeout(() => sh.classList.remove("open"), reduced.matches ? 0 : 280); lastSheetTrigger?.focus?.(); };
+  sh.querySelectorAll("[data-close]").forEach((b) => (b.onclick = sh._close));
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const sh = $(".sheet.open"); if (sh && sh._close) sh._close(); } });
+
+/* ---------- command palette ---------- */
+const palette = {
+  isOpen: false, scope: "", sel: 0, rows: [], q: "", lastFocus: null,
+  get el() { return $("#cmdk"); },
+  async open(scope = "", q = "") {
+    const el = this.el; if (!el) return;
+    this.lastFocus = document.activeElement; this.isOpen = true; this.scope = scope; el.classList.add("open"); document.body.style.overflow = "hidden"; setInert(true);
+    const inp = $("#cmdk-q"); inp.value = q || ""; this.q = inp.value; inp.focus(); inp.select();
+    this.sel = 0; this.render();
+    try { await searchIndex(); } catch { $(".list", el).innerHTML = `<div class="empty">${esc(t("loadErr"))}</div>`; return; }
+    if (this.isOpen) this.render();
+  },
+  close() { const el = this.el; this.isOpen = false; el.classList.remove("open"); setInert(false); document.body.style.overflow = ""; $$("video", el).forEach((v) => v.pause()); this.lastFocus?.focus?.(); },
+  scopes() { return [["", t("scopeAll")], ["prompt", t("scopePrompt")], ["skill", t("scopeSkill")], ["collection", t("scopeCol")], ["recipe", t("scopeRecipe")]]; },
+  render() {
+    const el = this.el; const q = this.q.trim();
+    const sc = $(".scopes", el);
+    const counts = index ? { "": null, prompt: index.pl.items.length, skill: index.sk.items.length, collection: index.co.items.length, recipe: index.ca.items.length } : {};
+    const res = index && q ? search(q) : [];
+    const byType = (ty) => res.filter((d) => d.type === ty);
+    if (q && index) { counts[""] = res.length; ["prompt", "skill", "collection", "recipe"].forEach((ty) => (counts[ty] = byType(ty).length)); }
+    sc.innerHTML = this.scopes().map(([k, v]) => `<button type="button" data-scope="${k}" aria-pressed="${this.scope === k}">${esc(v)}${counts[k] != null ? `<span class="n">${counts[k]}</span>` : ""}</button>`).join("");
+    const list = $(".list", el); const rows = [];
+    if (!index) { list.innerHTML = `<div class="empty">${esc(t("loading"))}</div>`; $(".pv", el).innerHTML = ""; return; }
+    const groups = [["prompt", t("grpPrompt")], ["skill", t("grpSkill")], ["collection", t("grpCol")], ["recipe", t("grpRecipe")]];
+    let html = "";
+    if (!q) {
+      // Empty query: real starting points, no invented "trending".
+      const starts = [
+        ...recOrder(index.pl.items).slice(0, 4).map((it) => ({ type: "prompt", it })),
+        ...index.sk.items.filter((x) => x.featured).slice(0, 3).map((it) => ({ type: "skill", it })),
+        ...index.co.items.filter((x) => x.featured).slice(0, 2).map((it) => ({ type: "collection", it })),
+      ].filter((d) => !this.scope || d.type === this.scope);
+      const pool = this.scope ? (this.scope === "prompt" ? recOrder(index.pl.items).slice(0, 12).map((it) => ({ type: "prompt", it })) : this.scope === "skill" ? index.sk.items.slice(0, 12).map((it) => ({ type: "skill", it })) : this.scope === "collection" ? index.co.items.slice(0, 12).map((it) => ({ type: "collection", it })) : index.ca.items.slice(0, 12).map((it) => ({ type: "recipe", it }))) : starts;
+      html += `<div class="grp" role="presentation"><span>${esc(t("recent"))}</span></div>`;
+      pool.forEach((d) => { rows.push(d); html += this.optHTML(d, rows.length - 1, ""); });
+    } else if (!res.length) {
+      const sugg = ["ui-animation", "kinetic-type", "charts", "launch-video", "3d", "logo"];
+      list.innerHTML = `<div class="empty">${esc(t("noResults", q))}<div style="margin-top:6px;color:var(--ink-3);font-size:13px">${esc(t("tryUse"))}</div><div class="sugg">${sugg.map((f) => `<a class="chip" href="${withLang("prompt-library.html?use=" + f)}">${esc(lab("focus", f))}</a>`).join("")}</div></div>`;
+      $(".pv", el).innerHTML = ""; this.rows = []; $("[data-cmdk-count]", el).textContent = "0"; $("#cmdk-q").removeAttribute("aria-activedescendant"); return;
+    } else {
+      for (const [ty, name] of groups) {
+        if (this.scope && this.scope !== ty) continue;
+        const g = byType(ty); if (!g.length) continue;
+        const lim = this.scope ? 60 : ty === "prompt" ? 6 : 4;
+        html += `<div class="grp" role="presentation"><span>${esc(name)}</span><span class="n">${g.length}</span></div>`;
+        g.slice(0, lim).forEach((d) => { rows.push(d); html += this.optHTML(d, rows.length - 1, q); });
+        if (ty === "prompt") { const a = { type: "action", href: withLang(`prompt-library.html?q=${encodeURIComponent(q)}`), label: t("seeAllPrompts", g.length, q) }; rows.push(a); html += this.optHTML(a, rows.length - 1, q); }
+        if (ty === "skill" && g.length > lim) { const a = { type: "action", href: withLang(`skills.html?q=${encodeURIComponent(q)}`), label: t("seeAllSkills", g.length, q) }; rows.push(a); html += this.optHTML(a, rows.length - 1, q); }
+      }
+    }
+    this.rows = rows; if (this.sel >= rows.length) this.sel = 0;
+    list.innerHTML = html;
+    $("[data-cmdk-count]", el).textContent = q ? `${res.length}` : "";
+    this.select(this.sel, false);
+  },
+  optHTML(d, i, q) {
+    const id = `cmdk-o${i}`;
+    if (d.type === "action") return `<div class="opt action" role="option" id="${id}" data-i="${i}" aria-selected="false"><span class="th"><svg class="ic"><use href="#i-right"/></svg></span><span class="tx"><span class="t1">${esc(d.label)}</span></span><span class="end"><kbd>↵</kbd></span></div>`;
+    const it = d.it; let th, t1, t2, end = "";
+    if (d.type === "prompt") {
+      th = it.preview ? `<span class="th"><img src="${esc(it.preview.poster)}" alt="" loading="lazy"></span>` : `<span class="th txt">${lang === "vi" ? "văn bản" : "text"}</span>`;
+      t1 = hl(pick(it.title), q); t2 = `${esc(L.srcShort[it.source])} · ${esc(lab("focus", it.focus[0]))}`;
+      end = `${it.has_vi ? '<span class="badge vi">VI</span>' : ""}<span class="badge">${esc(L.lic[it.license] || it.license)}</span>`;
+    } else if (d.type === "skill") {
+      th = `<span class="th" data-thumb="${esc(it.id)}">${esc(initials(it))}</span>`;
+      t1 = hl(it.name, q); t2 = `${esc(it.author)} · ${esc(lab("kind", it.kind))}${it.stars != null ? ` · ★ ${fmtNum(it.stars)}` : ""}`;
+      end = it.official ? `<span class="badge ok"><svg class="ic"><use href="#i-check"/></svg>${esc(t("official"))}</span>` : "";
+    } else if (d.type === "collection") {
+      th = `<span class="th" data-thumb="${esc(it.id)}">${esc(initials(it))}</span>`;
+      t1 = hl(it.name, q); t2 = `${esc(lab("kind", it.kind))} · ${esc(lab("price", it.price))}`; end = `<svg class="ic" style="color:var(--ink-3)"><use href="#i-ext"/></svg>`;
+    } else {
+      th = `<span class="th"><img src="${esc(fixUrl(it.poster))}" alt="" loading="lazy"></span>`;
+      t1 = hl(pick(it.title), q); t2 = `${esc(lab("engine", it.engine))} · ${it.format.duration_s} s · ${esc(it.format.aspect)}`; end = `<span class="badge">${esc(it.license)}</span>`;
+    }
+    return `<div class="opt" role="option" id="${id}" data-i="${i}" aria-selected="false">${th}<span class="tx"><span class="t1">${t1}</span><span class="t2">${t2}</span></span><span class="end">${end}</span></div>`;
+  },
+  select(i, scroll = true) {
+    const el = this.el; if (!this.rows.length) return;
+    this.sel = (i + this.rows.length) % this.rows.length;
+    $$(".opt", el).forEach((o) => o.setAttribute("aria-selected", String(+o.dataset.i === this.sel)));
+    const cur = $(`#cmdk-o${this.sel}`, el); $("#cmdk-q").setAttribute("aria-activedescendant", cur?.id || "");
+    if (scroll) cur?.scrollIntoView({ block: "nearest" });
+    hydrateThumbs(el);
+    clearTimeout(this._pv); this._pv = setTimeout(() => this.preview(this.rows[this.sel]), 40);
+  },
+  async preview(d) {
+    const pv = $(".pv", this.el); if (!d || d.type === "action") { pv.innerHTML = ""; return; }
+    const it = d.it; let h = "";
+    if (d.type === "prompt") {
+      const p = it.preview;
+      h += p ? `<div class="media${reduced.matches ? "" : " auto"}" data-video="${esc(p.video)}" style="aspect-ratio:${p.width}/${p.height}"><img src="${esc(p.poster)}" alt="${esc(pick(it.title))}">${playBtn()}</div><p class="credit">${esc(t("video"))}: ${esc(p.credit)}</p>` : textOnlyHTML(it);
+      h += `<h3>${esc(pick(it.title))}</h3><p>${esc(pick(it.summary))}</p>`;
+      h += `<dl><dt>${esc(t("source"))}</dt><dd>${esc(L.srcShort[it.source])}</dd><dt>${esc(t("use"))}</dt><dd>${it.focus.map((f) => esc(lab("focus", f))).join(", ")}</dd><dt>${esc(t("license"))}</dt><dd class="mono">${esc(it.license)}</dd></dl>`;
+      h += `<div class="row"><button class="btn sm primary" type="button" data-copy-prompt="${esc(it.id)}">${copyLabel(t("copyPrompt"))}</button><a class="btn sm" href="${withLang("prompt.html?id=" + encodeURIComponent(it.id))}">${esc(t("open"))}</a></div>`;
+    } else if (d.type === "skill" || d.type === "collection") {
+      h += `<div class="media" data-thumb-media="${esc(it.id)}" style="aspect-ratio:16/9"></div><p class="credit">${esc(t("image"))} ${esc(hostPath(it.url))}</p>`;
+      h += `<h3>${esc(it.name)}</h3><p>${esc(pick(it.summary))}</p>`;
+      if (d.type === "skill") {
+        h += `<dl><dt>${esc(t("author"))}</dt><dd>${esc(it.author)}</dd><dt>${esc(t("stars"))}</dt><dd class="mono">${fmtNum(it.stars)}</dd><dt>${esc(t("installs"))}</dt><dd class="mono">${fmtNum(it.installs)}</dd><dt>${esc(t("license"))}</dt><dd class="mono">${esc(it.license)}</dd></dl>`;
+        h += it.install ? `<pre>${esc(it.install)}</pre><div class="row"><button class="btn sm primary" type="button" data-copy-install="${esc(it.install)}">${copyLabel(t("copyInstall"))}</button><a class="btn sm" href="${withLang("skills.html?id=" + encodeURIComponent(it.id))}">${esc(t("open"))}</a></div>` : `<p class="muted">${esc(t("noInstall"))}</p>`;
+      } else h += `<div class="row"><a class="btn sm" href="${esc(it.url)}" rel="noopener">${esc(t("open"))} ↗</a></div>`;
+    } else {
+      h += `<div class="media" style="aspect-ratio:16/9"><img src="${esc(fixUrl(it.poster))}" alt="${esc(pick(it.title))}"></div><h3>${esc(pick(it.title))}</h3><p>${esc(pick(it.summary))}</p><dl><dt>${esc(t("engine"))}</dt><dd>${esc(lab("engine", it.engine))}</dd><dt>${esc(t("verified"))}</dt><dd class="mono">${fmtDate(it.checked_at)}</dd></dl>`;
+    }
+    pv.innerHTML = h;
+    const tm = $("[data-thumb-media]", pv); if (tm) { const id = tm.dataset.thumbMedia; probeThumb(id).then((ok) => { tm.innerHTML = ok ? `<img src="${skillThumb(id)}" alt="">` : `<div style="position:absolute;inset:0;display:grid;place-items:center;font:600 28px var(--mono);color:var(--ink-3)">${esc(initials(it))}</div>`; if (!ok) pv.querySelector(".credit")?.remove(); }); }
+    bindMedia(pv); bindExcerpts(pv);
+    const m = $(".media.auto", pv); if (m) playMedia(m);
+  },
+  activate(d, mod) {
+    if (!d) return;
+    if (d.type === "action") { location.href = d.href; return; }
+    if (mod) { if (d.type === "prompt") copyPrompt(d.it.id); else if (d.type === "skill" && d.it.install) copyInstall(d.it.install); return; }
+    const it = d.it;
+    if (d.type === "prompt") location.href = withLang(`prompt.html?id=${encodeURIComponent(it.id)}`);
+    else if (d.type === "skill") location.href = withLang(`skills.html?id=${encodeURIComponent(it.id)}`);
+    else if (d.type === "collection") window.open(it.url, "_blank", "noopener");
+    else location.href = withLang(`recipe.html?id=${encodeURIComponent(it.id)}`);
+  },
+};
+function hydrateThumbs(root) {
+  $$("[data-thumb]:not([data-th])", root).forEach((el) => { el.dataset.th = "1"; probeThumb(el.dataset.thumb).then((ok) => { if (ok) el.innerHTML = `<img src="${skillThumb(el.dataset.thumb)}" alt="" loading="lazy">`; }); });
+}
+function bindPalette() {
+  const el = $("#cmdk"); if (!el) return;
+  const inp = $("#cmdk-q");
+  inp.addEventListener("input", () => { palette.q = inp.value; palette.sel = 0; palette.render(); });
+  inp.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); palette.select(palette.sel + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); palette.select(palette.sel - 1); }
+    else if (e.key === "Enter") { e.preventDefault(); palette.activate(palette.rows[palette.sel], e.metaKey || e.ctrlKey); }
+    else if (e.key === "Tab") { e.preventDefault(); const ks = palette.scopes().map((x) => x[0]); const i = ks.indexOf(palette.scope); palette.scope = ks[(i + (e.shiftKey ? ks.length - 1 : 1)) % ks.length]; palette.sel = 0; palette.render(); }
+    else if (e.key === "Escape") { e.preventDefault(); palette.close(); }
+  });
+  el.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]")) { palette.close(); return; }
+    const s = e.target.closest("[data-scope]"); if (s) { palette.scope = s.dataset.scope; palette.sel = 0; palette.render(); inp.focus(); return; }
+    const o = e.target.closest(".opt"); if (o) palette.activate(palette.rows[+o.dataset.i], e.metaKey || e.ctrlKey);
+  });
+  el.addEventListener("pointermove", (e) => { const o = e.target.closest(".opt"); if (o && +o.dataset.i !== palette.sel) palette.select(+o.dataset.i, false); });
+  // Focus trap: background is inert while open; Tab/Shift+Tab cycle inside the panel.
+  // In the input, Tab switches scope (documented in the footer) and Shift+Tab moves to the panel's buttons.
+  el.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || (e.target === inp && !e.shiftKey)) return;
+    const f = $$("input,button,a[href]", $(".panel", el)).filter((x) => x.offsetParent && !x.disabled);
+    if (!f.length) return; e.preventDefault();
+    let i = f.indexOf(document.activeElement);
+    if (e.target === inp) i = f.indexOf(inp);
+    const n = f[(i + (e.shiftKey ? f.length - 1 : 1) + f.length) % f.length]; n.focus();
+  });
+  document.addEventListener("focusin", (e) => { if (palette.isOpen && !el.contains(e.target)) inp.focus(); });
+  // Fetch the index on intent (hover/focus of a search trigger), never on page load.
+  const intent = (e) => { if (e.target.closest?.("[data-open-cmdk]")) searchIndex().catch(() => {}); };
+  document.addEventListener("pointerover", intent, { passive: true });
+  document.addEventListener("focusin", intent);
+}
+function setInert(on) {
+  [...document.body.children].forEach((c) => { if (c.id === "cmdk" || c.classList.contains("toasts") || c.tagName === "SCRIPT") return; if (on) { if (!c.inert) { c.inert = true; c.dataset.inerted = "1"; } } else if (c.dataset.inerted) { c.inert = false; delete c.dataset.inerted; } });
+}
+document.addEventListener("keydown", (e) => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); palette.isOpen ? palette.close() : palette.open(); }
+  else if (e.key === "/" && !typing && !palette.isOpen) { const local = $("[data-slash-focus]"); e.preventDefault(); if (local) { local.focus(); local.select?.(); } else palette.open(); }
+});
+
+/* ---------- boot ---------- */
+function boot(page) {
+  document.body.dataset.page = page;
+  $$(`[data-nav="${page}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
+  applyI18n(); bindPalette();
+  window.addEventListener("popstate", () => { const l = params().get("lang") === "en" ? "en" : "vi"; if (l !== lang) { lang = l; applyI18n(); listeners.forEach((f) => f(lang)); } });
+  // No idle warm-up: the ~1.2 MB prompt index loads on first palette open (or on hover/focus of the search button).
+}
+
+window.MC = { THUMBS, $, $$, esc, fold, fixUrl, t, lab, L, S, get lang() { return lang; }, onLang: (f) => listeners.push(f), fmtDate, fmtNum, fmtInt, pick, withLang, setParams, params, load, loadPrompt, prompts, recScore, recOrder, srcRank, srcAuthor, creatorOf, skillThumb, probeThumb, hostPath, initials, search, searchIndex, hl, copyText, toast, flashBtn, copyLabel, copyPrompt, copyInstall, promptCopyText, bindMedia, playMedia, stopMedia, mediaHTML, textOnlyHTML, bindExcerpts, promptCardHTML, palette, openSheet, hydrateThumbs, reduced, canHover, isMac, boot, SITE };
+})();
+
+</script>
+<script>
+(() => {
+const { $, $$, esc, t, lab, L, pick, withLang, fold } = MC;
+Object.assign(MC.S.vi, {
+  "crumb.home": "Trang chủ", "pl.title": "Thư viện prompt motion", "pl.lead": "Prompt có giấy phép mở (CC0, MIT, CC BY) gom từ các kho khác. Mỗi prompt ghi rõ nguồn, tác giả và giấy phép; bản dịch dùng cùng giấy phép với bản gốc.",
+  "pl.searchLabel": "Tìm prompt", "pl.ph": "Tìm theo tên, mô tả, thẻ…", "pl.more": "Bộ lọc khác", "pl.filters": "Bộ lọc", "pl.sort": "Sắp xếp", "pl.view": "Kiểu xem", "pl.list": "Danh sách", "pl.grid": "Lưới", "pl.preview": "Xem trước",
+  "pl.srcs": "Nguồn và giấy phép", "pl.method": "Cách chúng tôi chọn và kiểm tra nguồn →", "pl.clear": "Xoá tất cả",
+  cnt: (n, v, vi) => [`<b>${n}</b> prompt`, `<b>${v}</b> có video`, `<b>${vi}</b> có tiếng Việt đầy đủ`],
+  sortRec: "Đề xuất", sortAz: "A–Z", sortSrc: "Theo nguồn", all: "Tất cả",
+  res: (n) => `${n} kết quả`, showing: (a, b, n) => `${a}–${b} trên ${n}`, loadMore: (k) => `Tải thêm ${k}`,
+  fEngine: "Engine", fSource: "Nguồn", fLic: "Giấy phép", fLang: "Ngôn ngữ", fMedia: "Xem trước", fUse: "Dùng cho", fSort: "Sắp xếp",
+  viFull: "Có bản tiếng Việt đầy đủ", mVideo: "Có video", mNone: "Chưa có video", showN: (n) => `Xem ${n} kết quả`,
+  emptyT: (q) => (q ? `Không có prompt nào cho “${q}” với bộ lọc này.` : "Không có prompt nào khớp bộ lọc này."), emptyP: "Bỏ bớt bộ lọc bên dưới, hoặc thử một mục đích khác:",
+  errNotice: "Không tải được danh sách đầy đủ. Đang hiển thị các prompt đã có sẵn trong trang.",
+  srcsP: (n, d) => `${n} nguồn, chụp nhanh ngày ${d}.`, kMove: "chọn", kOpen: "mở", kCopy: "chép", pos: (i, n) => `${i} / ${n}`,
+  exVi: "Tiếng Việt", exOrig: (l) => `Bản gốc · ${l}`, noVideo: "Chưa có video xem trước. Prompt này chỉ có văn bản; chúng tôi không dựng ảnh giả.",
+});
+Object.assign(MC.S.en, {
+  "crumb.home": "Home", "pl.title": "Motion prompt library", "pl.lead": "Openly licensed prompts (CC0, MIT, CC BY) gathered from other collections. Each names its source, author and licence; translations carry the original's licence.",
+  "pl.searchLabel": "Search prompts", "pl.ph": "Search titles, summaries, tags…", "pl.more": "More filters", "pl.filters": "Filters", "pl.sort": "Sort", "pl.view": "View", "pl.list": "List", "pl.grid": "Grid", "pl.preview": "Preview",
+  "pl.srcs": "Sources and licences", "pl.method": "How we choose and check sources →", "pl.clear": "Clear all",
+  cnt: (n, v, vi) => [`<b>${n}</b> prompts`, `<b>${v}</b> with video`, `<b>${vi}</b> fully in Vietnamese`],
+  sortRec: "Recommended", sortAz: "A–Z", sortSrc: "By source", all: "All",
+  res: (n) => `${n} results`, showing: (a, b, n) => `${a}–${b} of ${n}`, loadMore: (k) => `Load ${k} more`,
+  fEngine: "Engine", fSource: "Source", fLic: "Licence", fLang: "Language", fMedia: "Preview", fUse: "Use", fSort: "Sort",
+  viFull: "Full Vietnamese translation", mVideo: "Has a video", mNone: "No video yet", showN: (n) => `Show ${n} results`,
+  emptyT: (q) => (q ? `No prompts for “${q}” with these filters.` : "No prompts match these filters."), emptyP: "Remove a filter below, or try another use:",
+  errNotice: "Couldn't load the full list. Showing the prompts already on the page.",
+  srcsP: (n, d) => `${n} sources, snapshot taken ${d}.`, kMove: "select", kOpen: "open", kCopy: "copy", pos: (i, n) => `${i} / ${n}`,
+  exVi: "Vietnamese", exOrig: (l) => `Original · ${l}`, noVideo: "No preview video yet. This prompt is text only; we don't make fake stills.",
+});
+const PAGE = 40;
+const FACETS = { use: (it) => it.focus, engine: (it) => it.engines, src: (it) => [it.source], lic: (it) => [it.license], vi: (it) => (it.has_vi ? ["1"] : []), media: (it) => [it.preview ? "video" : "none"] };
+const st = { q: "", use: [], engine: [], src: [], lic: [], vi: [], media: [], sort: "rec", view: "grid", sel: null, shown: PAGE };
+let D = null, items = [], filtered = [], docs = null;
+
+function readURL() {
+  const p = MC.params();
+  st.q = p.get("q") || ""; for (const k of Object.keys(FACETS)) st[k] = (p.get(k) || "").split(",").filter(Boolean);
+  st.sort = p.get("sort") || "rec"; st.view = p.get("view") === "list" ? "list" : "grid"; st.sel = p.get("sel");
+}
+function writeURL() { MC.setParams({ q: st.q || null, use: st.use, engine: st.engine, src: st.src, lic: st.lic, vi: st.vi, media: st.media, sort: st.sort === "rec" ? null : st.sort, view: st.view === "grid" ? null : "list", sel: st.view === "list" ? st.sel : null }); }
+const activeCount = () => ["engine", "src", "lic", "vi", "media"].reduce((n, k) => n + st[k].length, 0);
+function matchQ(it) { if (!st.q) return true; const toks = fold(st.q).split(/\s+/).filter(Boolean); const h = docs.get(it.id); return toks.every((tk) => h.includes(tk)); }
+function pass(it, skip) { for (const k of Object.keys(FACETS)) { if (k === skip || !st[k].length) continue; const v = FACETS[k](it); if (!st[k].some((x) => v.includes(x))) return false; } return true; }
+function counts(facet) { const c = {}; for (const it of items) { if (!matchQ(it) || !pass(it, facet)) continue; for (const v of FACETS[facet](it)) c[v] = (c[v] || 0) + 1; } return c; }
+function sortFn() { if (st.sort === "az") return (a, b) => pick(a.title).localeCompare(pick(b.title), MC.lang); if (st.sort === "src") return (a, b) => (MC.srcRank[a.source] - MC.srcRank[b.source]) || a._i - b._i; if (st.q) return (a, b) => (b._s - a._s) || MC.recScore(a, b); return MC.recScore; }
+
+function compute() {
+  const toks = fold(st.q).split(/\s+/).filter(Boolean);
+  filtered = items.filter((it) => matchQ(it) && pass(it));
+  if (st.q) filtered.forEach((it) => { const ti = fold(it.title.vi + " " + it.title.en); it._s = toks.reduce((s, tk) => s + (ti.includes(tk) ? 10 : 1), 0); });
+  // "Đề xuất" without a query: sources take turns (video tier first), see MC.recOrder.
+  if (st.sort === "rec" && !st.q) filtered = MC.recOrder(filtered); else filtered.sort(sortFn());
+  try { sessionStorage.setItem("mc-results", JSON.stringify({ ids: filtered.map((x) => x.id), url: location.pathname.split("/").pop() + location.search })); } catch {}
+}
+function render() {
+  compute(); writeURL();
+  const nV = items.filter((x) => x.preview).length, nVi = items.filter((x) => x.has_vi).length;
+  $("#counts").innerHTML = t("cnt", items.length, nV, nVi).map((s) => `<span>${s}</span>`).join("");
+  // use chips with live counts
+  const uc = counts("use"); const totalU = items.filter((it) => matchQ(it) && pass(it, "use")).length;
+  const uses = Object.keys(L.focus.vi).filter((f) => items.some((x) => x.focus.includes(f)));
+  uses.sort((a, b) => (items.filter((x) => x.focus.includes(b)).length - items.filter((x) => x.focus.includes(a)).length));
+  $("#uses").innerHTML = `<button class="chip" type="button" data-use="" aria-pressed="${!st.use.length}">${esc(t("all"))}<span class="n">${totalU}</span></button>` + uses.map((f) => `<button class="chip" type="button" data-use="${f}" aria-pressed="${st.use.includes(f)}"${!uc[f] && !st.use.includes(f) ? " data-zero" : ""}>${esc(lab("focus", f))}<span class="n">${uc[f] || 0}</span></button>`).join("");
+  // sort
+  $("#sort").innerHTML = [["rec", t("sortRec")], ["az", t("sortAz")], ["src", t("sortSrc")]].map(([v, l]) => `<option value="${v}"${st.sort === v ? " selected" : ""}>${esc(l)}</option>`).join("");
+  $$("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === st.view)));
+  $("#browse").classList.toggle("grid", st.view === "grid");
+  // active chips
+  const ac = [];
+  if (st.q) ac.push(["q", st.q, `“${st.q}”`]);
+  st.use.forEach((v) => ac.push(["use", v, lab("focus", v)]));
+  st.engine.forEach((v) => ac.push(["engine", v, lab("engine", v)]));
+  st.src.forEach((v) => ac.push(["src", v, L.srcShort[v]]));
+  st.lic.forEach((v) => ac.push(["lic", v, L.lic[v] || v]));
+  st.vi.forEach((v) => ac.push(["vi", v, t("viFull")]));
+  st.media.forEach((v) => ac.push(["media", v, v === "video" ? t("mVideo") : t("mNone")]));
+  const n = filtered.length, shown = Math.min(st.shown, n);
+  $("#act").innerHTML = `<span class="count"><b>${n}</b> ${MC.lang === "vi" ? "kết quả" : "results"}</span>` + ac.map(([k, v, l]) => `<button class="chip" type="button" data-rm="${k}" data-v="${esc(v)}" aria-label="${MC.lang === "vi" ? "Bỏ bộ lọc" : "Remove filter"} ${esc(l)}">${esc(l)}<svg class="ic x"><use href="#i-x"/></svg></button>`).join("") + (ac.length ? `<button class="clear" type="button" data-clear>${esc(t("pl.clear"))}</button>` : "") + `<span class="grow"></span><span class="seg mobile-only vseg" role="group" aria-label="${esc(t("pl.view"))}"><button type="button" data-view="grid" aria-pressed="${st.view === "grid"}" aria-label="${esc(t("pl.grid"))}"><svg class="ic"><use href="#i-grid"/></svg></button><button type="button" data-view="list" aria-pressed="${st.view === "list"}" aria-label="${esc(t("pl.list"))}"><svg class="ic"><use href="#i-list"/></svg></button></span><label class="mobile-only"><span class="sr">${esc(t("pl.sort"))}</span><select class="select" data-sort-m>${[["rec", t("sortRec")], ["az", t("sortAz")], ["src", t("sortSrc")]].map(([v, l]) => `<option value="${v}"${st.sort === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>`;
+  const fc = activeCount(); $("#fbtn-n").textContent = fc; $("#fbtn-n").classList.toggle("on", fc > 0);
+  // results
+  if (!n) {
+    const sugg = ["ui-animation", "kinetic-type", "charts"].filter((f) => !st.use.includes(f));
+    $("#results").innerHTML = `<div class="empty-st"><h2>${esc(t("emptyT", st.q))}</h2><p>${esc(t("emptyP"))}</p><div class="chips">${ac.map(([k, v, l]) => `<button class="chip" type="button" data-rm="${k}" data-v="${esc(v)}">${esc(l)}<svg class="ic x"><use href="#i-x"/></svg></button>`).join("")}</div><div class="chips">${sugg.map((f) => `<button class="chip" type="button" data-only-use="${f}">${esc(lab("focus", f))}</button>`).join("")}</div></div>`;
+    $("#pager").innerHTML = ""; $("#pane").innerHTML = ""; return;
+  }
+  const page = filtered.slice(0, shown);
+  if (st.view === "grid") { $("#results").innerHTML = `<div class="mgrid" id="grid">${page.map((it) => MC.promptCardHTML(it, { credit: true })).join("")}</div>`; MC.bindExcerpts($("#results")); }
+  else $("#results").innerHTML = `<div class="list" id="list" role="listbox" tabindex="0" aria-label="${esc(t("pl.title"))}">${page.map(rowHTML).join("")}</div>`;
+  MC.bindMedia($("#results"));
+  $("#pager").innerHTML = `<span>${esc(t("showing", 1, shown, n))}</span>` + (shown < n ? `<button class="btn" type="button" data-more>${esc(t("loadMore", Math.min(PAGE, n - shown)))}</button>` : "");
+  if (st.view !== "list") return;
+  if (!st.sel || !filtered.some((x) => x.id === st.sel)) st.sel = filtered[0].id;
+  select(st.sel, false);
+}
+function rowHTML(it) {
+  const p = it.preview; const title = pick(it.title);
+  const th = p ? `<div class="th"><div class="media" data-video="${esc(p.video)}"><img src="${esc(p.poster)}" alt="" loading="lazy" decoding="async" width="${p.width}" height="${p.height}">${mobilePlay()}</div></div>` : `<div class="th txt" aria-hidden="true">${esc(t("textOnly"))}</div>`;
+  return `<div class="prow" role="option" id="r-${esc(it.id)}" data-id="${esc(it.id)}" aria-selected="false">${th}
+    <div class="tx"><a class="ttl" href="${withLang("prompt.html?id=" + encodeURIComponent(it.id))}" tabindex="-1">${MC.hl(title, st.q)}</a>
+      <div class="m"><span>${esc(L.srcShort[it.source])}</span><span class="dot"></span><span>${esc(lab("focus", it.focus[0]))}</span>${it.focus.length > 1 ? `<span>+${it.focus.length - 1}</span>` : ""}</div>
+      <div class="sum">${esc(pick(it.summary))}</div></div>
+    <div class="bd">${it.has_vi ? `<span class="badge vi" title="${esc(t("hasVi"))}">VI</span>` : ""}<span class="badge">${esc(L.lic[it.license] || it.license)}</span><span class="dur">${p ? String(p.duration_s).replace(".", MC.lang === "vi" ? "," : ".") + " s" : "—"}</span>
+      <button class="btn sm cp" type="button" data-copy-prompt="${esc(it.id)}" aria-label="${esc(t("copyPrompt"))}: ${esc(title)}" tabindex="-1">${MC.copyLabel(t("copy"))}</button></div></div>`;
+}
+const mobilePlay = () => `<button class="play" type="button" aria-label="${MC.lang === "vi" ? "Phát video xem trước" : "Play preview"}"><svg class="ic"><use href="#i-play"/></svg></button>`;
+const paneVisible = () => getComputedStyle($("#pane")).display !== "none" && st.view === "list";
+let paneTok = 0;
+function select(id, scroll = true) {
+  st.sel = id; writeURL();
+  $$(".prow").forEach((r) => r.setAttribute("aria-selected", String(r.dataset.id === id)));
+  const row = $(`#r-${CSS.escape(id)}`); const list = $("#list");
+  if (list && row) list.setAttribute("aria-activedescendant", row.id);
+  if (scroll && row) row.scrollIntoView({ block: "nearest" });
+  if (!paneVisible()) return;
+  const it = filtered.find((x) => x.id === id); if (!it) return;
+  const i = filtered.indexOf(it) + 1; const p = it.preview; const tok = ++paneTok;
+  $("#pane").innerHTML = `<div class="ph"><span>${esc(t("pl.preview"))}</span><span>${esc(t("pos", i, filtered.length))}</span></div><div class="pb">
+    ${p ? `<div class="media" data-video="${esc(p.video)}" style="aspect-ratio:${p.width}/${p.height}"><img src="${esc(p.poster)}" alt="${esc(pick(it.title))}" width="${p.width}" height="${p.height}">${MC.reduced.matches ? `<button class="play" type="button" style="display:inline-flex"><svg class="ic"><use href="#i-play"/></svg>${MC.lang === "vi" ? "Phát" : "Play"}</button>` : ""}</div><p class="credit">${esc(lab("made", p.made))} ${esc(t("video"))}: ${esc(p.credit)}.</p>` : `<div class="textonly" style="aspect-ratio:16/9"><span class="t-top"><span class="t-src">${esc(L.srcShort[it.source])}</span><span class="t-tag">${esc(t("textOnly"))}</span></span><span class="t-title" style="font-size:22px">${esc(pick(it.title))}</span><span class="credit">${esc(t("noVideo"))}</span></div>`}
+    <h2>${esc(pick(it.title))}</h2><p class="sum">${esc(pick(it.summary))}</p>
+    <dl><dt>${esc(t("use"))}</dt><dd>${it.focus.map((f) => esc(lab("focus", f))).join(", ")}</dd><dt>${esc(t("engine"))}</dt><dd>${it.engines.map((e) => esc(lab("engine", e))).join(", ")}</dd><dt>${esc(t("source"))}</dt><dd>${esc(L.srcShort[it.source])}</dd><dt>${esc(t("license"))}</dt><dd><span class="badge lic-permissive">${esc(L.lic[it.license] || it.license)}</span></dd><dt>${esc(t("lang"))}</dt><dd>${esc(lab("langName", it.lang))}${it.has_vi ? ` · <span class="badge vi">VI</span>` : ""}</dd></dl>
+    <div class="ex"><div class="exh"><span id="ex-l">…</span><span class="mono" id="ex-n"></span></div><pre id="ex">${"\n".repeat(3)}</pre></div>
+    <div class="acts"><button class="btn primary" type="button" data-copy-prompt="${esc(it.id)}">${MC.copyLabel(t("copyPrompt"))}</button><a class="btn" href="${withLang("prompt.html?id=" + encodeURIComponent(it.id))}">${esc(t("openDetail"))}<svg class="ic"><use href="#i-right"/></svg></a></div></div>
+    <div class="keys"><span><kbd>↑</kbd><kbd>↓</kbd> ${esc(t("kMove"))}</span><span><kbd>↵</kbd> ${esc(t("kOpen"))}</span><span><kbd>C</kbd> ${esc(t("kCopy"))}</span></div>`;
+  const m = $("#pane .media"); if (m) { MC.bindMedia($("#pane")); if (!MC.reduced.matches) MC.playMedia(m); }
+  MC.loadPrompt(id).then((d) => {
+    if (tok !== paneTok) return;
+    const vi = MC.lang === "vi" && d.prompt?.vi; const body = (vi ? d.prompt.vi : d.prompt?.orig) || d.code || "";
+    $("#ex-l").textContent = vi ? t("exVi") : t("exOrig", lab("langName", d.prompt?.lang || it.lang));
+    $("#ex-n").textContent = `${body.split("\n").length} ${MC.lang === "vi" ? "dòng" : "lines"}`;
+    $("#ex").textContent = body.split("\n").slice(0, 12).join("\n");
+  }).catch(() => {});
+}
+function move(d) { const vis = filtered.slice(0, st.shown); let i = vis.findIndex((x) => x.id === st.sel) + d; if (i >= vis.length && st.shown < filtered.length) { st.shown += PAGE; render(); } i = Math.max(0, Math.min(i, Math.min(st.shown, filtered.length) - 1)); select(filtered[i].id); }
+
+/* ---------- filter panel ---------- */
+function renderFP() {
+  const sec = (k, title, vals, label) => { const c = counts(k); return `<h3>${esc(title)}</h3><div class="opts">${vals.map((v) => `<button class="chip" type="button" data-f="${k}" data-v="${esc(v)}" aria-pressed="${st[k].includes(v)}"${!c[v] && !st[k].includes(v) ? " data-zero" : ""}>${esc(label(v))}<span class="n">${c[v] || 0}</span></button>`).join("")}</div>`; };
+  const engines = [...new Set(items.flatMap((x) => x.engines))].sort((a, b) => items.filter((x) => x.engines.includes(b)).length - items.filter((x) => x.engines.includes(a)).length);
+  $("#fp-body").innerHTML =
+    `<div class="m-only">${sec("use", t("fUse"), Object.keys(L.focus.vi).filter((f) => items.some((x) => x.focus.includes(f))), (v) => lab("focus", v))}</div>` +
+    sec("media", t("fMedia"), ["video", "none"], (v) => (v === "video" ? t("mVideo") : t("mNone"))) +
+    sec("vi", t("fLang"), ["1"], () => t("viFull")) +
+    sec("src", t("fSource"), D.sources.map((s) => s.id), (v) => L.srcShort[v]) +
+    sec("engine", t("fEngine"), engines, (v) => lab("engine", v)) +
+    sec("lic", t("fLic"), ["MIT", "CC0-1.0", "CC-BY-4.0"], (v) => L.lic[v] || v);
+  $("#fp-done").textContent = t("showN", filtered.length);
+}
+function openFP() {
+  const b = $("#fbtn").getBoundingClientRect(); const sh = $("#fsheet");
+  sh.style.setProperty("--fx", Math.min(b.left, innerWidth - 580) + "px"); sh.style.setProperty("--fy", b.bottom + 8 + "px");
+  renderFP(); MC.openSheet(sh, $("#fbtn"));
+}
+
+/* ---------- events ---------- */
+let qT;
+$("#q").addEventListener("input", (e) => { clearTimeout(qT); qT = setTimeout(() => { st.q = e.target.value.trim(); st.shown = PAGE; st.sel = null; render(); }, 90); });
+$("#q").addEventListener("keydown", (e) => { if (e.key === "ArrowDown") { e.preventDefault(); move(1); } else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); } else if (e.key === "Enter" && st.sel && paneVisible()) { e.preventDefault(); location.href = withLang("prompt.html?id=" + encodeURIComponent(st.sel)); } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && st.sel) MC.copyPrompt(st.sel); });
+$("#sort").addEventListener("change", (e) => { st.sort = e.target.value; render(); });
+document.addEventListener("change", (e) => { if (e.target.matches("[data-sort-m]")) { st.sort = e.target.value; render(); } });
+$("#fbtn").addEventListener("click", openFP);
+$("#fp-clear").addEventListener("click", () => { ["engine", "src", "lic", "vi", "media"].forEach((k) => (st[k] = [])); if (getComputedStyle($(".fp .m-only")).display !== "none") st.use = []; render(); renderFP(); });
+document.addEventListener("click", (e) => {
+  const u = e.target.closest("[data-use]"); if (u) { const v = u.dataset.use; st.use = !v ? [] : st.use.includes(v) ? st.use.filter((x) => x !== v) : [...st.use, v]; st.shown = PAGE; render(); return; }
+  const f = e.target.closest("[data-f]"); if (f) { const k = f.dataset.f, v = f.dataset.v; st[k] = st[k].includes(v) ? st[k].filter((x) => x !== v) : [...st[k], v]; st.shown = PAGE; render(); renderFP(); return; }
+  const rm = e.target.closest("[data-rm]"); if (rm) { const k = rm.dataset.rm, v = rm.dataset.v; if (k === "q") { st.q = ""; $("#q").value = ""; } else st[k] = st[k].filter((x) => x !== v); render(); return; }
+  if (e.target.closest("[data-clear]")) { Object.keys(FACETS).forEach((k) => (st[k] = [])); st.q = ""; $("#q").value = ""; render(); return; }
+  const ou = e.target.closest("[data-only-use]"); if (ou) { Object.keys(FACETS).forEach((k) => (st[k] = [])); st.q = ""; $("#q").value = ""; st.use = [ou.dataset.onlyUse]; render(); return; }
+  if (e.target.closest("[data-more]")) { st.shown += PAGE; render(); return; }
+  const vb = e.target.closest("[data-view]"); if (vb) { if (st.view === vb.dataset.view) return; st.view = vb.dataset.view; render(); return; }
+  const row = e.target.closest(".prow"); if (row && paneVisible() && !e.target.closest("a,button")) { select(row.dataset.id, false); }
+});
+document.addEventListener("keydown", (e) => {
+  if (MC.palette.isOpen || $(".sheet.open")) return;
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+  if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+  const inList = document.activeElement?.closest?.("#list");
+  if (st.view !== "list") return;
+  if (e.key === "ArrowDown" || e.key === "j") { if (inList || e.key === "j") { e.preventDefault(); move(1); } }
+  else if (e.key === "ArrowUp" || e.key === "k") { if (inList || e.key === "k") { e.preventDefault(); move(-1); } }
+  else if (e.key === "Enter" && inList && st.sel) location.href = withLang("prompt.html?id=" + encodeURIComponent(st.sel));
+  else if (e.key.toLowerCase() === "c" && st.sel && paneVisible()) { MC.copyPrompt(st.sel, $(`#pane [data-copy-prompt]`)); }
+});
+
+/* ---------- boot ---------- */
+async function init() {
+  readURL(); $("#q").value = st.q;
+  $("#browse").classList.toggle("grid", st.view === "grid");
+  $("#results").innerHTML = st.view === "grid" ? `<div class="mgrid">${Array.from({ length: 10 }, () => `<div class="pcard skel"><div class="th" style="aspect-ratio:16/10;border-radius:var(--r)"></div><div class="ttl">&nbsp;</div><div class="m">&nbsp;</div></div>`).join("")}</div>` : `<div class="list">${Array.from({ length: 8 }, () => `<div class="prow skel"><div class="th"></div><div class="tx"><div class="ttl">&nbsp;</div><div class="m">&nbsp;</div></div><div></div></div>`).join("")}</div>`;
+  try {
+    D = await MC.prompts(); items = D.items;
+    docs = new Map(items.map((it) => [it.id, fold([it.title.vi, it.title.en, it.summary.vi, it.summary.en, it.tags.join(" "), it.focus.map((f) => L.focus.vi[f] + " " + L.focus.en[f]).join(" "), it.engines.join(" "), L.srcShort[it.source]].join(" "))]));
+    render();
+    $("#srcs-p").textContent = t("srcsP", D.sources.length, MC.fmtDate(D.sources[0].snapshot.date));
+    renderSrcs();
+  } catch (e) { $("#notice").innerHTML = `<div class="notice" role="status"><svg class="ic"><use href="#i-warn"/></svg>${esc(t("errNotice"))}</div>`; }
+}
+function renderSrcs() { $("#srcs").innerHTML = D.sources.map((s) => `<li><a href="${withLang("prompt-library.html?src=" + s.id)}" data-src-link="${s.id}">${esc(s.name)}</a><span class="badge lic-permissive">${esc(L.lic[s.license] || s.license)}</span><span class="n">${s.count}</span></li>`).join(""); }
+document.addEventListener("click", (e) => { const a = e.target.closest("[data-src-link]"); if (a) { e.preventDefault(); Object.keys(FACETS).forEach((k) => (st[k] = [])); st.src = [a.dataset.srcLink]; render(); scrollTo({ top: 0 }); } });
+MC.onLang(() => { if (D) { render(); renderSrcs(); $("#srcs-p").textContent = t("srcsP", D.sources.length, MC.fmtDate(D.sources[0].snapshot.date)); } });
+MC.boot("prompts");
+init();
+})();
+</script>
+</body>
+</html>

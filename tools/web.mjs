@@ -1,0 +1,242 @@
+// Motion Cookbook web layer (design "D").
+// The page designs live as self-contained HTML templates in web/templates/ (the same files that
+// were reviewed as mockups). This module turns them into the real site:
+//   - styles and scripts are pulled out into one CSS and one JS file per template (assets/d/),
+//   - the shared runtime is patched to read the language from the page and to use real routes
+//     (/p/<id>/, /e/<id>/, /en/…) instead of mockup file names and ?lang=en,
+//   - static strings are translated at build time for /en/ pages, so no page depends on JS to
+//     be in the right language,
+//   - every page gets its own <head> (title, description, canonical, hreflang, Open Graph, JSON-LD).
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import vm from "node:vm";
+
+export const TEMPLATES = ["index", "prompt-library", "prompt", "skills", "collections", "recipes", "recipe", "compare", "agents", "about", "404"];
+
+// Template file → route. "{id}" is filled from ?id=.
+export const ROUTES = {
+  index: "/", "prompt-library": "/prompt-library/", prompt: "/p/{id}/", skills: "/skills/", collections: "/prompts/",
+  recipes: "/recipes/", recipe: "/e/{id}/", compare: "/compare/", agents: "/agents/", about: "/about/", 404: "/404.html",
+};
+export const routeOf = (name, lang, id) => {
+  const p = ROUTES[name].replace("{id}", id ?? "");
+  return name === "404" || lang === "vi" ? p : "/en" + p;
+};
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const json = (x) => JSON.stringify(x).replace(/</g, "\\u003c");
+
+/* ---------- small scanner: find the end of a balanced {…} starting at text[i] === "{" ---------- */
+function matchBrace(text, i) {
+  const stack = ["{"];
+  let j = i + 1;
+  while (j < text.length && stack.length) {
+    const c = text[j];
+    const top = stack[stack.length - 1];
+    if (top === '"' || top === "'") {
+      if (c === "\\") j++;
+      else if (c === top) stack.pop();
+    } else if (top === "`") {
+      if (c === "\\") j++;
+      else if (c === "`") stack.pop();
+      else if (c === "$" && text[j + 1] === "{") { stack.push("${"); j++; }
+    } else {
+      if (c === '"' || c === "'" || c === "`") stack.push(c);
+      else if (c === "/" && text[j + 1] === "/") { j = text.indexOf("\n", j); if (j < 0) j = text.length; continue; }
+      else if (c === "/" && text[j + 1] === "*") { j = text.indexOf("*/", j) + 1; }
+      else if (c === "{") stack.push("{");
+      else if (c === "}") stack.pop();
+    }
+    j++;
+  }
+  if (stack.length) throw new Error("unbalanced braces from " + i);
+  return j; // index just after the closing brace
+}
+const evalObj = (src) => vm.runInNewContext("(" + src + ")", {}, { timeout: 1000 });
+
+/** All UI strings of one template: the runtime's `const S = {vi, en}` plus every Object.assign(MC.S.xx, {…}). */
+function strings(js) {
+  const out = { vi: {}, en: {} };
+  const s0 = js.indexOf("const S = {");
+  if (s0 >= 0) {
+    const a = js.indexOf("{", s0);
+    const S = evalObj(js.slice(a, matchBrace(js, a)));
+    Object.assign(out.vi, S.vi); Object.assign(out.en, S.en);
+  }
+  const re = /Object\.assign\((?:MC\.)?S\.(vi|en),\s*\{/g;
+  let m;
+  while ((m = re.exec(js))) {
+    const a = m.index + m[0].length - 1;
+    try { Object.assign(out[m[1]], evalObj(js.slice(a, matchBrace(js, a)))); } catch { /* computed blocks are applied by the runtime */ }
+  }
+  return out;
+}
+
+/* ---------- runtime patches (each must apply exactly; a missed one fails the build) ---------- */
+const WITHLANG = `function withLang(href) {
+  if (!href || /^(https?:|mailto:|#|data:|blob:)/.test(href)) return href;
+  if (href.startsWith("../site/")) return SITE + href.slice(7);
+  const [path, hash = ""] = href.split("#");
+  const [p, q = ""] = path.split("?");
+  const sp = new URLSearchParams(q);
+  sp.delete("lang");
+  let route;
+  const m = /^(?:\\.\\/)?([a-z0-9-]+)\\.html$/.exec(p);
+  if (m && MC_ROUTES[m[1]]) {
+    const id = sp.get("id");
+    if (MC_ROUTES[m[1]].includes("{id}")) { sp.delete("id"); route = MC_ROUTES[m[1]].replace("{id}", encodeURIComponent(id || MC_DEFAULT_ID[m[1]] || "")); }
+    else route = MC_ROUTES[m[1]];
+    if (m[1] !== "404" && lang === "en") route = "/en" + route;
+    route = SITE + route;
+  } else if (p.startsWith(SITE + "/") || p === SITE) {
+    const rest = p.slice(SITE.length).replace(/^\\/en(\\/|$)/, "/") || "/";
+    const localised = rest === "/" || rest === "/prompt-library/" || /^\\/(p|e|skills|prompts|recipes|compare|elements|agents|about)\\//.test(rest);
+    route = SITE + (lang === "en" && localised ? "/en" + rest : rest);
+  } else route = p;
+  const qs = sp.toString();
+  return route + (qs ? "?" + qs : "") + (hash ? "#" + hash : "");
+}`;
+const SETLANG = `function setLang(l) {
+  if (l === lang) return;
+  const rest = location.pathname.slice(SITE.length).replace(/^\\/en(\\/|$)/, "/");
+  const sp = new URLSearchParams(location.search); sp.delete("lang");
+  const qs = sp.toString();
+  location.href = SITE + (l === "en" && rest !== "/404.html" ? "/en" + rest : rest) + (qs ? "?" + qs : "") + location.hash;
+}`;
+// Mockup anchors and script-built links still name template files (prompt.html?id=…); keep them on real routes.
+const LINKFIX = `
+;(() => {
+  const RX = /^(?:\\.\\/)?([a-z0-9-]+)\\.html(?:[?#]|$)|^\\.\\.\\/site\\//;
+  const fix = (a) => { const h = a.getAttribute("href"); if (h && RX.test(h)) { const m = /^(?:\\.\\/)?([a-z0-9-]+)\\.html/.exec(h); if (!m || MC_ROUTES[m[1]]) a.setAttribute("href", MC.withLang(h)); } };
+  const run = (root) => { if (root.nodeType !== 1) return; if (root.matches?.("a[href]")) fix(root); root.querySelectorAll?.("a[href]").forEach(fix); };
+  run(document.body);
+  new MutationObserver((ms) => ms.forEach((m) => { if (m.type === "attributes") fix(m.target); else m.addedNodes.forEach(run); }))
+    .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["href"] });
+})();
+`;
+
+function patchJs(js, name, ctx) {
+  const must = (from, to, label) => {
+    const before = js;
+    js = typeof from === "string" ? js.split(from).join(to) : js.replace(from, to);
+    if (js === before) throw new Error(`web.mjs: patch "${label}" did not apply to ${name}.html`);
+  };
+  must('const SITE = "../site";', "const SITE = window.MC_BASE || \"\";", "SITE");
+  must('let lang = params().get("lang") === "en" ? "en" : "vi";', 'let lang = document.documentElement.lang === "en" ? "en" : "vi";', "lang");
+  must(/function withLang\(href\) \{[\s\S]*?\n\}/, WITHLANG, "withLang");
+  must(/function setLang\(l\) \{[\s\S]*?\n\}/, SETLANG, "setLang");
+  must(/const THUMBS = new Set\(\[[^\]]*\]\);/, `const THUMBS = new Set(${json(ctx.thumbs)});`, "THUMBS");
+  must(/fmtDate\("\d{4}-\d{2}-\d{2}"\)/g, "fmtDate(window.MC_BUILD)", "build date");
+  if (name === "prompt") must('MC.params().get("id") ||', '(window.MC_ID || MC.params().get("id")) ||', "prompt id");
+  if (name === "recipe") must('const id = p.get("id") || DEFAULT_ID;', "const id = window.MC_ID || p.get(\"id\") || DEFAULT_ID;", "recipe id");
+  return js + LINKFIX;
+}
+
+/* ---------- template parsing ---------- */
+function parseTemplate(file) {
+  const html = readFileSync(file, "utf8");
+  const css = [], js = [];
+  let body = html.slice(html.indexOf("<body"), html.lastIndexOf("</body>") + 7);
+  body = body.replace(/^<body[^>]*>/, "").replace(/<\/body>$/, "");
+  for (const m of html.matchAll(/<style>([\s\S]*?)<\/style>/g)) css.push(m[1]);
+  for (const m of body.matchAll(/<script>([\s\S]*?)<\/script>/g)) js.push(m[1]);
+  body = body.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<script>[\s\S]*?<\/script>/g, "");
+  return { css: css.join("\n"), js: js.join("\n;\n"), body };
+}
+
+/* ---------- static-markup localisation and link rewriting ---------- */
+function localise(body, dict) {
+  const tr = (k) => { const v = dict[k]; return typeof v === "string" ? v : null; };
+  // leaf elements: <tag … data-i18n="k" …>text</tag>
+  body = body.replace(/<([a-z][a-z0-9]*)(\s[^>]*?\sdata-i18n="([^"]+)"[^>]*)>([^<]*)<\/\1>/g, (all, tag, attrs, k) => {
+    const v = tr(k); return v == null ? all : `<${tag}${attrs}>${esc(v)}</${tag}>`;
+  });
+  // attributes: data-i18n-attr="aria-label:k;placeholder:k2"
+  body = body.replace(/<([a-z][a-z0-9]*)(\s[^>]*?\sdata-i18n-attr="([^"]+)"[^>]*)>/g, (all, tag, attrs, spec) => {
+    let a = attrs;
+    for (const pair of spec.split(";")) {
+      const [attr, k] = pair.split(":"); const v = tr(k); if (v == null) continue;
+      const re = new RegExp(`\\s${attr}="[^"]*"`);
+      a = re.test(a) ? a.replace(re, ` ${attr}="${esc(v)}"`) : a + ` ${attr}="${esc(v)}"`;
+    }
+    return `<${tag}${a}>`;
+  });
+  return body;
+}
+function rewriteLinks(body, lang, href, defaults) {
+  return body.replace(/\s(href|src|poster)="([^"]*)"/g, (all, attr, v) => {
+    if (v.startsWith("../site/")) return ` ${attr}="${href(v.slice(7))}"`;
+    const m = /^([a-z0-9-]+)\.html(\?[^#"]*)?(#[^"]*)?$/.exec(v);
+    if (!m || !ROUTES[m[1]]) return all;
+    const sp = new URLSearchParams((m[2] || "").slice(1)); sp.delete("lang");
+    const id = sp.get("id") || defaults[m[1]]; sp.delete("id");
+    const qs = sp.toString();
+    return ` ${attr}="${href(routeOf(m[1], lang, id))}${qs ? "?" + qs.replace(/&/g, "&amp;") : ""}${m[3] || ""}"`;
+  });
+}
+
+/** Replace the children of the <div id="…"> (divs nested inside are counted). */
+function replaceInner(body, id, inner) {
+  const open = new RegExp(`<div[^>]*\\sid="${id}"[^>]*>`).exec(body);
+  if (!open) throw new Error(`web.mjs: no <div id="${id}">`);
+  const start = open.index + open[0].length;
+  const tag = /<div\b[^>]*>|<\/div>/g; tag.lastIndex = start;
+  let depth = 1, m;
+  while (depth && (m = tag.exec(body))) depth += m[0] === "</div>" ? -1 : 1;
+  if (depth) throw new Error(`web.mjs: unclosed <div id="${id}">`);
+  return body.slice(0, start) + inner + body.slice(m.index);
+}
+
+/* ---------- build ---------- */
+export function buildWeb(ctx) {
+  const { root, write, href, abs, config, LANGS, build, fontCss, fontPreload } = ctx;
+  const defaults = { prompt: ctx.defaultPromptId, recipe: ctx.defaultRecipeId };
+  const T = {};
+  for (const name of TEMPLATES) {
+    const { css, js, body } = parseTemplate(`${root}/web/templates/${name}.html`);
+    const dict = strings(js);
+    const outJs = patchJs(js, name, ctx);
+    const v = createHash("sha1").update(css + outJs).digest("hex").slice(0, 10);
+    write(`assets/d/${name}.css`, fontCss + "\n" + css);
+    write(`assets/d/${name}.js`, outJs);
+    T[name] = { body, dict, v };
+  }
+
+  const routesJs = json(ROUTES), defaultsJs = json(defaults);
+  return function page(name, lang, { id = null, title, description, image, jsonld, pre = null, extra = "", noindex = false }) {
+    const t = T[name];
+    const path = routeOf(name, lang, id);
+    const alt = Object.fromEntries(LANGS.map((l) => [l, routeOf(name, l, id)]));
+    let body = localise(t.body, { ...t.dict.vi, ...(lang === "en" ? t.dict.en : {}) });
+    body = rewriteLinks(body, lang, href, defaults);
+    if (pre) for (const [elId, inner] of Object.entries(pre)) body = replaceInner(body, elId, inner);
+    const theme = `(()=>{let t;try{t=localStorage.getItem("mc-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()`;
+    return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${abs(path)}">
+${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(alt[l])}">`).join("\n")}
+<link rel="alternate" hreflang="x-default" href="${abs(alt.vi)}">`}
+<meta property="og:site_name" content="${esc(config.name[lang])}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${abs(path)}">${image ? `<meta property="og:image" content="${esc(image)}"><meta name="twitter:card" content="summary_large_image">` : ""}
+<link rel="alternate" type="text/plain" title="llms.txt" href="${href("/llms.txt")}">
+<link rel="alternate" type="application/json" title="catalog" href="${href("/api/catalog.json")}">
+${fontPreload}
+<script>${theme}</script>
+<link rel="stylesheet" href="${href(`/assets/d/${name}.css`)}?v=${t.v}">
+${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ""}
+</head>
+<body>
+${body}
+${extra}
+<script>window.MC_BASE=${json(href("").replace(/\/$/, ""))};window.MC_ROUTES=${routesJs};window.MC_DEFAULT_ID=${defaultsJs};window.MC_ID=${json(id)};window.MC_BUILD=${json(build)};</script>
+<script src="${href(`/assets/d/${name}.js`)}?v=${t.v}" defer></script>
+</body>
+</html>
+`;
+  };
+}
