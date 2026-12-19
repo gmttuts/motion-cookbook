@@ -1,0 +1,12 @@
+{
+  "name": "map-vietnam-pins-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.49 preview",
+    "check": "npx --yes hyperframes@0.10.49 check",
+    "render": "npx --yes hyperframes@0.10.49 render",
+    "render:vi": "npx --yes hyperframes@0.10.49 render --variables '{\"lang\":\"vi\"}' -o renders/vi.mp4",
+    "render:en": "npx --yes hyperframes@0.10.49 render --variables '{\"lang\":\"en\"}' -o renders/en.mp4"
+  }
+}

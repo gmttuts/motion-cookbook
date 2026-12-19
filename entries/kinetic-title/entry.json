@@ -74,7 +74,7 @@
     "vi": "Chỉ có chữ và chuyển động CSS/GSAP, một cảnh, cần đổi ngôn ngữ bằng biến: HTML là cách ngắn nhất, và check của HyperFrames bắt được chữ bị cắt.",
     "en": "Type and CSS/GSAP motion only, one scene, language switched by a variable: HTML is the shortest path, and HyperFrames' check catches clipped text."
   },
-  "engine_version": "0.10.46",
+  "engine_version": "0.10.49",
   "libraries": [
     "gsap@3.15.0"
   ],

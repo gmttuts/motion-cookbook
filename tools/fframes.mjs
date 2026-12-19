@@ -192,13 +192,16 @@ Rust (https://rustup.rs), then the system libraries FFmpeg links against:
     # macOS
     brew install pkg-config ffmpeg x264 x265 opus nasm ninja
     # Debian / Ubuntu
-    sudo apt-get install -y yasm nasm ffmpeg libx264-dev libx265-dev libopus-dev libclang-dev clang ninja-build libvpx-dev libasound2-dev
+    sudo apt-get install -y yasm nasm ffmpeg libx264-dev libx265-dev libopus-dev libclang-dev clang ninja-build libvpx-dev libasound2-dev libfreetype-dev libfontconfig1-dev mesa-vulkan-drivers libvulkan1
     # Arch
     sudo pacman -S ninja yasm nasm ffmpeg x264 x265 opus clang
 
 On macOS and Linux (arm64, x86_64) the first build downloads prebuilt Skia and FFmpeg libraries
 and takes a few minutes; later builds take seconds. It renders with Skia on the GPU: Metal on
-macOS, Vulkan on Linux. Windows needs a prebuilt FFmpeg and no H.264 feature: see the fframes README.
+macOS, Vulkan on Linux (without a GPU, Mesa's lavapipe works).
+Tested on Ubuntu 24.04: there, build with FFMPEG_FORCE_BUILD=1, because the prebuilt FFmpeg
+expects another libx264 version ("undefined reference: x264_encoder_open_163"); the first build
+then takes about 15 minutes. Windows needs a prebuilt FFmpeg and no H.264 feature: see the fframes README.
 
 ## Render and preview
 

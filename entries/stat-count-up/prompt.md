@@ -23,7 +23,7 @@ Dùng skill HyperFrames. Làm một thẻ số liệu 5,5 giây, 1920×1080, 30 
 **Dựng:**
 - Định dạng số bằng `Intl.NumberFormat`: `vi-VN` cho "1.200.000" và dạng rút gọn `{ notation: "compact", compactDisplay: "long" }` cho "1,2 triệu"; `en-US` cho "1,200,000" và "1.2M". Không tự chèn dấu chấm hay phẩy.
 - Phép đếm phải tính được từ thời gian timeline: tween một object thường bằng GSAP và định dạng trong `onUpdate`. Không `setInterval`, không `requestAnimationFrame`.
-- `font-variant-numeric: tabular-nums` cho con số, để chiều rộng không giật khi đếm. Căn trái, để con số dài ra về bên phải.
+- Be Vietnam Pro không có chữ số đều rộng (`tnum`), nên `tabular-nums` không có tác dụng. Căn trái con số để nó dài ra về bên phải; nếu cần chữ số đều rộng, chọn font có `tnum`.
 - Chuẩn hoá mọi chuỗi về NFC, kể cả biến. Thay khoảng trắng trong "1,2 triệu" bằng khoảng trắng không ngắt dòng.
 - Mặt nạ `overflow: hidden` chừa 0,32 em phía trên (dấu chồng như Ư, Ờ trong nhãn viết hoa) và 0,18 em phía dưới (dấu nặng).
 
@@ -54,7 +54,7 @@ Use the HyperFrames skill. Make a 5.5-second stat card, 1920×1080, 30 fps: one 
 **Build:**
 - Format numbers with `Intl.NumberFormat`: `vi-VN` for "1.200.000" and `{ notation: "compact", compactDisplay: "long" }` for "1,2 triệu"; `en-US` for "1,200,000" and "1.2M". Never insert separators by hand.
 - The count must be a function of timeline time: tween a plain object with GSAP and format it in `onUpdate`. No `setInterval`, no `requestAnimationFrame`.
-- `font-variant-numeric: tabular-nums` on the number so its width does not jitter while counting. Left-align it so it grows to the right.
+- Be Vietnam Pro has no tabular figures (`tnum`), so `tabular-nums` does nothing. Left-align the number so it grows to the right; pick a font with `tnum` if you need fixed-width digits.
 - NFC-normalise every string, variables included. Join "1,2 triệu" with a no-break space.
 - Give `overflow: hidden` masks 0.32 em above (stacked marks such as Ư, Ờ in the uppercase Vietnamese label) and 0.18 em below (the dot below).
 

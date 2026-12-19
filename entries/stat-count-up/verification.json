@@ -1,21 +1,23 @@
 {
   "engine": "hyperframes",
-  "engine_version": "0.10.46",
+  "engine_version": "0.10.49",
   "checked_at": "2026-12-18",
   "status": "ok",
   "check": {
     "ok": true,
-    "warning_codes": [],
+    "warning_codes": [
+      "first_frame_empty"
+    ],
     "unreviewed_warnings": []
   },
   "render": {
     "vi": {
       "ok": true,
-      "seconds": 3.46
+      "seconds": 4.06
     },
     "en": {
       "ok": true,
-      "seconds": 3.31
+      "seconds": 3.86
     }
   },
   "baseline_min_ssim": 1,

@@ -1,0 +1,220 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "vertical-teaser",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Teaser sản phẩm khung dọc",
+    "en": "Vertical product teaser"
+  },
+  "summary": {
+    "vi": "Video dọc 9,5 giây cho TikTok, Reels và Shorts: câu mở đầu có sẵn từ khung đầu tiên, điện thoại vẽ bằng CSS ghi âm cuộc họp rồi tự tóm tắt thành việc cần làm, một câu lợi ích, rồi lời kêu gọi. Mọi chữ nằm trong vùng ba nền tảng cùng chừa trống.",
+    "en": "A 9.5-second vertical video for TikTok, Reels and Shorts: the hook line is on the very first frame, a CSS-drawn phone records a meeting and turns it into to-dos, one benefit line, then the call to action. Every word sits in the area all three platforms leave clear."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Khung dọc 1080×1920 nền tối. Ngay khung đầu là câu \"Họp xong rồi, ai ghi lại?\", cụm cuối màu nhấn và được gạch chân. Điện thoại trồi lên từ dưới: ứng dụng Nhịp đang ghi âm \"Họp nhóm thứ Hai\", sóng âm màu nhấn chạy, đồng hồ đếm. Bấm dừng, trạng thái chuyển sang \"Đang tóm tắt…\", rồi thẻ đổi thành danh sách ba việc cần làm. Câu mở đầu bay lên, câu \"Nhịp tóm tắt thành việc cần làm.\" trồi lên từng từ. Cuối cùng là \"Tải Nhịp\", \"Thử miễn phí.\" và nút địa chỉ web màu nhấn, giữ đến hết.",
+      "en": "A 1080×1920 vertical frame on a dark ground. The first frame already shows \"Meeting's over. Who took notes?\", its last phrase in the accent colour and underlined. A phone rises from below: the Nhịp app is recording \"Monday team sync\", the accent waveform running and the timer counting. Stop is tapped, the state reads \"Summarising…\", then the card becomes a list of three to-dos. The hook flies up and \"Nhịp turns it into to-dos.\" rises word by word. Last comes \"Get Nhịp\", \"Try it free.\" and an accent web-address pill, holding to the end."
+    },
+    "what_to_change": {
+      "vi": "Ngôn ngữ, màu nhấn và câu mở đầu là biến; để trống câu mở đầu thì dùng câu mặc định của ngôn ngữ đó, cụm đặt giữa hai dấu sao được tô màu nhấn và gạch chân. Câu lợi ích, lời kêu gọi, nhãn giao diện và ba việc cần làm nằm trong COPY. Mốc thời gian nằm trong T (điện thoại vào, bấm dừng, câu mở đầu rời đi, câu lợi ích, tóm tắt, lời kêu gọi). Thay giao diện của bạn vào #app, nhưng giữ chữ trên y = 1248: phần dưới điện thoại chỉ có vạch trang trí vì nền tảng che chỗ đó.",
+      "en": "Language, accent colour and hook are variables; an empty hook uses the language's default, and a phrase between stars takes the accent colour and the underline. The benefit line, call to action, UI labels and the three to-dos live in COPY. Timings live in T (phone in, stop, hook out, benefit, summary, call to action). Put your own UI in #app, but keep its text above y = 1248: the lower part of the phone holds only decorative bars because the platforms cover it."
+    },
+    "how_built": {
+      "vi": "Một composition HyperFrames với một timeline GSAP dừng sẵn. Bố cục căn trái ở x = 120: vùng chữ rộng 760 px từ y = 300 đến 660, điện thoại rộng 600 px nên chữ trong màn hình không vượt x = 780, phần chữ cuối cùng của giao diện dừng ở y = 1248; check của HyperFrames thử chữ với vùng an toàn của TikTok, Reels và Shorts cùng lúc. Điện thoại và giao diện là HTML/CSS, không có ảnh chụp. Sóng âm lấy độ cao từ hàm băm theo thời gian timeline. Câu lợi ích tách theo từ, mỗi từ một mặt nạ chừa 0,32 em phía trên và 0,22 em phía dưới, chữ chờ ở yPercent 160 để dấu chồng không ló ra sớm. Mọi chuỗi chuẩn hoá NFC, font Be Vietnam Pro đi kèm file.",
+      "en": "One HyperFrames composition with a single paused GSAP timeline. The layout is left-aligned at x = 120: a 760 px text zone from y = 300 to 660, and a 600 px phone so the screen's text never passes x = 780, with the UI's last text line ending above y = 1248; HyperFrames' check tests text against the TikTok, Reels and Shorts safe areas together. The phone and UI are HTML/CSS, no screenshots. Waveform heights come from a seeded hash of timeline time. The benefit line is split by word, each word in a mask with 0.32 em above and 0.22 em below, waiting at yPercent 160 so stacked marks never peek early. Every string is NFC-normalised and Be Vietnam Pro ships as files."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Quảng cáo ngắn cho ứng dụng di động trên TikTok, Reels, Shorts",
+      "Giới thiệu một tính năng mới bằng video dọc",
+      "Video dọc chạy không tiếng: câu mở đầu và giao diện tự kể chuyện"
+    ],
+    "en": [
+      "Short ads for a mobile app on TikTok, Reels and Shorts",
+      "Announcing one new feature in a vertical video",
+      "Vertical videos watched muted: the hook and the UI tell the story"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Video có giọng đọc cần phụ đề (dùng mục captions-karaoke-vertical)",
+      "Video ngang 16:9 (dùng mục app-ui-phone)",
+      "Quay màn hình thật (dùng bản quay đó)"
+    ],
+    "en": [
+      "Videos with a voice-over that need captions (use captions-karaoke-vertical)",
+      "16:9 landscape video (use app-ui-phone)",
+      "Real screen recordings (use the recording itself)"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Câu mở đầu nói đúng nỗi đau của người xem",
+      "Một lợi ích chính",
+      "Màn hình ứng dụng của bạn (dựng lại bằng HTML/CSS)",
+      "Địa chỉ web và màu thương hiệu"
+    ],
+    "en": [
+      "A hook that names the viewer's problem",
+      "One main benefit",
+      "Your app screen (rebuilt in HTML/CSS)",
+      "Your web address and brand colour"
+    ]
+  },
+  "tags": [
+    "vertical",
+    "social",
+    "teaser",
+    "hook",
+    "app-ui",
+    "phone-mockup",
+    "safe-zone",
+    "cta"
+  ],
+  "video_type": [
+    "app-ui",
+    "feature"
+  ],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Giao diện ứng dụng vốn là HTML/CSS nên dựng lại bằng HTML là đúng chất liệu, và check của HyperFrames thử từng chữ với vùng an toàn của TikTok, Reels và Shorts, việc khó soi bằng mắt trên khung dọc.",
+    "en": "App UI is HTML/CSS by nature, so rebuilding it in HTML uses the real material, and HyperFrames' check tests every word against the TikTok, Reels and Shorts safe areas, which is hard to judge by eye on a vertical frame."
+  },
+  "engine_version": "0.10.49",
+  "libraries": [
+    "gsap@3.15.0"
+  ],
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_s": 9.5,
+    "aspect": "9:16"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    },
+    {
+      "id": "hook",
+      "type": "string",
+      "default": "",
+      "label": {
+        "vi": "Câu mở đầu (để trống: câu mặc định theo ngôn ngữ; *cụm nhấn*)",
+        "en": "Hook line (empty: the language's default; *accent phrase*)"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "[Câu mở đầu] có sẵn ở khung đầu, cụm nhấn được gạch chân từ 0,3 giây",
+      "en": "[Hook] is on the first frame; the accent phrase is underlined from 0.3 s"
+    },
+    {
+      "at": 0.55,
+      "vi": "Điện thoại trồi lên: ứng dụng đang ghi âm, sóng âm chạy, đồng hồ đếm",
+      "en": "The phone rises: the app is recording, the waveform runs, the timer counts"
+    },
+    {
+      "at": 2.45,
+      "vi": "Bấm dừng, trạng thái \"Đang tóm tắt…\"",
+      "en": "Stop is tapped, the state reads \"Summarising…\""
+    },
+    {
+      "at": 2.8,
+      "vi": "Câu mở đầu bay lên từng từ; [câu lợi ích] trồi lên từ mặt nạ lúc 3,25 giây",
+      "en": "The hook flies up word by word; [benefit] rises out of its masks at 3.25 s"
+    },
+    {
+      "at": 3.6,
+      "vi": "Thẻ đổi thành danh sách ba việc cần làm",
+      "en": "The card becomes a list of three to-dos"
+    },
+    {
+      "at": 6.4,
+      "vi": "[Lời kêu gọi] và nút địa chỉ web, giữ đến hết",
+      "en": "[Call to action] and the web-address pill, holding to the end"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Câu mở đầu (biến hook)",
+      "Màu nhấn",
+      "Câu lợi ích, lời kêu gọi và nhãn giao diện (trong COPY)",
+      "Màn hình ứng dụng: thay nội dung #app",
+      "Mốc thời gian (trong T)"
+    ],
+    "en": [
+      "Hook line (the hook variable)",
+      "Accent colour",
+      "Benefit, call to action and UI labels (in COPY)",
+      "The app screen: replace #app",
+      "Timings (in T)"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 5.6,
+    "baseline_at": [
+      1.9,
+      5.6,
+      9.0
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 4,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  },
+  "known_issues": {
+    "vi": [
+      "Vùng an toàn là mức chung của TikTok, Reels và Shorts vào thời điểm làm mục này; quảng cáo trả phí và một số ứng dụng chừa nhiều hơn ở phía dưới, nên hãy kiểm lại với nền tảng bạn đăng."
+    ],
+    "en": [
+      "The safe area is the band TikTok, Reels and Shorts shared when this entry was made; paid ads and some apps reserve more at the bottom, so check again for the platform you post to."
+    ]
+  }
+}

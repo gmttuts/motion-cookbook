@@ -1,0 +1,290 @@
+<!doctype html>
+<html
+  lang="vi"
+  data-composition-variables='[
+    {"id":"lang","type":"enum","label":"Ngôn ngữ / Language","default":"vi","options":[{"value":"vi","label":"Tiếng Việt"},{"value":"en","label":"English"}]},
+    {"id":"accent","type":"color","label":"Màu nhấn / Accent","default":"#ff8a3d"},
+    {"id":"hook","type":"string","label":"Câu mở đầu (trống = theo ngôn ngữ; *cụm nhấn*) / Hook line (empty = per language; *accent phrase*)","default":"","placeholder":"Họp xong rồi, *ai ghi lại?*","maxLength":40}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Be Vietnam Pro, OFL-1.1 (assets/fonts/BeVietnamPro-OFL.txt). Latin + Vietnamese subsets of each weight. */
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+      /* Scope everything to this composition (not :root, html or #root), so it also works mounted as a block. */
+      [data-composition-id="main"] { --ground: #0d0f14; --ink: #f6f2ea; --muted: #a3a9b4; --accent: #ff8a3d;
+        --screen: #f6f4ef; --card: #ffffff; --ui-ink: #16181d; --ui-muted: #5d626c; --ui-faint: #dcdee3; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; }
+      [data-composition-id="main"] { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--ground); color: var(--ink); font-family: "Be Vietnam Pro", sans-serif; }
+
+      #glow { position: absolute; width: 1500px; height: 1500px; left: -330px; top: 560px; border-radius: 50%;
+        background: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent) 0%, transparent 60%); }
+
+      /* Every word and the app's text stay inside the band TikTok, Reels and Shorts all leave clear:
+         y 288-1248, x 120-888 above y 840 and x 120-780 below it (their right-hand rail).
+         The top zone (y 300-660) carries the hook, then the benefit, then the call to action. */
+      .zone { position: absolute; left: 120px; top: 300px; width: 760px; }
+      #hook { font-size: 92px; font-weight: 800; line-height: 1.14; letter-spacing: -0.03em; word-spacing: 0.06em; text-wrap: balance; padding-top: 0.08em; }
+      #hook .w { display: inline-block; white-space: pre; }
+      #hook .hl { position: relative; color: var(--accent); }
+      #hook .bar { position: absolute; left: 0.04em; right: 0.04em; bottom: -0.02em; height: 0.09em; border-radius: 0.05em; background: var(--accent); transform-origin: 0 50%; }
+
+      /* Benefit: every word in its own mask. 0.32em above for stacked marks, 0.22em below for the dot below,
+         0.08em at the sides because negative letter-spacing lets the last glyph overhang its box. */
+      #benefit { font-size: 84px; font-weight: 800; line-height: 1.16; letter-spacing: -0.025em; word-spacing: 0.06em; text-wrap: balance; }
+      #benefit .m { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.32em 0.08em 0.22em; margin: -0.32em -0.08em -0.22em; }
+      #benefit .i { display: inline-block; white-space: pre; }
+
+      #cta-eyebrow { font-size: 32px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.5; color: var(--accent); }
+      #cta-line { margin-top: 8px; font-size: 96px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.16; text-wrap: balance; }
+      #pill { margin-top: 30px; display: inline-flex; align-items: center; gap: 16px; height: 92px; padding: 0 40px 0 32px; border-radius: 46px; background: var(--accent); color: var(--ground); font-size: 40px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+      #pill svg { width: 40px; height: 40px; flex: none; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+      /* The phone: a generic rounded device, left-aligned at x = 120 so the screen's text clears the rail.
+         It runs past the bottom of the frame on purpose; nothing below y 1248 is text. */
+      #phone { position: absolute; left: 120px; top: 690px; width: 600px; height: 1300px; padding: 14px; border-radius: 76px;
+        background: linear-gradient(150deg, #2a2e37, #15171c 60%); box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.07); }
+      #screen { position: relative; width: 100%; height: 100%; border-radius: 62px; background: var(--screen); color: var(--ui-ink); overflow: hidden; }
+      #cam { position: absolute; top: 20px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #0b0c0f; }
+      #status { position: absolute; top: 14px; left: 40px; right: 40px; height: 30px; display: flex; justify-content: space-between; align-items: center; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+      #batt { width: 30px; height: 15px; border-radius: 4px; border: 2px solid var(--ui-ink); padding: 1px; }
+      #batt i { display: block; width: 70%; height: 100%; border-radius: 1px; background: var(--ui-ink); }
+
+      #app { position: absolute; top: 70px; left: 22px; right: 22px; }
+      #brand { font-size: 28px; font-weight: 600; color: var(--ui-muted); display: flex; align-items: center; gap: 10px; line-height: 1.5; padding-left: 6px; }
+      #brand i { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); display: block; }
+      #title { font-size: 38px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; margin-top: 4px; padding-left: 6px; }
+
+      /* One card, two states stacked in it: recording, then the summary. */
+      #card { position: relative; margin-top: 20px; height: 346px; border-radius: 30px; background: var(--card); box-shadow: 0 6px 22px rgba(22, 24, 29, 0.06); }
+      .layer { position: absolute; inset: 0; padding: 26px 28px; }
+      .row { display: flex; justify-content: space-between; align-items: center; font-size: 28px; font-weight: 600; line-height: 1.5; }
+      #state { display: grid; }
+      #state > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+      #state i { width: 13px; height: 13px; border-radius: 50%; display: block; background: var(--accent); }
+      #st-busy i { background: var(--ui-faint); }
+      #timer { font-variant-numeric: tabular-nums; color: var(--ui-muted); }
+      #wave { margin-top: 26px; height: 220px; display: flex; justify-content: space-between; align-items: center; color: var(--accent); }
+      #wave b { display: block; width: 9px; height: 100%; border-radius: 5px; background: currentColor; }
+
+      #sum-label { font-size: 28px; font-weight: 600; color: var(--ui-muted); line-height: 1.5; }
+      #items { margin-top: 10px; }
+      .item { display: flex; align-items: center; gap: 18px; padding: 14px 0; font-size: 29px; font-weight: 400; line-height: 1.4; white-space: nowrap; }
+      .item + .item { box-shadow: inset 0 2px 0 rgba(22, 24, 29, 0.06); }
+      .item .box { width: 32px; height: 32px; flex: none; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--accent); }
+
+      /* Below the safe band: a transcript card drawn as bars only (no text), so the platform's caption and
+         buttons can cover it without hiding anything that has to be read. */
+      #more { margin-top: 20px; height: 250px; border-radius: 30px; background: var(--card); box-shadow: 0 6px 22px rgba(22, 24, 29, 0.06); padding: 30px 28px; display: flex; flex-direction: column; gap: 24px; }
+      #more i { display: block; height: 18px; border-radius: 9px; background: var(--ui-faint); }
+      #more i:first-child { width: 38%; height: 20px; background: #c9ccd3; }
+      #btn { position: absolute; left: 50%; top: 1080px; width: 110px; height: 110px; margin-left: -55px; border-radius: 50%; border: 5px solid var(--ui-faint); display: grid; place-items: center; }
+      #btn > i { grid-area: 1 / 1; display: block; background: var(--accent); }
+      #btn-stop { width: 38px; height: 38px; border-radius: 9px; }
+      #btn-rec { width: 76px; height: 76px; border-radius: 50%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9.5" data-width="1080" data-height="1920">
+      <div id="glow"></div>
+
+      <div class="zone" id="hook">Họp xong rồi, ai ghi lại?</div>
+      <div class="zone" id="benefit">Nhịp tóm tắt thành việc cần làm.</div>
+      <div class="zone" id="cta">
+        <div id="cta-eyebrow">Tải Nhịp</div>
+        <div id="cta-line">Thử miễn phí.</div>
+        <div id="pill">
+          <!-- Generic phone: a rounded handset outline. Not a store badge. -->
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="3" width="18" height="34" rx="5" /><path d="M17 31h6" /></svg>
+          <span id="url">nhip.example</span>
+        </div>
+      </div>
+
+      <div id="phone" data-layout-allow-overflow>
+        <div id="screen">
+          <div id="cam"></div>
+          <div id="status"><span>08:30</span><span id="batt"><i></i></span></div>
+          <div id="app">
+            <div id="brand"><i></i><span>Nhịp</span></div>
+            <div id="title">Họp nhóm thứ Hai</div>
+            <div id="card">
+              <div class="layer" id="rec">
+                <div class="row">
+                  <span id="state">
+                    <span id="st-rec"><i></i><span class="t">Đang ghi âm</span></span>
+                    <span id="st-busy"><i></i><span class="t">Đang tóm tắt…</span></span>
+                  </span>
+                  <span id="timer">42:10</span>
+                </div>
+                <div id="wave"></div>
+              </div>
+              <div class="layer" id="sum">
+                <div id="sum-label">Việc cần làm · 3</div>
+                <div id="items"></div>
+              </div>
+            </div>
+            <div id="more" aria-hidden="true"><i></i><i style="width: 94%"></i><i style="width: 86%"></i><i style="width: 90%"></i><i style="width: 58%"></i></div>
+          </div>
+          <div id="btn"><i id="btn-rec"></i><i id="btn-stop"></i></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Copy per language. Accent and hook come from variables; an empty hook uses the language's own.
+      // Words between *stars* in the hook take the accent colour and the underline.
+      const COPY = {
+        vi: {
+          hook: "Họp xong rồi, *ai ghi lại?*",
+          benefit: "Nhịp tóm tắt thành việc cần làm.",
+          eyebrow: "Tải Nhịp", cta: "Thử miễn phí.",
+          title: "Họp nhóm thứ Hai", rec: "Đang ghi âm", busy: "Đang tóm tắt…", label: "Việc cần làm · 3",
+          items: ["Chốt giá bản Pro", "Linh gửi thiết kế mới", "Gọi khách ở Đà Nẵng"],
+        },
+        en: {
+          hook: "Meeting's over. *Who took notes?*",
+          benefit: "Nhịp turns it into to-dos.",
+          eyebrow: "Get Nhịp", cta: "Try it free.",
+          title: "Monday team sync", rec: "Recording", busy: "Summarising…", label: "To-dos · 3",
+          items: ["Lock Pro pricing", "Linh sends new designs", "Call the Da Nang client"],
+        },
+      };
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const lang = vars.lang === "en" ? "en" : "vi";
+      const nfc = (s) => String(s).normalize("NFC"); // decomposed marks split apart and miss the font subset
+      const copy = COPY[lang];
+      const hookText = nfc(vars.hook && String(vars.hook).trim() ? vars.hook : copy.hook);
+      // This composition's own root: "main" standalone, the entry id once installed as a block.
+      const ROOT = document.querySelector('[data-composition-id="main"]');
+      const $ = (sel) => ROOT.querySelector(sel); // the host page may use the same ids
+      const $$ = (sel) => [...ROOT.querySelectorAll(sel)];
+      ROOT.lang = lang;
+      // Mounted, HyperFrames wraps the content in an inner root that re-declares the defaults: set both.
+      const setVar = (name, value) => { for (const el of [ROOT, ...ROOT.querySelectorAll(":scope > [data-hf-inner-root]")]) el.style.setProperty(name, value); };
+      const ACCENT = vars.accent || "#ff8a3d";
+      setVar("--accent", ACCENT);
+
+      // Hook: split by word (never by character); *starred* words are one accent phrase with an underline.
+      const hook = $("#hook");
+      hook.textContent = "";
+      hookText.split(/(\*[^*]+\*)/).forEach((part) => {
+        if (!part) return;
+        const hl = /^\*.*\*$/.test(part);
+        const host = hl ? document.createElement("span") : hook;
+        if (hl) { host.className = "hl"; hook.appendChild(host); }
+        (hl ? part.slice(1, -1) : part).split(/(\s+)/).forEach((w) => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { host.appendChild(document.createTextNode(" ")); return; }
+          const s = document.createElement("span");
+          s.className = "w";
+          s.textContent = w;
+          host.appendChild(s);
+        });
+        if (hl) { const bar = document.createElement("span"); bar.className = "bar"; host.appendChild(bar); }
+      });
+
+      // Benefit: one mask per word.
+      const benefit = $("#benefit");
+      benefit.textContent = "";
+      nfc(copy.benefit).split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { benefit.appendChild(document.createTextNode(" ")); return; }
+        const m = document.createElement("span");
+        m.className = "m";
+        m.setAttribute("data-layout-allow-overflow", ""); // the hidden word waits below its own mask
+        const i = document.createElement("span");
+        i.className = "i";
+        i.textContent = w;
+        m.appendChild(i);
+        benefit.appendChild(m);
+      });
+
+      $("#cta-eyebrow").textContent = nfc(copy.eyebrow);
+      $("#cta-line").textContent = nfc(copy.cta);
+      $("#title").textContent = nfc(copy.title);
+      $("#st-rec .t").textContent = nfc(copy.rec);
+      $("#st-busy .t").textContent = nfc(copy.busy);
+      $("#sum-label").textContent = nfc(copy.label);
+      const items = $("#items");
+      copy.items.forEach((t) => {
+        const row = document.createElement("div");
+        row.className = "item";
+        row.innerHTML = '<span class="box"></span><span class="t"></span>';
+        row.querySelector(".t").textContent = nfc(t);
+        items.appendChild(row);
+      });
+
+      // Waveform: bars scroll left one step every 1/15 s; each step's level comes from a seeded hash, so every
+      // frame is a pure function of timeline time (no Math.random).
+      const N_BARS = 26, STEP_HZ = 15;
+      const wave = $("#wave");
+      const bars = Array.from({ length: N_BARS }, () => wave.appendChild(document.createElement("b")));
+      const hash = (k) => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+      const level = (k) => {
+        if (k % 23 >= 20) return 0.08 + 0.06 * hash(k + 5); // a breath between sentences
+        const env = 0.6 + 0.4 * Math.sin(k * 0.37 + 1.1);
+        return Math.min(1, 0.14 + 0.86 * env * (0.3 + 0.7 * hash(k)));
+      };
+      // The meeting has run 42 min 10 s when the clip starts; the timer keeps real time.
+      function drawRec(t) {
+        const step = Math.floor(t * STEP_HZ) + 400;
+        bars.forEach((b, i) => { b.style.transform = `scaleY(${level(step - (N_BARS - 1 - i)).toFixed(4)})`; });
+        const secs = 42 * 60 + 10 + Math.floor(t);
+        $("#timer").textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+      }
+
+      // Beats (seconds). The hook is on the first frame; the benefit and the call to action replace it.
+      const T = { phone: 0.55, stop: 2.45, hookOut: 2.8, benefit: 3.25, summary: 3.6, benefitOut: 5.95, cta: 6.4, end: 9.5 };
+      drawRec(0);
+      const recState = { t: 0 };
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      gsap.context(() => {
+        // 1. Hook: on screen at frame 0 (it is the thumbnail), settles, and the accent phrase gets underlined.
+        tl.fromTo(hook, { scale: 1.04, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.7, ease: "expo.out" }, 0)
+          .fromTo(hook.querySelectorAll(".bar"), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power4.out" }, 0.3)
+          .fromTo($("#glow"), { opacity: 0.5 }, { opacity: 1, duration: 1.2, ease: "sine.out" }, 0)
+          .fromTo($("#glow"), { y: 0 }, { y: -140, duration: T.end, ease: "sine.inOut" }, 0);
+
+        // 2. The product: the phone rises into the lower half while the meeting is still recording.
+        tl.fromTo($("#phone"), { y: 1300 }, { y: 0, duration: 1.1, ease: "expo.out" }, T.phone)
+          .fromTo(recState, { t: 0 }, { t: T.stop, duration: T.stop, ease: "none", onUpdate: () => drawRec(recState.t) }, 0);
+
+        // Hook leaves word by word, upwards.
+        tl.to(hook.querySelectorAll(".w, .bar"), { y: -40, opacity: 0, duration: 0.25, ease: "power2.in", stagger: 0.025 }, T.hookOut); // gone before the benefit
+
+        // Stop: tap, the state reads "summarising", the card turns into the summary.
+        tl.fromTo($("#btn"), { scale: 1 }, { scale: 0.9, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1 }, T.stop - 0.1)
+          .fromTo($("#btn-stop"), { scale: 1, opacity: 1 }, { scale: 0.4, opacity: 0, duration: 0.25, ease: "power3.out" }, T.stop)
+          .fromTo($("#btn-rec"), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "power3.out" }, T.stop + 0.05)
+          .fromTo($("#st-rec"), { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "none" }, T.stop)
+          .fromTo($("#st-busy"), { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, T.stop + 0.05)
+          .fromTo($("#wave"), { color: ACCENT }, { color: "#c3c7ce", duration: 0.3, ease: "power2.out" }, T.stop)
+          .fromTo($("#rec"), { y: 0, opacity: 1 }, { y: -24, opacity: 0, duration: 0.3, ease: "power2.in" }, T.summary - 0.05)
+          .fromTo($("#sum-label"), { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, T.summary + 0.3)
+          .fromTo($$(".item"), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out", stagger: 0.18 }, T.summary + 0.45);
+
+        // 3. Benefit: word by word out of masks, starting 1.6 line-heights down so no stacked mark peeks.
+        tl.fromTo(benefit.querySelectorAll(".i"), { yPercent: 160 }, { yPercent: 0, duration: 0.85, ease: "expo.out", stagger: 0.06 }, T.benefit)
+          .to(benefit.querySelectorAll(".i"), { yPercent: -160, duration: 0.25, ease: "power3.in", stagger: 0.02 }, T.benefitOut); // gone before the call to action
+
+        // 4. Call to action, then the frame holds to the end.
+        tl.fromTo($("#cta-eyebrow"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, T.cta)
+          .fromTo($("#cta-line"), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out" }, T.cta + 0.1)
+          .fromTo($("#pill"), { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out" }, T.cta + 0.3);
+        tl.set({}, {}, T.end);
+      }, ROOT);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

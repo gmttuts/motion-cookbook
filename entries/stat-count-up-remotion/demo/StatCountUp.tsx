@@ -91,7 +91,7 @@ export const StatCountUp = ({ lang = "vi", value = 1200000, label = "", accent =
           <div
             style={{
               fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase", color: accent, lineHeight: 1.2, whiteSpace: "nowrap",
-              transform: `translateY(${tw(0.15, 0.8, 130, 0, expoOut)}%)`,
+              transform: `translateY(${tw(0.15, 0.8, 160, 0, expoOut)}%)`,
             }}
           >
             {nfc(label || copy.label)}
@@ -102,7 +102,7 @@ export const StatCountUp = ({ lang = "vi", value = 1200000, label = "", accent =
           <div
             style={{
               fontWeight: 800, lineHeight: 1, letterSpacing: "-0.03em", fontVariantNumeric: "tabular-nums", fontFeatureSettings: '"tnum" 1',
-              whiteSpace: "nowrap", transformOrigin: "0% 70%", transform: `translateY(${tw(0.3, 0.9, 105, 0, expoOut)}%) scale(${scale})`,
+              whiteSpace: "nowrap", transformOrigin: "0% 70%", transform: `translateY(${tw(0.3, 0.9, 150, 0, expoOut)}%) scale(${scale})`,
             }}
           >
             {shown}

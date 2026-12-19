@@ -41,7 +41,7 @@
     "vi": "Phụ đề là chữ HTML đổi màu theo mốc thời gian, cộng một file âm thanh: HyperFrames ghép tiếng và hình đúng từng khung, và check bắt được chữ ra ngoài vùng an toàn của TikTok, Reels, Shorts.",
     "en": "Captions are HTML text changing colour on a timeline, plus one audio file: HyperFrames muxes sound and picture frame-accurately, and check catches text outside the TikTok, Reels and Shorts safe areas."
   },
-  "engine_version": "0.10.46",
+  "engine_version": "0.10.49",
   "libraries": ["gsap@3.15.0"],
   "format": { "width": 1080, "height": 1920, "fps": 30, "duration_s": 11.5, "aspect": "9:16" },
   "languages": ["vi", "en"],

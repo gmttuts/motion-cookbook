@@ -1,0 +1,33 @@
+{
+  "engine": "hyperframes",
+  "engine_version": "0.10.49",
+  "checked_at": "2026-12-18",
+  "status": "ok",
+  "check": {
+    "ok": true,
+    "warning_codes": [
+      "composition_file_too_large",
+      "film_silent",
+      "nested_structure_needs_subcomposition",
+      "timeline_track_too_dense"
+    ],
+    "unreviewed_warnings": []
+  },
+  "render": {
+    "vi": {
+      "ok": true,
+      "seconds": 10.48
+    },
+    "en": {
+      "ok": true,
+      "seconds": 9.31
+    }
+  },
+  "baseline_min_ssim": 0.999753,
+  "clip_probe_strong_pixels": 0,
+  "mount_probe_strong_pixels": 0,
+  "check_tool": "hyperframes check",
+  "vietnamese": "auto-pass",
+  "human_review": true,
+  "problems": []
+}

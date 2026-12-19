@@ -1,0 +1,209 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "bar-chart-reveal-fframes",
+  "same_brief_as": "bar-chart-reveal",
+  "kind": "block",
+  "status": "tested",
+  "title": {
+    "vi": "Biểu đồ cột hiện dần (fframes)",
+    "en": "Bar chart reveal (fframes)"
+  },
+  "summary": {
+    "vi": "Cùng brief với mục bar-chart-reveal, dựng bằng fframes (Rust): lưới vẽ ra, các cột mọc lên kèm số đếm, rồi một cột nổi màu nhấn để nói đúng một ý. Số viết theo kiểu từng ngôn ngữ (9,5 và 9.5). Một crate Rust, render bằng Skia trên GPU.",
+    "en": "The bar-chart-reveal brief built in fframes (Rust): the grid draws in, bars grow with counting values, then one bar takes the accent to make a single point. Numbers follow each language's format (9,5 and 9.5). One Rust crate, rendered with Skia on the GPU."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Thẻ trắng bo góc trên nền xám ấm. Tiêu đề \"Giờ tiết kiệm mỗi tuần\", tổng 42,5 đếm lên ở góc phải. Đường lưới quét từ trái sang, bảy cột theo nhóm mọc lên lần lượt, mỗi cột mang con số chạy theo đỉnh cột. Sau đó cột cao nhất chuyển sang màu nhấn, các cột còn lại lùi về xám nhạt. Dòng cuối ghi rõ đây là số liệu minh hoạ.",
+      "en": "A white rounded card on a warm grey ground. The title \"Hours saved per week\", with a total of 42.5 counting up on the right. Gridlines sweep in from the left, seven team bars grow one after another, each carrying a value that rides its top. Then the tallest bar turns the accent colour and the rest step back to light grey. A last line says the numbers are illustrative."
+    },
+    "what_to_change": {
+      "vi": "Ngôn ngữ và màu nhấn là cờ dòng lệnh: --lang, --accent. Dữ liệu nằm trong mảng DATA ở src/lib.rs (tên nhóm theo từng ngôn ngữ và giá trị), cột cần làm nổi là HIGHLIGHT, thang trục là MAX và TICKS. Tiêu đề, câu phụ, nhãn tổng và dòng ghi chú nằm trong bảng VI và EN.",
+      "en": "Language and accent colour are command-line flags: --lang, --accent. Data lives in the DATA array in src/lib.rs (team names per language and values), the bar to highlight is HIGHLIGHT, the axis scale is MAX and TICKS. Title, subtitle, total label and footnote live in the VI and EN tables."
+    },
+    "how_built": {
+      "vi": "Phỏng theo component animated-bar-chart của HyperFrames (Apache-2.0), qua mục bar-chart-reveal. Một crate Rust trên fframes: mỗi khung hình là một cây SVG do render_frame trả về, Skia vẽ trên GPU (Metal trên macOS, Vulkan trên Linux) rồi FFmpeg mã hoá H.264. Bố cục flex và grid của bản HTML được đổi thành toạ độ cố định, đo từ cách Chrome dàn trang; nhãn nhóm dài được chia hai dòng cân nhau như text-wrap: balance. Cột mọc bằng scaleY từ đáy, số đếm lên cùng đường cong với cột; cách viết một chữ số thập phân (9,5 / 9.5) được viết lại trong Rust và có test so với Intl.NumberFormat. Chữ chuẩn hoá NFC, tách grapheme bằng unicode-segmentation, đo bằng rustybuzz trên chính file font. Be Vietnam Pro đi kèm dạng TTF đầy đủ trong media/.",
+      "en": "Adapted from HyperFrames' animated-bar-chart component (Apache-2.0) by way of the bar-chart-reveal entry. A Rust crate on fframes: every frame is an SVG tree returned by render_frame, drawn by Skia on the GPU (Metal on macOS, Vulkan on Linux) and encoded to H.264 by FFmpeg. The HTML version's flex and grid layout became fixed coordinates measured from Chrome's layout; long team names break onto two balanced lines like text-wrap: balance. Bars grow with scaleY from the baseline and values count up on the same curve; the one-decimal format (9,5 / 9.5) is written out in Rust, with tests against Intl.NumberFormat. Text is NFC-normalised, split into graphemes with unicode-segmentation and measured with rustybuzz on the font file itself. Be Vietnam Pro ships as full TTFs in media/."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "So sánh một chỉ số giữa vài nhóm hoặc sản phẩm",
+      "Render cùng một biểu đồ cho nhiều bộ số liệu hoặc nhiều thị trường, mỗi video vài giây",
+      "Nhóm đã viết Rust, hoặc muốn một engine MIT không cần trình duyệt"
+    ],
+    "en": [
+      "Comparing one metric across a few teams or products",
+      "Rendering the same chart for many data sets or markets, seconds per video",
+      "Teams that already write Rust, or want an MIT engine without a browser"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Hơn khoảng 8 cột (nhãn sẽ quá hẹp)",
+      "Chuỗi thời gian dài (dùng biểu đồ đường)",
+      "Giá trị âm",
+      "Đổi bố cục thường xuyên: toạ độ viết tay trong src/lib.rs, không có flex hay grid như HTML"
+    ],
+    "en": [
+      "More than about 8 bars (labels get too narrow)",
+      "Long time series (use a line chart)",
+      "Negative values",
+      "Frequent layout changes: coordinates are written out in src/lib.rs, with no flex or grid as in HTML"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Dữ liệu thật và nguồn của nó",
+      "Một câu tiêu đề nói điều biểu đồ muốn nói",
+      "Màu thương hiệu",
+      "Rust và vài thư viện hệ thống (pkg-config, x264, nasm…)"
+    ],
+    "en": [
+      "Your real data and its source",
+      "A title that says what the chart shows",
+      "Your brand colour",
+      "Rust and a few system libraries (pkg-config, x264, nasm…)"
+    ]
+  },
+  "tags": [
+    "chart",
+    "bar-chart",
+    "data",
+    "count-up",
+    "locale-numbers",
+    "rust"
+  ],
+  "video_type": [
+    "chart"
+  ],
+  "engine": "fframes",
+  "engine_reason": {
+    "vi": "Khi cùng một biểu đồ phải xuất nhiều lần: fframes vẽ bằng Skia trên GPU, không có trình duyệt, nên một video 6 giây xong trong chưa tới một giây; bản xem trước chạy thời gian thực trong cửa sổ riêng. Giấy phép MIT. Đổi lại bạn viết Rust, lần build đầu mất vài phút, và bố cục là toạ độ cố định thay vì CSS; bản HyperFrames cùng brief dễ sửa bố cục hơn nếu bạn chỉ cần một video.",
+    "en": "When the same chart has to be rendered many times: fframes draws with Skia on the GPU, with no browser, so a 6-second video takes under a second, and the preview plays in real time in a native window. MIT licensed. The trade-offs are Rust, a first build of a few minutes, and a layout of fixed coordinates instead of CSS; the HyperFrames version of the same brief is easier to re-lay out if you need one video."
+  },
+  "engine_version": "1.5.0",
+  "libraries": [
+    "rustybuzz@0.20.1",
+    "unicode-segmentation@1.14.0",
+    "unicode-normalization@0.1.26"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 6,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "Thẻ trắng đã có trên hình và trồi nhẹ vào chỗ",
+      "en": "The white card is on screen and settles into place"
+    },
+    {
+      "at": 0.2,
+      "vi": "Dòng nhỏ, [tiêu đề] và câu phụ hiện lần lượt",
+      "en": "The small line, [title] and subtitle arrive in turn"
+    },
+    {
+      "at": 0.55,
+      "vi": "Đường lưới quét từ trái sang, số trên trục hiện ra",
+      "en": "Gridlines sweep in from the left, axis numbers appear"
+    },
+    {
+      "at": 1,
+      "vi": "[Các cột] mọc lên cách nhau 0,08 giây, số đếm theo đỉnh cột; [tổng] đếm lên",
+      "en": "[Bars] grow 0.08 s apart with values riding their tops; [total] counts up"
+    },
+    {
+      "at": 3,
+      "vi": "Cột cao nhất chuyển màu nhấn, các cột khác lùi về xám",
+      "en": "The tallest bar takes the accent, the rest step back to grey"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Dữ liệu (mảng DATA trong src/lib.rs)",
+      "Cột làm nổi (HIGHLIGHT)",
+      "Thang trục (MAX, TICKS)",
+      "Tiêu đề, câu phụ, ghi chú nguồn (bảng VI, EN)",
+      "Màu nhấn (cờ --accent)"
+    ],
+    "en": [
+      "Data (DATA array in src/lib.rs)",
+      "Highlighted bar (HIGHLIGHT)",
+      "Axis scale (MAX, TICKS)",
+      "Title, subtitle, source note (VI, EN tables)",
+      "Accent colour (--accent flag)"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 4.5,
+    "baseline_at": [
+      2.85,
+      4.5,
+      5.8
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 2,
+    "human_edits": false
+  },
+  "relationship": "adapted",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  },
+  "upstream": {
+    "repo": "heygen-com/hyperframes",
+    "path": "registry/components/animated-bar-chart/animated-bar-chart.html",
+    "commit": "c2c28794160d0334d085ead940a123a3c7a7db35",
+    "license": "Apache-2.0",
+    "url": "https://github.com/heygen-com/hyperframes/blob/c2c28794160d0334d085ead940a123a3c7a7db35/registry/components/animated-bar-chart/animated-bar-chart.html",
+    "author": "HeyGen"
+  },
+  "attribution": "Adapted from the animated-bar-chart component of HyperFrames by HeyGen, Apache-2.0, by way of the bar-chart-reveal entry. Changes listed in NOTICE.md."
+}

@@ -74,7 +74,7 @@
     "vi": "Lớp chữ đè lên video, chỉ cần CSS clip-path và GSAP; HyperFrames xuất được nền trong suốt (MOV/WebM) để ghép vào phần mềm dựng.",
     "en": "A type overlay on footage that needs only CSS clip-path and GSAP; HyperFrames can export transparent MOV/WebM for use in an editor."
   },
-  "engine_version": "0.10.46",
+  "engine_version": "0.10.49",
   "libraries": [
     "gsap@3.15.0"
   ],

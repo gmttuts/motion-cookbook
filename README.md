@@ -21,9 +21,9 @@ Motion-graphics templates for product videos. Every entry has a rendered Vietnam
 
 ## Chạy · Run
 
-Cần Node 22+ và ffmpeg. HyperFrames 0.10.46 được gọi qua `npx`; Remotion 4.0.550 được ghim trong `engines/remotion`.
+Cần Node 22+ và ffmpeg. HyperFrames 0.10.49 được gọi qua `npx`; Remotion 4.0.550 được ghim trong `engines/remotion`.
 
-Needs Node 22+ and ffmpeg. HyperFrames 0.10.46 runs through `npx`; Remotion 4.0.550 is pinned in `engines/remotion`.
+Needs Node 22+ and ffmpeg. HyperFrames 0.10.49 runs through `npx`; Remotion 4.0.550 is pinned in `engines/remotion`.
 
 Mục fframes (Rust, MIT) cần thêm Rust và `brew install pkg-config x264 x265 opus nasm ninja`; các crate build chung vào `engines/fframes/target`, lần đầu mất vài phút · fframes entries (Rust, MIT) also need Rust and `brew install pkg-config x264 x265 opus nasm ninja`; their crates build into one shared `engines/fframes/target`, and the first build takes a few minutes.
 
@@ -42,7 +42,7 @@ Một mục · one entry: `node tools/build.mjs kinetic-title`. Cập nhật bas
 
 `<site>`: https://gmtcity.com/motion-cookbook
 
-- **Một mục vào dự án HyperFrames · One entry into a HyperFrames project:** đặt · set `"registry": "<site>/r"` trong · in `hyperframes.json`, rồi · then `npx --yes hyperframes@0.10.46 add <id> --no-clipboard`, rồi dán đoạn gắn block của mục · then paste the entry's mount snippet.
+- **Một mục vào dự án HyperFrames · One entry into a HyperFrames project:** đặt · set `"registry": "<site>/r"` trong · in `hyperframes.json`, rồi · then `npx --yes hyperframes@0.10.49 add <id> --no-clipboard`, rồi dán đoạn gắn block của mục · then paste the entry's mount snippet.
 - **Mục Remotion vào dự án Remotion · A Remotion entry into a Remotion project** (Remotion ≥ 4.0.542): `npx remotion elements use <site>/en/e/<id>/ --composition <YourComposition>`. Remotion có giấy phép riêng: công ty từ 4 người cần Company License · Remotion has its own licence: companies of 4 or more need a Company License (https://www.remotion.dev/docs/license).
 - **So sánh engine · Engine comparison:** `<site>/compare/` — cùng brief trên HyperFrames, Remotion và fframes · the same brief on HyperFrames, Remotion and fframes.
 - **Chưa có dự án, hoặc ghép nhiều cảnh · No project yet, or several scenes:** `<site>/dl/starter.zip`.

@@ -41,7 +41,7 @@
     "vi": "Một tấm thẻ chữ, SVG và chuyển động GSAP, đổi ngôn ngữ và tên bằng biến: HTML là cách ngắn nhất, và check của HyperFrames bắt được chữ tràn hoặc quá nhỏ.",
     "en": "One card of type, SVG and GSAP motion, with language and name as variables: HTML is the shortest path, and HyperFrames' check catches overflowing or undersized text."
   },
-  "engine_version": "0.10.46",
+  "engine_version": "0.10.49",
   "libraries": ["gsap@3.15.0"],
   "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 6, "aspect": "16:9" },
   "languages": ["vi", "en"],

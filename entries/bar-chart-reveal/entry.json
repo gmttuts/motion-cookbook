@@ -41,7 +41,7 @@
     "vi": "Biểu đồ dựng bằng HTML/CSS nên chữ tiếng Việt và định dạng số theo ngôn ngữ đến thẳng từ trình duyệt; HyperFrames tua timeline theo khung nên số đếm và cột mọc giống hệt mỗi lần xuất.",
     "en": "A chart built in HTML/CSS gets Vietnamese type and locale number formatting straight from the browser; HyperFrames seeks the timeline frame by frame, so counts and bar growth match on every render."
   },
-  "engine_version": "0.10.46",
+  "engine_version": "0.10.49",
   "libraries": ["gsap@3.15.0"],
   "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 6, "aspect": "16:9" },
   "languages": ["vi", "en"],

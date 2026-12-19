@@ -1,0 +1,206 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "scene-transitions",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Bộ chuyển cảnh",
+    "en": "Scene transitions"
+  },
+  "summary": {
+    "vi": "Bốn kiểu chuyển cảnh nối năm cảnh của Nhịp: quét mặt nạ có viền màu nhấn, phóng xuyên qua nút ghi âm, đẩy trượt có vệt tốc độ và cửa chớp. Mỗi kiểu hiện tên và độ dài ở góc trái để bạn chọn rồi mang về dự án của mình.",
+    "en": "Four transitions join five Nhịp scenes: a mask wipe with an accent edge, a zoom through the record button, a slide push with speed streaks, and a shutter. Each one shows its name and length in the bottom-left corner, so you can pick one and lift it into your own project."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Năm cảnh đơn giản cùng thương hiệu Nhịp: logo trên nền tối, \"Bấm và nói.\" trên nền kem có nút ghi âm, \"Có chữ ngay.\" trên nền màu nhấn có dạng sóng, \"Chạm để sửa.\" trên nền xanh than có bản ghi chú, rồi thẻ kết có địa chỉ web. Giữa các cảnh: cảnh mới quét vào sau một đường xiên có viền màu nhấn; máy quay lao vào nút ghi âm và màu của nút phủ kín khung thành cảnh sau; hai cảnh đẩy nhau sang trái, chữ nghiêng nhẹ và vệt sáng loé ở đường nối lúc nhanh nhất; hai tấm màu nhấn đóng lại giữa khung rồi mở ra cảnh cuối. Nhãn tên ở góc dưới trái đổi theo từng kiểu, kèm độ dài tính bằng giây.",
+      "en": "Five simple Nhịp scenes: the logo on a dark ground, \"Tap and talk.\" on cream with a record button, \"Text in seconds.\" on the accent colour with a waveform, \"Tap to fix.\" on navy with a note, then an end card with the web address. Between them: the next scene wipes in behind a slanted front with an accent edge; the camera pushes into the record button and its colour floods the frame to become the next scene; two scenes push each other left, the type leaning and streaks flaring at the seam at full speed; two accent panels close on the middle line and open on the last scene. A name tag in the bottom-left corner changes with each transition and shows its length in seconds."
+    },
+    "what_to_change": {
+      "vi": "Ngôn ngữ, màu nhấn và pace (hệ số độ dài chuyển cảnh, 0,5–1,5) là biến. Mỗi kiểu chuyển cảnh là một hàm riêng nhận cảnh đi (from), cảnh đến (to), mốc bắt đầu và lớp phụ của nó. Muốn mang một kiểu sang dự án khác: chép hàm đó, lớp phụ và CSS của lớp phụ, rồi gọi hàm với hai cảnh của bạn; mỗi cảnh là một .scene toàn khung chứa một .inner. Quét mặt nạ: maskWipe() và #wipe-edge, độ nghiêng ở SLANT. Phóng xuyên: zoomThrough() và #iris; đặt tâm 1440px 540px vào vật bạn muốn lao vào và cho nền cảnh sau cùng màu với nó. Đẩy trượt: slidePush() và #streaks (mảng STREAKS: vị trí, độ dày, độ dài, phía). Cửa chớp: shutter() với #shut-top và #shut-bot. Mốc cắt nằm trong T, độ dài gốc trong LEN; chữ trên các cảnh nằm trong COPY.",
+      "en": "Language, accent colour and pace (a factor on every transition's length, 0.5–1.5) are variables. Each transition is its own function that takes the outgoing scene (from), the incoming scene (to), a start time and its own layer. To lift one into another project, copy that function, its layer and the layer's CSS, then call it with your two scenes; a scene is a full-frame .scene holding an .inner. Mask wipe: maskWipe() and #wipe-edge, with the lean in SLANT. Zoom-through: zoomThrough() and #iris; move the 1440px 540px centre onto the object you push into and give the next scene a ground of the same colour. Slide push: slidePush() and #streaks (the STREAKS array: position, thickness, length, side). Shutter: shutter() with #shut-top and #shut-bot. Cut points live in T, base lengths in LEN, and the scene copy in COPY."
+    },
+    "how_built": {
+      "vi": "Một composition HyperFrames với một timeline GSAP dừng sẵn. Chỉ dùng transform, opacity và clip-path, không dùng filter: vệt tốc độ và độ nghiêng skewX thay cho nhoè chuyển động, nên cách làm này dùng được cả khi cảnh là video quay thật mà không tốn thêm thời gian xuất. Quét mặt nạ là một polygon clip-path có mép xiên 10°, viền màu nhấn chạy theo mép bằng cùng một ease. Mỗi cảnh được bật tắt bằng tween fromTo không thời lượng, nên tua tới lui khung nào cũng đúng. Chữ được chuẩn hoá NFC, số giây định dạng bằng Intl.NumberFormat theo ngôn ngữ (0,8 s và 0.8 s), font Be Vietnam Pro đi kèm file.",
+      "en": "One HyperFrames composition with a single paused GSAP timeline. It uses transforms, opacity and clip-path only, no filters: speed streaks and a skewX lean stand in for motion blur, so the same moves work on real footage without slowing the render. The mask wipe is a clip-path polygon with a 10° front, and the accent edge follows that front on the same ease. Scenes switch on and off with zero-length fromTo tweens, so seeking to any frame, forwards or back, gives the right picture. Text is NFC-normalised, the seconds are formatted with Intl.NumberFormat per language (0,8 s and 0.8 s), and Be Vietnam Pro ships as files."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Nối các cảnh trong video giới thiệu sản phẩm",
+      "Chọn kiểu chuyển cảnh trước khi dựng video thật",
+      "Chuyển giữa các chương của video hướng dẫn"
+    ],
+    "en": [
+      "Joining the scenes of a product video",
+      "Choosing a transition before you build the real video",
+      "Moving between chapters of a tutorial"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Hiệu ứng shader (méo, nhiễu, tan rã): dùng các khối shader trong registry của HyperFrames",
+      "Video dọc 9:16 (toạ độ đang tính cho khung 1920×1080)"
+    ],
+    "en": [
+      "Shader effects (warps, glitches, dissolves): use the shader blocks in the HyperFrames registry",
+      "9:16 vertical video (the coordinates assume a 1920×1080 frame)"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Các cảnh của bạn, mỗi cảnh một khối toàn khung",
+      "Màu thương hiệu",
+      "Mốc cắt giữa các cảnh"
+    ],
+    "en": [
+      "Your scenes, each one full-frame",
+      "Your brand colour",
+      "The cut points between scenes"
+    ]
+  },
+  "tags": [
+    "transition",
+    "mask-wipe",
+    "zoom-through",
+    "slide-push",
+    "shutter",
+    "clip-path"
+  ],
+  "video_type": [
+    "transition"
+  ],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Cảnh là các khối HTML chồng lên nhau, chuyển cảnh chỉ là transform, opacity và clip-path trên một timeline: HyperFrames tua đúng từng khung, và cùng các hàm đó gắn được vào dự án HyperFrames của bạn như một block.",
+    "en": "Scenes are stacked HTML layers and every transition is transforms, opacity and clip-path on one timeline: HyperFrames seeks it frame by frame, and the same functions mount into your HyperFrames project as a block."
+  },
+  "engine_version": "0.10.49",
+  "libraries": [
+    "gsap@3.15.0"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 10,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    },
+    {
+      "id": "pace",
+      "type": "number",
+      "default": 1,
+      "label": {
+        "vi": "Độ dài chuyển cảnh (hệ số 0,5–1,5)",
+        "en": "Transition length (factor 0.5–1.5)"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "Cảnh 1 (logo Nhịp) có sẵn ở khung đầu và lắng vào chỗ",
+      "en": "Scene 1 (the Nhịp logo) is on the first frame and settles into place"
+    },
+    {
+      "at": 1.5,
+      "vi": "Quét mặt nạ 0,8 giây: cảnh 2 quét vào sau mép xiên có viền màu nhấn",
+      "en": "Mask wipe, 0.8 s: scene 2 wipes in behind a slanted front with an accent edge"
+    },
+    {
+      "at": 3.6,
+      "vi": "Phóng xuyên 1 giây: lao vào nút ghi âm, màu nút phủ kín khung thành cảnh 3",
+      "en": "Zoom-through, 1 s: the camera pushes into the record button and its colour becomes scene 3"
+    },
+    {
+      "at": 5.7,
+      "vi": "Đẩy trượt 0,6 giây: cảnh 4 đẩy cảnh 3 sang trái, chữ nghiêng và vệt sáng ở đường nối",
+      "en": "Slide push, 0.6 s: scene 4 pushes scene 3 off to the left, type leaning, streaks at the seam"
+    },
+    {
+      "at": 7.7,
+      "vi": "Cửa chớp 0,9 giây: hai tấm màu nhấn đóng lại rồi mở ra thẻ kết",
+      "en": "Shutter, 0.9 s: two accent panels close, then open on the end card"
+    },
+    {
+      "at": 8.6,
+      "vi": "Thẻ kết giữ đến hết video",
+      "en": "The end card holds to the end"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Màu nhấn",
+      "Độ dài chuyển cảnh (biến pace)",
+      "Nội dung từng cảnh: thay .inner",
+      "Mốc cắt (trong T)",
+      "Thứ tự hoặc số kiểu chuyển cảnh: gọi các hàm theo ý bạn"
+    ],
+    "en": [
+      "Accent colour",
+      "Transition length (the pace variable)",
+      "Each scene's content: replace its .inner",
+      "Cut points (in T)",
+      "Order or number of transitions: call the functions as you like"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 5.1,
+    "baseline_at": [
+      3.0,
+      5.1,
+      7.1,
+      9.4
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 3,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  }
+}

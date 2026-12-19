@@ -75,7 +75,7 @@
     "vi": "Giao diện ứng dụng vốn là HTML/CSS, nên dựng lại bằng HTML là đúng chất liệu; HyperFrames tua timeline theo từng khung nên sóng âm và chữ gõ ra giống hệt nhau mỗi lần xuất.",
     "en": "App UI is HTML/CSS by nature, so rebuilding it in HTML uses the real material; HyperFrames seeks the timeline frame by frame, so the waveform and typing come out identical on every render."
   },
-  "engine_version": "0.10.46",
+  "engine_version": "0.10.49",
   "libraries": [
     "gsap@3.15.0"
   ],

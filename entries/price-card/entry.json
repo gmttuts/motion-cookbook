@@ -41,7 +41,7 @@
     "vi": "Một thẻ giao diện dựng bằng HTML, CSS và SVG; định dạng tiền tệ theo ngôn ngữ có sẵn trong trình duyệt, và HyperFrames xuất cùng một file thành bản tiếng Việt và tiếng Anh.",
     "en": "A UI card built from HTML, CSS and SVG; locale currency formatting is built into the browser, and HyperFrames renders the same file as a Vietnamese and an English video."
   },
-  "engine_version": "0.10.46",
+  "engine_version": "0.10.49",
   "libraries": ["gsap@3.15.0"],
   "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 6, "aspect": "16:9" },
   "languages": ["vi", "en"],

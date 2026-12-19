@@ -23,7 +23,7 @@ const SSIM_MIN = 0.97; // same machine, same engine version: renders should be n
 const CONTACT_FRAMES = 8;
 
 // Telemetry and update checks stay off until the project owner decides otherwise.
-const ENV = { ...process.env, HYPERFRAMES_NO_TELEMETRY: "1", HYPERFRAMES_NO_UPDATE_CHECK: "1" };
+const ENV = { ...process.env, HYPERFRAMES_NO_TELEMETRY: "1", HYPERFRAMES_NO_UPDATE_CHECK: "1", HYPERFRAMES_NO_WARM_CHECK: "1" };
 
 function run(cmd, argv, opts = {}) {
   const t0 = performance.now();

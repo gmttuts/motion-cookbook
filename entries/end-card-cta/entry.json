@@ -77,7 +77,7 @@
     "vi": "Chữ, nút CSS và vài chuyển động GSAP trong một cảnh, đổi ngôn ngữ, địa chỉ và lời kêu gọi bằng biến: HTML là cách ngắn nhất, và HyperFrames dựng ra đúng từng khung.",
     "en": "Type, CSS pills and a few GSAP moves in one scene, with language, URL and headline switched by variable: HTML is the shortest path, and HyperFrames renders it frame-exact."
   },
-  "engine_version": "0.10.46",
+  "engine_version": "0.10.49",
   "libraries": [
     "gsap@3.15.0"
   ],

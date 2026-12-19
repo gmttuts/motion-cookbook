@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 // Writes one Markdown file with every reader-facing sentence of every entry, Vietnamese beside English,
-// so a person can review the copy in one place. Usage: node tools/review-doc.mjs <out.md>
+// so a person can review the copy in one place. Usage: node tools/review-doc.mjs <out.md> [--unreviewed]
+// --unreviewed leaves out entries already listed in reviews.json.
 import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = process.argv[2];
+const onlyNew = process.argv.includes("--unreviewed");
+const REVIEWS = existsSync(join(ROOT, "reviews.json")) ? JSON.parse(readFileSync(join(ROOT, "reviews.json"), "utf8")) : {};
 if (!out) throw new Error("usage: node tools/review-doc.mjs <out.md>");
 
 const LABELS = {
@@ -16,7 +19,7 @@ const LABELS = {
 };
 const cell = (s) => String(s).replace(/\|/g, "\\|").replace(/\n+/g, " ");
 
-const ids = readdirSync(join(ROOT, "entries")).filter((d) => existsSync(join(ROOT, "entries", d, "entry.json"))).sort();
+const ids = readdirSync(join(ROOT, "entries")).filter((d) => existsSync(join(ROOT, "entries", d, "entry.json")) && !(onlyNew && REVIEWS[d])).sort();
 const parts = [];
 for (const id of ids) {
   const e = JSON.parse(readFileSync(join(ROOT, "entries", id, "entry.json"), "utf8"));

@@ -41,7 +41,7 @@
     "vi": "Chỉ có chữ, hình tròn và đường kẻ CSS chuyển động bằng GSAP; đổi ngôn ngữ bằng biến, và Intl.Segmenter của trình duyệt tách chữ tiếng Việt đúng theo grapheme.",
     "en": "Only type, circles and CSS lines moved by GSAP; the language is a variable, and the browser's Intl.Segmenter splits Vietnamese correctly by grapheme."
   },
-  "engine_version": "0.10.46",
+  "engine_version": "0.10.49",
   "libraries": ["gsap@3.15.0"],
   "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 7, "aspect": "16:9" },
   "languages": ["vi", "en"],

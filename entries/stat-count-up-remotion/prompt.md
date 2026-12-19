@@ -23,7 +23,7 @@ Dùng Remotion (skill remotion-best-practices). Làm một component thẻ số 
 **Dựng:**
 - Định dạng số bằng `Intl.NumberFormat`: `vi-VN` cho "1.200.000" và dạng rút gọn `{ notation: "compact", compactDisplay: "long" }` cho "1,2 triệu"; `en-US` cho "1,200,000" và "1.2M". Không tự chèn dấu chấm hay phẩy.
 - Phép đếm tính từ `useCurrentFrame()`: giá trị = hàm easing của thời gian, làm tròn rồi định dạng ở mỗi khung hình. Không `setInterval`, không state, không CSS transition hay animation.
-- `fontVariantNumeric: "tabular-nums"` cho con số, để chiều rộng không giật khi đếm. Căn trái, để con số dài ra về bên phải.
+- Be Vietnam Pro không có chữ số đều rộng (`tnum`), nên `tabular-nums` không có tác dụng. Căn trái con số để nó dài ra về bên phải; nếu cần chữ số đều rộng, chọn font có `tnum`.
 - Chuẩn hoá mọi chuỗi về NFC, kể cả props. Thay khoảng trắng trong "1,2 triệu" bằng khoảng trắng không ngắt dòng.
 - Mặt nạ `overflow: hidden` chừa 0,32 em phía trên (dấu chồng như Ư, Ờ trong nhãn viết hoa) và 0,18 em phía dưới (dấu nặng).
 - Một file, một component được export; con số, nhãn, màu nhấn và ngôn ngữ là props có giá trị mặc định; câu chữ theo ngôn ngữ nằm trong một đối tượng COPY.
@@ -55,7 +55,7 @@ Use Remotion (the remotion-best-practices skill). Make a 5.5-second stat card co
 **Build:**
 - Format numbers with `Intl.NumberFormat`: `vi-VN` for "1.200.000" and `{ notation: "compact", compactDisplay: "long" }` for "1,2 triệu"; `en-US` for "1,200,000" and "1.2M". Never insert separators by hand.
 - The count comes from `useCurrentFrame()`: an eased function of time, rounded and formatted on every frame. No `setInterval`, no state, no CSS transitions or animations.
-- `fontVariantNumeric: "tabular-nums"` on the number so its width does not jitter while counting. Left-align it so it grows to the right.
+- Be Vietnam Pro has no tabular figures (`tnum`), so `tabular-nums` does nothing. Left-align the number so it grows to the right; pick a font with `tnum` if you need fixed-width digits.
 - NFC-normalise every string, props included. Join "1,2 triệu" with a no-break space.
 - Give `overflow: hidden` masks 0.32 em above (stacked marks such as Ư, Ờ in the uppercase Vietnamese label) and 0.18 em below (the dot below).
 - One file, one exported component; value, label, accent and language are props with defaults; per-language copy lives in a COPY object.

@@ -382,6 +382,17 @@
         },
         "footage": {
           "$ref": "#/$defs/spdxOrNone"
+        },
+        "data": {
+          "description": "Licence of embedded data such as map geometry. 'public-domain' for sources like Natural Earth.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/spdxOrNone"
+            },
+            {
+              "const": "public-domain"
+            }
+          ]
         }
       }
     },

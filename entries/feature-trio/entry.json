@@ -41,7 +41,7 @@
     "vi": "Thẻ, chữ và biểu tượng SVG đều là HTML; GSAP vẽ nét và đẩy chữ trên một timeline, đổi ngôn ngữ bằng biến, và check của HyperFrames bắt được chữ tràn thẻ.",
     "en": "Cards, type and SVG icons are plain HTML; GSAP draws the strokes and moves the type on one timeline, the language is a variable, and HyperFrames' check catches text that spills out of a card."
   },
-  "engine_version": "0.10.46",
+  "engine_version": "0.10.49",
   "libraries": ["gsap@3.15.0"],
   "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 7, "aspect": "16:9" },
   "languages": ["vi", "en"],

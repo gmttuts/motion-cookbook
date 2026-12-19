@@ -3,7 +3,10 @@
   "id": "stat-count-up",
   "kind": "template",
   "status": "tested",
-  "title": { "vi": "Con số đếm lên", "en": "Stat count-up" },
+  "title": {
+    "vi": "Con số đếm lên",
+    "en": "Stat count-up"
+  },
   "summary": {
     "vi": "Một con số lớn đếm từ 0 lên, chạm đích rồi khựng nhẹ, kèm nhãn và một câu bối cảnh. Dấu phân cách hàng nghìn đúng theo ngôn ngữ: 1.200.000 cho tiếng Việt, 1,200,000 cho tiếng Anh.",
     "en": "One big number counts up from zero, lands with a small settle, and comes with a label and a line of context. Thousands separators follow the language: 1.200.000 in Vietnamese, 1,200,000 in English."
@@ -18,56 +21,203 @@
       "en": "Value, label and accent are variables. Leave the label empty to use each language's default. The context line lives in COPY; {n} is replaced by the compact number (\"1,2 triệu\", \"1.2M\") from Intl.NumberFormat. Values above 9,999,999 need a smaller #num-mask font size."
     },
     "how_built": {
-      "vi": "Một timeline GSAP dừng sẵn tween một object thường từ 0 đến giá trị đích; onUpdate làm tròn và định dạng bằng Intl.NumberFormat theo ngôn ngữ, nên khung hình nào cũng tính được từ thời gian, không có timer. Chữ số dùng tabular-nums nên mọi chữ số rộng bằng nhau và con số không giật khi đếm. Mọi chuỗi được chuẩn hoá NFC; mặt nạ chừa 0,32 em phía trên cho dấu chồng của chữ hoa tiếng Việt.",
-      "en": "One paused GSAP timeline tweens a plain object from 0 to the target; onUpdate rounds it and formats it with Intl.NumberFormat for the language, so every frame is a function of time, with no timers. Digits use tabular-nums, so every digit has the same width and the number never jitters while counting. Every string is NFC-normalised, and the masks leave 0.32 em above the caps for stacked Vietnamese marks."
+      "vi": "Một timeline GSAP dừng sẵn tween một object thường từ 0 đến giá trị đích; onUpdate làm tròn và định dạng bằng Intl.NumberFormat theo ngôn ngữ, nên khung hình nào cũng tính được từ thời gian, không có timer. Be Vietnam Pro không có chữ số đều rộng (tính năng tnum), nên con số căn trái và dài dần sang phải khi đếm. Mọi chuỗi được chuẩn hoá NFC; mặt nạ chừa 0,32 em phía trên cho dấu chồng của chữ hoa tiếng Việt.",
+      "en": "One paused GSAP timeline tweens a plain object from 0 to the target; onUpdate rounds it and formats it with Intl.NumberFormat for the language, so every frame is a function of time, with no timers. Be Vietnam Pro has no tabular figures (no tnum feature), so the number is left-aligned and grows to the right while counting. Every string is NFC-normalised, and the masks leave 0.32 em above the caps for stacked Vietnamese marks."
     }
   },
   "good_fit": {
-    "vi": ["Cột mốc người dùng hoặc lượt tải trong video ra mắt", "Một con số then chốt trong video gọi vốn hoặc báo cáo năm", "Thẻ số liệu giữa hai cảnh demo sản phẩm"],
-    "en": ["A user or download milestone in a launch video", "The one key number in a pitch or year-in-review video", "A stat card between two product demo shots"]
+    "vi": [
+      "Cột mốc người dùng hoặc lượt tải trong video ra mắt",
+      "Một con số then chốt trong video gọi vốn hoặc báo cáo năm",
+      "Thẻ số liệu giữa hai cảnh demo sản phẩm"
+    ],
+    "en": [
+      "A user or download milestone in a launch video",
+      "The one key number in a pitch or year-in-review video",
+      "A stat card between two product demo shots"
+    ]
   },
   "not_for": {
-    "vi": ["Nhiều con số cùng lúc hoặc bảng số liệu (dùng mục biểu đồ)", "Số tiền có đơn vị tiền tệ (xem price-card)", "Con số trên 8 chữ số ở cỡ chữ mặc định"],
-    "en": ["Several numbers at once or a table (use a chart entry)", "Amounts with a currency (see price-card)", "Numbers longer than 8 digits at the default size"]
+    "vi": [
+      "Nhiều con số cùng lúc hoặc bảng số liệu (dùng mục biểu đồ)",
+      "Số tiền có đơn vị tiền tệ (xem price-card)",
+      "Con số trên 8 chữ số ở cỡ chữ mặc định"
+    ],
+    "en": [
+      "Several numbers at once or a table (use a chart entry)",
+      "Amounts with a currency (see price-card)",
+      "Numbers longer than 8 digits at the default size"
+    ]
   },
   "you_bring": {
-    "vi": ["Con số thật, có nguồn", "Một nhãn ngắn và một câu bối cảnh cho mỗi ngôn ngữ", "Màu thương hiệu"],
-    "en": ["A real number, with a source", "A short label and one line of context per language", "Your brand colour"]
+    "vi": [
+      "Con số thật, có nguồn",
+      "Một nhãn ngắn và một câu bối cảnh cho mỗi ngôn ngữ",
+      "Màu thương hiệu"
+    ],
+    "en": [
+      "A real number, with a source",
+      "A short label and one line of context per language",
+      "Your brand colour"
+    ]
   },
-  "tags": ["stat", "count-up", "number-format", "intl", "tabular-nums", "locale"],
-  "video_type": ["stat"],
+  "tags": [
+    "stat",
+    "count-up",
+    "number-format",
+    "intl",
+    "locale"
+  ],
+  "video_type": [
+    "stat"
+  ],
   "engine": "hyperframes",
   "engine_reason": {
     "vi": "Định dạng số theo ngôn ngữ có sẵn trong trình duyệt (Intl.NumberFormat), và HyperFrames tua timeline GSAP theo từng khung nên phép đếm ra giống hệt nhau ở mọi lần xuất.",
     "en": "Locale number formatting is built into the browser (Intl.NumberFormat), and HyperFrames seeks the GSAP timeline frame by frame, so the count comes out identical on every render."
   },
-  "engine_version": "0.10.46",
-  "libraries": ["gsap@3.15.0"],
-  "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 5.5, "aspect": "16:9" },
-  "languages": ["vi", "en"],
+  "engine_version": "0.10.49",
+  "libraries": [
+    "gsap@3.15.0"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 5.5,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
   "variables": [
-    { "id": "lang", "type": "enum", "default": "vi", "options": ["vi", "en"], "label": { "vi": "Ngôn ngữ", "en": "Language" } },
-    { "id": "value", "type": "number", "default": 1200000, "label": { "vi": "Con số", "en": "Value" } },
-    { "id": "label", "type": "string", "default": "", "label": { "vi": "Nhãn (để trống: nhãn theo ngôn ngữ)", "en": "Label (empty: the per-language label)" } },
-    { "id": "accent", "type": "color", "default": "#ff8a3d", "label": { "vi": "Màu nhấn", "en": "Accent colour" } }
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "value",
+      "type": "number",
+      "default": 1200000,
+      "label": {
+        "vi": "Con số",
+        "en": "Value"
+      }
+    },
+    {
+      "id": "label",
+      "type": "string",
+      "default": "",
+      "label": {
+        "vi": "Nhãn (để trống: nhãn theo ngôn ngữ)",
+        "en": "Label (empty: the per-language label)"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
   ],
   "beats": [
-    { "at": 0.15, "vi": "[Nhãn] viết hoa trồi lên từ mặt nạ", "en": "The uppercase [label] rises out of its mask" },
-    { "at": 0.3, "vi": "Số 0 trồi lên", "en": "The 0 rises into place" },
-    { "at": 0.45, "vi": "Đếm từ 0 đến [con số] trong 1,55 giây (power3.out), thanh mảnh chạy đầy cùng nhịp", "en": "Counts from 0 to [value] over 1.55 s (power3.out); the thin bar fills in step" },
-    { "at": 1.9, "vi": "[Câu bối cảnh] hiện theo từng từ, con số rút gọn được làm đậm", "en": "[Context line] arrives word by word, the compact number in bold" },
-    { "at": 2.0, "vi": "Con số chạm đích, phồng 3% rồi lắng xuống (elastic)", "en": "The number lands, swells 3% and settles (elastic)" },
-    { "at": 5.05, "vi": "Cả khối trượt lên và mờ đi", "en": "The block lifts and fades out" }
+    {
+      "at": 0.15,
+      "vi": "[Nhãn] viết hoa trồi lên từ mặt nạ",
+      "en": "The uppercase [label] rises out of its mask"
+    },
+    {
+      "at": 0.3,
+      "vi": "Số 0 trồi lên",
+      "en": "The 0 rises into place"
+    },
+    {
+      "at": 0.45,
+      "vi": "Đếm từ 0 đến [con số] trong 1,55 giây (power3.out), thanh mảnh chạy đầy cùng nhịp",
+      "en": "Counts from 0 to [value] over 1.55 s (power3.out); the thin bar fills in step"
+    },
+    {
+      "at": 1.9,
+      "vi": "[Câu bối cảnh] hiện theo từng từ, con số rút gọn được làm đậm",
+      "en": "[Context line] arrives word by word, the compact number in bold"
+    },
+    {
+      "at": 2.0,
+      "vi": "Con số chạm đích, phồng 3% rồi lắng xuống (elastic)",
+      "en": "The number lands, swells 3% and settles (elastic)"
+    },
+    {
+      "at": 5.05,
+      "vi": "Cả khối trượt lên và mờ đi",
+      "en": "The block lifts and fades out"
+    }
   ],
   "swaps": {
-    "vi": ["Con số", "Nhãn", "Màu nhấn", "Câu bối cảnh và dòng chú thích (trong COPY)", "Độ dài phép đếm: COUNT_FOR"],
-    "en": ["Value", "Label", "Accent colour", "Context line and footnote (in COPY)", "Count length: COUNT_FOR"]
+    "vi": [
+      "Con số",
+      "Nhãn",
+      "Màu nhấn",
+      "Câu bối cảnh và dòng chú thích (trong COPY)",
+      "Độ dài phép đếm: COUNT_FOR"
+    ],
+    "en": [
+      "Value",
+      "Label",
+      "Accent colour",
+      "Context line and footnote (in COPY)",
+      "Count length: COUNT_FOR"
+    ]
   },
-  "artifacts": { "exact": "demo/", "remix_prompt": "prompt.md" },
-  "demo": { "poster_at": 3.8, "baseline_at": [3.2, 4.5], "brand": "fictional" },
-  "prompt": { "kind": "original" },
-  "made_by": { "agent": "claude-code", "model": "claude-opus-5-5", "iterations": 4, "human_edits": false },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 3.8,
+    "baseline_at": [
+      3.2,
+      4.5
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 5,
+    "human_edits": false
+  },
   "relationship": "original",
   "license": "Apache-2.0",
-  "asset_licenses": { "code": "Apache-2.0", "fonts": "OFL-1.1", "images": "none", "audio": "none", "footage": "none" }
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  },
+  "accepted_warnings": [
+    {
+      "code": "first_frame_empty",
+      "why": {
+        "vi": "Frame đầu chỉ có nền: dòng nhỏ và con số còn nằm sâu dưới khung cắt, để dấu chồng của nhãn (Ẩ, Ữ) và đỉnh chữ số không lộ ra trước khi trồi lên.",
+        "en": "The first frame shows only the ground: the label and the number still sit deep below their masks, so stacked marks in the label (Ẩ, Ữ) and the top of the digits don't peek out before the reveal."
+      }
+    }
+  ]
 }

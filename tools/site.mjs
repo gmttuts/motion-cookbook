@@ -27,7 +27,7 @@ const OUT = join(ROOT, "site");
 const config = JSON.parse(readFileSync(join(ROOT, "site.config.json"), "utf8"));
 const SITE = (process.env.SITE_URL || config.siteUrl).replace(/\/$/, "");
 const BASE = new URL(SITE).pathname.replace(/\/$/, ""); // "" at a domain root, "/repo" on a project site
-const HF = "hyperframes@0.10.46";
+const HF = "hyperframes@0.10.49";
 const abs = (p) => SITE + p;
 const href = (p) => BASE + p;
 const LANGS = ["vi", "en"];
@@ -91,7 +91,7 @@ const T = {
     zipTitle: "Tải về dự án chạy được", zipNote: "Giải nén, xem trước và render:",
     files: "File", variables: "Biến", varId: "Biến", varType: "Kiểu", varDefault: "Mặc định", engineWhy: "Vì sao chọn engine này",
     provenance: "Nguồn gốc và giấy phép", relationship: { original: "Tự viết", adapted: "Phỏng theo", "vendored-unmodified": "Chép nguyên", linked: "Chỉ liên kết" },
-    code: "Mã", fonts: "Font", images: "Ảnh", audio: "Âm thanh", footage: "Video nguồn", upstream: "Nguồn gốc", madeBy: "Làm bởi",
+    code: "Mã", fonts: "Font", images: "Ảnh", audio: "Âm thanh", footage: "Video nguồn", data: "Dữ liệu", upstream: "Nguồn gốc", madeBy: "Làm bởi",
     verified: "Đã kiểm tra", checks: { check: "hyperframes check (vi + en)", baseline: "So baseline (SSIM thấp nhất)", clip: "Clip probe (dấu bị cắt)", mount: "Mount probe (khi gắn thành block)", render: "Thời gian render" },
     knownIssues: "Lưu ý", machine: "Cho agent", entryJson: "JSON của mục", installMd: "install.md", humanReview: "Chưa có người duyệt lời văn",
     prompt: { original: "prompt tự viết", "creator-as-posted": "prompt nguyên văn của tác giả", reconstructed: "prompt dựng lại" },
@@ -131,7 +131,7 @@ const T = {
     zipTitle: "Download a runnable project", zipNote: "Unzip, preview and render:",
     files: "Files", variables: "Variables", varId: "Variable", varType: "Type", varDefault: "Default", engineWhy: "Why this engine",
     provenance: "Provenance and licence", relationship: { original: "Original", adapted: "Adapted", "vendored-unmodified": "Vendored", linked: "Linked only" },
-    code: "Code", fonts: "Fonts", images: "Images", audio: "Audio", footage: "Footage", upstream: "Upstream", madeBy: "Made by",
+    code: "Code", fonts: "Fonts", images: "Images", audio: "Audio", footage: "Footage", data: "Data", upstream: "Upstream", madeBy: "Made by",
     verified: "Verified", checks: { check: "hyperframes check (vi + en)", baseline: "Baseline (lowest SSIM)", clip: "Clip probe (cut marks)", mount: "Mount probe (as a block)", render: "Render time" },
     knownIssues: "Notes", machine: "For agents", entryJson: "Entry JSON", installMd: "install.md", humanReview: "Copy not yet reviewed by a person",
     prompt: { original: "original prompt", "creator-as-posted": "creator's prompt, verbatim", reconstructed: "reconstructed prompt" },
@@ -205,7 +205,7 @@ const FFRAMES_LICENSE_URL = `${FFRAMES_URL}/blob/main/LICENSE.txt`;
 const FFRAMES_PREREQS = {
   rust: "https://rustup.rs",
   macos: "brew install pkg-config ffmpeg x264 x265 opus nasm ninja",
-  debian: "sudo apt-get install -y yasm nasm ffmpeg libx264-dev libx265-dev libopus-dev libclang-dev clang ninja-build libvpx-dev libasound2-dev",
+  debian: "sudo apt-get install -y yasm nasm ffmpeg libx264-dev libx265-dev libopus-dev libclang-dev clang ninja-build libvpx-dev libasound2-dev libfreetype-dev libfontconfig1-dev mesa-vulkan-drivers libvulkan1",
   arch: "sudo pacman -S ninja yasm nasm ffmpeg x264 x265 opus clang",
 };
 function remotionReadme(e, file) {
@@ -492,7 +492,7 @@ Rust (${p.rust}), then the system libraries FFmpeg links against:
 \`\`\`bash
 # macOS
 ${p.macos}
-# Debian / Ubuntu
+# Debian / Ubuntu (24.04: run cargo with FFMPEG_FORCE_BUILD=1)
 ${p.debian}
 # Arch
 ${p.arch}
@@ -794,7 +794,7 @@ function entryPage(lang, a) {
   const al = a.asset_licenses;
   const prov = [
     [t.provenance.split(" ")[0], `${t.relationship[a.relationship]} · <a href="${SPDX_URL(a.license)}">${a.license}</a>`],
-    [`${t.code} / ${t.fonts} / ${t.images} / ${t.audio}`, `${al.code} / ${al.fonts} / ${al.images} / ${al.audio}${al.footage ? ` / ${t.footage}: ${al.footage}` : ""}`],
+    [`${t.code} / ${t.fonts} / ${t.images} / ${t.audio}`, `${al.code} / ${al.fonts} / ${al.images} / ${al.audio}${al.footage ? ` / ${t.footage}: ${al.footage}` : ""}${al.data ? ` / ${t.data}: ${al.data}` : ""}`],
     ...(a.upstream ? [[t.upstream, `<a href="${esc(a.upstream.url)}">${esc(a.upstream.repo)}/${esc(a.upstream.path)}</a> @ <code>${a.upstream.commit.slice(0, 10)}</code> (${a.upstream.license}) · <a href="${href(`/src/${id}/NOTICE.md`)}">NOTICE.md</a>`]] : []),
     [t.madeBy, `${esc(a.made_by.agent)} · ${esc(a.made_by.model)}${a.made_by.effort ? ` · effort ${esc(a.made_by.effort)}` : ""}${a.made_by.iterations ? ` · ${a.made_by.iterations} ${lang === "vi" ? "vòng" : "iterations"}` : ""} · ${t.prompt[a.prompt.kind]}`],
   ];
@@ -893,7 +893,7 @@ function fframesGetIt(lang, a) {
   const block = (key, text) => `<div class="copyrow"><pre id="${key}-${id}">${esc(text)}</pre><button class="copybtn" data-copy="${key}-${id}" data-done="${t.copied}">${t.copy}</button></div>`;
   return `<p class="muted"><b>${t.ftitle}.</b> ${t.fnote}</p>
     <p class="muted">${t.fprereq} Rust (<a href="${p.rust}">rustup.rs</a>), ${lang === "vi" ? "rồi" : "then"}:</p>
-    ${block("prereq", `# macOS\n${p.macos}\n# Debian / Ubuntu\n${p.debian}\n# Arch\n${p.arch}`)}
+    ${block("prereq", `# macOS\n${p.macos}\n# Debian / Ubuntu (24.04: run cargo with FFMPEG_FORCE_BUILD=1)\n${p.debian}\n# Arch\n${p.arch}`)}
     <p class="muted">${t.fzipNote}</p>
     ${block("zip", a.install.zip_steps.join("\n"))}
     <p class="muted">${t.fflagsNote}</p>

@@ -1,0 +1,232 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "map-vietnam-pins",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Bản đồ Việt Nam cắm ghim",
+    "en": "Vietnam map with pins"
+  },
+  "summary": {
+    "vi": "Đường viền Việt Nam vẽ dần từ cực Bắc, quần đảo Hoàng Sa và Trường Sa hiện ra, rồi ghim rơi xuống từng thành phố kèm nhãn trong khi bộ đếm tăng: \"Nhịp có mặt ở 3 thành phố\".",
+    "en": "Vietnam's outline draws in from the northern tip, the Hoang Sa and Truong Sa islands appear, then pins drop on each city with a label while a counter steps up: \"Nhịp is now in 3 cities\"."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối có lưới kinh vĩ mờ. Bên trái, dòng nhỏ \"Mạng lưới Nhịp\", câu \"Nhịp có mặt ở\" và con số lớn màu nhấn đứng trước chữ \"thành phố\". Bên phải, hai nét từ cực Bắc cùng chạy xuống mũi Cà Mau, một nét theo bờ biển, một nét theo biên giới, rồi phần đất liền sáng lên. Quần đảo Hoàng Sa và Trường Sa hiện ra đúng vị trí ngoài Biển Đông, cùng màu với đất liền, có nhãn \"QĐ. Hoàng Sa\" và \"QĐ. Trường Sa\". Ghim lần lượt rơi xuống Hà Nội, Đà Nẵng, TP. Hồ Chí Minh; mỗi ghim nảy nhẹ, toả một vòng sóng, kéo một đường dẫn ra nhãn tên ngoài biển, và con số đếm lên 1, 2, 3. Cuối cùng là câu phụ và dòng ghi nguồn bản đồ.",
+      "en": "A dark ground with a faint latitude and longitude grid. On the left, a small \"The Nhịp network\" line, \"Nhịp is now in\" and a big accent number in front of \"cities\". On the right, two strokes run from the northern tip down to the Cà Mau cape, one along the coast and one along the land border, then the land fills in. The Hoang Sa and Truong Sa islands appear at their real positions in the East Sea, in the same colour as the mainland, labelled \"Hoang Sa (Paracel) Islands\" and \"Truong Sa (Spratly) Islands\". Pins drop on Hanoi, Da Nang and Ho Chi Minh City in turn; each one rebounds slightly, sends out one ring, draws a leader to its name out at sea, and the number steps 1, 2, 3. A subline and the map source close it."
+    },
+    "what_to_change": {
+      "vi": "Màu nhấn và tiêu đề là biến; tiêu đề cần có chỗ {n} cho con số, để trống thì dùng câu mặc định của từng ngôn ngữ (tiếng Anh tự chọn \"city\" hay \"cities\"). Thành phố nằm trong mảng CITIES: tên hai thứ tiếng, kinh độ, vĩ độ và độ lệch của nhãn tính bằng px. Hàm project() dùng đúng phép chiếu của đường viền, nên thêm thành phố chỉ cần toạ độ; chọn độ lệch sao cho nhãn nằm ngoài biển, không đè bờ biển, quần đảo hay nhãn khác. Câu phụ, dòng ghi chú và nhãn quần đảo nằm trong COPY.",
+      "en": "Accent and headline are variables; the headline needs a {n} slot for the number, and empty uses each language's default line (English picks \"city\" or \"cities\" itself). Cities live in the CITIES array: names in both languages, longitude, latitude and a label offset in px. project() uses the outline's own projection, so a new city needs only its coordinates; pick an offset that puts the label at sea, clear of the coast, the island groups and the other labels. The subline, footnote and island labels live in COPY."
+    },
+    "how_built": {
+      "vi": "Bản đồ lấy từ Natural Earth 1:10m bản 5.1.2 (phạm vi công cộng): lớp quốc gia theo quan điểm của Việt Nam cho đất liền và đảo ven bờ, cộng mọi đảo của Hoàng Sa và Trường Sa lấy từ lớp vùng tranh chấp, vì lớp mặc định của Natural Earth ghi Hoàng Sa do Trung Quốc quản lý và Trường Sa là chưa xác định. Hai quần đảo được vẽ là của Việt Nam, cùng màu với đất liền, mỗi đảo một chấm đúng vị trí (đảo nhỏ hơn một điểm ảnh ở tỉ lệ này). Không vẽ nước nào khác. Phép chiếu Mercator, đơn giản hoá Douglas–Peucker 0,45 px; nguồn và cách xử lý ghi trong assets/map-vietnam-pins/SOURCE.md. Nét viền tween thuộc tính stroke-dashoffset trên pathLength=\"1\", không tween thuộc tính CSS (nhảy một khung). Con số là hàm của thời gian timeline (số ghim đã chạm đất), định dạng bằng Intl.NumberFormat, số nhiều tiếng Anh bằng Intl.PluralRules. Màu nằm trong CSS nên đổi màu nhấn vẫn đúng khi gắn thành block; chuỗi chuẩn hoá NFC, mặt nạ chừa 0,32 em phía trên.",
+      "en": "The map comes from Natural Earth 1:10m v5.1.2 (public domain): the Vietnam point-of-view countries layer for the mainland and coastal islands, plus every island of Hoang Sa and Truong Sa from the disputed-areas layer, because Natural Earth's default layers tag the Paracels as administered by China and the Spratlys as indeterminate. Both groups are drawn as Vietnam's, in the mainland's colours, one dot per island at its real position (each island is smaller than a pixel at this scale). No other country is drawn. Mercator projection, Douglas–Peucker simplification at 0.45 px; source and processing are in assets/map-vietnam-pins/SOURCE.md. The outline tweens the stroke-dashoffset attribute on pathLength=\"1\", not the CSS property (which jumps in one frame). The number is a function of timeline time (how many pins have landed), formatted with Intl.NumberFormat, with English plurals from Intl.PluralRules. Colours live in CSS, so a changed accent holds once mounted as a block; strings are NFC and masks leave 0.32 em above the caps."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Văn phòng, cửa hàng hoặc đối tác theo tỉnh thành trong video giới thiệu công ty",
+      "Cột mốc mở rộng thị trường trong nước",
+      "Lộ trình ra mắt theo từng thành phố"
+    ],
+    "en": [
+      "Offices, stores or partners by city in a company video",
+      "A domestic expansion milestone",
+      "A city-by-city launch roll-out"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Hơn khoảng 6 điểm (nhãn bắt đầu chen nhau ở miền Trung hẹp)",
+      "Bản đồ cấp tỉnh hoặc tô màu theo vùng (cần dữ liệu ranh giới tỉnh)",
+      "Bản đồ có ảnh vệ tinh hoặc đường phố"
+    ],
+    "en": [
+      "More than about 6 points (labels start to crowd the narrow centre)",
+      "Province-level or choropleth maps (needs province boundaries)",
+      "Satellite or street-level maps"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Danh sách thành phố thật với toạ độ",
+      "Một câu tiêu đề có chỗ cho con số, mỗi ngôn ngữ một bản",
+      "Màu thương hiệu"
+    ],
+    "en": [
+      "Your real list of cities with coordinates",
+      "A headline with a slot for the number, one per language",
+      "Your brand colour"
+    ]
+  },
+  "tags": [
+    "map",
+    "vietnam",
+    "pins",
+    "svg-draw",
+    "count-up",
+    "natural-earth",
+    "geography"
+  ],
+  "video_type": [
+    "stat",
+    "chart"
+  ],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Bản đồ là một SVG đặt thẳng trong trang, nên nét viền vẽ dần, ghim và nhãn tiếng Việt đều là HTML/CSS bình thường; HyperFrames tua timeline GSAP theo từng khung nên ghim rơi và con số đếm giống hệt ở mọi lần xuất.",
+    "en": "The map is an SVG inline in the page, so the outline draw, the pins and the Vietnamese labels are plain HTML/CSS; HyperFrames seeks the GSAP timeline frame by frame, so the pin drops and the count come out identical on every render."
+  },
+  "engine_version": "0.10.49",
+  "libraries": [
+    "gsap@3.15.0"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 8.5,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "headline",
+      "type": "string",
+      "default": "",
+      "label": {
+        "vi": "Tiêu đề có {n} (để trống: câu theo ngôn ngữ)",
+        "en": "Headline with {n} (empty: the per-language line)"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0.15,
+      "vi": "Dòng nhỏ, phần đầu [tiêu đề] và con số 0 trồi lên từ mặt nạ",
+      "en": "The small line, the start of the [headline] and the number 0 rise out of their masks"
+    },
+    {
+      "at": 0.35,
+      "vi": "Hai nét viền chạy từ cực Bắc xuống mũi Cà Mau trong 2 giây: bờ biển và biên giới",
+      "en": "Two outline strokes run from the northern tip to the Cà Mau cape over 2 s: coast and land border"
+    },
+    {
+      "at": 1.9,
+      "vi": "Đất liền và đảo ven bờ sáng lên",
+      "en": "The mainland and coastal islands fill in"
+    },
+    {
+      "at": 2.15,
+      "vi": "Quần đảo Hoàng Sa và Trường Sa hiện từng chấm, rồi nhãn quần đảo, nhãn Biển Đông và dòng nguồn bản đồ",
+      "en": "The Hoang Sa and Truong Sa islands appear dot by dot, then their labels, the East Sea label and the map source line"
+    },
+    {
+      "at": 3.05,
+      "vi": "Ghim rơi xuống [thành phố 1], nảy nhẹ, toả một vòng sóng; đường dẫn và nhãn hiện ra, con số lên 1",
+      "en": "A pin drops on [city 1], rebounds slightly and sends out one ring; leader and label appear, the number steps to 1"
+    },
+    {
+      "at": 3.6,
+      "vi": "Tương tự với [thành phố 2] và [thành phố 3], cách nhau 0,55 giây",
+      "en": "The same for [city 2] and [city 3], 0.55 s apart"
+    },
+    {
+      "at": 4.7,
+      "vi": "[Câu phụ] hiện theo từng từ",
+      "en": "The [subline] appears word by word"
+    },
+    {
+      "at": 8.0,
+      "vi": "Cột chữ trượt lên và mờ đi, bản đồ mờ đi",
+      "en": "The text column lifts and fades, the map fades out"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Thành phố, toạ độ và vị trí nhãn (CITIES)",
+      "Tiêu đề có {n}",
+      "Màu nhấn",
+      "Câu phụ và dòng ghi chú (trong COPY)",
+      "Nhịp rơi ghim: PIN_AT, PIN_GAP"
+    ],
+    "en": [
+      "Cities, coordinates and label offsets (CITIES)",
+      "Headline with {n}",
+      "Accent colour",
+      "Subline and footnote (in COPY)",
+      "Pin timing: PIN_AT, PIN_GAP"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 6.5,
+    "baseline_at": [
+      3.0,
+      6.2,
+      7.6
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 4,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none",
+    "data": "public-domain"
+  },
+  "known_issues": {
+    "vi": [
+      "Đảo nhỏ hơn một điểm ảnh nên được vẽ thành chấm, không phải hình thật; chấm gần nhau hơn 7 px được gộp.",
+      "Cửa sông Cửu Long hiện thành những vệt mảnh: đó là bờ biển thật của dữ liệu 1:10m, không phải lỗi vẽ.",
+      "Vị trí nhãn thành phố đặt tay bằng px; thêm thành phố thì phải kiểm lại khoảng cách tới bờ biển và quần đảo."
+    ],
+    "en": [
+      "Islands are smaller than a pixel, so they are drawn as dots, not their real shapes; dots closer than 7 px are merged.",
+      "The Mekong mouths show as thin strokes: that is the real 1:10m coastline, not a drawing fault.",
+      "City label offsets are set by hand in px; adding a city means checking its distance to the coast and the island groups again."
+    ]
+  }
+}

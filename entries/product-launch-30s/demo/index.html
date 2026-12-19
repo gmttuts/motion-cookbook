@@ -1,0 +1,628 @@
+<!doctype html>
+<html
+  lang="vi"
+  data-composition-variables='[
+    {"id":"lang","type":"enum","label":"Ngôn ngữ / Language","default":"vi","options":[{"value":"vi","label":"Tiếng Việt"},{"value":"en","label":"English"}]},
+    {"id":"accent","type":"color","label":"Màu nhấn / Accent","default":"#ff8a3d"},
+    {"id":"product","type":"string","label":"Tên sản phẩm / Product name","default":"Nhịp","maxLength":14},
+    {"id":"cta","type":"string","label":"Lời kêu gọi (trống = theo ngôn ngữ; *từ nhấn*) / Call to action (empty = per language; *accent words*)","default":"","maxLength":40},
+    {"id":"url","type":"string","label":"Địa chỉ web / URL","default":"nhip.example","maxLength":32}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Be Vietnam Pro, OFL-1.1 (assets/fonts/BeVietnamPro-OFL.txt). Latin + Vietnamese subsets of each weight. */
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+      /* Scope everything to this composition (not :root, html or #root), so it also works mounted as a block. */
+      [data-composition-id="main"] { --ground: #0d0f14; --ink: #f6f2ea; --muted: #a3aab6; --accent: #ff8a3d;
+        --paper: #f3f0e9; --card: #ffffff; --ui-ink: #16181d; --ui-muted: #5d626c; --ui-faint: #d9dbe0; --note: #efe7d4; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; }
+      [data-composition-id="main"] { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--ground); color: var(--ink); font-family: "Be Vietnam Pro", sans-serif; }
+
+      /* Scenes: one timed clip each (Studio shows them as lanes). Grounds are transparent except the app world,
+         so the dark ground of the root shows through scenes 1, 2, 4 and 5. Paint order is z-index. */
+      .scene { position: absolute; inset: 0; }
+      #s1 { z-index: 1; } #s2 { z-index: 2; } #s4 { z-index: 3; } #s3 { z-index: 4; } #s5 { z-index: 5; }
+      .fill-frame { position: absolute; inset: 0; }
+
+      /* Word masks: 0.32em above for stacked marks (Ẩ, Ỗ), 0.22em below for the dot below, 0.12em at the sides
+         because negative tracking lets the last glyph overhang its box (the horn of a final "ư" needs more than 0.08em). */
+      .m { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.32em 0.12em 0.22em; margin: -0.32em -0.12em -0.22em; }
+      .i, .w { display: inline-block; white-space: pre; }
+      .hl { color: var(--accent); }
+
+      /* ---------- Scene 1: the problem ---------- */
+      #s1-head { position: absolute; left: 150px; top: 0; bottom: 0; width: 900px; display: flex; flex-direction: column; justify-content: center; }
+      .s1-line { font-size: 92px; font-weight: 800; letter-spacing: -0.03em; word-spacing: 0.06em; line-height: 1.12; }
+      #s1-l1 { color: var(--muted); font-size: 72px; }
+      #s1-l2 { margin-top: 10px; }
+      .scrap { position: absolute; font-size: 40px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+      .scrap.sticky { width: 340px; min-height: 220px; padding: 34px 34px; white-space: normal; text-wrap: balance; background: var(--note); color: #2a2620; border-radius: 6px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+      .scrap.paper { padding: 22px 30px; background: #fbfaf6; color: #2a2620; border-radius: 4px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+      .scrap.paper s { color: #8a8478; text-decoration-thickness: 3px; }
+      .scrap.chat { padding: 22px 32px; background: #262a33; color: var(--ink); border-radius: 30px 30px 30px 8px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4); }
+      .scrap.memo { display: flex; align-items: center; gap: 20px; padding: 20px 28px 20px 20px; background: #262a33; color: var(--ink); border-radius: 22px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4); }
+      .scrap.memo .play { width: 68px; height: 68px; border-radius: 50%; background: #3a3f4a; display: grid; place-items: center; flex: none; }
+      .scrap.memo .play svg { width: 22px; height: 22px; fill: var(--ink); }
+      .scrap.memo .bars { display: flex; gap: 5px; align-items: center; height: 40px; }
+      .scrap.memo .bars i { display: block; width: 5px; border-radius: 3px; background: var(--muted); }
+      .scrap.memo .len { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+      /* ---------- Scene 2: the reveal ---------- */
+      #s2-glow { opacity: 0; }
+      #s2-mark { position: absolute; left: 860px; top: 440px; width: 200px; height: 200px; }
+      .mark .fill { fill: var(--accent); }
+      .mark .bars { fill: var(--ground); }
+      #s2-word { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font-size: 200px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+      #s2-word .m { padding-left: 0.02em; padding-right: 0.02em; margin-left: -0.02em; margin-right: -0.02em; }
+      #s2-tag { position: absolute; left: 0; right: 0; top: 790px; text-align: center; font-size: 64px; font-weight: 400; line-height: 1.3; color: var(--muted); word-spacing: 0.04em; }
+
+      /* ---------- Scene 3: the app world (three features on one stage) ---------- */
+      #s3-world { background: var(--paper); color: var(--ui-ink); }
+      #s3-copy { position: absolute; left: 150px; top: 0; bottom: 0; width: 700px; display: grid; align-content: center; }
+      .feat { grid-area: 1 / 1; }
+      .eyebrow { display: flex; align-items: center; gap: 16px; font-size: 32px; font-weight: 600; line-height: 1.4; color: var(--ui-muted); letter-spacing: 0.02em; }
+      .eyebrow i { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); flex: none; }
+      .f-head { margin-top: 26px; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; word-spacing: 0.06em; line-height: 1.14; text-wrap: balance; }
+      .card { position: absolute; background: var(--card); border-radius: 36px; box-shadow: 0 24px 60px rgba(22, 24, 29, 0.10), 0 2px 6px rgba(22, 24, 29, 0.05); }
+
+      /* Recorder: the app's main screen at about 1.7x, so its labels read at 1080p. */
+      #rec { left: 940px; top: 150px; width: 830px; height: 780px; padding: 48px 52px; }
+      .brand { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 600; color: var(--ui-muted); line-height: 1.4; }
+      .brand i { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+      #rec-title { margin-top: 8px; font-size: 56px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+      #rec-row { margin-top: 26px; display: flex; justify-content: space-between; align-items: center; font-size: 32px; font-weight: 600; line-height: 1.4; }
+      #rec-state { display: grid; }
+      #rec-state > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+      #rec-state i { display: block; width: 16px; height: 16px; border-radius: 50%; }
+      #st-idle i { background: var(--ui-faint); }
+      #st-rec i { background: var(--accent); }
+      #rec-timer { font-variant-numeric: tabular-nums; color: var(--ui-muted); }
+      #wave { margin-top: 30px; height: 200px; display: flex; justify-content: space-between; align-items: center; color: var(--accent); }
+      #wave b { display: block; width: 7px; height: 100%; border-radius: 4px; background: currentColor; transform-origin: 50% 50%; }
+      #rec-btn { position: absolute; left: 340px; bottom: 50px; width: 150px; height: 150px; border-radius: 50%; border: 6px solid var(--ui-faint); display: grid; place-items: center; }
+      #rec-btn > i { grid-area: 1 / 1; display: block; background: var(--accent); }
+      #btn-rec { width: 116px; height: 116px; border-radius: 50%; }
+      #btn-stop { width: 54px; height: 54px; border-radius: 12px; }
+
+      /* The recording, folded into one row once it is done. */
+      #chip { left: 940px; top: 236px; width: 830px; height: 124px; border-radius: 30px; padding: 0 40px 0 30px; display: flex; align-items: center; gap: 24px; }
+      #chip .play { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; flex: none; }
+      #chip .play svg { width: 24px; height: 24px; fill: var(--ground); }
+      #chip-title { font-size: 34px; font-weight: 800; line-height: 1.4; white-space: nowrap; }
+      #chip-bars { flex: 1; display: flex; gap: 5px; align-items: center; height: 46px; min-width: 0; overflow: hidden; }
+      #chip-bars i { display: block; flex: none; width: 5px; border-radius: 3px; background: #c3c7ce; }
+      #chip-len { font-size: 30px; font-weight: 600; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+
+      /* Transcript: line-height leaves room for stacked marks and the dot below; no mask, nothing clipped. */
+      #tr { left: 940px; top: 390px; width: 830px; padding: 40px 48px 44px; }
+      .card-label { display: flex; align-items: center; justify-content: space-between; font-size: 30px; font-weight: 600; color: var(--ui-muted); line-height: 1.4; }
+      #tr-label { display: grid; }
+      #tr-label > span { grid-area: 1 / 1; white-space: nowrap; }
+      #tr-text { margin-top: 14px; font-size: 42px; font-weight: 400; line-height: 1.6; min-height: 4.8em; }
+      #tr-text .tw { white-space: nowrap; }
+      #tr-text .g { position: relative; border-radius: 6px; }
+      #tr-text .g.cur::after { content: ""; position: absolute; right: -3px; top: 0.14em; bottom: 0.04em; width: 3px; border-radius: 2px; background: var(--accent); }
+      /* Phrases the to-do list is built from: a marker that fades in through --hl (0..1). */
+      #tr-text .ph { --hl: 0; background: color-mix(in srgb, var(--accent) calc(var(--hl) * 30%), transparent); border-radius: 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 4px; margin: 0 -4px; }
+
+      #todo { left: 940px; top: 520px; width: 830px; padding: 40px 48px 30px; }
+      #todo-count { min-width: 52px; height: 52px; padding: 0 16px; border-radius: 26px; background: color-mix(in srgb, var(--accent) 24%, var(--card)); color: var(--ui-ink); display: grid; place-items: center; font-size: 30px; font-weight: 800; }
+      .row { display: flex; gap: 26px; align-items: flex-start; padding: 26px 0; border-top: 2px solid #eceae4; }
+      .row:first-of-type { margin-top: 20px; }
+      .box { width: 44px; height: 44px; margin-top: 6px; border-radius: 12px; border: 4px solid var(--ui-faint); flex: none; }
+      .row-t { font-size: 38px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+      .row-m { margin-top: 4px; font-size: 30px; font-weight: 400; line-height: 1.4; color: var(--ui-muted); display: flex; align-items: center; gap: 12px; }
+      .row-m i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); flex: none; }
+
+      /* ---------- Scene 4: one number (sample) ---------- */
+      #s4-group { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      #s4-num { display: flex; align-items: baseline; gap: 36px; line-height: 1.1; }
+      #s4-value { font-size: 300px; font-weight: 800; letter-spacing: -0.04em; color: var(--accent); font-variant-numeric: tabular-nums; }
+      #s4-unit { font-size: 128px; font-weight: 800; letter-spacing: -0.03em; }
+      #s4-line { margin-top: 10px; font-size: 64px; font-weight: 600; line-height: 1.3; max-width: 1500px; word-spacing: 0.04em; }
+      #s4-note { margin-top: 56px; font-size: 32px; font-weight: 400; line-height: 1.4; color: var(--muted); padding: 10px 26px; border-radius: 26px; box-shadow: inset 0 0 0 2px rgba(246, 242, 234, 0.18); }
+
+      /* ---------- Scene 5: end card ---------- */
+      #s5-glow { opacity: 0; }
+      #s5-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      #s5-brand { display: flex; align-items: center; gap: 26px; }
+      #s5-mark { width: 104px; height: 104px; flex: none; overflow: visible; }
+      #s5-mark .outline { fill: none; stroke: var(--accent); stroke-width: 8; }
+      #s5-word { font-size: 84px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.2; }
+      #s5-cta { margin-top: 70px; font-size: 120px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; max-width: 1640px; text-wrap: balance; }
+      #s5-url { margin-top: 70px; display: flex; align-items: center; gap: 18px; height: 100px; padding: 0 48px; border-radius: 50px; background: var(--accent); color: var(--ground); font-size: 44px; font-weight: 800; line-height: 1.3; white-space: nowrap; }
+      #s5-url svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+
+      <!-- 1 · The problem: the meeting is over, the notes are everywhere. -->
+      <section id="s1" class="scene clip" data-start="0" data-duration="5" data-track-index="1" data-layout-allow-overlap>
+        <div id="s1-scraps" class="fill-frame" data-layout-allow-overflow></div>
+        <div id="s1-head">
+          <div id="s1-l1" class="s1-line">Cuộc họp vừa xong.</div>
+          <div id="s1-l2" class="s1-line">Ghi chú thì mỗi nơi một mẩu.</div>
+        </div>
+      </section>
+
+      <!-- 2 · The reveal: the scraps fold into the mark, the name lands. -->
+      <section id="s2" class="scene clip" data-start="4.7" data-duration="4.3" data-track-index="2">
+        <div id="s2-glow" class="fill-frame"></div>
+        <svg id="s2-mark" class="mark" viewBox="0 0 200 200" aria-hidden="true">
+          <path class="fill" d="M56 0H144A56 56 0 0 1 200 56V144A56 56 0 0 1 144 200H56A56 56 0 0 1 0 144V56A56 56 0 0 1 56 0Z" />
+          <g class="bars">
+            <rect x="35" y="78" width="16" height="44" rx="8" /><rect x="63" y="52" width="16" height="96" rx="8" /><rect x="91" y="36" width="16" height="128" rx="8" /><rect x="119" y="60" width="16" height="80" rx="8" /><rect x="147" y="80" width="16" height="40" rx="8" />
+          </g>
+        </svg>
+        <div id="s2-word">Nhịp</div>
+        <div id="s2-tag">Bạn nói, Nhịp viết.</div>
+      </section>
+
+      <!-- 3 · The app world: record, transcribe, to-dos. One stage, so the recording carries through. -->
+      <section id="s3" class="scene clip" data-start="8.6" data-duration="14.4" data-track-index="3">
+        <div id="s3-world" class="fill-frame">
+          <div id="s3-copy" data-layout-allow-overlap>
+            <div class="feat" id="f1">
+              <div class="eyebrow"><i></i><span id="f1-eye">01 · Ghi âm</span></div>
+              <div class="f-head" id="f1-head">Chạm một lần, cứ thế nói.</div>
+            </div>
+            <div class="feat" id="f2">
+              <div class="eyebrow"><i></i><span id="f2-eye">02 · Chép lời</span></div>
+              <div class="f-head" id="f2-head">Thành văn bản, đủ dấu câu.</div>
+            </div>
+            <div class="feat" id="f3">
+              <div class="eyebrow"><i></i><span id="f3-eye">03 · Tóm việc</span></div>
+              <div class="f-head" id="f3-head">Việc cần làm tự tách ra.</div>
+            </div>
+          </div>
+
+          <div id="rec" class="card">
+            <div class="brand"><i></i><span class="product">Nhịp</span></div>
+            <div id="rec-title">Họp ra mắt</div>
+            <div id="rec-row">
+              <span id="rec-state">
+                <span id="st-idle"><i></i><span class="t">Sẵn sàng</span></span>
+                <span id="st-rec"><i></i><span class="t">Đang ghi âm</span></span>
+              </span>
+              <span id="rec-timer">00:00</span>
+            </div>
+            <div id="wave"></div>
+            <div id="rec-btn"><i id="btn-rec"></i><i id="btn-stop"></i></div>
+          </div>
+
+          <div id="chip" class="card">
+            <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg></span>
+            <span id="chip-title">Họp ra mắt</span>
+            <span id="chip-bars"></span>
+            <span id="chip-len">00:42</span>
+          </div>
+
+          <div id="tr" class="card">
+            <div class="card-label"><span id="tr-label"><span id="tl-busy">Đang chép lời…</span><span id="tl-done">Bản chép lời</span></span></div>
+            <div id="tr-text"></div>
+          </div>
+
+          <div id="todo" class="card">
+            <div class="card-label"><span id="todo-label">Việc cần làm</span><span id="todo-count">2</span></div>
+            <div class="row" id="row-1"><span class="box"></span><div><div class="row-t" id="row-1-t">Ra mắt sản phẩm</div><div class="row-m"><i></i><span id="row-1-m">Thứ Sáu · 9:00</span></div></div></div>
+            <div class="row" id="row-2"><span class="box"></span><div><div class="row-t" id="row-2-t">Gửi bản mẫu thiết kế</div><div class="row-m"><i></i><span id="row-2-m">Nhóm thiết kế · trước thứ Năm</span></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · One number, clearly a sample. -->
+      <section id="s4" class="scene clip" data-start="22.4" data-duration="4.3" data-track-index="4">
+        <div id="s4-group">
+          <div id="s4-num"><span id="s4-value">3,5</span><span id="s4-unit">giờ</span></div>
+          <div id="s4-line">mỗi tuần không phải chép lại biên bản</div>
+          <div id="s4-note">Số liệu minh hoạ</div>
+        </div>
+      </section>
+
+      <!-- 5 · End card: the mark fills, the call to action lands and holds. -->
+      <section id="s5" class="scene clip" data-start="26.2" data-duration="3.8" data-track-index="5">
+        <div id="s5-glow" class="fill-frame"></div>
+        <div id="s5-center">
+          <div id="s5-brand">
+            <svg id="s5-mark" class="mark" viewBox="0 0 200 200" aria-hidden="true">
+              <defs><clipPath id="s5-shape"><path d="M56 0H144A56 56 0 0 1 200 56V144A56 56 0 0 1 144 200H56A56 56 0 0 1 0 144V56A56 56 0 0 1 56 0Z" /></clipPath></defs>
+              <path class="outline" d="M56 4H144A52 52 0 0 1 196 56V144A52 52 0 0 1 144 196H56A52 52 0 0 1 4 144V56A52 52 0 0 1 56 4Z" />
+              <g clip-path="url(#s5-shape)"><rect id="s5-rise" class="fill" x="0" y="200" width="200" height="200" /></g>
+              <g class="bars">
+                <rect x="35" y="78" width="16" height="44" rx="8" /><rect x="63" y="52" width="16" height="96" rx="8" /><rect x="91" y="36" width="16" height="128" rx="8" /><rect x="119" y="60" width="16" height="80" rx="8" /><rect x="147" y="80" width="16" height="40" rx="8" />
+              </g>
+            </svg>
+            <div id="s5-word" class="product">Nhịp</div>
+          </div>
+          <div id="s5-cta">Dùng thử Nhịp miễn phí</div>
+          <div id="s5-url">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20h24" /><path d="M22 10l10 10-10 10" /></svg>
+            <span id="s5-url-text">nhip.example</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      // ---------------------------------------------------------------------------------------------
+      // Copy per language. Product name, accent, call to action and URL are variables; the rest is here.
+      // {product} is replaced by the product variable. *Starred* words take the accent colour.
+      // [Brackets] in the transcript mark the phrases the to-do list is built from.
+      // ---------------------------------------------------------------------------------------------
+      const COPY = {
+        vi: {
+          s1: ["Cuộc họp vừa xong.", "Ghi chú thì mỗi nơi một mẩu."],
+          scraps: ["thứ 6 hay thứ 7?", "ai gửi bản mẫu vậy?", "<s>10h</s> 9h – chốt chưa?", "Ghi âm 14", "hỏi lại nhóm thiết kế", "nhớ gửi biên bản!", "file ghi âm đâu rồi?", "link tài liệu ở đâu?", "để chốt sau…"],
+          tagline: "Bạn nói, {product} viết.",
+          f1: ["01 · Ghi âm", "Chạm một lần, cứ thế nói."],
+          f2: ["02 · Chép lời", "Thành văn bản, đủ dấu câu."],
+          f3: ["03 · Tóm việc", "Việc cần làm tự tách ra."],
+          recTitle: "Họp ra mắt", idle: "Sẵn sàng", rec: "Đang ghi âm",
+          busy: "Đang chép lời…", ready: "Bản chép lời",
+          transcript: "Chốt lịch ra mắt: [thứ Sáu, 9 giờ sáng]. Nhóm thiết kế [gửi bản mẫu trước thứ Năm].",
+          todo: "Việc cần làm",
+          rows: [["Ra mắt sản phẩm", "Thứ Sáu · 9:00"], ["Gửi bản mẫu thiết kế", "Nhóm thiết kế · trước thứ Năm"]],
+          value: 3.5, unit: "giờ", line: "mỗi tuần không phải chép lại biên bản", note: "Số liệu minh hoạ",
+          cta: "Dùng thử {product} *miễn phí*",
+        },
+        en: {
+          s1: ["The meeting just ended.", "The notes are all over the place."],
+          scraps: ["Friday or Saturday?", "who's sending the mockups?", "<s>10am</s> 9am – confirmed?", "Memo 14", "ask design again", "send the minutes!", "where's the recording?", "link to the doc?", "decide later…"],
+          tagline: "You talk. {product} writes.",
+          f1: ["01 · Record", "One tap, then just talk."],
+          f2: ["02 · Transcribe", "Clean text, punctuation included."],
+          f3: ["03 · To-dos", "The to-dos sort themselves out."],
+          recTitle: "Launch meeting", idle: "Ready", rec: "Recording",
+          busy: "Transcribing…", ready: "Transcript",
+          transcript: "Launch is set for [Friday, 9 a.m.] The design team [sends the mockups before Thursday].",
+          todo: "To-dos",
+          rows: [["Product launch", "Friday · 9:00 a.m."], ["Send the design mockups", "Design team · before Thursday"]],
+          value: 3.5, unit: "hours", line: "saved every week on typing up minutes", note: "Illustrative figure",
+          cta: "Try {product} *free*",
+        },
+      };
+
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const lang = vars.lang === "en" ? "en" : "vi";
+      const nfc = (s) => String(s).normalize("NFC"); // decomposed marks split apart and miss the font subset
+      const PRODUCT = nfc(vars.product && String(vars.product).trim() ? vars.product : "Nhịp");
+      const ACCENT = vars.accent || "#ff8a3d";
+      const URL_TEXT = nfc(vars.url && String(vars.url).trim() ? vars.url : "nhip.example");
+      const C = COPY[lang];
+      const fill = (s) => nfc(s).split("{product}").join(PRODUCT);
+
+      // This composition's own root: "main" standalone, the entry id once installed as a block.
+      const ROOT = document.querySelector('[data-composition-id="main"]');
+      const $ = (sel) => ROOT.querySelector(sel); // the host page may use the same ids
+      const $$ = (sel) => [...ROOT.querySelectorAll(sel)];
+      const q = gsap.utils.selector(ROOT); // tween targets resolve inside the root, never the host page
+      ROOT.lang = lang;
+      // Mounted, HyperFrames wraps the content in an inner root that re-declares the defaults: set both.
+      const setVar = (name, value) => { for (const el of [ROOT, ...ROOT.querySelectorAll(":scope > [data-hf-inner-root]")]) el.style.setProperty(name, value); };
+      setVar("--accent", ACCENT);
+      // Glows: opaque gradients that mix the accent into the ground itself, so the falloff ends exactly on the
+      // ground with no ring and no banding.
+      const GROUND = "#0d0f14";
+      const mix = (pct) => `color-mix(in srgb, ${ACCENT} ${pct}%, ${GROUND})`;
+      const glow = (x, y) => `radial-gradient(1100px 820px at ${x}px ${y}px, ${mix(15)} 0%, ${mix(10.5)} 22%, ${mix(6)} 44%, ${mix(2.6)} 66%, ${mix(0.8)} 84%, ${GROUND} 100%)`;
+      $("#s2-glow").style.background = glow(960, 420);
+      $("#s5-glow").style.background = glow(960, 540);
+
+      // ---------- Text helpers ----------
+      // Words in masks (rise from yPercent 155) or bare (blur in). Spaces stay plain text so lines wrap between words.
+      function setWords(el, text, { mask = false } = {}) {
+        el.textContent = "";
+        fill(text).split(/(\*[^*]+\*)/).forEach((part) => {
+          if (!part) return;
+          const accent = /^\*.*\*$/.test(part);
+          (accent ? part.slice(1, -1) : part).split(/(\s+)/).forEach((w) => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { el.appendChild(document.createTextNode(" ")); return; }
+            const inner = document.createElement("span");
+            inner.className = (mask ? "i" : "w") + (accent ? " hl" : "");
+            inner.textContent = w;
+            if (!mask) { el.appendChild(inner); return; }
+            const m = document.createElement("span");
+            m.className = "m";
+            m.appendChild(inner);
+            el.appendChild(m);
+          });
+        });
+      }
+      // Split by grapheme, never by code unit: "ị" must stay one animated unit.
+      const seg = new Intl.Segmenter(lang, { granularity: "grapheme" });
+      const graphemes = (s) => [...seg.segment(s)].map((x) => x.segment);
+      function setLetters(el, text) {
+        el.textContent = "";
+        for (const g of graphemes(nfc(text))) {
+          const m = document.createElement("span");
+          m.className = "m";
+          const i = document.createElement("span");
+          i.className = "i";
+          i.textContent = g;
+          m.appendChild(i);
+          el.appendChild(m);
+        }
+      }
+
+      // ---------- Scene 1: scraps of notes, each a different kind of mess ----------
+      // x, y: top-left in px; r: rotation; at: when it lands (the first three are there on frame 0).
+      const SCRAPS = [
+        { kind: "sticky", x: 1270, y: 92, r: -6, at: 0 },
+        { kind: "chat", x: 1240, y: 430, r: 3, at: 0 },
+        { kind: "paper", x: 1110, y: 740, r: 4, at: 0 },
+        { kind: "memo", x: 150, y: 92, r: -3, at: 1.2 },
+        { kind: "sticky", x: 1500, y: 640, r: -4, at: 1.65 },
+        { kind: "paper", x: 170, y: 860, r: 3, at: 2.1 },
+        { kind: "chat", x: 730, y: 64, r: 2, at: 2.5 },
+        { kind: "paper", x: 1530, y: 270, r: -5, at: 2.85 },
+        { kind: "sticky", x: 690, y: 830, r: 6, at: 3.2 },
+      ];
+      const scrapBox = $("#s1-scraps");
+      SCRAPS.forEach((s, i) => {
+        const el = document.createElement("div");
+        el.className = `scrap ${s.kind}`;
+        el.id = `scrap-${i + 1}`;
+        el.style.left = `${s.x}px`;
+        el.style.top = `${s.y}px`;
+        if (s.kind === "memo") {
+          const bars = [14, 26, 38, 22, 32, 16, 28, 12].map((h) => `<i style="height:${h}px"></i>`).join("");
+          el.innerHTML = `<span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="t"></span><span class="bars">${bars}</span><span class="len">0:42</span>`;
+          el.querySelector(".t").textContent = nfc(C.scraps[i]);
+        } else {
+          // Only <s> is allowed as markup in scrap copy (a crossed-out time).
+          const parts = nfc(C.scraps[i]).split(/(<s>[^<]*<\/s>)/);
+          for (const p of parts) {
+            if (!p) continue;
+            const m = p.match(/^<s>([^<]*)<\/s>$/);
+            if (m) { const s2 = document.createElement("s"); s2.textContent = m[1]; el.appendChild(s2); }
+            else el.appendChild(document.createTextNode(p));
+          }
+        }
+        scrapBox.appendChild(el);
+      });
+      setWords($("#s1-l1"), C.s1[0], { mask: true });
+      setWords($("#s1-l2"), C.s1[1], { mask: true });
+
+      // ---------- Scene 2 ----------
+      setLetters($("#s2-word"), PRODUCT);
+      setWords($("#s2-tag"), C.tagline);
+
+      // ---------- Scene 3 ----------
+      $$(".product").forEach((el) => { el.textContent = PRODUCT; });
+      [["#f1", C.f1, "blur"], ["#f2", C.f2, "line"], ["#f3", C.f3, "mask"]].forEach(([id, [eye, head], kind]) => {
+        $(`${id}-eye`).textContent = nfc(eye);
+        setWords($(`${id}-head`), head, { mask: kind === "mask" });
+      });
+      $("#rec-title").textContent = nfc(C.recTitle);
+      $("#chip-title").textContent = nfc(C.recTitle);
+      $("#st-idle .t").textContent = nfc(C.idle);
+      $("#st-rec .t").textContent = nfc(C.rec);
+      $("#tl-busy").textContent = nfc(C.busy);
+      $("#tl-done").textContent = nfc(C.ready);
+      $("#todo-label").textContent = nfc(C.todo);
+      C.rows.forEach(([t, m], i) => { $(`#row-${i + 1}-t`).textContent = nfc(t); $(`#row-${i + 1}-m`).textContent = nfc(m); });
+
+      // Transcript: every grapheme laid out in place first (hidden), so typing never reflows a line and a mark
+      // never leaves its letter. Words are nowrap spans; [phrases] get a marker span around their words.
+      // Graphemes the app "fixes" (capitals and punctuation) flash an accent tint as they are typed.
+      const trText = $("#tr-text");
+      trText.textContent = "";
+      const glyphs = [];
+      nfc(C.transcript).split(/(\[[^\]]+\])/).forEach((part) => {
+        if (!part) return;
+        let host = trText;
+        let text = part;
+        if (/^\[.*\]$/.test(part)) {
+          host = document.createElement("span");
+          host.className = "ph";
+          trText.appendChild(host);
+          text = part.slice(1, -1);
+        }
+        text.split(/(\s+)/).forEach((w) => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { host.appendChild(document.createTextNode(" ")); glyphs.push(null); return; }
+          const ws = document.createElement("span");
+          ws.className = "tw";
+          for (const g of graphemes(w)) {
+            const s = document.createElement("span");
+            s.className = "g";
+            s.textContent = g;
+            s.dataset.fix = /[\p{Lu}\p{P}]/u.test(g) ? "1" : "";
+            ws.appendChild(s);
+            glyphs.push(s);
+          }
+          host.appendChild(ws);
+        });
+      });
+      $$("#tr-text .ph").forEach((el, i) => el.classList.add(`ph-${i + 1}`));
+
+      // Waveform: bars scroll left one step every 1/15 s; each step's level comes from a seeded hash, so every frame
+      // is a pure function of timeline time (no Math.random).
+      const N_BARS = 46, STEP_HZ = 15, IDLE = 0.05;
+      const wave = $("#wave");
+      const bars = Array.from({ length: N_BARS }, () => wave.appendChild(document.createElement("b")));
+      const hash = (k) => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+      const level = (k) => {
+        if (k < 0) return IDLE;
+        if (k % 19 >= 16) return 0.07 + 0.06 * hash(k + 7); // a short pause between phrases
+        const env = 0.62 + 0.38 * Math.sin(k * 0.41 + 0.6);
+        return Math.min(1, 0.14 + 0.86 * env * (0.3 + 0.7 * hash(k)));
+      };
+      // The folded recording shows the same voice, frozen.
+      const chipBars = $("#chip-bars");
+      for (let k = 0; k < 64; k++) {
+        const i = document.createElement("i");
+        i.style.height = `${Math.round(8 + 38 * level(k * 2 + 5))}px`;
+        chipBars.appendChild(i);
+      }
+
+      // ---------- Scene 4: the number, formatted per language (vi 3,5 · en 3.5) ----------
+      const fmt = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      $("#s4-unit").textContent = nfc(C.unit);
+      setWords($("#s4-line"), C.line);
+      $("#s4-note").textContent = nfc(C.note);
+
+      // ---------- Scene 5 ----------
+      setWords($("#s5-cta"), vars.cta && String(vars.cta).trim() ? vars.cta : C.cta, { mask: true });
+      $("#s5-url-text").textContent = URL_TEXT;
+
+      // ---------------------------------------------------------------------------------------------
+      // Timing. Every beat time lives here; scene clips in the HTML (data-start/data-duration) cover them.
+      // ---------------------------------------------------------------------------------------------
+      const T = {
+        s1Out: 4.25, converge: 4.3,                  // scene 1: hold, then the scraps fold into one point
+        markIn: 4.72, markUp: 5.3, word: 5.55, tag: 6.15, s2Out: 8.0, iris: 8.6,  // scene 2
+        f1: 8.95, rec: 9.7, stop: 12.9,              // feature 1: tap record, talk, tap stop
+        f2: 13.2, type: 13.75, typed: 16.35,         // feature 2: the transcript types itself
+        f3: 17.4, ph1: 18.35, ph2: 19.0,             // feature 3: phrases light up, to-dos land
+        whip: 22.25, s4In: 22.5, count: 22.75, line: 23.1, note: 23.5, s4Out: 26.15,  // scene 4
+        s5: 26.3, cta: 26.85, url: 27.35,            // scene 5: end card, held to 30 s
+      };
+      const REC_SECS = 42; // the demo condenses a 42 s recording into the record beat; the timer shows its own length
+
+      function drawWave(p) {
+        const dur = T.stop - T.rec;
+        const step = p <= 0 ? -1 : Math.floor(p * dur * STEP_HZ);
+        bars.forEach((b, i) => { b.style.transform = `scaleY(${level(step - (N_BARS - 1 - i)).toFixed(4)})`; });
+        const secs = Math.min(REC_SECS, Math.floor(p * (REC_SECS + 0.999)));
+        $("#rec-timer").textContent = `00:${String(secs).padStart(2, "0")}`;
+      }
+      const TYPE_DUR = T.typed - T.type, FIX_FADE = 0.9;
+      const realGlyphs = glyphs.filter(Boolean);
+      function drawType(t) {
+        const p = Math.max(0, Math.min(1, (t - T.type) / TYPE_DUR));
+        const n = Math.round(p * realGlyphs.length);
+        realGlyphs.forEach((g, i) => {
+          g.style.opacity = i < n ? "1" : "0";
+          g.classList.toggle("cur", p > 0 && p < 1 && i === Math.max(0, n - 1));
+          let pct = 0;
+          if (g.dataset.fix && i < n) {
+            const typedAt = T.type + ((i + 1) / realGlyphs.length) * TYPE_DUR;
+            pct = Math.max(0, 1 - (t - typedAt) / FIX_FADE) * 38;
+          }
+          g.style.backgroundColor = pct > 0.5 ? `color-mix(in srgb, ${ACCENT} ${pct.toFixed(1)}%, transparent)` : "transparent";
+        });
+      }
+      const drawCount = (v) => { $("#s4-value").textContent = fmt.format(Math.round(v * 10) / 10); };
+      drawWave(0);
+      drawType(T.type);
+      drawCount(0);
+      const waveState = { p: 0 }, typeState = { t: T.type }, countState = { v: 0 };
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // A later tween on a property an earlier tween already set passes immediateRender: false, so it does not
+      // render its start state at build time over the earlier tween's.
+
+      // ===== Scene 1 · the problem =====
+      // Frame 0 already holds three scraps (never an empty thumbnail); more pile up while the line is read.
+      SCRAPS.forEach((s, i) => {
+        const el = q(`#scrap-${i + 1}`);
+        if (s.at === 0) tl.fromTo(el, { y: 26, rotation: s.r * 1.6, opacity: 0.85 }, { y: 0, rotation: s.r, opacity: 1, duration: 0.9, ease: "expo.out" }, 0);
+        else tl.fromTo(el, { y: -70, rotation: s.r * 3, opacity: 0, scale: 1.08 }, { y: 0, rotation: s.r, opacity: 1, scale: 1, duration: 0.7, ease: "power4.out" }, s.at);
+      });
+      tl.fromTo(q("#s1-l1 .i"), { yPercent: 155 }, { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.15)
+        .fromTo(q("#s1-l2 .i"), { yPercent: 155 }, { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.06 }, 1.05)
+        // The line leaves word by word with a blur (exits are short)...
+        .fromTo(q("#s1-head .i"), { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in", stagger: 0.025 }, T.s1Out);
+      // ...and every scrap is pulled into one point at the centre of the frame, where the mark appears.
+      SCRAPS.forEach((s, i) => {
+        const el = q(`#scrap-${i + 1}`);
+        const dx = 960 - (s.x + 190), dy = 540 - (s.y + 70);
+        tl.fromTo(el, { x: 0, scale: 1, filter: "blur(0px)" }, { x: dx, scale: 0.08, rotation: s.r * 4, filter: "blur(6px)", duration: 0.5, ease: "power3.in", immediateRender: false }, T.converge + i * 0.03)
+          .fromTo(el, { y: 0 }, { y: dy, duration: 0.5, ease: "power3.in", immediateRender: false }, T.converge + i * 0.03)
+          .fromTo(el, { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "none", immediateRender: false }, T.converge + i * 0.03 + 0.4);
+      });
+
+      // ===== Scene 2 · the reveal =====
+      tl.fromTo(q("#s2-glow"), { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "sine.out" }, T.markIn)
+        // The mark springs out of the point the scraps fell into (position may overshoot; opacity never does).
+        .fromTo(q("#s2-mark"), { scale: 0.1, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.7, ease: "back.out(1.5)" }, T.markIn)
+        .fromTo(q("#s2-mark"), { y: 0 }, { y: -230, duration: 0.75, ease: "power3.inOut" }, T.markUp)
+        .fromTo(q("#s2-word .i"), { yPercent: 155 }, { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.06 }, T.word)
+        .fromTo(q("#s2-tag .w"), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.08 }, T.tag)
+        // Out: name and line blur away; the mark travels to where the app's record button sits and becomes it.
+        .fromTo(q("#s2-word .i, #s2-tag .w"), { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in", stagger: 0.02, immediateRender: false }, T.s2Out)
+        .fromTo(q("#s2-mark"), { x: 0, y: -230, scale: 1 }, { x: 395, y: 265, scale: 0.58, duration: 0.55, ease: "power3.inOut", immediateRender: false }, T.s2Out + 0.05)
+        .fromTo(q("#s2-mark"), { opacity: 1 }, { opacity: 0, duration: 0.06, ease: "none" }, T.iris)
+        .fromTo(q("#s2-glow"), { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.in", immediateRender: false }, T.s2Out);
+
+      // ===== Scene 3 · the app world opens from the button =====
+      tl.fromTo(q("#s3-world"), { clipPath: "circle(58px at 1355px 805px)" }, { clipPath: "circle(1650px at 1355px 805px)", duration: 0.42, ease: "power2.in" }, T.iris);
+
+      // Feature 1 · record. Title: per word, blur to sharp, no movement.
+      tl.fromTo(q("#f1 .eyebrow"), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, T.f1)
+        .fromTo(q("#f1-head .w"), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.07 }, T.f1 + 0.1)
+        .fromTo(q("#rec-btn"), { scale: 1 }, { scale: 0.9, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1 }, T.rec - 0.2)
+        .fromTo(q("#btn-rec"), { scale: 1, opacity: 1 }, { scale: 0.5, opacity: 0, duration: 0.25, ease: "power3.out" }, T.rec - 0.1)
+        .fromTo(q("#btn-stop"), { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, T.rec - 0.05)
+        .fromTo(q("#st-idle"), { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "none" }, T.rec - 0.1)
+        .fromTo(q("#st-rec"), { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, T.rec - 0.05)
+        .fromTo(waveState, { p: 0 }, { p: 1, duration: T.stop - T.rec, ease: "none", onUpdate: () => drawWave(waveState.p) }, T.rec)
+        // Stop.
+        .fromTo(q("#rec-btn"), { scale: 1 }, { scale: 0.9, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, T.stop - 0.05)
+        .fromTo(q("#btn-stop"), { scale: 1, opacity: 1 }, { scale: 0.4, opacity: 0, duration: 0.25, ease: "power3.out", immediateRender: false }, T.stop)
+        .fromTo(q("#btn-rec"), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, T.stop + 0.05)
+        .fromTo(q("#wave"), { color: ACCENT }, { color: "#c3c7ce", duration: 0.4, ease: "power2.out" }, T.stop + 0.05);
+
+      // Feature 2 · transcribe. The recorder folds into one row at the top; the transcript card rises under it.
+      tl.fromTo(q("#f1 .eyebrow, #f1-head .w"), { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in", stagger: 0.02, immediateRender: false }, T.f2 - 0.15)
+        .fromTo(q("#f2 .eyebrow"), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, T.f2 + 0.1)
+        // Title: the whole line blurs in at once.
+        .fromTo(q("#f2-head"), { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, T.f2 + 0.2)
+        .fromTo(q("#rec"), { scale: 1, y: 0, opacity: 1 }, { scale: 0.62, y: -120, opacity: 0, duration: 0.45, ease: "power3.inOut", immediateRender: false }, T.f2 - 0.1)
+        .fromTo(q("#chip"), { scaleX: 1.12, scaleY: 1.9, opacity: 0 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, T.f2 + 0.15)
+        .fromTo(q("#tr"), { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, T.f2 + 0.3)
+        .fromTo(typeState, { t: T.type }, { t: T.typed + FIX_FADE + 0.1, duration: TYPE_DUR + FIX_FADE + 0.1, ease: "none", onUpdate: () => drawType(typeState.t) }, T.type)
+        .fromTo(q("#tl-busy"), { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "none" }, T.typed + 0.1)
+        .fromTo(q("#tl-done"), { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, T.typed + 0.15);
+
+      // Feature 3 · to-dos. The transcript moves up; its two phrases light up and land as rows of the list.
+      tl.fromTo(q("#f2 .eyebrow, #f2-head"), { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in", stagger: 0.03, immediateRender: false }, T.f3 - 0.15)
+        .fromTo(q("#f3 .eyebrow"), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, T.f3 + 0.1)
+        // Title: per word out of masks.
+        .fromTo(q("#f3-head .i"), { yPercent: 155 }, { yPercent: 0, duration: 0.85, ease: "expo.out", stagger: 0.06 }, T.f3 + 0.15)
+        .fromTo(q("#chip"), { y: 0, opacity: 1 }, { y: -60, opacity: 0, duration: 0.35, ease: "power2.in", immediateRender: false }, T.f3 - 0.1)
+        .fromTo(q("#tr"), { y: 0 }, { y: -240, duration: 0.7, ease: "power3.inOut", immediateRender: false }, T.f3)
+        .fromTo(q("#todo"), { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out" }, T.f3 + 0.35)
+        .fromTo(q(".ph-1"), { "--hl": 0 }, { "--hl": 1, duration: 0.35, ease: "power2.out" }, T.ph1)
+        .fromTo(q("#row-1"), { y: -46, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, T.ph1 + 0.2)
+        .fromTo(q(".ph-2"), { "--hl": 0 }, { "--hl": 1, duration: 0.35, ease: "power2.out" }, T.ph2)
+        .fromTo(q("#row-2"), { y: -46, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, T.ph2 + 0.2)
+        .fromTo(q("#todo-count"), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, T.ph2 + 0.45);
+
+      // ===== Whip into scene 4: the app world leaves to the left, the number arrives from the right =====
+      tl.fromTo(q("#s3-world"), { x: 0, filter: "blur(0px)" }, { x: -1920, filter: "blur(18px)", duration: 0.4, ease: "power3.in" }, T.whip)
+        .fromTo(q("#s4-group"), { x: 900, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, T.s4In)
+        .fromTo(countState, { v: 0 }, { v: COPY[lang].value, duration: 1.2, ease: "power2.out", onUpdate: () => drawCount(countState.v) }, T.count)
+        .fromTo(q("#s4-line .w"), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.06 }, T.line)
+        .fromTo(q("#s4-note"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, T.note)
+        // Out on the same dark stage: a short blur swap.
+        .fromTo(q("#s4-num, #s4-line, #s4-note"), { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(12px)", duration: 0.22, ease: "power2.in", stagger: 0.04, immediateRender: false }, T.s4Out);
+
+      // ===== Scene 5 · end card: the mark is drawn, its fill rises, then the call to action =====
+      tl.fromTo(q("#s5-glow"), { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "sine.out" }, T.s5)
+        .fromTo(q("#s5-glow"), { y: 30 }, { y: -30, duration: 3.7, ease: "sine.inOut" }, T.s5)
+        .fromTo(q("#s5-mark"), { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, T.s5)
+        .fromTo(q("#s5-rise"), { attr: { y: 200 } }, { attr: { y: 0 }, duration: 0.6, ease: "power2.inOut" }, T.s5 + 0.15)
+        .fromTo(q("#s5-word"), { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, T.s5 + 0.3)
+        .fromTo(q("#s5-cta .i"), { yPercent: 155 }, { yPercent: 0, duration: 0.95, ease: "expo.out", stagger: 0.08 }, T.cta)
+        .fromTo(q("#s5-url"), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out" }, T.url);
+      // From about 28.2 s the end card holds still to 30 s.
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

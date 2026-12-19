@@ -49,7 +49,7 @@ Other lessons from the first 12 entries:
 - **SVG stroke drawing:** tweening the CSS property `strokeDashoffset` on a `pathLength="1"` path jumps from hidden to whole in one frame. Tween the attribute instead (`attr: { "stroke-dashoffset": 1 }` → `0`), or use lengths from `getTotalLength()`.
 - **Gradients:** large radial glows in saturated colours over near-black can band after encoding. Check the poster at full size.
 
-**HyperFrames contract** (version 0.10.46):
+**HyperFrames contract** (version 0.10.49):
 - One paused GSAP timeline registered as `window.__timelines["main"]`.
 - No `Date.now()`, unseeded `Math.random()`, timers, network fetches or `repeat: -1`.
 - Never put a CSS `transform` on an element GSAP transforms. Set starting states with `fromTo`, not CSS or `gsap.set`.
@@ -148,7 +148,8 @@ demo/
 - **Variables are flags.** Every variable in `entry.json` is a `#[arg(long, global = true)]` field whose `default_value` equals the default; an enum has a `value_parser = [...]` with the same options. Validate compares them and rejects extra flags. `lang` is required, with `vi` and `en`.
 - **Copy.** The rest of the text lives in `VI` and `EN` tables in `src/lib.rs`, NFC. Normalise flag values with `unicode-normalization` too, and split letters with `unicode-segmentation` (`graphemes(true)`), never `chars()`.
 - **Fonts.** Full TTF files in `media/` (`shared/fonts/` has Be Vietnam Pro 400/600/800). The woff2 subsets the HTML entries use do not work: fframes only embeds ttf/otf. Validate reads each font's cmap and fails if a Vietnamese letter is missing; `inspect` fails on any "Fallback from" warning.
-- **Measuring text.** `frame.text_width` rounds each character and ignores kerning. To match a browser layout, shape with `rustybuzz` on the font bytes (`MediaProvider::get_all_font_data()`). Chrome drops kerning between letter-spaced graphemes, so shape each one alone when the brief has `letter-spacing`.
+- **Linux.** Tested on a GitHub Ubuntu 24.04 runner without a GPU (Vulkan through Mesa lavapipe): renders match macOS at SSIM 0.999. Besides the fframes README packages it needs `libfreetype-dev libfontconfig1-dev mesa-vulkan-drivers`, and `FFMPEG_FORCE_BUILD=1` because the prebuilt FFmpeg links libx264 ABI 163 while 24.04 ships 164 (first build about 15 min). On Ubuntu 22.04 the Vulkan instance failed to start. The library still builds on macOS.
+- **Measuring text.** `frame.text_width` rounds each character and ignores kerning. To match a browser layout, shape with `rustybuzz` on the font bytes (`MediaProvider::get_all_font_data()`). With `letter-spacing`, Chrome keeps kerning and only turns ligatures off; it also never kerns across two font files (Be Vietnam Pro loads as separate Latin and Vietnamese subsets), so shape in the same runs Chrome uses.
 - **Masks** are a `<clipPath>` with 0.32em above the cap height and 0.18em below the baseline, as in HyperFrames. The build cannot switch clips off from outside, so the clip probe does not apply: look at the contact sheet and at the first frame of each reveal yourself. The kinetic-title brief starts letters at yPercent 115, so stacked marks (Ẩ, Ữ) peek out of the mask at frame 0 on every engine; a new brief should start at 150–160 (rule 5).
 - **Determinism.** Values depend on `frame.seconds()` only: no clocks, no randomness, no network. Validate scans the `.rs` files for these.
 - **Porting GSAP.** Copy the eases as in [Remotion entries](#remotion-entries), and convert CSS layout to absolute coordinates (Be Vietnam Pro: ascender 1000, descender −265 per 1000 units). The `kinetic-title` port scores SSIM 0.992 against the HyperFrames poster.

@@ -1,0 +1,173 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "product-launch-30s",
+  "kind": "template",
+  "status": "tested",
+  "title": { "vi": "Phim ra mắt sản phẩm 30 giây", "en": "30-second product launch film" },
+  "summary": {
+    "vi": "Một phim ra mắt trọn vẹn trong 30 giây: vấn đề, sản phẩm xuất hiện, ba tính năng diễn ra trên giao diện vẽ bằng HTML, một con số minh hoạ, rồi màn kết kêu gọi hành động. Mỗi cảnh chuyển sang cảnh sau qua một vật có sẵn trên màn hình.",
+    "en": "A complete launch film in 30 seconds: the problem, the product reveal, three features played out on UI drawn in HTML, one illustrative number, then the call-to-action end card. Each scene hands over to the next through something already on screen."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Mở đầu trên nền tối: \"Cuộc họp vừa xong. Ghi chú thì mỗi nơi một mẩu.\" trong khi giấy nhớ, tin nhắn và file ghi âm rơi xuống chồng lên nhau. Tất cả bị hút vào một điểm giữa khung, nơi biểu tượng Nhịp bật ra, rồi tên và câu \"Bạn nói, Nhịp viết.\" hiện lên. Biểu tượng bay xuống, thu nhỏ thành nút ghi âm, và màn hình ứng dụng mở ra từ chính nút đó. Trên một sân khấu sáng: bấm ghi, sóng âm chạy; bấm dừng, bản ghi gập thành một dòng và lời nói được gõ ra thành văn bản, dấu câu và chữ hoa loé màu nhấn khi xuất hiện; hai cụm trong bản chép lời sáng lên và rơi thành hai việc cần làm. Cả thế giới sáng quất sang trái, con số 3,5 giờ (ghi rõ là số liệu minh hoạ) đếm lên trên nền tối, rồi màn kết: biểu tượng được rót đầy màu, lời kêu gọi và địa chỉ web đứng yên đến hết.",
+      "en": "It opens on a dark ground: \"The meeting just ended. The notes are all over the place.\" while sticky notes, chat bubbles and a voice memo pile up. Everything is pulled into one point at the centre, where the Nhịp mark springs out, then the name and \"You talk. Nhịp writes.\" land. The mark flies down, shrinks into the record button, and the app screen opens out of that button. On a light stage: record is tapped and the waveform runs; stop is tapped, the recording folds into one row and the speech types out as text, punctuation and capitals flashing the accent as they appear; two phrases in the transcript light up and drop into a to-do list. The light world whips off to the left, 3.5 hours (labelled as an illustrative figure) counts up on the dark ground, then the end card: the mark fills with colour, the call to action and the URL hold to the end."
+    },
+    "what_to_change": {
+      "vi": "Ngôn ngữ, màu nhấn, tên sản phẩm, lời kêu gọi và địa chỉ web là biến; để trống lời kêu gọi thì dùng câu mặc định của ngôn ngữ, *từ trong dấu sao* mang màu nhấn. Mọi chữ khác (mẩu ghi chú, tiêu đề tính năng, nhãn giao diện, bản chép lời, việc cần làm, con số) nằm trong bảng COPY, mỗi ngôn ngữ một bản; [ngoặc vuông] trong bản chép lời đánh dấu cụm sẽ thành việc cần làm. Mọi mốc thời gian nằm trong bảng T; mỗi cảnh là một clip có data-start và data-duration bao quanh các mốc đó.",
+      "en": "Language, accent colour, product name, call to action and URL are variables; an empty call to action uses the language's default line, and *starred words* take the accent. All other text (the note scraps, feature titles, UI labels, transcript, to-dos, the number) lives in the COPY table, one per language; [square brackets] in the transcript mark the phrases that become to-dos. Every beat time lives in the T table; each scene is a clip whose data-start and data-duration cover those times."
+    },
+    "how_built": {
+      "vi": "Một composition HyperFrames với một timeline GSAP dừng sẵn; năm cảnh là năm section có class clip nên Studio hiện mỗi cảnh một làn. Giữ một file thay vì sub-composition vì khối của thư viện được cài bằng một file duy nhất. Giao diện ứng dụng là HTML/CSS, không ảnh. Màn hình ứng dụng mở bằng clip-path hình tròn tâm ở nút ghi âm; cú quất ngang là translate cộng blur. Sóng âm lấy độ cao từ hàm băm theo thời gian; bản chép lời được chuẩn hoá NFC, tách grapheme bằng Intl.Segmenter và đặt sẵn đúng chỗ trước khi gõ, nên dấu không rời chữ và dòng không nhảy. Con số định dạng bằng Intl.NumberFormat (vi 3,5, en 3.5). Chữ trồi lên trong mặt nạ chừa 0,32 em phía trên, 0,22 em phía dưới và bắt đầu từ yPercent 155.",
+      "en": "One HyperFrames composition with a single paused GSAP timeline; the five scenes are five sections with the clip class, so Studio shows one lane per scene. It stays one file rather than sub-compositions because the library's blocks install as a single file. The app UI is HTML/CSS, no images. The app screen opens with a circular clip-path centred on the record button; the whip is a translate plus blur. Waveform heights come from a seeded hash of timeline time; the transcript is NFC-normalised, split into graphemes with Intl.Segmenter and laid out in place before it types, so marks never leave their letters and lines never reflow. The number is formatted with Intl.NumberFormat (vi 3,5, en 3.5). Masked type keeps 0.32 em above and 0.22 em below and starts at yPercent 155."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Video ra mắt ứng dụng hoặc tính năng mới cho mạng xã hội, trang chủ, buổi giới thiệu",
+      "Khung sườn cho một phim 25–30 giây có cốt truyện: vấn đề, giải pháp, bằng chứng, kêu gọi",
+      "Mẫu để học cách nối cảnh bằng vật trên màn hình thay vì mờ dần"
+    ],
+    "en": [
+      "A launch video for an app or a new feature, for social, a homepage or a keynote",
+      "A skeleton for a 25–30 s film with a story: problem, solution, proof, call to action",
+      "A reference for handing scenes over through objects on screen instead of fades"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Quay màn hình thật của sản phẩm (dùng bản ghi màn hình, giữ cấu trúc cảnh)",
+      "Phim có lời thoại dẫn dắt (thêm giọng đọc và giãn nhịp theo lời)",
+      "Số liệu thật chưa có nguồn: con số ở đây chỉ là minh hoạ",
+      "Video dọc 9:16 (bố cục hai cột cần làm lại)"
+    ],
+    "en": [
+      "Real screen recordings of the product (use the recording, keep the scene structure)",
+      "A film driven by voice-over (add the voice and retime to it)",
+      "Real figures without a source: the number here is illustrative only",
+      "Vertical 9:16 video (the two-column layout needs redoing)"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Tên sản phẩm, màu thương hiệu và địa chỉ web",
+      "Một câu nói lên vấn đề, và vài mẩu ghi chú lộn xộn quen thuộc với người xem",
+      "Ba tính năng nối nhau thành một việc thật (ở đây: ghi âm → chép lời → tách việc cần làm)",
+      "Một câu nói mẫu đi xuyên suốt phim",
+      "Một con số có nguồn, hoặc giữ nhãn \"minh hoạ\"",
+      "Nhạc nền và tiếng động (không kèm theo)"
+    ],
+    "en": [
+      "Product name, brand colour and URL",
+      "One line that names the problem, and a few messy notes your viewers recognise",
+      "Three features that chain into one real task (here: record → transcribe → pull out to-dos)",
+      "One sample sentence that travels through the whole film",
+      "A sourced number, or keep the \"illustrative\" label",
+      "Music and sound effects (not included)"
+    ]
+  },
+  "tags": ["launch", "multi-scene", "story", "app-ui", "transitions", "iris", "whip", "typewriter", "count-up", "end-card"],
+  "video_type": ["title", "feature", "app-ui", "stat", "end-card"],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Phim có nhiều giao diện ứng dụng và chữ tiếng Việt, mà HTML/CSS dựng tự nhiên nhất; HyperFrames tua một timeline GSAP theo từng khung nên 30 giây với chữ gõ, sóng âm và chuyển cảnh ra giống hệt nhau mỗi lần xuất, và check bắt chữ tràn hay hiện quá nhanh để đọc.",
+    "en": "The film is mostly app UI and Vietnamese type, which HTML/CSS builds most naturally; HyperFrames seeks one GSAP timeline frame by frame, so 30 seconds of typing, waveform and transitions come out identical on every render, and its check catches text that overflows or leaves before it can be read."
+  },
+  "engine_version": "0.10.49",
+  "libraries": ["gsap@3.15.0"],
+  "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 30, "aspect": "16:9" },
+  "languages": ["vi", "en"],
+  "variables": [
+    { "id": "lang", "type": "enum", "default": "vi", "options": ["vi", "en"], "label": { "vi": "Ngôn ngữ", "en": "Language" } },
+    { "id": "accent", "type": "color", "default": "#ff8a3d", "label": { "vi": "Màu nhấn", "en": "Accent colour" } },
+    { "id": "product", "type": "string", "default": "Nhịp", "label": { "vi": "Tên sản phẩm", "en": "Product name" } },
+    { "id": "cta", "type": "string", "default": "", "label": { "vi": "Lời kêu gọi (để trống: câu mặc định theo ngôn ngữ; *từ nhấn*)", "en": "Call to action (empty: the language's default; *accent words*)" } },
+    { "id": "url", "type": "string", "default": "nhip.example", "label": { "vi": "Địa chỉ web", "en": "URL" } }
+  ],
+  "beats": [
+    { "at": 0, "vi": "Ba mẩu ghi chú đã nằm sẵn trên nền tối, để khung đầu không trống", "en": "Three note scraps are already on the dark ground, so the first frame is never empty" },
+    { "at": 0.15, "vi": "[Câu vấn đề] trồi lên theo từng từ, dòng hai từ 1,05 giây; thêm sáu mẩu ghi chú rơi xuống chồng lên nhau đến giây 3,2", "en": "[Problem line] rises word by word, the second line from 1.05 s; six more scraps drop and pile up until 3.2 s" },
+    { "at": 4.25, "vi": "Câu mờ đi theo từng từ, mọi mẩu ghi chú bị hút vào một điểm giữa khung", "en": "The line blurs away word by word and every scrap is pulled into one point at the centre" },
+    { "at": 4.72, "vi": "Biểu tượng bật ra từ điểm đó, đi lên; [tên sản phẩm] trồi lên theo từng chữ, [câu giới thiệu] hiện rõ dần", "en": "The mark springs out of that point and moves up; [product name] rises letter by letter, [tagline] sharpens in" },
+    { "at": 8.0, "vi": "Biểu tượng bay xuống chỗ nút ghi âm và thu nhỏ bằng nút; giây 8,6 màn hình ứng dụng mở ra từ nút theo hình tròn", "en": "The mark flies to where the record button sits and shrinks to its size; at 8.6 s the app screen opens out of the button in a circle" },
+    { "at": 8.95, "vi": "Tính năng 1: [tiêu đề] hiện rõ từng từ; giây 9,7 bấm ghi, sóng âm màu nhấn chạy, đồng hồ đếm; giây 12,9 bấm dừng", "en": "Feature 1: [title] sharpens in word by word; at 9.7 s record is tapped, the accent waveform runs, the timer counts; at 12.9 s stop" },
+    { "at": 13.05, "vi": "Tính năng 2: bản ghi gập thành một dòng, thẻ bản chép lời trồi lên; [lời nói] được gõ ra từ 13,75 đến 16,35 giây, dấu câu và chữ hoa loé màu nhấn", "en": "Feature 2: the recording folds into one row, the transcript card rises; [speech] types out from 13.75 to 16.35 s, punctuation and capitals flashing the accent" },
+    { "at": 17.25, "vi": "Tính năng 3: bản chép lời lên trên, danh sách việc cần làm trồi lên; hai cụm sáng lên lần lượt và rơi thành hai [việc cần làm]", "en": "Feature 3: the transcript moves up, the to-do list rises; two phrases light up in turn and drop in as two [to-dos]" },
+    { "at": 19.7, "vi": "Giữ yên: tiêu đề, bản chép lời có đánh dấu, danh sách hai việc", "en": "Hold: title, marked-up transcript, the two-item list" },
+    { "at": 22.25, "vi": "Cả thế giới sáng quất sang trái, cảnh con số lao vào từ phải", "en": "The light world whips off to the left, the number scene flies in from the right" },
+    { "at": 22.75, "vi": "[Con số] đếm lên theo định dạng của ngôn ngữ, câu giải thích hiện rõ, nhãn \"Số liệu minh hoạ\"", "en": "[Number] counts up in the language's format, the line sharpens in, the \"Illustrative figure\" label" },
+    { "at": 26.15, "vi": "Con số mờ đi; biểu tượng được rót đầy màu, [tên sản phẩm] hiện bên cạnh", "en": "The number blurs out; the mark fills with colour, [product name] appears beside it" },
+    { "at": 26.85, "vi": "[Lời kêu gọi] trồi lên theo từng từ, rồi [địa chỉ web]; giữ yên từ khoảng 28,2 giây đến hết", "en": "[Call to action] rises word by word, then [URL]; holds still from about 28.2 s to the end" }
+  ],
+  "swaps": {
+    "vi": [
+      "Tên sản phẩm, màu nhấn, lời kêu gọi, địa chỉ web",
+      "Mẩu ghi chú, câu vấn đề, tiêu đề ba tính năng (trong COPY)",
+      "Bản chép lời và việc cần làm: [ngoặc vuông] đánh dấu cụm được tách",
+      "Con số, đơn vị và nhãn minh hoạ",
+      "Biểu tượng: SVG 200×200 dùng hai lần (#s2-mark, #s5-mark)",
+      "Nhịp phim: bảng T trong script, cùng data-start/data-duration của các clip cảnh"
+    ],
+    "en": [
+      "Product name, accent colour, call to action, URL",
+      "Note scraps, problem line, the three feature titles (in COPY)",
+      "Transcript and to-dos: [square brackets] mark the phrases that are pulled out",
+      "The number, its unit and the illustrative label",
+      "The mark: a 200×200 SVG used twice (#s2-mark, #s5-mark)",
+      "Pacing: the T table in the script, plus the scene clips' data-start/data-duration"
+    ]
+  },
+  "artifacts": { "exact": "demo/", "remix_prompt": "prompt.md" },
+  "demo": { "poster_at": 21.5, "baseline_at": [7.5, 21.5, 25.5, 29.5], "brand": "fictional" },
+  "prompt": { "kind": "original" },
+  "made_by": { "agent": "claude-code", "model": "claude-opus-5-5", "iterations": 4, "human_edits": false },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": { "code": "Apache-2.0", "fonts": "OFL-1.1", "images": "none", "audio": "none", "footage": "none" },
+  "accepted_warnings": [
+    {
+      "code": "film_silent",
+      "why": {
+        "vi": "Thư viện không kèm nhạc hay giọng đọc (cần giấy phép riêng và tuỳ từng thương hiệu); known_issues hướng dẫn thêm thẻ <audio> và các mốc nên có tiếng động.",
+        "en": "The library ships no music or voice (they need their own licence and depend on the brand); known_issues explains how to add an <audio> clip and which beats want sound."
+      }
+    },
+    {
+      "code": "composition_file_too_large",
+      "why": {
+        "vi": "Mục được cài vào dự án khác bằng hyperframes add dưới dạng một file khối duy nhất cộng assets/; các file sub-composition riêng sẽ không đi theo khối. Năm cảnh nằm trong một file, chia rõ bằng chú thích và một bảng thời gian T.",
+        "en": "The entry installs into other projects with hyperframes add as a single block file plus assets/; separate sub-composition files would not travel with the block. The five scenes live in one file, divided by comments and one T timing table."
+      }
+    },
+    {
+      "code": "timeline_track_too_dense",
+      "why": {
+        "vi": "Năm phần tử có thời gian chính là năm cảnh, cố ý để Studio hiện mỗi cảnh một làn trong khi vẫn là một file khối.",
+        "en": "The five timed elements are the five scenes, on purpose, so Studio shows one lane per scene while the block stays one file."
+      }
+    },
+    {
+      "code": "nested_structure_needs_subcomposition",
+      "why": {
+        "vi": "Lint khuyên tách mỗi cảnh thành sub-composition; cùng lý do một file khối như trên. Mỗi cảnh là một clip có data-start/data-duration và chỉ tween phần tử con, nên mount probe cho kết quả giống hệt khi đứng riêng.",
+        "en": "Lint suggests a sub-composition per scene; the single-block-file reason above applies. Each scene is a clip with data-start/data-duration that only tweens its children, and the mount probe renders it identically to the standalone demo."
+      }
+    }
+  ],
+  "known_issues": {
+    "vi": [
+      "Không có âm thanh: nhạc và giọng đọc để người dùng tự thêm. Đặt file vào assets/audio/ với tên riêng (ví dụ product-launch-30s-music.mp3) rồi thêm <audio id=\"music\" class=\"clip\" data-start=\"0\" data-duration=\"30\" data-volume=\"0.6\" src=\"assets/audio/...\"> vào trong root; tiếng động hợp với các mốc 8,6 (mở ứng dụng), 9,5 và 12,85 (bấm nút), 22,25 (quất) và 26,3 (biểu tượng). Có giọng đọc thì giãn bảng T theo lời và đừng để chữ lặp nguyên văn câu đọc.",
+      "Kéo một clip cảnh trong Studio không kéo theo các tween GSAP của nó: thời gian thật nằm trong bảng T, nên đổi T rồi chỉnh data-start/data-duration cho khớp.",
+      "Việc cần làm được viết tay trong COPY cho khớp với các cụm [ngoặc vuông], không tự suy ra từ bản chép lời.",
+      "Thẻ bản chép lời vừa khoảng 90 ký tự (ba dòng ở 42 px); dài hơn thì danh sách việc cần làm bị đẩy xuống gần mép dưới.",
+      "Đích hút của các mẩu ghi chú tính từ toạ độ trong mảng SCRAPS và một kích thước ước lượng, không đo; mẩu rất dài sẽ hội tụ hơi lệch tâm (khó thấy vì chúng thu nhỏ và mờ đi)."
+    ],
+    "en": [
+      "No audio: music and voice are left to the user. Put the file in assets/audio/ under a unique name (e.g. product-launch-30s-music.mp3) and add <audio id=\"music\" class=\"clip\" data-start=\"0\" data-duration=\"30\" data-volume=\"0.6\" src=\"assets/audio/...\"> inside the root; sound effects fit the beats at 8.6 (the app opens), 9.5 and 12.85 (button taps), 22.25 (the whip) and 26.3 (the mark). With a voice-over, stretch the T table to the voice and don't put the spoken sentence on screen word for word.",
+      "Dragging a scene clip in Studio does not move its GSAP tweens: the real times live in the T table, so change T and then match the clips' data-start/data-duration.",
+      "The to-dos are written by hand in COPY to match the [bracketed] phrases; they are not derived from the transcript.",
+      "The transcript card fits about 90 characters (three lines at 42 px); longer text pushes the to-do list towards the bottom edge.",
+      "The scraps' converge target comes from the coordinates in the SCRAPS array and an estimated size, not a measurement; a very long scrap converges slightly off-centre (hard to see, as they shrink and blur)."
+    ]
+  }
+}

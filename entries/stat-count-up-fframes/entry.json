@@ -1,0 +1,222 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "stat-count-up-fframes",
+  "same_brief_as": "stat-count-up",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Con số đếm lên (fframes)",
+    "en": "Stat count-up (fframes)"
+  },
+  "summary": {
+    "vi": "Cùng brief với mục stat-count-up, dựng bằng fframes (Rust): một con số lớn đếm từ 0 lên, chạm đích rồi khựng nhẹ, kèm nhãn và một câu bối cảnh. Số viết đúng kiểu từng ngôn ngữ: 1.200.000 và \"1,2 triệu\" cho tiếng Việt, 1,200,000 và \"1.2M\" cho tiếng Anh.",
+    "en": "The stat-count-up brief built in fframes (Rust): one big number counts up from zero, lands with a small settle, and comes with a label and a line of context. Numbers follow the language: 1.200.000 and \"1,2 triệu\" in Vietnamese, 1,200,000 and \"1.2M\" in English."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền tối có quầng sáng màu nhấn. Nhãn viết hoa màu nhấn trồi lên, rồi con số cỡ 248 px đếm từ 0 đến 1.200.000 trong khoảng 1,5 giây, một thanh mảnh chạy đầy theo nhịp đếm. Khi chạm đích, con số phồng nhẹ rồi lắng xuống. Câu bối cảnh hiện theo từng từ, trong đó \"1,2 triệu\" được làm đậm. Góc dưới có dòng \"Số liệu minh hoạ\".",
+      "en": "A dark ground with an accent glow. An uppercase accent label rises, then a 248 px number counts from 0 to 1,200,000 in about 1.5 s while a thin bar fills in step. On landing the number swells slightly and settles. The context line arrives word by word, with \"1.2M\" in bold. A small \"Illustrative figure\" line sits at the bottom."
+    },
+    "what_to_change": {
+      "vi": "Con số, nhãn, màu nhấn và ngôn ngữ là cờ dòng lệnh: --value, --label, --accent, --lang. Để trống nhãn thì dùng nhãn mặc định của từng ngôn ngữ. Câu bối cảnh và dòng chú thích nằm trong bảng VI và EN ở src/lib.rs; chỗ {n} được thay bằng con số rút gọn. Con số trên 9.999.999 cần giảm NUM_SIZE (248).",
+      "en": "Value, label, accent and language are command-line flags: --value, --label, --accent, --lang. Leave the label empty to use each language's default. The context line and footnote live in the VI and EN tables in src/lib.rs; {n} becomes the compact number. Values above 9,999,999 need a smaller NUM_SIZE than 248."
+    },
+    "how_built": {
+      "vi": "Một crate Rust trên fframes: mỗi khung hình là một cây SVG do render_frame trả về, Skia vẽ trên GPU (Metal trên macOS, Vulkan trên Linux) rồi FFmpeg mã hoá H.264. Rust không có Intl.NumberFormat, nên cách viết số (nhóm nghìn, dạng rút gọn \"nghìn, triệu, tỷ\" và \"K, M, B\") được viết lại trong src/lib.rs và có test so với kết quả của Chrome. Phép đếm tính từ số thứ tự khung hình, làm tròn như Math.round. Easing chép từ GSAP, kể cả elastic.out lúc chạm đích. Chữ chuẩn hoá NFC, tách grapheme bằng unicode-segmentation, đo bằng rustybuzz trên chính file font; mặt nạ là clipPath chừa 0,32 em phía trên và 0,18 em phía dưới. Be Vietnam Pro không có chữ số đều độ rộng (tabular), nên ở cả ba engine con số đổi bề rộng khi đếm.",
+      "en": "A Rust crate on fframes: every frame is an SVG tree returned by render_frame, drawn by Skia on the GPU (Metal on macOS, Vulkan on Linux) and encoded to H.264 by FFmpeg. Rust has no Intl.NumberFormat, so the number formats (thousands groups, compact \"nghìn, triệu, tỷ\" and \"K, M, B\") are written out in src/lib.rs, with tests against what Chrome returns. The count follows the frame number and rounds like Math.round. The eases are copied from GSAP, including the elastic.out of the landing. Text is NFC-normalised, split into graphemes with unicode-segmentation and measured with rustybuzz on the font file itself; the masks are clipPaths with 0.32 em above and 0.18 em below. Be Vietnam Pro has no tabular figures, so on all three engines the number's width changes as it counts."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Cột mốc người dùng hoặc lượt tải trong video ra mắt",
+      "Render hàng loạt thẻ số liệu (mỗi con số một lệnh render, vài giây một video)",
+      "Nhóm đã viết Rust, hoặc muốn một engine MIT không cần trình duyệt"
+    ],
+    "en": [
+      "A user or download milestone in a launch video",
+      "Rendering stat cards in bulk (one render command per number, seconds per video)",
+      "Teams that already write Rust, or want an MIT engine without a browser"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Nhiều con số cùng lúc hoặc bảng số liệu (dùng mục biểu đồ)",
+      "Số tiền có đơn vị tiền tệ (xem price-card)",
+      "Ngôn ngữ ngoài tiếng Việt và tiếng Anh: cách viết số phải bổ sung trong src/lib.rs",
+      "Ghép vào dự án HyperFrames hoặc Remotion có sẵn (dùng hai mục cùng brief)"
+    ],
+    "en": [
+      "Several numbers at once or a table (use a chart entry)",
+      "Amounts with a currency (see price-card)",
+      "Languages other than Vietnamese and English: their number formats must be added in src/lib.rs",
+      "Mounting inside an existing HyperFrames or Remotion project (use the two same-brief entries)"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Con số thật, có nguồn",
+      "Một nhãn ngắn và một câu bối cảnh cho mỗi ngôn ngữ",
+      "Màu thương hiệu",
+      "Rust và vài thư viện hệ thống (pkg-config, x264, nasm…)"
+    ],
+    "en": [
+      "A real number, with a source",
+      "A short label and one line of context per language",
+      "Your brand colour",
+      "Rust and a few system libraries (pkg-config, x264, nasm…)"
+    ]
+  },
+  "tags": [
+    "stat",
+    "count-up",
+    "number-format",
+    "locale",
+    "mask-reveal",
+    "rust"
+  ],
+  "video_type": [
+    "stat"
+  ],
+  "engine": "fframes",
+  "engine_reason": {
+    "vi": "Khi bạn cần nhiều thẻ số liệu: fframes vẽ bằng Skia trên GPU, không có trình duyệt, nên mỗi video 5,5 giây xong trong khoảng một giây, đổi con số chỉ là đổi cờ --value. Giấy phép MIT. Đổi lại bạn viết Rust, lần build đầu mất vài phút, và cách viết số theo ngôn ngữ nằm trong code của crate thay vì có sẵn như Intl.NumberFormat của trình duyệt; bản HyperFrames cùng brief nhẹ hơn nếu bạn chỉ cần một video.",
+    "en": "When you need many stat cards: fframes draws with Skia on the GPU, with no browser, so each 5.5-second video takes about a second and a new number is just a new --value flag. MIT licensed. The trade-offs are Rust, a first build of a few minutes, and locale number formats that live in the crate's code instead of coming from the browser's Intl.NumberFormat; the HyperFrames version of the same brief is lighter if you need one video."
+  },
+  "engine_version": "1.5.0",
+  "libraries": [
+    "rustybuzz@0.20.1",
+    "unicode-segmentation@1.14.0",
+    "unicode-normalization@0.1.26"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 5.5,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "value",
+      "type": "number",
+      "default": 1200000,
+      "label": {
+        "vi": "Con số",
+        "en": "Value"
+      }
+    },
+    {
+      "id": "label",
+      "type": "string",
+      "default": "",
+      "label": {
+        "vi": "Nhãn (để trống: nhãn theo ngôn ngữ)",
+        "en": "Label (empty: the per-language label)"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ff8a3d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0.15,
+      "vi": "[Nhãn] viết hoa trồi lên từ mặt nạ",
+      "en": "The uppercase [label] rises out of its mask"
+    },
+    {
+      "at": 0.3,
+      "vi": "Số 0 trồi lên",
+      "en": "The 0 rises into place"
+    },
+    {
+      "at": 0.45,
+      "vi": "Đếm từ 0 đến [con số] trong 1,55 giây (power3.out), thanh mảnh chạy đầy cùng nhịp",
+      "en": "Counts from 0 to [value] over 1.55 s (power3.out); the thin bar fills in step"
+    },
+    {
+      "at": 1.9,
+      "vi": "[Câu bối cảnh] hiện theo từng từ, con số rút gọn được làm đậm",
+      "en": "[Context line] arrives word by word, the compact number in bold"
+    },
+    {
+      "at": 2.0,
+      "vi": "Con số chạm đích, phồng 3% rồi lắng xuống (elastic)",
+      "en": "The number lands, swells 3% and settles (elastic)"
+    },
+    {
+      "at": 5.05,
+      "vi": "Cả khối trượt lên và mờ đi",
+      "en": "The block lifts and fades out"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Con số (cờ --value)",
+      "Nhãn (cờ --label)",
+      "Màu nhấn (cờ --accent)",
+      "Câu bối cảnh và dòng chú thích (bảng VI, EN trong src/lib.rs)",
+      "Độ dài phép đếm: COUNT_FOR trong src/lib.rs"
+    ],
+    "en": [
+      "Value (--value flag)",
+      "Label (--label flag)",
+      "Accent colour (--accent flag)",
+      "Context line and footnote (VI, EN tables in src/lib.rs)",
+      "Count length: COUNT_FOR in src/lib.rs"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 3.8,
+    "baseline_at": [
+      3.2,
+      4.5
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "iterations": 4,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  }
+}

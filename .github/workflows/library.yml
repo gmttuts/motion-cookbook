@@ -14,14 +14,15 @@ permissions:
 env:
   HYPERFRAMES_NO_TELEMETRY: "1"
   HYPERFRAMES_NO_UPDATE_CHECK: "1"
+  HYPERFRAMES_NO_WARM_CHECK: "1"
 
 jobs:
   validate:
     # Fast and deterministic: schema, manifest/demo agreement, NFC, licences, fonts, remote resources.
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm ci --prefix engines/remotion # validate reads the Element rules from its packages
@@ -35,8 +36,8 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: brew install ffmpeg
       - run: npm ci
@@ -48,7 +49,7 @@ jobs:
       # ones are cached in ~/Library/Caches/ffmpeg-sys-fframes); later builds are incremental.
       - uses: dtolnay/rust-toolchain@stable
       - run: brew install pkg-config x264 x265 opus nasm ninja
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry/index/
@@ -56,6 +57,7 @@ jobs:
             ~/.cargo/git/db/
             ~/Library/Caches/ffmpeg-sys-fframes
             engines/fframes/target
+            !engines/fframes/target/**/incremental
           key: fframes-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('entries/*/demo/Cargo.lock') }}
           restore-keys: fframes-${{ runner.os }}-${{ runner.arch }}-
       - run: node tools/build.mjs
@@ -66,7 +68,7 @@ jobs:
       - run: node tools/site.mjs
         env:
           SITE_URL: ${{ vars.SITE_URL }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: library-dist
@@ -74,7 +76,7 @@ jobs:
             dist/
             !dist/**/.clip-probe
           retention-days: 14
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site/
 
@@ -92,4 +94,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

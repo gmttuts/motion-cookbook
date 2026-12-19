@@ -1,0 +1,261 @@
+<!doctype html>
+<html
+  lang="vi"
+  data-composition-variables='[
+    {"id":"lang","type":"enum","label":"Ngôn ngữ / Language","default":"vi","options":[{"value":"vi","label":"Tiếng Việt"},{"value":"en","label":"English"}]},
+    {"id":"headline","type":"string","label":"Tiêu đề có {n}, để trống để dùng câu theo ngôn ngữ / Headline with {n}, empty for the per-language line","default":""},
+    {"id":"accent","type":"color","label":"Màu nhấn / Accent","default":"#ff8a3d"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Be Vietnam Pro, OFL-1.1 (assets/fonts/BeVietnamPro-OFL.txt). Latin + Vietnamese subsets of each weight. */
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+      /* Scope everything to this composition (not :root, html or #root), so it also works mounted as a block. */
+      [data-composition-id="main"] { --ground: #0d0f14; --ink: #f6f2ea; --muted: #9aa1ad; --accent: #ff8a3d;
+        --land: rgba(246, 242, 234, 0.07); --line: rgba(246, 242, 234, 0.8); --grid: rgba(246, 242, 234, 0.06); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; }
+      [data-composition-id="main"] { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--ground); color: var(--ink); font-family: "Be Vietnam Pro", sans-serif; }
+
+      /* The map: one SVG over the whole frame, in px. Colours come from CSS, so a changed --accent follows once mounted. */
+      #map { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+      #graticule line { stroke: var(--grid); stroke-width: 1.5; }
+      #land path { fill: var(--land); }
+      #coastal path { fill: var(--land); stroke: var(--line); stroke-width: 1.5; stroke-linejoin: round; }
+      #coastal path.near { stroke: none; }
+      .outline { fill: none; stroke: var(--line); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      /* Island groups: the same fill and line as the mainland, drawn as dots (each island is under a pixel at this scale). */
+      .isl circle { fill: var(--line); }
+      .leader { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+      .pin-body { fill: var(--accent); }
+      .pin-eye { fill: var(--ground); }
+      .pin-base { fill: var(--accent); opacity: 0.45; }
+      .pulse { fill: none; stroke: var(--accent); stroke-width: 3; }
+
+      /* Map labels: HTML over the SVG, placed in px from the same projection. */
+      .city { position: absolute; font-size: 38px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; color: var(--ink); }
+      .group { position: absolute; font-size: 28px; font-weight: 600; line-height: 1.3; color: var(--muted); white-space: nowrap; text-align: center; }
+      .group span { display: block; }
+      #sea { position: absolute; font-size: 28px; font-weight: 400; line-height: 1.4; letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+
+      /* Left column. Masks leave 0.32em above the caps (stacked marks: Ặ, Ố) and 0.18em below the baseline (dot below: ặ, ộ). */
+      #stage { position: absolute; left: 150px; top: 250px; width: 780px; }
+      .mask { overflow: hidden; padding: 0.32em 0.08em 0.18em; margin: -0.32em -0.08em -0.18em; }
+      #eyebrow-mask { font-size: 30px; }
+      #eyebrow { font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); line-height: 1.2; white-space: nowrap; }
+      #lead-mask { font-size: 64px; margin-top: calc(34px - 0.32em); }
+      #lead { font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
+      #count-mask { font-size: 64px; margin-top: calc(6px - 0.32em); }
+      #count-row { display: flex; align-items: baseline; gap: 0.32em; white-space: nowrap; }
+      /* Tabular figures: the count never jitters in width. */
+      #num { font-size: 300px; font-weight: 800; line-height: 0.92; letter-spacing: -0.04em; color: var(--accent);
+        font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; transform-origin: 50% 80%; }
+      #unit { font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+      #sub { margin-top: 40px; font-size: 40px; font-weight: 400; line-height: 1.4; color: var(--muted); max-width: 760px; word-spacing: 0.06em; }
+      #sub .w, #sub .sp { display: inline-block; white-space: pre; }
+      #note { position: absolute; left: 150px; bottom: 80px; font-size: 28px; font-weight: 400; line-height: 1.4; color: #6c7380; letter-spacing: 0.01em; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8.5" data-width="1920" data-height="1080">
+      <!--
+        Map data: Natural Earth 1:10m v5.1.2 (public domain), Vietnam's point-of-view admin-0 layer plus the
+        admin-0 disputed-areas layer for every island of Quần đảo Hoàng Sa and Quần đảo Trường Sa, all drawn as
+        Vietnam. Spherical Mercator, simplified to 0.45 px. Source and processing: assets/map-vietnam-pins/SOURCE.md.
+      -->
+      <svg id="map" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<!--@MAP-->
+        <g id="leaders"></g>
+        <g id="pins"></g>
+      </svg>
+      <div id="labels"></div>
+      <div id="stage">
+        <div id="eyebrow-mask" class="mask"><div id="eyebrow">Mạng lưới Nhịp</div></div>
+        <div id="lead-mask" class="mask"><div id="lead">Nhịp có mặt ở</div></div>
+        <div id="count-mask" class="mask"><div id="count-row"><span id="num">0</span><span id="unit">thành phố</span></div></div>
+        <div id="sub">Văn phòng và đội hỗ trợ ngay tại chỗ.</div>
+      </div>
+      <div id="note">Số liệu minh hoạ · Bản đồ: Natural Earth</div>
+    </div>
+    <script>
+      // Sample data: fictional offices of "Nhịp". Coordinates are WGS84 (lon, lat); label offsets are px from the pin,
+      // chosen so every label sits in open sea, clear of the coastline, the island groups and the other labels.
+      const CITIES = [
+        { vi: "Hà Nội", en: "Hanoi", lon: 105.8542, lat: 21.0285, dx: 96, dy: 82 },
+        { vi: "Đà Nẵng", en: "Da Nang", lon: 108.2022, lat: 16.0544, dx: 92, dy: 66 },
+        { vi: "TP. Hồ Chí Minh", en: "Ho Chi Minh City", lon: 106.7009, lat: 10.7769, dx: 64, dy: 82 },
+      ];
+      // Map labels for the two island groups and the sea, at fixed geographic points.
+      const PLACES = {
+        hs: { lon: 111.95, lat: 17.45, align: "center" },
+        ts: { lon: 115.85, lat: 11.75, align: "right" },
+        sea: { lon: 112.1, lat: 13.35 },
+      };
+      const COPY = {
+        vi: { locale: "vi-VN", eyebrow: "Mạng lưới Nhịp", headline: { other: "Nhịp có mặt ở {n} thành phố" },
+              sub: "Văn phòng và đội hỗ trợ ngay tại chỗ.", note: "Số liệu minh hoạ · Bản đồ: Natural Earth",
+              hs: ["QĐ. Hoàng Sa"], ts: ["QĐ. Trường Sa"], sea: "Biển Đông" },
+        en: { locale: "en-US", eyebrow: "The Nhịp network", headline: { one: "Nhịp is now in {n} city", other: "Nhịp is now in {n} cities" },
+              sub: "Offices and local support teams.", note: "Sample data · Map: Natural Earth",
+              hs: ["Hoang Sa (Paracel)", "Islands"], ts: ["Truong Sa (Spratly)", "Islands"], sea: "East Sea" },
+      };
+      // Mercator projection fitted to the frame (same constants that placed the outline): lon/lat in degrees -> px.
+      const PROJ = /*@PROJ*/null;
+      const RAD = Math.PI / 180;
+      const mercY = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * RAD) / 2));
+      const project = (lon, lat) => [PROJ.ox + (lon - PROJ.lon0) * RAD * PROJ.s, PROJ.oy + (mercY(PROJ.lat1) - mercY(lat)) * PROJ.s];
+
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const lang = vars.lang === "en" ? "en" : "vi";
+      const copy = COPY[lang];
+      const nfc = (s) => String(s).normalize("NFC"); // decomposed marks split apart and miss the font subset
+      // This composition's own root: "main" standalone, the entry id once installed as a block.
+      const ROOT = document.querySelector('[data-composition-id="main"]');
+      const $ = (sel) => ROOT.querySelector(sel);
+      const SVG = "http://www.w3.org/2000/svg";
+      ROOT.lang = lang;
+      // Mounted, HyperFrames wraps the content in an inner root that re-declares the defaults: set both.
+      const setVar = (name, value) => { for (const el of [ROOT, ...ROOT.querySelectorAll(":scope > [data-hf-inner-root]")]) el.style.setProperty(name, value); };
+      if (vars.accent) setVar("--accent", vars.accent);
+
+      // Headline: "{n}" splits it into the lead line and the unit after the counter (no "{n}": all of it is the lead line).
+      // A custom headline is used as is; the default English one picks "city" or "cities" with Intl.PluralRules.
+      const custom = typeof vars.headline === "string" && vars.headline.trim() ? nfc(vars.headline.trim()) : null;
+      const plural = new Intl.PluralRules(copy.locale);
+      const forms = custom ? { other: custom } : copy.headline;
+      const partsFor = (n) => { const [before, after = ""] = nfc(forms[plural.select(n)] ?? forms.other).split("{n}"); return [before.trim(), after.trim()]; };
+      const fmt = new Intl.NumberFormat(copy.locale, { maximumFractionDigits: 0 });
+      const num = $("#num"), unit = $("#unit");
+      $("#lead").textContent = partsFor(CITIES.length)[0];
+      $("#eyebrow").textContent = nfc(copy.eyebrow);
+      $("#note").textContent = nfc(copy.note);
+      const sub = $("#sub");
+      sub.textContent = "";
+      nfc(copy.sub).split(/(\s+)/).filter(Boolean).forEach((w) => {
+        const s = document.createElement("span");
+        s.className = /^\s+$/.test(w) ? "sp" : "w";
+        s.textContent = w;
+        sub.appendChild(s);
+      });
+      const showCount = (n) => { num.textContent = fmt.format(n); unit.textContent = partsFor(n)[1]; };
+      showCount(0);
+
+      // Map labels (HTML) and pins (SVG), placed from the projection.
+      const labels = $("#labels"), pinsG = $("#pins"), leadersG = $("#leaders");
+      // Fixed-size boxes positioned from the projection: no text measuring, so the layout never depends on font timing.
+      const place = (el, x, y, w, align) => {
+        el.style.width = `${w}px`;
+        el.style.textAlign = align;
+        el.style.left = `${align === "center" ? x - w / 2 : align === "right" ? x - w : x}px`;
+        el.style.bottom = `${1080 - y}px`; // bottom edge on the point
+      };
+      const addGroupLabel = (id, lines, p) => {
+        const el = document.createElement("div");
+        el.className = "group";
+        el.id = id;
+        lines.forEach((t) => { const s = document.createElement("span"); s.textContent = nfc(t); el.append(s); });
+        labels.appendChild(el);
+        const [x, y] = project(p.lon, p.lat);
+        place(el, x, y, 420, p.align);
+      };
+      addGroupLabel("hs-label", copy.hs, PLACES.hs);
+      addGroupLabel("ts-label", copy.ts, PLACES.ts);
+      const sea = document.createElement("div");
+      sea.id = "sea";
+      sea.textContent = nfc(copy.sea);
+      labels.appendChild(sea);
+      { const [x, y] = project(PLACES.sea.lon, PLACES.sea.lat); place(sea, x, y, 420, "center"); }
+
+      const PIN = "M0 0C-3.5-9-16-17-16-31A16 16 0 1 1 16-31C16-17 3.5-9 0 0Z";
+      const pins = CITIES.map((c, i) => {
+        const [x, y] = project(c.lon, c.lat);
+        // Leader: from the pin's point to just left of its label.
+        const lx = x + c.dx, ly = y + c.dy;
+        const leader = document.createElementNS(SVG, "path");
+        leader.setAttribute("class", "leader");
+        leader.setAttribute("d", `M${x.toFixed(1)} ${y.toFixed(1)}L${(lx - 12).toFixed(1)} ${ly.toFixed(1)}`);
+        leader.setAttribute("pathLength", "1");
+        leader.setAttribute("stroke-dasharray", "1 2");
+        leader.setAttribute("stroke-dashoffset", "1.02");
+        leader.id = `leader-${i}`;
+        leadersG.appendChild(leader);
+        // Pin: a static translate to the city, and an inner group that GSAP moves (never both on one element).
+        const at = document.createElementNS(SVG, "g");
+        at.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+        at.innerHTML = `<circle class="pulse" id="pulse-${i}" r="14"/><ellipse class="pin-base" id="base-${i}" rx="8" ry="3.5"/>` +
+          `<g id="pin-${i}"><path class="pin-body" d="${PIN}"/><circle class="pin-eye" cx="0" cy="-31" r="6"/></g>`;
+        pinsG.appendChild(at);
+        const label = document.createElement("div");
+        label.className = "city";
+        label.id = `city-${i}`;
+        label.textContent = nfc(c[lang]);
+        labels.appendChild(label);
+        label.style.left = `${lx}px`;
+        label.style.top = `${ly - (38 * 1.3) / 2}px`; // one line of 38 px at line-height 1.3, centred on the leader's end
+        return { x, y };
+      });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const DRAW_AT = 0.35, DRAW_FOR = 2.0;
+      const PIN_AT = 3.05, PIN_GAP = 0.55, FALL = 0.3;
+      const LAND = CITIES.map((_, i) => PIN_AT + i * PIN_GAP + FALL);
+      const EXIT = 8.0, END = 8.5;
+      // String targets such as "#map" resolve inside this composition only, not the host page.
+      gsap.context(() => {
+        tl.fromTo("#graticule", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "sine.out" }, 0)
+          .fromTo("#eyebrow", { yPercent: 155 }, { yPercent: 0, duration: 0.8, ease: "expo.out" }, 0.15)
+          .fromTo("#lead", { yPercent: 155 }, { yPercent: 0, duration: 0.9, ease: "expo.out" }, 0.28)
+          .fromTo("#count-row", { yPercent: 110 }, { yPercent: 0, duration: 1.0, ease: "expo.out" }, 0.42)
+          // Outline: both strokes start at the northern tip; the coast runs down the east, the border down the west.
+          // Tween the attribute, not the CSS property: on pathLength="1" the CSS value jumps in one frame.
+          .fromTo(".outline", { attr: { "stroke-dashoffset": 1.02 } }, { attr: { "stroke-dashoffset": 0 }, duration: DRAW_FOR, ease: "power2.inOut" }, DRAW_AT)
+          .fromTo("#land", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, DRAW_AT + DRAW_FOR - 0.45)
+          .fromTo("#coastal", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, DRAW_AT + DRAW_FOR - 0.5)
+          .fromTo("#hs circle", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(2)", stagger: 0.03 }, 2.15)
+          .fromTo("#ts circle", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(2)", stagger: 0.02 }, 2.2)
+          .fromTo(["#hs-label", "#ts-label"], { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out", stagger: 0.08 }, 2.3)
+          .fromTo("#sea", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 2.35)
+          // The source line arrives with the map it credits.
+          .fromTo("#note", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.out" }, 2.4);
+
+        CITIES.forEach((_, i) => {
+          const t = PIN_AT + i * PIN_GAP, land = LAND[i];
+          // Drop: falls on an ease-in, a short rebound, settles. The base and one pulse ring mark the landing.
+          tl.fromTo(`#pin-${i}`, { y: -120 }, { y: 0, duration: FALL, ease: "power2.in" }, t)
+            .fromTo(`#pin-${i}`, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t)
+            .fromTo(`#pin-${i}`, { y: 0 }, { y: -9, duration: 0.13, ease: "power2.out", immediateRender: false }, land)
+            .fromTo(`#pin-${i}`, { y: -9 }, { y: 0, duration: 0.17, ease: "power2.in", immediateRender: false }, land + 0.13)
+            .fromTo(`#base-${i}`, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "power2.out" }, land - 0.05)
+            .fromTo(`#pulse-${i}`, { scale: 0.3, opacity: 0, transformOrigin: "50% 50%" }, { scale: 3.2, duration: 0.9, ease: "power2.out" }, land)
+            .fromTo(`#pulse-${i}`, { opacity: 0.9 }, { opacity: 0, duration: 0.9, ease: "power1.in", immediateRender: false }, land)
+            .fromTo(`#leader-${i}`, { attr: { "stroke-dashoffset": 1.02 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.35, ease: "power2.out" }, land + 0.05)
+            .fromTo(`#city-${i}`, { x: -18, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, land + 0.2)
+            // The counter takes a small swell as each pin lands, then is still.
+            .fromTo("#num", { scale: 1 }, { scale: 1.06, duration: 0.12, ease: "power2.out", immediateRender: false }, land)
+            .to("#num", { scale: 1, duration: 0.3, ease: "power2.inOut" }, land + 0.12);
+        });
+
+        // The count is a function of timeline time: how many pins have landed. Seeking in any order gives the same frame.
+        const clock = { t: 0 };
+        tl.fromTo(clock, { t: 0 }, { t: END, duration: END, ease: "none", onUpdate: () => showCount(LAND.filter((l) => clock.t >= l).length) }, 0);
+
+        const subAt = LAND[LAND.length - 1] + 0.3;
+        tl.fromTo("#sub .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out", stagger: 0.06 }, subAt)
+          .to("#stage", { y: -40, opacity: 0, duration: 0.45, ease: "power3.in" }, EXIT)
+          .to(["#map", "#labels", "#note"], { opacity: 0, duration: 0.45, ease: "power2.in" }, EXIT + 0.05);
+      }, ROOT);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -36,7 +36,7 @@ The entry's `install` object holds the exact commands. Pick one path.
 1. **Get a project.**
    - With no project yet, download `<library>/dl/starter.zip` and unzip it into a new folder. It has the registry set and an empty root composition whose comment says where scenes go.
    - With an existing project, set `"registry": "<install.registry>"` in its `hyperframes.json`. Note the old value: the field holds one registry, so switch it back afterwards if the person also uses HeyGen's blocks.
-2. **Install the block.** Run `install.add` for each entry, for example `npx --yes hyperframes@0.10.46 add kinetic-title --no-clipboard`. It writes `compositions/<id>.html` and the files under `assets/`.
+2. **Install the block.** Run `install.add` for each entry, for example `npx --yes hyperframes@0.10.49 add kinetic-title --no-clipboard`. It writes `compositions/<id>.html` and the files under `assets/`.
 3. **Mount it.** Paste each `install.mount_snippet` into the root composition.
    - Set `data-start` to where the scene goes: the sum of the durations before it.
    - Give each scene its own `data-track-index`.
@@ -79,7 +79,7 @@ There is nothing to mount: the entry is a standalone Rust crate, licensed MIT (f
 
 ## Check before you deliver
 
-1. HyperFrames: run `npx --yes hyperframes@0.10.46 check --json` in the project and fix every error. Remotion: run `npx tsc --noEmit` and `npx remotion still <composition> --frame=<poster frame>`. fframes: run `cargo run --release -- inspect --lang <lang>` and `cargo run --release -- frame <poster>s --lang <lang>`.
+1. HyperFrames: run `npx --yes hyperframes@0.10.49 check --json` in the project and fix every error. Remotion: run `npx tsc --noEmit` and `npx remotion still <composition> --frame=<poster frame>`. fframes: run `cargo run --release -- inspect --lang <lang>` and `cargo run --release -- frame <poster>s --lang <lang>`.
 2. Snapshot the poster frame (`demo.poster_at`) in each language you use and look at it.
 3. Check that no diacritic is clipped and no line overflows.
 
