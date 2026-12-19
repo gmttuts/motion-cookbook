@@ -669,10 +669,11 @@ a.link:hover{text-decoration:underline}
 .h5b{padding:28px 0 0}
 .h5b-wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
 .h5b-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
-.h5b .h5b-h1{font-size:clamp(30px,3.4vw,48px);line-height:1.05;font-weight:700;letter-spacing:-.035em;text-align:left}
-.h5b .h5b-h1 .h5-ln{display:inline}
-.h5b .h5b-q{margin:0 0 4px;justify-content:flex-end;gap:6px 22px;font-size:13px}
-.h5b .h5b-q a b{font:600 16px var(--mono)}
+.h5b .h5b-h1{font-size:clamp(40px,6.4vw,96px);line-height:1.02;font-weight:800;letter-spacing:-.05em;text-align:left;text-wrap:nowrap}
+.h5b .h5b-h1 .h5-ln{display:block}
+.h5b .h5b-q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--line);max-width:none}
+.h5b .h5b-q a{flex-direction:column;align-items:flex-start;gap:2px;font-size:13.5px;color:var(--ink-3)}
+.h5b .h5b-q a b{font:600 clamp(24px,2.4vw,34px)/1.1 var(--mono);letter-spacing:-.03em;color:var(--ink)}
 .h5b-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,29vw,420px);gap:20px;margin-top:20px;align-items:stretch}
 .h5b .h5-reel{min-width:0}
 .h5b .h5-cta{display:none}
@@ -716,14 +717,17 @@ a.link:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.h5b-pin.out{transition:none}.h5b-pin.in,.h5b-pin.in .h5b-body{animation:none}}
 
 @media (min-width:901px){.h5b-panel{contain:size}} /* the stage + rail set the row height; the panel fills it */
-@media (max-width:1180px){.h5b .h5b-q{display:none}}
+
 @media (max-width:900px){
   .h5b-grid{grid-template-columns:1fr}
   .h5b-body{flex:none;height:220px}
 }
 @media (max-width:640px){
   .h5b{padding-top:20px}
-  .h5b .h5b-h1{font-size:30px}
+  .h5b .h5b-h1{font-size:min(7.5vw,46px);text-wrap:nowrap}
+  html[lang=en] .h5b .h5b-h1{font-size:min(10vw,46px)}
+  .h5b .h5b-q{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:14px}
+  .h5b .h5b-q a b{font-size:24px}
   .h5b .h5b-h1 .h5-ln{display:block}
   .h5b-grid{display:flex;flex-direction:column;gap:0;margin-top:16px}
   .h5b .h5-reel{display:contents}
@@ -830,7 +834,6 @@ a.link:hover{text-decoration:underline}
     <div class="h5b-wrap">
       <div class="h5b-head">
         <h1 class="h5b-h1"><span class="h5-ln" data-i18n="h5.l1">Trọn bộ công thức motion,</span> <span class="h5-ln" data-i18n="h5.l2">không giấu một dòng.</span></h1>
-        <div class="quick h5b-q" id="quick"></div>
       </div>
       <div class="h5b-grid">
         <div class="h5-reel" id="reel">
@@ -870,7 +873,7 @@ a.link:hover{text-decoration:underline}
           <p class="h5b-held" id="h5b-held" data-i18n="hx.held">Đang dừng để bạn đọc</p>
         </aside>
       </div>
-      <p class="band-cr h5-cr" id="band-cr"></p>
+      <div class="quick h5b-q" id="quick"></div>
     </div>
   </section>
 
@@ -1808,8 +1811,6 @@ const H5 = (() => {
     });
     fillRail(); caption(false); panel(false);
     pp.setAttribute("aria-label", MC.t(want ? "h5.pause" : "h5.play"));
-    const nV = D.pl.items.filter((x) => x.preview).length;
-    document.getElementById("band-cr").innerHTML = `<span>${MC.esc(MC.t("h5Cr", [...src.values()].join(", "), [...lics].join(", "), recTitle, recLic))}</span><a href="${MC.withLang("prompt-library.html?media=video")}">${MC.esc(MC.t("bandAll", nV))} →</a>`;
   }
   return { update };
 })();

@@ -7,7 +7,7 @@
   const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   const rnd = (seed) => () => { seed = (seed + 0x6d2b79f5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const hue = (it) => { const e = (it && it.engines && it.engines[0]) || ""; return e in HUE ? HUE[e] : [24, 150, 215, 278, 330, 190][hash(it && it.id) % 6]; };
+  const hue = (it) => { const e = (it && it.engines && it.engines[0]) || (window.MC_ENGINE && it && window.MC_ENGINE[it.id]) || ""; return e in HUE ? HUE[e] : [24, 150, 215, 278, 330, 190][hash(it && it.id) % 6]; };
   // One smooth path across a 320x180 frame, three fading copies behind it (motion trail), dots on keyframes.
   function svg(id) {
     const r = rnd(hash(id)); const pts = []; let x = -20, y = 50 + r() * 70;
@@ -26,5 +26,11 @@
   }
   // Fill: the motif alone, for a box that already shows the name elsewhere.
   const fill = (it) => `<div class="mc-cv mc-fill" style="--cv-h:${hue(it)}">${svg(it.id)}</div>`;
-  window.MC_COVER = { hue, svg, card, fill };
+  // Mini: turn a small square thumbnail (initials) into the motif, tinted like the item's card cover.
+  function mini(el) {
+    const id = el.dataset.thumb; if (!id) return;
+    el.classList.add("mc-cv", "mc-mini"); el.style.setProperty("--cv-h", hue({ id }));
+    el.innerHTML = svg(id);
+  }
+  window.MC_COVER = { hue, svg, card, fill, mini };
 })();

@@ -25,3 +25,6 @@
 [data-theme=dark] .textonly.mc-tx .cv-ln,[data-theme=dark] .textonly.mc-tx .cv-tr{stroke:hsl(var(--cv-h) 70% 62%)}
 [data-theme=dark] .textonly.mc-tx .cv-dt{fill:hsl(var(--cv-h) 70% 62%)}
 @media (max-width:420px){.mc-cv.mc-card .cv-name{font-size:17px}}
+.mc-cv.mc-mini{color:transparent!important;font-size:0!important;border-color:transparent}
+.mc-cv.mc-mini .cv-tr{display:none}
+.mc-cv.mc-mini .cv-ln{stroke-width:2}

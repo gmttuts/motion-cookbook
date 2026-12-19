@@ -620,6 +620,8 @@ const cmpData = (lang) => `<template id="cmp-data">${pairs.map((ids) => `<sectio
   const page = buildWeb({
     root: ROOT, write, href, abs, config, LANGS, build, fontCss, fontPreload: fontFace,
     thumbs: Object.keys(PREV).filter((k) => PREV[k]?.file).sort(),
+    // First engine of each directory item: a generated cover takes its tint from it.
+    coverEngines: Object.fromEntries([...DIR.skills, ...DIR.prompts].map((d) => [d.id, d.engines?.[0] || ""])),
     defaultPromptId: PL.items.find((it) => PLPREV[it.id])?.id || PL.items[0]?.id,
     defaultRecipeId: api.find((a) => a.id === "kinetic-title") ? "kinetic-title" : api[0].id,
   });

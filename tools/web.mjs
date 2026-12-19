@@ -136,7 +136,10 @@ function patchJs(js, name, ctx) {
   // palette preview of an item without an image gets the motif instead of its initials.
   must('return `<div class="textonly" data-excerpt="${esc(it.id)}">', 'return `<div class="textonly mc-tx" data-excerpt="${esc(it.id)}" style="--cv-h:${MC_COVER.hue(it)}">${MC_COVER.svg(it.id)}', "text tile cover");
   must('`<div style="position:absolute;inset:0;display:grid;place-items:center;font:600 28px var(--mono);color:var(--ink-3)">${esc(initials(it))}</div>`', "MC_COVER.fill(it)", "palette cover");
-  return COVER_JS + "\n" + js + LINKFIX;
+  // Small square thumbnails (skills list, home rows, palette rows): the cover's motif instead of initials.
+  must('probeThumb(el.dataset.thumb).then((ok) => { if (ok) el.innerHTML = `<img src="${skillThumb(el.dataset.thumb)}" alt="" loading="lazy">`; }); });',
+    'probeThumb(el.dataset.thumb).then((ok) => { if (ok) el.innerHTML = `<img src="${skillThumb(el.dataset.thumb)}" alt="" loading="lazy">`; else if (window.MC_COVER) MC_COVER.mini(el); }); });', "mini cover");
+  return `window.MC_ENGINE = ${json(ctx.coverEngines || {})};\n` + COVER_JS + "\n" + js + LINKFIX;
 }
 
 /* ---------- template parsing ---------- */
