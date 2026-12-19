@@ -571,7 +571,10 @@ a.link:hover{text-decoration:underline}
 .h5-cap :focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 /* chapter rail */
-.h5-rail{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:12px}
+.h5-rail{position:relative;display:flex;gap:10px;margin-top:9px;padding:3px 0 2px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.h5-rail::-webkit-scrollbar{display:none}
+.h5-rail.at-end{-webkit-mask-image:none;mask-image:none}
+.h5-rail>.h5-ch{flex:0 0 calc((100% - 50px) / 6);scroll-snap-align:start}
 .h5-ch{display:flex;flex-direction:column;gap:7px;min-width:0;padding:0;border:0;background:none;text-align:left;color:var(--ink-3);border-radius:8px}
 .h5-ch-p{position:relative;aspect-ratio:16/9;border-radius:7px;overflow:hidden;background:var(--sunken)}
 .h5-ch-p img{width:100%;height:100%;object-fit:cover;opacity:.5;filter:saturate(.7);transition:opacity .2s ease,filter .2s ease}
@@ -581,9 +584,9 @@ a.link:hover{text-decoration:underline}
 .h5-ch-bar i{position:absolute;inset:0;background:var(--ink-3);transform:scaleX(0);transform-origin:left center}
 .h5-ch.done .h5-ch-bar i{transform:scaleX(1)}
 .h5-ch[aria-selected=true] .h5-ch-bar i{background:var(--accent)}
-.h5-ch-l{display:flex;align-items:baseline;gap:6px;min-width:0;font-size:12px;line-height:1.35;min-height:2.7em}
+.h5-ch-l{display:flex;align-items:baseline;gap:6px;min-width:0;font-size:12.5px;line-height:1.35}
 .h5-ch-n{font:500 11px var(--mono);flex:none}
-.h5-ch-t{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink-3);transition:color .15s ease}
+.h5-ch-t{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-3);transition:color .15s ease}
 .h5-ch[aria-selected=true] .h5-ch-p img{opacity:1;filter:none}
 .h5-ch[aria-selected=true] .h5-ch-p::after{box-shadow:inset 0 0 0 2px var(--accent)}
 .h5-ch[aria-selected=true] .h5-ch-t{color:var(--ink);font-weight:600}
@@ -639,7 +642,7 @@ a.link:hover{text-decoration:underline}
   .h5-cta:focus-visible{outline-color:var(--accent)}
   .h5-rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 2px;scroll-padding:0 var(--gut);margin-top:14px;scrollbar-width:none}
   .h5-rail::-webkit-scrollbar{display:none}
-  .h5-ch{flex:0 0 116px;scroll-snap-align:start}
+  .h5-rail>.h5-ch{flex:0 0 116px;scroll-snap-align:start}
   .h5 .h5-cr{padding:0 var(--gut)}
 }
 
@@ -833,7 +836,7 @@ a.link:hover{text-decoration:underline}
   <section class="hero h5 h5b" id="h5">
     <div class="h5b-wrap">
       <div class="h5b-head">
-        <h1 class="h5b-h1"><span class="h5-ln" data-i18n="h5.l1">Trọn bộ công thức motion,</span> <span class="h5-ln" data-i18n="h5.l2">không giấu một dòng.</span></h1>
+        <h1 class="h5b-h1"><span class="h5-ln" data-i18n="h5.l1">Trọn bộ công thức motion</span> <span class="h5-ln" data-i18n="h5.l2">không giấu một dòng</span></h1>
       </div>
       <div class="h5b-grid">
         <div class="h5-reel" id="reel">
@@ -1541,7 +1544,7 @@ Object.assign(MC.S.en, {
    Cut = clip-path wipe 340 ms (strong ease-in-out) + accent hairline on the wipe edge + the outgoing shot pushed 6 %.
    Reduced motion: posters only, no autoplay, chapters crossfade 200 ms; the play button still works on request. */
 Object.assign(MC.S.vi, {
-  "h5.l1": "Trọn bộ công thức motion,", "h5.l2": "không giấu một dòng.",
+  "h5.l1": "Trọn bộ công thức motion", "h5.l2": "không giấu một dòng",
   "h5.sub": "Prompt, skill và bộ sưu tập motion cho Claude, Codex và Gemini. Miễn phí, ghi rõ nguồn và giấy phép từng mục.",
   "h5.reel": "Showreel: video xem trước của prompt và công thức", "h5.rail": "Các cảnh trong showreel",
   "h5.take": "Lấy prompt", "h5.recipe": "Mở công thức", "h5.recipeKind": "công thức video", "h5.pause": "Tạm dừng showreel", "h5.play": "Phát showreel",
@@ -1549,7 +1552,7 @@ Object.assign(MC.S.vi, {
   h5Cr: (src, lic, rec, recLic) => `Video xem trước: ${src}, giấy phép ${lic}. ${rec}: Motion Cookbook, ${recLic}.`,
 });
 Object.assign(MC.S.en, {
-  "h5.l1": "Full motion recipes,", "h5.l2": "not a line hidden.",
+  "h5.l1": "Full motion recipes", "h5.l2": "not a line hidden",
   "h5.sub": "Motion prompts, skills and collections for Claude, Codex and Gemini. Free, with the source and licence on every item.",
   "h5.reel": "Showreel: preview videos of prompts and recipes", "h5.rail": "Showreel chapters",
   "h5.take": "Take the prompt", "h5.recipe": "Open the recipe", "h5.recipeKind": "video recipe", "h5.pause": "Pause showreel", "h5.play": "Play showreel",
@@ -1575,7 +1578,7 @@ const H5 = (() => {
   const SITE = MC.SITE;
   const DIR = { mg15: "mg-styles-15", lux: "lucian-uxui-prompt", aml: "ai-motion-library", mp: "motion-prompt" };
   // Editorial running order: alternate dark/light, type/UI/film, so every cut reads as a cut.
-  const PICKS = ["mg15-synthwave", "lux-465-pull-cord-light", "aml-20-mask-reveal", "mg15-bauhaus", "recipe:kinetic-title", "mp-229-gauge-chart", "mg15-collage", "mp-008-kinetic-typography"];
+  const PICKS = ["mg15-synthwave", "lux-465-pull-cord-light", "aml-20-mask-reveal", "mg15-bauhaus", "recipe:kinetic-title", "mp-229-gauge-chart", "mg15-collage", "mp-008-kinetic-typography", "mg15-hud", "lux-022-heart-burst-like", "mg15-aurora-glass", "recipe:map-vietnam-pins", "mp-013-liquid-motion", "mg15-pixel"];
   // Where a clip's own intro is slow (VHS tracking, a blank first half second), the cut starts later in it.
   const FROM = { "mg15-synthwave": 2, "recipe:kinetic-title": 0.5 };
   const BEAT = 0.5, MIN_S = 3.5, MAX_S = 6, ARM_S = 1.2, STALL_MS = 1600;
@@ -1704,6 +1707,7 @@ const H5 = (() => {
       if (!on) bars[j].style.transform = "";
     });
     bars[cur].style.transform = "scaleX(0)";
+    const cb = btns[cur]; if (cb && rail.scrollWidth > rail.clientWidth) { const l = cb.offsetLeft, r = l + cb.offsetWidth; if (l < rail.scrollLeft || r > rail.scrollLeft + rail.clientWidth) rail.scrollTo({ left: Math.max(0, l - (rail.clientWidth - cb.offsetWidth) / 2), behavior: MC.reduced.matches ? "auto" : "smooth" }); }
     // keep the active chapter visible in the phone rail without scrolling the page
     if (rail.scrollWidth > rail.clientWidth + 2) { const b = btns[cur]; const x = b.offsetLeft - rail.clientWidth / 2 + b.offsetWidth / 2; rail.scrollTo({ left: x, behavior: MC.reduced.matches ? "auto" : "smooth" }); }
   }
@@ -1719,6 +1723,8 @@ const H5 = (() => {
       b.setAttribute("aria-label", MC.t("h5Ch", j + 1, CH.length, c.title || c.key));
     });
   }
+  const railEnd = () => rail.classList.toggle("at-end", rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4);
+  rail.addEventListener("scroll", railEnd, { passive: true }); addEventListener("resize", railEnd);
   rail.addEventListener("click", (e) => { const b = e.target.closest(".h5-ch"); if (!b) return; const j = [...rail.children].indexOf(b); if (j === cur && !pending) { clock = 0; const v = vid(layers[front]); if (v.readyState) v.currentTime = CH[cur].from; return; } go(j, j > cur ? 1 : -1, true); });
   rail.addEventListener("keydown", (e) => {
     const k = e.key; let j = null;
