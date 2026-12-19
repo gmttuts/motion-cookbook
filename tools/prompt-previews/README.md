@@ -1,0 +1,22 @@
+# Prompt previews
+
+Short looping videos for prompts in the prompt library, made once on a local machine and committed in
+`prompt-library/media/<source>/`. `prompt-library/previews.json` lists them; `tools/prompt-library.mjs`
+checks that every listed file exists. CI only copies them into the site.
+
+A preview is only made when it shows the source's own work, not our guess at it:
+
+| Source | How | Script |
+|---|---|---|
+| showheyohtaki/motion-prompt (MIT) | Each element's Canvas 2D reference implementation (`api/v1/en/e/NNN.txt` + `api/v1/kit/<pack>.js`) is a pure function of time; it is drawn frame by frame at 30 fps and encoded to H.264, 960x540. | `render-motion-prompt.mjs <checkout>` |
+| Vincentwei1021/mg-styles-15 (MIT, films included) | The author's own films, scaled to 960x540 (vertical 540x960), audio dropped because the soundtracks use samples under their own licences. | `mg-styles-15-films.mjs` |
+| Seokwoooo/lucian-uxui-prompt (MIT) | The repository's own gallery is built from a checkout (`src/build.mjs`); each element runs its own `@demo` steps (a scripted cursor) full screen in headless Chrome, dark theme, English copy; one run is recorded with the DevTools screencast and cropped to the element. | `record-lucian.mjs <checkout>` |
+| apenasdouglas/ai-motion-library (MIT) | The author's four demo GIFs are 2x3 grids, one cell per effect; each of the 24 effects gets its own cell, scaled 2x. The scene recipes have no demo and keep the generated cover. | `ai-motion-library-gifs.mjs` |
+
+Not done: AI CSS Animations (the site's videos are not covered by its CC0 statement for prompts, so they
+are linked, not copied), youtube-ai-motion-graphics and athemeroy (pipeline and research prompts, no
+per-prompt demo of their own).
+
+`previews.json` fields: `video`, `poster` (paths under `prompt-library/`), `width`, `height`,
+`duration_s`, `loop`, `how` (`rendered`, `author-film`, `recorded-demo` or `author-gif`), `from` (the exact source files and commit),
+`credit`.

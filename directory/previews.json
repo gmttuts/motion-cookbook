@@ -1,0 +1,1025 @@
+{
+ "3dviz-pro-max": {
+  "file": "3dviz-pro-max.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/viettranx/3dviz-pro-max/main/docs/demos/harness-village.gif",
+  "credit": "github.com/viettranx/3dviz-pro-max",
+  "fetched": "2026-12-19"
+ },
+ "adobe-agent-skills-after-effects": {
+  "file": "adobe-agent-skills-after-effects.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/aedev-tools/adobe-agent-skills/main/assets/demo.gif",
+  "credit": "github.com/aedev-tools/adobe-agent-skills",
+  "fetched": "2026-12-19"
+ },
+ "adunext-adu-motion-video": {
+  "file": "adunext-adu-motion-video.webp",
+  "source": "site-og",
+  "from": "https://motiongit.com/og/profile-adunext.png",
+  "credit": "github.com/adunext/adu-motion-video",
+  "fetched": "2026-12-19"
+ },
+ "after-effects-mcp-daxperera": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "agent-video-toolkit": {
+  "file": "agent-video-toolkit.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/digitalsamba/agent-video-toolkit/main/assets/banner/toolkit-banner.gif",
+  "credit": "github.com/digitalsamba/agent-video-toolkit",
+  "fetched": "2026-12-19"
+ },
+ "ai-css-animations-motion-prompts": {
+  "file": "ai-css-animations-motion-prompts.webp",
+  "source": "site-og",
+  "from": "https://www.aicssanimations.com/og/directory-Motion-Prompts.png",
+  "credit": "www.aicssanimations.com",
+  "fetched": "2026-12-19"
+ },
+ "anidoodle": {
+  "file": "anidoodle.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1381356320/25714b81-e333-4ef0-ae7a-396a05c370ae",
+  "credit": "github.com/alexgreensh/anidoodle",
+  "fetched": "2026-12-19"
+ },
+ "animation-principles-dylantarre": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "anthropic-slack-gif-creator": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "anything2explainer": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "apenasdouglas-ai-motion-library": {
+  "file": "apenasdouglas-ai-motion-library.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1418958164/2a7e7ebb-56d6-45fc-aa15-9b206dc6422e",
+  "credit": "github.com/apenasdouglas/ai-motion-library",
+  "fetched": "2026-12-19"
+ },
+ "athemeroy-awesome-claude-5-5-videos": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "autoae-prompt-world": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "awesome-claude-motion-graphics": {
+  "file": "awesome-claude-motion-graphics.webp",
+  "source": "site-og",
+  "from": "https://awesomeclaude.ai/og-claude-motion-graphics.png",
+  "credit": "github.com/webfuse-com/awesome-claude",
+  "fetched": "2026-12-19"
+ },
+ "awesome-code-video": {
+  "file": "awesome-code-video.webp",
+  "source": "site-og",
+  "from": "https://awesomecodevideo.com/art/code-in-motion.webp",
+  "credit": "github.com/imjszhang/awesome-code-video",
+  "fetched": "2026-12-19"
+ },
+ "bang-motion": {
+  "file": "bang-motion.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/bangtutorial/bang-motion/main/docs/gallery/hero.jpg",
+  "credit": "github.com/bangtutorial/bang-motion",
+  "fetched": "2026-12-19"
+ },
+ "barty-bart-motion-graphics": {
+  "file": null,
+  "source": "cover",
+  "skip": "blank frame"
+ },
+ "beutl": {
+  "file": "beutl.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/b-editor/beutl/main/assets/screenshots/screenshot-light-dark.png",
+  "credit": "github.com/b-editor/beutl",
+  "fetched": "2026-12-19"
+ },
+ "beyond-media-motion-library": {
+  "file": "beyond-media-motion-library.webp",
+  "source": "site-og",
+  "from": "https://beyond-media.ai/motion-library/og.png?v=1",
+  "credit": "beyond-media.ai",
+  "fetched": "2026-12-19"
+ },
+ "blender-lab-mcp": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "blender-skills-arjun988": {
+  "file": null,
+  "source": "cover",
+  "skip": "dark crop"
+ },
+ "blender-skills-el4cteo": {
+  "file": null,
+  "source": "cover",
+  "skip": "banner text cropped"
+ },
+ "brag": {
+  "file": "brag.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/latent-spaces/brag/main/docs/assets/hero.png",
+  "credit": "github.com/latent-spaces/brag",
+  "fetched": "2026-12-19"
+ },
+ "buildfast-generative-film": {
+  "file": "buildfast-generative-film.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/buildfastwithai/buildfast-skills/main/assets/readme/buildfast-skills-banner.png",
+  "credit": "github.com/buildfastwithai/buildfast-skills",
+  "fetched": "2026-12-19"
+ },
+ "capcut-cli": {
+  "file": "capcut-cli.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1209237271/ee0a6889-caff-4d6e-81e1-bf52f88392c2",
+  "credit": "github.com/renezander030/capcut-cli",
+  "fetched": "2026-12-19"
+ },
+ "carat-prompt-gallery": {
+  "file": "carat-prompt-gallery.webp",
+  "source": "site-og",
+  "from": "https://assets.carat-api.im/upload_from_app/2317470/20250701/47a0ccf6-11d5-4b07-805e-b27f0b21ada3.png",
+  "credit": "carat.im",
+  "fetched": "2026-12-19"
+ },
+ "cc-blender-skill": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "charlie947-motion-graphics-skills": {
+  "file": "charlie947-motion-graphics-skills.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/charlie947/motion-graphics-skills/main/assets/readme/hero-light.png",
+  "credit": "github.com/charlie947/motion-graphics-skills",
+  "fetched": "2026-12-19"
+ },
+ "chatcut": {
+  "file": "chatcut.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1280129499/8295eced-cfcc-4b43-85f4-58905fc38624",
+  "credit": "github.com/ChatCut-Inc/agent-plugin",
+  "fetched": "2026-12-19"
+ },
+ "cindyxu-motion-graphics-prompt-bank": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "cinema4d-mcp-server": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "cinematic-skill": {
+  "file": "cinematic-skill.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/Moh4696/cinematic-skill/main/examples/film-cold-open.webp",
+  "credit": "github.com/Moh4696/cinematic-skill",
+  "fetched": "2026-12-19"
+ },
+ "cinetic": {
+  "file": "cinetic.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.gif",
+  "credit": "github.com/Leonxlnx/cinetic",
+  "fetched": "2026-12-19"
+ },
+ "claude-animated-shorts": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "claude-animation-base": {
+  "file": "claude-animation-base.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/JohnHeibel/ClaudeAnimationBase/main/docs/emotions.webp",
+  "credit": "github.com/JohnHeibel/ClaudeAnimationBase",
+  "fetched": "2026-12-19"
+ },
+ "claude-animation-skills-artem": {
+  "file": "claude-animation-skills-artem.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/artemnovitckii/claude-animation-skills/main/docs/all-styles.gif",
+  "credit": "github.com/artemnovitckii/claude-animation-skills",
+  "fetched": "2026-12-19"
+ },
+ "claude-motion-design-howseen": {
+  "file": "claude-motion-design-howseen.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/howseen-ai/claude-motion-design/main/examples/howseen-launch/preview.gif",
+  "credit": "github.com/howseen-ai/claude-motion-design",
+  "fetched": "2026-12-19"
+ },
+ "claude-motion-whaleyxbt": {
+  "file": "claude-motion-whaleyxbt.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/whaleyxbt/claude-motion/main/media/preview.gif",
+  "credit": "github.com/whaleyxbt/claude-motion",
+  "fetched": "2026-12-19"
+ },
+ "claude-remotion-skill-haidrrrry": {
+  "file": "claude-remotion-skill-haidrrrry.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/haidrrrry/claude-remotion-skill/main/demo.gif",
+  "credit": "github.com/haidrrrry/claude-remotion-skill",
+  "fetched": "2026-12-19"
+ },
+ "claude-shorts-skills": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "claude-video-effects": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "claudedesignskills": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "concat": {
+  "file": "concat.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1346499044/18d8e9c0-66eb-4459-80cf-27c0a4432094",
+  "credit": "github.com/jub0t/Concat",
+  "fetched": "2026-12-19"
+ },
+ "davinci-resolve-mcp-gursky": {
+  "file": "davinci-resolve-mcp-gursky.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/samuelgursky/davinci-resolve-mcp/main/docs/images/control-panel/01-overview.png",
+  "credit": "github.com/samuelgursky/davinci-resolve-mcp",
+  "fetched": "2026-12-19"
+ },
+ "davinci-resolve-studio-mcp": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "davinci-video-editor-skills": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "design-motion-principles": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "doorlessai-explainer-video": {
+  "file": "doorlessai-explainer-video.webp",
+  "source": "readme",
+  "from": "https://doorlessai.github.io/explainer-video/readme/trailer-hero.webp",
+  "credit": "github.com/doorlessai/explainer-video",
+  "fetched": "2026-12-19"
+ },
+ "emilkowalski-skills": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "explainroo": {
+  "file": "explainroo.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/vincentsch/explainroo/main/docs/media/looks-light.webp",
+  "credit": "github.com/vincentsch/explainroo",
+  "fetched": "2026-12-19"
+ },
+ "expo-animation": {
+  "file": "expo-animation.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/expo/skills/main/assets/expo-skills.png",
+  "credit": "github.com/expo/skills",
+  "fetched": "2026-12-19"
+ },
+ "fcp-mcp-server": {
+  "file": "fcp-mcp-server.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1137106225/baa054a1-527f-4f09-99e3-71ae4ac91449",
+  "credit": "github.com/DareDev256/fcp-mcp-server",
+  "fetched": "2026-12-19"
+ },
+ "ffmpeg-skill": {
+  "file": "ffmpeg-skill.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1356077516/f66b5343-33ba-4d7f-b3cc-72c5eab733f0",
+  "credit": "github.com/kajisho5/ffmpeg-skill",
+  "fetched": "2026-12-19"
+ },
+ "figma-motion-skills": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "fliki-claude-motion-graphics": {
+  "file": "fliki-claude-motion-graphics.webp",
+  "source": "site-og",
+  "from": "https://cdn.fliki.ai/public/image/ogp/default.png",
+  "credit": "fliki.ai",
+  "fetched": "2026-12-19"
+ },
+ "flowith-awesome-gpt-6-3-astra": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "fxhoudinimcp": {
+  "file": "fxhoudinimcp.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1164114452/a00da9a8-bbc4-4861-b32a-f19e860fc249",
+  "credit": "github.com/healkeiser/fxhoudinimcp",
+  "fetched": "2026-12-19"
+ },
+ "genjutsu": {
+  "file": "genjutsu.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/AThevon/genjutsu/main/assets/room.png",
+  "credit": "github.com/AThevon/genjutsu",
+  "fetched": "2026-12-19"
+ },
+ "ghost-editor": {
+  "file": "ghost-editor.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/kurbaitaev/ghost-editor/main/docs/media/styles-grid.gif",
+  "credit": "github.com/kurbaitaev/ghost-editor",
+  "fetched": "2026-12-19"
+ },
+ "godgod126-86-styles-in-motion": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "gsap-framer-scroll-animation-copilot": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "gsap-skills": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "guanmo-awesome-ai-motion": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "guizang-product-video-skill": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "herk-edit-kit": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "html-video-templates": {
+  "file": "html-video-templates.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1250822765/baa561d3-d8a4-4a3f-8fd5-702de97a6d00",
+  "credit": "github.com/nexu-io/html-video",
+  "fetched": "2026-12-19"
+ },
+ "huashu-art-motion": {
+  "file": "huashu-art-motion.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1406706284/9452a39e-6cc8-453b-99d2-2fc49fcf9e89",
+  "credit": "github.com/alchaincyf/huashu-art-motion",
+  "fetched": "2026-12-19"
+ },
+ "huashu-motion": {
+  "file": "huashu-motion.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1424340323/42c72146-fa8c-48c7-b5b8-92f1470bd2bf",
+  "credit": "github.com/alchaincyf/huashu-motion",
+  "fetched": "2026-12-19"
+ },
+ "hyperframes": {
+  "file": "hyperframes.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1177402105/22efe22c-0a60-4b45-90ef-316575d95375",
+  "credit": "github.com/heygen-com/hyperframes",
+  "fetched": "2026-12-19"
+ },
+ "hyperframes-catalog": {
+  "file": "hyperframes-catalog.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1177402105/22efe22c-0a60-4b45-90ef-316575d95375",
+  "credit": "github.com/heygen-com/hyperframes",
+  "fetched": "2026-12-19"
+ },
+ "hyperframes-community-skills": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "hyperframes-mcp": {
+  "file": "hyperframes-mcp.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1177402105/22efe22c-0a60-4b45-90ef-316575d95375",
+  "credit": "github.com/heygen-com/hyperframes",
+  "fetched": "2026-12-19"
+ },
+ "hyperframes-showcase": {
+  "file": "hyperframes-showcase.webp",
+  "source": "site-og",
+  "from": "https://hyperframes.mintlify.site/_mintlify/api/og/v2?division=Start+here&title=Inspiration&description=Videos+people+made%2C+remixed+in+HyperFrames%3A+launch+films%2C+motion+graphics+and+talking-head+edits.+Find+one+you+like+and+remix+it+in+the+Studio+app.&theme=37711af43c85f2bc18cf7933&signature=4562ecb612d4aa9b4e270546db4f78e3644bfa60188c7125e53599287c1c96a2",
+  "credit": "hyperframes.heygen.com",
+  "fetched": "2026-12-19"
+ },
+ "iart-motion-skills": {
+  "file": "iart-motion-skills.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/iart-ai/motion-skills/master/iart-showcase.gif",
+  "credit": "github.com/iart-ai/motion-skills",
+  "fetched": "2026-12-19"
+ },
+ "ibelick-fixing-motion-performance": {
+  "file": "ibelick-fixing-motion-performance.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1477558518/c730d0d0-da60-4e41-9c97-0695d896bcc9",
+  "credit": "github.com/ibelick/skills",
+  "fetched": "2026-12-19"
+ },
+ "impeccable-animate": {
+  "file": "impeccable-animate.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/pbakaus/impeccable/main/docs/images/readme-without.webp",
+  "credit": "github.com/pbakaus/impeccable",
+  "fetched": "2026-12-19"
+ },
+ "jakubkrehel-better-motion": {
+  "file": "jakubkrehel-better-motion.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1296300799/38c70b5c-2231-466d-abbd-84e2657e199e",
+  "credit": "github.com/jakubkrehel/skills",
+  "fetched": "2026-12-19"
+ },
+ "jianying-mcp": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "joeseesun-opus-video-prompts": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "keyframes-packs": {
+  "file": "keyframes-packs.webp",
+  "source": "site-og",
+  "from": "https://getkeyframes.com/cdn/shop/t/25/assets/og-keyframes.jpg?v=132844006275774236351795947865",
+  "credit": "getkeyframes.com",
+  "fetched": "2026-12-19"
+ },
+ "kinocut": {
+  "file": "kinocut.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1187652783/c9fc9fdc-7930-4665-b1ba-c10a7719faaa",
+  "credit": "github.com/KyaniteLabs/kinocut",
+  "fetched": "2026-12-19"
+ },
+ "leadde-awesome-opus-5-5-video-prompts": {
+  "file": "leadde-awesome-opus-5-5-video-prompts.webp",
+  "source": "site-og",
+  "from": "https://leaddeopenlab.github.io/awesome-opus-5-5-video-prompts/assets/source/media/grafikcem-937806/poster.814397d496.webp",
+  "credit": "github.com/LeaddeOpenLab/awesome-opus-5-5-video-prompts",
+  "fetched": "2026-12-19"
+ },
+ "lemo-opuscar": {
+  "file": "lemo-opuscar.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1389011744/04eb4278-1a5c-42b0-8a7e-be7c03f48516",
+  "credit": "github.com/lemomo-ai/lemo-opuscar",
+  "fetched": "2026-12-19"
+ },
+ "li-evan-awesome-opus-5-5-video-prompts": {
+  "file": "li-evan-awesome-opus-5-5-video-prompts.webp",
+  "source": "site-og",
+  "from": "https://li-evan.github.io/awesome-opus-5.5-video-prompts/site/og.png",
+  "credit": "github.com/Li-Evan/awesome-opus-5.5-video-prompts",
+  "fetched": "2026-12-19"
+ },
+ "line-art-animation": {
+  "file": "line-art-animation.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/JDhruv14/line-art-animation/main/media/village.gif",
+  "credit": "github.com/JDhruv14/line-art-animation",
+  "fetched": "2026-12-19"
+ },
+ "lottiefiles-creator-plugin": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "lottiefiles-generative-icons": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "lottiefiles-motion-design-skill": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "lucian-uxui-prompt": {
+  "file": "lucian-uxui-prompt.webp",
+  "source": "site-og",
+  "from": "https://lucianlabs.dev/uxui-prompt/og.png?v=5a0057175582",
+  "credit": "github.com/Seokwoooo/lucian-uxui-prompt",
+  "fetched": "2026-12-19"
+ },
+ "make-the-film": {
+  "file": "make-the-film.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1476346416/b45ce7e1-e55e-43f9-b3fb-4545c58fbece",
+  "credit": "github.com/JamesDimachkie/make-the-film",
+  "fetched": "2026-12-19"
+ },
+ "manim-mcp-server": {
+  "file": null,
+  "source": "cover",
+  "skip": "blank screenshot"
+ },
+ "manim-skill-adithya": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "manim-skill-yusuke": {
+  "file": "manim-skill-yusuke.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/Yusuke710/manim-skill/main/manim_skill.gif",
+  "credit": "github.com/Yusuke710/manim-skill",
+  "fetched": "2026-12-19"
+ },
+ "mblode-ui-animation": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "mcp-aftereffects-kumo": {
+  "file": "mcp-aftereffects-kumo.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1327855429/1f87297f-03e0-43ea-9753-d89f62feaa83",
+  "credit": "github.com/kumoproductions/mcp-aftereffects",
+  "fetched": "2026-12-19"
+ },
+ "mcp-for-blender": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "mengto-skills": {
+  "file": "mengto-skills.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/MengTo/Skills/main/assets/landing-page-skills.gif",
+  "credit": "github.com/MengTo/Skills",
+  "fetched": "2026-12-19"
+ },
+ "mg-styles-15": {
+  "file": "mg-styles-15.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/Vincentwei1021/mg-styles-15/main/docs/readme/cover.webp",
+  "credit": "github.com/Vincentwei1021/mg-styles-15",
+  "fetched": "2026-12-19"
+ },
+ "montaj-turkish": {
+  "file": "montaj-turkish.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/muhammedsevimli/montaj/main/docs/masa.png",
+  "credit": "github.com/muhammedsevimli/montaj",
+  "fetched": "2026-12-19"
+ },
+ "motion-ai-kit": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "motion-graphics-org": {
+  "file": "motion-graphics-org.webp",
+  "source": "site-og",
+  "from": "https://motion-graphics.org/og.jpg?v=1",
+  "credit": "motion-graphics.org",
+  "fetched": "2026-12-19"
+ },
+ "motion-video-kit": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "motion-web-feitangyuan": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "motion2code": {
+  "file": "motion2code.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/lovisdotio/motion2code/main/gallery/think-big/poster.gif",
+  "credit": "github.com/lovisdotio/motion2code",
+  "fetched": "2026-12-19"
+ },
+ "motionmaxxing": {
+  "file": "motionmaxxing.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/Tejashmakwana/motionmaxxing/main/docs/media/hero.gif",
+  "credit": "github.com/Tejashmakwana/motionmaxxing",
+  "fetched": "2026-12-19"
+ },
+ "motionpromptgallery": {
+  "file": "motionpromptgallery.webp",
+  "source": "site-og",
+  "from": "https://motionpromptgallery.pages.dev/og.png",
+  "credit": "github.com/mikenevermiss/motionpromptgallery",
+  "fetched": "2026-12-19"
+ },
+ "motionsites-ai": {
+  "file": "motionsites-ai.webp",
+  "source": "site-og",
+  "from": "https://motionsites.ai/images/social.jpg",
+  "credit": "motionsites.ai",
+  "fetched": "2026-12-19"
+ },
+ "motionvideo-xyz": {
+  "file": "motionvideo-xyz.webp",
+  "source": "site-og",
+  "from": "https://motionvideo.xyz/og.jpg",
+  "credit": "github.com/motionvideohq/motionvideo.xyz",
+  "fetched": "2026-12-19"
+ },
+ "oil-motion": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "onetake": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "open-3d-skills": {
+  "file": "open-3d-skills.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/Moh4696/open-3d-skills/main/assets/cover-light.webp",
+  "credit": "github.com/Moh4696/open-3d-skills",
+  "fetched": "2026-12-19"
+ },
+ "open-design-prompts": {
+  "file": "open-design-prompts.webp",
+  "source": "site-og",
+  "from": "https://r.open-design.ai/files/520e1fa8810923c36611472d205a61d11feb1ee58fcb690e48f79ad0ac726af3",
+  "credit": "open-design.ai",
+  "fetched": "2026-12-19"
+ },
+ "openfilm": {
+  "file": "openfilm.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/openfilm/openfilm/main/docs/openfilm-motion.webp",
+  "credit": "github.com/openfilm/openfilm",
+  "fetched": "2026-12-19"
+ },
+ "openmontage": {
+  "file": "openmontage.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1195360525/9b7633b4-c132-44c4-ad39-656c70b89d55",
+  "credit": "github.com/OpenMontageInc/OpenMontage",
+  "fetched": "2026-12-19"
+ },
+ "openmontage-prompt-gallery": {
+  "file": "openmontage-prompt-gallery.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1195360525/9b7633b4-c132-44c4-ad39-656c70b89d55",
+  "credit": "github.com/OpenMontageInc/OpenMontage",
+  "fetched": "2026-12-19"
+ },
+ "openmotion": {
+  "file": "openmotion.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1235403234/a762853e-11a4-48c1-96a7-12c8e082f031",
+  "credit": "github.com/nexu-io/openmotion",
+  "fetched": "2026-12-19"
+ },
+ "openmotion-templates": {
+  "file": "openmotion-templates.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1235403234/a762853e-11a4-48c1-96a7-12c8e082f031",
+  "credit": "github.com/nexu-io/openmotion",
+  "fetched": "2026-12-19"
+ },
+ "opus-video-skills": {
+  "file": "opus-video-skills.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/tuzhechen2005/opus-video-skills/main/skills/painted-animation/docs/xiaozhen-sheet.jpg",
+  "credit": "github.com/tuzhechen2005/opus-video-skills",
+  "fetched": "2026-12-19"
+ },
+ "opusvideo-awesome-claude-video": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "pixel2motion": {
+  "file": null,
+  "source": "cover",
+  "skip": "logo only"
+ },
+ "pixelfx": {
+  "file": "pixelfx.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/patch-gg/pixelfx/main/docs/readme/montage.gif",
+  "credit": "github.com/patch-gg/pixelfx",
+  "fetched": "2026-12-19"
+ },
+ "premiere-pro-mcp-hetpatel": {
+  "file": "premiere-pro-mcp-hetpatel.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/hetpatel-11/Adobe_Premiere_Pro_MCP/main/images/workspace.png",
+  "credit": "github.com/hetpatel-11/Adobe_Premiere_Pro_MCP",
+  "fetched": "2026-12-19"
+ },
+ "premiere-pro-mcp-leancoderkavy": {
+  "file": "premiere-pro-mcp-leancoderkavy.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1168228320/2e902013-f5d5-4d12-bdff-38aaab27267c",
+  "credit": "github.com/leancoderkavy/premiere-pro-mcp",
+  "fetched": "2026-12-19"
+ },
+ "product-film-skill": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "product-launch-motion": {
+  "file": "product-launch-motion.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1313498910/5cdeeb30-fa9a-49aa-96d1-4e5bf9c217de",
+  "credit": "github.com/AbubakrChan/product-launch-motion",
+  "fetched": "2026-12-19"
+ },
+ "prompt-motion": {
+  "file": "prompt-motion.webp",
+  "source": "site-og",
+  "from": "https://prompt-motion.com/opengraph-image.png?opengraph-image.0u2a7-97cmv1d.png",
+  "credit": "prompt-motion.com",
+  "fetched": "2026-12-19"
+ },
+ "raea": {
+  "file": "raea.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1424671157/9e9abd4d-fcdd-4c35-993e-6e4eef1881d2",
+  "credit": "github.com/shinyobjectz/raea",
+  "fetched": "2026-12-19"
+ },
+ "reanimate": {
+  "file": null,
+  "source": "cover",
+  "skip": "mostly blank"
+ },
+ "remocn": {
+  "file": "remocn.webp",
+  "source": "site-og",
+  "from": "https://remocn.dev/hero.png",
+  "credit": "github.com/Remocn/remocn",
+  "fetched": "2026-12-19"
+ },
+ "remotion-claude-code-plugin": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "remotion-dev-skills": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "remotion-elements": {
+  "file": "remotion-elements.webp",
+  "source": "site-og",
+  "from": "https://www.remotion.dev/img/elements-og.png",
+  "credit": "www.remotion.dev",
+  "fetched": "2026-12-19"
+ },
+ "remotion-mcp": {
+  "file": "remotion-mcp.webp",
+  "source": "site-og",
+  "from": "https://remotion.media/docs/generated/articles-docs-license-mcp.png",
+  "credit": "www.remotion.dev",
+  "fetched": "2026-12-19"
+ },
+ "remotion-mcp-app": {
+  "file": null,
+  "source": "cover",
+  "skip": "blank screenshot"
+ },
+ "remotion-prompt-showcase": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "remotion-studio-webmcp": {
+  "file": "remotion-studio-webmcp.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/274495425/970f34be-47bd-4010-9def-bc1bf7fb0669",
+  "credit": "github.com/remotion-dev/remotion",
+  "fetched": "2026-12-19"
+ },
+ "remotion-superpowers": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "rive-editor-mcp": {
+  "file": "rive-editor-mcp.webp",
+  "source": "site-og",
+  "from": "https://rive.mintlify.site/docs/_mintlify/api/og/v2?division=AI&title=Rive+MCP+Integration&theme=78dee2ce9eb263e339905861&signature=40e0c3c67bffc93f997bedfc597da3bbfae4d859c54dc93432df85dd5f3fe5e1",
+  "credit": "rive.app",
+  "fetched": "2026-12-19"
+ },
+ "rive-skills": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "roo-newsletter-motion-prompts": {
+  "file": "roo-newsletter-motion-prompts.webp",
+  "source": "site-og",
+  "from": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,width=1200,onerror=redirect/uploads/publication/thumbnail/fb8c9560-f48e-4408-840c-21ac3b660a90/landscape_1768760667683.jpg",
+  "credit": "roo.beehiiv.com",
+  "fetched": "2026-12-19"
+ },
+ "rossark-motion-skill": {
+  "file": "rossark-motion-skill.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1429198796/2f578926-6f2d-4b60-99be-cd26fd8146d5",
+  "credit": "github.com/rossark0/rossark-motion-skill",
+  "fetched": "2026-12-19"
+ },
+ "scenes-design": {
+  "file": "scenes-design.webp",
+  "source": "site-og",
+  "from": "https://scenes.design/og.png",
+  "credit": "scenes.design",
+  "fetched": "2026-12-19"
+ },
+ "showheyohtaki-motion-prompt": {
+  "file": "showheyohtaki-motion-prompt.webp",
+  "source": "site-og",
+  "from": "https://showheyohtaki.github.io/motion-prompt/assets/og.png",
+  "credit": "github.com/showheyohtaki/motion-prompt",
+  "fetched": "2026-12-19"
+ },
+ "sirioberati-youtube-ai-motion-graphics": {
+  "file": "sirioberati-youtube-ai-motion-graphics.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/sirioberati/YouTube-AI-Motion-Graphics/main/docs/gifs/D50Venn.gif",
+  "credit": "github.com/sirioberati/YouTube-AI-Motion-Graphics",
+  "fetched": "2026-12-19"
+ },
+ "skillry-ai-videos": {
+  "file": "skillry-ai-videos.webp",
+  "source": "site-og",
+  "from": "https://media.skillry.dev/opus-5-5/_collection/og.6caddfbd6a.png",
+  "credit": "skillry.dev",
+  "fetched": "2026-12-19"
+ },
+ "snapcn": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "spine-animation-ai": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "stickman-video-director": {
+  "file": "stickman-video-director.webp",
+  "source": "readme",
+  "from": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@2697fac5e0466f44098148a52c9648697521b3d6/assets/readme/previews/dark-theme-demo.gif",
+  "credit": "github.com/doorlessai/stickman-video-director",
+  "fetched": "2026-12-19"
+ },
+ "stitch-skills-remotion": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "taste-skill": {
+  "file": "taste-skill.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1162099055/0a968964-fdca-4781-853b-84afc2bc2d31",
+  "credit": "github.com/Leonxlnx/taste-skill",
+  "fetched": "2026-12-19"
+ },
+ "threejs-skills-cloudai": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "tripo-awesome-opus-5-5-prompts": {
+  "file": "tripo-awesome-opus-5-5-prompts.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1383909534/f9a8b432-3ed9-4b6c-837e-f908ec001daa",
+  "credit": "github.com/TripoGrowthLab/awesome-opus-5-5-prompts",
+  "fetched": "2026-12-19"
+ },
+ "vibe-motion-skills": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "video-explainer-petergyang": {
+  "file": "video-explainer-petergyang.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/petergyang/video-explainer/main/assets/review-light.jpg",
+  "credit": "github.com/petergyang/video-explainer",
+  "fetched": "2026-12-19"
+ },
+ "video-podcast-maker": {
+  "file": "video-podcast-maker.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/Agents365-ai/video-podcast-maker/main/images/pipeline.png",
+  "credit": "github.com/Agents365-ai/video-podcast-maker",
+  "fetched": "2026-12-19"
+ },
+ "video-shotcraft": {
+  "file": "video-shotcraft.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1305663861/4b328b82-5651-427a-a3db-57fe949bdcf9",
+  "credit": "github.com/Vincentwei1021/video-shotcraft",
+  "fetched": "2026-12-19"
+ },
+ "video-spec-builder": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "video-talkcraft": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "video-use": {
+  "file": "video-use.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/browser-use/video-use/main/static/video-use-banner.png",
+  "credit": "github.com/browser-use/video-use",
+  "fetched": "2026-12-19"
+ },
+ "videozero-motion-canvas": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "vox-director": {
+  "file": "vox-director.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/Alisa0808/vox-director/main/assets/thumbs/football.jpg",
+  "credit": "github.com/Alisa0808/vox-director",
+  "fetched": "2026-12-19"
+ },
+ "xianyu110-awesome-claude-opus-5-5": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "yihui-awesome-opus5-5-videos": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "youmind-opus-5-5-prompts": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-19"
+ },
+ "zhuyansen-awesome-opus-5-5-video": {
+  "file": null,
+  "source": "cover",
+  "skip": "site image is the author's blog banner, not the collection"
+ }
+}

@@ -1,5 +1,6 @@
 // The prompt library: openly licensed motion prompts imported from other collections, with Vietnamese translations.
-// Data: prompt-library/<source>.json ({ source, items }), licence texts in prompt-library/licenses/<source>.txt.
+// Data: prompt-library/<source>.json ({ source, items }), licence texts in prompt-library/licenses/<source>.txt,
+// preview videos in prompt-library/media/ listed in prompt-library/previews.json.
 // Only CC0-1.0, CC-BY-4.0, MIT and Apache-2.0 sources are allowed; each item keeps its source link and licence.
 // Usage: node tools/prompt-library.mjs   (validates, exits 1 on errors; prints how many items still lack Vietnamese)
 import { readFileSync, existsSync, readdirSync } from "node:fs";
@@ -21,7 +22,7 @@ export function loadPromptLibrary(root) {
   const items = [];
   if (!existsSync(dir)) return { sources, items, errors };
   const ids = new Set();
-  for (const f of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
+  for (const f of readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "previews.json").sort()) {
     let data;
     try { data = JSON.parse(readFileSync(join(dir, f), "utf8")); } catch (e) { errors.push(`${f}: ${e.message}`); continue; }
     const s = data.source || {};
@@ -51,6 +52,19 @@ export function loadPromptLibrary(root) {
       for (const v of [it.title?.vi, it.summary?.vi, it.prompt?.vi, it.title?.en, it.summary?.en]) if (v != null && !nfcOk(v)) e("text is not NFC");
       items.push({ ...it, source: s.id });
     });
+  }
+  // previews.json: { <item id>: { video, poster, width, height, how, credit, ... } }, files under prompt-library/.
+  const pf = join(dir, "previews.json");
+  if (existsSync(pf)) {
+    let pv = {};
+    try { pv = JSON.parse(readFileSync(pf, "utf8")); } catch (e) { errors.push(`prompt-library/previews.json: ${e.message}`); }
+    for (const [id, v] of Object.entries(pv)) {
+      const at = `prompt-library/previews.json (${id})`;
+      if (!ids.has(id)) errors.push(`${at}: no prompt with this id`);
+      for (const k of ["video", "poster", "width", "height", "how", "credit", "from"]) if (v[k] == null) errors.push(`${at}: ${k} missing`);
+      if (!["rendered", "author-film", "recorded-demo", "author-gif"].includes(v.how)) errors.push(`${at}: how must be rendered, author-film, recorded-demo or author-gif`);
+      for (const k of ["video", "poster"]) if (v[k] && !existsSync(join(dir, v[k]))) errors.push(`${at}: ${v[k]} not found`);
+    }
   }
   return { sources, items, errors };
 }

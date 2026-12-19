@@ -105,7 +105,7 @@ async function searchPrompts({ query = "", engine, focus, source, vietnamese, li
     total: scored.length,
     note: plCache.data.note,
     sources: plCache.data.sources.map((x) => ({ id: x.id, name: x.name, license: x.license, url: x.url })),
-    items: scored.slice(0, Math.max(1, Math.min(50, limit))).map(({ it }) => ({ id: it.id, title: it.title, summary: it.summary, source: it.source, license: it.license, has_vi: it.has_vi, engines: it.engines, focus: it.focus, url: it.url })),
+    items: scored.slice(0, Math.max(1, Math.min(50, limit))).map(({ it }) => ({ id: it.id, title: it.title, summary: it.summary, source: it.source, license: it.license, has_vi: it.has_vi, engines: it.engines, focus: it.focus, url: it.url, preview_video: it.preview?.video || null })),
   };
 }
 
