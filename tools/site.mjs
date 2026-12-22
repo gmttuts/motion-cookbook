@@ -189,7 +189,9 @@ for (const x of entries) {
     // Remotion Element: the payload is embedded in the entry pages and served as JSON for `elements use`.
     // Files in demo/public are served next to the payload; `elements use` downloads them into public/.
     for (const rel of remotion.publicFiles(demo)) cpSync(join(demo, "public", rel), join(OUT, "r", "elements", "assets", rel));
+    // Each page embeds the payload in its own language; the JSON stays the entry's default.
     x.element = remotion.elementPayload(e, demo, (rel) => abs(`/r/elements/assets/${rel}`));
+    x.elementHtml = Object.fromEntries(LANGS.map((l) => [l, remotion.elementPayload(e, demo, (rel) => abs(`/r/elements/assets/${rel}`), l).html]));
     write(`r/elements/${id}.json`, JSON.stringify(x.element.payload) + "\n");
     x.sourceLines = readFileSync(join(demo, x.element.file), "utf8").split("\n").length;
     continue;
@@ -658,6 +660,8 @@ const cmpData = (lang) => `<template id="cmp-data">${pairs.map((ids) => `<sectio
       W("recipe", lang, {
         id: a.id, title: `${a.title[lang]} · ${lang === "vi" ? "Công thức video" : "Video recipe"} · ${name[lang]}`, description: a.summary[lang], image: a.preview[lang].poster,
         jsonld: { "@context": "https://schema.org", "@type": "VideoObject", name: a.title[lang], description: a.summary[lang], thumbnailUrl: a.preview[lang].poster, contentUrl: a.preview[lang].video, duration: iso(a.format.duration_s), uploadDate: build, license: SPDX_URL(a.license), isPartOf: site },
+        // `npx remotion elements use <page>` reads this script; without it the command finds no Element.
+        head: byId[a.id].elementHtml ? `\n<script type="application/vnd.remotion.element+json">${byId[a.id].elementHtml[lang]}</script>` : "",
         pre: { detail: `<article class="pre"><h1>${esc(a.title[lang])}</h1><p>${esc(a.summary[lang])}</p><p><a href="${href(`/install/${a.id}.md`)}">install/${a.id}.md</a> · ${esc(a.license)}</p></article>` },
       });
     }
@@ -674,4 +678,7 @@ const skillPath = join(PLUGIN, "skills", "motion-cookbook", "SKILL.md");
 writeFileSync(skillPath, readFileSync(skillPath, "utf8").replace(/(<!-- library-url -->)[^<]*(<!-- \/library-url -->)/, `$1${SITE}$2`));
 
 const size = spawnSync("du", ["-sh", OUT], { encoding: "utf8" }).stdout.split("\t")[0];
+// Guard: `npx remotion elements use <recipe page>` needs the payload in every Remotion recipe page.
+for (const x of entries.filter((x) => x.element)) for (const p of [`e/${x.e.id}`, `en/e/${x.e.id}`])
+  if (!readFileSync(join(OUT, p, "index.html"), "utf8").includes('type="application/vnd.remotion.element+json"')) throw new Error(`${p}: Remotion Element payload missing`);
 console.log(`site: ${api.length} entries (${api.filter((a) => a.engine === "remotion").length} Remotion, ${api.filter((a) => a.engine === "fframes").length} fframes), ${pairs.length} comparisons, directory ${DIR.skills.length} skills + ${DIR.prompts.length} prompt collections, prompt library ${PL.items.length} prompts, ${spawnSync("find", [OUT, "-name", "*.html", "-not", "-path", "*/src/*", "-not", "-path", "*/r/*"], { encoding: "utf8" }).stdout.trim().split("\n").length} pages, ${size} -> site/ (SITE_URL ${SITE})`);

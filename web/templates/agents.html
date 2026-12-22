@@ -707,6 +707,12 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
     <div class="docs">
       <div class="doc">
 
+        <section class="dsec" id="begin" aria-labelledby="h-begin">
+          <h2 id="h-begin" data-i18n="ag.b.h">Lần đầu dùng? Không cần biết code</h2>
+          <p class="sub" data-i18n="ag.b.p"></p>
+          <div id="begin-steps"></div>
+        </section>
+
         <section class="dsec" id="start" aria-labelledby="h-start">
           <h2 id="h-start"><span data-i18n="ag.s.start">Bắt đầu nhanh</span></h2>
           <p class="sub" data-i18n="ag.s.startP">Chọn agent bạn dùng. Claude Code có plugin cài một lệnh; các agent khác dùng skill, tự chạy MCP server, hoặc đọc llms.txt.</p>
@@ -1370,6 +1376,16 @@ const CMD = {
   smoke: `echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | MOTION_COOKBOOK_URL=${PUB} node motion-cookbook/plugins/motion-cookbook/mcp/server.mjs`, // usage line in server.mjs, run locally
   addLib: `npx remotion elements add-library ${PUB}/en/elements/`, // llms.txt
 };
+// Codex declares MCP servers in config.toml or with `codex mcp add` (developers.openai.com/codex/mcp), not in JSON.
+const SERVER_PATH = "/path/to/motion-cookbook/plugins/motion-cookbook/mcp/server.mjs";
+const CODEX_ADD = `codex mcp add motion-cookbook --env MOTION_COOKBOOK_URL=${PUB} -- node ${SERVER_PATH}`;
+const CODEX_TOML = `[mcp_servers.motion-cookbook]
+command = "node"
+args = ["${SERVER_PATH}"]
+
+[mcp_servers.motion-cookbook.env]
+MOTION_COOKBOOK_URL = "${PUB}"`;
+const MCP_FILE = { "gemini-cli": "~/.gemini/settings.json", cursor: "~/.cursor/mcp.json" };
 // plugins/motion-cookbook/.mcp.json as published on GitHub (main)
 const MCP_JSON_PLUGIN = `{
   "mcpServers": {
@@ -1406,6 +1422,14 @@ Object.assign(MC.S.vi, {
   "ag.s.prompts": "Câu lệnh mẫu để thử", "ag.s.promptsP": "Sau khi cài, dán một câu vào agent. Dưới mỗi câu là các công cụ agent sẽ gọi; bấm “Xem kết quả” để chạy thử ngay trên trang.",
   "ag.s.recipe": "Cài một công thức vào dự án", "ag.s.recipeP": "Agent làm việc này cho bạn qua get_entry. Muốn tự làm thì chọn một công thức: lệnh dưới đây lấy thẳng từ trường install trong JSON của công thức đó.",
   "ag.s.ep": "llms.txt và JSON API", "ag.s.notes": "Lưu ý",
+  "ag.b.h": "Lần đầu dùng? Không cần biết code", "ag.toc.begin": "Lần đầu dùng",
+  "ag.b.p": "Motion Cookbook không tự làm ra video. Bạn chọn mẫu ở đây, còn một trợ lý AI trên máy tính của bạn làm ra nó. Motion Cookbook miễn phí; trợ lý AI có thể tính phí riêng.",
+  "ag.b.s1": "Chọn một mẫu", "ag.b.s1p": (a, b) => `Xem video ở ${a} hoặc ${b}, thích mẫu nào thì mở ra và bấm Chép prompt. Ở công thức, dùng tab Prompt remix.`, "ag.b.lib": "thư viện prompt", "ag.b.rec": "trang công thức",
+  "ag.b.s2": "Mở trợ lý AI trên máy tính", "ag.b.s2p": "Cần loại làm việc được với file trên máy, như Claude Code, Codex hoặc Cursor. Trên điện thoại bạn chỉ xem và chép được prompt, chưa làm ra video.",
+  "ag.b.s3": "Dán prompt và nói rõ bạn muốn gì", "ag.b.s3p": "Chép lời nhắn dưới đây, điền nội dung của bạn, rồi dán prompt vào cuối. Trợ lý sẽ hỏi lại khi cần.", "ag.b.msgL": "Lời nhắn mẫu",
+  "ag.b.msg": "Làm giúp tôi video theo prompt ở cuối tin nhắn này.\nTôi không biết code: hãy tự lo phần kỹ thuật và hỏi tôi trước khi cài bất cứ thứ gì lên máy.\nNội dung của tôi: [tên sản phẩm, giá, điểm nổi bật, màu]\nKhung hình: [dọc 9:16 hoặc ngang 16:9]\nLàm xong, cho tôi xem thử trước, rồi xuất file MP4.\n\nPrompt:\n[dán prompt vào đây]",
+  "ag.b.q1": "Chỉ có ChatGPT hoặc Claude trên web?", "ag.b.a1": "Vẫn thử được với prompt tạo hoạt ảnh trong trình duyệt: nhờ trợ lý viết thành một file HTML, lưu lại rồi mở bằng trình duyệt. Cách này thường không cho ra file MP4.",
+  "ag.b.q2": "Dùng CapCut?", "ag.b.a2": "CapCut không đọc được các prompt này. Bạn làm ra file MP4 theo 3 bước trên, rồi đưa file đó vào CapCut để ghép và thêm nhạc.",
   "ag.toc.start": "Bắt đầu nhanh", "ag.toc.support": "Agent nào dùng cách nào", "ag.toc.mcp": "Công cụ MCP", "ag.toc.try": "Thử ngay", "ag.toc.prompts": "Câu lệnh mẫu", "ag.toc.recipe": "Cài một công thức", "ag.toc.ep": "llms.txt và API", "ag.toc.notes": "Lưu ý",
   "ag.f.plugin": "Plugin", "ag.f.ro": "MCP chỉ đọc", "ag.f.tools": (n) => `${n} công cụ`, "ag.f.nokey": "Không cần khoá API", "ag.f.free": "Miễn phí",
   "ag.other": "Agent khác",
@@ -1419,7 +1443,8 @@ Object.assign(MC.S.vi, {
   "ag.alt.skill": "Chỉ cần skill, không cần MCP?", "ag.alt.skillP": "Skill tự đọc JSON API qua HTTP khi không có MCP.",
   "ag.x.badge": "Chưa có plugin riêng", "ag.x.intro": (a) => `Motion Cookbook chưa có gói cài riêng cho ${a}. Hai cách dưới đây chạy được.`,
   "ag.x.s1": "Cài skill", "ag.x.s1p": "README ghi lệnh này cho mọi agent dùng skill. Khi chưa nối MCP, skill tự đọc JSON API và llms.txt qua HTTP.",
-  "ag.x.s2": "Thêm MCP server (tuỳ chọn)", "ag.x.s2p": (a) => `Clone repo rồi khai báo một server stdio trong phần cấu hình MCP của ${a}, với đúng các giá trị dưới đây. Motion Cookbook chưa có hướng dẫn riêng cho ${a}: đặt các giá trị này theo tài liệu MCP của ${a}.`,
+  "ag.x.s2": "Thêm MCP server (tuỳ chọn)", "ag.x.s2p": (a, f) => `Clone repo, rồi thêm khối dưới đây vào ${f}. Nếu file đã có mục mcpServers, chỉ thêm phần motion-cookbook vào trong đó.`,
+  "ag.cx.p": "Clone repo, rồi chạy một lệnh. Hoặc tự thêm khối TOML vào config.toml; chỉ cần một trong hai cách.", "ag.cx.cli": "Terminal",
   "ag.x.cfg": "Giá trị cho server (giống plugins/motion-cookbook/.mcp.json)", "ag.x.cfgNote": "Thay /path/to bằng thư mục bạn đã clone vào. Server cần Node.js.",
   "ag.x.s3": "Kiểm tra server", "ag.x.s3p": "Chạy ở thư mục chứa bản clone. Lệnh in danh sách 5 công cụ rồi thoát.",
   "ag.alt.llms": "Không muốn cài gì?", "ag.alt.llmsP": "Đưa agent địa chỉ llms.txt; mọi agent đọc được web đều dùng được.",
@@ -1479,6 +1504,14 @@ Object.assign(MC.S.en, {
   "ag.s.prompts": "Example prompts to try", "ag.s.promptsP": "After installing, paste one into your agent. Each shows the tools the agent will call; “See results” runs the first call right here.",
   "ag.s.recipe": "Install a recipe into a project", "ag.s.recipeP": "Your agent does this through get_entry. To do it yourself, pick a recipe: the commands below come straight from the install field of its JSON.",
   "ag.s.ep": "llms.txt and the JSON API", "ag.s.notes": "Good to know",
+  "ag.b.h": "First time here? No code needed", "ag.toc.begin": "First time here",
+  "ag.b.p": "Motion Cookbook does not make videos itself. You pick a template here, and an AI assistant on your computer makes it. Motion Cookbook is free; the assistant may have its own price.",
+  "ag.b.s1": "Pick a template", "ag.b.s1p": (a, b) => `Watch the videos in the ${a} or on the ${b}, open one you like and press Copy prompt. On a recipe, use the Remix prompt tab.`, "ag.b.lib": "prompt library", "ag.b.rec": "recipes page",
+  "ag.b.s2": "Open an AI assistant on your computer", "ag.b.s2p": "It must be one that works with files on your computer, such as Claude Code, Codex or Cursor. On a phone you can watch and copy prompts, but not make the video yet.",
+  "ag.b.s3": "Paste the prompt and say what you want", "ag.b.s3p": "Copy the message below, fill in your own content and paste the prompt at the end. The assistant asks when it needs more.", "ag.b.msgL": "Message to copy",
+  "ag.b.msg": "Please make a video from the prompt at the end of this message.\nI don't write code: handle the technical parts, and ask me before you install anything on my computer.\nMy content: [product name, price, key points, colours]\nFrame: [vertical 9:16 or horizontal 16:9]\nWhen it is ready, show me a preview first, then export an MP4 file.\n\nPrompt:\n[paste the prompt here]",
+  "ag.b.q1": "Only have ChatGPT or Claude on the web?", "ag.b.a1": "You can still try prompts that make browser animations: ask the assistant for a single HTML file, save it and open it in your browser. This usually does not give you an MP4.",
+  "ag.b.q2": "Using CapCut?", "ag.b.a2": "CapCut cannot read these prompts. Make the MP4 with the 3 steps above, then bring that file into CapCut to edit and add music.",
   "ag.toc.start": "Quick start", "ag.toc.support": "What works where", "ag.toc.mcp": "MCP tools", "ag.toc.try": "Try it", "ag.toc.prompts": "Example prompts", "ag.toc.recipe": "Install a recipe", "ag.toc.ep": "llms.txt and API", "ag.toc.notes": "Good to know",
   "ag.f.plugin": "Plugin", "ag.f.ro": "Read-only MCP", "ag.f.tools": (n) => `${n} tools`, "ag.f.nokey": "No API key", "ag.f.free": "Free",
   "ag.other": "Other agents",
@@ -1492,7 +1525,8 @@ Object.assign(MC.S.en, {
   "ag.alt.skill": "Only want the skill, no MCP?", "ag.alt.skillP": "Without MCP, the skill reads the JSON API over HTTP.",
   "ag.x.badge": "No dedicated plugin", "ag.x.intro": (a) => `Motion Cookbook has no dedicated package for ${a} yet. These two paths work.`,
   "ag.x.s1": "Install the skill", "ag.x.s1p": "The README gives this command for any skills-capable agent. Without MCP, the skill reads the JSON API and llms.txt over HTTP.",
-  "ag.x.s2": "Add the MCP server (optional)", "ag.x.s2p": (a) => `Clone the repo, then declare a stdio server in ${a}'s MCP settings with exactly the values below. Motion Cookbook has no ${a}-specific guide: put these values where ${a}'s own MCP docs say.`,
+  "ag.x.s2": "Add the MCP server (optional)", "ag.x.s2p": (a, f) => `Clone the repo, then add the block below to ${f}. If the file already has mcpServers, add only the motion-cookbook part inside it.`,
+  "ag.cx.p": "Clone the repo, then run one command. Or add the TOML block to config.toml yourself; one of the two is enough.", "ag.cx.cli": "Terminal",
   "ag.x.cfg": "Server values (same as plugins/motion-cookbook/.mcp.json)", "ag.x.cfgNote": "Replace /path/to with the folder you cloned into. The server needs Node.js.",
   "ag.x.s3": "Check the server", "ag.x.s3p": "Run it from the folder that holds the clone. It prints the 5 tools and exits.",
   "ag.alt.llms": "Rather not install anything?", "ag.alt.llmsP": "Give your agent the llms.txt address; any agent that can read the web can use it.",
@@ -1669,10 +1703,17 @@ function panelHTML(a) {
   return `<p class="panel-intro"><span class="badge ghost">${esc(t("ag.x.badge"))}</span><span>${esc(t("ag.x.intro", nm))}</span></p>
   <ol class="steps">
     ${step(t("ag.x.s1"), esc(t("ag.x.s1p")), cmd({ label: "Skill", lines: CMD.skills, foot: src(t("ag.src.readme")) }))}
-    ${step(t("ag.x.s2"), esc(t("ag.x.s2p", nm)), cmd({ label: "git", lines: CMD.clone }) + cmd({ label: t("ag.x.cfg"), lines: MCP_JSON_CLONE, kind: "code", hl: true, foot: esc(t("ag.x.cfgNote")) }))}
+    ${step(t("ag.x.s2"), esc(t(a.id === "codex" ? "ag.cx.p" : "ag.x.s2p", nm, MCP_FILE[a.id])), cmd({ label: "git", lines: CMD.clone }) + (a.id === "codex"
+      ? cmd({ label: t("ag.cx.cli"), lines: CODEX_ADD, foot: esc(t("ag.x.cfgNote")) }) + cmd({ label: "~/.codex/config.toml", lines: CODEX_TOML, kind: "code", foot: esc(t("ag.x.cfgNote")) })
+      : cmd({ label: MCP_FILE[a.id], lines: MCP_JSON_CLONE, kind: "code", hl: true, foot: esc(t("ag.x.cfgNote")) })))}
     ${step(t("ag.x.s3"), esc(t("ag.x.s3p")), cmd({ label: "stdio", lines: CMD.smoke }))}
   </ol>
   <div class="alt"><h4>${esc(t("ag.alt.llms"))}</h4><p>${esc(t("ag.alt.llmsP"))}</p>${cmd({ label: t("ag.url"), lines: `${PUB}/llms.txt`, kind: "code" })}</div>`;
+}
+function renderBegin() {
+  const a = (f, k) => `<a href="${withLang(f)}">${esc(t(k))}</a>`;
+  $("#begin-steps").innerHTML = `<ol class="steps">${step(t("ag.b.s1"), t("ag.b.s1p", a("prompt-library.html?media=video", "ag.b.lib"), a("recipes.html", "ag.b.rec")))}${step(t("ag.b.s2"), esc(t("ag.b.s2p")))}${step(t("ag.b.s3"), esc(t("ag.b.s3p")), cmd({ label: t("ag.b.msgL"), lines: t("ag.b.msg"), kind: "code" }))}</ol>
+  <div class="alt"><h4>${esc(t("ag.b.q1"))}</h4><p>${esc(t("ag.b.a1"))}</p></div><div class="alt"><h4>${esc(t("ag.b.q2"))}</h4><p>${esc(t("ag.b.a2"))}</p></div>`;
 }
 function selectAgent(id, focus = false) {
   agent = id;
@@ -1738,7 +1779,7 @@ const SRV = {
       if (words.length && score === 0) continue; scored.push({ score, it });
     }
     scored.sort((a, b) => b.score - a.score);
-    return { total: scored.length, note: data.note, items: scored.slice(0, Math.max(1, Math.min(50, limit))).map(({ it }) => ({ name: it.name, url: it.url, repo: it.repo, author: it.author, official: it.official, kind: it.kind, agents: it.agents, engines: it.engines, focus: it.focus, install: it.install ?? null, license: it.license, price: it.price, stars: it.stars ?? null, size: it.size ?? null, last_update: it.last_update ?? null, summary: it.summary })) };
+    return { total: scored.length, note: data.note, items: scored.slice(0, Math.max(1, Math.min(50, limit))).map(({ it }) => ({ name: it.name, url: it.url, repo: it.repo, author: it.author, official: it.official, kind: it.kind, agents: it.agents, engines: it.engines, focus: it.focus, install: it.install ?? null, install_by: it.install_by ?? null, license: it.license, price: it.price, stars: it.stars ?? null, size: it.size ?? null, last_update: it.last_update ?? null, summary: it.summary })) };
   },
   async search_prompts({ query = "", engine, focus, source, vietnamese, limit = 15 } = {}) {
     const data = await MC.load("prompt-library"); const words = norm(query).split(/\s+/).filter(Boolean); const scored = [];
@@ -1917,7 +1958,7 @@ function renderNotes() {
 }
 
 /* ---------- TOC + scrollspy + heading anchors ---------- */
-const SECS = [["start", "ag.toc.start"], ["support", "ag.toc.support"], ["mcp", "ag.toc.mcp"], ["try", "ag.toc.try"], ["prompts", "ag.toc.prompts"], ["recipe", "ag.toc.recipe"], ["endpoints", "ag.toc.ep"], ["notes", "ag.toc.notes"]];
+const SECS = [["begin", "ag.toc.begin"], ["start", "ag.toc.start"], ["support", "ag.toc.support"], ["mcp", "ag.toc.mcp"], ["try", "ag.toc.try"], ["prompts", "ag.toc.prompts"], ["recipe", "ag.toc.recipe"], ["endpoints", "ag.toc.ep"], ["notes", "ag.toc.notes"]];
 function renderToc() {
   $("#toc").innerHTML = SECS.map(([id, k]) => `<li><a href="#${id}" data-sec="${id}">${esc(t(k))}</a></li>`).join("");
   $("#mtoc").innerHTML = SECS.map(([id, k]) => `<a href="#${id}" data-sec="${id}">${esc(t(k))}</a>`).join("");
@@ -1945,7 +1986,7 @@ document.addEventListener("click", (e) => {
 /* ---------- boot ---------- */
 function renderAll() {
   document.title = (MC.lang === "vi" ? "Dùng Motion Cookbook trong agent" : "Use Motion Cookbook from your agent") + " · Motion Cookbook";
-  renderHead(); renderTabs(); renderMatrix(); renderTools(); renderPgControls(); renderExamples(); renderEndpoints(); renderNotes(); renderToc(); cur = ""; spy();
+  renderHead(); renderBegin(); renderTabs(); renderMatrix(); renderTools(); renderPgControls(); renderExamples(); renderEndpoints(); renderNotes(); renderToc(); cur = ""; spy();
   renderRecipe().catch(() => ($("#ri").innerHTML = `<p class="callout warn">${ICON("i-warn")}<span>${esc(t("loadErr"))}</span></p>`));
   $("#pg-list").innerHTML = `<li class="pg-empty">${esc(t("ag.pg.idle"))}</li>`;
   if (PG.last == null) $("#pg-out").textContent = "";

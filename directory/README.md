@@ -10,7 +10,7 @@ Check with `node tools/directory.mjs` (the workflow runs it). Field rules and al
 
 ## Fields
 
-`id`, `kind`, `name`, `url`, `repo` (owner/name or null), `author`, `official` (made by the engine or tool vendor), `agents`, `engines`, `focus`, `install` (from the README, or null), `license` (SPDX id, `none`, `terms`, `unclear`, `proprietary`), `price`, `stars`, `installs` (skills.sh), `last_update`, `size`, `notability`, `summary.vi`, `summary.en` (own words, NFC), `evidence`, `checked`. Optional: `featured` (rank, 1 = first on the page and home page), `cautions` (codes shown as warnings: `account`, `cloud`, `credits`, `paid-app`, `writes-app`, `runs-code`, `telemetry`, `edits-config`, `curl-sh`, `name-clash`, `bundles-others`, `copyleft`), and for prompt collections `reuse_terms`, `can_adapt`, `language`.
+`id`, `kind`, `name`, `url`, `repo` (owner/name or null), `author`, `official` (made by the engine or tool vendor), `agents`, `engines`, `focus`, `install` (from the README, or null), `install_by` (optional `{agent: command}`, commands the source gives for other agents; text with → is steps, a URL is an MCP address), `license` (SPDX id, `none`, `terms`, `unclear`, `proprietary`), `price`, `stars`, `installs` (skills.sh), `last_update`, `size`, `notability`, `summary.vi`, `summary.en` (own words, NFC), `evidence`, `checked`. Optional: `featured` (rank, 1 = first on the page and home page), `cautions` (codes shown as warnings: `account`, `cloud`, `credits`, `paid-app`, `writes-app`, `runs-code`, `telemetry`, `edits-config`, `curl-sh`, `name-clash`, `bundles-others`, `copyleft`), and for prompt collections `reuse_terms`, `can_adapt`, `language`.
 
 ## Ảnh xem trước · Preview images
 

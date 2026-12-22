@@ -1105,6 +1105,8 @@ Object.assign(MC.S.vi, {
   trNote: "Bản dịch tiếng Việt do Motion Cookbook thực hiện, dùng cùng giấy phép với bản gốc. Khi có chỗ khác nhau, bản gốc là chuẩn.",
   ccbyNote: "Giấy phép CC BY 4.0: khi chép, dòng ghi công được thêm vào cuối.", codeNote: "Mã của tác giả, giữ nguyên dòng ghi công ở đầu tệp.",
   fUse: "Dùng cho", fEngine: "Engine", fTags: "Thẻ", fStack: "Cách chạy",
+  copyCode: "Chép mã", copyBoth: "Chép prompt và mã", toastCode: "Đã chép mã", toastBoth: "Đã chép prompt kèm mã", bothNote: "Khi chép, mã đi kèm được thêm vào cuối prompt.",
+  how: "Dùng prompt này thế nào", howPaste: "Dán vào", howGet: "Nhận được", howNeed: "Cần có", howMore: "Lần đầu dùng? Xem 3 bước",
   srcCard: "Nguồn và giấy phép", licText: "Toàn văn giấy phép", seeOrig: "Xem bản gốc", attr: "Dòng ghi công", madeBy: "Video", id: "Mã prompt",
   noVid: "Prompt này chưa có video xem trước. Đây là phần đầu của prompt, không phải ảnh minh hoạ.", notFound: "Không tìm thấy prompt này.",
 });
@@ -1115,15 +1117,32 @@ Object.assign(MC.S.en, {
   trNote: "Vietnamese translation by Motion Cookbook, under the same licence as the original. Where they differ, the original wins.",
   ccbyNote: "CC BY 4.0: the attribution line is added at the end when you copy.", codeNote: "The author's code; keep the credit line at the top of the file.",
   fUse: "Use", fEngine: "Engine", fTags: "Tags", fStack: "How it runs",
+  copyCode: "Copy code", copyBoth: "Copy prompt and code", toastCode: "Code copied", toastBoth: "Prompt copied with its code", bothNote: "When you copy, the code is added at the end of the prompt.",
+  how: "How to use this prompt", howPaste: "Paste into", howGet: "You get", howNeed: "You need", howMore: "First time? See the 3 steps",
   srcCard: "Source and licence", licText: "Full licence text", seeOrig: "See the original", attr: "Attribution", madeBy: "Video", id: "Prompt id",
   noVid: "No preview video yet. This is the start of the prompt, not an illustration.", notFound: "Prompt not found.",
 });
 let P = null, IT = null, D = null, tab = null, ctx = null;
+// What each source's prompts ask for, in plain words: [paste into, you get, you need].
+const APPS = { vi: "Claude Code, Codex, Cursor hoặc trợ lý AI khác làm việc được với file trên máy tính", en: "Claude Code, Codex, Cursor or another AI assistant that can work with files on your computer" };
+const HOW = {
+  "ai-css-animations": { vi: ["Trợ lý AI viết được code. Claude Code hợp nhất vì prompt viết cho nó", "Một hoạt ảnh khoảng 10 giây chạy trong trình duyệt, chưa phải file video", "Không bắt buộc gì thêm: phần nào bạn không điền, prompt đã có sẵn mặc định. Muốn có MP4 thì nhờ trợ lý xuất thêm"], en: ["An AI assistant that writes code. Claude Code fits best: the prompt was written for it", "An animation of about 10 seconds that plays in the browser, not a video file yet", "Nothing else: the prompt has a default for whatever you leave out. For an MP4, ask the assistant to export one"] },
+  "lucian-uxui-prompt": { vi: [APPS.vi, "Một thành phần giao diện web có hoạt ảnh, thêm vào trang web của bạn", "Một dự án web có sẵn. Chưa có thì nhờ trợ lý làm thành một trang HTML riêng để xem thử"], en: [APPS.en, "An animated interface element, added to your website", "An existing web project. Without one, ask the assistant to make it a single HTML page you can open"] },
+  "motion-prompt": { vi: [APPS.vi, "Hoạt ảnh theo kỹ thuật này, bằng code", "Nói rõ dùng trong video hay trang web nào, và nội dung của bạn"], en: [APPS.en, "An animation that uses this technique, in code", "Say which video or web page it is for, and give your own content"] },
+  "ai-motion-library": { vi: [APPS.vi, "Một chuyển động trong video hoặc trang web bạn đang làm, bằng code", "Một dự án đang có. Đây là câu yêu cầu ngắn, dùng để thêm vào việc đang làm"], en: [APPS.en, "One movement in the video or page you are making, in code", "A project in progress. This is a short request to add to work you already have"] },
+  "mg-styles-15": { vi: [APPS.vi, "Một phim motion khoảng 10 giây", "Máy tính cài được công cụ dựng phim (trợ lý sẽ hướng dẫn). Một số phong cách cần thêm ảnh hoặc phần mềm, xem mục Cách chạy"], en: [APPS.en, "A motion film of about 10 seconds", "A computer that can install the video tools (the assistant will guide you). Some styles also need images or other software; see How it runs"] },
+  "youtube-ai-motion-graphics": { vi: [APPS.vi, "Một bước trong quy trình làm video có lời đọc và bảng minh hoạ", "Dự án video đang làm. Các prompt của nguồn này nối tiếp nhau, không dùng riêng lẻ"], en: [APPS.en, "One step of a workflow for narrated videos with animated boards", "A video project in progress. The prompts of this source follow one another"] },
+  athemeroy: { vi: [APPS.vi, "Kế hoạch cảnh, rồi video dựng bằng code", "Điền các chỗ trong ngoặc vuông: thời lượng, chủ đề, người xem, tư liệu của bạn"], en: [APPS.en, "A scene plan, then a video built with code", "Fill in the square brackets: length, topic, audience, your own material"] },
+};
+function howHTML() { const h = HOW[IT.source]?.[MC.lang]; return h ? `<section class="howto" aria-labelledby="how-h"><h2 id="how-h">${esc(t("how"))}</h2><dl><dt>${esc(t("howPaste"))}</dt><dd>${esc(h[0])}.</dd><dt>${esc(t("howGet"))}</dt><dd>${esc(h[1])}.</dd><dt>${esc(t("howNeed"))}</dt><dd>${esc(h[2])}.</dd></dl><a class="more1" href="${withLang("agents.html")}#begin">${esc(t("howMore"))}</a></section>` : ""; }
 const id = MC.params().get("id") || "lux-001-liquid-glass-button";
 
-function tabs() { const a = []; if (P.prompt?.vi) a.push(["vi", t("tabVi")]); if (P.prompt?.orig) a.push(["orig", t("tabOrig", P.prompt.lang || IT.lang)]); if (P.code) a.push(["code", t("tabCode")]); return a; }
+function tabs() { const a = []; if (P.prompt?.vi) a.push(["vi", t("tabVi")]); if (P.prompt?.orig) a.push(["orig", t("tabOrig", P.prompt.lang || IT.lang)]); if (MC.lang !== "vi") a.reverse(); if (P.code) a.push(["code", t("tabCode")]); return a; }
+const withCode = () => !!(P.code && P.prompt?.orig);
 function body(k) { return k === "vi" ? P.prompt.vi : k === "orig" ? P.prompt.orig : P.code || ""; }
-function copyBody() { const b = body(tab); return P.license === "CC-BY-4.0" && tab !== "code" ? `${b}\n\n— ${P.attribution}` : b; }
+// The prompt says "the code below": its code is copied with it. The code tab still copies the code alone.
+function copyBody() { const b = body(tab); if (tab === "code") return b; return (P.license === "CC-BY-4.0" ? `${b}\n\n— ${P.attribution}` : b) + (withCode() ? MC_CODE(P.code) : ""); }
+const copyName = () => t(tab === "code" && withCode() ? "copyCode" : withCode() ? "copyBoth" : "copyPrompt");
 
 function render() {
   document.title = `${pick(IT.title)} · ${MC.lang === "vi" ? "Prompt" : "Prompts"} · Motion Cookbook`;
@@ -1149,10 +1168,11 @@ function render() {
       <div class="byline"><a href="${withLang("prompt-library.html?src=" + IT.source)}">${esc(L.srcShort[IT.source])}</a>${src.author !== L.srcShort[IT.source] ? `<span class="sep"></span><span>${esc(src.author)}</span>` : ""}<span class="sep"></span><a class="badge lic-permissive" href="${esc(P.source_info.license_url)}" rel="noopener">${esc(lic)}</a>${IT.has_vi ? `<span class="badge vi">VI</span>` : ""}<span class="sep"></span><code>${esc(id)}</code></div></div>
     <div class="panel" id="panel">
       <div class="ph"><div class="tabs" role="tablist" aria-label="Prompt">${ts.map(([k, l]) => `<button role="tab" type="button" id="tab-${k}" aria-controls="pp" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}" data-tab="${k}">${esc(l)}</button>`).join("")}</div>
-        <div class="tools"><span class="lines" id="lines"></span><button class="btn sm ghost" type="button" id="expand" aria-expanded="false"><svg class="ic"><use href="#i-expand"/></svg><span>${esc(t("expand"))}</span></button><button class="btn primary copybig" type="button" id="copy">${MC.copyLabel(t("copyPrompt"))}</button></div></div>
+        <div class="tools"><span class="lines" id="lines"></span><button class="btn sm ghost" type="button" id="expand" aria-expanded="false"><svg class="ic"><use href="#i-expand"/></svg><span>${esc(t("expand"))}</span></button><button class="btn primary copybig" type="button" id="copy">${MC.copyLabel(copyName())}</button></div></div>
       <div class="body" role="tabpanel" id="pp" aria-labelledby="tab-${tab}" tabindex="0"><pre id="pre"></pre></div>
       <div class="note" id="note"></div>
     </div>
+    ${howHTML()}
     <dl class="facts">
       <dt>${esc(t("fUse"))}</dt><dd>${IT.focus.map((x) => `<a class="chip" href="${withLang("prompt-library.html?use=" + x)}">${esc(lab("focus", x))}</a>`).join("")}</dd>
       <dt>${esc(t("fEngine"))}</dt><dd>${IT.engines.map((x) => `<a class="chip" href="${withLang("prompt-library.html?engine=" + x)}">${esc(lab("engine", x))}</a>`).join("")}</dd>
@@ -1187,13 +1207,14 @@ function showTab(k, focus) {
   $("#pp").setAttribute("aria-labelledby", "tab-" + k);
   $("#pre").textContent = b; $("#pre").lang = k === "vi" ? "vi" : P.prompt?.lang || "en";
   $("#lines").textContent = t("lines", b.split("\n").length);
-  const notes = []; if (k === "vi") notes.push(t("trNote")); if (k === "code") notes.push(t("codeNote")); if (P.license === "CC-BY-4.0" && k !== "code") notes.push(t("ccbyNote"));
+  const notes = []; if (k === "vi") notes.push(t("trNote")); if (k === "code") notes.push(t("codeNote")); else if (withCode()) notes.push(t("bothNote")); if (P.license === "CC-BY-4.0" && k !== "code") notes.push(t("ccbyNote"));
+  if (withCode()) $$("#copy .idle").forEach((x) => (x.textContent = copyName()));
   $("#note").hidden = !notes.length; $("#note").innerHTML = `<svg class="ic"><use href="#i-shield"/></svg><span>${esc(notes.join(" "))}</span>`;
 }
 document.addEventListener("click", async (e) => {
   const tb = e.target.closest("[data-tab]"); if (tb) { showTab(tb.dataset.tab, false); return; }
   if (e.target.closest("#expand")) { const pn = $("#panel"); const on = pn.classList.toggle("expanded"); const b = $("#expand"); b.setAttribute("aria-expanded", String(on)); b.querySelector("span").textContent = on ? t("collapse") : t("expand"); return; }
-  const c = e.target.closest("#copy,#copy-m"); if (c) { if (await MC.copyText(copyBody())) { MC.flashBtn(c); MC.toast(t("toastPrompt")); } }
+  const c = e.target.closest("#copy,#copy-m"); if (c) { if (await MC.copyText(copyBody())) { MC.flashBtn(c); MC.toast(t(tab === "code" && withCode() ? "toastCode" : withCode() ? "toastBoth" : "toastPrompt")); } }
 });
 document.addEventListener("keydown", (e) => {
   const tl = e.target.closest?.("[role=tablist]");

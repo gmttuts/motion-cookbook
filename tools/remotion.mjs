@@ -58,7 +58,7 @@ export function elementDependencies(imports) {
 }
 
 /** The Remotion Element payload for an entry, built with Remotion's own createElementPayload. */
-export function elementPayload(entry, demoDir, assetUrl = null) {
+export function elementPayload(entry, demoDir, assetUrl = null, lang = null) {
   const require = createRequire(join(HARNESS, "package.json"));
   const { createElementPayload, serializeElementPayloadForHtml } = require("@remotion/studio-protocol");
   const c = readComponent(demoDir);
@@ -72,7 +72,7 @@ export function elementPayload(entry, demoDir, assetUrl = null) {
     dependencies,
     dimensions: { width: entry.format.width, height: entry.format.height },
     durationInFrames: Math.round(entry.format.duration_s * entry.format.fps),
-    initialProps: Object.fromEntries(entry.variables.map((v) => [v.id, v.default])),
+    initialProps: Object.fromEntries(entry.variables.map((v) => [v.id, v.id === "lang" && lang ? lang : v.default])),
     // Assets need a public https URL, so the site passes assetUrl; build-time payloads omit them.
     assets: assetUrl ? publicFiles(demoDir).map((rel) => ({ path: rel, type: "url", url: assetUrl(rel) })) : [],
   });

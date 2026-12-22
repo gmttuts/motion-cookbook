@@ -1,0 +1,20 @@
+/* Shared additions to every page (appended by tools/web.mjs). */
+/* The "Copied" half of a copy button is not read out before the button is used. */
+.btn .lbl .done{visibility:hidden}
+.btn.copied .lbl .done{visibility:visible}
+/* A text-only tile inside a card: the card already has the title under it. */
+.pcard .textonly.mc-tx{container-type:inline-size;justify-content:flex-start;gap:10px}
+.pcard .textonly.mc-tx .t-title{display:none}
+.pcard .textonly.mc-tx .t-line{min-height:0;color:var(--ink)}
+@container (max-width:230px){.textonly.mc-tx .t-line{-webkit-line-clamp:2!important}}
+.pcard .textonly.mc-tx .cv-svg{height:24%}
+.mi:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* How to use: where to paste, what you get, what you need */
+.howto{border:1px solid var(--line);border-radius:var(--r-l,12px);background:var(--sunken);padding:14px 16px;margin:14px 0}
+.dp .inst+.inst{margin-top:10px}
+.howto h2{font-size:14px;line-height:1.3;font-weight:600;margin:0 0 10px;letter-spacing:0}
+.howto dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 14px;margin:0;font-size:13.5px;line-height:1.5}
+.howto dt{color:var(--ink-3)}.howto dd{margin:0;color:var(--ink)}
+.howto .more1{display:inline-block;margin-top:10px;font-size:13px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.howto .linkbtn{appearance:none;background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:520px){.howto dl{grid-template-columns:1fr;gap:2px}.howto dd{margin-bottom:8px}.howto dd:last-child{margin-bottom:0}}

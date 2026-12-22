@@ -116,7 +116,8 @@ const LINKFIX = `
 `;
 
 const COVER_JS = readFileSync(new URL("../web/cover.js", import.meta.url), "utf8");
-const COVER_CSS = readFileSync(new URL("../web/cover.css", import.meta.url), "utf8");
+const SHARED_JS = readFileSync(new URL("../web/shared.js", import.meta.url), "utf8");
+const COVER_CSS = readFileSync(new URL("../web/cover.css", import.meta.url), "utf8") + "\n" + readFileSync(new URL("../web/shared.css", import.meta.url), "utf8");
 
 function patchJs(js, name, ctx) {
   const must = (from, to, label) => {
@@ -132,6 +133,11 @@ function patchJs(js, name, ctx) {
   must(/fmtDate\("\d{4}-\d{2}-\d{2}"\)/g, "fmtDate(window.MC_BUILD)", "build date");
   if (name === "prompt") must('MC.params().get("id") ||', '(window.MC_ID || MC.params().get("id")) ||', "prompt id");
   if (name === "recipe") must('const id = p.get("id") || DEFAULT_ID;', "const id = window.MC_ID || p.get(\"id\") || DEFAULT_ID;", "recipe id");
+  // Copying a prompt whose text points at "the code below" copies that code too.
+  must('return p.license === "CC-BY-4.0" ? `${body}\\n\\n— ${p.attribution}` : body;', 'return (p.license === "CC-BY-4.0" ? `${body}\\n\\n— ${p.attribution}` : body) + (p.code && p.prompt?.orig ? MC_CODE(p.code) : "");', "copy with code");
+  // Palette rows: only a real command is offered as "Copy install".
+  must("h += it.install ? `<pre>", "h += it.install && MC_INSTALL.isCmd(it) ? `<pre>", "palette install");
+  must('d.type === "skill" && d.it.install) copyInstall(d.it.install)', 'd.type === "skill" && MC_INSTALL.isCmd(d.it)) copyInstall(d.it.install)', "palette mod+enter");
   // Generated covers (web/cover.js): text-only prompt tiles get the motif under their text, and the
   // palette preview of an item without an image gets the motif instead of its initials.
   must('return `<div class="textonly" data-excerpt="${esc(it.id)}">', 'return `<div class="textonly mc-tx" data-excerpt="${esc(it.id)}" style="--cv-h:${MC_COVER.hue(it)}">${MC_COVER.svg(it.id)}', "text tile cover");
@@ -139,7 +145,9 @@ function patchJs(js, name, ctx) {
   // Small square thumbnails (skills list, home rows, palette rows): the cover's motif instead of initials.
   must('probeThumb(el.dataset.thumb).then((ok) => { if (ok) el.innerHTML = `<img src="${skillThumb(el.dataset.thumb)}" alt="" loading="lazy">`; }); });',
     'probeThumb(el.dataset.thumb).then((ok) => { if (ok) el.innerHTML = `<img src="${skillThumb(el.dataset.thumb)}" alt="" loading="lazy">`; else if (window.MC_COVER) MC_COVER.mini(el); }); });', "mini cover");
-  return `window.MC_ENGINE = ${json(ctx.coverEngines || {})};\n` + COVER_JS + "\n" + js + LINKFIX;
+  const out = `window.MC_ENGINE = ${json(ctx.coverEngines || {})};\n` + SHARED_JS + "\n" + COVER_JS + "\n" + js + LINKFIX;
+  try { new vm.Script(out, { filename: `${name}.js` }); } catch (e) { throw new Error(`web.mjs: ${name}.js does not parse: ${e.message}`); }
+  return out;
 }
 
 /* ---------- template parsing ---------- */
@@ -175,7 +183,11 @@ function localise(body, dict) {
 }
 function rewriteLinks(body, lang, href, defaults) {
   return body.replace(/\s(href|src|poster)="([^"]*)"/g, (all, attr, v) => {
-    if (v.startsWith("../site/")) return ` ${attr}="${href(v.slice(7))}"`;
+    if (v.startsWith("../site/")) {
+      const p = v.slice(7);
+      const page = p === "/" || !/\.[a-z0-9]+$/i.test(p) && /^\/(p|e|skills|prompts|prompt-library|recipes|compare|elements|agents|about)\//.test(p);
+      return ` ${attr}="${href(lang === "en" && page ? "/en" + p : p)}"`;
+    }
     const m = /^([a-z0-9-]+)\.html(\?[^#"]*)?(#[^"]*)?$/.exec(v);
     if (!m || !ROUTES[m[1]]) return all;
     const sp = new URLSearchParams((m[2] || "").slice(1)); sp.delete("lang");
@@ -213,7 +225,7 @@ export function buildWeb(ctx) {
   }
 
   const routesJs = json(ROUTES), defaultsJs = json(defaults);
-  return function page(name, lang, { id = null, title, description, image, jsonld, pre = null, extra = "", noindex = false }) {
+  return function page(name, lang, { id = null, title, description, image, jsonld, pre = null, extra = "", head = "", noindex = false }) {
     const t = T[name];
     const path = routeOf(name, lang, id);
     const alt = Object.fromEntries(LANGS.map((l) => [l, routeOf(name, l, id)]));
@@ -238,7 +250,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(alt[l])}">
 ${fontPreload}
 <script>${theme}</script>
 <link rel="stylesheet" href="${href(`/assets/d/${name}.css`)}?v=${t.v}">
-${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ""}
+${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ""}${head}
 </head>
 <body>
 ${body}

@@ -78,7 +78,7 @@ async function searchDirectory({ kind = "skills", query = "", agent, engine, lic
     note: dirCache[kind].data.note,
     items: scored.slice(0, Math.max(1, Math.min(50, limit))).map(({ it }) => ({
       name: it.name, url: it.url, repo: it.repo, author: it.author, official: it.official, kind: it.kind, agents: it.agents, engines: it.engines, focus: it.focus,
-      install: it.install ?? null, license: it.license, price: it.price, stars: it.stars ?? null, size: it.size ?? null, last_update: it.last_update ?? null, summary: it.summary,
+      install: it.install ?? null, install_by: it.install_by ?? null, license: it.license, price: it.price, stars: it.stars ?? null, size: it.size ?? null, last_update: it.last_update ?? null, summary: it.summary,
     })),
   };
 }

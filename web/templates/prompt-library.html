@@ -1229,7 +1229,7 @@ function compute() {
   if (st.q) filtered.forEach((it) => { const ti = fold(it.title.vi + " " + it.title.en); it._s = toks.reduce((s, tk) => s + (ti.includes(tk) ? 10 : 1), 0); });
   // "Đề xuất" without a query: sources take turns (video tier first), see MC.recOrder.
   if (st.sort === "rec" && !st.q) filtered = MC.recOrder(filtered); else filtered.sort(sortFn());
-  try { sessionStorage.setItem("mc-results", JSON.stringify({ ids: filtered.map((x) => x.id), url: location.pathname.split("/").pop() + location.search })); } catch {}
+  try { sessionStorage.setItem("mc-results", JSON.stringify({ ids: filtered.map((x) => x.id), url: location.pathname + location.search })); } catch {}
 }
 function render() {
   compute(); writeURL();
@@ -1361,14 +1361,25 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ---------- boot ---------- */
+// Coming back from a prompt (browser Back or "Back to results") restores the cards already loaded and the scroll position.
+const KEEP = "mc-list";
+addEventListener("pagehide", () => { try { sessionStorage.setItem(KEEP, JSON.stringify({ url: location.pathname + location.search, shown: st.shown, y: scrollY })); } catch {} });
+function kept() {
+  try {
+    const back = performance.getEntriesByType("navigation")[0]?.type === "back_forward" || /\/p\/[^/]+\/$/.test(new URL(document.referrer || location.href).pathname);
+    const k = JSON.parse(sessionStorage.getItem(KEEP) || "null");
+    return back && k && k.url === location.pathname + location.search ? k : null;
+  } catch { return null; }
+}
 async function init() {
-  readURL(); $("#q").value = st.q;
+  const was = kept(); if (was) history.scrollRestoration = "manual";
+  readURL(); $("#q").value = st.q; if (was) st.shown = Math.max(PAGE, was.shown | 0);
   $("#browse").classList.toggle("grid", st.view === "grid");
   $("#results").innerHTML = st.view === "grid" ? `<div class="mgrid">${Array.from({ length: 10 }, () => `<div class="pcard skel"><div class="th" style="aspect-ratio:16/10;border-radius:var(--r)"></div><div class="ttl">&nbsp;</div><div class="m">&nbsp;</div></div>`).join("")}</div>` : `<div class="list">${Array.from({ length: 8 }, () => `<div class="prow skel"><div class="th"></div><div class="tx"><div class="ttl">&nbsp;</div><div class="m">&nbsp;</div></div><div></div></div>`).join("")}</div>`;
   try {
     D = await MC.prompts(); items = D.items;
     docs = new Map(items.map((it) => [it.id, fold([it.title.vi, it.title.en, it.summary.vi, it.summary.en, it.tags.join(" "), it.focus.map((f) => L.focus.vi[f] + " " + L.focus.en[f]).join(" "), it.engines.join(" "), L.srcShort[it.source]].join(" "))]));
-    render();
+    render(); if (was) { scrollTo(0, was.y); requestAnimationFrame(() => scrollTo(0, was.y)); }
     $("#srcs-p").textContent = t("srcsP", D.sources.length, MC.fmtDate(D.sources[0].snapshot.date));
     renderSrcs();
   } catch (e) { $("#notice").innerHTML = `<div class="notice" role="status"><svg class="ic"><use href="#i-warn"/></svg>${esc(t("errNotice"))}</div>`; }

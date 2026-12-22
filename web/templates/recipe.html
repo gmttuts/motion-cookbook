@@ -1399,6 +1399,8 @@ Object.assign(MC.S.vi, {
   back: "Về danh sách", prev: "Công thức trước", next: "Công thức sau", of: (a, b) => `${a} / ${b}`,
   verified: (d) => `Đã kiểm tra ${d}`, engineL: "Engine", only: (e) => `Chỉ có trên ${e}`, cmpSide: "So sánh cạnh nhau",
   copyMain: "Chép lệnh cài", dlZip: "Tải .zip", remix: "Prompt remix",
+  hwEasy: "Không biết code", hwEasyP: "Chép prompt, thay nội dung của bạn, rồi dán vào trợ lý AI trên máy tính (Claude Code, Codex, Cursor):", hwGet: "Nhận được", hwGetP: (s, w, h) => `Một video ${s} giây, khung ${w}×${h}, với nội dung của bạn.`,
+  hwNeed: "Cần có", hwNeedP: (x) => (x === "fframes" ? "Máy tính có Rust và FFmpeg. Bản này hợp với lập trình viên hơn." : x === "remotion" ? "Máy tính có Node.js; trợ lý AI cài giúp được. Lệnh cài và file .zip dành cho người làm việc với dự án Remotion." : "Máy tính có Node.js và FFmpeg; trợ lý AI cài giúp được. Lệnh cài và file .zip dành cho người làm việc với dự án HyperFrames."), hwMore: "Lần đầu dùng? Xem 3 bước",
   sDur: "Thời lượng", sFrame: "Khung hình", sFps: "Tốc độ khung", sMp4: "Video MP4", sLang: "Ngôn ngữ demo", sLic: "Giấy phép",
   demoLang: "Ngôn ngữ của video demo", capRender: (v) => `Render từ mã của công thức này · ${v}`, contact: "Contact sheet",
   toc: "Trong trang này", tGet: "Lấy công thức", tFit: "Hợp với ai", tBeats: "Nhịp theo thời gian", tAbout: "Về công thức", tVars: "Biến", tFiles: "Tệp", tWhy: "Vì sao chọn engine này", tChecks: "Đã kiểm tra", tProv: "Nguồn gốc và giấy phép", tAgents: "Cho agent",
@@ -1439,6 +1441,8 @@ Object.assign(MC.S.en, {
   back: "Back to recipes", prev: "Previous recipe", next: "Next recipe", of: (a, b) => `${a} / ${b}`,
   verified: (d) => `Checked ${d}`, engineL: "Engine", only: (e) => `Only on ${e}`, cmpSide: "Compare side by side",
   copyMain: "Copy install", dlZip: "Download .zip", remix: "Remix prompt",
+  hwEasy: "No code", hwEasyP: "Copy the prompt, put in your own content and paste it into an AI assistant on your computer (Claude Code, Codex, Cursor):", hwGet: "You get", hwGetP: (s, w, h) => `A ${s}-second video, ${w}×${h}, with your content.`,
+  hwNeed: "You need", hwNeedP: (x) => (x === "fframes" ? "A computer with Rust and FFmpeg. This version suits developers better." : x === "remotion" ? "A computer with Node.js; the assistant can install it. The install command and .zip are for people working in a Remotion project." : "A computer with Node.js and FFmpeg; the assistant can install them. The install command and .zip are for people working in a HyperFrames project."), hwMore: "First time? See the 3 steps",
   sDur: "Duration", sFrame: "Frame", sFps: "Frame rate", sMp4: "MP4 video", sLang: "Demo languages", sLic: "Licence",
   demoLang: "Demo video language", capRender: (v) => `Rendered from this recipe's code · ${v}`, contact: "Contact sheet",
   toc: "On this page", tGet: "Get the recipe", tFit: "Who it's for", tBeats: "Beats", tAbout: "About the recipe", tVars: "Variables", tFiles: "Files", tWhy: "Why this engine", tChecks: "Checked", tProv: "Provenance and licence", tAgents: "For agents",
@@ -1570,6 +1574,7 @@ function render() {
     <div class="rmain">
       <section class="s" id="get" aria-labelledby="get-h">
         <h2 id="get-h">${esc(t("tGet"))}</h2>
+        <div class="howto"><dl><dt>${esc(t("hwEasy"))}</dt><dd>${esc(t("hwEasyP"))} <button class="linkbtn" type="button" data-goto-tab="prompt">${esc(t("remix"))}</button></dd><dt>${esc(t("hwGet"))}</dt><dd>${esc(t("hwGetP", R.num(dur), f.width, f.height))}</dd><dt>${esc(t("hwNeed"))}</dt><dd>${esc(t("hwNeedP", e.engine))}</dd></dl><a class="more1" href="${withLang("agents.html")}#begin">${esc(t("hwMore"))}</a></div>
         <div class="gpanel">
           <div class="ph"><div class="tabs" role="tablist" id="gtabs" aria-label="${esc(t("tGet"))}">${tabsFor(e.engine).map(([k, lb, ic]) => `<button type="button" role="tab" id="tab-${k}" data-tab="${k}" aria-controls="gtp" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#${ic}"/></svg>${esc(lb)}</button>`).join("")}</div></div>
           <div class="exact" id="gexact"><svg class="ic"><use href="#i-shield"/></svg>${esc(t("exact"))}</div>

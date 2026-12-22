@@ -65,7 +65,12 @@
    "captions",
    "editing"
   ],
-  "install": "claude plugin marketplace add remotion-dev/claude-code-plugin\nclaude plugin install remotion@remotion\ncopilot plugin install remotion@awesome-copilot\nagy plugin install https://github.com/remotion-dev/antigravity-plugin\n# Codex: ChatGPT desktop app → Plugins tab, search \"Remotion\"; Grok Build, Kimi Code, MiniMax Code: see remotion.dev/plugins",
+  "install": "claude plugin marketplace add remotion-dev/claude-code-plugin && claude plugin install remotion@remotion",
+  "install_by": {
+   "codex": "ChatGPT desktop app → Plugins tab → search \"Remotion\"",
+   "copilot": "copilot plugin install remotion@awesome-copilot",
+   "antigravity": "agy plugin install https://github.com/remotion-dev/antigravity-plugin"
+  },
   "license": "MIT",
   "price": "free",
   "stars": 143,
@@ -126,6 +131,10 @@
    "editing"
   ],
   "install": "claude plugin marketplace add heygen-com/hyperframes && claude plugin install hyperframes@hyperframes",
+  "install_by": {
+   "codex": "codex plugin marketplace add heygen-com/hyperframes && codex plugin add hyperframes@hyperframes",
+   "any-agent-skills": "npx skills add heygen-com/hyperframes"
+  },
   "license": "Apache-2.0",
   "price": "free",
   "stars": 110239,
@@ -360,6 +369,11 @@
    "general"
   ],
   "install": "/plugin marketplace add rive-app/skills && /plugin install rive@rive",
+  "install_by": {
+   "codex": "codex plugin marketplace add rive-app/skills && codex plugin add rive@rive",
+   "gemini-cli": "gemini extensions install https://github.com/rive-app/skills",
+   "any-agent-skills": "npx skills add rive-app/skills"
+  },
   "license": "MIT",
   "price": "free",
   "stars": 5,
@@ -454,6 +468,9 @@
    "3d"
   ],
   "install": "claude plugin install figma@claude-plugins-official",
+  "install_by": {
+   "gemini-cli": "gemini extensions install https://github.com/figma/mcp-server-guide"
+  },
   "license": "none",
   "price": "freemium",
   "stars": 2644,
@@ -729,6 +746,10 @@
    "launch-video"
   ],
   "install": "/plugin marketplace add Leonxlnx/cinetic && /plugin install cinetic@cinetic",
+  "install_by": {
+   "codex": "codex plugin marketplace add Leonxlnx/cinetic && codex plugin add cinetic@cinetic",
+   "any-agent-skills": "npx skills add Leonxlnx/cinetic --skill cinetic-studio"
+  },
   "license": "MIT",
   "price": "free",
   "stars": 4251,
@@ -1680,6 +1701,9 @@
    "explainer"
   ],
   "install": "/plugin marketplace add alexgreensh/anidoodle && /plugin install anidoodle@alexgreensh-anidoodle",
+  "install_by": {
+   "codex": "Terminal: codex plugin marketplace add alexgreensh/anidoodle → Codex: /plugins → anidoodle"
+  },
   "license": "Apache-2.0",
   "price": "free",
   "stars": 3277,
@@ -2052,6 +2076,10 @@
    "captions"
   ],
   "install": "/plugin marketplace add vincentsch/explainroo && /plugin install explainroo@explainroo",
+  "install_by": {
+   "codex": "codex plugin marketplace add vincentsch/explainroo && codex plugin add explainroo@explainroo",
+   "any-agent-skills": "npx skills add vincentsch/explainroo"
+  },
   "license": "MIT",
   "price": "free",
   "stars": 1691,
@@ -2424,6 +2452,10 @@
    "ui-demo"
   ],
   "install": "git clone https://github.com/feitangyuan/onetake.git ~/.claude/skills/onetake",
+  "install_by": {
+   "codex": "git clone https://github.com/feitangyuan/onetake.git ~/.agents/skills/onetake",
+   "cursor": "git clone https://github.com/feitangyuan/onetake.git ~/.agents/skills/onetake"
+  },
   "license": "PolyForm-Noncommercial-1.0.0",
   "price": "freemium",
   "stars": 5269,
@@ -2585,6 +2617,11 @@
    "social-vertical"
   ],
   "install": "/plugin marketplace add DojoCodingLabs/remotion-superpowers",
+  "install_by": {
+   "codex": "codex plugin marketplace add DojoCodingLabs/remotion-superpowers && codex plugin add remotion-superpowers@remotion-superpowers",
+   "gemini-cli": "gemini extensions install https://github.com/DojoCodingLabs/remotion-superpowers",
+   "any-agent-skills": "npx skills add DojoCodingLabs/remotion-superpowers"
+  },
   "license": "MIT",
   "price": "free",
   "stars": 225,
@@ -3131,6 +3168,10 @@
    "logo"
   ],
   "install": "claude plugin marketplace add lovisdotio/motion2code && claude plugin install motion2code@motion2code",
+  "install_by": {
+   "gemini-cli": "gemini extensions install https://github.com/lovisdotio/motion2code",
+   "any-agent-skills": "npx skills add lovisdotio/motion2code"
+  },
   "license": "MIT",
   "price": "free",
   "stars": 382,
@@ -3219,6 +3260,9 @@
    "3d"
   ],
   "install": "git clone https://github.com/feitangyuan/motion-web.git ~/.claude/skills/motion-web",
+  "install_by": {
+   "codex": "git clone https://github.com/feitangyuan/motion-web.git ~/.agents/skills/motion-web"
+  },
   "license": "CC-BY-NC-4.0",
   "price": "free",
   "stars": 909,
@@ -3342,6 +3386,10 @@
    "explainer"
   ],
   "install": "claude plugin marketplace add \"$PWD\" && claude plugin install line-art-animation@line-art-animation-kit",
+  "install_by": {
+   "codex": "codex plugin marketplace add \"$PWD\" && codex plugin add line-art-animation@line-art-animation-kit",
+   "gemini-cli": "gemini extensions install \"$PWD\""
+  },
   "license": "MIT",
   "price": "free",
   "stars": 1711,
@@ -3551,6 +3599,9 @@
    "3d"
   ],
   "install": "/plugin marketplace add EL4CTEO/blender-skills && /plugin install blender-agent-skills@blender-agent-skills",
+  "install_by": {
+   "codex": "codex plugin marketplace add EL4CTEO/blender-skills && codex plugin add blender-agent-skills@blender-agent-skills"
+  },
   "license": "MIT",
   "price": "free",
   "stars": 6749,
@@ -3706,6 +3757,9 @@
    "explainer"
   ],
   "install": "ln -s \"$PWD/skills/manim-skill\" ~/.claude/skills/manim-skill",
+  "install_by": {
+   "codex": "ln -s \"$PWD/skills/manim-skill\" ~/.codex/skills/manim-skill"
+  },
   "license": "MIT",
   "price": "free",
   "stars": 248,
@@ -3786,7 +3840,10 @@
    "editing",
    "captions"
   ],
-  "install": "ln -sfn ~/Developer/video-use ~/.claude/skills/video-use",
+  "install": "git clone https://github.com/browser-use/video-use ~/Developer/video-use && ln -sfn ~/Developer/video-use ~/.claude/skills/video-use",
+  "install_by": {
+   "codex": "git clone https://github.com/browser-use/video-use ~/Developer/video-use && ln -sfn ~/Developer/video-use ~/.codex/skills/video-use"
+  },
   "license": "MIT",
   "price": "free",
   "stars": 32529,
@@ -3831,6 +3888,11 @@
    "social-vertical"
   ],
   "install": "/plugin install ffmpeg-skill --marketplace kajisho5/ffmpeg-skill",
+  "install_by": {
+   "codex": "codex plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin && codex plugin add ffmpeg-skill@ffmpeg-skill",
+   "gemini-cli": "gemini extensions install https://github.com/kajisho5/ffmpeg-skill",
+   "cursor": "npx ffmpeg-skill --cursor"
+  },
   "license": "MIT",
   "price": "free",
   "stars": 17745,
@@ -3917,6 +3979,9 @@
    "social-vertical"
   ],
   "install": "/plugin marketplace add renezander030/capcut-cli && /plugin install capcut-cli@capcut-cli",
+  "install_by": {
+   "any-agent-skills": "npx skills add renezander030/capcut-cli"
+  },
   "license": "MIT",
   "price": "free",
   "stars": 1400,
@@ -3996,6 +4061,9 @@
    "editing"
   ],
   "install": "/plugin marketplace add .",
+  "install_by": {
+   "codex": "codex plugin marketplace add . && codex plugin add premiere-pro-mcp@adobe-premiere-pro-mcp"
+  },
   "license": "MIT",
   "price": "free",
   "stars": 1087,
@@ -4204,7 +4272,7 @@
   "focus": [
    "general"
   ],
-  "install": "Remote MCP (Streamable HTTP): https://remotion.dev/mcp",
+  "install": "https://remotion.dev/mcp",
   "license": "proprietary",
   "price": "freemium",
   "stars": null,
@@ -4285,7 +4353,7 @@
    "captions",
    "launch-video"
   ],
-  "install": "Remote MCP: https://mcp.heygen.com/mcp/hyperframes/",
+  "install": "https://mcp.heygen.com/mcp/hyperframes/",
   "license": "proprietary",
   "price": "freemium",
   "stars": 110233,
@@ -4830,7 +4898,12 @@
    "captions",
    "social-vertical"
   ],
-  "install": "Remote MCP (OAuth): https://api.chatcut.io/api/external-mcp/mcp  |  gemini extensions install https://github.com/ChatCut-Inc/agent-plugin",
+  "install": "claude plugin marketplace add https://github.com/ChatCut-Inc/agent-plugin.git#main && claude plugin install chatcut@chatcut-inc && claude mcp login plugin:chatcut:chatcut",
+  "install_by": {
+   "codex": "Terminal: codex plugin marketplace add https://github.com/ChatCut-Inc/agent-plugin.git --ref main → codex plugin marketplace list → codex plugin add chatcut@<marketplace> → codex mcp login chatcut",
+   "gemini-cli": "gemini extensions install https://github.com/ChatCut-Inc/agent-plugin",
+   "any-mcp-client": "https://api.chatcut.io/api/external-mcp/mcp"
+  },
   "license": "Apache-2.0",
   "price": "freemium",
   "stars": 1207,

@@ -51,6 +51,10 @@ function check(item, i, kinds, file, ids, errors) {
     }
   }
   if (item.cautions != null && (!Array.isArray(item.cautions) || item.cautions.some((c) => !ENUMS.cautions.includes(c)))) err(`cautions must be codes from ${ENUMS.cautions.join(", ")}`);
+  if (item.install_by != null) {
+    if (typeof item.install_by !== "object" || Array.isArray(item.install_by)) err("install_by must be an object {agent: command}");
+    else for (const [a, c] of Object.entries(item.install_by)) if (!ENUMS.agents.includes(a) || typeof c !== "string" || !c) err(`install_by: bad entry "${a}"`);
+  }
   if (item.featured != null && !(Number.isInteger(item.featured) && item.featured > 0)) err("featured must be a rank (1 = first)");
   if (item.stars != null && !Number.isInteger(item.stars)) err("stars must be an integer or null");
   if (item.last_update != null && !/^\d{4}-\d{2}-\d{2}$/.test(item.last_update)) err("last_update must be YYYY-MM-DD");
