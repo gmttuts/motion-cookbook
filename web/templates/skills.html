@@ -343,9 +343,10 @@ a.link:hover{text-decoration:underline}
   .top .wrap{gap:8px}
   .searchbtn{height:38px;flex:1 1 0;max-width:none;font-size:13.5px}
 }
+.byhand{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);font:13.5px/1.5 var(--mono);resize:vertical}
 </style>
-<title>Skill, plugin và MCP cho motion · Motion Cookbook</title>
-<meta name="description" content="120 skill, plugin và MCP server về motion cho Claude Code, Codex, Cursor và Gemini CLI, kèm lệnh cài, giấy phép và lưu ý.">
+<title>Skill cho trợ lý AI · Motion Cookbook</title>
+<meta name="description" content="Skill là bộ hướng dẫn cài thêm cho trợ lý AI. Nên cài cái nào trước, và danh sách 120 skill, plugin và MCP về motion kèm lệnh cài, giấy phép và lưu ý.">
 <style>
 .agentbar{display:flex;align-items:center;gap:8px;margin-top:20px;padding-bottom:2px}
 .agentbar::-webkit-scrollbar{display:none}
@@ -488,8 +489,8 @@ a.link:hover{text-decoration:underline}
 .fsheet-body .opts{display:flex;flex-wrap:wrap;gap:6px}
 .mobile-only{display:none}
 
-@media (max-width:1180px){.trow{grid-template-columns:64px minmax(0,1fr) 140px 60px 70px 112px 140px}.trow>.upd,.thead>.c-upd{display:none}.sthumb{width:64px;height:36px}}
-@media (max-width:980px){.sgrid{grid-template-columns:1fr 1fr}.trow{grid-template-columns:56px minmax(0,1fr) 60px 70px 140px}.trow>.ags,.thead>.c-ag,.trow>.lic,.thead>.c-lic{display:none}.sthumb{width:56px;height:32px}}
+@media (max-width:1180px){.trow{grid-template-columns:64px minmax(0,1fr) 140px 60px 70px 112px 160px}.trow>.upd,.thead>.c-upd{display:none}.sthumb{width:64px;height:36px}}
+@media (max-width:980px){.sgrid{grid-template-columns:1fr 1fr}.trow{grid-template-columns:56px minmax(0,1fr) 60px 70px 160px}.trow>.ags,.thead>.c-ag,.trow>.lic,.thead>.c-lic{display:none}.sthumb{width:56px;height:32px}}
 @media (max-width:760px){
   .desk-only{display:none!important}
   .mobile-only{display:inline-flex}
@@ -522,6 +523,70 @@ a.link:hover{text-decoration:underline}
   .sgrid{grid-template-columns:1fr}
 }
 .mstats{display:none}
+
+@media (min-width:641px) and (max-width:860px){.agentbar{flex-wrap:wrap;row-gap:8px}}
+/* start here: one skill first, then one per job */
+.sk-top{padding-bottom:26px}
+.sk-top .more{margin-top:12px;font-size:14px}
+.sk1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:32px 56px;align-items:start;padding:34px 0 0;border-top:1px solid var(--line)}
+.sk1 h2{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+.sk1-n{margin-top:16px;font-size:15px;color:var(--ink-3)}
+.sk1-n b{font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.012em;margin-right:4px}
+.sk1-p{margin:4px 0 20px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:54ch}
+.ais{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px;margin:0;padding:0;border:0;min-width:0}
+.ais legend{padding:0;margin-bottom:9px;font-size:15px;font-weight:600}
+.ais label{position:relative;display:flex;cursor:pointer;min-width:0}
+.ais input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ais label>span{flex:1;padding:9px 12px 10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);min-width:0;transition:border-color .15s ease,background-color .15s ease}
+.ais label:hover>span{border-color:var(--ink-3)}
+.ais b{display:block;font-size:15px;font-weight:600;line-height:1.35}
+.ais small{display:block;font-size:13px;line-height:1.4;color:var(--ink-3)}
+.ais input:checked+span{border-color:var(--accent);background:var(--sel);box-shadow:inset 0 0 0 1px var(--accent)}
+.ais input:checked+span small{color:var(--ink-2)}
+.ais input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.sk1-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sk1-ask{margin-top:10px;font-size:14px;color:var(--warn)}
+.sk-note{margin-top:12px;font-size:14px;line-height:1.55;color:var(--ink-3);max-width:62ch;text-wrap:pretty}
+.sk-note a,.sk1-ok a,.sk2 a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.sk-note a:hover,.sk1-ok a:hover,.sk2 a:hover{color:var(--ink)}
+.sk1-ok:not(:empty){margin-top:16px;padding:14px 16px;border:1px solid var(--ok-line);border-radius:10px;background:var(--ok-soft);max-width:520px;font-size:14.5px;color:var(--ink-2)}
+.sk1-ok p:first-child{display:flex;gap:8px;align-items:center;color:var(--ink)}
+.sk1-ok p .ic{color:var(--ok);stroke-width:2.6}
+.sk1-ok ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.sk1-ok ol+p{margin-top:10px}
+.sk1 figure{margin:0}
+.sk1 figcaption{margin-top:10px;font-size:14px;color:var(--ink-3)}
+.sk1 figcaption a{color:var(--accent);text-underline-offset:3px;text-decoration:underline}
+.sk1-v{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0b0c0f}
+.sk1-v video{width:100%;height:100%;object-fit:cover}
+.sk1-v button{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(10,10,12,.62);color:#fff;display:grid;place-items:center}
+.sk1-v button:focus-visible{outline-color:#fff}
+.sk2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 32px;min-height:196px}
+.sk2 li{display:grid;grid-template-rows:subgrid;grid-row:span 5;justify-items:start;align-content:start;row-gap:5px;padding-top:15px;border-top:1px solid var(--ink-3);font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.sk2 h3{font-size:17px;line-height:1.3;font-weight:700;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.sk2 .by{font-size:14px;color:var(--ink-3)}
+.sk2 .what{margin-bottom:9px}
+.sk2 .st{font-size:14px}
+.sk2 .st.ok{color:var(--ok)}
+.sk-all .sec-h{margin-bottom:0}
+.sk-all .sec-h p{max-width:760px;color:var(--ink-2)}
+.dp .how1{font-size:13.5px;color:var(--ink-2);margin:0 0 10px}
+.dp details summary{font-size:13px;color:var(--ink-3);cursor:pointer;width:max-content;max-width:100%}
+.dp details p{margin-top:6px;font-size:13px;color:var(--ink-2)}
+.empty-st .go{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+@media (max-width:1020px){.sk1{grid-template-columns:minmax(0,1fr);gap:26px}.sk1 figure{max-width:640px}.sk2{grid-template-columns:1fr 1fr}.sk2 li:nth-child(n+3){margin-top:18px}}
+@media (max-width:640px){
+  .sk-top{padding-bottom:20px}
+  .sk1{padding-top:24px}
+  .sk1 h2{font-size:23px}
+  .ais label>span{padding:9px 9px 10px}
+  .ais b{font-size:14.5px}
+  .ais small{font-size:12.5px}
+  .sk1-acts .btn{flex:1 1 100%;height:46px}
+  .sk2 li+li{margin-top:16px}
+  .sk2{grid-template-columns:minmax(0,1fr)}
+  .sk2 .btn{height:44px}
+}
 </style>
 </head>
 <body>
@@ -542,6 +607,7 @@ a.link:hover{text-decoration:underline}
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1-4.3-4.3 6.1-.9L12 3Z"/></symbol>
@@ -556,16 +622,14 @@ a.link:hover{text-decoration:underline}
   <div class="wrap">
     <a class="brand" href="index.html" data-keep-lang><i aria-hidden="true"></i><b>Motion Cookbook</b></a>
     <nav class="nav" aria-label="Chính" data-i18n-attr="aria-label:nav.label">
-      <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a>
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a>
       <a data-nav="skills" href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a>
-      <a data-nav="collections" href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a>
-      <a data-nav="recipes" href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a>
-      <a data-nav="agents" class="cta" href="agents.html" data-keep-lang data-i18n="nav.agents">Dùng với agent</a>
+      <a data-nav="agents" href="agents.html" data-keep-lang data-i18n="nav.agents">Cách dùng</a>
     </nav>
     <span class="spacer"></span>
     <button class="searchbtn" type="button" data-open-cmdk aria-haspopup="dialog">
       <svg class="ic"><use href="#i-search"/></svg>
-      <span data-i18n="search.btn">Tìm prompt, skill, bộ sưu tập…</span>
+      <span data-i18n="search.btn">Tìm mẫu, thử “bảng giá”, “nút bấm”</span>
       <kbd data-kbd-mod>⌘K</kbd>
     </button>
     <div class="tools">
@@ -587,11 +651,10 @@ a.link:hover{text-decoration:underline}
     <div class="grab"></div>
     <div class="sheet-h"><h2 id="menu-h">Motion Cookbook</h2><button class="iconbtn" type="button" data-close aria-label="Đóng" data-i18n-attr="aria-label:close"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <nav aria-label="Chính" data-i18n-attr="aria-label:nav.label">
-      <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Prompt</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Mẫu</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Bộ sưu tập</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="recipes" href="recipes.html" data-keep-lang><span data-i18n="nav.recipes">Công thức</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Dùng với agent</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
     </nav>
     <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px">
@@ -603,20 +666,48 @@ a.link:hover{text-decoration:underline}
 
 <main id="main">
   <div class="wrap">
-    <header class="pagehead">
+    <header class="pagehead sk-top">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-keep-lang data-i18n="crumb.home">Trang chủ</a><span class="sep">/</span><span data-i18n="nav.skills">Skill</span></nav>
-      <h1 data-i18n="sk.title">Skill, plugin và MCP cho motion</h1>
-      <p class="lead" data-i18n="sk.lead">Cho agent của bạn biết cách làm hoạt hình, video và motion bằng code. Của chính hãng engine xếp trước, rồi theo số sao GitHub và lượt cài.</p>
+      <h1 data-i18n="sk.title">Skill cho trợ lý AI</h1>
+      <p class="lead"><span data-i18n="sk.lead1">Skill là bộ hướng dẫn cài thêm, giúp trợ lý AI làm tốt một loại việc. Làm hiệu ứng web thì chưa cần skill nào:</span> <a class="link" href="prompt-library.html?use=ui-animation&amp;media=video" data-keep-lang data-i18n="sk.lead2">cứ thử một mẫu trước.</a></p>
+      <a class="more" href="#all"><span data-i18n="sk.toAll">Tới danh sách đầy đủ</span><svg class="ic"><use href="#i-down"/></svg></a>
+    </header>
+    <section class="sk1" id="first" aria-labelledby="sk1-h">
+      <div>
+        <h2 id="sk1-h" data-i18n="s1.h">Mới bắt đầu? Cài một cái này trước</h2>
+        <p class="sk1-n"><b>HyperFrames</b> <span data-i18n="s1.by">của HeyGen, miễn phí, giấy phép Apache-2.0</span></p>
+        <p class="sk1-p" data-i18n="s1.p">Dạy trợ lý AI dựng video rồi xuất file MP4. Nhiều mẫu video của Motion Cookbook viết cho công cụ này.</p>
+        <fieldset class="ais" id="ais"><legend data-i18n="s1.q">Bạn dùng trợ lý AI nào?</legend>
+          <label><input type="radio" name="sk-ai" value="codex"><span><b>ChatGPT</b><small data-i18n="s1.codex">Có ở gói miễn phí</small></span></label>
+          <label><input type="radio" name="sk-ai" value="claude"><span><b>Claude</b><small data-i18n="s1.claude">Cần gói trả phí</small></span></label>
+          <label><input type="radio" name="sk-ai" value="grok"><span><b>Grok Build</b><small data-i18n="s1.grok">Cursor cũ</small></span></label>
+        </fieldset>
+        <div role="status" id="sk1-ask"></div>
+        <div class="sk1-acts"><button class="btn primary lg" type="button" data-ask="hyperframes" id="sk1-copy"><span data-i18n="askBtn">Chép câu nhờ cài</span></button><button class="btn lg" type="button" data-askcmd="hyperframes" id="sk1-cmd"><span data-i18n="cmdBtn">Chỉ chép lệnh</span></button></div>
+        <div class="sk1-ok" role="status" id="sk1-ok"></div>
+        <p class="sk-note"><span data-i18n="s1.note">Dán câu này cho trợ lý AI, nó sẽ cài giúp và hỏi bạn trước. Cần có Node.js và FFmpeg để xuất video; máy thiếu thì trợ lý sẽ hỏi. Skill gửi thống kê sử dụng, trừ khi bạn từ chối.</span> <a href="skills.html?id=hyperframes" data-keep-lang data-open="hyperframes" data-i18n="s1.more">Đọc chi tiết</a></p>
+      </div>
+      <figure>
+        <div class="sk1-v"><video id="sk1-video" muted loop playsinline preload="none" width="1920" height="1080" poster="../site/media/app-ui-phone/poster-vi.jpg"></video><button type="button" id="sk1-pp"><svg class="ic"><use href="#i-play"/></svg></button></div>
+        <figcaption><span data-i18n="s1.cap">Làm bằng HyperFrames:</span> <a href="recipe.html?id=app-ui-phone" data-keep-lang data-i18n="s1.capA">Điện thoại demo ứng dụng</a></figcaption>
+      </figure>
+    </section>
+    <section class="sec" aria-labelledby="sk2-h">
+      <div class="sec-h"><h2 id="sk2-h" data-i18n="s2.h">Đã quen thì thêm theo việc bạn làm</h2></div>
+      <ul class="sk2" id="sk2"></ul>
+    </section>
+    <section class="sec sk-all" id="all" aria-labelledby="sk3-h">
+      <div class="sec-h"><div><h2 id="sk3-h"><span data-i18n="s3.h">Tất cả skill, plugin và MCP</span></h2><p data-i18n="s3.p">Plugin là gói cài một lần, có thể gồm skill và công cụ khác. MCP là chuẩn chung để trợ lý AI nối với công cụ và dữ liệu bên ngoài.</p></div></div>
       <div class="counts" id="counts"></div>
       <div class="agentbar" id="agentbar"></div>
-    </header>
+    </section>
   </div>
   <div class="tb">
     <div class="wrap">
       <label class="field">
         <svg class="ic"><use href="#i-search"/></svg>
         <span class="sr" data-i18n="sk.searchLabel">Tìm skill</span>
-        <input id="q" type="search" autocomplete="off" spellcheck="false" data-slash-focus placeholder="Tìm tên, tác giả, engine…" data-i18n-attr="placeholder:sk.ph">
+        <input id="q" type="search" autocomplete="off" spellcheck="false" data-slash-focus placeholder="Tìm tên, tác giả, công nghệ…" data-i18n-attr="placeholder:sk.ph">
         <kbd>/</kbd>
       </label>
       <div class="desk-only" id="dds" style="display:contents"></div>
@@ -657,16 +748,16 @@ a.link:hover{text-decoration:underline}
     <div>
       <h4 data-i18n="foot.browse">Duyệt</h4>
       <ul>
-        <li><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a></li>
+        <li><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a></li>
         <li><a href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a></li>
-        <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a></li>
-        <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a></li>
+        <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Nơi tìm thêm</a></li>
+        <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức video</a></li>
       </ul>
     </div>
     <div>
       <h4 data-i18n="foot.agents">Cho agent</h4>
       <ul>
-        <li><a href="agents.html" data-keep-lang data-i18n="foot.plugin">Plugin và MCP</a></li>
+        <li><a href="agents.html#start" data-keep-lang data-i18n="foot.plugin">Plugin và MCP</a></li>
         <li><a class="mono" href="../site/llms.txt">llms.txt</a></li>
         <li><a class="mono" href="../site/llms-full.txt">llms-full.txt</a></li>
         <li><a class="mono" href="../site/api/catalog.json">/api/*.json</a></li>
@@ -731,8 +822,8 @@ const params = () => new URLSearchParams(location.search);
 /* ---------- strings ---------- */
 const S = {
   vi: {
-    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Prompt", "nav.skills": "Skill", "nav.collections": "Bộ sưu tập", "nav.recipes": "Công thức", "nav.agents": "Dùng với agent",
-    "search.btn": "Tìm prompt, skill, bộ sưu tập…", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
+    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.agents": "Cách dùng",
+    "search.btn": "Tìm mẫu, thử “bảng giá”, “nút bấm”", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
     "lang.label": "Ngôn ngữ", "theme.toggle": "Đổi giao diện sáng/tối", "theme.label": "Giao diện", "theme.light": "Sáng", "theme.dark": "Tối", "menu.open": "Mở menu", close: "Đóng",
     "k.move": "chọn", "k.open": "mở", "k.copy": "chép prompt / lệnh cài", "k.scope": "đổi phạm vi", "k.btns": "tới các nút",
     "foot.about": "Thư mục skill, bộ sưu tập và thư viện prompt motion, cùng các công thức video có demo tiếng Việt và tiếng Anh. Mỗi mục ghi rõ nguồn và giấy phép.",
@@ -754,8 +845,8 @@ const S = {
     noInstall: "Không có lệnh cài một dòng",
   },
   en: {
-    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Prompts", "nav.skills": "Skills", "nav.collections": "Collections", "nav.recipes": "Recipes", "nav.agents": "Use with agents",
-    "search.btn": "Search prompts, skills, collections…", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
+    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.agents": "How to use",
+    "search.btn": "Search, try “pricing”, “button”", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
     "lang.label": "Language", "theme.toggle": "Toggle light/dark theme", "theme.label": "Theme", "theme.light": "Light", "theme.dark": "Dark", "menu.open": "Open menu", close: "Close",
     "k.move": "select", "k.open": "open", "k.copy": "copy prompt / install", "k.scope": "change scope", "k.btns": "to the buttons",
     "foot.about": "A directory of motion skills, collections and a prompt library, plus video recipes with Vietnamese and English demos. Every item names its source and licence.",
@@ -783,7 +874,7 @@ const L = {
     en: { "ui-animation": "UI animation", "kinetic-type": "Kinetic type", general: "General", explainer: "Explainer", "3d": "3D", "ui-demo": "UI demo", charts: "Charts", "launch-video": "Launch video", transition: "Transition", logo: "Logo", background: "Background", captions: "Captions", showreel: "Showreel", "social-vertical": "Vertical social", editing: "Editing", principles: "Motion principles" },
   },
   engine: { canvas: "Canvas 2D", "html-css": "HTML/CSS", three: "Three.js", svg: "SVG", gsap: "GSAP", other: { vi: "Khác", en: "Other" }, remotion: "Remotion", manim: "Manim", hyperframes: "HyperFrames", ffmpeg: "FFmpeg", "motion-dev": "Motion", blender: "Blender", lottie: "Lottie", rive: "Rive", "after-effects": "After Effects", davinci: "DaVinci Resolve", capcut: "CapCut", premiere: "Premiere Pro", openmotion: "OpenMotion", "motion-canvas": "Motion Canvas", mixed: { vi: "Nhiều engine", en: "Mixed" }, fframes: "fframes" },
-  agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Cursor", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
+  agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Grok Build (Cursor)", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
   kind: {
     vi: { skill: "skill", "skill-pack": "bộ skill", plugin: "plugin", toolkit: "bộ công cụ", mcp: "MCP", gallery: "thư viện video", "prompt-repo": "kho GitHub", "awesome-list": "danh sách awesome", "template-pack": "bộ template", marketplace: "chợ prompt", newsletter: "bản tin", showcase: "trưng bày" },
     en: { skill: "skill", "skill-pack": "skill pack", plugin: "plugin", toolkit: "toolkit", mcp: "MCP", gallery: "video gallery", "prompt-repo": "GitHub repo", "awesome-list": "awesome list", "template-pack": "template pack", marketplace: "marketplace", newsletter: "newsletter", showcase: "showcase" },
@@ -1207,7 +1298,7 @@ document.addEventListener("keydown", (e) => {
 /* ---------- boot ---------- */
 function boot(page) {
   document.body.dataset.page = page;
-  $$(`[data-nav="${page}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
+  $$(`[data-nav="${{ recipes: "prompts", compare: "agents" }[page] || page}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
   applyI18n(); bindPalette();
   window.addEventListener("popstate", () => { const l = params().get("lang") === "en" ? "en" : "vi"; if (l !== lang) { lang = l; applyI18n(); listeners.forEach((f) => f(lang)); } });
   // No idle warm-up: the ~1.2 MB prompt index loads on first palette open (or on hover/focus of the search button).
@@ -1221,35 +1312,67 @@ window.MC = { THUMBS, $, $$, esc, fold, fixUrl, t, lab, L, S, get lang() { retur
 (() => {
 const { $, $$, esc, t, lab, L, pick, withLang, fold, fmtNum, fmtDate } = MC;
 Object.assign(MC.S.vi, {
-  copyUrl: "Chép URL MCP", toastUrl: "Đã chép URL MCP", mcpUrl: "địa chỉ MCP", byHand: "làm theo từng bước", howInstall: "Cách cài", anyAgent: "Mọi agent", noAgentCmd: (a) => `Nguồn chưa ghi lệnh cài cho ${a}.`,
-  "crumb.home": "Trang chủ", "sk.title": "Skill, plugin và MCP cho motion", "sk.lead": "Cho agent của bạn biết cách làm hoạt hình, video và motion bằng code. Của chính hãng engine xếp trước, rồi theo số sao GitHub và lượt cài.",
-  "sk.searchLabel": "Tìm skill", "sk.ph": "Tìm tên, tác giả, engine…", "sk.filters": "Bộ lọc", "sk.sort": "Sắp xếp", "sk.view": "Kiểu xem", "sk.list": "Danh sách", "sk.grid": "Lưới", "sk.clear": "Xoá tất cả",
+  copyUrl: "Chép URL MCP", toastUrl: "Đã chép URL MCP", mcpUrl: "địa chỉ MCP", byHand: "làm theo từng bước", howInstall: "Cách cài", anyAgent: "Mọi trợ lý", noAgentCmd: (a) => `Nguồn chưa ghi lệnh cài cho ${a}.`,
+  "crumb.home": "Trang chủ", "sk.title": "Skill cho trợ lý AI", "sk.tbl": "Skill, plugin và MCP",
+  "sk.lead1": "Skill là bộ hướng dẫn cài thêm, giúp trợ lý AI làm tốt một loại việc. Làm hiệu ứng web thì chưa cần skill nào:", "sk.lead2": "cứ thử một mẫu trước.", "sk.toAll": "Tới danh sách đầy đủ",
+  "s1.h": "Mới bắt đầu? Cài một cái này trước", "s1.by": "của HeyGen, miễn phí, giấy phép Apache-2.0", "s1.p": "Dạy trợ lý AI dựng video rồi xuất file MP4. Nhiều mẫu video của Motion Cookbook viết cho công cụ này.",
+  "s1.q": "Bạn dùng trợ lý AI nào?", "s1.claude": "Cần gói trả phí", "s1.codex": "Có ở gói miễn phí", "s1.grok": "Cursor cũ",
+  "s1.note": "Dán câu này cho trợ lý AI, nó sẽ cài giúp và hỏi bạn trước. Cần có Node.js và FFmpeg để xuất video; máy thiếu thì trợ lý sẽ hỏi. Skill gửi thống kê sử dụng, trừ khi bạn từ chối.", "s1.more": "Đọc chi tiết",
+  "s1.cap": "Làm bằng HyperFrames:", "s1.capA": "Điện thoại demo ứng dụng",
+  "s2.h": "Đã quen thì thêm theo việc bạn làm", "s3.h": "Tất cả skill, plugin và MCP", s3h: (n) => `Tất cả ${n} skill, plugin và MCP`, "s3.p": "Plugin là gói cài một lần, có thể gồm skill và công cụ khác. MCP là chuẩn chung để trợ lý AI nối với công cụ và dữ liệu bên ngoài.",
+  askBtn: "Chép câu nhờ cài", askAgain: "Chép lại câu nhờ cài", cmdBtn: "Chỉ chép lệnh", noCopy: "Trình duyệt chặn chép. Chép phần đã bôi đen dưới đây.", askPick: "Chọn trợ lý bạn dùng trước. Mỗi trợ lý có lệnh cài riêng.",
+  askDone: "Đã chép câu nhờ cài. Giờ dán vào trợ lý:", askStep3: "Dán vào ô chat, đọc lại rồi bấm gửi.",
+  askNext: (a) => `Cài một lần là xong. Sau đó <a href="${a}">chọn một mẫu video</a> để làm thử.`,
+  pickDone: (n, a) => `Đã chép. Dán vào ${n} rồi gửi. <a href="${a}">Xem cách dán</a>`, pickAny: "trợ lý AI",
+  pickNeed: `Lệnh cài khác nhau theo trợ lý. <a href="#first" data-pick>Chọn trợ lý của bạn</a> rồi chép.`, pickNone: (n) => `Tác giả chưa ghi lệnh cài cho ${n}.`,
+  byOf: "của", vidPlay: "Phát video mẫu", vidPause: "Tạm dừng video mẫu",
+  how1: "Chép dòng này, dán cho trợ lý AI và nói “cài giúp tôi, hỏi tôi trước”. Hoặc tự chạy trong Terminal.", how1s: "Dòng bắt đầu bằng / thì gõ trong Claude Code.",
+  whyOff: (a) => `bản chính hãng của ${a}`, whyStars: (n) => `${n} sao GitHub`, whyInst: (n) => `${n} lượt cài trên skills.sh`, enNotes: "Ghi chú gốc (tiếng Anh)", seeTpl: "Xem mẫu",
+  "sk.searchLabel": "Tìm skill", "sk.ph": "Tìm tên, tác giả, công nghệ…", "sk.filters": "Bộ lọc", "sk.sort": "Sắp xếp", "sk.view": "Kiểu xem", "sk.list": "Danh sách", "sk.grid": "Lưới", "sk.clear": "Xoá tất cả",
   "sk.note": "Motion Cookbook chỉ liên kết tới các mục này và tự viết phần mô tả; nội dung thuộc về tác giả. Số sao, lượt cài và ngày cập nhật lấy từ GitHub và skills.sh vào ngày kiểm tra.", "sk.method": "Phương pháp →",
-  cnt: (n, o, i, d) => [`<b>${n}</b> skill, plugin và MCP server`, `<b>${o}</b> chính hãng`, `<b>${i}</b> cài bằng một dòng`, `kiểm tra <b>${d}</b>`],
-  allAg: "Tất cả", moreAg: "Agent khác", fKind: "Loại", fEngine: "Engine", fLic: "Giấy phép", fPrice: "Giá", fOfficial: "Chỉ chính hãng", fInstall: "Có lệnh cài",
+  cnt: (n, o, i, d) => [`<b>${o}</b> chính hãng`, `<b>${i}</b> cài bằng một dòng`, `kiểm tra <b>${d}</b>`],
+  allAg: "Tất cả", moreAg: "Trợ lý khác", fKind: "Loại", fEngine: "Công nghệ", fLic: "Giấy phép", fPrice: "Giá", fOfficial: "Chỉ chính hãng", fInstall: "Có lệnh cài",
   sRec: "Đề xuất", sStars: "Nhiều sao nhất", sInst: "Nhiều lượt cài nhất", sUpd: "Cập nhật gần đây",
-  cName: "Tên", cAgents: "Agent", cStars: "Sao", cInst: "Lượt cài", cUpd: "Cập nhật", cLic: "Giấy phép",
+  cName: "Tên", cAgents: "Chạy trên", cStars: "Sao", cInst: "Lượt cài", cUpd: "Cập nhật", cLic: "Giấy phép",
   res: (n) => `${n} mục`, showing: (a, b, n) => `${a}–${b} trên ${n}`, loadMore: (k) => `Tải thêm ${k}`, showN: (n) => `Xem ${n} mục`,
-  emptyT: "Không có mục nào khớp.", emptyP: "Thử bỏ bộ lọc agent hoặc các bộ lọc khác:", rmAgent: "Bỏ lọc agent",
-  cautions: (n) => `${n} lưu ý`, cautionsH: "Lưu ý trước khi cài", archived: "đã lưu trữ", openRepo: "Mở trang", repo: "Mã nguồn", details: "Chi tiết",
-  dInstall: "Lệnh cài", dAgents: "Agent", dEngines: "Engine", dFocus: "Dùng cho", dSize: "Quy mô", dLic: "Giấy phép", dPrice: "Giá", dEvidence: "Nguồn dữ liệu", dWhy: "Vì sao có trong danh sách", dChecked: (d) => `Kiểm tra ${d}`,
-  noLicense: "Repo không ghi giấy phép: chỉ xem và học, đừng chép mã khi chưa hỏi tác giả.", none: "—", close: "Đóng",
+  emptyT: "Chưa có skill nào khớp", emptyP: "Bỏ bớt một mục dưới đây. Không có skill vẫn dùng được mẫu.", rmAgent: "Bỏ lọc trợ lý",
+  cautions: (n) => `${n} lưu ý`, cautionsH: "Lưu ý trước khi cài", archived: "ngừng cập nhật", openRepo: "Mở trang tác giả", repo: "Xem mã trên GitHub", details: "Chi tiết",
+  dInstall: "Cách cài", dAgents: "Chạy trên", dEngines: "Công nghệ", dFocus: "Dùng cho", dSize: "Quy mô", dLic: "Giấy phép", dPrice: "Giá", dEvidence: "Nguồn dữ liệu", dWhy: "Vì sao có trong danh sách", dChecked: (d) => `Kiểm tra ${d}`,
+  noLicense: "Tác giả không ghi giấy phép: chỉ xem và học, đừng chép mã khi chưa hỏi tác giả.", none: "—", close: "Đóng",
 });
 Object.assign(MC.S.en, {
-  copyUrl: "Copy MCP URL", toastUrl: "MCP URL copied", mcpUrl: "MCP address", byHand: "steps to follow", howInstall: "How to install", anyAgent: "Any agent", noAgentCmd: (a) => `The source lists no install command for ${a}.`,
-  "crumb.home": "Home", "sk.title": "Motion skills, plugins and MCP servers", "sk.lead": "Teach your agent to make animation, video and motion with code. Engine vendors' own first, then by GitHub stars and installs.",
-  "sk.searchLabel": "Search skills", "sk.ph": "Search name, author, engine…", "sk.filters": "Filters", "sk.sort": "Sort", "sk.view": "View", "sk.list": "List", "sk.grid": "Grid", "sk.clear": "Clear all",
+  copyUrl: "Copy MCP URL", toastUrl: "MCP URL copied", mcpUrl: "MCP address", byHand: "steps to follow", howInstall: "How to install", anyAgent: "Any assistant", noAgentCmd: (a) => `The source lists no install command for ${a}.`,
+  "crumb.home": "Home", "sk.title": "Skills for your AI assistant", "sk.tbl": "Skills, plugins and MCP servers",
+  "sk.lead1": "A skill is an add-on guide that helps your AI assistant do one kind of job well. Web effects need no skill at all:", "sk.lead2": "try a template first.", "sk.toAll": "Go to the full list",
+  "s1.h": "New here? Install this one first", "s1.by": "by HeyGen, free, Apache-2.0 licence", "s1.p": "It teaches your assistant to build a video and export an MP4. Many of Motion Cookbook's video templates are written for it.",
+  "s1.q": "Which AI assistant do you use?", "s1.claude": "Needs a paid plan", "s1.codex": "On the free plan too", "s1.grok": "Formerly Cursor",
+  "s1.note": "Paste this to your assistant and it installs the skill for you, asking first. Exporting video needs Node.js and FFmpeg; if they are missing, the assistant will ask. The skill sends a usage ping unless you decline.", "s1.more": "Read the details",
+  "s1.cap": "Made with HyperFrames:", "s1.capA": "Phone app demo",
+  "s2.h": "Know your way around? Add one for the job", "s3.h": "All skills, plugins and MCP servers", s3h: (n) => `All ${n} skills, plugins and MCP servers`, "s3.p": "A plugin is a package you install once; it can hold skills and other tools. MCP is a shared standard that connects AI assistants to outside tools and data.",
+  askBtn: "Copy install request", askAgain: "Copy the request again", cmdBtn: "Copy command only", noCopy: "Your browser blocked copying. Copy the selected text below.", askPick: "Pick your assistant first. Each one has its own install command.",
+  askDone: "Install request copied. Now paste it:", askStep3: "Paste into the chat box, read it through and send.",
+  askNext: (a) => `You only install it once. After that, <a href="${a}">pick a video template</a> to try.`,
+  pickDone: (n, a) => `Copied. Paste it into ${n} and send. <a href="${a}">See how to paste</a>`, pickAny: "your AI assistant",
+  pickNeed: `The command differs by assistant. <a href="#first" data-pick>Pick yours</a>, then copy.`, pickNone: (n) => `The author lists no install command for ${n}.`,
+  byOf: "by", vidPlay: "Play the example video", vidPause: "Pause the example video",
+  how1: "Copy this line, paste it to your AI assistant and say “install this for me, ask me first”. Or run it in a terminal yourself.", how1s: "A line that starts with / is typed inside Claude Code.",
+  whyOff: (a) => `official, from ${a}`, whyStars: (n) => `${n} GitHub stars`, whyInst: (n) => `${n} installs on skills.sh`, enNotes: "Original notes", seeTpl: "See templates",
+  "sk.searchLabel": "Search skills", "sk.ph": "Search name, author, technology…", "sk.filters": "Filters", "sk.sort": "Sort", "sk.view": "View", "sk.list": "List", "sk.grid": "Grid", "sk.clear": "Clear all",
   "sk.note": "Motion Cookbook only links to these items and writes its own descriptions; their content belongs to their authors. Stars, installs and update dates come from GitHub and skills.sh on the check date.", "sk.method": "Method →",
-  cnt: (n, o, i, d) => [`<b>${n}</b> skills, plugins and MCP servers`, `<b>${o}</b> official`, `<b>${i}</b> one-line installs`, `checked <b>${d}</b>`],
-  allAg: "All", moreAg: "More agents", fKind: "Kind", fEngine: "Engine", fLic: "Licence", fPrice: "Price", fOfficial: "Official only", fInstall: "Has install command",
+  cnt: (n, o, i, d) => [`<b>${o}</b> official`, `<b>${i}</b> one-line installs`, `checked <b>${d}</b>`],
+  allAg: "All", moreAg: "Other assistants", fKind: "Kind", fEngine: "Technology", fLic: "Licence", fPrice: "Price", fOfficial: "Official only", fInstall: "Has install command",
   sRec: "Recommended", sStars: "Most stars", sInst: "Most installs", sUpd: "Recently updated",
-  cName: "Name", cAgents: "Agents", cStars: "Stars", cInst: "Installs", cUpd: "Updated", cLic: "Licence",
+  cName: "Name", cAgents: "Runs in", cStars: "Stars", cInst: "Installs", cUpd: "Updated", cLic: "Licence",
   res: (n) => `${n} items`, showing: (a, b, n) => `${a}–${b} of ${n}`, loadMore: (k) => `Load ${k} more`, showN: (n) => `Show ${n} items`,
-  emptyT: "No items match.", emptyP: "Try removing the agent filter or other filters:", rmAgent: "Remove agent filter",
-  cautions: (n) => `${n} caution${n > 1 ? "s" : ""}`, cautionsH: "Before you install", archived: "archived", openRepo: "Open page", repo: "Source", details: "Details",
-  dInstall: "Install", dAgents: "Agents", dEngines: "Engines", dFocus: "Good for", dSize: "Size", dLic: "Licence", dPrice: "Price", dEvidence: "Data sources", dWhy: "Why it's listed", dChecked: (d) => `Checked ${d}`,
-  noLicense: "No licence in the repo: read and learn, but don't copy code without asking the author.", none: "—", close: "Close",
+  emptyT: "No skill matches", emptyP: "Remove one of these. Templates work without any skill.", rmAgent: "Remove assistant filter",
+  cautions: (n) => `${n} caution${n > 1 ? "s" : ""}`, cautionsH: "Before you install", archived: "no longer updated", openRepo: "Open author's page", repo: "View code on GitHub", details: "Details",
+  dInstall: "How to install", dAgents: "Runs in", dEngines: "Technology", dFocus: "Good for", dSize: "Size", dLic: "Licence", dPrice: "Price", dEvidence: "Data sources", dWhy: "Why it's listed", dChecked: (d) => `Checked ${d}`,
+  noLicense: "The author states no licence: read and learn, but don't copy code without asking the author.", none: "—", close: "Close",
 });
+// Plainer words on this page for labels that come from the shared tables.
+Object.assign(L.caution.vi, { telemetry: "gửi thống kê sử dụng, tắt được", credits: "tốn credit (trả tiền theo lượt dùng)", "edits-config": "tự sửa cấu hình MCP của trợ lý" });
+Object.assign(L.caution.en, { telemetry: "sends usage statistics, can opt out" });
+Object.assign(L.agent, { "any-agent-skills": { vi: "Mọi trợ lý có skill", en: "Any with skills" }, "any-mcp-client": { vi: "Mọi app có MCP", en: "Any app with MCP" } });
 const MAIN_AG = ["claude-code", "codex", "cursor", "gemini-cli"];
 const PAGE = 40;
 const FAC = { kind: (s) => [s.kind], engine: (s) => s.engines, lic: (s) => [s.license_group], price: (s) => [s.price] };
@@ -1273,6 +1396,7 @@ const activeN = () => st.kind.length + st.engine.length + st.lic.length + st.pri
 function render() {
   filtered = items.filter((s) => matchQ(s) && pass(s)).sort(sorters[st.sort]); writeURL();
   const n = filtered.length, shown = Math.min(st.shown, n);
+  $("#sk3-h").textContent = t("s3h", items.length);
   $("#counts").innerHTML = t("cnt", items.length, items.filter((s) => s.official).length, items.filter((s) => MC_INSTALL.isCmd(s)).length, fmtDate(items[0].checked)).map((x) => `<span>${x}</span>`).join("");
   // agent bar
   const ac = counts("agent"); const allN = items.filter((s) => matchQ(s) && pass(s, "agent")).length;
@@ -1303,13 +1427,13 @@ function render() {
   $("#act").innerHTML = `<span class="count"><b>${n}</b> ${MC.lang === "vi" ? "mục" : "items"}</span>` + chips.map(([k, v, l]) => `<button class="chip" type="button" data-rm="${k}" data-v="${esc(v)}" aria-label="${MC.lang === "vi" ? "Bỏ bộ lọc" : "Remove filter"} ${esc(l)}">${esc(l)}<svg class="ic x"><use href="#i-x"/></svg></button>`).join("") + (chips.length ? `<button class="clear" type="button" data-clear>${esc(t("sk.clear"))}</button>` : "");
   // results
   if (!n) {
-    $("#results").innerHTML = `<div class="tbl"><div class="empty-st"><h2>${esc(t("emptyT"))}</h2><p>${esc(t("emptyP"))}</p><div class="chips">${st.agent ? `<button class="chip" type="button" data-rm="agent" data-v="">${esc(t("rmAgent"))}: ${esc(lab("agent", st.agent))}<svg class="ic x"><use href="#i-x"/></svg></button>` : ""}${chips.filter((c) => c[0] !== "agent").map(([k, v, l]) => `<button class="chip" type="button" data-rm="${k}" data-v="${esc(v)}">${esc(l)}<svg class="ic x"><use href="#i-x"/></svg></button>`).join("")}</div></div></div>`;
+    $("#results").innerHTML = `<div class="tbl"><div class="empty-st"><h2>${esc(t("emptyT"))}</h2><p>${esc(t("emptyP"))}</p><div class="chips">${st.agent ? `<button class="chip" type="button" data-rm="agent" data-v="">${esc(t("rmAgent"))}: ${esc(lab("agent", st.agent))}<svg class="ic x"><use href="#i-x"/></svg></button>` : ""}${chips.filter((c) => c[0] !== "agent").map(([k, v, l]) => `<button class="chip" type="button" data-rm="${k}" data-v="${esc(v)}">${esc(l)}<svg class="ic x"><use href="#i-x"/></svg></button>`).join("")}</div><div class="go"><button class="btn" type="button" data-clear>${esc(t("sk.clear"))}</button><a class="btn" href="${withLang("prompt-library.html")}">${esc(t("seeTpl"))}</a></div></div></div>`;
     $("#pager").innerHTML = ""; return;
   }
   const page = filtered.slice(0, shown);
   const sb = (k, label, cls) => `<button type="button" data-sort="${k}" aria-pressed="${st.sort === k}">${esc(label)}${st.sort === k ? " ↓" : ""}</button>`;
   if (st.view === "grid") $("#results").innerHTML = `<div class="sgrid">${page.map(cardHTML).join("")}</div>`;
-  else $("#results").innerHTML = `<div class="tbl" role="table" aria-label="${esc(t("sk.title"))}"><div class="trow thead" role="row"><span role="columnheader"></span><span role="columnheader">${sb("rec", t("cName"))}</span><span class="c-ag" role="columnheader">${esc(t("cAgents"))}</span><span class="r" role="columnheader">${sb("stars", t("cStars"))}</span><span class="r" role="columnheader">${sb("inst", t("cInst"))}</span><span class="r c-upd" role="columnheader">${sb("upd", t("cUpd"))}</span><span class="c-lic" role="columnheader">${esc(t("cLic"))}</span><span role="columnheader"></span></div>${page.map(rowHTML).join("")}</div>`;
+  else $("#results").innerHTML = `<div class="tbl" role="table" aria-label="${esc(t("sk.tbl"))}"><div class="trow thead" role="row"><span role="columnheader"></span><span role="columnheader">${sb("rec", t("cName"))}</span><span class="c-ag" role="columnheader">${esc(t("cAgents"))}</span><span class="r" role="columnheader">${sb("stars", t("cStars"))}</span><span class="r" role="columnheader">${sb("inst", t("cInst"))}</span><span class="r c-upd" role="columnheader">${sb("upd", t("cUpd"))}</span><span class="c-lic" role="columnheader">${esc(t("cLic"))}</span><span role="columnheader"></span></div>${page.map(rowHTML).join("")}</div>`;
   MC.hydrateThumbs($("#results"));
   hydrateShots($("#results"));
   $("#pager").innerHTML = `<span>${esc(t("showing", 1, shown, n))}</span>` + (shown < n ? `<button class="btn" type="button" data-more>${esc(t("loadMore", Math.min(PAGE, n - shown)))}</button>` : "");
@@ -1324,7 +1448,8 @@ const copyBtn = (s, full) => { const x = MC_INSTALL.get(s, st.agent); const lab1
 function installHTML(s) {
   const xs = MC_INSTALL.all(s, st.agent); if (!xs.length) return `<p class="notab">${esc(t("noInstall"))}</p>`;
   const miss = st.agent && !MC_INSTALL.get(s, st.agent) ? `<p class="notab">${esc(t("noAgentCmd", lab("agent", st.agent)))} <a class="link" href="${esc(s.url)}" rel="noopener">${esc(t("openRepo"))}</a></p>` : "";
-  return `<div><h3>${esc(t("dInstall"))}</h3>${miss}${xs.map((x) => `<div class="inst"><div class="h"><span>${esc(x.agent ? lab("agent", x.agent) : t("anyAgent"))}${x.kind === "steps" ? ` · ${esc(t("byHand"))}` : x.kind === "url" ? ` · ${esc(t("mcpUrl"))}` : ""}</span>${x.kind === "steps" ? "" : `<button class="btn sm" type="button" data-copy-install="${esc(x.cmd)}" aria-label="${esc(t("copy"))}: ${esc(x.agent ? lab("agent", x.agent) : t("anyAgent"))}">${MC.copyLabel(t("copy"))}</button>`}</div><pre>${esc(x.cmd)}</pre></div>`).join("")}</div>`;
+  const cmds = xs.filter((x) => x.kind === "cmd");
+  return `<div><h3>${esc(t("dInstall"))}</h3>${miss}${cmds.length ? `<p class="how1">${esc(t("how1"))}${cmds.some((x) => x.cmd.startsWith("/")) ? " " + esc(t("how1s")) : ""}</p>` : ""}${xs.map((x) => `<div class="inst"><div class="h"><span>${esc(x.agent ? lab("agent", x.agent) : t("anyAgent"))}${x.kind === "steps" ? ` · ${esc(t("byHand"))}` : x.kind === "url" ? ` · ${esc(t("mcpUrl"))}` : ""}</span>${x.kind === "steps" ? "" : `<button class="btn sm" type="button" data-copy-install="${esc(x.cmd)}" aria-label="${esc(t("copy"))}: ${esc(x.agent ? lab("agent", x.agent) : t("anyAgent"))}">${MC.copyLabel(t("copy"))}</button>`}</div><pre>${esc(x.cmd)}</pre></div>`).join("")}</div>`;
 }
 function rowHTML(s) {
   return `<div class="trow item" role="row" data-id="${esc(s.id)}" aria-current="${st.id === s.id}">
@@ -1345,12 +1470,90 @@ function cardHTML(s) {
 }
 function hydrateShots(root) { $$("[data-shot]:not([data-h])", root).forEach((el) => { el.dataset.h = "1"; const id = el.dataset.shot; MC.probeThumb(id).then((ok) => { if (ok) { const s = items.find((x) => x.id === id); const cr = `${t("image")} ${MC.hostPath(s.url)}`; if (el.closest(".dp")) el.innerHTML = `<img src="${MC.skillThumb(id)}" alt="" loading="lazy"><span class="credit">${esc(cr)}</span>`; else { el.title = cr; el.innerHTML = `<img src="${MC.skillThumb(id)}" alt="" loading="lazy">`; } } }); }); }
 
+/* ---------- start here: one skill first, then one per job ---------- */
+const byId = (id) => items.find((x) => x.id === id);
+const AI = { claude: { ag: "claude-code", n: "Claude" }, codex: { ag: "codex", n: "ChatGPT" }, grok: { ag: "cursor", n: "Grok Build" } };
+const AI_STEPS = {
+  vi: { claude: ["Mở app Claude trên máy tính, chọn <b>Code</b>.", "Chọn một thư mục trống."], codex: ["Mở app ChatGPT trên máy tính, chọn <b>Codex</b>.", "Mở một thư mục trống."], grok: ["Mở app Grok Build (Cursor cũ), chọn một thư mục trống.", "Mở <b>Agent</b>: Cmd+I trên Mac, Ctrl+I trên Windows."] },
+  en: { claude: ["Open the Claude app on your computer and choose <b>Code</b>.", "Pick an empty folder."], codex: ["Open the ChatGPT app on your computer and choose <b>Codex</b>.", "Open an empty folder."], grok: ["Open Grok Build (formerly Cursor) and pick an empty folder.", "Open <b>Agent</b>: Cmd+I on Mac, Ctrl+I on Windows."] },
+};
+// The same choice as on the template pages ("mc-ai"); browser chat cannot install a skill, so it counts as no choice here.
+const AI_KEY = window.MC_KIT?.AI_KEY || "mc-ai";
+let ai = ""; try { ai = (localStorage.getItem(AI_KEY) || "").replace(/"/g, ""); } catch {} if (!AI[ai]) ai = "";
+const PICKS = [
+  ["charlie947-motion-graphics-skills", { vi: ["Video ra mắt và biểu đồ động", "15 skill: hỏi về thương hiệu, viết đề bài, dựng phim ra mắt, làm biểu đồ động."], en: ["Launch videos and moving charts", "15 skills: ask about your brand, write the brief, build launch films and animated charts."] }],
+  ["emilkowalski-skills", { vi: ["Nút, menu và hiệu ứng web", "Tạo, rà soát và gỡ bớt hoạt ảnh trên giao diện web."], en: ["Buttons, menus and web effects", "Create, review and trim the animation in a web interface."] }],
+  ["lottiefiles-motion-design-skill", { vi: ["Chuyển động nhìn tự nhiên hơn", "Nguyên lý về thời lượng, độ nảy và dàn nhịp, của chính hãng LottieFiles."], en: ["Movement that feels natural", "Principles of timing, easing and choreography, from LottieFiles itself."] }],
+  ["ffmpeg-skill", { vi: ["Cắt video, thêm phụ đề, đổi khung", "41 công cụ chạy ngay trên máy, không cần khoá API."], en: ["Cut video, add captions, change the frame", "41 tools that run on your computer, with no API key."] }],
+];
+const ofAuthor = (s) => (s.name.includes(s.author) ? "" : ` ${t("byOf")} ${esc(s.author)}`);
+const cmdFor = (s) => { const x = MC_INSTALL.get(s, ai ? AI[ai].ag : "any-agent-skills"); return x?.kind === "cmd" ? x.cmd : ""; };
+/** A plain request the visitor pastes into the assistant: what to install, and to ask first. */
+function askText(s) {
+  // An assistant cannot type a slash command; "claude plugin …" is the same command for a terminal.
+  const cmd = cmdFor(s).replace(/^\/plugin /, "claude plugin "), any = s.install_by?.["any-agent-skills"], alt = any && any !== cmd ? any : "";
+  const ff = s.engines.includes("ffmpeg"), tele = (s.cautions || []).includes("telemetry"), src = "https://github.com/" + s.repo;
+  return (MC.lang === "vi"
+    ? [`Cài giúp tôi ${s.name}${s.name.includes(s.author) ? "" : " của " + s.author} (${src}) bằng lệnh ở cuối tin nhắn này.`, `Hỏi tôi trước khi cài: nói ngắn gọn lệnh này cài gì và máy còn thiếu công cụ nào${ff ? " (ví dụ Node.js, FFmpeg)" : " (ví dụ Node.js)"}. Tôi đồng ý thì mới chạy.`, tele && "Skill này gửi thống kê sử dụng, trừ khi tôi từ chối. Hỏi tôi có muốn tắt không.", "Cài xong, cho tôi một câu để thử.", `\n${cmd}`, alt && `\nNếu máy không chạy được lệnh trên, hỏi tôi rồi dùng lệnh này:\n${alt}`]
+    : [`Please install ${s.name}${s.name.includes(s.author) ? "" : " by " + s.author} (${src}) for me, using the command at the end of this message.`, `Ask me before you install anything: say briefly what the command installs and which tools my computer is missing${ff ? " (for example Node.js or FFmpeg)" : " (for example Node.js)"}. Run it only after I agree.`, tele && "This skill sends a usage ping unless I decline. Ask me whether to turn it off.", "When it is installed, give me one sentence to try it with.", `\n${cmd}`, alt && `\nIf that command does not run on this computer, ask me and then use this one:\n${alt}`]).filter(Boolean).join("\n");
+}
+function renderStart() {
+  $("#sk1-copy").innerHTML = MC.copyLabel(t("askBtn")); $("#sk1-cmd").innerHTML = MC.copyLabel(t("cmdBtn"), "i-term");
+  $$("#ais input").forEach((r) => (r.checked = r.value === ai));
+  $("#sk2").innerHTML = PICKS.map(([id, w]) => { const s = byId(id); if (!s) return ""; const [h, p] = w[MC.lang]; return `<li><h3>${esc(h)}</h3><p class="by"><a href="${withLang("skills.html?id=" + id)}" data-open="${id}">${esc(s.name)}</a>${ofAuthor(s)}, ${esc(lab("price", s.price).toLowerCase())}, ${esc(s.license)}</p><p class="what">${esc(p)}</p><button class="btn" type="button" data-ask="${id}" aria-label="${esc(t("askBtn"))}: ${esc(s.name)}">${MC.copyLabel(t("askBtn"))}</button><p class="st" role="status"></p></li>`; }).join("");
+  const l = MC.lang, v = $("#sk1-video"); v.poster = `${MC.SITE}/media/app-ui-phone/poster-${l}.jpg`; v.setAttribute("aria-label", t("s1.capA")); setPP();
+}
+function needAI() { $("#sk1-ask").innerHTML = `<p class="sk1-ask">${esc(t("askPick"))}</p>`; $("#ais input").focus(); }
+async function ask(btn, onlyCmd) {
+  const s = byId(btn.dataset.ask || btn.dataset.askcmd); if (!s) return;
+  const first = !!btn.closest("#first");
+  if (first && !ai) return needAI();
+  const st1 = first ? null : btn.nextElementSibling, cmd = cmdFor(s);
+  if (!cmd) { st1.className = "st"; st1.innerHTML = ai ? esc(t("pickNone", AI[ai].n)) : t("pickNeed"); return; }
+  const what = onlyCmd ? cmd : askText(s);
+  if (!(await MC.copyText(what))) {
+    const box = first ? $("#sk1-ok") : st1; if (!first) box.className = "st";
+    box.innerHTML = `<span role="alert">${esc(t("noCopy"))}</span><textarea class="byhand" readonly rows="5" aria-label="${esc(t("noCopy"))}"></textarea>`;
+    const ta = $("textarea", box); ta.value = what; ta.focus(); ta.select(); return;
+  }
+  MC.flashBtn(btn);
+  if (onlyCmd) { MC.toast(t("toastInstall")); return; }
+  if (first) {
+    $("#sk1-ok").innerHTML = `<p><svg class="ic"><use href="#i-check"/></svg><b>${esc(t("askDone"))}</b></p><ol>${AI_STEPS[MC.lang][ai].map((x) => `<li>${x}</li>`).join("")}<li>${esc(t("askStep3"))}</li></ol><p>${t("askNext", withLang("recipes.html"))}</p>`;
+    $(".idle", btn).textContent = t("askAgain");
+  } else { $$("#sk2 .st").forEach((x) => { x.innerHTML = ""; }); st1.className = "st ok"; st1.innerHTML = t("pickDone", ai ? AI[ai].n : t("pickAny"), withLang("agents.html#paste")); }
+}
+$("#ais").addEventListener("change", (e) => {
+  ai = e.target.value; try { localStorage.setItem(AI_KEY, JSON.stringify(ai)); } catch {}
+  // What was copied belongs to the assistant chosen before.
+  $("#sk1-ask").innerHTML = ""; $("#sk1-ok").innerHTML = ""; $("#sk1-copy").innerHTML = MC.copyLabel(t("askBtn")); $$("#sk2 .st").forEach((x) => { x.innerHTML = ""; });
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ask],[data-askcmd]"); if (b) { ask(b, !!b.dataset.askcmd); return; }
+  if (e.target.closest("[data-pick]")) { e.preventDefault(); $("#ais").scrollIntoView({ block: "center" }); ($("#ais input:checked") || $("#ais input")).focus({ preventScroll: true }); }
+});
+/* example video: plays while on screen, never with reduced motion unless asked */
+const vEl = $("#sk1-video"), vPP = $("#sk1-pp"); let vWant = !MC.reduced.matches;
+function setPP() { const on = !vEl.paused; vPP.setAttribute("aria-label", t(on ? "vidPause" : "vidPlay")); $("use", vPP).setAttribute("href", on ? "#i-pause" : "#i-play"); }
+const vPlay = () => { if (!vEl.src) vEl.src = `${MC.SITE}/media/app-ui-phone/app-ui-phone-${MC.lang}.mp4`; vEl.play().catch(() => {}); };
+vEl.addEventListener("play", setPP); vEl.addEventListener("pause", setPP);
+vPP.addEventListener("click", () => { vWant = vEl.paused; vEl.paused ? vPlay() : vEl.pause(); });
+if ("IntersectionObserver" in window) new IntersectionObserver(([x]) => { if (x.isIntersecting && vWant) vPlay(); else if (!x.isIntersecting) vEl.pause(); }, { threshold: .4 }).observe(vEl);
+
 /* ---------- drawer (?id=) ---------- */
 let lastFocus = null;
 function openDrawer(id, push = true) {
   const s = items.find((x) => x.id === id); if (!s) return;
   st.id = id; writeURL(); $$(".trow.item").forEach((r) => r.setAttribute("aria-current", String(r.dataset.id === id)));
-  lastFocus = document.activeElement;
+  // Opened from a link that carries ?id=: closing the drawer goes to that row, not to the top of the page.
+  lastFocus = push ? document.activeElement : $(`#results [data-open="${CSS.escape(id)}"]`) || $("#q");
+  // The size and "why listed" notes are written in English in the data. On the Vietnamese page the facts are
+  // restated from the numbers, and the original note is one fold away.
+  const vi = MC.lang === "vi", plainSize = /^(\d+)\+? skills?$/.test(s.size || "");
+  const size = !vi ? s.size : plainSize ? s.size.replace(/skills?$/, "skill") : "";
+  const facts = [s.official && t("whyOff", s.author), s.stars != null && t("whyStars", fmtNum(s.stars)), s.installs != null && t("whyInst", fmtNum(s.installs))].filter(Boolean).join("; ");
+  const why = vi ? facts.replace(/^./, (c) => c.toUpperCase()) : s.notability;
+  const notes = vi ? [plainSize ? "" : s.size, s.notability].filter(Boolean) : [];
   const ev = (s.evidence || []).map((u) => `<li><a href="${esc(u)}" rel="noopener">${esc(MC.hostPath(u))}</a></li>`).join("");
   $("#dp").innerHTML = `<div class="dh"><span class="crumb">skills / ${esc(s.id)}</span><div style="display:flex;gap:4px"><button class="btn sm ghost" type="button" data-copy-text="${esc(location.href)}" data-toast="${esc(t("toastLink"))}">${MC.copyLabel(t("copyLink"), "i-link")}</button><button class="iconbtn" type="button" data-dclose aria-label="${esc(t("close"))}"><svg class="ic"><use href="#i-x"/></svg></button></div></div>
   <div class="dbody">
@@ -1362,7 +1565,8 @@ function openDrawer(id, push = true) {
     ${installHTML(s)}
     ${s.cautions?.length ? `<div class="cau" role="note"><b>${esc(t("cautionsH"))}</b><ul>${s.cautions.map((c) => `<li>${esc(lab("caution", c))}</li>`).join("")}</ul></div>` : ""}
     ${s.license_group === "none" ? `<p class="notab">${esc(t("noLicense"))}</p>` : ""}
-    <dl><dt>${esc(t("dAgents"))}</dt><dd>${s.agents.map((a) => `<span class="ag">${esc(lab("agent", a))}</span>`).join("")}</dd><dt>${esc(t("dEngines"))}</dt><dd>${s.engines.map((a) => `<span class="ag">${esc(lab("engine", a))}</span>`).join("")}</dd><dt>${esc(t("dFocus"))}</dt><dd>${s.focus.map((a) => `<span class="ag">${esc(lab("focus", a))}</span>`).join("")}</dd>${s.size ? `<dt>${esc(t("dSize"))}</dt><dd>${esc(s.size)}</dd>` : ""}<dt>${esc(t("dLic"))}</dt><dd>${esc(s.license || "—")} · ${esc(lab("licGroupLong", s.license_group))}</dd>${s.notability ? `<dt>${esc(t("dWhy"))}</dt><dd lang="en" style="color:var(--ink-2)">${esc(s.notability)}</dd>` : ""}</dl>
+    <dl><dt>${esc(t("dAgents"))}</dt><dd>${s.agents.map((a) => `<span class="ag">${esc(lab("agent", a))}</span>`).join("")}</dd><dt>${esc(t("dEngines"))}</dt><dd>${s.engines.map((a) => `<span class="ag">${esc(lab("engine", a))}</span>`).join("")}</dd><dt>${esc(t("dFocus"))}</dt><dd>${s.focus.map((a) => `<span class="ag">${esc(lab("focus", a))}</span>`).join("")}</dd>${size ? `<dt>${esc(t("dSize"))}</dt><dd>${esc(size)}</dd>` : ""}<dt>${esc(t("dLic"))}</dt><dd>${esc(s.license || "—")} · ${esc(lab("licGroupLong", s.license_group))}</dd>${why ? `<dt>${esc(t("dWhy"))}</dt><dd style="color:var(--ink-2)">${esc(why)}</dd>` : ""}</dl>
+    ${notes.length ? `<details><summary>${esc(t("enNotes"))}</summary>${notes.map((x) => `<p lang="en">${esc(x)}</p>`).join("")}</details>` : ""}
     <div><h3>${esc(t("dEvidence"))} · <span class="muted" style="font-weight:400">${esc(t("dChecked", fmtDate(s.checked)))}</span></h3><ul class="ev">${ev}</ul></div>
   </div>
   <div class="df"><a class="btn primary" href="${esc(s.url)}" rel="noopener">${esc(t("openRepo"))}<svg class="ic"><use href="#i-ext"/></svg></a>${s.repo ? `<a class="btn" href="https://github.com/${esc(s.repo)}" rel="noopener">${esc(t("repo"))}<svg class="ic"><use href="#i-gh"/></svg></a>` : ""}</div>`;
@@ -1405,10 +1609,15 @@ async function init() {
   try {
     const d = await MC.load("skills"); items = d.items; items.forEach((s, i) => (s._i = i));
     docs = new Map(items.map((s) => [s.id, fold([s.name, s.author, s.repo, s.summary.vi, s.summary.en, s.agents.map((a) => lab("agent", a)).join(" "), s.agents.join(" "), s.engines.join(" "), s.engines.map((x) => lab("engine", x)).join(" "), s.kind, s.focus.join(" ")].join(" "))]));
-    render(); if (st.id) openDrawer(st.id, false);
+    // A link with a filter or an ?id= was made for the list: land there, below the introduction.
+    const deep = [...MC.params().keys()].some((k) => ["q", "agent", "sort", "view", "official", "install", "id", ...Object.keys(FAC)].includes(k));
+    const back = performance.getEntriesByType?.("navigation")[0]?.type === "back_forward" && scrollY > 0;
+    renderStart(); render();
+    if ((deep || location.hash === "#all") && !back) $("#all").scrollIntoView();
+    if (st.id) openDrawer(st.id, false);
   } catch (e) { $("#results").innerHTML = `<div class="notice">${esc(t("loadErr"))}</div>`; }
 }
-MC.onLang(() => { if (items.length) { render(); if (st.id) openDrawer(st.id); } });
+MC.onLang(() => { if (items.length) { renderStart(); render(); if (st.id) openDrawer(st.id); } });
 MC.boot("skills");
 init();
 })();

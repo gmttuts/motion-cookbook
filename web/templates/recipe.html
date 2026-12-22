@@ -353,14 +353,6 @@ a.link:hover{text-decoration:underline}
 .edot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink-3);flex:none}
 .edot.e-hyperframes{background:var(--e-hyperframes)}.edot.e-remotion{background:var(--e-remotion)}.edot.e-fframes{background:var(--e-fframes)}
 .ebadge{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 7px;border:1px solid var(--line);border-radius:var(--r-xs);font:500 11.5px/1 var(--mono);color:var(--ink-2);background:var(--bg);white-space:nowrap}
-.subnav{display:flex;gap:2px;margin-top:20px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-.subnav::-webkit-scrollbar{display:none}
-.subnav a{position:relative;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;color:var(--ink-3);font-size:14px;font-weight:500;white-space:nowrap;border-radius:var(--r-sm) var(--r-sm) 0 0}
-.subnav a:hover{color:var(--ink)}
-.subnav a[aria-current=page]{color:var(--ink)}
-.subnav a[aria-current=page]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--accent);border-radius:2px}
-.subnav .n{font:500 11.5px var(--mono);color:var(--ink-3)}
-.subnav .ic{width:14px;height:14px}
 /* recipe tile */
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:28px 18px}
 .rcard{position:relative;display:flex;flex-direction:column;gap:7px;min-width:0}
@@ -397,10 +389,6 @@ a.link:hover{text-decoration:underline}
 @media (max-width:1180px){.rgrid.compact{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.rgrid.compact{grid-template-columns:repeat(2,minmax(0,1fr))}.rcard .meta .badge.vi{display:none}.rcard h3{font-size:14px}}
 @media (max-width:420px){.rcard .vars a{padding:0 6px;font-size:11.5px}}
-.fiction{display:flex;gap:10px;align-items:flex-start;margin-top:28px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-sub);font-size:13px;color:var(--ink-2)}
-.fiction .ic{flex:none;margin-top:2px;color:var(--ink-3)}
-.fiction a{color:var(--accent)}
-.fiction a:hover{text-decoration:underline;text-underline-offset:3px}
 .lic-box{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--info-line);background:var(--info-soft);border-radius:var(--r-lg);font-size:13.5px;color:var(--ink-2)}
 .lic-box .ic{flex:none;margin-top:2px;color:var(--info)}
 .lic-box b{color:var(--ink)}
@@ -412,34 +400,23 @@ a.link:hover{text-decoration:underline}
 .cmd pre{margin:0;padding:12px 14px;font:12.5px/1.65 var(--mono);white-space:pre-wrap;word-break:break-word;color:var(--ink);tab-size:2}
 .cmd pre .cm{color:var(--ink-3)}
 
-.dtop{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 0}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 0}
 .dtop .crumbs{margin:0;min-width:0}
 .dtop .crumbs span.cur{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px}
+.skel-d{height:420px;border-radius:14px;background:var(--sunken)}
+.pgrid.six{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}
+.k-card .media.tall img,.k-card .media.tall video{object-fit:contain;background:#0b0c0f}
+.k-cap a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.k-cap a:hover{color:var(--ink)}
 .nav-pn{display:flex;align-items:center;gap:6px;flex:none}
-.nav-pn .pos{font:500 12px var(--mono);color:var(--ink-3);padding:0 6px}
+.nav-pn .pos{font:500 12px var(--mono);color:var(--ink-3);padding:0 6px;white-space:nowrap}
 .nav-pn .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
-.skel-h{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding-top:24px}
-.skel-h div{height:380px;border-radius:var(--r-lg);background:var(--sunken)}
-.skel-h div:first-child{height:260px}
-@media (prefers-reduced-motion:no-preference){.skel-h div{animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.55}}}
-/* hero */
-.rhero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start;padding-top:22px}
-.rhero.tall{grid-template-columns:minmax(0,1fr) 400px}
-.rhero>*{min-width:0}
-.vline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.rhero h1{font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.025em;text-wrap:balance;margin-top:14px}
-.rhero .rid{font:500 13px var(--mono);color:var(--ink-3);margin-top:6px}
-.rhero .sum{font-size:16px;color:var(--ink-2);margin-top:12px;max-width:640px}
-.engsw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:20px}
+.engsw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0 0}
 .engsw .lab{font-size:13px;color:var(--ink-3)}
 .engsw .seg a{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:6px;color:var(--ink-2);font-size:13.5px;font-weight:500;white-space:nowrap}
 .engsw .seg a:hover{color:var(--ink)}
 .engsw .seg a[aria-current=page]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
-.engsw .more{font-size:13.5px}
 .engsw .solo{font-size:13px;color:var(--ink-3)}
-.rcta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.rcta .btn{height:40px;padding:0 14px;font-size:14px}
-.rcta .btn .sz{font:500 12px var(--mono);opacity:.7}
 .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
 .spec>div{padding:10px 12px;border-left:1px solid var(--line);border-top:1px solid var(--line);min-width:0}
 .spec>div:nth-child(3n+1){border-left:0}
@@ -447,17 +424,9 @@ a.link:hover{text-decoration:underline}
 .spec dt{font-size:12px;color:var(--ink-3)}
 .spec dd{margin:2px 0 0;font:600 14px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spec dd.sans{font-family:var(--font)}
-.rh-player{margin:0;display:flex;flex-direction:column;gap:10px;position:sticky;top:calc(var(--head) + 16px)}
-.player{position:relative;border-radius:var(--r-lg);overflow:hidden;background:#000;border:1px solid var(--line)}
-.player video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
-.rhero.tall .player{max-height:72vh;margin:0 auto;width:100%}
-.rh-player figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:12.5px;color:var(--ink-3)}
-.rh-player figcaption .grow{flex:1}
-.rh-player figcaption a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
-.rh-player figcaption a:hover{color:var(--ink)}
 .seg.sm button{height:26px;padding:0 9px;font:500 12px var(--mono)}
 /* body */
-.rbody{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:56px;align-items:start;margin-top:56px}
+.rbody{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:56px;align-items:start;margin:32px 0 44px}
 .rbody>*{min-width:0}
 .toc{position:sticky;top:calc(var(--head) + 24px);font-size:13px}
 .toc h2{font-size:12px;font-weight:600;color:var(--ink-3);margin-bottom:8px}
@@ -501,13 +470,6 @@ a.link:hover{text-decoration:underline}
 .warnbox b{color:var(--warn)}
 .warnbox ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
 .stack{display:flex;flex-direction:column;gap:12px;margin-top:12px}
-/* fit */
-.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.fit>div{padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
-.fit h3{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:8px}
-.fit h3 .ic{width:15px;height:15px}
-.fit .yes h3 .ic{color:var(--ok)}.fit .no h3 .ic{color:var(--bad)}.fit .bring h3 .ic{color:var(--ink-3)}
-.fit ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:13.5px;color:var(--ink-2)}
 /* beats */
 .beats{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:16px 18px}
 .track{position:relative;height:44px;margin:4px 6px 6px}
@@ -579,63 +541,47 @@ a.link:hover{text-decoration:underline}
 .agentl a:hover{border-color:var(--ink-3);background:var(--bg-hover)}
 .agentl .ic{width:14px;height:14px;color:var(--ink-3)}
 /* below */
-.wide{margin-top:72px}
-.wide .sec-h{margin-bottom:16px}
 .vtable{margin-top:14px}
-.pgrid.six{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px}
-.pgrid .pcard .cr{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:-3px}
-.rel-why{font-size:13px;color:var(--ink-3);margin-top:4px}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px}
 .pn a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-lg);transition:border-color .15s ease,background-color .15s ease;min-width:0}
 .pn a:hover{border-color:var(--ink-3);background:var(--bg-sub)}
 .pn a span{font-size:12.5px;color:var(--ink-3)}
 .pn a b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pn a.next{text-align:right}
-.mbar{display:none}
 .nf{padding:60px 0;text-align:center}
 .nf h1{font-size:24px}
 .nf p{color:var(--ink-3);margin:8px 0 16px}
 @media (max-width:1180px){
   .rbody{grid-template-columns:1fr}
   .toc{display:none}
-  .pgrid.six{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .rhero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px}
-  .rhero.tall{grid-template-columns:minmax(0,1fr) 340px}
   .spec{grid-template-columns:repeat(2,minmax(0,1fr))}
   .spec>div{border-top:1px solid var(--line)!important;border-left:1px solid var(--line)!important}
   .spec>div:nth-child(2n+1){border-left:0!important}
   .spec>div:nth-child(-n+2){border-top:0!important}
 }
 @media (max-width:900px){
-  .rhero,.rhero.tall{grid-template-columns:1fr;gap:18px}
-  .rh-player{position:static;order:-1}
-  .rhero.tall .player{height:min(62vh,560px);width:auto;max-width:100%;margin:0 auto}
-  .fit,.about3{grid-template-columns:1fr}
   .files{grid-template-columns:1fr}
   .flist{border-right:0;border-bottom:1px solid var(--line);max-height:220px}
   .kv{grid-template-columns:1fr;gap:2px}
   .kv dd{margin-bottom:10px}
 }
 @media (max-width:760px){
-  .dtop{flex-wrap:wrap}
-  .dtop .crumbs span.cur,.dtop .crumbs .sep.last{display:none}
-  .nav-pn .back{display:none}
-  .rhero h1{font-size:26px}
-  .rhero .sum{font-size:15px}
-  .rcta .btn.primary,.rcta .dlbtn{display:none}
+  .dtop{padding-top:10px}
+  .dtop .crumbs{display:none}
+  .nav-pn{flex:1}.nav-pn .pos{margin-left:auto}
+  .about3{grid-template-columns:1fr}
+  .nav-pn .btn,.engsw .seg a,.k-cap .seg button,.tabs [role=tab],.agentl a,.flist button,.flist a{min-height:44px}
+  .nav-pn .btn,.k-cap .seg button{min-width:44px}
+  .k-cap .seg{height:auto}
+  .pgrid.six{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--gut));padding:3px var(--gut);scroll-padding:0 var(--gut);scrollbar-width:none}
+  .pgrid.six>*{flex:0 0 68%;scroll-snap-align:start}
+  .pn>span{display:none}
   .gpanel .tp{padding:14px}
   .step{grid-template-columns:1fr}
   .step>i{display:none}
   .s>h2{font-size:18px}
-  .pgrid.six{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--gut));padding:0 var(--gut);scrollbar-width:none;gap:12px}
-  .pgrid.six>*{flex:0 0 68%;scroll-snap-align:start}
   .pn{grid-template-columns:1fr}
   .pn a.next{text-align:left}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;align-items:center;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-  .mbar .btn{height:44px;flex:1}
-  .mbar .btn.zipb{flex:0 0 auto}
-  body{padding-bottom:76px}
-  .toasts{bottom:88px}
   .code span::before{width:34px;padding-right:8px}
 }
 @media (max-width:520px){
@@ -687,16 +633,14 @@ a.link:hover{text-decoration:underline}
   <div class="wrap">
     <a class="brand" href="index.html" data-keep-lang><i aria-hidden="true"></i><b>Motion Cookbook</b></a>
     <nav class="nav" aria-label="Chính" data-i18n-attr="aria-label:nav.label">
-      <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a>
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a>
       <a data-nav="skills" href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a>
-      <a data-nav="collections" href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a>
-      <a data-nav="recipes" href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a>
-      <a data-nav="agents" class="cta" href="agents.html" data-keep-lang data-i18n="nav.agents">Dùng với agent</a>
+      <a data-nav="agents" href="agents.html" data-keep-lang data-i18n="nav.agents">Cách dùng</a>
     </nav>
     <span class="spacer"></span>
     <button class="searchbtn" type="button" data-open-cmdk aria-haspopup="dialog">
       <svg class="ic"><use href="#i-search"/></svg>
-      <span data-i18n="search.btn">Tìm prompt, skill, bộ sưu tập…</span>
+      <span data-i18n="search.btn">Tìm mẫu, thử “bảng giá”, “nút bấm”</span>
       <kbd data-kbd-mod>⌘K</kbd>
     </button>
     <div class="tools">
@@ -718,11 +662,10 @@ a.link:hover{text-decoration:underline}
     <div class="grab"></div>
     <div class="sheet-h"><h2 id="menu-h">Motion Cookbook</h2><button class="iconbtn" type="button" data-close aria-label="Đóng" data-i18n-attr="aria-label:close"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <nav aria-label="Chính" data-i18n-attr="aria-label:nav.label">
-      <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Prompt</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Mẫu</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Bộ sưu tập</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="recipes" href="recipes.html" data-keep-lang><span data-i18n="nav.recipes">Công thức</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Dùng với agent</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
     </nav>
     <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px">
@@ -735,13 +678,13 @@ a.link:hover{text-decoration:underline}
 <main id="main">
   <div class="wrap">
     <div class="dtop">
-      <nav class="crumbs" aria-label="Breadcrumb" id="crumbs"><a href="index.html" data-keep-lang data-i18n="crumb.home">Trang chủ</a><span class="sep">/</span><a href="recipes.html" data-keep-lang data-i18n="rc.recipes">Công thức</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb" id="crumbs"><a href="index.html" data-keep-lang data-i18n="crumb.home">Trang chủ</a><span class="sep">/</span><a href="recipes.html" data-keep-lang data-i18n="rc.recipes">Công thức video</a></nav>
       <div class="nav-pn" id="pn"></div>
     </div>
-    <div id="detail" aria-busy="true"><div class="skel-h"><div></div><div></div></div></div>
+    <div id="detail" aria-busy="true"><div class="k-item"><div class="k-main"><div class="skel-d"></div></div><div class="k-side"><div class="skel-d"></div></div></div></div>
   </div>
 </main>
-<div class="mbar" id="mbar"></div>
+<div class="k-bar" id="mbar" hidden></div>
 <footer class="foot-site">
   <div class="wrap">
     <div>
@@ -751,16 +694,16 @@ a.link:hover{text-decoration:underline}
     <div>
       <h4 data-i18n="foot.browse">Duyệt</h4>
       <ul>
-        <li><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a></li>
+        <li><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a></li>
         <li><a href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a></li>
-        <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a></li>
-        <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a></li>
+        <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Nơi tìm thêm</a></li>
+        <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức video</a></li>
       </ul>
     </div>
     <div>
       <h4 data-i18n="foot.agents">Cho agent</h4>
       <ul>
-        <li><a href="agents.html" data-keep-lang data-i18n="foot.plugin">Plugin và MCP</a></li>
+        <li><a href="agents.html#start" data-keep-lang data-i18n="foot.plugin">Plugin và MCP</a></li>
         <li><a class="mono" href="../site/llms.txt">llms.txt</a></li>
         <li><a class="mono" href="../site/llms-full.txt">llms-full.txt</a></li>
         <li><a class="mono" href="../site/api/catalog.json">/api/*.json</a></li>
@@ -825,8 +768,8 @@ const params = () => new URLSearchParams(location.search);
 /* ---------- strings ---------- */
 const S = {
   vi: {
-    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Prompt", "nav.skills": "Skill", "nav.collections": "Bộ sưu tập", "nav.recipes": "Công thức", "nav.agents": "Dùng với agent",
-    "search.btn": "Tìm prompt, skill, bộ sưu tập…", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
+    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.agents": "Cách dùng",
+    "search.btn": "Tìm mẫu, thử “bảng giá”, “nút bấm”", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
     "lang.label": "Ngôn ngữ", "theme.toggle": "Đổi giao diện sáng/tối", "theme.label": "Giao diện", "theme.light": "Sáng", "theme.dark": "Tối", "menu.open": "Mở menu", close: "Đóng",
     "k.move": "chọn", "k.open": "mở", "k.copy": "chép prompt / lệnh cài", "k.scope": "đổi phạm vi", "k.btns": "tới các nút",
     "foot.about": "Thư mục skill, bộ sưu tập và thư viện prompt motion, cùng các công thức video có demo tiếng Việt và tiếng Anh. Mỗi mục ghi rõ nguồn và giấy phép.",
@@ -848,8 +791,8 @@ const S = {
     noInstall: "Không có lệnh cài một dòng",
   },
   en: {
-    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Prompts", "nav.skills": "Skills", "nav.collections": "Collections", "nav.recipes": "Recipes", "nav.agents": "Use with agents",
-    "search.btn": "Search prompts, skills, collections…", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
+    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.agents": "How to use",
+    "search.btn": "Search, try “pricing”, “button”", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
     "lang.label": "Language", "theme.toggle": "Toggle light/dark theme", "theme.label": "Theme", "theme.light": "Light", "theme.dark": "Dark", "menu.open": "Open menu", close: "Close",
     "k.move": "select", "k.open": "open", "k.copy": "copy prompt / install", "k.scope": "change scope", "k.btns": "to the buttons",
     "foot.about": "A directory of motion skills, collections and a prompt library, plus video recipes with Vietnamese and English demos. Every item names its source and licence.",
@@ -877,7 +820,7 @@ const L = {
     en: { "ui-animation": "UI animation", "kinetic-type": "Kinetic type", general: "General", explainer: "Explainer", "3d": "3D", "ui-demo": "UI demo", charts: "Charts", "launch-video": "Launch video", transition: "Transition", logo: "Logo", background: "Background", captions: "Captions", showreel: "Showreel", "social-vertical": "Vertical social", editing: "Editing", principles: "Motion principles" },
   },
   engine: { canvas: "Canvas 2D", "html-css": "HTML/CSS", three: "Three.js", svg: "SVG", gsap: "GSAP", other: { vi: "Khác", en: "Other" }, remotion: "Remotion", manim: "Manim", hyperframes: "HyperFrames", ffmpeg: "FFmpeg", "motion-dev": "Motion", blender: "Blender", lottie: "Lottie", rive: "Rive", "after-effects": "After Effects", davinci: "DaVinci Resolve", capcut: "CapCut", premiere: "Premiere Pro", openmotion: "OpenMotion", "motion-canvas": "Motion Canvas", mixed: { vi: "Nhiều engine", en: "Mixed" }, fframes: "fframes" },
-  agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Cursor", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
+  agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Grok Build (Cursor)", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
   kind: {
     vi: { skill: "skill", "skill-pack": "bộ skill", plugin: "plugin", toolkit: "bộ công cụ", mcp: "MCP", gallery: "thư viện video", "prompt-repo": "kho GitHub", "awesome-list": "danh sách awesome", "template-pack": "bộ template", marketplace: "chợ prompt", newsletter: "bản tin", showcase: "trưng bày" },
     en: { skill: "skill", "skill-pack": "skill pack", plugin: "plugin", toolkit: "toolkit", mcp: "MCP", gallery: "video gallery", "prompt-repo": "GitHub repo", "awesome-list": "awesome list", "template-pack": "template pack", marketplace: "marketplace", newsletter: "newsletter", showcase: "showcase" },
@@ -1301,7 +1244,7 @@ document.addEventListener("keydown", (e) => {
 /* ---------- boot ---------- */
 function boot(page) {
   document.body.dataset.page = page;
-  $$(`[data-nav="${page}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
+  $$(`[data-nav="${{ recipes: "prompts", compare: "agents" }[page] || page}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
   applyI18n(); bindPalette();
   window.addEventListener("popstate", () => { const l = params().get("lang") === "en" ? "en" : "vi"; if (l !== lang) { lang = l; applyI18n(); listeners.forEach((f) => f(lang)); } });
   // No idle warm-up: the ~1.2 MB prompt index loads on first palette open (or on hover/focus of the search button).
@@ -1318,10 +1261,13 @@ const { $, $$, esc, t, lab, pick, withLang, fixUrl, SITE } = MC;
 // Commands are shown with the live site's base URL (the build writes its own base into every command).
 // Links on this page go to the local build (../site/), as everywhere else in D.
 const CMD_BASE = "https://gmtcity.com/motion-cookbook/";
-const cmd = (s) => String(s ?? "").replace(/https?:\/\/(127\.0\.0\.1|localhost):\d+\//g, CMD_BASE);
+// The API writes its snippets for the English demo; on a Vietnamese page they ask for the Vietnamese one
+// (a block that already renders both languages stays as it is).
+const toLang = (s) => (MC.lang !== "vi" || /--lang vi\b/.test(s) ? s : s.replace(/"lang":"en"/g, '"lang":"vi"').replace(/\blang="en"/g, 'lang="vi"').replace(/--lang en\b/g, "--lang vi").replace(/-en\.mp4/g, "-vi.mp4"));
+const cmd = (s) => toLang(String(s ?? "").replace(/https?:\/\/(127\.0\.0\.1|localhost):\d+\//g, CMD_BASE));
 const ENGINES = ["hyperframes", "remotion", "fframes"];
 Object.assign(MC.S.vi, {
-  "crumb.home": "Trang chủ", "rc.recipes": "Công thức", "rc.all": "Tất cả công thức", "rc.elements": "Remotion Elements", "rc.compare": "So sánh engine",
+  "crumb.home": "Trang chủ", "rc.recipes": "Công thức video", "rc.all": "Tất cả công thức", "rc.elements": "Remotion Elements", "rc.compare": "So sánh engine",
   copyInstallShort: "Chép lệnh cài", openRecipe: "Mở công thức", verifiedOn: (d) => `Kiểm tra ${d}`, bilingual: "VI + EN",
   rel_original: "Tự viết", rel_adapted: "Phỏng theo", sec: (n) => `${n} s`, playPv: "Phát video xem trước",
   fiction: "Thương hiệu “Nhịp” trong demo là hư cấu; số liệu và trích dẫn là nội dung mẫu.", takedown: "Gỡ nội dung",
@@ -1329,7 +1275,7 @@ Object.assign(MC.S.vi, {
   loadErr: "Không tải được dữ liệu. Thử tải lại trang.",
 });
 Object.assign(MC.S.en, {
-  "crumb.home": "Home", "rc.recipes": "Recipes", "rc.all": "All recipes", "rc.elements": "Remotion Elements", "rc.compare": "Engine comparison",
+  "crumb.home": "Home", "rc.recipes": "Video recipes", "rc.all": "All recipes", "rc.elements": "Remotion Elements", "rc.compare": "Engine comparison",
   copyInstallShort: "Copy install", openRecipe: "Open recipe", verifiedOn: (d) => `Checked ${d}`, bilingual: "VI + EN",
   rel_original: "Original", rel_adapted: "Adapted", sec: (n) => `${n} s`, playPv: "Play preview",
   fiction: "The “Nhịp” brand in the demos is fictional; figures and quotes are sample content.", takedown: "Takedown",
@@ -1360,7 +1306,7 @@ function installText(e) {
   const i = e.install || {};
   if (e.engine === "hyperframes") return `// hyperframes.json\n"registry": "${cmd(i.registry)}"\n\n${cmd(i.add)}`;
   if (e.engine === "remotion") return cmd(i.use);
-  return (i.zip_steps || []).map(cmd).join("\n");
+  return cmd((i.zip_steps || []).join("\n"));
 }
 async function copyInstallFor(id, btn) {
   try { const e = await entry(id); if (await MC.copyText(installText(e))) { MC.flashBtn(btn); MC.toast(t("toastInstall")); } } catch { MC.toast(t("loadErr")); }
@@ -1396,14 +1342,12 @@ const { $, $$, esc, t, pick, withLang, fixUrl, fold, SITE } = MC;
 const R = RC;
 const DEFAULT_ID = "kinetic-title";
 Object.assign(MC.S.vi, {
-  back: "Về danh sách", prev: "Công thức trước", next: "Công thức sau", of: (a, b) => `${a} / ${b}`,
-  verified: (d) => `Đã kiểm tra ${d}`, engineL: "Engine", only: (e) => `Chỉ có trên ${e}`, cmpSide: "So sánh cạnh nhau",
-  copyMain: "Chép lệnh cài", dlZip: "Tải .zip", remix: "Prompt remix",
-  hwEasy: "Không biết code", hwEasyP: "Chép prompt, thay nội dung của bạn, rồi dán vào trợ lý AI trên máy tính (Claude Code, Codex, Cursor):", hwGet: "Nhận được", hwGetP: (s, w, h) => `Một video ${s} giây, khung ${w}×${h}, với nội dung của bạn.`,
-  hwNeed: "Cần có", hwNeedP: (x) => (x === "fframes" ? "Máy tính có Rust và FFmpeg. Bản này hợp với lập trình viên hơn." : x === "remotion" ? "Máy tính có Node.js; trợ lý AI cài giúp được. Lệnh cài và file .zip dành cho người làm việc với dự án Remotion." : "Máy tính có Node.js và FFmpeg; trợ lý AI cài giúp được. Lệnh cài và file .zip dành cho người làm việc với dự án HyperFrames."), hwMore: "Lần đầu dùng? Xem 3 bước",
+  back: "Về danh sách", backR: "Về kết quả", prev: "Mẫu trước", next: "Mẫu sau", of: (a, b) => `${a} / ${b}`,
+  verified: (d) => `Đã kiểm tra ${d}`, engineL: "Dựng bằng", only: (e) => `Chỉ có bản ${e}`, cmpSide: "So sánh cạnh nhau",
+  copyMain: "Chép lệnh cài", toastCode: "Đã chép mã", dev: "Dành cho người biết code", devP: "Lệnh cài, .zip, biến, mã nguồn, kết quả kiểm tra",
   sDur: "Thời lượng", sFrame: "Khung hình", sFps: "Tốc độ khung", sMp4: "Video MP4", sLang: "Ngôn ngữ demo", sLic: "Giấy phép",
-  demoLang: "Ngôn ngữ của video demo", capRender: (v) => `Render từ mã của công thức này · ${v}`, contact: "Contact sheet",
-  toc: "Trong trang này", tGet: "Lấy công thức", tFit: "Hợp với ai", tBeats: "Nhịp theo thời gian", tAbout: "Về công thức", tVars: "Biến", tFiles: "Tệp", tWhy: "Vì sao chọn engine này", tChecks: "Đã kiểm tra", tProv: "Nguồn gốc và giấy phép", tAgents: "Cho agent",
+  demoLang: "Ngôn ngữ của video demo", capRender: (v) => `Video mẫu dựng bằng ${v}. Nội dung trong video là hư cấu.`, contact: "Ảnh từng khung hình",
+  toc: "Trong trang này", tGet: "Lấy công thức", tBeats: "Trong video có gì, theo từng giây", tAbout: "Về công thức", tVars: "Biến", tFiles: "Tệp", tWhy: "Vì sao chọn engine này", tChecks: "Đã kiểm tra", tProv: "Nguồn và quyền sử dụng", tAgents: "Cho agent",
   exact: "Mã chính xác: tái tạo đúng từng khung hình của demo.", promptNote: "Dán cho agent của bạn để làm một bản tương tự với nội dung của bạn. Tệp ở các tab khác là bản chính xác.",
   tabAdd: "Cài vào dự án", tabEl: "Remotion Element", tabZip: "Tải dự án", tabPre: "Cài trước", tabCrate: "Tải crate", tabPrompt: "Prompt remix",
   hfLead: "<b>Cài vào dự án HyperFrames có sẵn.</b> Trỏ registry của dự án tới thư viện này, rồi cài. Trường registry chỉ nhận một địa chỉ: đổi lại về registry chính thức khi cần block của HeyGen. Dùng được cả với OpenMotion, vốn chạy HyperFrames 0.9.7: các mục đều qua check của bản đó.",
@@ -1414,7 +1358,7 @@ Object.assign(MC.S.vi, {
   ffPre: "Cài trước (một lần): Rust (<a href=\"https://rustup.rs\" rel=\"noopener\">rustup.rs</a>), rồi:", ffZip: "Giải nén, render hai ngôn ngữ, mở bản xem trước (nhấp chuột phải vào hình để ghi nhận xét):", ffFlags: "Biến là cờ dòng lệnh, dùng được với render, preview, frame:",
   hCmd: "Lệnh", hMount: "index.html", hProps: "JSX", hTerm: "Terminal", hPrompt: (l) => `Prompt · ${l}`, promptMd: "prompt.md (vi + en)",
   knownH: "Lưu ý trước khi dùng",
-  fitYes: "Hợp với", fitNo: "Không hợp với", fitBring: "Bạn cần mang",
+  fitYes: "Hợp với", fitNo: "Chưa hợp với", fitBring: "Nên chuẩn bị trước",
   beatsLede: (n) => `${n} mốc. Bấm một mốc để tua video tới đó.`, beatsHint: "Chữ trong ngoặc là biến hoặc nội dung bạn thay.",
   aSee: "Bạn thấy gì", aChange: "Đổi những gì", aBuilt: "Dựng thế nào", swaps: "Thay được:",
   vName: "Biến", vType: "Kiểu", vDef: "Mặc định", vMean: "Ý nghĩa",
@@ -1433,19 +1377,17 @@ Object.assign(MC.S.vi, {
   agJson: "JSON của mục", agMd: "install.md", agReg: "registry-item.json", agEl: "Remotion Element JSON", agCargo: "Cargo.toml", agEntry: "entry.json", agPrompt: "prompt.md",
   agLede: "Agent đọc các tệp này thay cho trang. Plugin Motion Cookbook có công cụ MCP tìm công thức.", agMore: "Dùng với agent →",
   varsH: "Cùng brief trên engine khác", varsP: "Cùng chữ, bố cục và nhịp, dựng trên engine khác. Render trên cùng một máy.", cmpAll: "Xem bảng so sánh",
-  relR: "Công thức liên quan", relRP: (u) => `Cùng mục đích: ${u}.`, relP: "Prompt liên quan", relPP: (u) => `Prompt trong thư viện có cùng mục đích (${u}), ưu tiên prompt có video và khớp thẻ của công thức.`, allPrompts: "Mở thư viện prompt",
-  nfT: "Không tìm thấy công thức này", nfP: (id) => `Không có công thức nào mang mã “${id}”.`, nfB: "Xem tất cả công thức",
+  rel: "Mẫu tương tự", relAll: "Xem tất cả mẫu",
+  nfT: "Không tìm thấy mẫu này", nfP: (id) => `Không có công thức nào mang mã “${id}”.`, nfB: "Xem tất cả công thức",
   sizeUnknown: "—", mb: (n) => `${n} MB`,
 });
 Object.assign(MC.S.en, {
-  back: "Back to recipes", prev: "Previous recipe", next: "Next recipe", of: (a, b) => `${a} / ${b}`,
-  verified: (d) => `Checked ${d}`, engineL: "Engine", only: (e) => `Only on ${e}`, cmpSide: "Compare side by side",
-  copyMain: "Copy install", dlZip: "Download .zip", remix: "Remix prompt",
-  hwEasy: "No code", hwEasyP: "Copy the prompt, put in your own content and paste it into an AI assistant on your computer (Claude Code, Codex, Cursor):", hwGet: "You get", hwGetP: (s, w, h) => `A ${s}-second video, ${w}×${h}, with your content.`,
-  hwNeed: "You need", hwNeedP: (x) => (x === "fframes" ? "A computer with Rust and FFmpeg. This version suits developers better." : x === "remotion" ? "A computer with Node.js; the assistant can install it. The install command and .zip are for people working in a Remotion project." : "A computer with Node.js and FFmpeg; the assistant can install them. The install command and .zip are for people working in a HyperFrames project."), hwMore: "First time? See the 3 steps",
+  back: "Back to recipes", backR: "Back to results", prev: "Previous template", next: "Next template", of: (a, b) => `${a} / ${b}`,
+  verified: (d) => `Checked ${d}`, engineL: "Built with", only: (e) => `Only on ${e}`, cmpSide: "Compare side by side",
+  copyMain: "Copy install", toastCode: "Code copied", dev: "For people who code", devP: "Install command, .zip, variables, source files, checks",
   sDur: "Duration", sFrame: "Frame", sFps: "Frame rate", sMp4: "MP4 video", sLang: "Demo languages", sLic: "Licence",
-  demoLang: "Demo video language", capRender: (v) => `Rendered from this recipe's code · ${v}`, contact: "Contact sheet",
-  toc: "On this page", tGet: "Get the recipe", tFit: "Who it's for", tBeats: "Beats", tAbout: "About the recipe", tVars: "Variables", tFiles: "Files", tWhy: "Why this engine", tChecks: "Checked", tProv: "Provenance and licence", tAgents: "For agents",
+  demoLang: "Demo video language", capRender: (v) => `Sample video built with ${v}. Its content is made up.`, contact: "Frame by frame",
+  toc: "On this page", tGet: "Get the recipe", tBeats: "What happens, second by second", tAbout: "About the recipe", tVars: "Variables", tFiles: "Files", tWhy: "Why this engine", tChecks: "Checked", tProv: "Source and usage rights", tAgents: "For agents",
   exact: "Exact code: reproduces the demo frame for frame.", promptNote: "Paste into your agent to make something like it with your own content. The other tabs hold the exact version.",
   tabAdd: "Add to a project", tabEl: "Remotion Element", tabZip: "Download project", tabPre: "Install first", tabCrate: "Download crate", tabPrompt: "Remix prompt",
   hfLead: "<b>Install into an existing HyperFrames project.</b> Point the project's registry at this library, then install. The registry field takes one address: switch it back to the official registry when you need HeyGen's blocks. Works with OpenMotion too, which runs HyperFrames 0.9.7: every entry passes that version's check.",
@@ -1456,7 +1398,7 @@ Object.assign(MC.S.en, {
   ffPre: "Install once: Rust (<a href=\"https://rustup.rs\" rel=\"noopener\">rustup.rs</a>), then:", ffZip: "Unzip, render both languages, open the preview (right-click the picture to leave a review comment):", ffFlags: "Variables are command-line flags, for render, preview and frame alike:",
   hCmd: "Command", hMount: "index.html", hProps: "JSX", hTerm: "Terminal", hPrompt: (l) => `Prompt · ${l}`, promptMd: "prompt.md (vi + en)",
   knownH: "Before you use it",
-  fitYes: "Good fit", fitNo: "Not for", fitBring: "You bring",
+  fitYes: "Good for", fitNo: "Not a fit for", fitBring: "Worth having ready",
   beatsLede: (n) => `${n} beats. Press one to jump the video there.`, beatsHint: "Text in brackets is a variable or content you replace.",
   aSee: "What you see", aChange: "What to change", aBuilt: "How it's built", swaps: "You can swap:",
   vName: "Variable", vType: "Type", vDef: "Default", vMean: "Meaning",
@@ -1475,7 +1417,7 @@ Object.assign(MC.S.en, {
   agJson: "Entry JSON", agMd: "install.md", agReg: "registry-item.json", agEl: "Remotion Element JSON", agCargo: "Cargo.toml", agEntry: "entry.json", agPrompt: "prompt.md",
   agLede: "Agents read these files instead of the page. The Motion Cookbook plugin has MCP tools that search the recipes.", agMore: "Use with agents →",
   varsH: "Same brief on other engines", varsP: "Same copy, layout and timing, built on another engine. Rendered on the same machine.", cmpAll: "Open the comparison",
-  relR: "Related recipes", relRP: (u) => `Same use: ${u}.`, relP: "Related prompts", relPP: (u) => `Library prompts with the same use (${u}), videos first, matched on the recipe's tags.`, allPrompts: "Open the prompt library",
+  rel: "Similar templates", relAll: "See all templates",
   nfT: "Recipe not found", nfP: (id) => `No recipe has the id “${id}”.`, nfB: "See all recipes",
   sizeUnknown: "—", mb: (n) => `${n} MB`,
 });
@@ -1492,15 +1434,15 @@ function tabsFor(en) {
   if (en === "remotion") return [["el", t("tabEl"), "i-term"], ["zip", t("tabZip"), "i-down"], ["prompt", t("tabPrompt"), "i-copy"]];
   return [["pre", t("tabPre"), "i-term"], ["crate", t("tabCrate"), "i-down"], ["prompt", t("tabPrompt"), "i-copy"]];
 }
-const block = (head, text, cls = "") => `<div class="cmd ${cls}"><div class="h"><span>${esc(head)}</span><button class="btn sm" type="button" data-copy-text="${esc(text)}">${MC.copyLabel(t("copy"))}</button></div><pre>${esc(text)}</pre></div>`;
+const block = (head, text, cls = "") => `<div class="cmd ${cls}"><div class="h"><span>${esc(head)}</span><button class="btn sm" type="button" data-copy-text="${esc(text)}"${cls ? ` data-toast="${esc(t("toastPrompt"))}"` : ""}>${MC.copyLabel(t("copy"))}</button></div><pre>${esc(text)}</pre></div>`;
 const step = (n, html) => `<div class="step"><i>${n}</i><div>${html}</div></div>`;
 function tabBody(k) {
   const i = e.install;
   if (k === "add") return step(1, `<p>${t("hfLead")}</p>${block("hyperframes.json · " + t("hTerm"), R.installText(e))}`) + step(2, `<p>${esc(t("hfMount"))}</p>${block(t("hMount"), R.cmd(i.mount_snippet))}`);
   if (k === "el") return step(1, `<p>${t("rmLead")}</p>${block(t("hTerm"), R.cmd(i.use))}`) + step(2, `<p>${esc(t("rmDry"))}</p>${block(t("hTerm"), R.cmd(i.dry_run))}`) + step(3, `<p>${esc(t("rmProps"))}</p>${block(t("hProps") + " · " + i.component, R.cmd(i.jsx))}`);
-  if (k === "zip") return `<p>${e.engine === "remotion" ? t("rmZip") : t("hfZip")}</p>${block(t("hTerm"), (i.zip_steps || []).map(R.cmd).join("\n"))}<div><a class="btn" href="${esc(fixUrl(i.zip))}" download><svg class="ic"><use href="#i-down"/></svg>${esc(e.id)}.zip <span class="mono muted" data-zip-size></span></a></div>`;
+  if (k === "zip") return `<p>${e.engine === "remotion" ? t("rmZip") : t("hfZip")}</p>${block(t("hTerm"), R.cmd((i.zip_steps || []).join("\n")))}<div><a class="btn" href="${esc(fixUrl(i.zip))}" download><svg class="ic"><use href="#i-down"/></svg>${esc(e.id)}.zip <span class="mono muted" data-zip-size></span></a></div>`;
   if (k === "pre") { const p = i.prerequisites; const txt = `# macOS\n${p.macos}\n# Debian / Ubuntu (24.04: run cargo with FFMPEG_FORCE_BUILD=1)\n${p.debian}\n# Arch\n${p.arch}`; return step(1, `<p>${t("ffLead")}</p><p>${t("ffPre")}</p>${block(t("hTerm"), txt)}`); }
-  if (k === "crate") return step(1, `<p>${esc(t("ffZip"))}</p>${block(t("hTerm"), (i.zip_steps || []).map(R.cmd).join("\n"))}`) + step(2, `<p>${esc(t("ffFlags"))}</p>${block(t("hTerm"), R.cmd(i.render))}`) + `<div><a class="btn" href="${esc(fixUrl(i.zip))}" download><svg class="ic"><use href="#i-down"/></svg>${esc(e.id)}.zip <span class="mono muted" data-zip-size></span></a></div>`;
+  if (k === "crate") return step(1, `<p>${esc(t("ffZip"))}</p>${block(t("hTerm"), R.cmd((i.zip_steps || []).join("\n")))}`) + step(2, `<p>${esc(t("ffFlags"))}</p>${block(t("hTerm"), R.cmd(i.render))}`) + `<div><a class="btn" href="${esc(fixUrl(i.zip))}" download><svg class="ic"><use href="#i-down"/></svg>${esc(e.id)}.zip <span class="mono muted" data-zip-size></span></a></div>`;
   if (k === "prompt") { const l = MC.lang; return `<p>${esc(t("promptNote"))}</p>${block(t("hPrompt", l === "vi" ? "Tiếng Việt" : "English"), e.prompt[l] || e.prompt.en, "prompt")}<p><a href="${esc(fixUrl(e.prompt.url))}">${esc(t("promptMd"))}</a></p>`; }
   return "";
 }
@@ -1518,12 +1460,12 @@ function render() {
   const l = MC.lang; const it = byId[e.id] || {}; const f = e.format; const ver = `${e.engine} ${e.engine_version}`;
   const vars = R.variants(e, byId); const others = vars.filter((x) => x.id !== e.id);
   const brief = R.briefOf(e);
-  const idx = cat.findIndex((x) => x.id === e.id); const prev = cat[idx - 1], next = cat[idx + 1];
+  const idx = cat.findIndex((x) => x.id === e.id); const from = MC_RESULTS("e/" + e.id), prev = from ? from.prev : cat[idx - 1], next = from ? from.next : cat[idx + 1], hop = (x) => (x.page ? withLang(x.page) : R.href(x.id));
   document.title = `${pick(e.title)} · ${t("rc.recipes")} · Motion Cookbook`;
   const u0 = (e.video_type || [])[0];
   $("#crumbs").innerHTML = `<a href="${withLang("recipes.html")}">${esc(t("rc.recipes"))}</a><span class="sep">/</span><a href="${withLang("recipes.html?use=" + u0)}">${esc(R.vt(u0))}</a><span class="sep last">/</span><span class="cur">${esc(R.shortTitle(e))}</span>`;
-  $("#pn").innerHTML = `<a class="btn ghost sm back" href="${withLang("recipes.html")}"><svg class="ic"><use href="#i-left"/></svg>${esc(t("back"))}</a><span class="pos">${esc(t("of", idx + 1, cat.length))}</span><a class="btn sm" ${prev ? `href="${R.href(prev.id)}"` : 'aria-disabled="true"'} aria-label="${esc(t("prev"))}"><svg class="ic"><use href="#i-left"/></svg></a><a class="btn sm" ${next ? `href="${R.href(next.id)}"` : 'aria-disabled="true"'} aria-label="${esc(t("next"))}"><svg class="ic"><use href="#i-right"/></svg></a>`;
-  const toc = [["get", t("tGet")], ["fit", t("tFit")], ["beats", t("tBeats")], ["about", t("tAbout")], ["vars", t("tVars")], ["files", t("tFiles")], ["why", t("tWhy")], ["checks", t("tChecks")], ["prov", t("tProv")], ["agents", t("tAgents")]];
+  $("#pn").innerHTML = `<a class="btn ghost sm back" href="${from ? withLang(from.url) : withLang("recipes.html")}"><svg class="ic"><use href="#i-left"/></svg>${esc(t(from ? "backR" : "back"))}</a><span class="pos">${esc(from ? t("of", from.i + 1, from.n) : t("of", idx + 1, cat.length))}</span><a class="btn sm" ${prev ? `href="${hop(prev)}"` : 'aria-disabled="true"'} aria-label="${esc(t("prev"))}"><svg class="ic"><use href="#i-left"/></svg></a><a class="btn sm" ${next ? `href="${hop(next)}"` : 'aria-disabled="true"'} aria-label="${esc(t("next"))}"><svg class="ic"><use href="#i-right"/></svg></a>`;
+  const toc = [["get", t("tGet")], ["about", t("tAbout")], ["vars", t("tVars")], ["files", t("tFiles")], ["why", t("tWhy")], ["checks", t("tChecks")], ["agents", t("tAgents")]];
   const ki = e.known_issues && (e.known_issues[l] || e.known_issues.en);
   const v = e.verification;
   const mountL = e.engine === "remotion" ? t("cMountRM") : t("cMountHF");
@@ -1546,35 +1488,52 @@ function render() {
   const dur = f.duration_s;
   const ticks = [0, dur / 2, dur].map((x) => `<span>${R.num(x)} s</span>`).join("");
 
-  $("#detail").innerHTML = `
-  <section class="rhero${R.tall(e) ? " tall" : ""}">
-    <div class="rh-text">
-      <div class="vline"><span class="badge ok"><svg class="ic"><use href="#i-check"/></svg>${esc(t("verified", MC.fmtDate(v.checked_at)))}</span><span class="ebadge">${R.dot(e.engine)}${esc(ver)}</span><span class="badge">${esc(R.kind(e.kind))}</span>${(e.video_type || []).map((x) => `<a class="badge" href="${withLang("recipes.html?use=" + x)}">${esc(R.vt(x))}</a>`).join("")}</div>
-      <h1 id="r-h">${esc(pick(e.title))}</h1>
-      <p class="rid">${esc(e.id)}</p>
-      <p class="sum">${esc(pick(e.summary))}</p>
-      <div class="engsw"><span class="lab">${esc(t("engineL"))}</span>${vars.length > 1 ? `<nav class="seg" aria-label="${esc(t("engineL"))}">${vars.map((x) => `<a href="${R.href(x.id)}"${x.id === e.id ? ' aria-current="page"' : ""}>${R.dot(x.engine)}${esc(R.eng(x.engine))}</a>`).join("")}</nav><a class="more" href="${withLang("compare.html")}#${esc(brief)}"><svg class="ic"><use href="#i-columns"/></svg>${esc(t("cmpSide"))}</a>` : `<span class="ebadge">${R.dot(e.engine)}${esc(R.eng(e.engine))}</span><span class="solo">${esc(t("only", R.eng(e.engine)))}</span>`}</div>
-      <div class="rcta"><button class="btn primary" type="button" data-copy-main>${MC.copyLabel(t("copyMain"))}</button><a class="btn dlbtn" href="${esc(fixUrl(e.install.zip))}" download><svg class="ic"><use href="#i-down"/></svg>${esc(t("dlZip"))} <span class="sz" data-zip-size2></span></a><button class="btn ghost" type="button" data-goto-tab="prompt"><svg class="ic"><use href="#i-copy"/></svg>${esc(t("remix"))}</button></div>
-      <dl class="spec">
-        <div><dt>${esc(t("sDur"))}</dt><dd>${esc(R.num(dur))} s</dd></div>
-        <div><dt>${esc(t("sFrame"))} · ${esc(f.aspect)}</dt><dd>${f.width}×${f.height}</dd></div>
-        <div><dt>${esc(t("sFps"))}</dt><dd>${f.fps} fps</dd></div>
-        <div><dt>${esc(t("sMp4"))}</dt><dd data-mp4>…</dd></div>
-        <div><dt>${esc(t("sLang"))}</dt><dd>${esc(e.languages.map((x) => x.toUpperCase()).join(" + "))}</dd></div>
-        <div><dt>${esc(t("sLic"))}</dt><dd>${esc(e.license)}</dd></div>
-      </dl>
-    </div>
-    <figure class="rh-player">
-      <div class="player" style="aspect-ratio:${f.width}/${f.height}"><video id="rvid" controls muted loop playsinline preload="metadata" poster="${esc(R.poster(e.id, demoLang))}" src="${esc(R.vid(e.id, demoLang))}" aria-label="${esc(pick(e.title))}"></video></div>
-      <figcaption><div class="seg sm" role="group" aria-label="${esc(t("demoLang"))}">${e.languages.map((x) => `<button type="button" data-demo="${x}" aria-pressed="${x === demoLang}" lang="${x}">${x.toUpperCase()}</button>`).join("")}</div><span class="grow">${esc(t("capRender", ver))}</span><a href="${esc(`${SITE}/media/${e.id}/contact-${demoLang}.jpg`)}" data-contact>${esc(t("contact"))}</a></figcaption>
-    </figure>
-  </section>
+  const list = (o) => `<ul>${(o[l] || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const fold = (fid, name, body) => `<details id="${fid}"><summary>${MC_KIT.ic("chevr")}${esc(name)}</summary>${body}</details>`;
 
+  $("#detail").innerHTML = `<div class="k-item">
+    <div class="k-main"><h1 id="r-h">${esc(R.shortTitle(e))}</h1><p class="k-res">${MC_KIT.resHTML(e)}</p>
+      ${MC_KIT.videoHTML({ poster: R.poster(e.id, demoLang), video: R.vid(e.id, demoLang), w: f.width, h: f.height, title: R.shortTitle(e) })}
+      <div class="k-cap"><div class="seg sm" role="group" aria-label="${esc(t("demoLang"))}">${e.languages.map((x) => `<button type="button" data-demo="${x}" aria-pressed="${x === demoLang}" lang="${x}">${x.toUpperCase()}</button>`).join("")}</div><span class="grow">${esc(t("capRender", R.eng(e.engine)))}</span><a href="${esc(`${SITE}/media/${e.id}/contact-${demoLang}.jpg`)}" data-contact>${esc(t("contact"))}</a></div>
+      <p class="k-sum">${esc(pick(e.summary))}</p></div>
+    <aside class="k-side" id="k-side" aria-labelledby="side-h"></aside>
+    <div class="k-more"><section class="k-msg" id="k-msg" aria-labelledby="msg-h"></section>
+      <div class="k-fit" id="fit"><section aria-labelledby="fit-y"><h2 id="fit-y">${esc(t("fitYes"))}</h2>${list(e.good_fit)}</section><section aria-labelledby="fit-n"><h2 id="fit-n">${esc(t("fitNo"))}</h2>${list(e.not_for)}</section></div>
+      <div class="k-det">
+        ${fold("beats", t("tBeats"), `<div class="k-in2">
+        <p class="note2">${esc(t("beatsLede", e.beats.length))}</p>
+        <div class="beats">
+          <div class="track" aria-hidden="true"><div class="rail"></div><div class="fill" id="bfill"></div>${e.beats.map((b, i) => `<button type="button" class="mk" tabindex="-1" data-seek="${b.at}" data-bi="${i}" style="left:${(b.at / dur) * 100}%">${i + 1}</button>`).join("")}<div class="ticks">${ticks}</div></div>
+          <ol class="blist">${e.beats.map((b, i) => `<li><button type="button" data-seek="${b.at}" data-bi="${i}"><span class="bn">${i + 1}</span><span class="bt">${esc(R.num(b.at, 2))} s</span><span>${brk(b[l] || b.en)}</span></button></li>`).join("")}</ol>
+          <p class="hint">${esc(t("beatsHint"))}</p>
+        </div></div>`)}
+        ${fold("bring", t("fitBring"), `<div class="k-in2">${list(e.you_bring)}</div>`)}
+        ${fold("prov", t("tProv"), `
+        <dl class="k-dl">
+          <dt>${esc(t("pSrc"))}</dt><dd>${esc(t("rel_" + e.relationship))} · <a href="https://spdx.org/licenses/${esc(e.license)}.html" rel="noopener">${esc(e.license)}</a></dd>
+          ${up ? `<dt>${esc(t("pUp"))}</dt><dd><a href="${esc(up.url)}" rel="noopener" class="mono" style="font-size:12.5px">${esc(up.repo)}/${esc(up.path)} @ ${esc(up.commit.slice(0, 10))}</a><span class="badge">${esc(up.license)}</span><span>${esc(up.author)}</span>${e.relationship === "adapted" ? ` · <a href="${SITE}/src/${esc(e.id)}/NOTICE.md">NOTICE.md</a>` : ""}${e.attribution ? `<span class="attr" lang="en">${esc(e.attribution)}</span>` : ""}</dd>` : ""}
+          <dt>${esc(t("pAssets"))}</dt><dd>${Object.entries(al).map(([k, x]) => `<span class="alic">${esc(alab[k] ? t(alab[k]) : k)} <span class="badge">${esc(x === "none" ? t("none") : x)}</span></span>`).join("")}</dd>
+          <dt>${esc(t("pBy"))}</dt><dd class="mono" style="font-size:12.5px">${esc(e.made_by.agent)} · ${esc(e.made_by.model)} · ${esc(t("rounds", e.made_by.iterations))}${e.prompt.kind === "original" ? ` · ${esc(t("ownPrompt"))}` : ""}</dd>
+          ${engLic ? `<dt>${esc(t("pEngLic"))}</dt><dd><a href="${esc(engLic.url)}" rel="noopener">${esc(engLic.name)}</a>${e.engine === "fframes" ? `<span>${esc(t("ffLic"))}</span>` : ""}</dd>` : ""}
+          <dt>${esc(t("pDemo"))}</dt><dd>${esc(t("fiction"))}</dd>
+          <dt>${esc(t("pTake"))}</dt><dd><span>${esc(t("takeTxt"))}</span> <a href="https://github.com/gmttuts/motion-cookbook/issues" rel="noopener">github.com/gmttuts/motion-cookbook/issues</a></dd>
+        </dl>`)}
+      </div></div></div>
+
+  <details class="k-dev" id="dev"><summary>${MC_KIT.ic("chevr")}<h2>${esc(t("dev"))}</h2><small>${esc(t("devP"))}</small></summary>
+    <div class="engsw"><span class="lab">${esc(t("engineL"))}</span>${vars.length > 1 ? `<nav class="seg" aria-label="${esc(t("engineL"))}">${vars.map((x) => `<a href="${R.href(x.id)}"${x.id === e.id ? ' aria-current="page"' : ""}>${R.dot(x.engine)}${esc(R.eng(x.engine))}</a>`).join("")}</nav><a class="btn sm ghost" href="${withLang("compare.html")}#${esc(brief)}"><svg class="ic"><use href="#i-columns"/></svg>${esc(t("cmpSide"))}</a>` : `<span class="ebadge">${R.dot(e.engine)}${esc(ver)}</span><span class="solo">${esc(t("only", R.eng(e.engine)))}</span>`}</div>
+    <dl class="spec">
+      <div><dt>${esc(t("sDur"))}</dt><dd>${esc(R.num(dur))} s</dd></div>
+      <div><dt>${esc(t("sFrame"))} · ${esc(f.aspect)}</dt><dd>${f.width}×${f.height}</dd></div>
+      <div><dt>${esc(t("sFps"))}</dt><dd>${f.fps} fps</dd></div>
+      <div><dt>${esc(t("sMp4"))}</dt><dd data-mp4>…</dd></div>
+      <div><dt>${esc(t("sLang"))}</dt><dd>${esc(e.languages.map((x) => x.toUpperCase()).join(" + "))}</dd></div>
+      <div><dt>${esc(t("sLic"))}</dt><dd>${esc(e.license)}</dd></div>
+    </dl>
   <div class="rbody">
     <div class="rmain">
       <section class="s" id="get" aria-labelledby="get-h">
         <h2 id="get-h">${esc(t("tGet"))}</h2>
-        <div class="howto"><dl><dt>${esc(t("hwEasy"))}</dt><dd>${esc(t("hwEasyP"))} <button class="linkbtn" type="button" data-goto-tab="prompt">${esc(t("remix"))}</button></dd><dt>${esc(t("hwGet"))}</dt><dd>${esc(t("hwGetP", R.num(dur), f.width, f.height))}</dd><dt>${esc(t("hwNeed"))}</dt><dd>${esc(t("hwNeedP", e.engine))}</dd></dl><a class="more1" href="${withLang("agents.html")}#begin">${esc(t("hwMore"))}</a></div>
         <div class="gpanel">
           <div class="ph"><div class="tabs" role="tablist" id="gtabs" aria-label="${esc(t("tGet"))}">${tabsFor(e.engine).map(([k, lb, ic]) => `<button type="button" role="tab" id="tab-${k}" data-tab="${k}" aria-controls="gtp" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#${ic}"/></svg>${esc(lb)}</button>`).join("")}</div></div>
           <div class="exact" id="gexact"><svg class="ic"><use href="#i-shield"/></svg>${esc(t("exact"))}</div>
@@ -1583,25 +1542,6 @@ function render() {
         <div class="stack">
           ${e.engine === "remotion" ? `<div class="lic-box" role="note"><svg class="ic"><use href="#i-info"/></svg><span><b>${esc(t("remLicT"))}.</b> ${esc(t("remLic"))} <a href="${esc(engLic.url)}" rel="noopener">remotion.dev/docs/license</a></span></div>` : ""}
           ${ki && ki.length ? `<div class="warnbox" role="note"><svg class="ic"><use href="#i-warn"/></svg><div><b>${esc(t("knownH"))}</b><ul>${ki.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>` : ""}
-        </div>
-      </section>
-
-      <section class="s" id="fit" aria-labelledby="fit-h">
-        <h2 id="fit-h">${esc(t("tFit"))}</h2>
-        <div class="fit">
-          <div class="yes"><h3><svg class="ic"><use href="#i-check"/></svg>${esc(t("fitYes"))}</h3><ul>${(e.good_fit[l] || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-          <div class="no"><h3><svg class="ic"><use href="#i-x"/></svg>${esc(t("fitNo"))}</h3><ul>${(e.not_for[l] || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-          <div class="bring"><h3><svg class="ic"><use href="#i-file"/></svg>${esc(t("fitBring"))}</h3><ul>${(e.you_bring[l] || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-        </div>
-      </section>
-
-      <section class="s" id="beats" aria-labelledby="beats-h">
-        <h2 id="beats-h">${esc(t("tBeats"))} <span class="sub">${esc(R.num(dur))} s</span></h2>
-        <p class="lede">${esc(t("beatsLede", e.beats.length))}</p>
-        <div class="beats">
-          <div class="track" aria-hidden="true"><div class="rail"></div><div class="fill" id="bfill"></div>${e.beats.map((b, i) => `<button type="button" class="mk" tabindex="-1" data-seek="${b.at}" data-bi="${i}" style="left:${(b.at / dur) * 100}%">${i + 1}</button>`).join("")}<div class="ticks">${ticks}</div></div>
-          <ol class="blist">${e.beats.map((b, i) => `<li><button type="button" data-seek="${b.at}" data-bi="${i}"><span class="bn">${i + 1}</span><span class="bt">${esc(R.num(b.at, 2))} s</span><span>${brk(b[l] || b.en)}</span></button></li>`).join("")}</ol>
-          <p class="hint">${esc(t("beatsHint"))}</p>
         </div>
       </section>
 
@@ -1638,19 +1578,6 @@ function render() {
         ${(v.problems || []).length ? `<div class="warnbox" style="margin-top:12px"><svg class="ic"><use href="#i-warn"/></svg><ul>${v.problems.map((p) => `<li>${esc(typeof p === "string" ? p : JSON.stringify(p))}</li>`).join("")}</ul></div>` : ""}
       </section>
 
-      <section class="s" id="prov" aria-labelledby="prov-h">
-        <h2 id="prov-h">${esc(t("tProv"))}</h2>
-        <dl class="kv">
-          <dt>${esc(t("pSrc"))}</dt><dd>${esc(t("rel_" + e.relationship))} · <a href="https://spdx.org/licenses/${esc(e.license)}.html" rel="noopener">${esc(e.license)}</a></dd>
-          ${up ? `<dt>${esc(t("pUp"))}</dt><dd><a href="${esc(up.url)}" rel="noopener" class="mono" style="font-size:12.5px">${esc(up.repo)}/${esc(up.path)} @ ${esc(up.commit.slice(0, 10))}</a><span class="badge">${esc(up.license)}</span><span>${esc(up.author)}</span>${e.relationship === "adapted" ? ` · <a href="${SITE}/src/${esc(e.id)}/NOTICE.md">NOTICE.md</a>` : ""}${e.attribution ? `<span class="attr" lang="en">${esc(e.attribution)}</span>` : ""}</dd>` : ""}
-          <dt>${esc(t("pAssets"))}</dt><dd>${Object.entries(al).map(([k, x]) => `<span class="alic">${esc(alab[k] ? t(alab[k]) : k)} <span class="badge">${esc(x === "none" ? t("none") : x)}</span></span>`).join("")}</dd>
-          <dt>${esc(t("pBy"))}</dt><dd class="mono" style="font-size:12.5px">${esc(e.made_by.agent)} · ${esc(e.made_by.model)} · ${esc(t("rounds", e.made_by.iterations))}${e.prompt.kind === "original" ? ` · ${esc(t("ownPrompt"))}` : ""}</dd>
-          ${engLic ? `<dt>${esc(t("pEngLic"))}</dt><dd><a href="${esc(engLic.url)}" rel="noopener">${esc(engLic.name)}</a>${e.engine === "fframes" ? `<span>${esc(t("ffLic"))}</span>` : ""}</dd>` : ""}
-          <dt>${esc(t("pDemo"))}</dt><dd>${esc(t("fiction"))}</dd>
-          <dt>${esc(t("pTake"))}</dt><dd><span>${esc(t("takeTxt"))}</span> <a href="https://github.com/gmttuts/motion-cookbook/issues" rel="noopener">github.com/gmttuts/motion-cookbook/issues</a></dd>
-        </dl>
-      </section>
-
       <section class="s" id="agents" aria-labelledby="agents-h">
         <h2 id="agents-h">${esc(t("tAgents"))}</h2>
         <p class="lede">${esc(t("agLede"))} <a class="link" href="${withLang("agents.html")}">${esc(t("agMore"))}</a></p>
@@ -1661,25 +1588,25 @@ function render() {
       <div class="tocacts"><button class="btn sm" type="button" data-copy-main>${MC.copyLabel(t("copyMain"))}</button>${vars.length > 1 ? `<a class="btn sm" href="${withLang("compare.html")}#${esc(brief)}"><svg class="ic"><use href="#i-columns"/></svg>${esc(t("cmpSide"))}</a>` : ""}</div></aside>
   </div>
 
-  ${others.length ? `<section class="wide" aria-labelledby="var-h"><div class="sec-h"><div><h2 id="var-h">${esc(t("varsH"))}</h2><p>${esc(t("varsP"))}</p></div><a class="more" href="${withLang("compare.html")}#${esc(brief)}">${esc(t("cmpAll"))}<svg class="ic"><use href="#i-right"/></svg></a></div><div class="rgrid compact" id="vargrid">${others.map((x) => R.tile(x, {})).join("")}</div></section>` : ""}
-  <section class="wide" aria-labelledby="rr-h"><div class="sec-h"><div><h2 id="rr-h">${esc(t("relR"))}</h2><p>${esc(t("relRP", (e.video_type || []).map(R.vt).join(", ")))}</p></div><a class="more" href="${withLang("recipes.html")}">${esc(t("rc.all"))}<svg class="ic"><use href="#i-right"/></svg></a></div><div class="rgrid compact" id="relr"></div></section>
-  <section class="wide" aria-labelledby="rp-h" id="relp-sec"><div class="sec-h"><div><h2 id="rp-h">${esc(t("relP"))}</h2><p id="relp-why"></p></div><a class="more" id="relp-more" href="${withLang("prompt-library.html")}">${esc(t("allPrompts"))}<svg class="ic"><use href="#i-right"/></svg></a></div><div class="pgrid six" id="relp"></div></section>
-  <nav class="pn" aria-label="${esc(t("prev"))} / ${esc(t("next"))}">${prev ? `<a class="prev" href="${R.href(prev.id)}"><span>← ${esc(t("prev"))}</span><b>${esc(pick(prev.title))}</b></a>` : "<span></span>"}${next ? `<a class="next" href="${R.href(next.id)}"><span>${esc(t("next"))} →</span><b>${esc(pick(next.title))}</b></a>` : ""}</nav>`;
+  ${others.length ? `<section class="s" aria-labelledby="var-h"><h2 id="var-h">${esc(t("varsH"))}</h2><p class="lede">${esc(t("varsP"))}</p><div class="rgrid compact" id="vargrid">${others.map((x) => R.tile(x, {})).join("")}</div></section>` : ""}
+  </details>
+  <section class="k-rel" aria-labelledby="rr-h" id="rel-sec"><div class="sec-h"><h2 id="rr-h">${esc(t("rel"))}</h2><a class="more" href="${withLang("prompt-library.html")}">${esc(t("relAll"))}<svg class="ic"><use href="#i-right"/></svg></a></div><div class="pgrid six" id="rel"></div></section>
+  <nav class="pn" aria-label="${esc(t("prev"))} / ${esc(t("next"))}">${prev ? `<a class="prev" href="${hop(prev)}"><span>← ${esc(t("prev"))}</span><b>${esc(pick(prev.title))}</b></a>` : "<span></span>"}${next ? `<a class="next" href="${hop(next)}"><span>${esc(t("next"))} →</span><b>${esc(pick(next.title))}</b></a>` : ""}</nav>`;
   $("#detail").setAttribute("aria-busy", "false");
-  $("#mbar").innerHTML = `<button class="btn primary" type="button" data-copy-main>${MC.copyLabel(t("copyMain"))}</button><a class="btn zipb" href="${esc(fixUrl(e.install.zip))}" download aria-label="${esc(t("dlZip"))}"><svg class="ic"><use href="#i-down"/></svg>.zip</a>`;
+
+  MC_KIT.mount({ item: e, prompt: { vi: e.prompt.vi, orig: e.prompt.en, lang: "en", license: e.license, attribution: e.attribution }, side: $("#k-side"), msg: $("#k-msg"), bar: $("#mbar"), vid: $("#k-vid"), guide: withLang("agents.html") + "#begin", install: R.installText(e), zip: fixUrl(e.install.zip), codeLink: "#files" });
   renderTab();
   // sizes from the files themselves
   headSize(R.vid(e.id, demoLang)).then((n) => { const d = $("[data-mp4]"); if (d) d.textContent = mbFmt(n); });
-  headSize(fixUrl(e.install.zip)).then((n) => { const s = $("[data-zip-size2]"); if (s) s.textContent = n ? mbFmt(n) : ""; });
   // related recipes: other briefs sharing a use, same engine first
   const seen = new Set([brief]);
   const rel = cat.filter((x) => !seen.has(R.briefOf(x))).map((x) => ({ x, s: x.video_type.filter((u) => e.video_type.includes(u)).length * 3 + (x.engine === e.engine ? 1 : 0) })).filter((o) => o.s >= 3).sort((a, b) => b.s - a.s || a.x._i - b.x._i);
-  const pickR = []; for (const o of rel) { const b = R.briefOf(o.x); if (seen.has(b)) continue; seen.add(b); pickR.push(o.x); if (pickR.length === 4) break; }
-  for (const x of cat) { if (pickR.length >= 4) break; const b = R.briefOf(x); if (!seen.has(b) && x.engine === e.engine) { seen.add(b); pickR.push(x); } }
-  $("#relr").innerHTML = pickR.map((x) => R.tile(x, {})).join("");
+  const pickR = []; for (const o of rel) { const b = R.briefOf(o.x); if (seen.has(b)) continue; seen.add(b); pickR.push(o.x); if (pickR.length === 3) break; }
+  for (const x of cat) { if (pickR.length >= 3) break; const b = R.briefOf(x); if (!seen.has(b) && x.engine === e.engine) { seen.add(b); pickR.push(x); } }
+  $("#rel").innerHTML = pickR.map((x) => MC_KIT.card({ ...x, title: { vi: R.shortTitle(x), en: R.shortTitle(x) } }, R.href(x.id), `<div class="media${R.tall(x) ? " tall" : ""}" data-video="${esc(R.vid(x.id))}"><img src="${esc(R.poster(x.id))}" alt="" loading="lazy" decoding="async" width="${x.format.width}" height="${x.format.height}"><button class="play" type="button" aria-label="${esc(t("playPv"))}: ${esc(R.shortTitle(x))}"><svg class="ic"><use href="#i-play"/></svg></button></div>`)).join("");
   R.bindTiles($("#detail"));
-  bindBeats(); openFile(defaultFile()); spy(); relPrompts();
-  const pv = vidEl(); if (pv && MC.canHover.matches && !MC.reduced.matches) pv.play().catch(() => {});
+  bindBeats(); spy(); relPrompts();
+  $("#dev").addEventListener("toggle", () => { if (!$("#fview").innerHTML) openFile(defaultFile()); });
 }
 /* ---------- beats: seek + live playhead ---------- */
 function bindBeats() {
@@ -1694,7 +1621,7 @@ function bindBeats() {
   v.addEventListener("play", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
   v.addEventListener("pause", tick); v.addEventListener("seeked", tick); v.addEventListener("timeupdate", () => { if (v.paused) tick(); });
 }
-function seek(at) { const v = vidEl(); if (!v) return; v.currentTime = Math.max(0, at); v.play().catch(() => {}); if (window.innerWidth < 900) v.scrollIntoView({ block: "nearest", behavior: MC.reduced.matches ? "auto" : "smooth" }); }
+function seek(at) { const v = vidEl(); if (!v) return; v.currentTime = Math.max(0, at); v.play().catch(() => {}); if (v.getBoundingClientRect().top < 0) $("#r-h").scrollIntoView({ block: "center", behavior: MC.reduced.matches ? "auto" : "smooth" }); }
 /* ---------- files ---------- */
 function defaultFile() { const fs = (e.install.files || []).map((x) => x.path); return fs.find((p) => /demo\/index\.html$/.test(p)) || fs.find((p) => /\.tsx$/.test(p)) || fs.find((p) => /src\/lib\.rs$/.test(p)) || fs.find((p) => TEXT_EXT.test(p)); }
 const fileCache = {};
@@ -1717,9 +1644,9 @@ function spy() {
   spyIO = new IntersectionObserver((es) => { es.forEach((x) => vis.set(x.target.id, x.isIntersecting)); const first = $$(".rmain .s").find((s) => vis.get(s.id)); if (first) $$("[data-toc]").forEach((a) => a.setAttribute("aria-current", String(a.dataset.toc === first.id))); }, { rootMargin: "-80px 0px -55% 0px" });
   $$(".rmain .s").forEach((s) => spyIO.observe(s));
 }
-/* ---------- related prompts (loads the prompt index only when the section is near) ---------- */
+/* ---------- similar prompts (loads the prompt index only when the section is near) ---------- */
 function relPrompts() {
-  const sec = $("#relp-sec"); if (!sec) return;
+  const sec = $("#rel-sec"); if (!sec) return;
   const run = async () => {
     try {
       const d = await MC.prompts();
@@ -1727,19 +1654,16 @@ function relPrompts() {
       const keys = [...new Set(e.tags.flatMap((x) => x.split("-")).filter((x) => x.length > 2 && !["remotion", "element", "split"].includes(x)))];
       const scored = d.items.map((p) => { const fi = foci.findIndex((f) => p.focus.includes(f)); if (fi < 0) return null; const hay = fold(p.tags.join(" ") + " " + p.title.en); const hits = keys.filter((k) => hay.includes(k)).length; return { p, s: (fi === 0 ? 3 : 1) + hits * 2 + (p.preview ? 4 : 0) + (p.has_vi ? 1 : 0) }; }).filter(Boolean);
       scored.sort((a, b) => b.s - a.s || a.p._i - b.p._i);
-      const out = []; const perSrc = {}; for (const o of scored) { const k = o.p.source; if ((perSrc[k] || 0) >= 2) continue; perSrc[k] = (perSrc[k] || 0) + 1; out.push(o.p); if (out.length === 6) break; }
-      $("#relp-why").textContent = t("relPP", foci.map((f) => MC.lab("focus", f)).join(", "));
-      $("#relp-more").href = withLang(`prompt-library.html?use=${foci[0]}`);
-      $("#relp").innerHTML = out.map((p) => MC.promptCardHTML(p, { credit: true })).join("");
-      MC.bindMedia($("#relp")); MC.bindExcerpts($("#relp"));
-    } catch { $("#relp-sec").hidden = true; }
+      const out = []; const perSrc = {}; for (const o of scored) { const k = o.p.source; if ((perSrc[k] || 0) >= 2) continue; perSrc[k] = (perSrc[k] || 0) + 1; out.push(o.p); if (out.length === 3) break; }
+      const box = $("#rel"); box.insertAdjacentHTML("beforeend", out.map((p) => MC_KIT.card(p, withLang("prompt.html?id=" + p.id))).join(""));
+      MC.bindMedia(box);
+    } catch {}
   };
   if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); run(); } }, { rootMargin: "600px" }); io.observe(sec); } else run();
 }
 /* ---------- events ---------- */
 document.addEventListener("click", (ev) => {
   const tb = ev.target.closest("#gtabs [role=tab]"); if (tb) { setTab(tb.dataset.tab); return; }
-  const gt = ev.target.closest("[data-goto-tab]"); if (gt) { setTab(gt.dataset.gotoTab); $("#get").scrollIntoView({ behavior: MC.reduced.matches ? "auto" : "smooth" }); setTimeout(() => $(`#tab-${gt.dataset.gotoTab}`)?.focus({ preventScroll: true }), 350); return; }
   const cm = ev.target.closest("[data-copy-main]"); if (cm) { MC.copyText(R.installText(e)).then((ok) => { if (ok) { MC.flashBtn(cm); MC.toast(t("toastInstall")); } }); return; }
   const sk = ev.target.closest("[data-seek]"); if (sk) { seek(+sk.dataset.seek); return; }
   const fl = ev.target.closest("[data-file]"); if (fl) { openFile(fl.dataset.file); return; }
@@ -1753,12 +1677,16 @@ document.addEventListener("keydown", (ev) => {
 });
 function setDemo(l) {
   if (l === demoLang) return; demoLang = l; const v = vidEl(); const tt = v.currentTime; const was = !v.paused;
-  v.poster = R.poster(e.id, l); v.src = R.vid(e.id, l); v.addEventListener("loadedmetadata", () => { try { v.currentTime = tt; } catch {} if (was) v.play().catch(() => {}); }, { once: true });
+  v.poster = $("#k-vid img").src = R.poster(e.id, l); v.src = R.vid(e.id, l); v.addEventListener("loadedmetadata", () => { try { v.currentTime = tt; } catch {} if (was) v.play().catch(() => {}); }, { once: true });
   $$("[data-demo]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.demo === l)));
   const c = $("[data-contact]"); if (c) c.href = `${SITE}/media/${e.id}/contact-${l}.jpg`;
   headSize(R.vid(e.id, l)).then((n) => { const d = $("[data-mp4]"); if (d) d.textContent = mbFmt(n); });
   MC.setParams({ demo: l === MC.lang ? null : l });
 }
+// #files, #vars, #beats… open the fold they are in
+function openHash() { const d = document.getElementById(location.hash.slice(1)); if (!d) return; const fold = d.closest("details"); if (fold) fold.open = true; if (fold && !$("#fview").innerHTML) openFile(defaultFile()); d.scrollIntoView(); }
+addEventListener("hashchange", openHash);
+document.addEventListener("click", (ev) => { const a = ev.target.closest('a[href^="#"]'); if (a && a.getAttribute("href") === location.hash) openHash(); });
 async function init() {
   const p = MC.params(); const id = p.get("id") || DEFAULT_ID; tab = p.get("tab") || ""; demoLang = p.get("demo") || MC.lang;
   try {
@@ -1766,10 +1694,10 @@ async function init() {
     if (!byId[id]) { $("#detail").innerHTML = `<div class="nf"><h1>${esc(t("nfT"))}</h1><p>${esc(t("nfP", id))}</p><a class="btn primary" href="${withLang("recipes.html")}">${esc(t("nfB"))}</a></div>`; $("#detail").setAttribute("aria-busy", "false"); return; }
     e = await R.entry(id);
     render();
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    if (location.hash) openHash(); else if (tab && p.get("tab")) { $("#dev").open = true; $("#get").scrollIntoView(); }
   } catch (err) { $("#detail").innerHTML = `<div class="notice">${esc(t("loadErr"))}</div>`; }
 }
-MC.onLang(() => { if (e) { if (!MC.params().get("demo")) demoLang = MC.lang; render(); } });
+MC.onLang(() => { if (e) location.reload(); });
 MC.boot("recipes");
 init();
 })();

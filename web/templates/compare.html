@@ -344,8 +344,8 @@ a.link:hover{text-decoration:underline}
   .searchbtn{height:38px;flex:1 1 0;max-width:none;font-size:13.5px}
 }
 </style>
-<title>So sánh engine · Motion Cookbook</title>
-<meta name="description" content="Cùng một brief dựng trên HyperFrames, Remotion và fframes, đặt cạnh nhau: video, thời gian render, dung lượng, số dòng mã và lệnh cài.">
+<title>So sánh công cụ dựng video · Motion Cookbook</title>
+<meta name="description" content="Cùng một cảnh, làm bằng HyperFrames, Remotion và fframes, đặt cạnh nhau: video, thời gian xuất, dung lượng, số dòng mã và lệnh cài.">
 <style>
 /* ---------- Recipes (shared by recipes.html, recipe.html, compare.html) ---------- */
 :root,[data-theme=light]{--e-hyperframes:#2f5aa8;--e-remotion:#6d3fd1;--e-fframes:#0f766e}
@@ -502,6 +502,7 @@ a.link:hover{text-decoration:underline}
 .cp .player.armed .pp{display:none}
 @media (max-width:760px){.cp .player .pp{width:40px;height:40px}.cp .player .pp .ic{width:16px;height:16px}}
 
+.ctbl th .ex{display:block;margin-top:2px;font-size:12.5px;line-height:1.45;font-weight:400;color:var(--ink-3)}
 </style>
 </head>
 <body>
@@ -546,16 +547,14 @@ a.link:hover{text-decoration:underline}
   <div class="wrap">
     <a class="brand" href="index.html" data-keep-lang><i aria-hidden="true"></i><b>Motion Cookbook</b></a>
     <nav class="nav" aria-label="Chính" data-i18n-attr="aria-label:nav.label">
-      <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a>
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a>
       <a data-nav="skills" href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a>
-      <a data-nav="collections" href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a>
-      <a data-nav="recipes" href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a>
-      <a data-nav="agents" class="cta" href="agents.html" data-keep-lang data-i18n="nav.agents">Dùng với agent</a>
+      <a data-nav="agents" href="agents.html" data-keep-lang data-i18n="nav.agents">Cách dùng</a>
     </nav>
     <span class="spacer"></span>
     <button class="searchbtn" type="button" data-open-cmdk aria-haspopup="dialog">
       <svg class="ic"><use href="#i-search"/></svg>
-      <span data-i18n="search.btn">Tìm prompt, skill, bộ sưu tập…</span>
+      <span data-i18n="search.btn">Tìm mẫu, thử “bảng giá”, “nút bấm”</span>
       <kbd data-kbd-mod>⌘K</kbd>
     </button>
     <div class="tools">
@@ -577,11 +576,10 @@ a.link:hover{text-decoration:underline}
     <div class="grab"></div>
     <div class="sheet-h"><h2 id="menu-h">Motion Cookbook</h2><button class="iconbtn" type="button" data-close aria-label="Đóng" data-i18n-attr="aria-label:close"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <nav aria-label="Chính" data-i18n-attr="aria-label:nav.label">
-      <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Prompt</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Mẫu</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Bộ sưu tập</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="recipes" href="recipes.html" data-keep-lang><span data-i18n="nav.recipes">Công thức</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Dùng với agent</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
     </nav>
     <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px">
@@ -594,9 +592,9 @@ a.link:hover{text-decoration:underline}
 <main id="main">
   <div class="wrap">
     <header class="pagehead">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-keep-lang data-i18n="crumb.home">Trang chủ</a><span class="sep">/</span><a href="recipes.html" data-keep-lang data-i18n="rc.recipes">Công thức</a><span class="sep">/</span><span data-i18n="rc.compare">So sánh engine</span></nav>
-      <h1 data-i18n="cp.title">So sánh engine</h1>
-      <p class="lead" data-i18n="cp.lead">Cùng một brief (chữ, bố cục, nhịp) dựng trên nhiều engine. Video render từ mã trong thư viện, kiểm tra trên cùng một máy.</p>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-keep-lang data-i18n="crumb.home">Trang chủ</a><span class="sep">/</span><a href="recipes.html" data-keep-lang data-i18n="rc.recipes">Công thức</a><span class="sep">/</span><span data-i18n="rc.compare">So sánh công cụ dựng video</span></nav>
+      <h1 data-i18n="cp.title">So sánh công cụ dựng video</h1>
+      <p class="lead" data-i18n="cp.lead">Cùng một cảnh, làm bằng HyperFrames, Remotion và fframes trên cùng một máy. Dành cho người đang chọn công cụ; mới bắt đầu thì có thể bỏ qua trang này.</p>
       <div class="counts" id="counts"></div>
       <nav class="subnav" id="subnav" aria-label="Công thức" data-i18n-attr="aria-label:rc.recipes"></nav>
     </header>
@@ -604,7 +602,7 @@ a.link:hover{text-decoration:underline}
   <div class="wrap">
     <div class="clay">
       <aside class="crail" aria-labelledby="rail-h">
-        <h2 id="rail-h" data-i18n="cp.briefs">Brief</h2>
+        <h2 id="rail-h" data-i18n="cp.briefs">Cảnh</h2>
         <div class="cfil" id="cfil" role="group"></div>
         <ol id="rail"></ol>
         <div class="legend" id="legend"></div>
@@ -626,16 +624,16 @@ a.link:hover{text-decoration:underline}
     <div>
       <h4 data-i18n="foot.browse">Duyệt</h4>
       <ul>
-        <li><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a></li>
+        <li><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a></li>
         <li><a href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a></li>
-        <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a></li>
-        <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a></li>
+        <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Nơi tìm thêm</a></li>
+        <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức video</a></li>
       </ul>
     </div>
     <div>
       <h4 data-i18n="foot.agents">Cho agent</h4>
       <ul>
-        <li><a href="agents.html" data-keep-lang data-i18n="foot.plugin">Plugin và MCP</a></li>
+        <li><a href="agents.html#start" data-keep-lang data-i18n="foot.plugin">Plugin và MCP</a></li>
         <li><a class="mono" href="../site/llms.txt">llms.txt</a></li>
         <li><a class="mono" href="../site/llms-full.txt">llms-full.txt</a></li>
         <li><a class="mono" href="../site/api/catalog.json">/api/*.json</a></li>
@@ -700,8 +698,8 @@ const params = () => new URLSearchParams(location.search);
 /* ---------- strings ---------- */
 const S = {
   vi: {
-    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Prompt", "nav.skills": "Skill", "nav.collections": "Bộ sưu tập", "nav.recipes": "Công thức", "nav.agents": "Dùng với agent",
-    "search.btn": "Tìm prompt, skill, bộ sưu tập…", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
+    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.agents": "Cách dùng",
+    "search.btn": "Tìm mẫu, thử “bảng giá”, “nút bấm”", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
     "lang.label": "Ngôn ngữ", "theme.toggle": "Đổi giao diện sáng/tối", "theme.label": "Giao diện", "theme.light": "Sáng", "theme.dark": "Tối", "menu.open": "Mở menu", close: "Đóng",
     "k.move": "chọn", "k.open": "mở", "k.copy": "chép prompt / lệnh cài", "k.scope": "đổi phạm vi", "k.btns": "tới các nút",
     "foot.about": "Thư mục skill, bộ sưu tập và thư viện prompt motion, cùng các công thức video có demo tiếng Việt và tiếng Anh. Mỗi mục ghi rõ nguồn và giấy phép.",
@@ -723,8 +721,8 @@ const S = {
     noInstall: "Không có lệnh cài một dòng",
   },
   en: {
-    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Prompts", "nav.skills": "Skills", "nav.collections": "Collections", "nav.recipes": "Recipes", "nav.agents": "Use with agents",
-    "search.btn": "Search prompts, skills, collections…", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
+    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.agents": "How to use",
+    "search.btn": "Search, try “pricing”, “button”", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
     "lang.label": "Language", "theme.toggle": "Toggle light/dark theme", "theme.label": "Theme", "theme.light": "Light", "theme.dark": "Dark", "menu.open": "Open menu", close: "Close",
     "k.move": "select", "k.open": "open", "k.copy": "copy prompt / install", "k.scope": "change scope", "k.btns": "to the buttons",
     "foot.about": "A directory of motion skills, collections and a prompt library, plus video recipes with Vietnamese and English demos. Every item names its source and licence.",
@@ -752,7 +750,7 @@ const L = {
     en: { "ui-animation": "UI animation", "kinetic-type": "Kinetic type", general: "General", explainer: "Explainer", "3d": "3D", "ui-demo": "UI demo", charts: "Charts", "launch-video": "Launch video", transition: "Transition", logo: "Logo", background: "Background", captions: "Captions", showreel: "Showreel", "social-vertical": "Vertical social", editing: "Editing", principles: "Motion principles" },
   },
   engine: { canvas: "Canvas 2D", "html-css": "HTML/CSS", three: "Three.js", svg: "SVG", gsap: "GSAP", other: { vi: "Khác", en: "Other" }, remotion: "Remotion", manim: "Manim", hyperframes: "HyperFrames", ffmpeg: "FFmpeg", "motion-dev": "Motion", blender: "Blender", lottie: "Lottie", rive: "Rive", "after-effects": "After Effects", davinci: "DaVinci Resolve", capcut: "CapCut", premiere: "Premiere Pro", openmotion: "OpenMotion", "motion-canvas": "Motion Canvas", mixed: { vi: "Nhiều engine", en: "Mixed" }, fframes: "fframes" },
-  agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Cursor", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
+  agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Grok Build (Cursor)", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
   kind: {
     vi: { skill: "skill", "skill-pack": "bộ skill", plugin: "plugin", toolkit: "bộ công cụ", mcp: "MCP", gallery: "thư viện video", "prompt-repo": "kho GitHub", "awesome-list": "danh sách awesome", "template-pack": "bộ template", marketplace: "chợ prompt", newsletter: "bản tin", showcase: "trưng bày" },
     en: { skill: "skill", "skill-pack": "skill pack", plugin: "plugin", toolkit: "toolkit", mcp: "MCP", gallery: "video gallery", "prompt-repo": "GitHub repo", "awesome-list": "awesome list", "template-pack": "template pack", marketplace: "marketplace", newsletter: "newsletter", showcase: "showcase" },
@@ -1176,7 +1174,7 @@ document.addEventListener("keydown", (e) => {
 /* ---------- boot ---------- */
 function boot(page) {
   document.body.dataset.page = page;
-  $$(`[data-nav="${page}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
+  $$(`[data-nav="${{ recipes: "prompts", compare: "agents" }[page] || page}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
   applyI18n(); bindPalette();
   window.addEventListener("popstate", () => { const l = params().get("lang") === "en" ? "en" : "vi"; if (l !== lang) { lang = l; applyI18n(); listeners.forEach((f) => f(lang)); } });
   // No idle warm-up: the ~1.2 MB prompt index loads on first palette open (or on hover/focus of the search button).
@@ -1196,15 +1194,15 @@ const CMD_BASE = "https://gmtcity.com/motion-cookbook/";
 const cmd = (s) => String(s ?? "").replace(/https?:\/\/(127\.0\.0\.1|localhost):\d+\//g, CMD_BASE);
 const ENGINES = ["hyperframes", "remotion", "fframes"];
 Object.assign(MC.S.vi, {
-  "crumb.home": "Trang chủ", "rc.recipes": "Công thức", "rc.all": "Tất cả công thức", "rc.elements": "Remotion Elements", "rc.compare": "So sánh engine",
+  "crumb.home": "Trang chủ", "rc.recipes": "Công thức video", "rc.all": "Tất cả công thức", "rc.elements": "Remotion Elements", "rc.compare": "So sánh công cụ dựng video",
   copyInstallShort: "Chép lệnh cài", openRecipe: "Mở công thức", verifiedOn: (d) => `Kiểm tra ${d}`, bilingual: "VI + EN",
   rel_original: "Tự viết", rel_adapted: "Phỏng theo", sec: (n) => `${n} s`, playPv: "Phát video xem trước",
   fiction: "Thương hiệu “Nhịp” trong demo là hư cấu; số liệu và trích dẫn là nội dung mẫu.", takedown: "Gỡ nội dung",
-  remLicT: "Giấy phép Remotion", remLic: "Mã của mục này là Apache-2.0, nhưng chạy nó cần Remotion: phần mềm có giấy phép riêng (công khai mã nguồn, không phải mã nguồn mở). Miễn phí cho cá nhân, tổ chức tối đa 3 người và tổ chức phi lợi nhuận; công ty từ 4 người trở lên cần Company License. Người cài và render chịu trách nhiệm tuân theo giấy phép đó.",
+  remLicT: "Giấy phép Remotion", remLic: "Mã của mục này là Apache-2.0, nhưng chạy nó cần Remotion: phần mềm có giấy phép riêng (công khai mã nguồn, không phải mã nguồn mở). Miễn phí cho cá nhân, tổ chức tối đa 3 người và tổ chức phi lợi nhuận; công ty từ 4 người trở lên cần Company License. Người cài và xuất video chịu trách nhiệm tuân theo giấy phép đó.",
   loadErr: "Không tải được dữ liệu. Thử tải lại trang.",
 });
 Object.assign(MC.S.en, {
-  "crumb.home": "Home", "rc.recipes": "Recipes", "rc.all": "All recipes", "rc.elements": "Remotion Elements", "rc.compare": "Engine comparison",
+  "crumb.home": "Home", "rc.recipes": "Video recipes", "rc.all": "All recipes", "rc.elements": "Remotion Elements", "rc.compare": "Compare video tools",
   copyInstallShort: "Copy install", openRecipe: "Open recipe", verifiedOn: (d) => `Checked ${d}`, bilingual: "VI + EN",
   rel_original: "Original", rel_adapted: "Adapted", sec: (n) => `${n} s`, playPv: "Play preview",
   fiction: "The “Nhịp” brand in the demos is fictional; figures and quotes are sample content.", takedown: "Takedown",
@@ -1270,22 +1268,22 @@ return { shortTitle, CMD_BASE, cmd, ENGINES, VT, KIND, vt, kind, eng, dot, num, 
 const { $, $$, esc, t, pick, withLang, SITE } = MC;
 const R = RC;
 Object.assign(MC.S.vi, {
-  "cp.title": "So sánh engine", "cp.lead": "Cùng một brief (chữ, bố cục, nhịp) dựng trên nhiều engine. Video render từ mã trong thư viện, kiểm tra trên cùng một máy.", "cp.briefs": "Brief",
-  cnt: (b, v, e) => [`<b>${b}</b> brief`, `<b>${v}</b> bản dựng`, `<b>${e}</b> engine`],
-  fAll: "Tất cả", fFF: "Có fframes", sync: "Phát cùng lúc", pause: "Tạm dừng", restart: "Từ đầu", open: "Mở công thức", engines: (n) => `${n} engine`,
+  "cp.title": "So sánh công cụ dựng video", "cp.lead": "Cùng một cảnh, làm bằng HyperFrames, Remotion và fframes trên cùng một máy. Dành cho người đang chọn công cụ; mới bắt đầu thì có thể bỏ qua trang này.", "cp.briefs": "Cảnh",
+  cnt: (b, v, e) => [`<b>${b}</b> cảnh`, `<b>${v}</b> bản dựng`, `<b>${e}</b> công cụ`],
+  fAll: "Tất cả", fFF: "Có fframes", sync: "Phát cùng lúc", pause: "Tạm dừng", restart: "Từ đầu", open: "Mở công thức", engines: (n) => `${n} công cụ`,
   fastest: "nhanh nhất", lightest: "nhẹ nhất", shortest: "ít dòng nhất",
-  lgHF: "HTML, CSS và GSAP. Cài bằng hyperframes add.", lgRM: "Component React. Cài thành Remotion Element; cần giấy phép Remotion.", lgFF: "Crate Rust vẽ bằng Skia trên GPU. Tải crate; fframes dùng giấy phép MIT.",
-  foot: (d) => `Số đo lấy từ trang so sánh của bản build ngày ${d}. Render (vi) là thời gian render bản tiếng Việt; MP4 (vi) là dung lượng video tiếng Việt.`,
-  jumpL: "Đi tới brief", playOne: "Phát bản này", filterL: "Lọc brief", demoNote: "Video bật tiếng tắt, lặp lại. “Phát cùng lúc” tua mọi bản về 0 rồi phát cùng nhau.",
+  lgHF: "Viết bằng HTML, CSS và GSAP (thư viện hoạt ảnh).", lgRM: "Viết bằng React. Công ty từ 4 người cần mua giấy phép.", lgFF: "Viết bằng Rust, vẽ bằng card đồ hoạ. Giấy phép MIT.",
+  foot: (d) => `Số đo ngày ${d}, lấy từ bản tiếng Việt của mỗi video.`, rows: ["Thời gian xuất video", "Dung lượng file MP4", "Mã nguồn", "Cài bằng", "Độ giống nhau", "Độ giống bản HyperFrames"], ssim: "Đo trên một khung hình bằng chỉ số SSIM. 1 là giống hệt.",
+  jumpL: "Đi tới cảnh", playOne: "Phát bản này", filterL: "Lọc cảnh", demoNote: "Video không có tiếng và tự lặp lại. “Phát cùng lúc” cho mọi bản chạy lại từ đầu, cùng một lúc.",
 });
 Object.assign(MC.S.en, {
-  "cp.title": "Engine comparison", "cp.lead": "The same brief (copy, layout, timing) built on several engines. Videos are rendered from the code in this library and checked on the same machine.", "cp.briefs": "Briefs",
-  cnt: (b, v, e) => [`<b>${b}</b> briefs`, `<b>${v}</b> builds`, `<b>${e}</b> engines`],
-  fAll: "All", fFF: "With fframes", sync: "Play together", pause: "Pause", restart: "From the start", open: "Open recipe", engines: (n) => `${n} engines`,
+  "cp.title": "Compare video tools", "cp.lead": "The same scene made with HyperFrames, Remotion and fframes on the same computer. For people choosing a tool; if you are new here you can skip this page.", "cp.briefs": "Scenes",
+  cnt: (b, v, e) => [`<b>${b}</b> scenes`, `<b>${v}</b> builds`, `<b>${e}</b> tools`],
+  fAll: "All", fFF: "With fframes", sync: "Play together", pause: "Pause", restart: "From the start", open: "Open recipe", engines: (n) => `${n} tools`,
   fastest: "fastest", lightest: "smallest", shortest: "fewest lines",
-  lgHF: "HTML, CSS and GSAP. Installs with hyperframes add.", lgRM: "A React component. Installs as a Remotion Element; needs a Remotion licence.", lgFF: "A Rust crate drawn with Skia on the GPU. Download the crate; fframes is MIT licensed.",
-  foot: (d) => `Figures come from the build's comparison page, built ${d}. Render (vi) is the time to render the Vietnamese version; MP4 (vi) is the Vietnamese video's file size.`,
-  jumpL: "Jump to a brief", playOne: "Play this build", filterL: "Filter briefs", demoNote: "Videos are muted and loop. “Play together” rewinds every build to 0 and starts them at once.",
+  lgHF: "Written in HTML, CSS and GSAP (an animation library).", lgRM: "Written in React. Companies of 4 or more must buy a licence.", lgFF: "Written in Rust, drawn by the graphics card. MIT licence.",
+  foot: (d) => `Measured ${d} on the Vietnamese version of each video.`, rows: ["Time to export", "MP4 file size", "Source code", "Install with", "How alike they look", "How close to HyperFrames"], ssim: "Measured on one frame with the SSIM index. 1 means identical.",
+  jumpL: "Jump to a scene", playOne: "Play this build", filterL: "Filter scenes", demoNote: "Videos are muted and loop. “Play together” rewinds every build to 0 and starts them at once.",
 });
 let cat = [], byId = {}, briefs = [], has = "", built = "";
 const engOfHead = (txt) => R.ENGINES.find((e) => txt.toLowerCase().includes(e));
@@ -1314,7 +1312,7 @@ function rowHTML(row, i, b) {
   const bars = i <= 2 && nums.every((x) => x != null);
   const max = bars ? Math.max(...nums) : 0, min = bars ? Math.min(...nums) : 0;
   const best = i === 0 ? t("fastest") : i === 1 ? t("lightest") : t("shortest");
-  return `<tr><th scope="row">${esc(row.label)}</th>${row.cells.map((c, k) => {
+  return `<tr><th scope="row">${esc(i === 4 ? t("rows")[row.cells.length > 1 ? 5 : 4] : t("rows")[i] || row.label)}${i === 4 ? `<span class="ex">${esc(t("ssim"))}</span>` : ""}</th>${row.cells.map((c, k) => {
     if (c.span > 1) return `<td colspan="${c.span}" class="span"><span class="v">${esc(loc(c.el.textContent.trim()))}</span></td>`;
     const inner = i === 0 || i === 1 || i === 4 ? `<span class="v">${esc(loc(c.el.textContent.trim()))}</span>` : relink(c.el);
     return `<td>${inner}${bars && nums[k] === min && nums.length > 1 ? `<span class="best">${esc(best)}</span>` : ""}${bars ? `<span class="bar" aria-hidden="true"><i style="width:${Math.max(4, (nums[k] / max) * 100)}%"></i></span>` : ""}</td>`;

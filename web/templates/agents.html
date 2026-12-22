@@ -344,32 +344,9 @@ a.link:hover{text-decoration:underline}
   .searchbtn{height:38px;flex:1 1 0;max-width:none;font-size:13.5px}
 }
 </style>
-<title>Dùng Motion Cookbook trong agent · Motion Cookbook</title>
-<meta name="description" content="Cài plugin Motion Cookbook cho Claude Code, dùng skill hoặc MCP server chỉ đọc với Codex, Gemini CLI, Cursor, hoặc đọc llms.txt và JSON API. Miễn phí, không cần khoá API.">
-<style>/* ---------- Docs layout (agents + about): content column + sticky in-page TOC ---------- */
-.docs{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:64px;align-items:start}
-.doc{min-width:0}
-.toc{position:sticky;top:calc(var(--head) + 28px);max-height:calc(100vh - var(--head) - 56px);overflow-y:auto;padding:2px 0 12px 0;scrollbar-width:thin}
-.toc h2{font-size:12px;font-weight:600;color:var(--ink-3);margin:0 0 10px;letter-spacing:.01em}
-.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
-.toc a{display:block;padding:5px 0 5px 14px;margin-left:-1px;border-left:2px solid transparent;font-size:13.5px;line-height:1.4;color:var(--ink-3);transition:color .15s ease,border-color .15s ease}
-.toc a:hover{color:var(--ink)}
-.toc a[aria-current=true]{color:var(--ink);border-left-color:var(--accent);font-weight:500}
-.toc .toc-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:13px}
-.toc .toc-foot a{border:0;padding:0;margin:0;display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
-.toc .toc-foot a:hover{color:var(--accent)}
-.toc .toc-foot .ic{width:14px;height:14px}
-.mtoc{display:none}
-.dsec{padding-top:52px;scroll-margin-top:calc(var(--head) + 16px)}
-.dsec:first-child{padding-top:8px}
-.dsec>h2{display:flex;align-items:center;gap:8px;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
-.dsec>h2 .anc{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:var(--r-sm);color:var(--ink-3);opacity:0;transition:opacity .15s ease,background-color .15s ease}
-.dsec>h2:hover .anc,.dsec>h2 .anc:focus-visible{opacity:1}
-.dsec>h2 .anc:hover{background:var(--bg-hover);color:var(--ink)}
-.dsec>h2 .anc .ic{width:15px;height:15px}
-.dsec>.sub{color:var(--ink-2);margin-top:8px;max-width:72ch;font-size:15px}
-.dsec h3{font-size:15.5px;font-weight:650;letter-spacing:-.005em;margin:28px 0 10px}
-.prose p{color:var(--ink-2);max-width:72ch}
+<title>Cách dùng · Motion Cookbook</title>
+<meta name="description" content="Ba bước: chọn mẫu, điền nội dung rồi chép, dán vào trợ lý AI trên máy tính. Kèm phần plugin, MCP và API cho người dùng thành thạo.">
+<style>.prose p{color:var(--ink-2);max-width:72ch}
 .prose p+p{margin-top:10px}
 .prose a,.inl a{color:var(--accent);text-underline-offset:3px}
 .prose a:hover,.inl a:hover{text-decoration:underline}
@@ -400,15 +377,15 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
 .cmd .ft a:hover{color:var(--accent)}
 
 /* numbered steps */
-.steps{list-style:none;margin:16px 0 0;padding:0;counter-reset:st}
-.steps>li{position:relative;padding:0 0 22px 40px;counter-increment:st}
-.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);display:grid;place-items:center;font:600 12px var(--mono);color:var(--ink-2)}
-.steps>li::after{content:"";position:absolute;left:13px;top:30px;bottom:6px;width:1px;background:var(--line)}
-.steps>li:last-child{padding-bottom:0}
-.steps>li:last-child::after{display:none}
-.steps .st-h{font-size:15px;font-weight:600;line-height:26px}
-.steps .st-p{font-size:14px;color:var(--ink-2);margin:2px 0 10px;max-width:72ch}
-.steps .st-p a{color:var(--accent)}
+.asteps{list-style:none;margin:16px 0 0;padding:0;counter-reset:st}
+.asteps>li{position:relative;padding:0 0 22px 40px;counter-increment:st}
+.asteps>li::before{content:counter(st);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);display:grid;place-items:center;font:600 12px var(--mono);color:var(--ink-2)}
+.asteps>li::after{content:"";position:absolute;left:13px;top:30px;bottom:6px;width:1px;background:var(--line)}
+.asteps>li:last-child{padding-bottom:0}
+.asteps>li:last-child::after{display:none}
+.asteps .st-h{font-size:15px;font-weight:600;line-height:26px}
+.asteps .st-p{font-size:14px;color:var(--ink-2);margin:2px 0 10px;max-width:72ch;overflow-wrap:anywhere}
+.asteps .st-p a{color:var(--accent)}
 
 /* callouts */
 .callout{display:flex;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-sub);font-size:13.5px;color:var(--ink-2);margin-top:14px}
@@ -456,30 +433,138 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
 .skel{display:inline-block;width:3ch;height:.9em;border-radius:3px;background:var(--line);vertical-align:-1px}
 @media (prefers-reduced-motion:no-preference){.skel{animation:skel 1.2s ease-in-out infinite alternate}@keyframes skel{to{opacity:.45}}}
 
-@media (max-width:1100px){
-  .docs{grid-template-columns:minmax(0,1fr);gap:0}
-  .toc{display:none}
-  .mtoc{display:flex;gap:4px;position:sticky;top:var(--head);z-index:15;margin:0 calc(-1 * var(--gut));padding:8px var(--gut);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-  .mtoc::-webkit-scrollbar{display:none}
-  .mtoc a{flex:none;display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:15px;font-size:13px;color:var(--ink-2);white-space:nowrap;border:1px solid transparent}
-  .mtoc a[aria-current=true]{background:var(--btn-ink);color:var(--btn-ink-fg)}
-  .dsec{scroll-margin-top:calc(var(--head) + 64px)}
-  html{scroll-padding-top:calc(var(--head) + 64px)}
-}
 @media (max-width:640px){
-  .dsec{padding-top:40px}
-  .dsec>h2{font-size:19.5px}
-  .dsec>h2 .anc{display:none}
   .dt th,.dt td{padding:9px 10px}
-  .steps>li{padding-left:36px}
+  .asteps>li{padding-left:36px}
   .cmd pre{font-size:12.5px;padding:10px 12px}
-  .mtoc a{height:34px}
 }
-@media (pointer:coarse){.mtoc a{height:36px}}
 
 /* ---------- agents page ---------- */
-.ag-head{padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:8px}
-.ag-head .lead{max-width:760px}
+.ag-head{padding-bottom:26px}
+.ag-head .more{margin-top:12px;max-width:100%;white-space:normal}
+.hw a.l{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.hw a.l:hover{color:var(--ink)}
+.hw h2{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.hw .p{margin-top:6px;font-size:15px;color:var(--ink-2);max-width:68ch}
+.hw section{scroll-margin-top:0}
+.hw-sec{margin-top:60px}
+
+/* the three steps */
+.hw3{list-style:none;margin:0;padding:30px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 44px;counter-reset:h}
+.hw3 li{counter-increment:h}
+.hw3 li::before{content:counter(h);display:block;font-size:30px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--accent)}
+.hw3 h3{margin-top:12px;font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.012em}
+.hw3 p{margin-top:5px;font-size:15px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.hw-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:26px;font-size:14.5px;color:var(--ink-2)}
+
+/* where to paste */
+.hw-where{display:grid;grid-template-columns:minmax(0,348px) minmax(0,1fr);gap:28px 56px;align-items:start;margin-top:20px}
+.hw-ai{display:grid;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.hw-ai label{position:relative;display:flex;cursor:pointer;min-width:0}
+.hw-ai input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.hw-ai label>span{flex:1;min-width:0;padding:10px 14px 11px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);transition:border-color .15s ease,background-color .15s ease}
+.hw-ai label:hover>span{border-color:var(--ink-3)}
+.hw-ai b{display:block;font-size:15.5px;font-weight:600;line-height:1.35}
+.hw-ai small{display:block;font-size:13.5px;line-height:1.45;color:var(--ink-3)}
+.hw-ai input:checked+span{border-color:var(--accent);background:var(--sel);box-shadow:inset 0 0 0 1px var(--accent)}
+.hw-ai input:checked+span small{color:var(--ink-2)}
+.hw-ai input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.hw-panel{min-width:0}
+.hw-none{display:grid;align-content:center;min-height:296px;padding:28px;border:1px dashed var(--line-2);border-radius:12px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.hw-none p{max-width:46ch}
+.hw-none p+p{margin-top:8px}
+.hw-paste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 36px;align-items:start}
+.hw-panel .k-paste3{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 36px;margin-top:0;align-items:start}
+.hw-steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:s}
+.hw-steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;font-size:15.5px;line-height:1.55;counter-increment:s}
+.hw-steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--btn-ink);color:var(--btn-ink-fg);font-size:13px;font-weight:600}
+.hw-steps b{font-weight:600}
+.hw-win{margin:0;min-width:0}
+.hw-w{border:1px solid var(--line-2);border-radius:12px;background:var(--surface);overflow:hidden}
+.hw-t{display:flex;align-items:center;gap:6px;height:42px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--bg-sub)}
+.hw-t>i{width:9px;height:9px;border-radius:50%;background:var(--line-2)}
+.hw-t em{display:inline-flex;align-items:center;gap:7px;font-style:normal;font-size:13px;color:var(--ink-3);padding:3px 9px 3px 4px;border-radius:7px;margin-left:8px}
+.hw-m{min-height:186px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.hw-win .hot{background:var(--sel);color:var(--ink);font-weight:600;box-shadow:0 0 0 1.5px var(--accent)}
+.hw-pin{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:var(--btn-ink);color:var(--btn-ink-fg);font-size:11.5px;font-weight:600;line-height:1}
+.hw-f{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 11px 6px 7px;border-radius:8px;font-size:13px}
+.hw-c{display:grid;grid-template-columns:auto minmax(0,1fr) 28px;gap:10px;align-items:end;padding:10px;border-radius:10px;font-size:13px;line-height:1.5}
+.hw-c p{font-weight:400;color:var(--ink-2);align-self:center}
+.hw-c .hw-pin{align-self:start}
+.hw-s{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center}
+[data-theme=dark] .hw-s{color:#0f1012}
+.hw-s .ic{width:14px;height:14px;transform:rotate(-90deg)}
+.hw-win figcaption{margin-top:8px;font-size:13px;color:var(--ink-3)}
+.hw-note{margin-top:18px;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:68ch}
+
+/* what you get, what you need; questions; words */
+.hw-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+.hw-two dl,.hw-w10{margin:14px 0 0}
+.hw-two dl div{padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
+.hw-two dt{font-weight:600}
+.hw-two dd{margin:1px 0 0;color:var(--ink-2)}
+.hw-qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 56px;margin-top:20px}
+.hw-qa>div{scroll-margin-top:0}
+.hw-qa h3{font-size:16.5px;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+.hw-qa p{margin-top:4px;font-size:15px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.hw-qa p a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.hw-say{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 0;padding:0}
+.hw-say li{padding:6px 12px;border-radius:14px 14px 4px 14px;background:var(--bg-hover);font-size:14.5px;line-height:1.45}
+.hw-w10{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.hw-w10 div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
+.hw-w10 dt{font-weight:600}
+.hw-w10 dd{margin:0;color:var(--ink-2)}
+
+/* for advanced users: one row per topic, opened on demand */
+.adv{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px 56px;align-items:start;margin-top:72px;padding-top:36px;border-top:1px solid var(--line)}
+.adv>*{min-width:0}
+.adv-i{position:sticky;top:calc(var(--head) + 28px)}
+.adv-i h2{font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.018em;text-wrap:balance}
+.adv-i p{margin-top:8px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.adv-l{display:grid;gap:8px;margin-top:16px;font-size:13.5px}
+.adv-l a{display:inline-flex;align-items:center;gap:7px;color:var(--ink-2);min-height:24px}
+.adv-l a:hover{color:var(--accent)}
+.adv-l .ic{width:14px;height:14px}
+.ax{border-bottom:1px solid var(--line)}
+.ax:first-child{border-top:1px solid var(--line)}
+.ax summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:2px 16px;align-items:center;padding:15px 0;cursor:pointer;list-style:none}
+.ax summary::-webkit-details-marker{display:none}
+.ax summary h3{display:flex;align-items:center;gap:6px;font-size:17px;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+.ax summary:hover h3>span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ax summary>.ic{grid-column:2;grid-row:1/span 2;color:var(--ink-3);transition:transform .2s var(--ease-out)}
+.ax details[open]>summary>.ic{transform:rotate(180deg)}
+.ax summary .d{grid-column:1;font-size:14px;line-height:1.5;color:var(--ink-3)}
+.ax .anc{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:var(--r-sm);color:var(--ink-3);opacity:0;transition:opacity .15s ease,background-color .15s ease}
+.ax summary:hover .anc,.ax .anc:focus-visible{opacity:1}
+.ax .anc:hover{background:var(--bg-hover);color:var(--ink)}
+.ax .anc .ic{width:15px;height:15px}
+.ax-b{padding:4px 0 32px}
+.ax-b>.sub{color:var(--ink-2);max-width:72ch;font-size:14.5px}
+.ax-b h4.h{font-size:15.5px;font-weight:650;letter-spacing:-.005em;margin:28px 0 10px}
+@media (max-width:1100px){
+  .hw-where{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hw-ai{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .adv{grid-template-columns:minmax(0,1fr)}
+  .adv-i{position:static}
+}
+@media (max-width:900px){.hw-ai{grid-template-columns:1fr 1fr}.hw-w10{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .hw-sec{margin-top:46px}
+  .hw h2{font-size:21px}
+  .hw3{grid-template-columns:minmax(0,1fr);padding-top:22px;gap:22px}
+  .hw3 li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 10px}
+  .hw3 li::before{font-size:26px;grid-row:1/span 2}
+  .hw3 h3{margin-top:1px}
+  .hw3 p{grid-column:2}
+  .hw-go .btn{width:100%;height:48px}
+  .hw-panel .k-paste3,.hw-paste,.hw-two,.hw-qa{grid-template-columns:minmax(0,1fr)}
+  .hw-none{min-height:0;padding:18px 16px}
+  .hw-w10 div{grid-template-columns:minmax(0,1fr);gap:1px}
+  .hw-say li{font-size:15px}
+  .adv{margin-top:52px}
+  .ax .anc{display:none}
+}
+@media (max-width:360px){.hw-ai{grid-template-columns:minmax(0,1fr)}}
 .panel-intro{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;color:var(--ink-2)}
 .panel-intro .badge{height:22px}
 .alt{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line-2)}
@@ -650,16 +735,14 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
   <div class="wrap">
     <a class="brand" href="index.html" data-keep-lang><i aria-hidden="true"></i><b>Motion Cookbook</b></a>
     <nav class="nav" aria-label="Chính" data-i18n-attr="aria-label:nav.label">
-      <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a>
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a>
       <a data-nav="skills" href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a>
-      <a data-nav="collections" href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a>
-      <a data-nav="recipes" href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a>
-      <a data-nav="agents" class="cta" href="agents.html" data-keep-lang data-i18n="nav.agents">Dùng với agent</a>
+      <a data-nav="agents" href="agents.html" data-keep-lang data-i18n="nav.agents">Cách dùng</a>
     </nav>
     <span class="spacer"></span>
     <button class="searchbtn" type="button" data-open-cmdk aria-haspopup="dialog">
       <svg class="ic"><use href="#i-search"/></svg>
-      <span data-i18n="search.btn">Tìm prompt, skill, bộ sưu tập…</span>
+      <span data-i18n="search.btn">Tìm mẫu, thử “bảng giá”, “nút bấm”</span>
       <kbd data-kbd-mod>⌘K</kbd>
     </button>
     <div class="tools">
@@ -681,11 +764,10 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
     <div class="grab"></div>
     <div class="sheet-h"><h2 id="menu-h">Motion Cookbook</h2><button class="iconbtn" type="button" data-close aria-label="Đóng" data-i18n-attr="aria-label:close"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <nav aria-label="Chính" data-i18n-attr="aria-label:nav.label">
-      <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Prompt</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Mẫu</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Bộ sưu tập</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="recipes" href="recipes.html" data-keep-lang><span data-i18n="nav.recipes">Công thức</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Dùng với agent</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
     </nav>
     <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px">
@@ -698,46 +780,79 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
 <main id="main">
   <div class="wrap">
     <header class="pagehead ag-head">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-keep-lang data-i18n="crumb.home">Trang chủ</a><span class="sep">/</span><span data-i18n="nav.agents">Dùng với agent</span></nav>
-      <h1 data-i18n="ag.h1">Dùng Motion Cookbook trong agent</h1>
-      <p class="lead" data-i18n="ag.lead">Cho agent tự tìm prompt, skill và công thức motion, rồi cài công thức vào dự án của bạn. Miễn phí, không cần khoá API, và mọi lệnh trên trang này được chép nguyên văn từ repo.</p>
-      <div class="facts" id="facts"></div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-keep-lang data-i18n="crumb.home">Trang chủ</a><span class="sep">/</span><span data-i18n="nav.agents">Cách dùng</span></nav>
+      <h1 data-i18n="ag.h1">Cách dùng</h1>
+      <p class="lead" data-i18n="ag.lead"></p>
+      <a class="more" href="#advanced"><span data-i18n="ag.toAdv"></span><svg class="ic"><use href="#i-down"/></svg></a>
     </header>
-    <nav class="mtoc" id="mtoc" aria-label="Trên trang này" data-i18n-attr="aria-label:toc.h"></nav>
-    <div class="docs">
-      <div class="doc">
+    <div class="hw">
+      <section id="begin" aria-labelledby="h-begin">
+        <h2 class="sr" id="h-begin" data-i18n="hw.h"></h2>
+        <ol class="hw3">
+          <li><h3 data-i18n="hw.1h"></h3><p data-i18n="hw.1"></p></li>
+          <li><h3 data-i18n="hw.2h"></h3><p data-i18n="hw.2"></p></li>
+          <li><h3 data-i18n="hw.3h"></h3><p data-i18n="hw.3"></p></li>
+        </ol>
+        <div class="hw-go"><a class="btn primary lg" href="prompt-library.html" data-keep-lang data-i18n="hw.go"></a><p><span data-i18n="hw.try"></span> <a class="l" href="recipe.html?id=price-card" data-keep-lang data-i18n="hw.try1"></a> <span data-i18n="hw.try1k"></span> <a class="l" href="prompt.html?id=lux-006-ink-ripple-subscribe-button" data-keep-lang data-i18n="hw.try2"></a> <span data-i18n="hw.try2k"></span></p></div>
+      </section>
+      <section class="hw-sec" id="paste" aria-labelledby="h-paste">
+        <h2 id="h-paste" data-i18n="hw.wh"></h2>
+        <p class="p" data-i18n="hw.wp"></p>
+        <div class="hw-where">
+          <fieldset class="hw-ai" id="hw-ai"></fieldset>
+          <div class="hw-panel" id="hw-panel"></div>
+        </div>
+      </section>
+      <section class="hw-sec hw-two" id="get" aria-labelledby="h-get h-need">
+        <div><h2 id="h-get" data-i18n="hw.get"></h2><dl><div><dt data-i18n="hw.g1h"></dt><dd data-i18n="hw.g1"></dd></div><div><dt data-i18n="hw.g2h"></dt><dd data-i18n="hw.g2"></dd></div><div><dt data-i18n="hw.g3h"></dt><dd data-i18n="hw.g3"></dd></div></dl></div>
+        <div id="need"><h2 id="h-need" data-i18n="hw.need"></h2><dl><div><dt data-i18n="hw.n1h"></dt><dd data-i18n="hw.n1"></dd></div><div><dt data-i18n="hw.n2h"></dt><dd data-i18n="hw.n2"></dd></div><div><dt data-i18n="hw.n3h"></dt><dd data-i18n="hw.n3"></dd></div></dl></div>
+      </section>
+      <section class="hw-sec" id="questions" aria-labelledby="h-qa">
+        <h2 id="h-qa" data-i18n="hw.qa"></h2>
+        <div class="hw-qa">
+          <div id="no-app"><h3 data-i18n="q.no-app.h"></h3><p class="inl" data-h="q.no-app"></p></div>
+          <div id="permission"><h3 data-i18n="q.permission.h"></h3><p class="inl" data-h="q.permission"></p></div>
+          <div id="change"><h3 data-i18n="q.change.h"></h3><p class="inl" data-h="q.change"></p><ul class="hw-say"><li data-i18n="say.1"></li><li data-i18n="say.2"></li><li data-i18n="say.3"></li><li data-i18n="say.4"></li></ul></div>
+          <div id="capcut"><h3 data-i18n="q.capcut.h"></h3><p class="inl" data-h="q.capcut"></p></div>
+          <div id="accents"><h3 data-i18n="q.accents.h"></h3><p class="inl" data-h="q.accents"></p></div>
+          <div id="phone"><h3 data-i18n="q.phone.h"></h3><p class="inl" data-h="q.phone"></p></div>
+          <div id="message"><h3 data-i18n="q.message.h"></h3><p class="inl" data-h="q.message"></p></div>
+          <div id="file"><h3 data-i18n="q.file.h"></h3><p class="inl" data-h="q.file"></p></div>
+        </div>
+      </section>
+      <section class="hw-sec" id="words" aria-labelledby="h-words">
+        <h2 id="h-words" data-i18n="hw.words"></h2>
+        <dl class="hw-w10" id="wordlist"></dl>
+      </section>
+    </div>
 
-        <section class="dsec" id="begin" aria-labelledby="h-begin">
-          <h2 id="h-begin" data-i18n="ag.b.h">Lần đầu dùng? Không cần biết code</h2>
-          <p class="sub" data-i18n="ag.b.p"></p>
-          <div id="begin-steps"></div>
-        </section>
-
-        <section class="dsec" id="start" aria-labelledby="h-start">
-          <h2 id="h-start"><span data-i18n="ag.s.start">Bắt đầu nhanh</span></h2>
-          <p class="sub" data-i18n="ag.s.startP">Chọn agent bạn dùng. Claude Code có plugin cài một lệnh; các agent khác dùng skill, tự chạy MCP server, hoặc đọc llms.txt.</p>
-          <div class="tabs" role="tablist" id="agtabs" aria-label="Agent" style="margin-top:18px"></div>
-          <div id="agpanels"></div>
-        </section>
-
-        <section class="dsec" id="support" aria-labelledby="h-support">
-          <h2 id="h-support"><span data-i18n="ag.s.support">Agent nào dùng cách nào</span></h2>
-          <p class="sub" data-i18n="ag.s.supportP">Chỉ ghi những đường đã có trong repo. Ô “tự cấu hình” nghĩa là chạy được, nhưng Motion Cookbook chưa có hướng dẫn riêng cho agent đó.</p>
-          <div class="dtw scroll" style="margin-top:16px"><table class="dt mx" id="matrix"></table></div>
-        </section>
-
-        <section class="dsec" id="mcp" aria-labelledby="h-mcp">
-          <h2 id="h-mcp"><span data-i18n="ag.s.mcp">Công cụ MCP</span></h2>
-          <p class="sub" id="mcp-sub"></p>
-          <div class="tools-l" id="tools"></div>
-          <h3 data-i18n="ag.cfgH">Thông số của server</h3>
-          <div class="prose"><p class="inl" data-h="ag.cfgP"></p></div>
-          <div class="mcpcfg" id="mcpcfg"></div>
-        </section>
-
-        <section class="dsec" id="try" aria-labelledby="h-try">
-          <h2 id="h-try"><span data-i18n="ag.s.try">Thử công cụ ngay trên trang</span></h2>
-          <p class="sub" data-i18n="ag.s.tryP">Trang chạy đúng logic tìm kiếm của server.mjs trên JSON công khai, nên kết quả giống hệt khi agent gọi công cụ. Không có gì được ghi hay gửi đi.</p>
+    <div class="adv" id="advanced">
+      <div class="adv-i">
+        <h2 data-i18n="ag.adv"></h2>
+        <p data-i18n="ag.advP"></p>
+        <p id="facts"></p>
+        <div class="adv-l">
+          <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>gmttuts/motion-cookbook</a>
+          <a href="https://github.com/gmttuts/motion-cookbook/tree/main/plugins/motion-cookbook" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg><span data-i18n="ag.tocSrc">Mã nguồn plugin</span></a>
+          <a href="about.html" data-keep-lang><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="foot.method">Giới thiệu và phương pháp</span></a>
+        </div>
+      </div>
+      <div class="adv-s">
+          <section class="ax" id="start" aria-labelledby="h-start"><details open>
+            <summary><h3 id="h-start"><span data-i18n="ag.s.start"></span></h3><span class="d" data-i18n="ag.s.startP"></span><svg class="ic"><use href="#i-chev"/></svg></summary>
+            <div class="ax-b"><div class="tabs" role="tablist" id="agtabs" aria-label="Agent"></div><div id="agpanels"></div></div>
+          </details></section>
+          <section class="ax" id="support" aria-labelledby="h-support"><details>
+            <summary><h3 id="h-support"><span data-i18n="ag.s.support"></span></h3><span class="d" data-i18n="ag.d.support"></span><svg class="ic"><use href="#i-chev"/></svg></summary>
+            <div class="ax-b"><p class="sub" data-i18n="ag.s.supportP"></p><div class="dtw scroll" style="margin-top:14px"><table class="dt mx" id="matrix"></table></div></div>
+          </details></section>
+          <section class="ax" id="mcp" aria-labelledby="h-mcp"><details>
+            <summary><h3 id="h-mcp"><span data-i18n="ag.s.mcp"></span></h3><span class="d" data-i18n="ag.d.mcp"></span><svg class="ic"><use href="#i-chev"/></svg></summary>
+            <div class="ax-b"><p class="sub" id="mcp-sub"></p><div class="tools-l" id="tools"></div><h4 class="h" data-i18n="ag.cfgH"></h4><div class="prose"><p class="inl" data-h="ag.cfgP"></p></div><div class="mcpcfg" id="mcpcfg"></div></div>
+          </details></section>
+          <section class="ax" id="try" aria-labelledby="h-try"><details>
+            <summary><h3 id="h-try"><span data-i18n="ag.s.try"></span></h3><span class="d" data-i18n="ag.d.try"></span><svg class="ic"><use href="#i-chev"/></svg></summary>
+            <div class="ax-b"><p class="sub" data-i18n="ag.s.tryP"></p>
           <div class="pg" id="pg">
             <div class="pg-bar">
               <div class="seg" role="group" aria-label="Công cụ" data-i18n-attr="aria-label:ag.pg.tool" id="pg-tools"></div>
@@ -751,41 +866,25 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
             </div>
             <p class="pg-note" data-i18n="ag.pg.note">URL trong kết quả được đổi sang địa chỉ công khai, như server trả về khi chạy với gmtcity.com.</p>
           </div>
-        </section>
-
-        <section class="dsec" id="prompts" aria-labelledby="h-prompts">
-          <h2 id="h-prompts"><span data-i18n="ag.s.prompts">Câu lệnh mẫu để thử</span></h2>
-          <p class="sub" data-i18n="ag.s.promptsP">Sau khi cài, dán một câu vào agent. Dưới mỗi câu là các công cụ agent sẽ gọi; bấm “Xem kết quả” để chạy thử ngay trên trang.</p>
-          <div class="ex" id="examples"></div>
-        </section>
-
-        <section class="dsec" id="recipe" aria-labelledby="h-recipe">
-          <h2 id="h-recipe"><span data-i18n="ag.s.recipe">Cài một công thức vào dự án</span></h2>
-          <p class="sub" data-i18n="ag.s.recipeP">Agent làm việc này cho bạn qua get_entry. Muốn tự làm thì chọn một công thức: lệnh dưới đây lấy thẳng từ trường install trong JSON của công thức đó.</p>
-          <div class="ri" id="ri"></div>
-        </section>
-
-        <section class="dsec" id="endpoints" aria-labelledby="h-endpoints">
-          <h2 id="h-endpoints"><span data-i18n="ag.s.ep">llms.txt và JSON API</span></h2>
-          <p class="sub" id="ep-sub"></p>
-          <div class="dtw" style="margin-top:16px"><table class="dt ep" id="eptable"></table></div>
-        </section>
-
-        <section class="dsec" id="notes" aria-labelledby="h-notes">
-          <h2 id="h-notes"><span data-i18n="ag.s.notes">Lưu ý</span></h2>
-          <div id="notes-body"></div>
-        </section>
-
+</div>
+          </details></section>
+          <section class="ax" id="prompts" aria-labelledby="h-prompts"><details>
+            <summary><h3 id="h-prompts"><span data-i18n="ag.s.prompts"></span></h3><span class="d" data-i18n="ag.d.prompts"></span><svg class="ic"><use href="#i-chev"/></svg></summary>
+            <div class="ax-b"><p class="sub" data-i18n="ag.s.promptsP"></p><div class="ex" id="examples"></div></div>
+          </details></section>
+          <section class="ax" id="recipe" aria-labelledby="h-recipe"><details>
+            <summary><h3 id="h-recipe"><span data-i18n="ag.s.recipe"></span></h3><span class="d" data-i18n="ag.d.recipe"></span><svg class="ic"><use href="#i-chev"/></svg></summary>
+            <div class="ax-b"><p class="sub" data-i18n="ag.s.recipeP"></p><div class="ri" id="ri"></div></div>
+          </details></section>
+          <section class="ax" id="endpoints" aria-labelledby="h-endpoints"><details>
+            <summary><h3 id="h-endpoints"><span data-i18n="ag.s.ep"></span></h3><span class="d" data-i18n="ag.d.ep"></span><svg class="ic"><use href="#i-chev"/></svg></summary>
+            <div class="ax-b"><p class="sub" id="ep-sub"></p><div class="dtw" style="margin-top:14px"><table class="dt ep" id="eptable"></table></div></div>
+          </details></section>
+          <section class="ax" id="notes" aria-labelledby="h-notes"><details>
+            <summary><h3 id="h-notes"><span data-i18n="ag.s.notes"></span></h3><span class="d" data-i18n="ag.d.notes"></span><svg class="ic"><use href="#i-chev"/></svg></summary>
+            <div class="ax-b"><div id="notes-body"></div></div>
+          </details></section>
       </div>
-      <aside class="toc" aria-labelledby="toc-h">
-        <h2 id="toc-h" data-i18n="toc.h">Trên trang này</h2>
-        <ol id="toc"></ol>
-        <div class="toc-foot">
-          <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>gmttuts/motion-cookbook</a>
-          <a href="https://github.com/gmttuts/motion-cookbook/tree/main/plugins/motion-cookbook" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg><span data-i18n="ag.tocSrc">Mã nguồn plugin</span></a>
-          <a href="about.html" data-keep-lang><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="foot.method">Giới thiệu và phương pháp</span></a>
-        </div>
-      </aside>
     </div>
   </div>
 </main>
@@ -798,16 +897,16 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
     <div>
       <h4 data-i18n="foot.browse">Duyệt</h4>
       <ul>
-        <li><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a></li>
+        <li><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a></li>
         <li><a href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a></li>
-        <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a></li>
-        <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a></li>
+        <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Nơi tìm thêm</a></li>
+        <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức video</a></li>
       </ul>
     </div>
     <div>
       <h4 data-i18n="foot.agents">Cho agent</h4>
       <ul>
-        <li><a href="agents.html" data-keep-lang data-i18n="foot.plugin">Plugin và MCP</a></li>
+        <li><a href="agents.html#start" data-keep-lang data-i18n="foot.plugin">Plugin và MCP</a></li>
         <li><a class="mono" href="../site/llms.txt">llms.txt</a></li>
         <li><a class="mono" href="../site/llms-full.txt">llms-full.txt</a></li>
         <li><a class="mono" href="../site/api/catalog.json">/api/*.json</a></li>
@@ -872,8 +971,8 @@ const params = () => new URLSearchParams(location.search);
 /* ---------- strings ---------- */
 const S = {
   vi: {
-    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Prompt", "nav.skills": "Skill", "nav.collections": "Bộ sưu tập", "nav.recipes": "Công thức", "nav.agents": "Dùng với agent",
-    "search.btn": "Tìm prompt, skill, bộ sưu tập…", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
+    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.agents": "Cách dùng",
+    "search.btn": "Tìm mẫu, thử “bảng giá”, “nút bấm”", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
     "lang.label": "Ngôn ngữ", "theme.toggle": "Đổi giao diện sáng/tối", "theme.label": "Giao diện", "theme.light": "Sáng", "theme.dark": "Tối", "menu.open": "Mở menu", close: "Đóng",
     "k.move": "chọn", "k.open": "mở", "k.copy": "chép prompt / lệnh cài", "k.scope": "đổi phạm vi", "k.btns": "tới các nút",
     "foot.about": "Thư mục skill, bộ sưu tập và thư viện prompt motion, cùng các công thức video có demo tiếng Việt và tiếng Anh. Mỗi mục ghi rõ nguồn và giấy phép.",
@@ -895,8 +994,8 @@ const S = {
     noInstall: "Không có lệnh cài một dòng",
   },
   en: {
-    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Prompts", "nav.skills": "Skills", "nav.collections": "Collections", "nav.recipes": "Recipes", "nav.agents": "Use with agents",
-    "search.btn": "Search prompts, skills, collections…", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
+    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.agents": "How to use",
+    "search.btn": "Search, try “pricing”, “button”", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
     "lang.label": "Language", "theme.toggle": "Toggle light/dark theme", "theme.label": "Theme", "theme.light": "Light", "theme.dark": "Dark", "menu.open": "Open menu", close: "Close",
     "k.move": "select", "k.open": "open", "k.copy": "copy prompt / install", "k.scope": "change scope", "k.btns": "to the buttons",
     "foot.about": "A directory of motion skills, collections and a prompt library, plus video recipes with Vietnamese and English demos. Every item names its source and licence.",
@@ -924,7 +1023,7 @@ const L = {
     en: { "ui-animation": "UI animation", "kinetic-type": "Kinetic type", general: "General", explainer: "Explainer", "3d": "3D", "ui-demo": "UI demo", charts: "Charts", "launch-video": "Launch video", transition: "Transition", logo: "Logo", background: "Background", captions: "Captions", showreel: "Showreel", "social-vertical": "Vertical social", editing: "Editing", principles: "Motion principles" },
   },
   engine: { canvas: "Canvas 2D", "html-css": "HTML/CSS", three: "Three.js", svg: "SVG", gsap: "GSAP", other: { vi: "Khác", en: "Other" }, remotion: "Remotion", manim: "Manim", hyperframes: "HyperFrames", ffmpeg: "FFmpeg", "motion-dev": "Motion", blender: "Blender", lottie: "Lottie", rive: "Rive", "after-effects": "After Effects", davinci: "DaVinci Resolve", capcut: "CapCut", premiere: "Premiere Pro", openmotion: "OpenMotion", "motion-canvas": "Motion Canvas", mixed: { vi: "Nhiều engine", en: "Mixed" }, fframes: "fframes" },
-  agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Cursor", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
+  agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Grok Build (Cursor)", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
   kind: {
     vi: { skill: "skill", "skill-pack": "bộ skill", plugin: "plugin", toolkit: "bộ công cụ", mcp: "MCP", gallery: "thư viện video", "prompt-repo": "kho GitHub", "awesome-list": "danh sách awesome", "template-pack": "bộ template", marketplace: "chợ prompt", newsletter: "bản tin", showcase: "trưng bày" },
     en: { skill: "skill", "skill-pack": "skill pack", plugin: "plugin", toolkit: "toolkit", mcp: "MCP", gallery: "video gallery", "prompt-repo": "GitHub repo", "awesome-list": "awesome list", "template-pack": "template pack", marketplace: "marketplace", newsletter: "newsletter", showcase: "showcase" },
@@ -1348,7 +1447,7 @@ document.addEventListener("keydown", (e) => {
 /* ---------- boot ---------- */
 function boot(page) {
   document.body.dataset.page = page;
-  $$(`[data-nav="${page}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
+  $$(`[data-nav="${{ recipes: "prompts", compare: "agents" }[page] || page}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
   applyI18n(); bindPalette();
   window.addEventListener("popstate", () => { const l = params().get("lang") === "en" ? "en" : "vi"; if (l !== lang) { lang = l; applyI18n(); listeners.forEach((f) => f(lang)); } });
   // No idle warm-up: the ~1.2 MB prompt index loads on first palette open (or on hover/focus of the search button).
@@ -1413,24 +1512,36 @@ const MCP_JSON_CLONE = `{
 /* ---------- strings ---------- */
 Object.assign(MC.S.vi, {
   "crumb.home": "Trang chủ", "toc.h": "Trên trang này", "ag.tocSrc": "Mã nguồn plugin",
-  "ag.h1": "Dùng Motion Cookbook trong agent",
-  "ag.lead": "Cho agent tự tìm prompt, skill và công thức motion, rồi cài công thức vào dự án của bạn. Miễn phí, không cần khoá API, và mọi lệnh trên trang này được chép nguyên văn từ repo.",
-  "ag.s.start": "Bắt đầu nhanh", "ag.s.startP": "Chọn agent bạn dùng. Claude Code có plugin cài một lệnh; các agent khác dùng skill, tự chạy MCP server, hoặc đọc llms.txt.",
+  "ag.h1": "Cách dùng", "ag.toAdv": "Đã dùng thạo? Tới phần plugin, MCP và API",
+  "ag.lead": "Motion Cookbook không tự làm ra video. Bạn chọn mẫu, trang này soạn sẵn lời nhắn, còn trợ lý AI trên máy tính của bạn làm phần việc còn lại.",
+  "hw.h": "Ba bước", "hw.1h": "Chọn mẫu", "hw.1": "Xem video, thích mẫu nào thì mở ra. Dưới mỗi mẫu có ghi bạn sẽ nhận được file video hay hiệu ứng web.",
+  "hw.2h": "Điền nội dung rồi chép", "hw.2": "Điền tên, giá, màu của bạn vào vài ô. Trang ghép thành một lời nhắn, bạn chép một lần. Ô nào để trống, trợ lý sẽ hỏi bạn.",
+  "hw.3h": "Dán vào trợ lý AI", "hw.3": "Trợ lý AI trên máy tính làm ra file. Bạn xem thử, nói chỗ cần sửa, rồi lấy file. Bạn không phải tự viết code.",
+  "hw.go": "Chọn một mẫu", "hw.try": "Lần đầu nên thử", "hw.try1": "Thẻ bảng giá", "hw.try1k": "(video) hoặc", "hw.try2": "Nút đăng ký gợn mực", "hw.try2k": "(hiệu ứng web).",
+  "hw.wh": "Dán vào đâu?", "hw.wp": "Chọn trợ lý AI bạn đang có. Trang sẽ nhớ lựa chọn này trên máy của bạn.", "hw.q": "Bạn dùng trợ lý AI nào?",
+  "hw.none": "Chọn một trợ lý để xem hình chỉ chỗ dán.", "hw.none2": `Chưa có app nào? Bắt đầu với ChatGPT trên máy tính: gói miễn phí dùng được, có giới hạn. <a class="l" href="https://learn.chatgpt.com/docs/quickstart" rel="noopener">Cách cài (tiếng Anh)</a>`, "hw.doc": "Cách cài app (tiếng Anh)",
+  "hw.get": "Bạn nhận được gì", "hw.g1h": "Video MP4", "hw.g1": "File video thông thường, để đăng mạng xã hội hoặc đưa vào phần mềm dựng phim.", "hw.g2h": "Hiệu ứng web", "hw.g2": "File HTML mở bằng trình duyệt như Chrome, hoặc một phần của trang web bạn có. Không phải video.", "hw.g3h": "Chuyển động để ghép", "hw.g3": "Một chuyển động nhỏ để thêm vào video hoặc trang web của bạn.",
+  "hw.need": "Bạn cần có gì", "hw.n1h": "Máy tính và một trợ lý AI", "hw.n1": "Motion Cookbook miễn phí, không cần tài khoản. Trợ lý AI có thể tính phí.", "hw.n2h": "Công cụ dựng video, nếu làm video", "hw.n2": "Lần đầu có thể phải cài thêm Node.js và FFmpeg. Trợ lý kiểm tra máy và hỏi bạn trước.", "hw.n3h": "Vài phút xem lại", "hw.n3": "Trợ lý AI làm mỗi lần một khác, nên kết quả có thể không giống hệt video mẫu.",
+  "hw.qa": "Người mới hay hỏi",
+  "q.no-app.h": "Chưa có app nào?", "q.no-app": `Cài app ChatGPT trên máy tính rồi chọn Codex: mọi gói đều dùng được, gói miễn phí có giới hạn. <a href="https://learn.chatgpt.com/docs/quickstart" rel="noopener">Cách cài (tiếng Anh)</a>. Chưa muốn cài gì thì chọn một mẫu hiệu ứng web và dán vào khung chat trên web.`,
+  "q.permission.h": "Trợ lý xin phép?", "q.permission": "Trợ lý có thể hỏi trước khi tạo file, chạy lệnh hoặc cài công cụ. Đọc rồi bấm đồng ý nếu bạn thấy ổn. Chưa hiểu thì hỏi lại: “Cái này để làm gì, có gỡ ra được không?”",
+  "q.change.h": "Chưa ưng kết quả?", "q.change": "Cứ nhắn tiếp như đang nói chuyện, mỗi lần một hai ý:", "say.1": "chữ to hơn", "say.2": "chậm lại một chút", "say.3": "đổi màu cam sang xanh lá", "say.4": "bỏ dòng chữ cuối",
+  "q.capcut.h": "Đưa vào CapCut hoặc PowerPoint?", "q.capcut": "Dùng file MP4. Trong CapCut, thêm file vào dự án như mọi video khác. Trong PowerPoint, chọn Chèn, Video rồi chọn file trên máy. Hiệu ứng web là file HTML nên không chèn được: cần video thì chọn mẫu ghi “Video MP4”.",
+  "q.accents.h": "Muốn chữ tiếng Việt đủ dấu?", "q.accents": `Chọn chữ tiếng Việt khi điền mẫu. Lúc xem thử, nhìn kỹ các chữ như “ễ”, “ộ”, “ữ” và ký hiệu ₫. Chữ nào khác nét hoặc mất dấu, nhắn: “Dùng font Be Vietnam Pro và kiểm tra lại dấu”. Font này miễn phí trên <a href="https://fonts.google.com/specimen/Be+Vietnam+Pro" rel="noopener">Google Fonts</a>.`,
+  "q.phone.h": "Đang dùng điện thoại?", "q.phone": "Bạn vẫn xem và điền được ở đây. Chép xong, gửi lời nhắn sang máy tính rồi dán ở đó. Nếu chỉ gửi link, nội dung bạn đã điền không đi theo.",
+  "q.message.h": "Trong lời nhắn có gì?", "q.message": "Nội dung bạn điền, những điều dặn trợ lý (như hỏi bạn trước khi cài) và nguyên văn prompt của mẫu. Không cần ghép hay viết thêm gì. Muốn lấy riêng prompt gốc thì mỗi mẫu đều có nút chép.",
+  "q.file.h": "File nằm ở đâu?", "q.file": "Trong thư mục bạn chọn khi mở trợ lý. Không thấy thì hỏi: “File nằm ở thư mục nào?” Dùng chat trên web thì tải file về từ khung chat.",
+  "hw.words": "Vài từ sẽ gặp",
+  "ag.adv": "Dành cho người dùng thành thạo", "ag.advP": "Để agent tự tìm prompt, skill và công thức, rồi cài vào dự án của bạn. Lệnh trên trang này lấy từ repo.",
+  "ag.d.support": "Bảng tra: plugin, skill, MCP hay llms.txt", "ag.d.mcp": "5 công cụ chỉ đọc, tham số và cấu hình server", "ag.d.try": "Gọi search_entries, search_prompts, search_directory và xem JSON", "ag.d.prompts": "Bốn câu dán được ngay sau khi cài", "ag.d.recipe": "Lệnh cho HyperFrames, Remotion và fframes", "ag.d.ep": "Địa chỉ để agent hoặc script đọc trực tiếp", "ag.d.notes": "Quyền, ghi công, giấy phép Remotion, báo lỗi",
+  "ag.s.start": "Cài plugin hoặc skill", "ag.s.startP": "Claude Code có plugin cài một lệnh. Agent khác dùng skill, tự chạy MCP server, hoặc đọc llms.txt.",
   "ag.s.support": "Agent nào dùng cách nào", "ag.s.supportP": "Chỉ ghi những đường đã có trong repo. Ô “tự cấu hình” nghĩa là chạy được, nhưng Motion Cookbook chưa có hướng dẫn riêng cho agent đó.",
   "ag.s.mcp": "Công cụ MCP", "ag.s.try": "Thử công cụ ngay trên trang",
   "ag.s.tryP": "Trang chạy đúng logic tìm kiếm của server.mjs trên JSON công khai, nên kết quả giống hệt khi agent gọi công cụ. Không có gì được ghi hay gửi đi.",
   "ag.s.prompts": "Câu lệnh mẫu để thử", "ag.s.promptsP": "Sau khi cài, dán một câu vào agent. Dưới mỗi câu là các công cụ agent sẽ gọi; bấm “Xem kết quả” để chạy thử ngay trên trang.",
   "ag.s.recipe": "Cài một công thức vào dự án", "ag.s.recipeP": "Agent làm việc này cho bạn qua get_entry. Muốn tự làm thì chọn một công thức: lệnh dưới đây lấy thẳng từ trường install trong JSON của công thức đó.",
   "ag.s.ep": "llms.txt và JSON API", "ag.s.notes": "Lưu ý",
-  "ag.b.h": "Lần đầu dùng? Không cần biết code", "ag.toc.begin": "Lần đầu dùng",
-  "ag.b.p": "Motion Cookbook không tự làm ra video. Bạn chọn mẫu ở đây, còn một trợ lý AI trên máy tính của bạn làm ra nó. Motion Cookbook miễn phí; trợ lý AI có thể tính phí riêng.",
-  "ag.b.s1": "Chọn một mẫu", "ag.b.s1p": (a, b) => `Xem video ở ${a} hoặc ${b}, thích mẫu nào thì mở ra và bấm Chép prompt. Ở công thức, dùng tab Prompt remix.`, "ag.b.lib": "thư viện prompt", "ag.b.rec": "trang công thức",
-  "ag.b.s2": "Mở trợ lý AI trên máy tính", "ag.b.s2p": "Cần loại làm việc được với file trên máy, như Claude Code, Codex hoặc Cursor. Trên điện thoại bạn chỉ xem và chép được prompt, chưa làm ra video.",
-  "ag.b.s3": "Dán prompt và nói rõ bạn muốn gì", "ag.b.s3p": "Chép lời nhắn dưới đây, điền nội dung của bạn, rồi dán prompt vào cuối. Trợ lý sẽ hỏi lại khi cần.", "ag.b.msgL": "Lời nhắn mẫu",
-  "ag.b.msg": "Làm giúp tôi video theo prompt ở cuối tin nhắn này.\nTôi không biết code: hãy tự lo phần kỹ thuật và hỏi tôi trước khi cài bất cứ thứ gì lên máy.\nNội dung của tôi: [tên sản phẩm, giá, điểm nổi bật, màu]\nKhung hình: [dọc 9:16 hoặc ngang 16:9]\nLàm xong, cho tôi xem thử trước, rồi xuất file MP4.\n\nPrompt:\n[dán prompt vào đây]",
-  "ag.b.q1": "Chỉ có ChatGPT hoặc Claude trên web?", "ag.b.a1": "Vẫn thử được với prompt tạo hoạt ảnh trong trình duyệt: nhờ trợ lý viết thành một file HTML, lưu lại rồi mở bằng trình duyệt. Cách này thường không cho ra file MP4.",
-  "ag.b.q2": "Dùng CapCut?", "ag.b.a2": "CapCut không đọc được các prompt này. Bạn làm ra file MP4 theo 3 bước trên, rồi đưa file đó vào CapCut để ghép và thêm nhạc.",
-  "ag.toc.start": "Bắt đầu nhanh", "ag.toc.support": "Agent nào dùng cách nào", "ag.toc.mcp": "Công cụ MCP", "ag.toc.try": "Thử ngay", "ag.toc.prompts": "Câu lệnh mẫu", "ag.toc.recipe": "Cài một công thức", "ag.toc.ep": "llms.txt và API", "ag.toc.notes": "Lưu ý",
+  "ag.toc.ep": "llms.txt và API",
   "ag.f.plugin": "Plugin", "ag.f.ro": "MCP chỉ đọc", "ag.f.tools": (n) => `${n} công cụ`, "ag.f.nokey": "Không cần khoá API", "ag.f.free": "Miễn phí",
   "ag.other": "Agent khác",
   "ag.cc.badge": "Plugin chính thức", "ag.cc.intro": "Một lệnh cài cả skill motion-cookbook lẫn MCP server chỉ đọc.",
@@ -1451,7 +1562,7 @@ Object.assign(MC.S.vi, {
   "ag.o.intro": "ChatGPT, Claude.ai hay bất kỳ agent nào đọc được web: không cần cài gì, chỉ cần một địa chỉ.",
   "ag.o.s1": "Đưa agent địa chỉ llms.txt", "ag.o.s1p": "Một file liệt kê cách dùng, mọi công thức, nguồn prompt và thư mục skill, mỗi mục một dòng.",
   "ag.o.s2": "Cần đầy đủ chi tiết", "ag.o.s2p": "llms-full.txt gộp toàn văn mọi công thức; JSON API cho agent cần dữ liệu có cấu trúc.",
-  "ag.o.s3": "Câu mẫu", "ag.o.ask": `Đọc ${PUB}/llms.txt rồi gợi ý một cảnh mở đầu cho video ra mắt ứng dụng của tôi, kèm lệnh cài và giấy phép.`,
+  "ag.o.s3": "Câu mẫu", "ag.o.ask": () => `Đọc ${PUB}/llms.txt rồi gợi ý một cảnh mở đầu cho video ra mắt ứng dụng của tôi, kèm lệnh cài và giấy phép.`,
   "ag.url": "Địa chỉ", "ag.prompt": "Câu lệnh",
   "ag.mx.agent": "Agent", "ag.mx.plugin": "Plugin một lệnh", "ag.mx.skill": "Skill", "ag.mx.mcp": "MCP server", "ag.mx.llms": "llms.txt và API",
   "ag.mx.withPlugin": "kèm plugin", "ag.mx.self": "tự cấu hình", "ag.mx.web": "khi đọc được web", "ag.mx.chat": "ChatGPT, Claude.ai…",
@@ -1495,24 +1606,36 @@ Object.assign(MC.S.vi, {
 });
 Object.assign(MC.S.en, {
   "crumb.home": "Home", "toc.h": "On this page", "ag.tocSrc": "Plugin source",
-  "ag.h1": "Use Motion Cookbook from your agent",
-  "ag.lead": "Let your agent find motion prompts, skills and recipes, then install a recipe into your project. Free, no API key, and every command on this page is copied verbatim from the repo.",
-  "ag.s.start": "Quick start", "ag.s.startP": "Pick your agent. Claude Code has a one-command plugin; other agents use the skill, run the MCP server themselves, or read llms.txt.",
+  "ag.h1": "How to use", "ag.toAdv": "Already an expert? Go to the plugin, MCP and API",
+  "ag.lead": "Motion Cookbook does not make videos itself. You pick a template, this site writes the message, and an AI assistant on your computer does the rest.",
+  "hw.h": "Three steps", "hw.1h": "Pick a template", "hw.1": "Watch the videos and open one you like. Under each template you can see whether you get a video file or a web effect.",
+  "hw.2h": "Fill in your content and copy", "hw.2": "Put your name, price and colour in a few boxes. The site turns them into one message, and you copy it once. Leave a box empty and the assistant asks you about it.",
+  "hw.3h": "Paste into your AI assistant", "hw.3": "The assistant on your computer makes the file. You look at a preview, say what to change and take the file. You don't have to write code yourself.",
+  "hw.go": "Pick a template", "hw.try": "First time? Try the", "hw.try1": "pricing card", "hw.try1k": "(video) or the", "hw.try2": "ink-ripple subscribe button", "hw.try2k": "(web effect).",
+  "hw.wh": "Where do I paste it?", "hw.wp": "Choose the AI assistant you have. The site remembers your choice on this device.", "hw.q": "Which AI assistant do you use?",
+  "hw.none": "Choose an assistant to see where to paste.", "hw.none2": `No app yet? Start with ChatGPT on your computer: the free plan works, with limits. <a class="l" href="https://learn.chatgpt.com/docs/quickstart" rel="noopener">How to install it</a>`, "hw.doc": "How to install the app",
+  "hw.get": "What you get", "hw.g1h": "MP4 video", "hw.g1": "An ordinary video file you can post or bring into a video editor.", "hw.g2h": "Web effect", "hw.g2": "An HTML file you open in a browser such as Chrome, or a part of a website you already have. It is not a video.", "hw.g3h": "Movement to add", "hw.g3": "One small movement to add to your own video or web page.",
+  "hw.need": "What you need", "hw.n1h": "A computer and an AI assistant", "hw.n1": "Motion Cookbook is free, with no account. The assistant may charge.", "hw.n2h": "Video tools, if you make a video", "hw.n2": "The first time, you may need Node.js and FFmpeg. The assistant checks your computer and asks before it installs anything.", "hw.n3h": "A few minutes to review", "hw.n3": "An AI assistant works a little differently each time, so your result may not match the example exactly.",
+  "hw.qa": "Questions newcomers ask",
+  "q.no-app.h": "No app yet?", "q.no-app": `Install the ChatGPT app on your computer and choose Codex: every plan has it, and the free plan has limits. <a href="https://learn.chatgpt.com/docs/quickstart" rel="noopener">How to install it</a>. If you would rather not install anything, pick a web effect and paste it into a chat in your browser.`,
+  "q.permission.h": "The assistant asks for permission?", "q.permission": "It may ask before it creates files, runs a command or installs a tool. Read it, then approve if you are happy. Not sure? Ask back: “What is this for, and can I remove it later?”",
+  "q.change.h": "Not happy with the result?", "q.change": "Keep chatting, one or two points at a time:", "say.1": "make the text bigger", "say.2": "slow it down a little", "say.3": "change the orange to green", "say.4": "remove the last line",
+  "q.capcut.h": "Using it in CapCut or PowerPoint?", "q.capcut": "Use the MP4 file. In CapCut, add it to your project like any other video. In PowerPoint, choose Insert, Video and pick the file on your computer. A web effect is an HTML file, so it can't be inserted: if you need a video, pick a template marked “MP4 video”.",
+  "q.accents.h": "Want text in Vietnamese or another language?", "q.accents": `Choose the on-screen language when you fill in the template. In the preview, look closely at accented letters and currency signs. If one looks different or loses its accent, write: “Use a font that covers this language and check the accents again”. For Vietnamese, <a href="https://fonts.google.com/specimen/Be+Vietnam+Pro" rel="noopener">Be Vietnam Pro</a> is free.`,
+  "q.phone.h": "On a phone?", "q.phone": "You can still browse and fill in templates here. After you copy, send the message to your computer and paste it there. If you send only the link, what you filled in does not go with it.",
+  "q.message.h": "What is in the message?", "q.message": "Your content, some instructions for the assistant (such as asking before it installs anything) and the template's full original prompt. There is nothing to join up or add. If you only want the original prompt, every template has a button for it.",
+  "q.file.h": "Where is my file?", "q.file": "In the folder you chose when you opened the assistant. Can't find it? Ask: “Which folder is the file in?” In a browser chat, download the file from the conversation.",
+  "hw.words": "Words you will meet",
+  "ag.adv": "For advanced users", "ag.advP": "Let your agent find prompts, skills and recipes by itself and install them into your project. The commands on this page come from the repo.",
+  "ag.d.support": "Lookup table: plugin, skill, MCP or llms.txt", "ag.d.mcp": "5 read-only tools, their parameters and the server settings", "ag.d.try": "Call search_entries, search_prompts and search_directory and see the JSON", "ag.d.prompts": "Four to paste right after installing", "ag.d.recipe": "Commands for HyperFrames, Remotion and fframes", "ag.d.ep": "Addresses an agent or script can read directly", "ag.d.notes": "Permissions, credit, the Remotion licence, reporting a problem",
+  "ag.s.start": "Install the plugin or skill", "ag.s.startP": "Claude Code has a one-command plugin. Other agents use the skill, run the MCP server themselves, or read llms.txt.",
   "ag.s.support": "What works with which agent", "ag.s.supportP": "Only paths that exist in the repo. “Configure yourself” means it works, but Motion Cookbook has no agent-specific guide for it yet.",
   "ag.s.mcp": "MCP tools", "ag.s.try": "Try the tools on this page",
   "ag.s.tryP": "This page runs server.mjs's own search logic on the public JSON, so results match what your agent gets. Nothing is written or sent anywhere.",
   "ag.s.prompts": "Example prompts to try", "ag.s.promptsP": "After installing, paste one into your agent. Each shows the tools the agent will call; “See results” runs the first call right here.",
   "ag.s.recipe": "Install a recipe into a project", "ag.s.recipeP": "Your agent does this through get_entry. To do it yourself, pick a recipe: the commands below come straight from the install field of its JSON.",
   "ag.s.ep": "llms.txt and the JSON API", "ag.s.notes": "Good to know",
-  "ag.b.h": "First time here? No code needed", "ag.toc.begin": "First time here",
-  "ag.b.p": "Motion Cookbook does not make videos itself. You pick a template here, and an AI assistant on your computer makes it. Motion Cookbook is free; the assistant may have its own price.",
-  "ag.b.s1": "Pick a template", "ag.b.s1p": (a, b) => `Watch the videos in the ${a} or on the ${b}, open one you like and press Copy prompt. On a recipe, use the Remix prompt tab.`, "ag.b.lib": "prompt library", "ag.b.rec": "recipes page",
-  "ag.b.s2": "Open an AI assistant on your computer", "ag.b.s2p": "It must be one that works with files on your computer, such as Claude Code, Codex or Cursor. On a phone you can watch and copy prompts, but not make the video yet.",
-  "ag.b.s3": "Paste the prompt and say what you want", "ag.b.s3p": "Copy the message below, fill in your own content and paste the prompt at the end. The assistant asks when it needs more.", "ag.b.msgL": "Message to copy",
-  "ag.b.msg": "Please make a video from the prompt at the end of this message.\nI don't write code: handle the technical parts, and ask me before you install anything on my computer.\nMy content: [product name, price, key points, colours]\nFrame: [vertical 9:16 or horizontal 16:9]\nWhen it is ready, show me a preview first, then export an MP4 file.\n\nPrompt:\n[paste the prompt here]",
-  "ag.b.q1": "Only have ChatGPT or Claude on the web?", "ag.b.a1": "You can still try prompts that make browser animations: ask the assistant for a single HTML file, save it and open it in your browser. This usually does not give you an MP4.",
-  "ag.b.q2": "Using CapCut?", "ag.b.a2": "CapCut cannot read these prompts. Make the MP4 with the 3 steps above, then bring that file into CapCut to edit and add music.",
-  "ag.toc.start": "Quick start", "ag.toc.support": "What works where", "ag.toc.mcp": "MCP tools", "ag.toc.try": "Try it", "ag.toc.prompts": "Example prompts", "ag.toc.recipe": "Install a recipe", "ag.toc.ep": "llms.txt and API", "ag.toc.notes": "Good to know",
+  "ag.toc.ep": "llms.txt and API",
   "ag.f.plugin": "Plugin", "ag.f.ro": "Read-only MCP", "ag.f.tools": (n) => `${n} tools`, "ag.f.nokey": "No API key", "ag.f.free": "Free",
   "ag.other": "Other agents",
   "ag.cc.badge": "Official plugin", "ag.cc.intro": "One command installs both the motion-cookbook skill and the read-only MCP server.",
@@ -1533,7 +1656,7 @@ Object.assign(MC.S.en, {
   "ag.o.intro": "ChatGPT, Claude.ai or any agent that can read the web: nothing to install, just an address.",
   "ag.o.s1": "Give your agent the llms.txt address", "ag.o.s1p": "One file with how to use the library, every recipe, the prompt sources and the skills directory, one line each.",
   "ag.o.s2": "Need every detail", "ag.o.s2p": "llms-full.txt holds the full text of every recipe; the JSON API is there for agents that want structured data.",
-  "ag.o.s3": "Example", "ag.o.ask": `Read ${PUB}/llms.txt, then suggest an opening scene for my app's launch video, with the install command and licence.`,
+  "ag.o.s3": "Example", "ag.o.ask": () => `Read ${PUB}/llms.txt, then suggest an opening scene for my app's launch video, with the install command and licence.`,
   "ag.url": "Address", "ag.prompt": "Prompt",
   "ag.mx.agent": "Agent", "ag.mx.plugin": "One-command plugin", "ag.mx.skill": "Skill", "ag.mx.mcp": "MCP server", "ag.mx.llms": "llms.txt and API",
   "ag.mx.withPlugin": "with the plugin", "ag.mx.self": "configure yourself", "ag.mx.web": "if it reads the web", "ag.mx.chat": "ChatGPT, Claude.ai…",
@@ -1606,7 +1729,7 @@ const AGENTS = [
   { id: "claude-code", name: "Claude Code", plugin: true },
   { id: "codex", name: "Codex" },
   { id: "gemini-cli", name: "Gemini CLI" },
-  { id: "cursor", name: "Cursor" },
+  { id: "cursor", name: "Grok Build (Cursor)" },
   { id: "other", name: null },
 ];
 let agent = AGENTS.some((a) => a.id === params().get("agent")) ? params().get("agent") : "claude-code";
@@ -1664,12 +1787,7 @@ const EN_PARAM = { video_type: "Kind of scene.", aspect: "Aspect ratio.", max_du
 /* ---------- static sections ---------- */
 function renderHead() {
   const n = TOOLS.length;
-  $("#facts").innerHTML = [
-    `<span class="fact">${ICON("i-check")}<span>${esc(t("ag.f.free"))}</span></span>`,
-    `<span class="fact">${ICON("i-shield")}<span>${esc(t("ag.f.ro"))} · ${esc(t("ag.f.tools", n))}</span></span>`,
-    `<span class="fact">${ICON("i-check")}<span>${esc(t("ag.f.nokey"))}</span></span>`,
-    `<span class="fact"><span>${esc(t("ag.f.plugin"))}</span><b>0.3.0</b><span>· Apache-2.0</span></span>`,
-  ].join("");
+  $("#facts").textContent = `${t("ag.f.free")}, ${t("ag.f.nokey").toLowerCase().replace("api", "API")}. ${t("ag.f.ro")}, ${t("ag.f.tools", n)}. ${t("ag.f.plugin")} 0.3.0, Apache-2.0.`;
   $("#mcp-sub").textContent = t("ag.mcpSub", n);
 }
 
@@ -1683,7 +1801,7 @@ function panelHTML(a) {
   const src = (s) => `<span>${esc(MC.lang === "vi" ? "Nguồn" : "Source")}: <code>${esc(s)}</code></span>`;
   if (a.plugin) {
     return `<p class="panel-intro"><span class="badge ok">${ICON("i-check")}${esc(t("ag.cc.badge"))}</span><span>${esc(t("ag.cc.intro"))}</span></p>
-    <ol class="steps">
+    <ol class="asteps">
       ${step(t("ag.cc.s1"), esc(t("ag.cc.s1p")),
         cmd({ label: t("ag.cc.s1w"), lines: CMD.pluginSlash, kind: "sl", foot: src(t("ag.src.readme")) }) +
         cmd({ label: t("ag.cc.s1t"), lines: CMD.pluginCli, kind: "sh", foot: src(t("ag.src.help")) }))}
@@ -1693,7 +1811,7 @@ function panelHTML(a) {
   }
   if (a.id === "other") {
     return `<p class="panel-intro"><span class="badge info">llms.txt</span><span>${esc(t("ag.o.intro"))}</span></p>
-    <ol class="steps">
+    <ol class="asteps">
       ${step(t("ag.o.s1"), esc(t("ag.o.s1p")), cmd({ label: t("ag.url"), lines: `${PUB}/llms.txt`, kind: "code", foot: `<a href="../site/llms.txt">${esc(t("open"))} llms.txt</a>` }))}
       ${step(t("ag.o.s2"), esc(t("ag.o.s2p")), cmd({ label: t("ag.url"), lines: [`${PUB}/llms-full.txt`, `${PUB}/api/catalog.json`], kind: "code" }) + `<p class="st-p" style="margin-top:8px"><a href="#endpoints">${esc(t("ag.toc.ep"))} →</a></p>`)}
       ${step(t("ag.o.s3"), "", cmd({ label: t("ag.prompt"), lines: t("ag.o.ask"), kind: "code" }))}
@@ -1701,7 +1819,7 @@ function panelHTML(a) {
   }
   const nm = a.name;
   return `<p class="panel-intro"><span class="badge ghost">${esc(t("ag.x.badge"))}</span><span>${esc(t("ag.x.intro", nm))}</span></p>
-  <ol class="steps">
+  <ol class="asteps">
     ${step(t("ag.x.s1"), esc(t("ag.x.s1p")), cmd({ label: "Skill", lines: CMD.skills, foot: src(t("ag.src.readme")) }))}
     ${step(t("ag.x.s2"), esc(t(a.id === "codex" ? "ag.cx.p" : "ag.x.s2p", nm, MCP_FILE[a.id])), cmd({ label: "git", lines: CMD.clone }) + (a.id === "codex"
       ? cmd({ label: t("ag.cx.cli"), lines: CODEX_ADD, foot: esc(t("ag.x.cfgNote")) }) + cmd({ label: "~/.codex/config.toml", lines: CODEX_TOML, kind: "code", foot: esc(t("ag.x.cfgNote")) })
@@ -1710,11 +1828,50 @@ function panelHTML(a) {
   </ol>
   <div class="alt"><h4>${esc(t("ag.alt.llms"))}</h4><p>${esc(t("ag.alt.llmsP"))}</p>${cmd({ label: t("ag.url"), lines: `${PUB}/llms.txt`, kind: "code" })}</div>`;
 }
-function renderBegin() {
-  const a = (f, k) => `<a href="${withLang(f)}">${esc(t(k))}</a>`;
-  $("#begin-steps").innerHTML = `<ol class="steps">${step(t("ag.b.s1"), t("ag.b.s1p", a("prompt-library.html?media=video", "ag.b.lib"), a("recipes.html", "ag.b.rec")))}${step(t("ag.b.s2"), esc(t("ag.b.s2p")))}${step(t("ag.b.s3"), esc(t("ag.b.s3p")), cmd({ label: t("ag.b.msgL"), lines: t("ag.b.msg"), kind: "code" }))}</ol>
-  <div class="alt"><h4>${esc(t("ag.b.q1"))}</h4><p>${esc(t("ag.b.a1"))}</p></div><div class="alt"><h4>${esc(t("ag.b.q2"))}</h4><p>${esc(t("ag.b.a2"))}</p></div>`;
+/* ---------- where to paste: MC_KIT (web/kit.js) has the assistants and the drawing; this copy is used only if it does not ---------- */
+const LOCAL = {
+  assistants: (l) => (l === "vi" ? [
+    { id: "codex", name: "ChatGPT", sub: "App trên máy tính (Codex), có ở gói miễn phí", steps: ["Mở app ChatGPT trên máy tính, chọn <b>Codex</b>.", "Mở một thư mục trống để trợ lý lưu file.", "Dán vào ô chat, đọc lại rồi bấm gửi."], note: "Gói miễn phí dùng được nhưng có giới hạn.", doc: "https://learn.chatgpt.com/docs/quickstart" },
+    { id: "claude", name: "Claude", sub: "App trên máy tính, cần gói trả phí", steps: ["Mở app Claude trên máy tính, chọn <b>Code</b>.", "Bấm <b>Open folder…</b>, chọn một thư mục trống.", "Dán vào ô chat, đọc lại rồi bấm gửi."], note: "Bạn không cần gõ lệnh.", doc: "https://code.claude.com/docs/en/desktop-quickstart" },
+    { id: "grok", name: "Grok Build", sub: "Cursor cũ, app trên máy tính", steps: ["Mở app Grok Build (Cursor cũ), chọn một thư mục trống.", "Mở <b>Agent</b>: Cmd+I trên Mac, Ctrl+I trên Windows.", "Dán vào ô chat, đọc lại rồi bấm gửi."], note: "", doc: "https://docs.grok.com/build/agents-window/get-started/quickstart" },
+    { id: "web", name: "Chat trên web", sub: "claude.ai, chatgpt.com, hợp với hiệu ứng web", steps: ["Mở trang chat bạn hay dùng, dán lời nhắn rồi gửi.", "Tải file HTML mà trợ lý làm ra về máy.", "Bấm đúp vào file để mở bằng trình duyệt."], note: "Chat trên web thường không làm ra file MP4. Muốn có video thì chọn một app trên máy tính.", doc: "" },
+  ] : [
+    { id: "codex", name: "ChatGPT", sub: "Desktop app (Codex), on the free plan too", steps: ["Open the ChatGPT app on your computer and choose <b>Codex</b>.", "Open an empty folder for the files.", "Paste into the chat box, read it through and send."], note: "The free plan works, with limits.", doc: "https://learn.chatgpt.com/docs/quickstart" },
+    { id: "claude", name: "Claude", sub: "Desktop app, needs a paid plan", steps: ["Open the Claude app on your computer and choose <b>Code</b>.", "Click <b>Open folder…</b> and pick an empty folder.", "Paste into the chat box, read it through and send."], note: "You don't need to type commands.", doc: "https://code.claude.com/docs/en/desktop-quickstart" },
+    { id: "grok", name: "Grok Build", sub: "Formerly Cursor, desktop app", steps: ["Open Grok Build (formerly Cursor) and pick an empty folder.", "Open <b>Agent</b>: Cmd+I on Mac, Ctrl+I on Windows.", "Paste into the chat box, read it through and send."], note: "", doc: "https://docs.grok.com/build/agents-window/get-started/quickstart" },
+    { id: "web", name: "Chat in the browser", sub: "claude.ai, chatgpt.com, good for web effects", steps: ["Open the chat you normally use, paste the message and send.", "Download the HTML file the assistant makes.", "Double-click the file to open it in your browser."], note: "Browser chat usually can't make an MP4. If you want a video, choose a desktop app.", doc: "" },
+  ]),
+  pasteHTML(id, l) {
+    const vi = l === "vi", a = this.assistants(l).find((x) => x.id === id), P = (n) => `<span class="hw-pin">${n}</span>`;
+    const box = (n) => `<div class="hw-c hot">${P(n)}<p>${vi ? "Làm giúp tôi mẫu ở cuối tin nhắn này…" : "Please make the template at the end of this message…"}</p><span class="hw-s">${ICON("i-right")}</span></div>`;
+    const tab = (n, s) => `<em class="hot">${P(n)}${s}</em>`, chip = (n, s) => `<span class="hw-f hot">${P(n)}${s}</span>`, dots = "<i></i><i></i><i></i>", dir = vi ? "Thư mục trống" : "Empty folder";
+    const [head, body] = { claude: [tab(1, "Code"), chip(2, "Open folder…") + box(3)], codex: [tab(1, "Codex"), chip(2, dir) + box(3)], grok: [tab(2, "Agent"), chip(1, dir) + box(3)], web: ["<em>claude.ai</em>", box(1) + chip(2, vi ? "Tải về: hieu-ung.html" : "Download: effect.html") + chip(3, vi ? "Bấm đúp để mở" : "Double-click to open")] }[id];
+    return `<div class="hw-paste"><ol class="hw-steps">${a.steps.map((s) => `<li><span>${s}</span></li>`).join("")}</ol><figure class="hw-win" aria-hidden="true"><div class="hw-w"><div class="hw-t">${dots}${head}</div><div class="hw-m">${body}</div></div><figcaption>${vi ? "Hình vẽ minh hoạ, app thật có thể khác một chút." : "A drawing; the real app may look a little different."}</figcaption></figure></div>`;
+  },
+};
+const KIT = window.MC_KIT || {};
+const assistants = () => (KIT.assistants ? KIT : LOCAL).assistants(MC.lang);
+const AI_KEY = KIT.AI_KEY || "mc-ai";
+let ai = ""; try { ai = (localStorage.getItem(AI_KEY) || "").replace(/"/g, ""); } catch {}
+function renderPaste() {
+  const list = assistants(), a = list.find((x) => x.id === ai);
+  if (!a) { $("#hw-panel").innerHTML = `<div class="hw-none"><p>${esc(t("hw.none"))}</p><p>${t("hw.none2")}</p></div>`; return; }
+  const how = (KIT.pasteHTML ? KIT : LOCAL).pasteHTML(a.id, MC.lang);
+  // The drawing may come with or without its own numbered steps.
+  const steps = /<li[\s>]/.test(how) ? "" : `<ol class="hw-steps" style="margin-bottom:20px">${a.steps.map((s) => `<li><span>${s}</span></li>`).join("")}</ol>`;
+  const note = a.note && !how.includes(a.note) ? a.note : "", doc = a.doc && !how.includes(a.doc) ? `<a class="l" href="${esc(a.doc)}" rel="noopener">${esc(t("hw.doc"))}</a>` : "";
+  $("#hw-panel").innerHTML = steps + how + (note || doc ? `<p class="hw-note">${note} ${doc}</p>` : "");
 }
+function renderBegin() {
+  $("#hw-ai").innerHTML = `<legend class="sr">${esc(t("hw.q"))}</legend>` + assistants().map((a) => `<label><input type="radio" name="hw-ai" value="${esc(a.id)}"${a.id === ai ? " checked" : ""}><span><b>${esc(a.name)}</b><small>${esc(a.sub)}</small></span></label>`).join("");
+  renderPaste();
+  $("#wordlist").innerHTML = WORDS[MC.lang].map(([w, d]) => `<div><dt>${esc(w)}</dt><dd>${esc(d)}</dd></div>`).join("");
+}
+$("#hw-ai").addEventListener("change", (e) => { ai = e.target.value; try { localStorage.setItem(AI_KEY, JSON.stringify(ai)); } catch {} renderPaste(); });
+const WORDS = {
+  vi: [["Prompt", "Đoạn chữ bạn dán cho trợ lý AI để nói bạn muốn nó làm gì."], ["Trợ lý AI (agent)", "Phần mềm AI đọc yêu cầu rồi tự tạo và sửa file cho bạn."], ["File HTML", "File mở bằng trình duyệt như Chrome; hiệu ứng chạy ngay trong đó."], ["MP4", "File video thông thường."], ["Công thức", "Video mẫu do Motion Cookbook làm, kèm prompt và toàn bộ mã."], ["Skill", "Bộ hướng dẫn cài thêm để trợ lý AI làm tốt một loại việc."], ["Công cụ dựng (engine)", "Phần mềm biến mã thành video, ví dụ HyperFrames, Remotion."], ["Render", "Bước máy tính vẽ từng khung hình rồi ghép thành video."], ["Plugin", "Gói cài một lần, có thể gồm skill và công cụ khác."], ["MCP", "Chuẩn chung để trợ lý AI nối với công cụ và dữ liệu bên ngoài."]],
+  en: [["Prompt", "The text you give an AI assistant to say what you want."], ["AI assistant (agent)", "AI software that reads your request, then creates and edits files for you."], ["HTML file", "A file you open in a browser such as Chrome; the effect plays right there."], ["MP4", "An ordinary video file."], ["Recipe", "An example video by Motion Cookbook, with its prompt and all the code."], ["Skill", "An add-on guide that helps an AI assistant do one kind of job well."], ["Engine", "Software that turns code into video, such as HyperFrames or Remotion."], ["Render", "The step where the computer draws every frame and joins them into a video."], ["Plugin", "A package you install once; it can hold skills and other tools."], ["MCP", "A shared standard that connects AI assistants to outside tools and data."]],
+};
 function selectAgent(id, focus = false) {
   agent = id;
   $$("#agtabs [role=tab]").forEach((b) => { const on = b.dataset.agent === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
@@ -1733,7 +1890,7 @@ function renderMatrix() {
   const row = (name, sub, cells) => `<tr><td>${esc(name)}${sub ? `<div class="sm muted" style="font-weight:400">${esc(sub)}</div>` : ""}</td>${cells.map((c, i) => `<td data-l="${L(["ag.mx.plugin", "ag.mx.skill", "ag.mx.mcp", "ag.mx.llms"][i])}">${c}</td>`).join("")}</tr>`;
   $("#matrix").innerHTML = `<thead><tr><th scope="col">${L("ag.mx.agent")}</th><th scope="col">${L("ag.mx.plugin")}</th><th scope="col">${L("ag.mx.skill")}</th><th scope="col">${L("ag.mx.mcp")}</th><th scope="col">${L("ag.mx.llms")}</th></tr></thead><tbody>
     ${row("Claude Code", "", [yes("/plugin install"), yes("npx skills"), yes(t("ag.mx.withPlugin")), yes()])}
-    ${["Codex", "Gemini CLI", "Cursor"].map((n) => row(n, "", [no(), yes("npx skills"), part(t("ag.mx.self")), yes()])).join("")}
+    ${["Codex", "Gemini CLI", "Grok Build (Cursor)"].map((n) => row(n, "", [no(), yes("npx skills"), part(t("ag.mx.self")), yes()])).join("")}
     ${row(t("ag.other"), t("ag.mx.chat"), [no(), no(), no(), yes(t("ag.mx.web"))])}
   </tbody>`;
 }
@@ -1849,7 +2006,7 @@ $("#pg-copy").addEventListener("click", async (e) => { if (PG.last && await MC.c
 function tryTool(name, args = {}) {
   setTool(name); PG.args = { ...args }; renderPgControls();
   $("#pg-q").value = args.query || "";
-  $("#try").scrollIntoView({ behavior: MC.reduced.matches ? "auto" : "smooth", block: "start" });
+  openSec("try"); $("#try").scrollIntoView({ behavior: MC.reduced.matches ? "auto" : "smooth", block: "start" });
   runTool(name, readArgs());
   setTimeout(() => $("#pg-q").focus({ preventScroll: true }), MC.reduced.matches ? 0 : 450);
 }
@@ -1886,7 +2043,7 @@ async function renderRecipe() {
   if (e.engine === "hyperframes") {
     tabs = [t("ag.ri.hfA"), t("ag.ri.zip")];
     panes = [
-      `<ol class="steps">${step(t("ag.ri.h1"), esc(t("ag.ri.h1p")), cmd({ label: "hyperframes.json", lines: P(JSON.stringify(ins.hyperframes_json, null, 2)), kind: "code", hl: true, foot: srcFoot("hyperframes_json") }))}
+      `<ol class="asteps">${step(t("ag.ri.h1"), esc(t("ag.ri.h1p")), cmd({ label: "hyperframes.json", lines: P(JSON.stringify(ins.hyperframes_json, null, 2)), kind: "code", hl: true, foot: srcFoot("hyperframes_json") }))}
         ${step(t("ag.ri.h2"), esc(t("ag.ri.h2p", entryId)), cmd({ label: "Terminal", lines: P(ins.add), foot: srcFoot("add") }))}
         ${step(t("ag.ri.h3"), esc(t("ag.ri.h3p")), cmd({ label: "HTML", lines: P(ins.mount_snippet), kind: "code", foot: srcFoot("mount_snippet") }))}</ol>
         <div class="alt"><h4>${esc(t("ag.ri.starter"))}</h4><p>${esc(t("ag.ri.starterP"))}</p>${cmd({ label: t("ag.url"), lines: `${PUB}/dl/starter.zip`, kind: "code", foot: `<a href="../site/dl/starter.zip">starter.zip</a>` })}</div>`,
@@ -1895,7 +2052,7 @@ async function renderRecipe() {
   } else if (e.engine === "remotion") {
     tabs = [t("ag.ri.rmA"), t("ag.ri.zip")];
     panes = [
-      `<ol class="steps">${step(t("ag.ri.r1"), esc(t("ag.ri.r1p")), cmd({ label: "Terminal", lines: P(ins.dry_run), foot: srcFoot("dry_run") }))}
+      `<ol class="asteps">${step(t("ag.ri.r1"), esc(t("ag.ri.r1p")), cmd({ label: "Terminal", lines: P(ins.dry_run), foot: srcFoot("dry_run") }))}
         ${step(t("ag.ri.r2"), esc(t("ag.ri.r2p", ins.component)), cmd({ label: "Terminal", lines: P(ins.use), foot: srcFoot("use") }))}
         ${step(t("ag.ri.r3"), "", cmd({ label: "JSX", lines: ins.jsx, kind: "code", foot: srcFoot("jsx") }))}</ol>
         <div class="alt"><h4>${esc(t("ag.ri.lib"))}</h4>${cmd({ label: "Terminal", lines: CMD.addLib, foot: `<span>${MC.lang === "vi" ? "Nguồn" : "Source"}: <a href="../site/llms.txt">llms.txt</a></span>` })}</div>
@@ -1905,7 +2062,7 @@ async function renderRecipe() {
   } else {
     tabs = [t("ag.ri.ff")];
     const pr = ins.prerequisites;
-    panes = [`<ol class="steps">${step(t("ag.ri.f1"), `<a href="${esc(pr.rust)}" rel="noopener">${esc(pr.rust)}</a>`, cmd({ label: "macOS", lines: pr.macos, foot: srcFoot("prerequisites") }) + cmd({ label: "Debian / Ubuntu", lines: pr.debian }) + cmd({ label: "Arch", lines: pr.arch }))}
+    panes = [`<ol class="asteps">${step(t("ag.ri.f1"), `<a href="${esc(pr.rust)}" rel="noopener">${esc(pr.rust)}</a>`, cmd({ label: "macOS", lines: pr.macos, foot: srcFoot("prerequisites") }) + cmd({ label: "Debian / Ubuntu", lines: pr.debian }) + cmd({ label: "Arch", lines: pr.arch }))}
       ${step(t("ag.ri.f2"), "", cmd({ label: "Terminal", lines: ins.zip_steps.map(P), foot: srcFoot("zip_steps") }))}
       ${step(t("ag.ri.f3"), ins.flags.map((f) => `<code class="c">${esc(f)}</code>`).join(" "), cmd({ label: "Terminal", lines: ins.render, foot: srcFoot("render") }))}</ol>`];
   }
@@ -1944,39 +2101,24 @@ async function loadCounts() {
   const [a, b] = await Promise.all([sizeOf("/llms.txt"), sizeOf("/llms-full.txt")]); epCounts["size/llms.txt"] = a; epCounts["size/llms-full.txt"] = b;
   renderEndpoints();
 }
-// The 1.2 MB prompt index is fetched only when the endpoints table comes into view (or the playground needs it).
-function watchPromptCount() {
-  const go = () => MC.load("prompt-library").then((d) => { epCounts["prompt-library"] = d.items.length; renderEndpoints(); }).catch(() => {});
-  if (!("IntersectionObserver" in window)) return go();
-  const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "300px" });
-  io.observe($("#endpoints"));
-}
-
 function renderNotes() {
   $("#notes-body").innerHTML = [["info", "i-shield", "ag.n.ro"], ["", "i-link", "ag.n.credit"], ["warn", "i-warn", "ag.n.remotion"], ["", "i-gh", "ag.n.issue"]].map(([c, ic, k]) => `<div class="callout ${c}">${ICON(ic)}<span>${t(k)}</span></div>`).join("");
   $$("#notes-body [data-keep-lang]").forEach((a) => a.setAttribute("href", withLang(a.getAttribute("href"))));
 }
 
-/* ---------- TOC + scrollspy + heading anchors ---------- */
-const SECS = [["begin", "ag.toc.begin"], ["start", "ag.toc.start"], ["support", "ag.toc.support"], ["mcp", "ag.toc.mcp"], ["try", "ag.toc.try"], ["prompts", "ag.toc.prompts"], ["recipe", "ag.toc.recipe"], ["endpoints", "ag.toc.ep"], ["notes", "ag.toc.notes"]];
-function renderToc() {
-  $("#toc").innerHTML = SECS.map(([id, k]) => `<li><a href="#${id}" data-sec="${id}">${esc(t(k))}</a></li>`).join("");
-  $("#mtoc").innerHTML = SECS.map(([id, k]) => `<a href="#${id}" data-sec="${id}">${esc(t(k))}</a>`).join("");
-  $$(".dsec>h2").forEach((h) => { h.querySelector(".anc")?.remove(); const id = h.parentElement.id; h.insertAdjacentHTML("beforeend", `<a class="anc" href="#${id}" aria-label="${esc(t("ag.anchor"))}">${ICON("i-link")}</a>`); });
-  spy();
-}
-let cur = "";
-function spy() {
-  const y = (window.innerWidth <= 1100 ? 120 : 90) + 40;
-  let id = SECS[0][0];
-  for (const [s] of SECS) { const el = document.getElementById(s); if (el && el.getBoundingClientRect().top <= y) id = s; }
-  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) id = SECS[SECS.length - 1][0];
-  if (id === cur) return; cur = id;
-  $$("[data-sec]").forEach((a) => a.setAttribute("aria-current", String(a.dataset.sec === id)));
-  const m = $(`#mtoc [data-sec="${id}"]`), bar = $("#mtoc");
-  if (m && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: m.offsetLeft - 16, behavior: MC.reduced.matches ? "auto" : "smooth" });
-}
-let raf = 0; addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; spy(); }); }, { passive: true });
+/* ---------- advanced topics: opened by a click, a link to them, or the page's own buttons ---------- */
+function renderAnchors() { $$(".ax h3").forEach((h) => { h.querySelector(".anc")?.remove(); h.insertAdjacentHTML("beforeend", `<a class="anc" href="#${h.closest(".ax").id}" aria-label="${esc(t("ag.anchor"))}: ${esc(h.textContent.trim())}">${ICON("i-link")}</a>`); }); }
+// These fetch data, so they wait until somebody opens them.
+const FIRST = {
+  recipe: () => renderRecipe().catch(() => ($("#ri").innerHTML = `<p class="callout warn">${ICON("i-warn")}<span>${esc(t("loadErr"))}</span></p>`)),
+  endpoints: () => { MC.load("catalog").then((c) => { D.catalog = c; renderEndpoints(); }).catch(() => {}); loadCounts().catch(() => {}); MC.load("prompt-library").then((d) => { epCounts["prompt-library"] = d.items.length; renderEndpoints(); }).catch(() => {}); },
+};
+const began = new Set();
+const begin1 = (id) => { if (FIRST[id] && !began.has(id)) { began.add(id); FIRST[id](); } };
+function openSec(id) { const d = document.getElementById(id)?.closest(".ax")?.querySelector("details"); if (d) { d.open = true; begin1(d.parentElement.id); } }
+$$(".ax details").forEach((d) => d.addEventListener("toggle", () => { if (d.open) begin1(d.parentElement.id); }));
+document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#"]:not(.anc)'); if (a) openSec(a.getAttribute("href").slice(1)); });
+addEventListener("hashchange", () => { const id = location.hash.slice(1); openSec(id); document.getElementById(id)?.scrollIntoView(); });
 document.addEventListener("click", (e) => {
   const a = e.target.closest(".anc"); if (!a) return;
   e.preventDefault(); const url = location.href.split("#")[0] + a.getAttribute("href");
@@ -1985,19 +2127,18 @@ document.addEventListener("click", (e) => {
 
 /* ---------- boot ---------- */
 function renderAll() {
-  document.title = (MC.lang === "vi" ? "Dùng Motion Cookbook trong agent" : "Use Motion Cookbook from your agent") + " · Motion Cookbook";
-  renderHead(); renderBegin(); renderTabs(); renderMatrix(); renderTools(); renderPgControls(); renderExamples(); renderEndpoints(); renderNotes(); renderToc(); cur = ""; spy();
-  renderRecipe().catch(() => ($("#ri").innerHTML = `<p class="callout warn">${ICON("i-warn")}<span>${esc(t("loadErr"))}</span></p>`));
+  document.title = t("ag.h1") + " · Motion Cookbook";
+  renderHead(); renderBegin(); renderTabs(); renderMatrix(); renderTools(); renderPgControls(); renderExamples(); renderEndpoints(); renderNotes(); renderAnchors();
+  if (began.has("recipe")) FIRST.recipe();
   $("#pg-list").innerHTML = `<li class="pg-empty">${esc(t("ag.pg.idle"))}</li>`;
   if (PG.last == null) $("#pg-out").textContent = "";
 }
 MC.onLang(renderAll);
 MC.boot("agents");
 renderAll();
-MC.load("catalog").then((c) => { D.catalog = c; renderEndpoints(); }).catch(() => {});
-loadCounts().catch(() => {});
-watchPromptCount();
-if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView(), 0); }
+// Old links: #mcp, #recipe… open their topic; ?agent=codex and ?entry=price-card go to the topic they belong to.
+const want = location.hash.slice(1) || (params().has("entry") ? "recipe" : params().has("agent") ? "start" : "");
+if (want && document.getElementById(want)) { openSec(want); setTimeout(() => document.getElementById(want).scrollIntoView(), 0); }
 })();
 </script>
 </body>

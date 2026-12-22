@@ -67,7 +67,7 @@ function strings(js) {
   let m;
   while ((m = re.exec(js))) {
     const a = m.index + m[0].length - 1;
-    try { Object.assign(out[m[1]], evalObj(js.slice(a, matchBrace(js, a)))); } catch { /* computed blocks are applied by the runtime */ }
+    try { Object.assign(out[m[1]], evalObj(js.slice(a, matchBrace(js, a)))); } catch (e) { throw new Error(`web.mjs: strings near "${js.slice(a, a + 60).trim()}" cannot be read at build time (${e.message}); use a function for a value that needs a variable`); }
   }
   return out;
 }
@@ -117,6 +117,10 @@ const LINKFIX = `
 
 const COVER_JS = readFileSync(new URL("../web/cover.js", import.meta.url), "utf8");
 const SHARED_JS = readFileSync(new URL("../web/shared.js", import.meta.url), "utf8");
+// The message builder ("fill in, copy, paste where?"), on the pages that need it.
+const KIT_PAGES = new Set(["prompt", "recipe", "agents"]);
+const KIT_JS = ["forms.js", "kit.js"].map((f) => readFileSync(new URL(`../web/${f}`, import.meta.url), "utf8")).join("\n");
+const KIT_CSS = readFileSync(new URL("../web/kit.css", import.meta.url), "utf8");
 const COVER_CSS = readFileSync(new URL("../web/cover.css", import.meta.url), "utf8") + "\n" + readFileSync(new URL("../web/shared.css", import.meta.url), "utf8");
 
 function patchJs(js, name, ctx) {
@@ -133,11 +137,30 @@ function patchJs(js, name, ctx) {
   must(/fmtDate\("\d{4}-\d{2}-\d{2}"\)/g, "fmtDate(window.MC_BUILD)", "build date");
   if (name === "prompt") must('MC.params().get("id") ||', '(window.MC_ID || MC.params().get("id")) ||', "prompt id");
   if (name === "recipe") must('const id = p.get("id") || DEFAULT_ID;', "const id = window.MC_ID || p.get(\"id\") || DEFAULT_ID;", "recipe id");
+  // A toast may carry one link; it then stays long enough to be used.
+  must("function toast(msg) {", "function toast(msg, link) {", "toast link");
+  must("<span>${esc(msg)}</span>`;", "<span>${esc(msg)}${link ? ` <a href=\"${esc(link.href)}\">${esc(link.text)}</a>` : \"\"}</span>`;", "toast link html");
+  must("setTimeout(() => el.remove(), 360); }, 2200);", "setTimeout(() => el.remove(), 360); }, link ? 9000 : 2200);", "toast link time");
+  // Highlight only word starts, as the search does ("phụ đề" no longer lights up the "de" in "Video").
+  must("while (i >= 0) { for (let k = i; k < i + tk.length; k++) marks[k] = true;", "while (i >= 0) { if (i === 0 || !/[\\p{L}\\p{N}]/u.test(text[i - 1])) for (let k = i; k < i + tk.length; k++) marks[k] = true;", "highlight");
   // Copying a prompt whose text points at "the code below" copies that code too.
   must('return p.license === "CC-BY-4.0" ? `${body}\\n\\n— ${p.attribution}` : body;', 'return (p.license === "CC-BY-4.0" ? `${body}\\n\\n— ${p.attribution}` : body) + (p.code && p.prompt?.orig ? MC_CODE(p.code) : "");', "copy with code");
   // Palette rows: only a real command is offered as "Copy install".
   must("h += it.install ? `<pre>", "h += it.install && MC_INSTALL.isCmd(it) ? `<pre>", "palette install");
   must('d.type === "skill" && d.it.install) copyInstall(d.it.install)', 'd.type === "skill" && MC_INSTALL.isCmd(d.it)) copyInstall(d.it.install)', "palette mod+enter");
+  // Palette search: Vietnamese marks count, the title weighs most, one typing slip is forgiven when nothing else matches.
+  must(/function search\(q, type\) \{[\s\S]*?\n\}/, () => `function search(q, type) {
+  if (!index || !q.trim()) return [];
+  const T = (d) => (d.it.title ? d.it.title.vi + " " + d.it.title.en : d.it.name);
+  const B = (d) => [d.it.summary?.vi, d.it.summary?.en, d.it.author, d.it.engine, ...(d.it.engines || []), ...(d.it.tags || []), ...(d.it.focus || []).flatMap((f) => [L.focus.vi[f], L.focus.en[f]])].filter(Boolean).join(" ");
+  for (const loose of [false, true]) {
+    const out = [];
+    for (const d of index.docs) { if (type && d.type !== type) continue; const s = MC_MATCH(q, d, () => T(d), () => B(d), loose); if (s) out.push([s + (d.it.preview || d.type === "recipe" ? 2 : 0), d]); }
+    if (out.length) return out.sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+  }
+  return [];
+}`, "palette search");
+  must('const groups = [["prompt", t("grpPrompt")], ["skill", t("grpSkill")], ["collection", t("grpCol")], ["recipe", t("grpRecipe")]];', 'const groups = [["recipe", t("grpRecipe")], ["prompt", t("grpPrompt")], ["skill", t("grpSkill")], ["collection", t("grpCol")]];', "palette order");
   // Generated covers (web/cover.js): text-only prompt tiles get the motif under their text, and the
   // palette preview of an item without an image gets the motif instead of its initials.
   must('return `<div class="textonly" data-excerpt="${esc(it.id)}">', 'return `<div class="textonly mc-tx" data-excerpt="${esc(it.id)}" style="--cv-h:${MC_COVER.hue(it)}">${MC_COVER.svg(it.id)}', "text tile cover");
@@ -145,7 +168,7 @@ function patchJs(js, name, ctx) {
   // Small square thumbnails (skills list, home rows, palette rows): the cover's motif instead of initials.
   must('probeThumb(el.dataset.thumb).then((ok) => { if (ok) el.innerHTML = `<img src="${skillThumb(el.dataset.thumb)}" alt="" loading="lazy">`; }); });',
     'probeThumb(el.dataset.thumb).then((ok) => { if (ok) el.innerHTML = `<img src="${skillThumb(el.dataset.thumb)}" alt="" loading="lazy">`; else if (window.MC_COVER) MC_COVER.mini(el); }); });', "mini cover");
-  const out = `window.MC_ENGINE = ${json(ctx.coverEngines || {})};\n` + SHARED_JS + "\n" + COVER_JS + "\n" + js + LINKFIX;
+  const out = `window.MC_ENGINE = ${json(ctx.coverEngines || {})};\n` + SHARED_JS + "\n" + COVER_JS + "\n" + (KIT_PAGES.has(name) ? KIT_JS + "\n" : "") + js + LINKFIX;
   try { new vm.Script(out, { filename: `${name}.js` }); } catch (e) { throw new Error(`web.mjs: ${name}.js does not parse: ${e.message}`); }
   return out;
 }
@@ -166,11 +189,11 @@ function parseTemplate(file) {
 function localise(body, dict) {
   const tr = (k) => { const v = dict[k]; return typeof v === "string" ? v : null; };
   // leaf elements: <tag … data-i18n="k" …>text</tag>
-  body = body.replace(/<([a-z][a-z0-9]*)(\s[^>]*?\sdata-i18n="([^"]+)"[^>]*)>([^<]*)<\/\1>/g, (all, tag, attrs, k) => {
+  body = body.replace(/<([a-z][a-z0-9]*)((?:\s[^>]*?)?\sdata-i18n="([^"]+)"[^>]*)>([^<]*)<\/\1>/g, (all, tag, attrs, k) => {
     const v = tr(k); return v == null ? all : `<${tag}${attrs}>${esc(v)}</${tag}>`;
   });
   // attributes: data-i18n-attr="aria-label:k;placeholder:k2"
-  body = body.replace(/<([a-z][a-z0-9]*)(\s[^>]*?\sdata-i18n-attr="([^"]+)"[^>]*)>/g, (all, tag, attrs, spec) => {
+  body = body.replace(/<([a-z][a-z0-9]*)((?:\s[^>]*?)?\sdata-i18n-attr="([^"]+)"[^>]*)>/g, (all, tag, attrs, spec) => {
     let a = attrs;
     for (const pair of spec.split(";")) {
       const [attr, k] = pair.split(":"); const v = tr(k); if (v == null) continue;
@@ -190,7 +213,7 @@ function rewriteLinks(body, lang, href, defaults) {
     }
     const m = /^([a-z0-9-]+)\.html(\?[^#"]*)?(#[^"]*)?$/.exec(v);
     if (!m || !ROUTES[m[1]]) return all;
-    const sp = new URLSearchParams((m[2] || "").slice(1)); sp.delete("lang");
+    const sp = new URLSearchParams((m[2] || "").slice(1).replace(/&amp;/g, "&")); sp.delete("lang");
     const id = sp.get("id") || defaults[m[1]]; sp.delete("id");
     const qs = sp.toString();
     return ` ${attr}="${href(routeOf(m[1], lang, id))}${qs ? "?" + qs.replace(/&/g, "&amp;") : ""}${m[3] || ""}"`;
@@ -218,8 +241,9 @@ export function buildWeb(ctx) {
     const { css, js, body } = parseTemplate(`${root}/web/templates/${name}.html`);
     const dict = strings(js);
     const outJs = patchJs(js, name, ctx);
-    const v = createHash("sha1").update(css + COVER_CSS + outJs).digest("hex").slice(0, 10);
-    write(`assets/d/${name}.css`, fontCss + "\n" + css + "\n" + COVER_CSS);
+    const allCss = css + "\n" + COVER_CSS + (KIT_PAGES.has(name) ? "\n" + KIT_CSS : "");
+    const v = createHash("sha1").update(allCss + outJs).digest("hex").slice(0, 10);
+    write(`assets/d/${name}.css`, fontCss + "\n" + allCss);
     write(`assets/d/${name}.js`, outJs);
     T[name] = { body, dict, v };
   }

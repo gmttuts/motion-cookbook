@@ -367,8 +367,6 @@ a.link:hover{text-decoration:underline}
 .rcard .media{aspect-ratio:16/10;transition:box-shadow .2s ease}
 .rcard .media.tall img,.rcard .media.tall video{object-fit:contain;background:#0b0c0f}
 .rcard:hover .media,.rcard:focus-within .media{box-shadow:0 0 0 1px var(--line-2)}
-.rcard .media .dur{top:7px;bottom:auto}
-.rcard .media .asp{position:absolute;left:7px;top:7px;padding:2px 5px;border-radius:4px;background:rgba(10,10,12,.66);color:#fff;font:500 11px/1.3 var(--mono)}
 .rcard .media .play{left:auto;right:7px;bottom:7px;width:34px;height:34px;padding:0;gap:0;justify-content:center;font-size:0;border-radius:50%}
 .rcard .media .play{z-index:2}
 .rcard .media .play::after{content:"";position:absolute;inset:-6px}
@@ -377,6 +375,7 @@ a.link:hover{text-decoration:underline}
 .rcard h3 a::after{content:"";position:absolute;inset:0}
 .rcard h3 a:focus-visible{outline:none}
 .rcard:has(h3 a:focus-visible){outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r)}
+.rcard .res{font-size:14px;line-height:1.45;color:var(--ink-2);margin-top:-4px}
 .rcard .meta{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3);min-width:0}
 .rcard .meta .who{display:inline-flex;align-items:center;gap:6px;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rcard .meta .who span{overflow:hidden;text-overflow:ellipsis}
@@ -479,6 +478,7 @@ a.link:hover{text-decoration:underline}
 }
 .uses-row{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 
+@media (max-width:760px){.tb-row .field input,.tb-row .btn{height:44px}main .chip{height:44px;border-radius:22px;padding:0 14px}}
 </style>
 </head>
 <body>
@@ -523,16 +523,14 @@ a.link:hover{text-decoration:underline}
   <div class="wrap">
     <a class="brand" href="index.html" data-keep-lang><i aria-hidden="true"></i><b>Motion Cookbook</b></a>
     <nav class="nav" aria-label="Chính" data-i18n-attr="aria-label:nav.label">
-      <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a>
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a>
       <a data-nav="skills" href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a>
-      <a data-nav="collections" href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a>
-      <a data-nav="recipes" href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a>
-      <a data-nav="agents" class="cta" href="agents.html" data-keep-lang data-i18n="nav.agents">Dùng với agent</a>
+      <a data-nav="agents" href="agents.html" data-keep-lang data-i18n="nav.agents">Cách dùng</a>
     </nav>
     <span class="spacer"></span>
     <button class="searchbtn" type="button" data-open-cmdk aria-haspopup="dialog">
       <svg class="ic"><use href="#i-search"/></svg>
-      <span data-i18n="search.btn">Tìm prompt, skill, bộ sưu tập…</span>
+      <span data-i18n="search.btn">Tìm mẫu, thử “bảng giá”, “nút bấm”</span>
       <kbd data-kbd-mod>⌘K</kbd>
     </button>
     <div class="tools">
@@ -554,11 +552,10 @@ a.link:hover{text-decoration:underline}
     <div class="grab"></div>
     <div class="sheet-h"><h2 id="menu-h">Motion Cookbook</h2><button class="iconbtn" type="button" data-close aria-label="Đóng" data-i18n-attr="aria-label:close"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <nav aria-label="Chính" data-i18n-attr="aria-label:nav.label">
-      <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Prompt</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Mẫu</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Bộ sưu tập</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="recipes" href="recipes.html" data-keep-lang><span data-i18n="nav.recipes">Công thức</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Dùng với agent</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
     </nav>
     <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px">
@@ -571,7 +568,7 @@ a.link:hover{text-decoration:underline}
 <main id="main">
   <div class="wrap">
     <header class="pagehead">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-keep-lang data-i18n="crumb.home">Trang chủ</a><span class="sep">/</span><span data-i18n="rc.recipes">Công thức</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-keep-lang data-i18n="crumb.home">Trang chủ</a><span class="sep">/</span><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a><span class="sep">/</span><span class="cur" aria-current="page" data-i18n="rs.title">Công thức video</span></nav>
       <h1 id="rs-title" data-i18n="rs.title">Công thức video</h1>
       <p class="lead" id="rs-lead"></p>
       <div class="counts" id="counts"></div>
@@ -627,16 +624,16 @@ a.link:hover{text-decoration:underline}
     <div>
       <h4 data-i18n="foot.browse">Duyệt</h4>
       <ul>
-        <li><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a></li>
+        <li><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a></li>
         <li><a href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a></li>
-        <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a></li>
-        <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a></li>
+        <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Nơi tìm thêm</a></li>
+        <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức video</a></li>
       </ul>
     </div>
     <div>
       <h4 data-i18n="foot.agents">Cho agent</h4>
       <ul>
-        <li><a href="agents.html" data-keep-lang data-i18n="foot.plugin">Plugin và MCP</a></li>
+        <li><a href="agents.html#start" data-keep-lang data-i18n="foot.plugin">Plugin và MCP</a></li>
         <li><a class="mono" href="../site/llms.txt">llms.txt</a></li>
         <li><a class="mono" href="../site/llms-full.txt">llms-full.txt</a></li>
         <li><a class="mono" href="../site/api/catalog.json">/api/*.json</a></li>
@@ -701,8 +698,8 @@ const params = () => new URLSearchParams(location.search);
 /* ---------- strings ---------- */
 const S = {
   vi: {
-    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Prompt", "nav.skills": "Skill", "nav.collections": "Bộ sưu tập", "nav.recipes": "Công thức", "nav.agents": "Dùng với agent",
-    "search.btn": "Tìm prompt, skill, bộ sưu tập…", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
+    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.agents": "Cách dùng",
+    "search.btn": "Tìm mẫu, thử “bảng giá”, “nút bấm”", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
     "lang.label": "Ngôn ngữ", "theme.toggle": "Đổi giao diện sáng/tối", "theme.label": "Giao diện", "theme.light": "Sáng", "theme.dark": "Tối", "menu.open": "Mở menu", close: "Đóng",
     "k.move": "chọn", "k.open": "mở", "k.copy": "chép prompt / lệnh cài", "k.scope": "đổi phạm vi", "k.btns": "tới các nút",
     "foot.about": "Thư mục skill, bộ sưu tập và thư viện prompt motion, cùng các công thức video có demo tiếng Việt và tiếng Anh. Mỗi mục ghi rõ nguồn và giấy phép.",
@@ -724,8 +721,8 @@ const S = {
     noInstall: "Không có lệnh cài một dòng",
   },
   en: {
-    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Prompts", "nav.skills": "Skills", "nav.collections": "Collections", "nav.recipes": "Recipes", "nav.agents": "Use with agents",
-    "search.btn": "Search prompts, skills, collections…", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
+    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.agents": "How to use",
+    "search.btn": "Search, try “pricing”, “button”", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
     "lang.label": "Language", "theme.toggle": "Toggle light/dark theme", "theme.label": "Theme", "theme.light": "Light", "theme.dark": "Dark", "menu.open": "Open menu", close: "Close",
     "k.move": "select", "k.open": "open", "k.copy": "copy prompt / install", "k.scope": "change scope", "k.btns": "to the buttons",
     "foot.about": "A directory of motion skills, collections and a prompt library, plus video recipes with Vietnamese and English demos. Every item names its source and licence.",
@@ -753,7 +750,7 @@ const L = {
     en: { "ui-animation": "UI animation", "kinetic-type": "Kinetic type", general: "General", explainer: "Explainer", "3d": "3D", "ui-demo": "UI demo", charts: "Charts", "launch-video": "Launch video", transition: "Transition", logo: "Logo", background: "Background", captions: "Captions", showreel: "Showreel", "social-vertical": "Vertical social", editing: "Editing", principles: "Motion principles" },
   },
   engine: { canvas: "Canvas 2D", "html-css": "HTML/CSS", three: "Three.js", svg: "SVG", gsap: "GSAP", other: { vi: "Khác", en: "Other" }, remotion: "Remotion", manim: "Manim", hyperframes: "HyperFrames", ffmpeg: "FFmpeg", "motion-dev": "Motion", blender: "Blender", lottie: "Lottie", rive: "Rive", "after-effects": "After Effects", davinci: "DaVinci Resolve", capcut: "CapCut", premiere: "Premiere Pro", openmotion: "OpenMotion", "motion-canvas": "Motion Canvas", mixed: { vi: "Nhiều engine", en: "Mixed" }, fframes: "fframes" },
-  agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Cursor", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
+  agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Grok Build (Cursor)", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
   kind: {
     vi: { skill: "skill", "skill-pack": "bộ skill", plugin: "plugin", toolkit: "bộ công cụ", mcp: "MCP", gallery: "thư viện video", "prompt-repo": "kho GitHub", "awesome-list": "danh sách awesome", "template-pack": "bộ template", marketplace: "chợ prompt", newsletter: "bản tin", showcase: "trưng bày" },
     en: { skill: "skill", "skill-pack": "skill pack", plugin: "plugin", toolkit: "toolkit", mcp: "MCP", gallery: "video gallery", "prompt-repo": "GitHub repo", "awesome-list": "awesome list", "template-pack": "template pack", marketplace: "marketplace", newsletter: "newsletter", showcase: "showcase" },
@@ -1177,7 +1174,7 @@ document.addEventListener("keydown", (e) => {
 /* ---------- boot ---------- */
 function boot(page) {
   document.body.dataset.page = page;
-  $$(`[data-nav="${page}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
+  $$(`[data-nav="${{ recipes: "prompts", compare: "agents" }[page] || page}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
   applyI18n(); bindPalette();
   window.addEventListener("popstate", () => { const l = params().get("lang") === "en" ? "en" : "vi"; if (l !== lang) { lang = l; applyI18n(); listeners.forEach((f) => f(lang)); } });
   // No idle warm-up: the ~1.2 MB prompt index loads on first palette open (or on hover/focus of the search button).
@@ -1197,7 +1194,7 @@ const CMD_BASE = "https://gmtcity.com/motion-cookbook/";
 const cmd = (s) => String(s ?? "").replace(/https?:\/\/(127\.0\.0\.1|localhost):\d+\//g, CMD_BASE);
 const ENGINES = ["hyperframes", "remotion", "fframes"];
 Object.assign(MC.S.vi, {
-  "crumb.home": "Trang chủ", "rc.recipes": "Công thức", "rc.all": "Tất cả công thức", "rc.elements": "Remotion Elements", "rc.compare": "So sánh engine",
+  "crumb.home": "Trang chủ", "rc.recipes": "Công thức video", "rc.all": "Tất cả công thức", "rc.elements": "Remotion Elements", "rc.compare": "So sánh engine",
   copyInstallShort: "Chép lệnh cài", openRecipe: "Mở công thức", verifiedOn: (d) => `Kiểm tra ${d}`, bilingual: "VI + EN",
   rel_original: "Tự viết", rel_adapted: "Phỏng theo", sec: (n) => `${n} s`, playPv: "Phát video xem trước",
   fiction: "Thương hiệu “Nhịp” trong demo là hư cấu; số liệu và trích dẫn là nội dung mẫu.", takedown: "Gỡ nội dung",
@@ -1205,7 +1202,7 @@ Object.assign(MC.S.vi, {
   loadErr: "Không tải được dữ liệu. Thử tải lại trang.",
 });
 Object.assign(MC.S.en, {
-  "crumb.home": "Home", "rc.recipes": "Recipes", "rc.all": "All recipes", "rc.elements": "Remotion Elements", "rc.compare": "Engine comparison",
+  "crumb.home": "Home", "rc.recipes": "Video recipes", "rc.all": "All recipes", "rc.elements": "Remotion Elements", "rc.compare": "Engine comparison",
   copyInstallShort: "Copy install", openRecipe: "Open recipe", verifiedOn: (d) => `Checked ${d}`, bilingual: "VI + EN",
   rel_original: "Original", rel_adapted: "Adapted", sec: (n) => `${n} s`, playPv: "Play preview",
   fiction: "The “Nhịp” brand in the demos is fictional; figures and quotes are sample content.", takedown: "Takedown",
@@ -1247,9 +1244,10 @@ function tile(it, o = {}) {
   const l = MC.lang; const title = shortTitle(it);
   const v = o.byId ? variants(it, o.byId) : [];
   return `<article class="rcard" data-hover-host data-id="${esc(it.id)}">
-    <div class="media-wrap"><div class="media${tall(it) ? " tall" : ""}" data-video="${esc(vid(it.id))}"><img src="${esc(poster(it.id))}" alt="${esc(title)}" loading="${o.eager ? "eager" : "lazy"}" decoding="async" width="${it.format.width}" height="${it.format.height}"><button class="play" type="button" aria-label="${esc(t("playPv"))}: ${esc(title)}"><svg class="ic"><use href="#i-play"/></svg></button><span class="dur">${esc(t("sec", num(it.format.duration_s)))}</span>${tall(it) ? `<span class="asp">${esc(it.format.aspect)}</span>` : ""}</div>
+    <div class="media-wrap"><div class="media${tall(it) ? " tall" : ""}" data-video="${esc(vid(it.id))}"><img src="${esc(poster(it.id))}" alt="${esc(title)}" loading="${o.eager ? "eager" : "lazy"}" decoding="async" width="${it.format.width}" height="${it.format.height}"><button class="play" type="button" aria-label="${esc(t("playPv"))}: ${esc(title)}"><svg class="ic"><use href="#i-play"/></svg></button></div>
     ${o.noCopy ? "" : `<div class="acts"><button class="btn sm" type="button" data-rc-copy="${esc(it.id)}" aria-label="${esc(t("copyInstallShort"))}: ${esc(title)}">${MC.copyLabel(t("copyInstallShort"))}</button></div>`}</div>
     <h3><a href="${href(it.id)}">${esc(title)}</a></h3>
+    <p class="res">${esc(MC_RESULT(it, l))}${tall(it) ? ` · ${esc(t("tall"))}` : ""}</p>
     <div class="meta"><span class="who">${dot(it.engine)}<span>${esc(eng(it.engine))} · ${esc(kind(it.kind))} · ${esc((it.video_type || []).map(vt).join(", "))}</span></span><span class="badge vi" title="${esc(l === "vi" ? "Demo tiếng Việt và tiếng Anh" : "Vietnamese and English demos")}">${esc(t("bilingual"))}</span></div>
     ${o.group && v.length > 1 ? `<div class="vars" aria-label="Engine">${v.map((x) => `<a href="${href(x.id)}"${x.id === it.id ? ' aria-current="true"' : ""}>${dot(x.engine)}${esc(eng(x.engine))}</a>`).join("")}</div>` : `<div class="cr"><svg class="ic"><use href="#i-check"/></svg><span>${esc(t("verifiedOn", MC.fmtDate(it.checked_at)))} · ${esc(t("rel_" + it.relationship))} · ${esc(it.license)}</span></div>`}
   </article>`;
@@ -1268,17 +1266,17 @@ return { shortTitle, CMD_BASE, cmd, ENGINES, VT, KIND, vt, kind, eng, dot, num, 
 })();
 
 (() => {
-const { $, $$, esc, t, pick, withLang, fold } = MC;
+const { $, $$, esc, t, pick, withLang } = MC;
 Object.assign(MC.S.vi, {
   "rs.title": "Công thức video", "rs.searchLabel": "Tìm công thức", "rs.ph": "Tìm tên, mô tả, thẻ…", "rs.group": "Gộp theo brief", "rs.sort": "Sắp xếp", "rs.filters": "Bộ lọc", "rs.clear": "Xoá tất cả",
   "rs.howH": "Mỗi công thức gồm những gì", "rs.licNote": "Mã của mọi công thức là Apache-2.0; các mục Remotion cần thêm giấy phép của Remotion.", "rs.method": "Cách kiểm tra →",
-  lead: "Cảnh video do Motion Cookbook tự viết và tự render. Mỗi công thức có demo tiếng Việt và tiếng Anh từ cùng một mã, được kiểm tra khi build, và cài bằng một lệnh vào dự án HyperFrames hoặc Remotion, hay chạy thành crate fframes.",
+  lead: "Video mẫu do Motion Cookbook tự làm. Mở một công thức để điền nội dung của bạn rồi chép cho trợ lý AI. Ai biết code thì lấy luôn mã nguồn và lệnh cài.", shelf: "Xem chung với mọi mẫu khác",
   leadEl: "Các công thức Remotion của thư viện, mỗi mục là một Remotion Element. Thêm cả thư viện vào Remotion Studio để xem trước và kéo thả, hoặc cài từng mục bằng lệnh của nó.",
   cnt: (n, e, b, d) => [`<b>${n}</b> công thức`, e, `<b>${b}</b> brief dựng trên nhiều engine`, `kiểm tra gần nhất <b>${d}</b>`],
   allE: "Mọi engine", allK: "Mọi loại", allU: "Tất cả", engineL: "Engine", kindL: "Loại", useL: "Dùng cho", sortL: "Sắp xếp",
   sRec: "Đề xuất", sShort: "Ngắn nhất", sLong: "Dài nhất", sNew: "Mới kiểm tra", sAz: "Tên A–Z",
   res: (n) => `<b>${n}</b> công thức`, resG: (g, n) => `<b>${g}</b> brief · ${n} công thức`, showN: (n) => `Xem ${n} công thức`,
-  emptyT: "Không có công thức nào khớp.", emptyP: "Thử bỏ bớt bộ lọc:", rm: "Bỏ bộ lọc",
+  emptyT: "Chưa có công thức nào khớp.", emptyP: "Bỏ bớt một bộ lọc:", emptyA: "Tìm trong tất cả các mẫu", tall: "khung dọc", rm: "Bỏ bộ lọc",
   elH: "Remotion Elements", elLib: "Thêm thư viện vào Remotion Studio (Remotion ≥ 4.0.547):", elOne: "Hoặc cài một mục: rê chuột vào thẻ và bấm “Chép lệnh cài”, hay mở công thức để xem props.",
   briefN: (n) => `${n} engine`,
   h1t: "Video demo VI + EN", h1p: "Render từ chính mã của công thức, một bản tiếng Việt và một bản tiếng Anh.",
@@ -1289,13 +1287,13 @@ Object.assign(MC.S.vi, {
 Object.assign(MC.S.en, {
   "rs.title": "Video recipes", "rs.searchLabel": "Search recipes", "rs.ph": "Search name, description, tags…", "rs.group": "Group by brief", "rs.sort": "Sort", "rs.filters": "Filters", "rs.clear": "Clear all",
   "rs.howH": "What every recipe includes", "rs.licNote": "All recipe code is Apache-2.0; Remotion entries also need Remotion's own licence.", "rs.method": "How we check →",
-  lead: "Video scenes Motion Cookbook writes and renders itself. Each recipe has Vietnamese and English demos from the same code, is checked on every build, and installs with one command into a HyperFrames or Remotion project, or runs as an fframes crate.",
+  lead: "Example videos made by Motion Cookbook. Open a recipe, fill in your own content and copy it for your AI assistant. If you write code, take the source and the install command.", shelf: "See them with all the other templates",
   leadEl: "The library's Remotion recipes, each one a Remotion Element. Add the whole library to Remotion Studio to preview and drag them in, or install one with its own command.",
   cnt: (n, e, b, d) => [`<b>${n}</b> recipes`, e, `<b>${b}</b> briefs built on several engines`, `last checked <b>${d}</b>`],
   allE: "All engines", allK: "All kinds", allU: "All", engineL: "Engine", kindL: "Kind", useL: "Use", sortL: "Sort",
   sRec: "Recommended", sShort: "Shortest", sLong: "Longest", sNew: "Recently checked", sAz: "Name A–Z",
   res: (n) => `<b>${n}</b> recipes`, resG: (g, n) => `<b>${g}</b> briefs · ${n} recipes`, showN: (n) => `Show ${n} recipes`,
-  emptyT: "No recipes match.", emptyP: "Try removing some filters:", rm: "Remove filter",
+  emptyT: "No recipe matches yet.", emptyP: "Remove a filter:", emptyA: "Search all templates", tall: "vertical", rm: "Remove filter",
   elH: "Remotion Elements", elLib: "Add the library to Remotion Studio (Remotion ≥ 4.0.547):", elOne: "Or install one: hover a card and press “Copy install”, or open the recipe to see its props.",
   briefN: (n) => `${n} engines`,
   h1t: "VI + EN demo videos", h1p: "Rendered from the recipe's own code, once in Vietnamese and once in English.",
@@ -1309,7 +1307,9 @@ let items = [], byId = {}, docs = new Map(), briefN = {}, vRank = {};
 function readURL() { const p = MC.params(); st.q = p.get("q") || ""; st.engine = p.get("engine") || ""; st.kind = p.get("kind") || ""; st.use = (p.get("use") || "").split(",").filter(Boolean); st.sort = p.get("sort") || "rec"; st.group = p.get("group") === "brief"; st.view = p.get("view") === "elements" ? "elements" : ""; }
 function writeURL() { MC.setParams({ view: st.view || null, q: st.q || null, engine: st.view ? null : st.engine || null, kind: st.kind || null, use: st.use, sort: st.sort === "rec" ? null : st.sort, group: st.group ? "brief" : null }); }
 const engOf = () => (st.view === "elements" ? "remotion" : st.engine);
-const matchQ = (it) => !st.q || fold(st.q).split(/\s+/).filter(Boolean).every((tk) => docs.get(it.id).includes(tk));
+let hits = null; // ids that match the search box; null when it is empty
+function runSearch() { hits = null; if (!st.q) return; for (const loose of [false, true]) { hits = new Set(items.filter((it) => MC_MATCH(st.q, it, () => it.title.vi + " " + it.title.en, () => docs.get(it.id), loose)).map((it) => it.id)); if (hits.size) return; } }
+const matchQ = (it) => !hits || hits.has(it.id);
 function pass(it, skip) {
   if (!matchQ(it)) return false;
   const e = engOf(); if (skip !== "engine" && e && it.engine !== e) return false;
@@ -1330,7 +1330,7 @@ const sortLabel = { rec: "sRec", short: "sShort", long: "sLong", new: "sNew", az
 const segBtn = (attr, v, label, n, on, extra = "") => `<button type="button" ${attr}="${esc(v)}" aria-pressed="${on}"${n === 0 && !on ? ' disabled' : ""}>${extra}${esc(label)}<span class="n">${n}</span></button>`;
 
 function render() {
-  const filtered = items.filter((it) => pass(it)).sort(sorters[st.sort]); writeURL();
+  runSearch(); const filtered = items.filter((it) => pass(it)).sort(sorters[st.sort]); writeURL();
   const el = st.view === "elements";
   // head
   const eTot = R.ENGINES.map((e) => `<b>${items.filter((x) => x.engine === e).length}</b> ${esc(R.eng(e))}`).join(" · ");
@@ -1374,12 +1374,13 @@ function render() {
   if (st.engine && !el) chips.push(["engine", st.engine, R.eng(st.engine)]);
   if (st.kind) chips.push(["kind", st.kind, R.kind(st.kind)]);
   st.use.forEach((u) => chips.push(["use", u, R.vt(u)]));
+  try { sessionStorage.setItem("mc-results", JSON.stringify({ ids: [], recipes: filtered.map((x) => x.id), all: filtered.map((x) => "e/" + x.id), titles: filtered.map((x) => ({ vi: x.title.vi, en: x.title.en })), url: location.pathname + location.search })); } catch {}
   // group
   let shown = filtered;
   if (st.group) { const seen = new Set(); shown = filtered.filter((it) => { const b = R.briefOf(it); if (seen.has(b)) return false; seen.add(b); return true; }); }
   $("#act").innerHTML = `<span class="count">${st.group ? t("resG", shown.length, filtered.length) : t("res", filtered.length)}</span>` + chips.map(([k, v, l]) => `<button class="chip" type="button" data-rm="${k}" data-v="${esc(v)}" aria-label="${esc(t("rm"))}: ${esc(l)}">${esc(l)}<svg class="ic x"><use href="#i-x"/></svg></button>`).join("") + (chips.length ? `<button class="clear" type="button" data-clear>${esc(t("rs.clear"))}</button>` : "");
   if (!filtered.length) {
-    $("#results").innerHTML = `<div class="empty-st"><h2>${esc(t("emptyT"))}</h2><p>${esc(t("emptyP"))}</p><div class="chips">${chips.map(([k, v, l]) => `<button class="chip" type="button" data-rm="${k}" data-v="${esc(v)}">${esc(l)}<svg class="ic x"><use href="#i-x"/></svg></button>`).join("")}</div></div>`;
+    $("#results").innerHTML = `<div class="empty-st"><h2>${esc(t("emptyT"))}</h2><p>${esc(t("emptyP"))}</p><div class="chips">${chips.map(([k, v, l]) => `<button class="chip" type="button" data-rm="${k}" data-v="${esc(v)}">${esc(l)}<svg class="ic x"><use href="#i-x"/></svg></button>`).join("")}</div><p style="margin-top:18px"><a class="link" href="${withLang("prompt-library.html" + (st.q ? "?q=" + encodeURIComponent(st.q) : ""))}">${esc(t("emptyA"))}</a></p></div>`;
     return;
   }
   $("#results").innerHTML = `<div class="rgrid">${shown.map((it, i) => R.tile(it, { byId, group: st.group, eager: i < 4 })).join("")}</div>`;
@@ -1410,7 +1411,7 @@ async function init() {
   try {
     const d = await MC.load("catalog"); items = d.items; items.forEach((it, i) => { it._i = i; byId[it.id] = it; });
     items.forEach((it) => { const b = R.briefOf(it); briefN[b] = (briefN[b] || 0) + 1; vRank[it.id] = R.variants(it, byId).findIndex((x) => x.id === it.id); });
-    items.forEach((it) => docs.set(it.id, fold([it.id, it.title.vi, it.title.en, it.summary.vi, it.summary.en, it.tags.join(" "), it.engine, R.eng(it.engine), it.kind, R.KIND.vi[it.kind], R.KIND.en[it.kind], it.video_type.map((v) => `${v} ${R.VT.vi[v]} ${R.VT.en[v]}`).join(" ")].join(" "))));
+    items.forEach((it) => docs.set(it.id, [it.id, it.title.vi, it.title.en, it.summary.vi, it.summary.en, it.tags.join(" "), it.engine, R.eng(it.engine), it.kind, R.KIND.vi[it.kind], R.KIND.en[it.kind], it.video_type.map((v) => `${v} ${R.VT.vi[v]} ${R.VT.en[v]}`).join(" ")].join(" ")));
     render();
   } catch (e) { $("#results").innerHTML = `<div class="notice">${esc(t("loadErr"))}</div>`; console.warn(e); }
 }

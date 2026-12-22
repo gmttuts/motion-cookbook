@@ -342,6 +342,19 @@ if (PL.errors.length) { console.error(PL.errors.join("\n")); process.exit(1); }
   PL.sources.sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
   PL.items.sort((a, b) => rank(a.source) - rank(b.source));
 }
+// A prompt's code may read theme tokens that its author keeps in a separate stylesheet (prompt-library/tokens/<source>.json).
+// The ones it uses go in front of the code, with the author's own values, so it also works on an empty page.
+for (const src of PL.sources) {
+  const f = join(ROOT, "prompt-library", "tokens", `${src.id}.json`);
+  if (!existsSync(f)) continue;
+  const T = JSON.parse(readFileSync(f, "utf8"));
+  for (const it of PL.items.filter((x) => x.source === src.id && x.code)) {
+    const used = [...new Set([...it.code.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]))].filter((k) => T.light[k] && !new RegExp(`${k}\\s*:`).test(it.code));
+    if (!used.length) continue;
+    const css = (o) => used.filter((k) => o[k]).map((k) => `${k}:${o[k]}`).join(";");
+    it.code = `<!-- Theme colours, ${T.license}, ${T.attribution}: ${T.source_url} -->\n<style>\n:root{${css(T.light)}}\n@media (prefers-color-scheme:dark){:root{${css(T.dark)}}}\n</style>\n${it.code}`;
+  }
+}
 const plUrl = (lang) => (lang === "vi" ? "/prompt-library/" : "/en/prompt-library/");
 const pUrl = (lang, id) => (lang === "vi" ? `/p/${id}/` : `/en/p/${id}/`);
 const plSource = Object.fromEntries(PL.sources.map((x) => [x.id, x]));
@@ -631,12 +644,12 @@ const cmpData = (lang) => `<template id="cmp-data">${pairs.map((ids) => `<sectio
   const name = config.name;
   const H = {
     index: { vi: [`${name.vi}: trọn bộ công thức motion, không giấu một dòng`, config.tagline.vi], en: [`${name.en}: full motion recipes, not a line hidden`, config.tagline.en] },
-    "prompt-library": { vi: [`Thư viện prompt motion · ${name.vi}`, `${PL.items.length} prompt motion có giấy phép mở, ${Object.keys(PLPREV).length} prompt có video xem trước, ghi rõ nguồn, tác giả và giấy phép.`], en: [`Motion prompt library · ${name.en}`, `${PL.items.length} openly licensed motion prompts, ${Object.keys(PLPREV).length} with a preview video, each with its source, author and licence.`] },
-    skills: { vi: [`Skill, plugin và MCP cho motion · ${name.vi}`, `${DIR.skills.length} skill, plugin và MCP server giúp agent làm hoạt hình, video và motion bằng code.`], en: [`Motion skills, plugins and MCP servers · ${name.en}`, `${DIR.skills.length} skills, plugins and MCP servers that teach coding agents animation, video and motion in code.`] },
-    collections: { vi: [`Bộ sưu tập prompt motion · ${name.vi}`, `${DIR.prompts.length} thư viện video, kho GitHub và bộ template prompt motion do người khác tuyển chọn.`], en: [`Motion prompt collections · ${name.en}`, `${DIR.prompts.length} video galleries, GitHub repos and template packs of motion prompts curated by others.`] },
+    "prompt-library": { vi: [`Mẫu video và hiệu ứng web · ${name.vi}`, `${api.length} công thức video và ${PL.items.length} prompt motion miễn phí. Chọn mẫu, điền nội dung của bạn, dán vào trợ lý AI. Ghi rõ nguồn và giấy phép.`], en: [`Video templates and web effects · ${name.en}`, `${api.length} video recipes and ${PL.items.length} motion prompts, free. Pick one, fill in your content, paste it into your AI assistant. Sources and licences included.`] },
+    skills: { vi: [`Skill cho trợ lý AI · ${name.vi}`, `${DIR.skills.length} skill, plugin và MCP server giúp agent làm hoạt hình, video và motion bằng code.`], en: [`Skills for your AI assistant · ${name.en}`, `${DIR.skills.length} skills, plugins and MCP servers that teach coding agents animation, video and motion in code.`] },
+    collections: { vi: [`Nơi tìm thêm · ${name.vi}`, `${DIR.prompts.length} thư viện video, kho GitHub và bộ template prompt motion do người khác tuyển chọn.`], en: [`More sources · ${name.en}`, `${DIR.prompts.length} video galleries, GitHub repos and template packs of motion prompts curated by others.`] },
     recipes: { vi: [`Công thức video · ${name.vi}`, `${api.length} công thức video do Motion Cookbook viết và render, có demo tiếng Việt và tiếng Anh, cài bằng một lệnh.`], en: [`Video recipes · ${name.en}`, `${api.length} video recipes written and rendered by Motion Cookbook, with Vietnamese and English demos, installable with one command.`] },
-    compare: { vi: [`So sánh engine · ${name.vi}`, "Cùng một brief dựng trên HyperFrames, Remotion và fframes, render từ mã trong thư viện."], en: [`Engine comparison · ${name.en}`, "The same brief built on HyperFrames, Remotion and fframes, rendered from the code in this library."] },
-    agents: { vi: [`Dùng Motion Cookbook trong agent · ${name.vi}`, "Cài plugin Claude Code, MCP server, llms.txt và JSON API để agent tìm prompt, skill và công thức motion."], en: [`Use Motion Cookbook from your agent · ${name.en}`, "The Claude Code plugin, MCP server, llms.txt and JSON API that let agents find motion prompts, skills and recipes."] },
+    compare: { vi: [`So sánh công cụ dựng video · ${name.vi}`, "Cùng một brief dựng trên HyperFrames, Remotion và fframes, render từ mã trong thư viện."], en: [`Compare video tools · ${name.en}`, "The same brief built on HyperFrames, Remotion and fframes, rendered from the code in this library."] },
+    agents: { vi: [`Cách dùng · ${name.vi}`, "Ba bước cho người mới: chọn mẫu, điền nội dung, dán vào trợ lý AI. Cài plugin Claude Code, MCP server, llms.txt và JSON API để agent tìm prompt, skill và công thức motion."], en: [`How to use · ${name.en}`, "Three steps for newcomers: pick a template, fill in your content, paste it into an AI assistant. The Claude Code plugin, MCP server, llms.txt and JSON API that let agents find motion prompts, skills and recipes."] },
     about: { vi: [`Giới thiệu, phương pháp, nguồn và giấy phép · ${name.vi}`, "Motion Cookbook thu thập prompt thế nào, làm video xem trước ra sao, và mỗi phần thuộc giấy phép nào."], en: [`About, method, sources and licences · ${name.en}`, "How Motion Cookbook gathers prompts, how the preview videos are made, and which licence covers each part."] },
   };
   const site = { "@type": "WebSite", name: name.en, url: abs("/") };

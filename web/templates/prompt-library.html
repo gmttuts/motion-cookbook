@@ -344,135 +344,227 @@ a.link:hover{text-decoration:underline}
   .searchbtn{height:38px;flex:1 1 0;max-width:none;font-size:13.5px}
 }
 </style>
-<title>Thư viện prompt motion · Motion Cookbook</title>
-<meta name="description" content="874 prompt motion có giấy phép mở, 472 prompt có video xem trước, 504 prompt có bản tiếng Việt đầy đủ.">
+<title>Mẫu video và hiệu ứng web · Motion Cookbook</title>
+<meta name="description" content="Mẫu video, hiệu ứng web và chuyển động để chép cho trợ lý AI. Có video xem trước, miễn phí, ghi rõ nguồn.">
 <style>
-.tb{position:sticky;top:var(--head);z-index:20;background:var(--bg);padding:12px 0 0;border-bottom:1px solid var(--line)}
-.tb-row{display:flex;gap:8px;align-items:center}
-.tb-row .field{flex:1;max-width:560px}
-.tb-row .grow{flex:1}
-.fbtn .n{font:600 11px var(--mono);min-width:18px;height:18px;border-radius:9px;background:var(--btn-ink);color:var(--btn-ink-fg);display:none;place-items:center;padding:0 5px}
-.fbtn .n.on{display:inline-grid}
-.uses-row{display:flex;gap:6px;padding:12px 0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
-.uses-row::-webkit-scrollbar{display:none}
-.uses-row .chip{flex:none}
-.act-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 0;min-height:52px}
-.act-row .count{font:500 13px var(--mono);color:var(--ink-2);margin-right:6px}
-.act-row .count b{color:var(--ink)}
-.act-row .chip{height:28px;font-size:12.5px;background:var(--bg-sub)}
-.act-row .clear{font-size:13px;color:var(--accent);background:none;border:0;padding:4px 6px;border-radius:var(--r-xs)}
-.act-row .clear:hover{text-decoration:underline;text-underline-offset:3px}
-.act-row .grow{flex:1}
-.mobile-only{display:none}
-.vseg button{width:40px;height:40px;padding:0;justify-content:center}
+/* ---------- The shelf "Mẫu": prompts and recipes in one list, split by what you get ---------- */
+.linkb{appearance:none;border:0;background:none;padding:0;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}
+.linkb:hover{color:var(--ink)}
+.btn.lg{height:46px;padding:0 20px;font-size:15px;font-weight:600;border-radius:10px}
+.mobile-only{display:none!important}
+.pagehead{padding:36px 0 26px}
+.pagehead h1{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1.12}
+.pagehead .lead{font-size:16px;line-height:1.55;max-width:68ch;margin-top:8px}
 
-.browse{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:28px;align-items:start;padding-top:8px}
+/* the three results */
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-bottom:1px solid var(--line)}
+.kinds button{position:relative;display:flex;flex-direction:column;gap:4px;padding:0 0 18px;border:0;background:none;text-align:left;color:var(--ink-3)}
+.kinds button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease-out)}
+.kinds button[aria-pressed=true]::after{transform:none}
+.kinds button:hover .k-t,.kinds button[aria-pressed=true] .k-t{color:var(--ink)}
+.kinds button[aria-pressed=true] .k-p{color:var(--ink-2)}
+.k-t{display:flex;align-items:baseline;gap:9px;font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.018em;color:var(--ink-2)}
+.k-t .n{font:500 14px var(--mono);letter-spacing:0;color:var(--ink-3)}
+.k-p{font-size:14.5px;line-height:1.5;text-wrap:pretty;max-width:38ch}
+.k-now{display:none}
+
+/* search, filters, the technical switch */
+.tb{position:sticky;top:var(--head);z-index:20;background:var(--bg);margin-top:6px;padding:14px 0 12px}
+.tb-row{display:flex;gap:8px;align-items:center}
+.tb-row .field{flex:1;max-width:440px}
+.tb-row .field input{height:42px;font-size:15px}
+.tb-row .grow{flex:1}
+.fbtn{height:42px;padding:0 14px;font-size:14.5px}
+.fbtn .n{font:600 12px var(--mono);min-width:20px;height:20px;border-radius:10px;background:var(--btn-ink);color:var(--btn-ink-fg);display:none;place-items:center;padding:0 5px}
+.fbtn .n.on{display:inline-grid}
+.fbtn[aria-expanded=true]{background:var(--bg-hover);border-color:var(--ink-3)}
+.switch{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--ink-2);cursor:pointer;position:relative;min-height:34px;white-space:nowrap}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch i{width:36px;height:21px;border-radius:11px;background:var(--ink-3);position:relative;transition:background-color .16s ease;flex:none}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:var(--bg);transition:transform .2s var(--ease-out)}
+.switch input:checked+i{background:var(--accent)}
+.switch input:checked+i::after{transform:translateX(15px)}
+.switch input:focus-visible+i{outline:2px solid var(--accent);outline-offset:3px}
+.switch:hover{color:var(--ink)}
+.topics{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 2px}
+.topics .chip{height:34px;border-radius:17px;padding:0 13px;font-size:14px;border-color:var(--line-2)}
+.topics .chip .n{font-size:12px}
+
+/* count, active filters, sort, view */
+.act-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:16px 0 0}
+.act-row .count{font-size:15px;color:var(--ink-2)}
+.act-row .count b{font-weight:700;color:var(--ink)}
+.act-row .grow{flex:1}
+.act-row .r{display:flex;gap:8px;align-items:center}
+.act-row .select{height:34px;font-size:14px}
+.act-row .seg button{height:28px;width:34px;padding:0;justify-content:center}
+.ck{display:inline-flex;align-items:center;gap:8px;min-height:34px;font-size:14.5px;color:var(--ink-2);cursor:pointer}
+.ck input{width:17px;height:17px;margin:0;accent-color:var(--accent);cursor:pointer;flex:none}
+.ck:hover{color:var(--ink)}
+.acts-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-top:10px}
+.acts-f:empty,.also:empty{display:none}
+.acts-f .chip{height:30px;font-size:13px;background:var(--bg-sub)}
+.also{margin-top:8px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.also b{color:var(--ink);font-weight:600}
+
+/* cards: picture, name, what you get. Nothing on the picture. */
+.browse{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:28px;align-items:start;padding-top:20px}
 .browse>*{min-width:0}
 .browse.grid{grid-template-columns:1fr}
 .browse.grid .pane{display:none}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
+.tgrid .pcard{gap:0}
+.tgrid .media{aspect-ratio:16/10;border-radius:10px}
+.tgrid .media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent);pointer-events:none}
+.media.tall{background:#0d0f14}.media.tall img,.media.tall video{object-fit:contain}
+.tgrid .pcard:hover .media,.tgrid .pcard:hover .nopv{box-shadow:0 0 0 2px var(--ink)}
+.tgrid h3{margin-top:12px;font-size:16px;line-height:1.35;font-weight:600;letter-spacing:-.008em}
+.tgrid .pcard:hover h3 a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.tgrid .media .play{left:auto;right:8px;bottom:8px;width:36px;height:36px;padding:0;gap:0;justify-content:center;border-radius:50%;z-index:2}
+.tgrid .media .play::before{content:"";position:absolute;inset:-4px}
+.tgrid .media .play .ic{width:14px;height:14px}
+.tgrid .media.playing .play{opacity:0}
+.c-l{display:flex;align-items:flex-start;gap:8px;margin-top:3px;min-height:28px}
+.c-res{flex:1;min-width:0;font-size:14px;line-height:1.45;color:var(--ink-3)}
+.c-cp{position:relative;z-index:2;flex:none;display:grid;place-items:center;width:28px;height:28px;margin:-3px -4px 0 0;padding:0;border:0;border-radius:6px;background:none;color:var(--ink-3);opacity:0;transition:opacity .15s ease}
+.c-cp svg{grid-area:1/1}.c-cp .ok{opacity:0;color:var(--ok)}
+.c-cp.copied .ic{opacity:0}.c-cp.copied .ok{opacity:1}
+.pcard:hover .c-cp,.pcard:focus-within .c-cp,.c-cp.copied{opacity:1}
+.c-cp:hover{background:var(--bg-hover);color:var(--ink)}
+@media (hover:none){.c-cp{display:none}}
+.c-tech{margin-top:7px;padding-top:9px;border-top:1px solid var(--line);display:grid;gap:2px;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.c-tech a{position:relative;z-index:2;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.c-tech a:hover{text-decoration-color:currentColor}
+.c-acts{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.nopv{aspect-ratio:16/10;border-radius:10px;border:1px solid var(--line);background:var(--bg-sub);padding:18px;overflow:hidden;transition:box-shadow .2s ease}
+.nopv p{font-size:14px;line-height:1.55;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.pager{display:grid;justify-items:center;padding:36px 0 0}
+.sk .pic{aspect-ratio:16/10;border-radius:10px;background:var(--sunken)}
+.sk .l1,.sk .l2{height:14px;border-radius:4px;background:var(--sunken);margin-top:14px;width:62%}.sk .l2{height:11px;width:38%;margin-top:10px}
+@media (prefers-reduced-motion:no-preference){.sk{animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.55}}}
+
+/* list view: rows, with a preview beside them */
 .list{outline:none;border-top:1px solid var(--line)}
 .list:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r)}
 .prow{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 10px 10px 8px;border-bottom:1px solid var(--line);cursor:default}
 .prow:hover{background:var(--bg-sub)}
 .prow[aria-selected=true]{background:var(--sel);box-shadow:inset 2px 0 0 var(--accent)}
 .prow .th{position:relative;width:104px;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:var(--sunken);border:1px solid var(--line)}
-.prow .th img{width:100%;height:100%;object-fit:cover}
-.prow .th.txt{display:grid;place-items:center;border-style:dashed;font:500 10.5px var(--mono);color:var(--ink-3);text-align:center;padding:4px}
 .prow .th .media{position:absolute;inset:0;border-radius:0;aspect-ratio:auto!important}
 .prow .th .media .play{left:4px;bottom:4px;height:24px;padding:0 7px 0 5px}
-.prow .th .media .dur{display:none}
 .prow .tx{min-width:0}
-.prow .ttl{font-size:14.5px;font-weight:600;line-height:1.35;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .ttl{font-size:15px;font-weight:600;line-height:1.35;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prow .ttl:hover{text-decoration:underline;text-underline-offset:3px}
-.prow .ttl:focus-visible{outline-offset:1px}
-.prow .m{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden}
-.prow .m .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6;flex:none}
-.prow .sum{font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
-.prow .bd{display:flex;align-items:center;gap:6px;justify-content:flex-end}
-.prow .bd .dur{font:500 11.5px var(--mono);color:var(--ink-3);width:44px;text-align:right}
+.prow .m,.prow .tk{font-size:13.5px;color:var(--ink-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .tk{font-size:13px;color:var(--ink-2)}
 .prow .cp{opacity:0;transition:opacity .15s ease}
 .prow:hover .cp,.prow[aria-selected=true] .cp,.prow:focus-within .cp{opacity:1}
-.skel .th,.skel .ttl,.skel .m{background:var(--sunken);border-radius:4px;color:transparent;border-color:transparent}
-.skel .ttl{height:14px;width:60%}
-.skel .m{height:11px;width:40%;margin-top:8px}
-@media (prefers-reduced-motion:no-preference){.skel .th,.skel .ttl,.skel .m{animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.55}}}
-
-.pane{position:sticky;top:calc(var(--head) + 140px);max-height:calc(100vh - var(--head) - 156px);overflow-y:auto;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);display:flex;flex-direction:column}
-.pane .ph{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--ink-3)}
+.pane{position:sticky;top:calc(var(--head) + 86px);max-height:calc(100vh - var(--head) - 102px);overflow-y:auto;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);display:flex;flex-direction:column}
+.pane .ph{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-3)}
 .pane .pb{padding:14px;display:flex;flex-direction:column;gap:12px}
-.pane .media{border-radius:var(--r)}
-.pane h2{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
-.pane .sum{font-size:14px;color:var(--ink-2)}
-.pane dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:13px}
+.pane .media{border-radius:var(--r);max-height:46vh}
+.pane h2{font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.pane .res{font-size:14px;color:var(--ink-3);margin-top:-8px}
+.pane .sum{font-size:14.5px;color:var(--ink-2)}
+.pane dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:13.5px}
 .pane dt{color:var(--ink-3)}
 .pane dd{margin:0;min-width:0}
+.pane dd a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
 .ex{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-sub)}
-.ex .exh{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+.ex .exh{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
 .ex pre{margin:0;padding:10px 12px;font:12px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:168px;overflow:hidden;color:var(--ink-2);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .pane .acts{display:flex;gap:8px}
 .pane .acts .btn.primary{flex:1}
-.pane .keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink-3);padding:10px 14px;border-top:1px solid var(--line);margin-top:auto}
+.pane .keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink-3);padding:10px 14px;border-top:1px solid var(--line);margin-top:auto}
 .pane .keys span{display:inline-flex;align-items:center;gap:4px}
 
-.pager{display:flex;align-items:center;justify-content:center;gap:14px;padding:20px 0 0;font:500 12.5px var(--mono);color:var(--ink-3)}
-.gridv .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.empty-st{padding:40px 20px;text-align:center;border:1px dashed var(--line-2);border-radius:var(--r-lg);margin-top:8px}
-.empty-st h2{font-size:17px;font-weight:600}
-.empty-st p{color:var(--ink-3);font-size:14px;margin-top:6px}
-.empty-st .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
-.notice{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--warn-line);background:var(--warn-soft);color:var(--warn);border-radius:var(--r);font-size:13.5px;margin-top:10px}
+/* nothing found */
+.empty-st{padding:56px 20px 8px;text-align:center}
+.empty-st h2{font-size:21px;font-weight:700;letter-spacing:-.015em;text-wrap:balance;overflow-wrap:anywhere}
+.empty-st p{color:var(--ink-2);font-size:15px;line-height:1.6;max-width:60ch;margin:6px auto 0;text-wrap:balance}
+.empty-st .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.empty-st .sg{font-size:14px;color:var(--ink-3);margin-top:20px}
+.try4{margin-top:44px}
+.try4 h2{font-size:21px;font-weight:700;letter-spacing:-.015em;margin-bottom:18px}
+.notice{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--warn-line);background:var(--warn-soft);color:var(--warn);border-radius:var(--r);font-size:14px;margin-top:14px}
 
-.srcs{margin-top:48px;border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:260px 1fr;gap:28px}
+/* sources */
+.srcs{margin-top:72px;border-top:1px solid var(--line);padding-top:24px;display:grid;grid-template-columns:260px 1fr;gap:28px}
 .srcs>*{min-width:0}
-.srcs h2{font-size:15px;font-weight:600}
-.srcs p{font-size:13px;color:var(--ink-3);margin-top:4px}
+.srcs h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.srcs p{font-size:14px;color:var(--ink-3);margin-top:4px}
+.srcs p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .srcs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
-.srcs li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.srcs li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .srcs li a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .srcs li a:hover{text-decoration:underline;text-underline-offset:3px}
-.srcs li .n{font:500 12.5px var(--mono);color:var(--ink-3)}
+.srcs li .l{font-size:13px;color:var(--ink-3)}
+.srcs li .n{font:500 12.5px var(--mono);color:var(--ink-3);min-width:3ch;text-align:right}
 
-/* filter panel: popover on desktop, bottom sheet on mobile */
-.fp h3{font-size:13px;font-weight:600;color:var(--ink-2);margin:14px 0 8px}
-.fp h3:first-of-type{margin-top:4px}
+/* filter panel: popover on desktop, bottom sheet on phones */
+.fp-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.fp-g>*{min-width:0}
+.fp h3{font-size:14px;font-weight:600;margin:0 0 9px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.fp h3 small{font-size:13px;font-weight:400;color:var(--ink-3)}
 .fp .opts{display:flex;flex-wrap:wrap;gap:6px}
-.fp .opts .chip{height:30px;font-size:12.5px}
-.fp .fbar{position:sticky;bottom:-16px;display:flex;justify-content:space-between;gap:8px;margin:16px -16px -16px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}
+.fp .opts .chip{height:30px;font-size:13px}
+.fp .chip[data-zero]{opacity:1;color:var(--ink-3);border-color:transparent;background:none}
+.fp .fbar{position:sticky;bottom:-16px;display:flex;justify-content:space-between;gap:8px;margin:20px -16px -16px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface);z-index:1}
 .fp .m-only{display:none}
 @media (min-width:761px){
   #fsheet .scrim{background:transparent}
-  #fsheet .sheet-p{position:absolute;left:var(--fx,0);top:var(--fy,0);bottom:auto;right:auto;width:560px;max-height:min(70vh,560px);border:1px solid var(--line-2);border-radius:var(--r-lg);box-shadow:var(--shadow-pop);padding:16px;opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top left;transition:opacity .16s ease,transform .2s var(--ease-out)}
+  #fsheet .sheet-p{position:absolute;left:var(--fx,0);top:var(--fy,0);bottom:auto;right:auto;width:min(860px,calc(100vw - 48px));max-height:calc(100vh - var(--fy,0px) - 20px);border:1px solid var(--line-2);border-radius:var(--r-lg);box-shadow:var(--shadow-pop);padding:20px 16px 16px;opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top left;transition:opacity .16s ease,transform .2s var(--ease-out)}
   #fsheet.shown .sheet-p{opacity:1;transform:none}
   #fsheet .grab{display:none}
+  .fp-g{padding:0 6px}
 }
-@media (max-width:1180px){.browse{grid-template-columns:minmax(0,1fr) 380px}.gridv .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1180px){.browse{grid-template-columns:minmax(0,1fr) 380px}.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){
-  .browse{grid-template-columns:1fr}
-  .pane{display:none}
   .desk-only{display:none!important}
-  .mobile-only{display:inline-flex}
-  .tb{padding-top:10px}
-  .tb-row .field{max-width:none}
-  .uses-row{margin:0 calc(-1 * var(--gut));padding:10px var(--gut)}
-  .act-row{padding:8px 0;min-height:44px}
-  .act-row .chip{display:none}
-  .prow{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:10px 0}
+  .mobile-only{display:inline-flex!important}
+  .pagehead{padding:20px 0 14px}.pagehead h1{font-size:31px}.pagehead .lead{font-size:15px}
+  .kinds{grid-template-columns:auto auto auto;justify-content:space-between;gap:0 10px}
+  .kinds .k-p,.kinds .k-t .n{display:none}.kinds button{padding:10px 0 13px;min-height:46px}.k-t{font-size:16px;white-space:nowrap}
+  .k-now{display:block;margin-top:12px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+  .tb{padding:10px 0}
+  .tb-row .field{max-width:none}.tb-row .field input{height:46px;font-size:16px}.tb-row .field kbd{display:none}
+  .fbtn{height:46px}
+  .topics{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--gut));padding:2px var(--gut) 4px;scrollbar-width:none}
+  .topics::-webkit-scrollbar{display:none}
+  .topics .chip{flex:none;height:44px;border-radius:22px;padding:0 16px}
+  .act-row{gap:4px 12px;padding-top:14px}
+  .act-row .count{flex:1;min-width:0}.act-row .grow{display:none}
+  .act-row .ck{order:3;flex-basis:100%}
+  .act-row .select{height:44px;font-size:16px;max-width:176px}
+  .fp-v{margin:2px 0 14px}.fp-v .seg{height:auto}.fp-v .seg button{height:44px;padding:0 14px;gap:7px}
+  .ck{min-height:44px}
+  .acts-f .chip{height:40px}.acts-f .linkb,.also .linkb{min-height:32px}
+  .browse{grid-template-columns:1fr;padding-top:14px}
+  .pane{display:none}
+  .tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .tgrid h3{font-size:15px;margin-top:9px}.c-res{font-size:13.5px}.c-l{min-height:0}
+  .nopv{padding:11px}.nopv p{font-size:13px;line-height:1.5;-webkit-line-clamp:4}
+  .c-acts .btn{min-height:44px}
+  .c-tech a{display:inline-block;padding:4px 0}
+  .prow{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:12px 0}
   .prow[aria-selected=true]{background:none;box-shadow:none}
   .prow .th{width:112px}
-  .prow .ttl{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:14.5px}
+  .prow .ttl{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .prow .ttl::after{content:"";position:absolute;inset:0}
-  .prow .th .media .play{z-index:3}
   .prow .th .media{z-index:2}
-  .prow .bd{grid-column:2;justify-content:flex-start;margin-top:-4px}
-  .prow .bd .dur{width:auto;text-align:left}
-  .prow .sum{display:none}
   .prow .cp{display:none}
-  .gridv .pgrid{grid-template-columns:1fr 1fr;gap:16px 10px}
-  .srcs{grid-template-columns:1fr;gap:12px}
+  .pager .btn{width:100%}
+  .empty-st{padding:36px 0 0}.empty-st .chip,.empty-st .btn{height:44px;border-radius:22px;padding:0 16px}
+  .srcs{grid-template-columns:1fr;gap:12px;margin-top:52px}
   .srcs ul{grid-template-columns:minmax(0,1fr)}
-  .fp .m-only{display:block}
-  .fp .sheet-h.m-only{display:flex}
+  .srcs li{min-height:44px;padding:0}.srcs li a{padding:11px 0}
+  .fp-g{grid-template-columns:1fr}
+  .fp .m-only{display:block}.fp .sheet-h.m-only{display:flex}
+  .fp .opts .chip{height:42px;border-radius:21px;padding:0 14px}
+  .fp .fbar .btn{min-height:46px;flex:1}
+  .switch{min-height:48px}
 }
+@media (max-width:374px){.k-t{font-size:14.5px}.fbtn>span:not(.n){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 </style>
 </head>
 <body>
@@ -507,16 +599,14 @@ a.link:hover{text-decoration:underline}
   <div class="wrap">
     <a class="brand" href="index.html" data-keep-lang><i aria-hidden="true"></i><b>Motion Cookbook</b></a>
     <nav class="nav" aria-label="Chính" data-i18n-attr="aria-label:nav.label">
-      <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a>
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a>
       <a data-nav="skills" href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a>
-      <a data-nav="collections" href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a>
-      <a data-nav="recipes" href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a>
-      <a data-nav="agents" class="cta" href="agents.html" data-keep-lang data-i18n="nav.agents">Dùng với agent</a>
+      <a data-nav="agents" href="agents.html" data-keep-lang data-i18n="nav.agents">Cách dùng</a>
     </nav>
     <span class="spacer"></span>
     <button class="searchbtn" type="button" data-open-cmdk aria-haspopup="dialog">
       <svg class="ic"><use href="#i-search"/></svg>
-      <span data-i18n="search.btn">Tìm prompt, skill, bộ sưu tập…</span>
+      <span data-i18n="search.btn">Tìm mẫu, thử “bảng giá”, “nút bấm”</span>
       <kbd data-kbd-mod>⌘K</kbd>
     </button>
     <div class="tools">
@@ -538,11 +628,10 @@ a.link:hover{text-decoration:underline}
     <div class="grab"></div>
     <div class="sheet-h"><h2 id="menu-h">Motion Cookbook</h2><button class="iconbtn" type="button" data-close aria-label="Đóng" data-i18n-attr="aria-label:close"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <nav aria-label="Chính" data-i18n-attr="aria-label:nav.label">
-      <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Prompt</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Mẫu</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Bộ sưu tập</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="recipes" href="recipes.html" data-keep-lang><span data-i18n="nav.recipes">Công thức</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Dùng với agent</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
     </nav>
     <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px">
@@ -555,36 +644,44 @@ a.link:hover{text-decoration:underline}
 <main id="main">
   <div class="wrap">
     <header class="pagehead">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-keep-lang data-i18n="crumb.home">Trang chủ</a><span class="sep">/</span><span data-i18n="nav.prompts">Prompt</span></nav>
-      <h1 data-i18n="pl.title">Thư viện prompt motion</h1>
-      <p class="lead" data-i18n="pl.lead">Prompt có giấy phép mở (CC0, MIT, CC BY) gom từ các kho khác. Mỗi prompt ghi rõ nguồn, tác giả và giấy phép; bản dịch dùng cùng giấy phép với bản gốc.</p>
-      <div class="counts" id="counts"></div>
+      <h1 class="x" data-i18n="pl.title">Mẫu</h1>
+      <p class="lead" data-i18n="pl.lead">Xem trước, thích mẫu nào thì mở mẫu đó, điền nội dung của bạn rồi dán vào trợ lý AI. Tất cả miễn phí và có ghi nguồn.</p>
     </header>
+    <div class="kinds" id="kinds" role="group" aria-label="Bạn muốn nhận được gì" data-i18n-attr="aria-label:pl.kinds">
+      <button type="button" data-get="video" aria-pressed="true"><span class="k-t"><span class="x" data-i18n="k.video">Video</span><span class="n"></span></span><span class="k-p" data-i18n="k.videoP">File MP4 để đăng, trình chiếu hoặc đưa vào phần mềm dựng phim.</span></button>
+      <button type="button" data-get="web" aria-pressed="false"><span class="k-t"><span class="x" data-i18n="k.web">Hiệu ứng web</span><span class="n"></span></span><span class="k-p" data-i18n="k.webP">Nút, menu, nền động chạy ngay trong trình duyệt. Không phải file video.</span></button>
+      <button type="button" data-get="fx" aria-pressed="false"><span class="k-t"><span class="x" data-i18n="k.fx">Chuyển động lẻ</span><span class="n"></span></span><span class="k-p" data-i18n="k.fxP">Một kiểu chuyển động để ghép thêm vào video hoặc trang web đang làm.</span></button>
+    </div>
+    <p class="k-now" id="k-now"></p>
   </div>
   <div class="tb">
-    <div class="wrap">
-      <div class="tb-row">
-        <label class="field">
-          <svg class="ic"><use href="#i-search"/></svg>
-          <span class="sr" data-i18n="pl.searchLabel">Tìm prompt</span>
-          <input id="q" type="search" autocomplete="off" spellcheck="false" data-slash-focus placeholder="Tìm theo tên, mô tả, thẻ…" data-i18n-attr="placeholder:pl.ph" aria-controls="list">
-          <kbd>/</kbd>
-        </label>
-        <button class="btn fbtn" type="button" id="fbtn" aria-haspopup="dialog" aria-expanded="false"><svg class="ic"><use href="#i-filter"/></svg><span class="desk-only" data-i18n="pl.more">Bộ lọc khác</span><span class="mobile-only" data-i18n="pl.filters">Bộ lọc</span><span class="n" id="fbtn-n"></span></button>
-        <span class="grow desk-only"></span>
-        <label class="desk-only"><span class="sr" data-i18n="pl.sort">Sắp xếp</span><select class="select" id="sort"></select></label>
-        <div class="seg desk-only" role="group" aria-label="Kiểu xem" data-i18n-attr="aria-label:pl.view">
-          <button type="button" data-view="grid" aria-pressed="true"><svg class="ic"><use href="#i-grid"/></svg><span data-i18n="pl.grid">Lưới</span></button>
-          <button type="button" data-view="list" aria-pressed="false"><svg class="ic"><use href="#i-list"/></svg><span data-i18n="pl.list">Danh sách</span></button>
-        </div>
-      </div>
-      <div class="uses-row" id="uses" role="group" aria-label="Dùng cho" data-i18n-attr="aria-label:use"></div>
+    <div class="wrap tb-row">
+      <label class="field">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <span class="sr" data-i18n="pl.searchLabel">Tìm trong các mẫu</span>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" data-slash-focus placeholder="Tìm: nút bấm, biểu đồ, phụ đề…" data-i18n-attr="placeholder:pl.ph" aria-controls="results">
+        <kbd>/</kbd>
+      </label>
+      <button class="btn fbtn" type="button" id="fbtn" aria-haspopup="dialog" aria-expanded="false"><svg class="ic"><use href="#i-filter"/></svg><span class="x" data-i18n="pl.filters">Bộ lọc</span><span class="n" id="fbtn-n"></span></button>
+      <span class="grow desk-only"></span>
+      <label class="switch desk-only"><input type="checkbox" role="switch" data-detail><i aria-hidden="true"></i><span class="x" data-i18n="pl.detail">Chi tiết kỹ thuật</span></label>
     </div>
   </div>
   <div class="wrap">
-    <div class="act-row" id="act" aria-live="polite"></div>
+    <div class="topics" id="topics" role="group" aria-label="Nhóm" data-i18n-attr="aria-label:pl.topics" hidden></div>
+    <div class="act-row">
+      <p class="count" id="count" role="status"></p>
+      <label class="ck" id="nopv" hidden><input type="checkbox" data-nopv><span></span></label>
+      <span class="grow"></span>
+      <div class="r">
+        <label><span class="sr" data-i18n="pl.sort">Sắp xếp</span><select class="select" id="sort"><option value="rec" data-i18n="sortRec">Đề xuất</option><option value="az" data-i18n="sortAz">Tên A–Z</option><option value="src" data-i18n="sortSrc">Theo nguồn</option></select></label>
+        <span class="seg desk-only" role="group" aria-label="Kiểu xem" data-i18n-attr="aria-label:pl.view"><button type="button" data-view="grid" aria-pressed="true" aria-label="Lưới" data-i18n-attr="aria-label:pl.grid"><svg class="ic"><use href="#i-grid"/></svg></button><button type="button" data-view="list" aria-pressed="false" aria-label="Danh sách" data-i18n-attr="aria-label:pl.list"><svg class="ic"><use href="#i-list"/></svg></button></span>
+      </div>
+    </div>
+    <div class="acts-f" id="act"></div>
+    <p class="also" id="also"></p>
     <div id="notice"></div>
-    <div class="browse" id="browse">
+    <div class="browse grid" id="browse">
       <div>
         <div id="results"></div>
         <div class="pager" id="pager"></div>
@@ -592,7 +689,7 @@ a.link:hover{text-decoration:underline}
       <aside class="pane" id="pane" aria-label="Xem trước" data-i18n-attr="aria-label:pl.preview"></aside>
     </div>
     <section class="srcs" aria-labelledby="srcs-h">
-      <div><h2 id="srcs-h" data-i18n="pl.srcs">Nguồn và giấy phép</h2><p id="srcs-p"></p><p style="margin-top:8px"><a class="link" href="about.html" data-keep-lang data-i18n="pl.method">Cách chúng tôi chọn và kiểm tra nguồn →</a></p></div>
+      <div><h2 id="srcs-h" data-i18n="pl.srcs">Nguồn và giấy phép</h2><p id="srcs-p"></p><p><a href="about.html" data-keep-lang data-i18n="pl.method">Cách chúng tôi chọn và kiểm tra nguồn</a></p></div>
       <ul id="srcs"></ul>
     </section>
   </div>
@@ -602,8 +699,10 @@ a.link:hover{text-decoration:underline}
   <div class="sheet-p fp">
     <div class="grab"></div>
     <div class="sheet-h m-only"><h2 id="fsheet-h" data-i18n="pl.filters">Bộ lọc</h2><button class="iconbtn" type="button" data-close aria-label="Đóng" data-i18n-attr="aria-label:close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="m-only"><label class="switch"><input type="checkbox" role="switch" data-detail><i aria-hidden="true"></i><span class="x" data-i18n="pl.detailM">Hiện chi tiết kỹ thuật trên thẻ</span></label></div>
+    <div class="m-only fp-v"><span class="seg" role="group" aria-label="Kiểu xem" data-i18n-attr="aria-label:pl.view"><button type="button" data-view="grid" aria-pressed="true"><svg class="ic"><use href="#i-grid"/></svg><span class="x" data-i18n="pl.grid">Lưới</span></button><button type="button" data-view="list" aria-pressed="false"><svg class="ic"><use href="#i-list"/></svg><span class="x" data-i18n="pl.list">Danh sách</span></button></span></div>
     <div id="fp-body"></div>
-    <div class="fbar"><button class="btn ghost" type="button" id="fp-clear" data-i18n="pl.clear">Xoá tất cả</button><button class="btn primary" type="button" data-close id="fp-done"></button></div>
+    <div class="fbar"><button class="btn ghost" type="button" id="fp-clear" data-i18n="pl.clear">Xoá bộ lọc</button><button class="btn primary" type="button" data-close id="fp-done"></button></div>
   </div>
 </div>
 <footer class="foot-site">
@@ -615,16 +714,16 @@ a.link:hover{text-decoration:underline}
     <div>
       <h4 data-i18n="foot.browse">Duyệt</h4>
       <ul>
-        <li><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Prompt</a></li>
+        <li><a href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a></li>
         <li><a href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a></li>
-        <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Bộ sưu tập</a></li>
-        <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức</a></li>
+        <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Nơi tìm thêm</a></li>
+        <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức video</a></li>
       </ul>
     </div>
     <div>
       <h4 data-i18n="foot.agents">Cho agent</h4>
       <ul>
-        <li><a href="agents.html" data-keep-lang data-i18n="foot.plugin">Plugin và MCP</a></li>
+        <li><a href="agents.html#start" data-keep-lang data-i18n="foot.plugin">Plugin và MCP</a></li>
         <li><a class="mono" href="../site/llms.txt">llms.txt</a></li>
         <li><a class="mono" href="../site/llms-full.txt">llms-full.txt</a></li>
         <li><a class="mono" href="../site/api/catalog.json">/api/*.json</a></li>
@@ -689,8 +788,8 @@ const params = () => new URLSearchParams(location.search);
 /* ---------- strings ---------- */
 const S = {
   vi: {
-    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Prompt", "nav.skills": "Skill", "nav.collections": "Bộ sưu tập", "nav.recipes": "Công thức", "nav.agents": "Dùng với agent",
-    "search.btn": "Tìm prompt, skill, bộ sưu tập…", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
+    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.agents": "Cách dùng",
+    "search.btn": "Tìm mẫu, thử “bảng giá”, “nút bấm”", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
     "lang.label": "Ngôn ngữ", "theme.toggle": "Đổi giao diện sáng/tối", "theme.label": "Giao diện", "theme.light": "Sáng", "theme.dark": "Tối", "menu.open": "Mở menu", close: "Đóng",
     "k.move": "chọn", "k.open": "mở", "k.copy": "chép prompt / lệnh cài", "k.scope": "đổi phạm vi", "k.btns": "tới các nút",
     "foot.about": "Thư mục skill, bộ sưu tập và thư viện prompt motion, cùng các công thức video có demo tiếng Việt và tiếng Anh. Mỗi mục ghi rõ nguồn và giấy phép.",
@@ -712,8 +811,8 @@ const S = {
     noInstall: "Không có lệnh cài một dòng",
   },
   en: {
-    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Prompts", "nav.skills": "Skills", "nav.collections": "Collections", "nav.recipes": "Recipes", "nav.agents": "Use with agents",
-    "search.btn": "Search prompts, skills, collections…", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
+    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.agents": "How to use",
+    "search.btn": "Search, try “pricing”, “button”", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
     "lang.label": "Language", "theme.toggle": "Toggle light/dark theme", "theme.label": "Theme", "theme.light": "Light", "theme.dark": "Dark", "menu.open": "Open menu", close: "Close",
     "k.move": "select", "k.open": "open", "k.copy": "copy prompt / install", "k.scope": "change scope", "k.btns": "to the buttons",
     "foot.about": "A directory of motion skills, collections and a prompt library, plus video recipes with Vietnamese and English demos. Every item names its source and licence.",
@@ -741,7 +840,7 @@ const L = {
     en: { "ui-animation": "UI animation", "kinetic-type": "Kinetic type", general: "General", explainer: "Explainer", "3d": "3D", "ui-demo": "UI demo", charts: "Charts", "launch-video": "Launch video", transition: "Transition", logo: "Logo", background: "Background", captions: "Captions", showreel: "Showreel", "social-vertical": "Vertical social", editing: "Editing", principles: "Motion principles" },
   },
   engine: { canvas: "Canvas 2D", "html-css": "HTML/CSS", three: "Three.js", svg: "SVG", gsap: "GSAP", other: { vi: "Khác", en: "Other" }, remotion: "Remotion", manim: "Manim", hyperframes: "HyperFrames", ffmpeg: "FFmpeg", "motion-dev": "Motion", blender: "Blender", lottie: "Lottie", rive: "Rive", "after-effects": "After Effects", davinci: "DaVinci Resolve", capcut: "CapCut", premiere: "Premiere Pro", openmotion: "OpenMotion", "motion-canvas": "Motion Canvas", mixed: { vi: "Nhiều engine", en: "Mixed" }, fframes: "fframes" },
-  agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Cursor", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
+  agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Grok Build (Cursor)", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
   kind: {
     vi: { skill: "skill", "skill-pack": "bộ skill", plugin: "plugin", toolkit: "bộ công cụ", mcp: "MCP", gallery: "thư viện video", "prompt-repo": "kho GitHub", "awesome-list": "danh sách awesome", "template-pack": "bộ template", marketplace: "chợ prompt", newsletter: "bản tin", showcase: "trưng bày" },
     en: { skill: "skill", "skill-pack": "skill pack", plugin: "plugin", toolkit: "toolkit", mcp: "MCP", gallery: "video gallery", "prompt-repo": "GitHub repo", "awesome-list": "awesome list", "template-pack": "template pack", marketplace: "marketplace", newsletter: "newsletter", showcase: "showcase" },
@@ -1165,7 +1264,7 @@ document.addEventListener("keydown", (e) => {
 /* ---------- boot ---------- */
 function boot(page) {
   document.body.dataset.page = page;
-  $$(`[data-nav="${page}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
+  $$(`[data-nav="${{ recipes: "prompts", compare: "agents" }[page] || page}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
   applyI18n(); bindPalette();
   window.addEventListener("popstate", () => { const l = params().get("lang") === "en" ? "en" : "vi"; if (l !== lang) { lang = l; applyI18n(); listeners.forEach((f) => f(lang)); } });
   // No idle warm-up: the ~1.2 MB prompt index loads on first palette open (or on hover/focus of the search button).
@@ -1177,216 +1276,368 @@ window.MC = { THUMBS, $, $$, esc, fold, fixUrl, t, lab, L, S, get lang() { retur
 </script>
 <script>
 (() => {
-const { $, $$, esc, t, lab, L, pick, withLang, fold } = MC;
+const { $, $$, esc, t, lab, L, pick, withLang } = MC;
 Object.assign(MC.S.vi, {
-  "crumb.home": "Trang chủ", "pl.title": "Thư viện prompt motion", "pl.lead": "Prompt có giấy phép mở (CC0, MIT, CC BY) gom từ các kho khác. Mỗi prompt ghi rõ nguồn, tác giả và giấy phép; bản dịch dùng cùng giấy phép với bản gốc.",
-  "pl.searchLabel": "Tìm prompt", "pl.ph": "Tìm theo tên, mô tả, thẻ…", "pl.more": "Bộ lọc khác", "pl.filters": "Bộ lọc", "pl.sort": "Sắp xếp", "pl.view": "Kiểu xem", "pl.list": "Danh sách", "pl.grid": "Lưới", "pl.preview": "Xem trước",
-  "pl.srcs": "Nguồn và giấy phép", "pl.method": "Cách chúng tôi chọn và kiểm tra nguồn →", "pl.clear": "Xoá tất cả",
-  cnt: (n, v, vi) => [`<b>${n}</b> prompt`, `<b>${v}</b> có video`, `<b>${vi}</b> có tiếng Việt đầy đủ`],
-  sortRec: "Đề xuất", sortAz: "A–Z", sortSrc: "Theo nguồn", all: "Tất cả",
-  res: (n) => `${n} kết quả`, showing: (a, b, n) => `${a}–${b} trên ${n}`, loadMore: (k) => `Tải thêm ${k}`,
-  fEngine: "Engine", fSource: "Nguồn", fLic: "Giấy phép", fLang: "Ngôn ngữ", fMedia: "Xem trước", fUse: "Dùng cho", fSort: "Sắp xếp",
-  viFull: "Có bản tiếng Việt đầy đủ", mVideo: "Có video", mNone: "Chưa có video", showN: (n) => `Xem ${n} kết quả`,
-  emptyT: (q) => (q ? `Không có prompt nào cho “${q}” với bộ lọc này.` : "Không có prompt nào khớp bộ lọc này."), emptyP: "Bỏ bớt bộ lọc bên dưới, hoặc thử một mục đích khác:",
-  errNotice: "Không tải được danh sách đầy đủ. Đang hiển thị các prompt đã có sẵn trong trang.",
-  srcsP: (n, d) => `${n} nguồn, chụp nhanh ngày ${d}.`, kMove: "chọn", kOpen: "mở", kCopy: "chép", pos: (i, n) => `${i} / ${n}`,
-  exVi: "Tiếng Việt", exOrig: (l) => `Bản gốc · ${l}`, noVideo: "Chưa có video xem trước. Prompt này chỉ có văn bản; chúng tôi không dựng ảnh giả.",
+  "pl.title": "Mẫu", "pl.lead": "Xem trước, thích mẫu nào thì mở mẫu đó, điền nội dung của bạn rồi dán vào trợ lý AI. Tất cả miễn phí và có ghi nguồn.",
+  "pl.kinds": "Bạn muốn nhận được gì", "k.video": "Video", "k.web": "Hiệu ứng web", "k.fx": "Chuyển động lẻ",
+  "k.videoP": "File MP4 để đăng, trình chiếu hoặc đưa vào phần mềm dựng phim.", "k.webP": "Nút, menu, nền động chạy ngay trong trình duyệt. Không phải file video.", "k.fxP": "Một kiểu chuyển động để ghép thêm vào video hoặc trang web đang làm.",
+  "pl.searchLabel": "Tìm trong các mẫu", "pl.ph": "Tìm: nút bấm, biểu đồ, phụ đề…", phM: "Nút bấm, biểu đồ…", "pl.filters": "Bộ lọc", "pl.sort": "Sắp xếp", "pl.view": "Kiểu xem", "pl.list": "Danh sách", "pl.grid": "Lưới", "pl.preview": "Xem trước", "pl.topics": "Nhóm",
+  "pl.detail": "Chi tiết kỹ thuật", "pl.detailM": "Hiện chi tiết kỹ thuật trên thẻ", "pl.srcs": "Nguồn và giấy phép", "pl.method": "Cách chúng tôi chọn và kiểm tra nguồn", "pl.clear": "Xoá bộ lọc",
+  sortRec: "Đề xuất", sortAz: "Tên A–Z", sortSrc: "Theo nguồn", all: "Tất cả",
+  nVideo: (n) => "mẫu video", nWeb: (n) => "hiệu ứng web", nFx: (n) => "chuyển động lẻ", nAll: (n, q) => (q ? "mẫu" : "mẫu, gồm cả ba loại"),
+  cntQ: (q) => ` khớp “${q}”`, addNone: (n) => `Kèm ${n} mẫu chưa có video xem trước`, moreN: (n) => `Xem thêm ${n} mẫu`, showN: (n) => `Xem ${n} mẫu`,
+  also: "Cũng khớp:", seeAll3: "xem cả ba loại", elsewhere: (q) => `Không có mẫu nào khớp “${q}” trong phần bạn đang chọn. Dưới đây là các mẫu khớp ở phần khác.`, better: (q) => `Mẫu khớp nhất với “${q}” nằm ở loại khác, nên đang hiện cả ba loại.`, near: (q) => `Không thấy “${q}”. Dưới đây là các mẫu có tên gần giống.`,
+  noPvS: ", chưa có video", rawCopy: "Chép prompt gốc", instCopy: "Chép lệnh cài", toastPrompt: "Đã chép prompt. Giờ dán vào trợ lý AI của bạn.", copyFail: "Chưa chép được. Mở mẫu rồi chép ở đó nhé.",
+  fGet: "Bạn nhận được", getAll: "Cả ba loại", fMedia: "Xem trước", mVideo: "Có video", mNone: "Chưa có video", mAll: "Cả hai", fLang: "Ngôn ngữ", viFull: "Có bản tiếng Việt đầy đủ", fUse: "Dùng cho", fEngine: "Công nghệ", fEngineS: "cho người biết code", fSource: "Nguồn", fLic: "Giấy phép", rmF: "Bỏ lọc",
+  e0q: (q) => `Chưa có mẫu nào khớp “${q}”`, e0qP: "Thử từ ngắn hơn, hoặc chọn một nhóm. Mẫu được đặt tên theo kiểu chuyển động, nên sản phẩm nào cũng điền vào được.",
+  e0qf: (q) => `Không có mẫu nào khớp cả “${q}” lẫn bộ lọc`, e0f: "Không có mẫu nào khớp các bộ lọc này", e0fP: "Bỏ bớt một bộ lọc:", eOther: "Nhưng có ở phần khác:", seeN: (n, w) => `Xem ${n} ${w}`,
+  try4: "Bốn mẫu nên thử trước", sugg: "Thiếu mẫu bạn cần?", suggA: "Gợi ý cho chúng tôi (qua GitHub)",
+  gButton: "Nút bấm", gType: "Chữ động", gChart: "Biểu đồ", gCap: "Phụ đề", gLogo: "Logo",
+  errNotice: "Không tải được danh sách mẫu. Thử tải lại trang.", srcsP: (n, p, r, d) => `${p} prompt từ ${n} nguồn, chụp nhanh ngày ${d}, và ${r} công thức của Motion Cookbook.`,
+  kMove: "chọn", kOpen: "mở", kCopy: "chép", pos: (i, n) => `${i} / ${n}`, exVi: "Tiếng Việt", exOrig: (l) => `Bản gốc · ${l}`, exLines: (n) => `${n} dòng`, openT: "Mở mẫu này", playT: "Phát xem trước",
 });
 Object.assign(MC.S.en, {
-  "crumb.home": "Home", "pl.title": "Motion prompt library", "pl.lead": "Openly licensed prompts (CC0, MIT, CC BY) gathered from other collections. Each names its source, author and licence; translations carry the original's licence.",
-  "pl.searchLabel": "Search prompts", "pl.ph": "Search titles, summaries, tags…", "pl.more": "More filters", "pl.filters": "Filters", "pl.sort": "Sort", "pl.view": "View", "pl.list": "List", "pl.grid": "Grid", "pl.preview": "Preview",
-  "pl.srcs": "Sources and licences", "pl.method": "How we choose and check sources →", "pl.clear": "Clear all",
-  cnt: (n, v, vi) => [`<b>${n}</b> prompts`, `<b>${v}</b> with video`, `<b>${vi}</b> fully in Vietnamese`],
-  sortRec: "Recommended", sortAz: "A–Z", sortSrc: "By source", all: "All",
-  res: (n) => `${n} results`, showing: (a, b, n) => `${a}–${b} of ${n}`, loadMore: (k) => `Load ${k} more`,
-  fEngine: "Engine", fSource: "Source", fLic: "Licence", fLang: "Language", fMedia: "Preview", fUse: "Use", fSort: "Sort",
-  viFull: "Full Vietnamese translation", mVideo: "Has a video", mNone: "No video yet", showN: (n) => `Show ${n} results`,
-  emptyT: (q) => (q ? `No prompts for “${q}” with these filters.` : "No prompts match these filters."), emptyP: "Remove a filter below, or try another use:",
-  errNotice: "Couldn't load the full list. Showing the prompts already on the page.",
-  srcsP: (n, d) => `${n} sources, snapshot taken ${d}.`, kMove: "select", kOpen: "open", kCopy: "copy", pos: (i, n) => `${i} / ${n}`,
-  exVi: "Vietnamese", exOrig: (l) => `Original · ${l}`, noVideo: "No preview video yet. This prompt is text only; we don't make fake stills.",
+  "pl.title": "Templates", "pl.lead": "Watch the previews, open the one you like, fill in your own content and paste it into your AI assistant. Everything is free and credited.",
+  "pl.kinds": "What you want to get", "k.video": "Video", "k.web": "Web effects", "k.fx": "Single movements",
+  "k.videoP": "An MP4 file to post, present or bring into a video editor.", "k.webP": "Buttons, menus and moving backgrounds that run in the browser. Not a video file.", "k.fxP": "One movement to add to a video or web page you are already making.",
+  "pl.searchLabel": "Search the templates", "pl.ph": "Try: button, chart, captions…", phM: "Button, chart…", "pl.filters": "Filters", "pl.sort": "Sort", "pl.view": "View", "pl.list": "List", "pl.grid": "Grid", "pl.preview": "Preview", "pl.topics": "Topics",
+  "pl.detail": "Technical details", "pl.detailM": "Show technical details on cards", "pl.srcs": "Sources and licences", "pl.method": "How we choose and check sources", "pl.clear": "Clear filters",
+  sortRec: "Recommended", sortAz: "Name A–Z", sortSrc: "By source", all: "All",
+  nVideo: (n) => (n === 1 ? "video template" : "video templates"), nWeb: (n) => (n === 1 ? "web effect" : "web effects"), nFx: (n) => (n === 1 ? "single movement" : "single movements"), nAll: (n, q) => (n === 1 ? "template" : q ? "templates" : "templates of all three kinds"),
+  cntQ: (q) => ` for “${q}”`, addNone: (n) => `Include ${n} without a preview video`, moreN: (n) => `Show ${n} more`, showN: (n) => `Show ${n} ${n === 1 ? "template" : "templates"}`,
+  also: "Also matching:", seeAll3: "see all three kinds", elsewhere: (q) => `Nothing matches “${q}” in the part you picked. These match elsewhere on the shelf.`, better: (q) => `The best matches for “${q}” are of another kind, so all three are shown.`, near: (q) => `No exact match for “${q}”. These have similar names.`,
+  noPvS: ", no video yet", rawCopy: "Copy original prompt", instCopy: "Copy install command", toastPrompt: "Prompt copied. Now paste it into your AI assistant.", copyFail: "Couldn't copy. Open the template and copy it there.",
+  fGet: "What you get", getAll: "All three kinds", fMedia: "Preview", mVideo: "Has a video", mNone: "No video yet", mAll: "Both", fLang: "Language", viFull: "Full Vietnamese translation", fUse: "Use", fEngine: "Technology", fEngineS: "for developers", fSource: "Source", fLic: "Licence", rmF: "Remove filter",
+  e0q: (q) => `Nothing matches “${q}” yet`, e0qP: "Try a shorter word, or pick a group. Templates are named after the movement, so any product fits in them.",
+  e0qf: (q) => `Nothing matches both “${q}” and your filters`, e0f: "No template matches these filters", e0fP: "Remove a filter:", eOther: "But there are some elsewhere:", seeN: (n, w) => `See ${n} ${w}`,
+  try4: "Four good ones to try first", sugg: "Missing something?", suggA: "Suggest it (on GitHub)",
+  gButton: "Buttons", gType: "Moving text", gChart: "Charts", gCap: "Captions", gLogo: "Logo",
+  errNotice: "Couldn't load the templates. Try reloading the page.", srcsP: (n, p, r, d) => `${p} prompts from ${n} sources, snapshot taken ${d}, and ${r} recipes by Motion Cookbook.`,
+  kMove: "select", kOpen: "open", kCopy: "copy", pos: (i, n) => `${i} / ${n}`, exVi: "Vietnamese", exOrig: (l) => `Original · ${l}`, exLines: (n) => `${n} lines`, openT: "Open this template", playT: "Play preview",
 });
-const PAGE = 40;
-const FACETS = { use: (it) => it.focus, engine: (it) => it.engines, src: (it) => [it.source], lic: (it) => [it.license], vi: (it) => (it.has_vi ? ["1"] : []), media: (it) => [it.preview ? "video" : "none"] };
-const st = { q: "", use: [], engine: [], src: [], lic: [], vi: [], media: [], sort: "rec", view: "grid", sel: null, shown: PAGE };
-let D = null, items = [], filtered = [], docs = null;
+const PAGE = 24, MINE = "motion-cookbook";
+L.srcShort[MINE] = "Motion Cookbook"; MC.srcRank[MINE] = 0;
+const KINDS = ["video", "web", "fx"], NOUN = { video: "nVideo", web: "nWeb", fx: "nFx", all: "nAll" };
+const ENGINES = ["hyperframes", "remotion", "fframes"];
+// A recipe's scene types, in the words of the "use" filter.
+const VT = { chart: ["charts"], stat: ["charts"], feature: ["launch-video"], "app-ui": ["ui-demo"], title: ["kinetic-type"], captions: ["captions"], "end-card": ["launch-video"], steps: ["explainer"], logo: ["logo"], "lower-third": ["kinetic-type"], price: ["launch-video"], transition: ["transition"], testimonial: ["launch-video"] };
+// Newcomer picks: they have a preview, need no extra files, and open the shelf in this order.
+const START = ["price-card", "bar-chart-reveal", "kinetic-title", "app-ui-phone", "testimonial-card", "mg15-bauhaus", "stat-count-up", "how-it-works-steps", "map-vietnam-pins", "logo-sting",
+  "lux-006-ink-ripple-subscribe-button", "lux-002-magnetic-arrow-button", "lux-022-heart-burst-like", "lux-447-day-night-dark-mode-toggle", "lux-246-rank-swapping-bar-race", "lux-465-pull-cord-light",
+  "mp-229-gauge-chart", "aml-20-mask-reveal", "mp-013-liquid-motion", "mp-008-kinetic-typography"];
+const has = (...w) => (i) => w.some((x) => i.tags.includes(x) || i.focus.includes(x)), vt = (...w) => (i) => (i.video_type || []).some((x) => w.includes(x)), tall = (i) => !!i.preview && i.preview.height > i.preview.width;
+const TOPICS = {
+  video: [["product", { vi: "Giới thiệu sản phẩm", en: "Product" }, (i) => vt("feature", "app-ui", "price", "testimonial", "end-card", "steps")(i) || i.focus.includes("launch-video")], ["data", { vi: "Số liệu", en: "Data" }, has("charts")], ["text", { vi: "Chữ và tiêu đề", en: "Text and titles" }, has("kinetic-type")], ["logo", { vi: "Logo", en: "Logo" }, has("logo")], ["captions", { vi: "Phụ đề", en: "Captions" }, has("captions")], ["vertical", { vi: "Khung dọc", en: "Vertical" }, (i) => tall(i) || i.focus.includes("social-vertical")], ["style", { vi: "Phim theo phong cách", en: "Style films" }, (i) => i.source === "mg-styles-15"]],
+  web: [["buttons", { vi: "Nút bấm", en: "Buttons" }, has("buttons", "button")], ["text", { vi: "Chữ", en: "Text" }, has("text-motion", "kinetic-type")], ["data", { vi: "Số liệu", en: "Data" }, has("data-motion", "charts", "widgets-charts")], ["background", { vi: "Nền động", en: "Backgrounds" }, has("hero-backgrounds", "background")], ["scroll", { vi: "Cuộn trang", en: "Scrolling" }, has("scroll-motion", "scroll")], ["menu", { vi: "Menu", en: "Menus" }, has("navigation", "menus-tabs")], ["shop", { vi: "Bán hàng", en: "Shop" }, has("commerce-pricing", "promos-rewards")], ["loading", { vi: "Đang tải", en: "Loading" }, has("loading-progress")], ["form", { vi: "Biểu mẫu", en: "Forms" }, has("sign-in-sign-up", "forms-input", "inputs-search")], ["toggle", { vi: "Công tắc", en: "Switches" }, has("toggles-pickers")], ["3d", { vi: "3D", en: "3D" }, has("3d")]],
+  fx: [["text", { vi: "Chữ", en: "Text" }, has("kinetic-type")], ["data", { vi: "Số liệu", en: "Data" }, has("charts")], ["transition", { vi: "Chuyển cảnh", en: "Transitions" }, has("transition")], ["camera", { vi: "Máy quay", en: "Camera" }, has("camera", "camera2")], ["ui", { vi: "Nút và giao diện", en: "Buttons and UI" }, has("ui-animation")], ["workflow", { vi: "Quy trình làm video", en: "Video workflow" }, (i) => i.source === "youtube-ai-motion-graphics"]],
+};
+// Words people type that the items themselves do not use.
+const WORDS = [[(it) => it.r && /^(bar-chart-reveal|line-chart-data|stat-count-up)/.test(it.id), "doanh thu doanh số bán hàng báo cáo kinh doanh revenue sales report"], [(it) => it.r && /^price-card/.test(it.id), "giảm giá khuyến mãi ưu đãi sale discount offer"], [(it) => it.r && /^(product-|kinetic-title)/.test(it.id), "bán hàng sản phẩm quảng cáo giới thiệu ad promo"], [has("buttons", "button"), "nút bấm nút nhấn button"], [has("kinetic-type"), "chữ chạy chữ động tiêu đề kinetic text"], [has("captions"), "phụ đề caption captions subtitle subtitles"], [has("charts"), "biểu đồ số liệu thống kê thuyết trình powerpoint slide chart charts"], [tall, "video dọc khung dọc tiktok reels shorts vertical"], [(i) => vt("price")(i) || has("commerce-pricing")(i), "giá bảng giá bán hàng price pricing"], [vt("testimonial"), "khách hàng khen review"], [has("launch-video"), "quảng cáo giới thiệu sản phẩm ra mắt ad promo"], [vt("lower-third"), "thanh tên người nói"], [has("loading-progress"), "đang tải loading"]];
 
+const FACETS = { use: (it) => it.focus, engine: (it) => it.engines, src: (it) => [it.source], lic: (it) => [it.license], vi: (it) => (it.has_vi ? ["1"] : []) };
+// media: "" = only templates with a preview (the default), "none" = only those without, "all" = both.
+const st = { get: "video", topic: "", q: "", use: [], engine: [], src: [], lic: [], vi: [], media: "", sort: "rec", view: "grid", sel: null, shown: PAGE };
+let D = null, items = [], filtered = [], byId = {}, note = "", oldLink = false, picked = false, mixed = false;
+let detail = false; try { detail = localStorage.getItem("mc-detail") === "1"; } catch {}
+
+/* ---------- url ---------- */
 function readURL() {
-  const p = MC.params();
+  const p = MC.params(), g = p.get("get");
   st.q = p.get("q") || ""; for (const k of Object.keys(FACETS)) st[k] = (p.get(k) || "").split(",").filter(Boolean);
-  st.sort = p.get("sort") || "rec"; st.view = p.get("view") === "list" ? "list" : "grid"; st.sel = p.get("sel");
+  st.sort = ["az", "src"].includes(p.get("sort")) ? p.get("sort") : "rec"; st.view = p.get("view") === "list" ? "list" : "grid"; st.sel = p.get("sel");
+  // Links made before the three kinds have no get=: they keep showing everything they used to show (see settleOldLink).
+  oldLink = ![...KINDS, "all"].includes(g) && ["q", "sort", "view", "sel", "media", ...Object.keys(FACETS)].some((k) => p.has(k));
+  st.get = oldLink ? "all" : [...KINDS, "all"].includes(g) ? g : "video";
+  const m = (p.get("media") || "").split(",").filter(Boolean);
+  st.media = m.length > 1 ? "all" : m[0] === "none" || m[0] === "all" ? m[0] : m[0] === "video" ? "" : oldLink ? "all" : "";
+  st.topic = (TOPICS[st.get] || []).some((x) => x[0] === p.get("topic")) ? p.get("topic") : "";
 }
-function writeURL() { MC.setParams({ q: st.q || null, use: st.use, engine: st.engine, src: st.src, lic: st.lic, vi: st.vi, media: st.media, sort: st.sort === "rec" ? null : st.sort, view: st.view === "grid" ? null : "list", sel: st.view === "list" ? st.sel : null }); }
-const activeCount = () => ["engine", "src", "lic", "vi", "media"].reduce((n, k) => n + st[k].length, 0);
-function matchQ(it) { if (!st.q) return true; const toks = fold(st.q).split(/\s+/).filter(Boolean); const h = docs.get(it.id); return toks.every((tk) => h.includes(tk)); }
-function pass(it, skip) { for (const k of Object.keys(FACETS)) { if (k === skip || !st[k].length) continue; const v = FACETS[k](it); if (!st[k].some((x) => v.includes(x))) return false; } return true; }
-function counts(facet) { const c = {}; for (const it of items) { if (!matchQ(it) || !pass(it, facet)) continue; for (const v of FACETS[facet](it)) c[v] = (c[v] || 0) + 1; } return c; }
-function sortFn() { if (st.sort === "az") return (a, b) => pick(a.title).localeCompare(pick(b.title), MC.lang); if (st.sort === "src") return (a, b) => (MC.srcRank[a.source] - MC.srcRank[b.source]) || a._i - b._i; if (st.q) return (a, b) => (b._s - a._s) || MC.recScore(a, b); return MC.recScore; }
+function settleOldLink() {
+  if (!oldLink) return; oldLink = false;
+  const hit = items.filter((it) => pass(it)), kinds = [...new Set(hit.map((it) => it._k))];
+  if (kinds.length === 1) st.get = kinds[0];
+  if (st.media === "all" && hit.length && hit.every((it) => it.preview)) st.media = "";
+}
+function writeURL() {
+  const o = { topic: st.topic || null, q: st.q || null, use: st.use, engine: st.engine, src: st.src, lic: st.lic, vi: st.vi, media: st.media || null, sort: st.sort === "rec" ? null : st.sort, view: st.view === "grid" ? null : "list", sel: st.view === "list" ? st.sel : null };
+  const plain = st.get === "video" && Object.values(o).every((v) => !v || (Array.isArray(v) && !v.length));
+  MC.setParams({ get: plain ? null : st.get, ...o });
+}
 
-function compute() {
-  const toks = fold(st.q).split(/\s+/).filter(Boolean);
-  filtered = items.filter((it) => matchQ(it) && pass(it));
-  if (st.q) filtered.forEach((it) => { const ti = fold(it.title.vi + " " + it.title.en); it._s = toks.reduce((s, tk) => s + (ti.includes(tk) ? 10 : 1), 0); });
-  // "Đề xuất" without a query: sources take turns (video tier first), see MC.recOrder.
-  if (st.sort === "rec" && !st.q) filtered = MC.recOrder(filtered); else filtered.sort(sortFn());
-  try { sessionStorage.setItem("mc-results", JSON.stringify({ ids: filtered.map((x) => x.id), url: location.pathname + location.search })); } catch {}
-}
-function render() {
-  compute(); writeURL();
-  const nV = items.filter((x) => x.preview).length, nVi = items.filter((x) => x.has_vi).length;
-  $("#counts").innerHTML = t("cnt", items.length, nV, nVi).map((s) => `<span>${s}</span>`).join("");
-  // use chips with live counts
-  const uc = counts("use"); const totalU = items.filter((it) => matchQ(it) && pass(it, "use")).length;
-  const uses = Object.keys(L.focus.vi).filter((f) => items.some((x) => x.focus.includes(f)));
-  uses.sort((a, b) => (items.filter((x) => x.focus.includes(b)).length - items.filter((x) => x.focus.includes(a)).length));
-  $("#uses").innerHTML = `<button class="chip" type="button" data-use="" aria-pressed="${!st.use.length}">${esc(t("all"))}<span class="n">${totalU}</span></button>` + uses.map((f) => `<button class="chip" type="button" data-use="${f}" aria-pressed="${st.use.includes(f)}"${!uc[f] && !st.use.includes(f) ? " data-zero" : ""}>${esc(lab("focus", f))}<span class="n">${uc[f] || 0}</span></button>`).join("");
-  // sort
-  $("#sort").innerHTML = [["rec", t("sortRec")], ["az", t("sortAz")], ["src", t("sortSrc")]].map(([v, l]) => `<option value="${v}"${st.sort === v ? " selected" : ""}>${esc(l)}</option>`).join("");
-  $$("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === st.view)));
-  $("#browse").classList.toggle("grid", st.view === "grid");
-  // active chips
-  const ac = [];
-  if (st.q) ac.push(["q", st.q, `“${st.q}”`]);
-  st.use.forEach((v) => ac.push(["use", v, lab("focus", v)]));
-  st.engine.forEach((v) => ac.push(["engine", v, lab("engine", v)]));
-  st.src.forEach((v) => ac.push(["src", v, L.srcShort[v]]));
-  st.lic.forEach((v) => ac.push(["lic", v, L.lic[v] || v]));
-  st.vi.forEach((v) => ac.push(["vi", v, t("viFull")]));
-  st.media.forEach((v) => ac.push(["media", v, v === "video" ? t("mVideo") : t("mNone")]));
-  const n = filtered.length, shown = Math.min(st.shown, n);
-  $("#act").innerHTML = `<span class="count"><b>${n}</b> ${MC.lang === "vi" ? "kết quả" : "results"}</span>` + ac.map(([k, v, l]) => `<button class="chip" type="button" data-rm="${k}" data-v="${esc(v)}" aria-label="${MC.lang === "vi" ? "Bỏ bộ lọc" : "Remove filter"} ${esc(l)}">${esc(l)}<svg class="ic x"><use href="#i-x"/></svg></button>`).join("") + (ac.length ? `<button class="clear" type="button" data-clear>${esc(t("pl.clear"))}</button>` : "") + `<span class="grow"></span><span class="seg mobile-only vseg" role="group" aria-label="${esc(t("pl.view"))}"><button type="button" data-view="grid" aria-pressed="${st.view === "grid"}" aria-label="${esc(t("pl.grid"))}"><svg class="ic"><use href="#i-grid"/></svg></button><button type="button" data-view="list" aria-pressed="${st.view === "list"}" aria-label="${esc(t("pl.list"))}"><svg class="ic"><use href="#i-list"/></svg></button></span><label class="mobile-only"><span class="sr">${esc(t("pl.sort"))}</span><select class="select" data-sort-m>${[["rec", t("sortRec")], ["az", t("sortAz")], ["src", t("sortSrc")]].map(([v, l]) => `<option value="${v}"${st.sort === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>`;
-  const fc = activeCount(); $("#fbtn-n").textContent = fc; $("#fbtn-n").classList.toggle("on", fc > 0);
-  // results
-  if (!n) {
-    const sugg = ["ui-animation", "kinetic-type", "charts"].filter((f) => !st.use.includes(f));
-    $("#results").innerHTML = `<div class="empty-st"><h2>${esc(t("emptyT", st.q))}</h2><p>${esc(t("emptyP"))}</p><div class="chips">${ac.map(([k, v, l]) => `<button class="chip" type="button" data-rm="${k}" data-v="${esc(v)}">${esc(l)}<svg class="ic x"><use href="#i-x"/></svg></button>`).join("")}</div><div class="chips">${sugg.map((f) => `<button class="chip" type="button" data-only-use="${f}">${esc(lab("focus", f))}</button>`).join("")}</div></div>`;
-    $("#pager").innerHTML = ""; $("#pane").innerHTML = ""; return;
+/* ---------- search ---------- */
+const wordsOf = (s) => String(s).toLowerCase().normalize("NFC").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const bare = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+const titleOf = (it) => it.title.vi + " " + it.title.en;
+const bodyOf = (it) => [it.summary.vi, it.summary.en, it.tags.join(" "), it.focus.map((f) => L.focus.vi[f] + " " + L.focus.en[f]).join(" . "), it.engines.map((e) => e + " " + lab("engine", e)).join(" "), L.srcShort[it.source], WORDS.filter(([fn]) => fn(it)).map((x) => x[1]).join(" . "), it.id].join(" . ");
+let S = { q: "", score: null, loose: false };
+function runSearch() {
+  if (S.q === st.q) return; S = { q: st.q, score: null, loose: false }; if (!st.q) return;
+  const run = (loose) => { const m = new Map(); for (const it of items) { const s = MC_MATCH(st.q, it, () => titleOf(it), () => bodyOf(it), loose); if (s) m.set(it, s + (it.preview ? 8 : 0) + (it._r < 99 ? 4 : 0)); } return m; };
+  let m = run(false);
+  // Vietnamese syllables are short: "giá" also starts "giác", and "phụ" and "đề" can sit far apart. When some
+  // templates have the words exactly as typed, side by side, only those (or a title with all of them) stay.
+  const toks = wordsOf(st.q), marked = toks.some((w) => bare(w) !== w);
+  if (m.size && (marked || (toks.length > 1 && toks.some((w) => w.length < 4)))) {
+    const f = (s) => " " + wordsOf(s).map(marked ? (x) => x : bare).join(" ") + " ", want = " " + toks.join(" ") + " ";
+    const exact = [...m].filter(([it]) => (it[marked ? "_w" : "_b"] ||= f(titleOf(it) + " . " + bodyOf(it))).includes(want));
+    if (exact.length) m = new Map(exact);
   }
-  const page = filtered.slice(0, shown);
-  if (st.view === "grid") { $("#results").innerHTML = `<div class="mgrid" id="grid">${page.map((it) => MC.promptCardHTML(it, { credit: true })).join("")}</div>`; MC.bindExcerpts($("#results")); }
-  else $("#results").innerHTML = `<div class="list" id="list" role="listbox" tabindex="0" aria-label="${esc(t("pl.title"))}">${page.map(rowHTML).join("")}</div>`;
-  MC.bindMedia($("#results"));
-  $("#pager").innerHTML = `<span>${esc(t("showing", 1, shown, n))}</span>` + (shown < n ? `<button class="btn" type="button" data-more>${esc(t("loadMore", Math.min(PAGE, n - shown)))}</button>` : "");
+  if (!m.size) { m = run(true); S.loose = m.size > 0; }
+  S.score = m;
+}
+
+/* ---------- filter, group, sort ---------- */
+function pass(it, skip, get = st.get, media = st.media, topic = st.topic) {
+  if (S.score && !S.score.has(it)) return false;
+  if (skip !== "get") { if (get !== "all" && it._k !== get) return false; if (skip !== "topic" && topic) { const tp = (TOPICS[get] || []).find((x) => x[0] === topic); if (tp && !tp[2](it)) return false; } }
+  if (skip !== "media" && media !== "all" && !!it.preview !== (media === "")) return false;
+  for (const k in FACETS) { if (k === skip || !st[k].length) continue; const v = FACETS[k](it); if (!st[k].some((x) => v.includes(x))) return false; }
+  return true;
+}
+// The same scene written for another engine is one card; the first engine that passes the filters stands for it.
+function group(list) { const m = new Map(); for (const it of list) { const c = m.get(it._g); if (!c || it._e < c._e) m.set(it._g, it); } return [...m.values()]; }
+const nCards = (list) => new Set(list.map((it) => it._g)).size;
+const variants = (it) => (it.r ? items.filter((x) => x._g === it._g).sort((a, b) => a._e - b._e) : [it]);
+function counts(k) { const c = {}; for (const it of items) if (pass(it, k)) for (const v of FACETS[k](it)) (c[v] ||= new Set()).add(it._g); for (const v in c) c[v] = c[v].size; return c; }
+function order(list) {
+  if (st.sort === "az") return list.sort((a, b) => a._t[MC.lang].localeCompare(b._t[MC.lang], MC.lang));
+  if (st.sort === "src") return list.sort((a, b) => MC.srcRank[a.source] - MC.srcRank[b.source] || a._r - b._r || a._i - b._i);
+  if (S.score) return list.sort((a, b) => S.score.get(b) - S.score.get(a) || a._r - b._r || MC.recScore(a, b));
+  return [...list.filter((x) => x._r < 99).sort((a, b) => a._r - b._r), ...MC.recOrder(list.filter((x) => x._r === 99))];
+}
+function compute() {
+  runSearch(); note = S.loose ? t("near", st.q) : ""; mixed = st.get === "all";
+  let list = items.filter((it) => pass(it));
+  // Typing "button" while the shelf shows videos: two videos mention it, forty web effects are named after it. Show them all,
+  // unless the visitor picked the kind after typing.
+  const best = (l) => l.reduce((m, it) => Math.max(m, S.score.get(it) - (it.preview ? 8 : 0) - (it._r < 99 ? 4 : 0)), 0);
+  if (list.length && S.score && !S.loose && !picked && st.get !== "all" && best(list) < 20) { const all = items.filter((it) => pass(it, "", "all", st.media, "")); if (best(all) >= 30) { list = all; note = t("better", st.q); mixed = true; } }
+  // Typing "nút bấm" while the shelf shows videos: show the matches that exist instead of an empty page.
+  if (!list.length && S.score) for (const a of [[st.get, st.media, ""], [st.get, "all", ""], ["all", st.media, ""], ["all", "all", ""]]) { list = items.filter((it) => pass(it, "", ...a)); if (list.length) { if (!S.loose) note = t("elsewhere", st.q); mixed = a[0] === "all"; break; } }
+  filtered = order(group(list));
+  // For the item page: ids = prompts in this order (prev/next), all = prompts (p/…) and recipes (e/…) in this order, url = "back to results".
+  try { sessionStorage.setItem("mc-results", JSON.stringify({ ids: filtered.filter((x) => !x.r).map((x) => x.id), recipes: filtered.filter((x) => x.r).map((x) => x.id), all: filtered.map((x) => (x.r ? "e/" : "p/") + x.id), titles: filtered.map((x) => ({ vi: x.title.vi, en: x.title.en })), url: location.pathname + location.search })); } catch {}
+}
+
+/* ---------- render ---------- */
+const href = (it) => withLang(`${it.r ? "recipe" : "prompt"}.html?id=${encodeURIComponent(it.id)}`);
+const noun = (k, n) => t(NOUN[k], n, st.q);
+const chip = (attr, label, n, on, extra = "") => `<button class="chip" type="button" ${attr} aria-pressed="${on}"${n === 0 && !on ? " data-zero" : ""}>${esc(label)}${n == null ? "" : `<span class="n">${n}</span>`}${extra}</button>`;
+const activeFilters = () => [...st.use.map((v) => ["use", v, lab("focus", v)]), ...st.engine.map((v) => ["engine", v, lab("engine", v)]), ...st.src.map((v) => ["src", v, L.srcShort[v] || v]), ...st.lic.map((v) => ["lic", v, L.lic[v] || v]), ...st.vi.map((v) => ["vi", v, t("viFull")]), ...(st.media === "none" ? [["media", "", t("mNone")]] : [])];
+function render() {
+  runSearch(); writeURL(); compute();
+  // three kinds
+  const kc = {}; for (const k of KINDS) kc[k] = nCards(items.filter((it) => it._k === k && pass(it, "get")));
+  $$("#kinds [data-get]").forEach((b) => { const k = b.dataset.get; b.setAttribute("aria-pressed", String(!mixed && st.get === k)); $(".n", b).textContent = kc[k]; });
+  $("#k-now").textContent = mixed ? "" : t(`k.${st.get}P`); $("#k-now").hidden = mixed;
+  // topics
+  const tp = TOPICS[st.get], pool = tp ? items.filter((it) => pass(it, "topic")) : [];
+  const tc = (tp || []).map((x) => [...x, nCards(pool.filter(x[2]))]).filter((x) => x[3] || st.topic === x[0]);
+  const box = $("#topics"), sx = box.scrollLeft; box.hidden = tc.length < 2 && !st.topic;
+  box.innerHTML = chip('data-topic=""', t("all"), null, !st.topic) + tc.map(([k, l, , n]) => chip(`data-topic="${k}"`, l[MC.lang], n, st.topic === k)).join(""); box.scrollLeft = sx;
+  // count, filters
+  const n = filtered.length, ac = activeFilters(), foreign = !!note && !S.loose;
+  $("#count").innerHTML = n ? `<b>${n}</b> ${esc(noun(mixed ? "all" : st.get, n))}${st.q && !S.loose ? esc(t("cntQ", st.q)) : ""}` : "";
+  const none = foreign ? 0 : nCards(items.filter((it) => !it.preview && pass(it, "media"))), nb = $("#nopv");
+  nb.hidden = !none || st.media === "none" || (!n && !st.media); $("input", nb).checked = st.media === "all"; $("span", nb).textContent = t("addNone", none);
+  $(".act-row").hidden = !n;
+  $("#act").innerHTML = ac.length && n ? ac.map(([k, v, l]) => `<button class="chip" type="button" data-rm="${k}" data-v="${esc(v)}" aria-label="${esc(t("rmF"))} ${esc(l)}">${esc(l)}<svg class="ic x"><use href="#i-x"/></svg></button>`).join("") + `<button class="linkb" type="button" data-clear>${esc(t("pl.clear"))}</button>` : "";
+  $("#fbtn-n").textContent = ac.length || ""; $("#fbtn-n").classList.toggle("on", ac.length > 0);
+  $("#fbtn").setAttribute("aria-label", t("pl.filters") + (ac.length ? ` (${ac.length})` : ""));
+  const other = st.get === "all" ? [] : KINDS.filter((k) => k !== st.get && kc[k]);
+  $("#also").innerHTML = !n ? "" : note ? esc(note) : st.q && other.length ? `${esc(t("also"))} ${other.map((k) => `<button type="button" class="linkb" data-get="${k}">${kc[k]} ${esc(noun(k, kc[k]))}</button>`).join(", ")}, <button type="button" class="linkb" data-get="all">${esc(t("seeAll3"))}</button>` : "";
+  $("#sort").value = st.sort;
+  $$("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === st.view)));
+  $("#browse").classList.toggle("grid", st.view === "grid" || !n);
+  if (!n) { $("#results").innerHTML = emptyHTML(ac, other, kc, none); $("#pager").innerHTML = ""; $("#pane").innerHTML = ""; bind($("#results")); return; }
+  const shown = Math.min(st.shown, n), page = filtered.slice(0, shown);
+  $("#results").innerHTML = st.view === "grid" ? `<div class="tgrid">${page.map(card).join("")}</div>` : `<div class="list" id="list" role="listbox" tabindex="0" aria-label="${esc(t("pl.title"))}">${page.map(rowHTML).join("")}</div>`;
+  bind($("#results"));
+  $("#pager").innerHTML = shown < n ? `<button class="btn lg" type="button" data-more>${esc(t("moreN", Math.min(PAGE, n - shown)))}</button>` : "";
   if (st.view !== "list") return;
   if (!st.sel || !filtered.some((x) => x.id === st.sel)) st.sel = filtered[0].id;
   select(st.sel, false);
 }
-function rowHTML(it) {
-  const p = it.preview; const title = pick(it.title);
-  const th = p ? `<div class="th"><div class="media" data-video="${esc(p.video)}"><img src="${esc(p.poster)}" alt="" loading="lazy" decoding="async" width="${p.width}" height="${p.height}">${mobilePlay()}</div></div>` : `<div class="th txt" aria-hidden="true">${esc(t("textOnly"))}</div>`;
-  return `<div class="prow" role="option" id="r-${esc(it.id)}" data-id="${esc(it.id)}" aria-selected="false">${th}
-    <div class="tx"><a class="ttl" href="${withLang("prompt.html?id=" + encodeURIComponent(it.id))}" tabindex="-1">${MC.hl(title, st.q)}</a>
-      <div class="m"><span>${esc(L.srcShort[it.source])}</span><span class="dot"></span><span>${esc(lab("focus", it.focus[0]))}</span>${it.focus.length > 1 ? `<span>+${it.focus.length - 1}</span>` : ""}</div>
-      <div class="sum">${esc(pick(it.summary))}</div></div>
-    <div class="bd">${it.has_vi ? `<span class="badge vi" title="${esc(t("hasVi"))}">VI</span>` : ""}<span class="badge">${esc(L.lic[it.license] || it.license)}</span><span class="dur">${p ? String(p.duration_s).replace(".", MC.lang === "vi" ? "," : ".") + " s" : "—"}</span>
-      <button class="btn sm cp" type="button" data-copy-prompt="${esc(it.id)}" aria-label="${esc(t("copyPrompt"))}: ${esc(title)}" tabindex="-1">${MC.copyLabel(t("copy"))}</button></div></div>`;
+function emptyHTML(ac, other, kc, none) {
+  const sg = `<p class="sg">${esc(t("sugg"))} <a class="linkb" href="https://github.com/gmttuts/motion-cookbook/issues/new" rel="noopener">${esc(t("suggA"))}</a></p>`;
+  const groups = [["web", "buttons", "gButton"], ["fx", "text", "gType"], ["video", "data", "gChart"], ["video", "captions", "gCap"], ["video", "logo", "gLogo"]];
+  if (!ac.length && !st.topic && st.q) return `<div class="empty-st"><h2>${esc(t("e0q", st.q))}</h2><p>${esc(t("e0qP"))}</p><div class="chips">${groups.map(([g, tp, l]) => `<button class="chip" type="button" data-go="${g}/${tp}">${esc(t(l))}</button>`).join("")}</div>${sg}</div>
+    <section class="try4" aria-labelledby="try4-h"><h2 id="try4-h">${esc(t("try4"))}</h2><div class="tgrid">${START.slice(0, 4).map((id) => byId[id]).filter(Boolean).map(card).join("")}</div></section>`;
+  const rm = ac.map(([k, v, l]) => `<button class="chip" type="button" data-rm="${k}" data-v="${esc(v)}" aria-label="${esc(t("rmF"))} ${esc(l)}">${esc(l)}<svg class="ic x"><use href="#i-x"/></svg></button>`).join("");
+  const see = [...other.map((k) => `<button class="btn" type="button" data-get="${k}">${esc(t("seeN", kc[k], noun(k, kc[k])))}</button>`), ...(none && st.media === "" ? [`<button class="btn" type="button" data-allmedia>${esc(t("addNone", none))}</button>`] : [])].join("");
+  return `<div class="empty-st"><h2>${esc(st.q ? t("e0qf", st.q) : t("e0f"))}</h2>${see ? `<p>${esc(t("eOther"))}</p><div class="chips">${see}</div>` : ""}${rm ? `<p${see ? ' style="margin-top:22px"' : ""}>${esc(t("e0fP"))}</p><div class="chips">${rm}</div>` : ""}${sg}</div>`;
 }
-const mobilePlay = () => `<button class="play" type="button" aria-label="${MC.lang === "vi" ? "Phát video xem trước" : "Play preview"}"><svg class="ic"><use href="#i-play"/></svg></button>`;
-const paneVisible = () => getComputedStyle($("#pane")).display !== "none" && st.view === "list";
+const playBtn = (it) => `<button class="play" type="button" aria-label="${esc(t("playT"))}: ${esc(pick(it._t))}"><svg class="ic"><use href="#i-play"/></svg></button>`;
+const mediaOf = (it, alt = "") => { const p = it.preview; return `<div class="media${tall(it) ? " tall" : ""}" data-video="${esc(p.video)}"><img src="${esc(p.poster)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="${p.width}" height="${p.height}">${playBtn(it)}</div>`; };
+// What you get, plus the engine when the card stands for another version than the usual one.
+const resLine = (it) => MC_RESULT(it, MC.lang) + (it.r && it._e > 0 && !detail && (st.engine.length || st.q) ? ` · ${lab("engine", it.engine)}` : "") + (it.preview ? "" : t("noPvS"));
+const engineLinks = (it) => { const vs = variants(it); return vs.length > 1 ? vs.map((v) => `<a href="${href(v)}"${v === it ? ' aria-current="true"' : ""}>${esc(lab("engine", v.engine))}</a>`).join(" · ") : esc(it.engines.map((e) => lab("engine", e)).join(", ")); };
+const srcLic = (it) => { const who = it.r ? "" : MC.srcAuthor[it.source]; const s = L.srcShort[it.source]; return `${s}${who && who !== s ? ` (${who})` : ""} · ${L.lic[it.license] || it.license}`; };
+function card(it) {
+  const title = pick(it._t);
+  const quick = detail ? "" : `<button class="c-cp" type="button" data-raw="${esc(it.id)}" title="${esc(t("rawCopy"))}" aria-label="${esc(t("rawCopy"))}: ${esc(title)}"><svg class="ic"><use href="#i-copy"/></svg><svg class="ic ok"><use href="#i-check"/></svg></button>`;
+  const tech = !detail ? "" : `<div class="c-tech"><span>${engineLinks(it)}</span><span>${esc(srcLic(it))}</span></div><div class="c-acts"><button class="btn sm" type="button" data-raw="${esc(it.id)}" aria-label="${esc(t("rawCopy"))}: ${esc(title)}">${MC.copyLabel(t("rawCopy"))}</button>${it.r ? `<button class="btn sm" type="button" data-inst="${esc(it.id)}" aria-label="${esc(t("instCopy"))}: ${esc(title)}">${MC.copyLabel(t("instCopy"), "i-term")}</button>` : ""}</div>`;
+  return `<article class="pcard" data-hover-host data-id="${esc(it.id)}">${it.preview ? mediaOf(it) : `<div class="nopv"><p>${esc(pick(it.summary))}</p></div>`}
+    <h3><a href="${href(it)}">${esc(title)}</a></h3><div class="c-l"><p class="c-res">${esc(resLine(it))}</p>${quick}</div>${tech}</article>`;
+}
+function rowHTML(it) {
+  const title = pick(it._t);
+  return `<div class="prow" role="option" id="r-${esc(it.id)}" data-id="${esc(it.id)}" aria-selected="false"><div class="th">${it.preview ? mediaOf(it) : ""}</div>
+    <div class="tx"><a class="ttl" href="${href(it)}" tabindex="-1">${esc(title)}</a><div class="m">${esc(resLine(it))}</div>${detail ? `<div class="tk">${esc(variants(it).flatMap((v) => v.engines).map((e) => lab("engine", e)).join(", "))} · ${esc(srcLic(it))}</div>` : ""}</div>
+    <button class="btn sm cp" type="button" data-raw="${esc(it.id)}" aria-label="${esc(t("rawCopy"))}: ${esc(title)}" tabindex="-1">${MC.copyLabel(t("copy"))}</button></div>`;
+}
+function bind(root) {
+  MC.bindMedia(root);
+  // Fetch the prompt when the pointer or focus arrives, so that one click copies it at once.
+  $$("[data-id]", root).forEach((c) => { const w = () => full(byId[c.dataset.id]).catch(() => {}); if (MC.canHover.matches) c.addEventListener("pointerenter", w, { once: true }); c.addEventListener("focusin", w, { once: true }); });
+}
+
+/* ---------- raw copy ---------- */
+const recipes = {};
+const full = (it) => (it.r ? (recipes[it.id] ||= fetch(`${MC.SITE}/api/entries/${encodeURIComponent(it.id)}.json`).then((r) => { if (!r.ok) throw new Error(it.id); return r.json(); }).catch((e) => { delete recipes[it.id]; throw e; })) : MC.loadPrompt(it.id));
+const rawOf = async (it) => { if (!it.r) return MC.promptCopyText(it.id); const p = (await full(it)).prompt || {}; return p[MC.lang] || p.en || p.vi || ""; };
+const live = (s) => String(s ?? "").replace(/https?:\/\/(127\.0\.0\.1|localhost):\d+\//g, "https://gmtcity.com/motion-cookbook/");
+function installOf(e) { const i = e.install || {}; if (e.engine === "hyperframes") return `// hyperframes.json\n"registry": "${live(i.registry)}"\n\n${live(i.add)}`; if (e.engine === "remotion") return live(i.use); return (i.zip_steps || []).map(live).join("\n"); }
+async function copyOut(get, btn, msg) { try { const s = await get(); if (!s || !(await MC.copyText(s))) throw 0; if (btn) MC.flashBtn(btn); MC.toast(t(msg)); } catch { MC.toast(t("copyFail")); } }
+const copyRaw = (id, btn) => copyOut(() => rawOf(byId[id]), btn, "toastPrompt");
+
+/* ---------- list view ---------- */
+const paneVisible = () => st.view === "list" && getComputedStyle($("#pane")).display !== "none";
 let paneTok = 0;
+/** "Back to results" returns to the row being read. */
+function saveURL() { try { const r = JSON.parse(sessionStorage.getItem("mc-results")); r.url = location.pathname + location.search; sessionStorage.setItem("mc-results", JSON.stringify(r)); } catch {} }
 function select(id, scroll = true) {
-  st.sel = id; writeURL();
+  st.sel = id; writeURL(); saveURL();
   $$(".prow").forEach((r) => r.setAttribute("aria-selected", String(r.dataset.id === id)));
-  const row = $(`#r-${CSS.escape(id)}`); const list = $("#list");
+  const row = $(`#r-${CSS.escape(id)}`), list = $("#list");
   if (list && row) list.setAttribute("aria-activedescendant", row.id);
   if (scroll && row) row.scrollIntoView({ block: "nearest" });
   if (!paneVisible()) return;
   const it = filtered.find((x) => x.id === id); if (!it) return;
-  const i = filtered.indexOf(it) + 1; const p = it.preview; const tok = ++paneTok;
-  $("#pane").innerHTML = `<div class="ph"><span>${esc(t("pl.preview"))}</span><span>${esc(t("pos", i, filtered.length))}</span></div><div class="pb">
-    ${p ? `<div class="media" data-video="${esc(p.video)}" style="aspect-ratio:${p.width}/${p.height}"><img src="${esc(p.poster)}" alt="${esc(pick(it.title))}" width="${p.width}" height="${p.height}">${MC.reduced.matches ? `<button class="play" type="button" style="display:inline-flex"><svg class="ic"><use href="#i-play"/></svg>${MC.lang === "vi" ? "Phát" : "Play"}</button>` : ""}</div><p class="credit">${esc(lab("made", p.made))} ${esc(t("video"))}: ${esc(p.credit)}.</p>` : `<div class="textonly" style="aspect-ratio:16/9"><span class="t-top"><span class="t-src">${esc(L.srcShort[it.source])}</span><span class="t-tag">${esc(t("textOnly"))}</span></span><span class="t-title" style="font-size:22px">${esc(pick(it.title))}</span><span class="credit">${esc(t("noVideo"))}</span></div>`}
-    <h2>${esc(pick(it.title))}</h2><p class="sum">${esc(pick(it.summary))}</p>
-    <dl><dt>${esc(t("use"))}</dt><dd>${it.focus.map((f) => esc(lab("focus", f))).join(", ")}</dd><dt>${esc(t("engine"))}</dt><dd>${it.engines.map((e) => esc(lab("engine", e))).join(", ")}</dd><dt>${esc(t("source"))}</dt><dd>${esc(L.srcShort[it.source])}</dd><dt>${esc(t("license"))}</dt><dd><span class="badge lic-permissive">${esc(L.lic[it.license] || it.license)}</span></dd><dt>${esc(t("lang"))}</dt><dd>${esc(lab("langName", it.lang))}${it.has_vi ? ` · <span class="badge vi">VI</span>` : ""}</dd></dl>
+  const p = it.preview, tok = ++paneTok;
+  $("#pane").innerHTML = `<div class="ph"><span>${esc(t("pl.preview"))}</span><span class="mono">${esc(t("pos", filtered.indexOf(it) + 1, filtered.length))}</span></div><div class="pb">
+    ${p ? mediaOf(it, pick(it._t)).replace('class="media', `style="aspect-ratio:${p.width}/${p.height}" class="media`) : ""}
+    <h2>${esc(pick(it._t))}</h2><p class="res">${esc(resLine(it))}</p><p class="sum">${esc(pick(it.summary))}</p>
+    ${detail ? `<dl><dt>${esc(t("use"))}</dt><dd>${it.focus.map((f) => esc(lab("focus", f))).join(", ")}</dd><dt>${esc(t("fEngine"))}</dt><dd>${engineLinks(it)}</dd><dt>${esc(t("source"))}</dt><dd>${esc(srcLic(it))}</dd>${p?.credit ? `<dt>${esc(t("video"))}</dt><dd>${esc(p.credit)}</dd>` : ""}</dl>` : ""}
     <div class="ex"><div class="exh"><span id="ex-l">…</span><span class="mono" id="ex-n"></span></div><pre id="ex">${"\n".repeat(3)}</pre></div>
-    <div class="acts"><button class="btn primary" type="button" data-copy-prompt="${esc(it.id)}">${MC.copyLabel(t("copyPrompt"))}</button><a class="btn" href="${withLang("prompt.html?id=" + encodeURIComponent(it.id))}">${esc(t("openDetail"))}<svg class="ic"><use href="#i-right"/></svg></a></div></div>
+    <div class="acts"><a class="btn primary" href="${href(it)}">${esc(t("openT"))}<svg class="ic"><use href="#i-right"/></svg></a><button class="btn" type="button" data-raw="${esc(it.id)}">${MC.copyLabel(t("rawCopy"))}</button></div></div>
     <div class="keys"><span><kbd>↑</kbd><kbd>↓</kbd> ${esc(t("kMove"))}</span><span><kbd>↵</kbd> ${esc(t("kOpen"))}</span><span><kbd>C</kbd> ${esc(t("kCopy"))}</span></div>`;
   const m = $("#pane .media"); if (m) { MC.bindMedia($("#pane")); if (!MC.reduced.matches) MC.playMedia(m); }
-  MC.loadPrompt(id).then((d) => {
+  full(it).then((d) => {
     if (tok !== paneTok) return;
-    const vi = MC.lang === "vi" && d.prompt?.vi; const body = (vi ? d.prompt.vi : d.prompt?.orig) || d.code || "";
-    $("#ex-l").textContent = vi ? t("exVi") : t("exOrig", lab("langName", d.prompt?.lang || it.lang));
-    $("#ex-n").textContent = `${body.split("\n").length} ${MC.lang === "vi" ? "dòng" : "lines"}`;
+    const pr = d.prompt || {}, vi = (MC.lang === "vi" || !(pr.orig || pr.en)) && pr.vi, body = vi || pr.orig || pr.en || d.code || "";
+    $("#ex-l").textContent = vi ? t("exVi") : t("exOrig", lab("langName", pr.orig ? pr.lang || it.lang : "en"));
+    $("#ex-n").textContent = t("exLines", body.split("\n").length);
     $("#ex").textContent = body.split("\n").slice(0, 12).join("\n");
   }).catch(() => {});
 }
-function move(d) { const vis = filtered.slice(0, st.shown); let i = vis.findIndex((x) => x.id === st.sel) + d; if (i >= vis.length && st.shown < filtered.length) { st.shown += PAGE; render(); } i = Math.max(0, Math.min(i, Math.min(st.shown, filtered.length) - 1)); select(filtered[i].id); }
+function move(d) { if (st.view !== "list" || !filtered.length) return; let i = filtered.findIndex((x) => x.id === st.sel) + d; if (i >= st.shown && st.shown < filtered.length) { const had = document.activeElement?.id === "list"; st.shown += PAGE; render(); if (had) $("#list")?.focus({ preventScroll: true }); } i = Math.max(0, Math.min(i, Math.min(st.shown, filtered.length) - 1)); select(filtered[i].id); }
 
 /* ---------- filter panel ---------- */
 function renderFP() {
-  const sec = (k, title, vals, label) => { const c = counts(k); return `<h3>${esc(title)}</h3><div class="opts">${vals.map((v) => `<button class="chip" type="button" data-f="${k}" data-v="${esc(v)}" aria-pressed="${st[k].includes(v)}"${!c[v] && !st[k].includes(v) ? " data-zero" : ""}>${esc(label(v))}<span class="n">${c[v] || 0}</span></button>`).join("")}</div>`; };
-  const engines = [...new Set(items.flatMap((x) => x.engines))].sort((a, b) => items.filter((x) => x.engines.includes(b)).length - items.filter((x) => x.engines.includes(a)).length);
-  $("#fp-body").innerHTML =
-    `<div class="m-only">${sec("use", t("fUse"), Object.keys(L.focus.vi).filter((f) => items.some((x) => x.focus.includes(f))), (v) => lab("focus", v))}</div>` +
-    sec("media", t("fMedia"), ["video", "none"], (v) => (v === "video" ? t("mVideo") : t("mNone"))) +
-    sec("vi", t("fLang"), ["1"], () => t("viFull")) +
-    sec("src", t("fSource"), D.sources.map((s) => s.id), (v) => L.srcShort[v]) +
-    sec("engine", t("fEngine"), engines, (v) => lab("engine", v)) +
-    sec("lic", t("fLic"), ["MIT", "CC0-1.0", "CC-BY-4.0"], (v) => L.lic[v] || v);
+  const sec = (title, inner, small) => `<section><h3>${esc(title)}${small ? `<small>${esc(small)}</small>` : ""}</h3><div class="opts">${inner}</div></section>`;
+  const facet = (k, vals, label) => { const c = counts(k); return vals.map((v) => chip(`data-f="${k}" data-v="${esc(v)}"`, label(v), c[v] || 0, st[k].includes(v))).join(""); };
+  const by = (k) => { const n = {}; items.forEach((it) => FACETS[k](it).forEach((v) => (n[v] = (n[v] || 0) + 1))); return Object.keys(n).sort((a, b) => n[b] - n[a]); };
+  const g = items.filter((it) => pass(it, "get")), m = items.filter((it) => pass(it, "media"));
+  $("#fp-body").innerHTML = `<div class="fp-g">` +
+    sec(t("fGet"), KINDS.map((k, i) => chip(`data-get="${k}"${i ? "" : " data-autofocus"}`, t("k." + k), nCards(g.filter((it) => it._k === k)), st.get === k)).join("") + chip('data-get="all"', t("getAll"), nCards(g), st.get === "all")) +
+    sec(t("fMedia"), [["", "mVideo", (it) => it.preview], ["none", "mNone", (it) => !it.preview], ["all", "mAll", () => true]].map(([v, l, fn]) => chip(`data-m="${v}"`, t(l), nCards(m.filter(fn)), st.media === v)).join("")) +
+    sec(t("fUse"), facet("use", by("use"), (v) => lab("focus", v))) +
+    sec(t("fEngine"), facet("engine", by("engine"), (v) => lab("engine", v)), t("fEngineS")) +
+    sec(t("fSource"), facet("src", [MINE, ...D.sources.map((s) => s.id)], (v) => L.srcShort[v] || v)) +
+    `<div style="display:grid;gap:20px;align-content:start">` + sec(t("fLic"), facet("lic", by("lic"), (v) => L.lic[v] || v)) + sec(t("fLang"), facet("vi", ["1"], () => t("viFull"))) + `</div></div>`;
   $("#fp-done").textContent = t("showN", filtered.length);
 }
+const fpOpen = () => $("#fsheet").classList.contains("open");
 function openFP() {
-  const b = $("#fbtn").getBoundingClientRect(); const sh = $("#fsheet");
-  sh.style.setProperty("--fx", Math.min(b.left, innerWidth - 580) + "px"); sh.style.setProperty("--fy", b.bottom + 8 + "px");
+  const b = $("#fbtn").getBoundingClientRect(), sh = $("#fsheet");
+  const edge = $("#kinds").getBoundingClientRect().right;
+  sh.style.setProperty("--fx", Math.max(24, Math.min(b.left, edge - 860)) + "px"); sh.style.setProperty("--fy", b.bottom + 8 + "px");
   renderFP(); MC.openSheet(sh, $("#fbtn"));
 }
+// Tab stays inside the panel while it is open.
+$("#fsheet").addEventListener("keydown", (e) => {
+  if (e.key !== "Tab") return;
+  const f = $$("button,a[href],input", $("#fsheet")).filter((x) => x.getClientRects().length), a = document.activeElement;
+  if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+});
+function setDetail(on) { detail = on; try { on ? localStorage.setItem("mc-detail", "1") : localStorage.removeItem("mc-detail"); } catch {} $$("[data-detail]").forEach((c) => (c.checked = on)); render(); }
 
 /* ---------- events ---------- */
+const again = () => { st.shown = PAGE; render(); if (fpOpen()) renderFP(); };
+const clearAll = () => { Object.keys(FACETS).forEach((k) => (st[k] = [])); if (st.media === "none") st.media = ""; };
 let qT;
-$("#q").addEventListener("input", (e) => { clearTimeout(qT); qT = setTimeout(() => { st.q = e.target.value.trim(); st.shown = PAGE; st.sel = null; render(); }, 90); });
-$("#q").addEventListener("keydown", (e) => { if (e.key === "ArrowDown") { e.preventDefault(); move(1); } else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); } else if (e.key === "Enter" && st.sel && paneVisible()) { e.preventDefault(); location.href = withLang("prompt.html?id=" + encodeURIComponent(st.sel)); } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && st.sel) MC.copyPrompt(st.sel); });
-$("#sort").addEventListener("change", (e) => { st.sort = e.target.value; render(); });
-document.addEventListener("change", (e) => { if (e.target.matches("[data-sort-m]")) { st.sort = e.target.value; render(); } });
-$("#fbtn").addEventListener("click", openFP);
-$("#fp-clear").addEventListener("click", () => { ["engine", "src", "lic", "vi", "media"].forEach((k) => (st[k] = [])); if (getComputedStyle($(".fp .m-only")).display !== "none") st.use = []; render(); renderFP(); });
+$("#q").addEventListener("input", (e) => { clearTimeout(qT); qT = setTimeout(() => { st.q = e.target.value.trim(); st.sel = null; picked = false; if (D) again(); }, 120); });
+$("#q").addEventListener("keydown", (e) => {
+  if (e.key === "ArrowDown" && st.view === "list") { e.preventDefault(); move(1); } else if (e.key === "ArrowUp" && st.view === "list") { e.preventDefault(); move(-1); }
+  else if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && st.sel) copyRaw(st.sel, $("#pane [data-raw]"));
+  else if (e.key === "Enter" && st.sel && paneVisible()) { e.preventDefault(); location.href = href(byId[st.sel]); }
+  else if (e.key === "Enter" && !MC.canHover.matches) e.target.blur(); // phones: put the keyboard away
+});
+$("#sort").addEventListener("change", (e) => { st.sort = e.target.value; again(); });
+document.addEventListener("change", (e) => { if (e.target.matches("[data-detail]")) setDetail(e.target.checked); else if (e.target.matches("[data-nopv]")) { st.media = e.target.checked ? "all" : ""; again(); } });
+$("#fbtn").addEventListener("click", () => { if (D) openFP(); });
+$("#fp-clear").addEventListener("click", () => { clearAll(); again(); });
 document.addEventListener("click", (e) => {
-  const u = e.target.closest("[data-use]"); if (u) { const v = u.dataset.use; st.use = !v ? [] : st.use.includes(v) ? st.use.filter((x) => x !== v) : [...st.use, v]; st.shown = PAGE; render(); return; }
-  const f = e.target.closest("[data-f]"); if (f) { const k = f.dataset.f, v = f.dataset.v; st[k] = st[k].includes(v) ? st[k].filter((x) => x !== v) : [...st[k], v]; st.shown = PAGE; render(); renderFP(); return; }
-  const rm = e.target.closest("[data-rm]"); if (rm) { const k = rm.dataset.rm, v = rm.dataset.v; if (k === "q") { st.q = ""; $("#q").value = ""; } else st[k] = st[k].filter((x) => x !== v); render(); return; }
-  if (e.target.closest("[data-clear]")) { Object.keys(FACETS).forEach((k) => (st[k] = [])); st.q = ""; $("#q").value = ""; render(); return; }
-  const ou = e.target.closest("[data-only-use]"); if (ou) { Object.keys(FACETS).forEach((k) => (st[k] = [])); st.q = ""; $("#q").value = ""; st.use = [ou.dataset.onlyUse]; render(); return; }
-  if (e.target.closest("[data-more]")) { st.shown += PAGE; render(); return; }
-  const vb = e.target.closest("[data-view]"); if (vb) { if (st.view === vb.dataset.view) return; st.view = vb.dataset.view; render(); return; }
-  const row = e.target.closest(".prow"); if (row && paneVisible() && !e.target.closest("a,button")) { select(row.dataset.id, false); }
+  if (!D) return; const at = (s) => e.target.closest(s); let b;
+  if ((b = at("[data-raw]"))) { e.preventDefault(); copyRaw(b.dataset.raw, b); return; }
+  if ((b = at("[data-inst]"))) { e.preventDefault(); const it = byId[b.dataset.inst]; copyOut(async () => installOf(await full(it)), b, "toastInstall"); return; }
+  if ((b = at("[data-get]"))) { if (st.get !== b.dataset.get) st.topic = ""; st.get = b.dataset.get; picked = true; again(); return; }
+  if ((b = at("[data-topic]"))) { st.topic = st.topic === b.dataset.topic ? "" : b.dataset.topic; again(); return; }
+  if ((b = at("[data-go]"))) { const [g, tp] = b.dataset.go.split("/"); clearAll(); st.q = $("#q").value = ""; st.get = g; st.topic = tp; again(); return; }
+  if ((b = at("[data-m]"))) { st.media = b.dataset.m; again(); return; }
+  if (at("[data-allmedia]")) { st.media = "all"; again(); return; }
+  if ((b = at("[data-f]"))) { const k = b.dataset.f, v = b.dataset.v; st[k] = st[k].includes(v) ? st[k].filter((x) => x !== v) : [...st[k], v]; again(); return; }
+  if ((b = at("[data-rm]"))) { const k = b.dataset.rm; if (k === "media") st.media = ""; else st[k] = st[k].filter((x) => x !== b.dataset.v); again(); return; }
+  if (at("[data-clear]")) { clearAll(); again(); return; }
+  if (at("[data-more]")) { const n = st.shown; st.shown += PAGE; render(); $$("#results .pcard h3 a,#results .ttl")[n]?.focus({ preventScroll: true }); return; }
+  if ((b = at("[data-view]"))) { if (st.view !== b.dataset.view) { st.view = b.dataset.view; render(); } return; }
+  if ((b = at("[data-src-link]"))) { e.preventDefault(); clearAll(); st.q = $("#q").value = ""; st.topic = ""; st.src = [b.dataset.srcLink]; st.get = "all"; st.media = "all"; oldLink = true; S = { q: "", score: null }; settleOldLink(); again(); scrollTo({ top: 0 }); return; }
+  if ((b = at(".prow")) && paneVisible() && !at("a,button")) select(b.dataset.id, false);
 });
 document.addEventListener("keydown", (e) => {
-  if (MC.palette.isOpen || $(".sheet.open")) return;
-  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
-  if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (MC.palette.isOpen || $(".sheet.open") || st.view !== "list") return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
   const inList = document.activeElement?.closest?.("#list");
-  if (st.view !== "list") return;
   if (e.key === "ArrowDown" || e.key === "j") { if (inList || e.key === "j") { e.preventDefault(); move(1); } }
   else if (e.key === "ArrowUp" || e.key === "k") { if (inList || e.key === "k") { e.preventDefault(); move(-1); } }
-  else if (e.key === "Enter" && inList && st.sel) location.href = withLang("prompt.html?id=" + encodeURIComponent(st.sel));
-  else if (e.key.toLowerCase() === "c" && st.sel && paneVisible()) { MC.copyPrompt(st.sel, $(`#pane [data-copy-prompt]`)); }
+  else if (e.key === "Enter" && document.activeElement?.id === "list" && st.sel) location.href = href(byId[st.sel]);
+  else if (e.key.toLowerCase() === "c" && st.sel && paneVisible()) copyRaw(st.sel, $("#pane [data-raw]"));
 });
 
 /* ---------- boot ---------- */
-// Coming back from a prompt (browser Back or "Back to results") restores the cards already loaded and the scroll position.
+// Coming back from an item (browser Back or "Back to results") restores the cards already loaded and the scroll position.
 const KEEP = "mc-list";
 addEventListener("pagehide", () => { try { sessionStorage.setItem(KEEP, JSON.stringify({ url: location.pathname + location.search, shown: st.shown, y: scrollY })); } catch {} });
 function kept() {
   try {
-    const back = performance.getEntriesByType("navigation")[0]?.type === "back_forward" || /\/p\/[^/]+\/$/.test(new URL(document.referrer || location.href).pathname);
+    const back = performance.getEntriesByType("navigation")[0]?.type === "back_forward" || /\/[pe]\/[^/]+\/$/.test(new URL(document.referrer || location.href).pathname);
     const k = JSON.parse(sessionStorage.getItem(KEEP) || "null");
     return back && k && k.url === location.pathname + location.search ? k : null;
   } catch { return null; }
 }
+function prepare(pl, ca) {
+  const l = MC.lang, suffix = /\s*\((Remotion|fframes)\)$/i;
+  const rs = ca.items.map((r) => ({ ...r, r: 1, source: MINE, engines: [r.engine], has_vi: true, lang: "en", focus: [...new Set([...r.video_type.flatMap((v) => VT[v] || []), ...(r.format.height > r.format.width ? ["social-vertical"] : [])])], preview: { video: `${MC.SITE}/media/${r.id}/${r.id}-${l}.mp4`, poster: `${MC.SITE}/media/${r.id}/poster-${l}.jpg`, width: r.format.width, height: r.format.height, duration_s: r.format.duration_s }, _g: "r:" + [r.id, ...(r.same_brief || [])].sort()[0], _e: Math.max(0, ENGINES.indexOf(r.engine)), _t: { vi: r.title.vi.replace(suffix, ""), en: r.title.en.replace(suffix, "") } }));
+  items = [...rs, ...pl.items.map((p) => Object.assign(p, { _g: p.id, _e: 0, _t: p.title }))];
+  items.forEach((it, i) => { it._i = i; it._k = MC_KIND(it); it._r = START.indexOf(it.id) < 0 ? 99 : START.indexOf(it.id); byId[it.id] = it; });
+}
 async function init() {
   const was = kept(); if (was) history.scrollRestoration = "manual";
   readURL(); $("#q").value = st.q; if (was) st.shown = Math.max(PAGE, was.shown | 0);
-  $("#browse").classList.toggle("grid", st.view === "grid");
-  $("#results").innerHTML = st.view === "grid" ? `<div class="mgrid">${Array.from({ length: 10 }, () => `<div class="pcard skel"><div class="th" style="aspect-ratio:16/10;border-radius:var(--r)"></div><div class="ttl">&nbsp;</div><div class="m">&nbsp;</div></div>`).join("")}</div>` : `<div class="list">${Array.from({ length: 8 }, () => `<div class="prow skel"><div class="th"></div><div class="tx"><div class="ttl">&nbsp;</div><div class="m">&nbsp;</div></div><div></div></div>`).join("")}</div>`;
+  $$("[data-detail]").forEach((c) => (c.checked = detail));
+  if (matchMedia("(max-width:760px)").matches) $("#q").placeholder = t("phM");
+  $("#results").innerHTML = `<div class="tgrid" aria-hidden="true">${`<div class="sk"><div class="pic"></div><div class="l1"></div><div class="l2"></div></div>`.repeat(8)}</div>`;
   try {
-    D = await MC.prompts(); items = D.items;
-    docs = new Map(items.map((it) => [it.id, fold([it.title.vi, it.title.en, it.summary.vi, it.summary.en, it.tags.join(" "), it.focus.map((f) => L.focus.vi[f] + " " + L.focus.en[f]).join(" "), it.engines.join(" "), L.srcShort[it.source]].join(" "))]));
-    render(); if (was) { scrollTo(0, was.y); requestAnimationFrame(() => scrollTo(0, was.y)); }
-    $("#srcs-p").textContent = t("srcsP", D.sources.length, MC.fmtDate(D.sources[0].snapshot.date));
-    renderSrcs();
-  } catch (e) { $("#notice").innerHTML = `<div class="notice" role="status"><svg class="ic"><use href="#i-warn"/></svg>${esc(t("errNotice"))}</div>`; }
+    const [pl, ca] = await Promise.all([MC.prompts(), MC.load("catalog")]); D = pl; prepare(pl, ca);
+    st.q = $("#q").value.trim(); runSearch(); settleOldLink(); render(); if (was) { scrollTo(0, was.y); requestAnimationFrame(() => scrollTo(0, was.y)); }
+    renderSrcs(pl, ca);
+  } catch (e) { console.warn(e); $("#results").innerHTML = ""; $("#notice").innerHTML = `<div class="notice" role="status"><svg class="ic"><use href="#i-warn"/></svg>${esc(t("errNotice"))}</div>`; }
 }
-function renderSrcs() { $("#srcs").innerHTML = D.sources.map((s) => `<li><a href="${withLang("prompt-library.html?src=" + s.id)}" data-src-link="${s.id}">${esc(s.name)}</a><span class="badge lic-permissive">${esc(L.lic[s.license] || s.license)}</span><span class="n">${s.count}</span></li>`).join(""); }
-document.addEventListener("click", (e) => { const a = e.target.closest("[data-src-link]"); if (a) { e.preventDefault(); Object.keys(FACETS).forEach((k) => (st[k] = [])); st.src = [a.dataset.srcLink]; render(); scrollTo({ top: 0 }); } });
-MC.onLang(() => { if (D) { render(); renderSrcs(); $("#srcs-p").textContent = t("srcsP", D.sources.length, MC.fmtDate(D.sources[0].snapshot.date)); } });
+function renderSrcs(pl, ca) {
+  $("#srcs-p").textContent = t("srcsP", pl.sources.length, pl.items.length, ca.items.length, MC.fmtDate(pl.sources[0].snapshot.date));
+  $("#srcs").innerHTML = [{ id: MINE, name: "Motion Cookbook", license: "Apache-2.0", count: ca.items.length }, ...pl.sources].map((s) => `<li><a href="${withLang("prompt-library.html?src=" + s.id)}" data-src-link="${s.id}">${esc(s.name)}</a><span class="l">${esc(L.lic[s.license] || s.license)}</span><span class="n">${s.count}</span></li>`).join("");
+}
 MC.boot("prompts");
 init();
 })();
