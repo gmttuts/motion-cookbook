@@ -2799,5 +2799,128 @@
    "https://github.com/qiushi-dev/awesome-gpt-6.3-astra"
   ],
   "checked": "2026-12-23"
+ },
+ {
+  "id": "astra-animation-styles",
+  "kind": "prompt-repo",
+  "name": "Astra Animation Styles",
+  "url": "https://github.com/anstapnever/astra-animation-styles",
+  "repo": "anstapnever/astra-animation-styles",
+  "author": "anstap",
+  "official": false,
+  "agents": [
+   "codex",
+   "claude"
+  ],
+  "engines": [
+   "canvas"
+  ],
+  "focus": [
+   "showreel",
+   "social-vertical"
+  ],
+  "size": "12 prompts, one style each",
+  "license": "MIT",
+  "reuse_terms": "MIT for the whole repository",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 24,
+  "last_update": "2026-12-16",
+  "language": [
+   "en"
+  ],
+  "notability": "Written for GPT-6.3 Astra; add your own idea in one slot.",
+  "summary": {
+   "vi": "12 prompt phong cách hoạt hình viết cho GPT-6.3 Astra, chỉ cần điền ý tưởng. Cả 12 đã có trong kho.",
+   "en": "12 animation style prompts written for GPT-6.3 Astra; just fill in your idea. All 12 are in our library."
+  },
+  "evidence": [
+   "https://github.com/anstapnever/astra-animation-styles"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "dinggao-ui",
+  "kind": "prompt-repo",
+  "name": "Dinggao UI",
+  "url": "https://github.com/VaneAi888/dinggao-ui",
+  "repo": "VaneAi888/dinggao-ui",
+  "author": "Vane",
+  "official": false,
+  "agents": [
+   "claude",
+   "codex",
+   "cursor"
+  ],
+  "engines": [
+   "html-css",
+   "canvas"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "size": "12 free components, one HTML file each",
+  "license": "MIT",
+  "reuse_terms": "MIT for the 12 free components; the Pro set on dinggao.design is commercial",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 83,
+  "last_update": "2026-12-14",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Liquid glass controls with no libraries.",
+  "summary": {
+   "vi": "12 thành phần giao diện kính lỏng, mỗi cái một file HTML. Cả 12 đã có prompt trong kho.",
+   "en": "12 liquid glass interface parts, one HTML file each. All 12 have a prompt in our library."
+  },
+  "evidence": [
+   "https://github.com/VaneAi888/dinggao-ui"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "instalanding",
+  "kind": "prompt-repo",
+  "name": "InstaLanding",
+  "url": "https://github.com/RayVelez27/instalanding.ai",
+  "repo": "RayVelez27/instalanding.ai",
+  "author": "Ray Velez",
+  "official": false,
+  "agents": [
+   "claude",
+   "codex"
+  ],
+  "engines": [
+   "html-css",
+   "canvas",
+   "three",
+   "gsap",
+   "svg"
+  ],
+  "focus": [
+   "ui-animation",
+   "kinetic-type"
+  ],
+  "size": "Landing pages, small games and 18 motion studies, with their prompts",
+  "license": "MIT",
+  "reuse_terms": "MIT; some pieces build on other designers' works",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 310,
+  "last_update": "2026-12-21",
+  "language": [
+   "en"
+  ],
+  "notability": "Every page comes with the prompt that rebuilds it.",
+  "summary": {
+   "vi": "Trang web, trò chơi nhỏ và 18 hiệu ứng, kèm prompt để dựng lại. Kho của chúng tôi có 7 hiệu ứng.",
+   "en": "Web pages, small games and 18 motion studies with the prompts that rebuild them. 7 studies are in our library."
+  },
+  "evidence": [
+   "https://github.com/RayVelez27/instalanding.ai"
+  ],
+  "checked": "2026-12-24"
  }
 ]

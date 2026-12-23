@@ -5186,5 +5186,124 @@
    "https://github.com/nocodehack/film-director"
   ],
   "checked": "2026-12-23"
+ },
+ {
+  "id": "animation-styles",
+  "kind": "skill",
+  "name": "Animation Styles",
+  "url": "https://github.com/deenukhan/animation-styles",
+  "repo": "deenukhan/animation-styles",
+  "author": "Deenu Khan",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion",
+   "svg",
+   "canvas",
+   "three"
+  ],
+  "focus": [
+   "showreel",
+   "explainer"
+  ],
+  "install": "git clone --depth 1 https://github.com/deenukhan/animation-styles.git ~/.claude/skills/animation-styles",
+  "license": "MIT",
+  "price": "free",
+  "stars": 484,
+  "installs": null,
+  "last_update": "2026-12-22",
+  "archived": false,
+  "size": "1 skill, 39 styles",
+  "notability": "39 drawing styles, each with its code and a five-second film.",
+  "summary": {
+   "vi": "39 phong cách hoạt hình vẽ hoàn toàn bằng code, từ bảng phấn tới đất nặn. Cả 39 đã có prompt trong kho.",
+   "en": "39 animation styles drawn entirely in code, from chalkboard to clay. All 39 have a prompt in our library."
+  },
+  "evidence": [
+   "https://github.com/deenukhan/animation-styles"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "launch-video-skills",
+  "kind": "skill",
+  "name": "Launch Motion Library",
+  "url": "https://github.com/acooldora/launch-video-skills",
+  "repo": "acooldora/launch-video-skills",
+  "author": "Dora Akulshina",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "launch-video"
+  ],
+  "install": "git clone --depth 1 https://github.com/acooldora/launch-video-skills.git && mkdir -p ~/.claude/skills && cp -R launch-video-skills/launch-motion-library ~/.claude/skills/",
+  "license": "MIT",
+  "price": "free",
+  "stars": 42,
+  "installs": null,
+  "last_update": "2026-12-08",
+  "archived": false,
+  "size": "1 skill, 24 shot recipes",
+  "notability": "Turns a product link into a 20-second launch film and checks the frames before rendering.",
+  "models": [
+   "Claude Opus 5.5"
+  ],
+  "summary": {
+   "vi": "Đưa link sản phẩm, nhận phim ra mắt 20 giây bằng Remotion. 24 cảnh dựng sẵn của skill đã có prompt trong kho.",
+   "en": "Give it a product link and get a 20-second launch film made with Remotion. Its 24 ready shots have prompts in our library."
+  },
+  "evidence": [
+   "https://github.com/acooldora/launch-video-skills"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "claymation",
+  "kind": "skill",
+  "name": "Claymation",
+  "url": "https://github.com/fournarin/claymation",
+  "repo": "fournarin/claymation",
+  "author": "Narinthon Yangngam",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "three"
+  ],
+  "focus": [
+   "3d",
+   "showreel"
+  ],
+  "install": "npx skills add fournarin/claymation",
+  "license": "MIT",
+  "price": "free",
+  "stars": 46,
+  "installs": null,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "Makes stop-motion clay scenes in three.js and reviews its own frames.",
+  "summary": {
+   "vi": "Dựng cảnh đất nặn kiểu stop-motion bằng three.js, tự xem lại khung hình rồi sửa. 11 cảnh mẫu đã có trong kho.",
+   "en": "Builds stop-motion clay scenes in three.js, looks at its own frames and fixes them. Its 11 sample scenes are in our library."
+  },
+  "evidence": [
+   "https://github.com/fournarin/claymation"
+  ],
+  "checked": "2026-12-24"
  }
 ]

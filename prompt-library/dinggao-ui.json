@@ -1,0 +1,471 @@
+{
+ "source": {
+  "id": "dinggao-ui",
+  "name": "Dinggao UI",
+  "url": "https://github.com/VaneAi888/dinggao-ui",
+  "author": "Vane (dinggao.design)",
+  "license": "MIT",
+  "license_url": "https://github.com/VaneAi888/dinggao-ui/blob/9c8e931787a60596e11a808d68cb1f3bc689f6de/LICENSE",
+  "license_evidence": "LICENSE: MIT, strictly for the 12 free components in the repository; the Pro components on dinggao.design are commercial and not used here.",
+  "attribution": "From VaneAi888/dinggao-ui, MIT, © 2026 Vane (Dinggao · dinggao.design)",
+  "snapshot": {
+   "date": "2026-12-24",
+   "commit": "9c8e931787a60596e11a808d68cb1f3bc689f6de"
+  },
+  "notes": "The 12 free components. The prompts are ours, built around the author's own porting instruction and each component's notes; the code is linked, not copied. Recorded from the author's pages in their idle loop.",
+  "rank": 3.8
+ },
+ "items": [
+  {
+   "id": "dg-liquid-dock",
+   "title": {
+    "en": "Liquid glass dock",
+    "vi": "Thanh dock kính lỏng"
+   },
+   "summary": {
+    "en": "A glass lens slides along a row of icons, magnifying and bending the one under it. For menus and docks.",
+    "vi": "Giọt kính trượt dọc hàng icon, phóng to và bẻ cong icon bên dưới. Hợp làm menu hoặc thanh dock."
+   },
+   "prompt": {
+    "orig": "# Liquid glass dock\n\nA glass lens slides along a row of icons, magnifying and bending the one under it. For menus and docks.\n\n- Look: A white page with one floating dock of four thin black icons. A convex glass lens sits over the active icon; what is under it is refracted, with a trace of colour at the rim.\n- Behaviour: Drag or move sideways: the lens follows, stretches a little with speed and settles on the nearest icon.\n- At rest it plays a slow loop by itself, so it is alive before anyone touches it.\n- Colours: black, white and grey with a cold blue accent only.\n\n## Steps\n\n1. Read the finished source, one HTML file with no libraries: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/01-liquid-dock/index.html\n2. Start from it. Preserve its exact layout proportions, optical details, spring and damping curves, and responsive scaling. Do not add extra gradients or decorative effects.\n3. Replace the sample words, numbers and icons with mine. Remove the author's name from the page title.\n4. It must work with a mouse, a finger and the keyboard, and hold still when the visitor asks for reduced motion.\n5. If the browser has no WebGL2, show a plain version that still works.\n\nIf you cannot open the link, build it from the description above.",
+    "lang": "en",
+    "vi": "# Thanh dock kính lỏng\n\nGiọt kính trượt dọc hàng icon, phóng to và bẻ cong icon bên dưới. Hợp làm menu hoặc thanh dock.\n\n- Phong cách: Nền trắng với một thanh dock nổi gồm bốn icon đen mảnh. Một thấu kính lồi nằm trên icon đang chọn; hình bên dưới bị khúc xạ, mép kính tách màu nhẹ.\n- Cách phản hồi: Kéo hoặc rê ngang: thấu kính chạy theo, giãn nhẹ theo tốc độ rồi dừng ở icon gần nhất.\n- Khi chưa ai chạm vào, nó tự chạy một vòng lặp chậm nên lúc nào cũng có sức sống.\n- Màu: chỉ đen, trắng, xám và một màu nhấn xanh lạnh.\n\n## Các bước\n\n1. Đọc mã nguồn hoàn chỉnh, một file HTML không dùng thư viện: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/01-liquid-dock/index.html\n2. Bắt đầu từ file đó. Giữ đúng tỷ lệ bố cục, chi tiết quang học, đường cong nảy và hãm, cách co giãn theo màn hình. Không thêm gradient hay hiệu ứng trang trí.\n3. Thay chữ, số và icon mẫu bằng của tôi. Bỏ tên tác giả khỏi tiêu đề trang.\n4. Dùng được bằng chuột, ngón tay và bàn phím, và đứng yên khi người xem bật chế độ giảm chuyển động.\n5. Nếu trình duyệt không có WebGL2, hiện một bản đơn giản vẫn dùng được.\n\nNếu không mở được đường link, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/VaneAi888/dinggao-ui/blob/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/01-liquid-dock/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, strictly for the 12 free components in the repository; the Pro components on dinggao.design are commercial and not used here.",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "menu",
+    "navigation",
+    "hover",
+    "webgl-shader"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, WebGL2, Canvas 2D",
+    "aspect": "16:10",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "dg-specular-command",
+   "title": {
+    "en": "Light beam command bar",
+    "vi": "Thanh lệnh viền sáng"
+   },
+   "summary": {
+    "en": "A thin beam of light runs along the edge of a dark command bar as its text changes. For search and AI input.",
+    "vi": "Vệt sáng mảnh chạy dọc viền thanh lệnh tối trong lúc chữ bên trong đổi. Hợp ô tìm kiếm, ô nhập cho AI."
+   },
+   "prompt": {
+    "orig": "# Light beam command bar\n\nA thin beam of light runs along the edge of a dark command bar as its text changes. For search and AI input.\n\n- Look: A near-black page with one command bar: search icon, short text, a shortcut key, and a smaller status line below. The edge of the bar catches a narrow cold-blue highlight.\n- Behaviour: Hover: the beam moves to the part of the edge nearest the pointer. Click: the command changes and the status answers.\n- At rest it plays a slow loop by itself, so it is alive before anyone touches it.\n- Colours: black, white and grey with a cold blue accent only.\n\n## Steps\n\n1. Read the finished source, one HTML file with no libraries: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/02-specular-command/index.html\n2. Start from it. Preserve its exact layout proportions, optical details, spring and damping curves, and responsive scaling. Do not add extra gradients or decorative effects.\n3. Replace the sample words, numbers and icons with mine. Remove the author's name from the page title.\n4. It must work with a mouse, a finger and the keyboard, and hold still when the visitor asks for reduced motion.\n\nIf you cannot open the link, build it from the description above.",
+    "lang": "en",
+    "vi": "# Thanh lệnh viền sáng\n\nVệt sáng mảnh chạy dọc viền thanh lệnh tối trong lúc chữ bên trong đổi. Hợp ô tìm kiếm, ô nhập cho AI.\n\n- Phong cách: Nền gần đen với một thanh lệnh: icon tìm kiếm, dòng chữ ngắn, phím tắt, bên dưới là dòng trạng thái nhỏ hơn. Viền thanh bắt một vệt sáng xanh lạnh hẹp.\n- Cách phản hồi: Rê chuột: vệt sáng chạy tới phần viền gần con trỏ nhất. Bấm: đổi lệnh và dòng trạng thái phản hồi.\n- Khi chưa ai chạm vào, nó tự chạy một vòng lặp chậm nên lúc nào cũng có sức sống.\n- Màu: chỉ đen, trắng, xám và một màu nhấn xanh lạnh.\n\n## Các bước\n\n1. Đọc mã nguồn hoàn chỉnh, một file HTML không dùng thư viện: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/02-specular-command/index.html\n2. Bắt đầu từ file đó. Giữ đúng tỷ lệ bố cục, chi tiết quang học, đường cong nảy và hãm, cách co giãn theo màn hình. Không thêm gradient hay hiệu ứng trang trí.\n3. Thay chữ, số và icon mẫu bằng của tôi. Bỏ tên tác giả khỏi tiêu đề trang.\n4. Dùng được bằng chuột, ngón tay và bàn phím, và đứng yên khi người xem bật chế độ giảm chuyển động.\n\nNếu không mở được đường link, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/VaneAi888/dinggao-ui/blob/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/02-specular-command/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, strictly for the 12 free components in the repository; the Pro components on dinggao.design are commercial and not used here.",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "button",
+    "hover",
+    "product-ui"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "16:10",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "dg-segmented-capsule",
+   "title": {
+    "en": "Liquid glass tabs",
+    "vi": "Tab kính lỏng"
+   },
+   "summary": {
+    "en": "A glass capsule slides between three tabs and splits light into colour at its edges. For tabs and switches.",
+    "vi": "Viên kính trượt giữa ba tab, mép kính tách ánh sáng thành dải màu. Hợp thanh tab và nút chuyển."
+   },
+   "prompt": {
+    "orig": "# Liquid glass tabs\n\nA glass capsule slides between three tabs and splits light into colour at its edges. For tabs and switches.\n\n- Look: A light page with a rounded control holding three words. The selected word sits under a glass capsule that bends it; red, green and blue are refracted by 1.12, 1.00 and 0.88, so the edge shows fine colour fringes.\n- Behaviour: Click or slide to a tab: the capsule glides there, stretching in the middle of the move, and settles without a jolt.\n- At rest it plays a slow loop by itself, so it is alive before anyone touches it.\n- Colours: black, white and grey with a cold blue accent only.\n\n## Steps\n\n1. Read the finished source, one HTML file with no libraries: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/03-segmented-capsule/index.html\n2. Start from it. Preserve its exact layout proportions, optical details, spring and damping curves, and responsive scaling. Do not add extra gradients or decorative effects.\n3. Replace the sample words, numbers and icons with mine. Remove the author's name from the page title.\n4. It must work with a mouse, a finger and the keyboard, and hold still when the visitor asks for reduced motion.\n5. If the browser has no WebGL2, show a plain version that still works.\n\nIf you cannot open the link, build it from the description above.",
+    "lang": "en",
+    "vi": "# Tab kính lỏng\n\nViên kính trượt giữa ba tab, mép kính tách ánh sáng thành dải màu. Hợp thanh tab và nút chuyển.\n\n- Phong cách: Nền sáng với một thanh bo tròn chứa ba chữ. Chữ đang chọn nằm dưới viên kính và bị bẻ cong; đỏ, xanh lá và xanh dương khúc xạ theo hệ số 1.12, 1.00 và 0.88 nên mép kính có viền màu mảnh.\n- Cách phản hồi: Bấm hoặc trượt sang tab khác: viên kính lướt tới, giãn ra ở giữa đường và dừng êm.\n- Khi chưa ai chạm vào, nó tự chạy một vòng lặp chậm nên lúc nào cũng có sức sống.\n- Màu: chỉ đen, trắng, xám và một màu nhấn xanh lạnh.\n\n## Các bước\n\n1. Đọc mã nguồn hoàn chỉnh, một file HTML không dùng thư viện: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/03-segmented-capsule/index.html\n2. Bắt đầu từ file đó. Giữ đúng tỷ lệ bố cục, chi tiết quang học, đường cong nảy và hãm, cách co giãn theo màn hình. Không thêm gradient hay hiệu ứng trang trí.\n3. Thay chữ, số và icon mẫu bằng của tôi. Bỏ tên tác giả khỏi tiêu đề trang.\n4. Dùng được bằng chuột, ngón tay và bàn phím, và đứng yên khi người xem bật chế độ giảm chuyển động.\n5. Nếu trình duyệt không có WebGL2, hiện một bản đơn giản vẫn dùng được.\n\nNếu không mở được đường link, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/VaneAi888/dinggao-ui/blob/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/03-segmented-capsule/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, strictly for the 12 free components in the repository; the Pro components on dinggao.design are commercial and not used here.",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "navigation",
+    "menu",
+    "morph",
+    "webgl-shader"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, WebGL2, Canvas 2D",
+    "aspect": "16:10",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "dg-damped-dial",
+   "title": {
+    "en": "Precision dial",
+    "vi": "Núm xoay chính xác"
+   },
+   "summary": {
+    "en": "A round dial with fine ticks lights up along its arc as it turns with real weight. For volume and settings.",
+    "vi": "Núm tròn vạch chia mảnh, cung sáng dần khi xoay, có sức nặng như núm thật. Hợp chỉnh âm lượng, thông số."
+   },
+   "prompt": {
+    "orig": "# Precision dial\n\nA round dial with fine ticks lights up along its arc as it turns with real weight. For volume and settings.\n\n- Look: A near-black page with a 270-degree dial: 60 radial ticks, a glowing sky-blue arc, a small bead at its end and a large percentage in the centre.\n- Behaviour: Turn it: the arc and the number follow with exponential damping, so the dial lags slightly and eases to rest.\n- At rest it plays a slow loop by itself, so it is alive before anyone touches it.\n- Colours: black, white and grey with a cold blue accent only.\n\n## Steps\n\n1. Read the finished source, one HTML file with no libraries: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/04-damped-dial/index.html\n2. Start from it. Preserve its exact layout proportions, optical details, spring and damping curves, and responsive scaling. Do not add extra gradients or decorative effects.\n3. Replace the sample words, numbers and icons with mine. Remove the author's name from the page title.\n4. It must work with a mouse, a finger and the keyboard, and hold still when the visitor asks for reduced motion.\n\nIf you cannot open the link, build it from the description above.",
+    "lang": "en",
+    "vi": "# Núm xoay chính xác\n\nNúm tròn vạch chia mảnh, cung sáng dần khi xoay, có sức nặng như núm thật. Hợp chỉnh âm lượng, thông số.\n\n- Phong cách: Nền gần đen với núm xoay 270 độ: 60 vạch toả tròn, một cung xanh da trời phát sáng, hạt sáng nhỏ ở đầu cung và số phần trăm lớn ở giữa.\n- Cách phản hồi: Xoay núm: cung sáng và con số chạy theo với độ hãm theo hàm mũ, nên núm hơi trễ rồi dừng êm.\n- Khi chưa ai chạm vào, nó tự chạy một vòng lặp chậm nên lúc nào cũng có sức sống.\n- Màu: chỉ đen, trắng, xám và một màu nhấn xanh lạnh.\n\n## Các bước\n\n1. Đọc mã nguồn hoàn chỉnh, một file HTML không dùng thư viện: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/04-damped-dial/index.html\n2. Bắt đầu từ file đó. Giữ đúng tỷ lệ bố cục, chi tiết quang học, đường cong nảy và hãm, cách co giãn theo màn hình. Không thêm gradient hay hiệu ứng trang trí.\n3. Thay chữ, số và icon mẫu bằng của tôi. Bỏ tên tác giả khỏi tiêu đề trang.\n4. Dùng được bằng chuột, ngón tay và bàn phím, và đứng yên khi người xem bật chế độ giảm chuyển động.\n\nNếu không mở được đường link, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/VaneAi888/dinggao-ui/blob/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/04-damped-dial/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, strictly for the 12 free components in the repository; the Pro components on dinggao.design are commercial and not used here.",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "progress",
+    "drag",
+    "data"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "16:10",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "dg-liquid-magnifier",
+   "title": {
+    "en": "Glass magnifier",
+    "vi": "Kính lúp thuỷ tinh"
+   },
+   "summary": {
+    "en": "A round glass lens floats over a large word, bending the letters and glinting at the rim. For hero sections.",
+    "vi": "Thấu kính tròn lơ lửng trên một chữ lớn, bẻ cong nét chữ và loé sáng ở mép. Hợp đầu trang."
+   },
+   "prompt": {
+    "orig": "# Glass magnifier\n\nA round glass lens floats over a large word, bending the letters and glinting at the rim. For hero sections.\n\n- Look: A white page with one large bold word, a small caption and faint thin circles behind. A spherical glass lens passes over the word; letters inside are magnified, and the edge breaks into colour.\n- Behaviour: Grab the lens and drag it. Let go and it drifts back into its slow orbit.\n- At rest it plays a slow loop by itself, so it is alive before anyone touches it.\n- Colours: black, white and grey with a cold blue accent only.\n\n## Steps\n\n1. Read the finished source, one HTML file with no libraries: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/05-liquid-magnifier/index.html\n2. Start from it. Preserve its exact layout proportions, optical details, spring and damping curves, and responsive scaling. Do not add extra gradients or decorative effects.\n3. Replace the sample words, numbers and icons with mine. Remove the author's name from the page title.\n4. It must work with a mouse, a finger and the keyboard, and hold still when the visitor asks for reduced motion.\n5. If the browser has no WebGL2, show a plain version that still works.\n\nIf you cannot open the link, build it from the description above.",
+    "lang": "en",
+    "vi": "# Kính lúp thuỷ tinh\n\nThấu kính tròn lơ lửng trên một chữ lớn, bẻ cong nét chữ và loé sáng ở mép. Hợp đầu trang.\n\n- Phong cách: Nền trắng với một chữ đậm lớn, dòng chú thích nhỏ và các vòng tròn mảnh mờ phía sau. Thấu kính cầu lướt qua chữ; nét chữ bên trong phóng to, mép kính tách màu.\n- Cách phản hồi: Nắm thấu kính để kéo. Thả ra, nó trôi về quỹ đạo chậm ban đầu.\n- Khi chưa ai chạm vào, nó tự chạy một vòng lặp chậm nên lúc nào cũng có sức sống.\n- Màu: chỉ đen, trắng, xám và một màu nhấn xanh lạnh.\n\n## Các bước\n\n1. Đọc mã nguồn hoàn chỉnh, một file HTML không dùng thư viện: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/05-liquid-magnifier/index.html\n2. Bắt đầu từ file đó. Giữ đúng tỷ lệ bố cục, chi tiết quang học, đường cong nảy và hãm, cách co giãn theo màn hình. Không thêm gradient hay hiệu ứng trang trí.\n3. Thay chữ, số và icon mẫu bằng của tôi. Bỏ tên tác giả khỏi tiêu đề trang.\n4. Dùng được bằng chuột, ngón tay và bàn phím, và đứng yên khi người xem bật chế độ giảm chuyển động.\n5. Nếu trình duyệt không có WebGL2, hiện một bản đơn giản vẫn dùng được.\n\nNếu không mở được đường link, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/VaneAi888/dinggao-ui/blob/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/05-liquid-magnifier/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, strictly for the 12 free components in the repository; the Pro components on dinggao.design are commercial and not used here.",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "hero",
+    "text",
+    "drag",
+    "webgl-shader"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, WebGL2, Canvas 2D",
+    "aspect": "16:10",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "dg-dynamic-island",
+   "title": {
+    "en": "Splitting status pill",
+    "vi": "Viên trạng thái tách đôi"
+   },
+   "summary": {
+    "en": "A dark pill with live sound bars splits off a small ring, joined for a moment by a liquid neck. For status bars.",
+    "vi": "Viên thuốc tối có vạch âm thanh tách ra một vòng nhỏ, giữa hai phần có cổ chất lỏng. Hợp thanh trạng thái."
+   },
+   "prompt": {
+    "orig": "# Splitting status pill\n\nA dark pill with live sound bars splits off a small ring, joined for a moment by a liquid neck. For status bars.\n\n- Look: A near-black page with one pill: a glowing dot, the word LIVE and moving equalizer bars. The pill and a small ring beside it are one liquid surface (smooth-minimum distance fields).\n- Behaviour: Click: the ring pulls away, the neck thins and snaps; click again and the two flow back together.\n- At rest it plays a slow loop by itself, so it is alive before anyone touches it.\n- Colours: black, white and grey with a cold blue accent only.\n\n## Steps\n\n1. Read the finished source, one HTML file with no libraries: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/06-dynamic-island/index.html\n2. Start from it. Preserve its exact layout proportions, optical details, spring and damping curves, and responsive scaling. Do not add extra gradients or decorative effects.\n3. Replace the sample words, numbers and icons with mine. Remove the author's name from the page title.\n4. It must work with a mouse, a finger and the keyboard, and hold still when the visitor asks for reduced motion.\n5. If the browser has no WebGL2, show a plain version that still works.\n\nIf you cannot open the link, build it from the description above.",
+    "lang": "en",
+    "vi": "# Viên trạng thái tách đôi\n\nViên thuốc tối có vạch âm thanh tách ra một vòng nhỏ, giữa hai phần có cổ chất lỏng. Hợp thanh trạng thái.\n\n- Phong cách: Nền gần đen với một viên thuốc: chấm sáng, chữ LIVE và các vạch âm thanh nhấp nhô. Viên thuốc và vòng nhỏ bên cạnh là cùng một bề mặt lỏng (trường khoảng cách trộn bằng smooth-minimum).\n- Cách phản hồi: Bấm: vòng nhỏ tách ra, phần cổ mảnh dần rồi đứt; bấm lần nữa, hai phần chảy lại làm một.\n- Khi chưa ai chạm vào, nó tự chạy một vòng lặp chậm nên lúc nào cũng có sức sống.\n- Màu: chỉ đen, trắng, xám và một màu nhấn xanh lạnh.\n\n## Các bước\n\n1. Đọc mã nguồn hoàn chỉnh, một file HTML không dùng thư viện: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/06-dynamic-island/index.html\n2. Bắt đầu từ file đó. Giữ đúng tỷ lệ bố cục, chi tiết quang học, đường cong nảy và hãm, cách co giãn theo màn hình. Không thêm gradient hay hiệu ứng trang trí.\n3. Thay chữ, số và icon mẫu bằng của tôi. Bỏ tên tác giả khỏi tiêu đề trang.\n4. Dùng được bằng chuột, ngón tay và bàn phím, và đứng yên khi người xem bật chế độ giảm chuyển động.\n5. Nếu trình duyệt không có WebGL2, hiện một bản đơn giản vẫn dùng được.\n\nNếu không mở được đường link, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/VaneAi888/dinggao-ui/blob/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/06-dynamic-island/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, strictly for the 12 free components in the repository; the Pro components on dinggao.design are commercial and not used here.",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "morph",
+    "product-ui",
+    "button",
+    "webgl-shader"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, WebGL2, Canvas 2D",
+    "aspect": "16:10",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "dg-dual-droplet",
+   "title": {
+    "en": "Two glass droplets",
+    "vi": "Hai giọt kính"
+   },
+   "summary": {
+    "en": "Two glass droplets drift over a word, merge into one and part again, bending the letters. For hero sections.",
+    "vi": "Hai giọt kính trôi trên một chữ, nhập làm một rồi tách ra, bẻ cong nét chữ bên dưới. Hợp đầu trang."
+   },
+   "prompt": {
+    "orig": "# Two glass droplets\n\nTwo glass droplets drift over a word, merge into one and part again, bending the letters. For hero sections.\n\n- Look: A white page with one large bold word and a small caption. Two glass drops of different sizes move over it; where they touch, their surfaces melt together, and a pale blue glow follows.\n- Behaviour: Move the pointer: one drop follows, the other keeps its own path, and they fuse when close.\n- At rest it plays a slow loop by itself, so it is alive before anyone touches it.\n- Colours: black, white and grey with a cold blue accent only.\n\n## Steps\n\n1. Read the finished source, one HTML file with no libraries: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/07-dual-droplet/index.html\n2. Start from it. Preserve its exact layout proportions, optical details, spring and damping curves, and responsive scaling. Do not add extra gradients or decorative effects.\n3. Replace the sample words, numbers and icons with mine. Remove the author's name from the page title.\n4. It must work with a mouse, a finger and the keyboard, and hold still when the visitor asks for reduced motion.\n5. If the browser has no WebGL2, show a plain version that still works.\n\nIf you cannot open the link, build it from the description above.",
+    "lang": "en",
+    "vi": "# Hai giọt kính\n\nHai giọt kính trôi trên một chữ, nhập làm một rồi tách ra, bẻ cong nét chữ bên dưới. Hợp đầu trang.\n\n- Phong cách: Nền trắng với một chữ đậm lớn và chú thích nhỏ. Hai giọt kính to nhỏ khác nhau di chuyển bên trên; chỗ chạm nhau, bề mặt hoà vào nhau, kèm quầng sáng xanh nhạt.\n- Cách phản hồi: Rê chuột: một giọt chạy theo, giọt kia đi đường riêng, tới gần nhau thì hoà lại.\n- Khi chưa ai chạm vào, nó tự chạy một vòng lặp chậm nên lúc nào cũng có sức sống.\n- Màu: chỉ đen, trắng, xám và một màu nhấn xanh lạnh.\n\n## Các bước\n\n1. Đọc mã nguồn hoàn chỉnh, một file HTML không dùng thư viện: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/07-dual-droplet/index.html\n2. Bắt đầu từ file đó. Giữ đúng tỷ lệ bố cục, chi tiết quang học, đường cong nảy và hãm, cách co giãn theo màn hình. Không thêm gradient hay hiệu ứng trang trí.\n3. Thay chữ, số và icon mẫu bằng của tôi. Bỏ tên tác giả khỏi tiêu đề trang.\n4. Dùng được bằng chuột, ngón tay và bàn phím, và đứng yên khi người xem bật chế độ giảm chuyển động.\n5. Nếu trình duyệt không có WebGL2, hiện một bản đơn giản vẫn dùng được.\n\nNếu không mở được đường link, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/VaneAi888/dinggao-ui/blob/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/07-dual-droplet/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, strictly for the 12 free components in the repository; the Pro components on dinggao.design are commercial and not used here.",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "hero",
+    "text",
+    "morph",
+    "webgl-shader"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, WebGL2, Canvas 2D",
+    "aspect": "16:10",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "dg-vernier-scrubber",
+   "title": {
+    "en": "Camera scale slider",
+    "vi": "Thước kéo máy ảnh"
+   },
+   "summary": {
+    "en": "A fine scale slides under a fixed mark like a camera lens ring while the number changes. For sliders.",
+    "vi": "Thước vạch mảnh trượt dưới một mốc cố định như vòng ống kính máy ảnh, con số đổi theo. Hợp thanh trượt."
+   },
+   "prompt": {
+    "orig": "# Camera scale slider\n\nA fine scale slides under a fixed mark like a camera lens ring while the number changes. For sliders.\n\n- Look: A near-black page with a large number in millimetres, a small label, and a row of ticks that grow taller and brighter near the centre mark.\n- Behaviour: Drag sideways: the scale glides with momentum and clicks onto the nearest tick; digits keep the same width, so the number never jumps.\n- At rest it plays a slow loop by itself, so it is alive before anyone touches it.\n- Colours: black, white and grey with a cold blue accent only.\n\n## Steps\n\n1. Read the finished source, one HTML file with no libraries: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/08-vernier-scrubber/index.html\n2. Start from it. Preserve its exact layout proportions, optical details, spring and damping curves, and responsive scaling. Do not add extra gradients or decorative effects.\n3. Replace the sample words, numbers and icons with mine. Remove the author's name from the page title.\n4. It must work with a mouse, a finger and the keyboard, and hold still when the visitor asks for reduced motion.\n\nIf you cannot open the link, build it from the description above.",
+    "lang": "en",
+    "vi": "# Thước kéo máy ảnh\n\nThước vạch mảnh trượt dưới một mốc cố định như vòng ống kính máy ảnh, con số đổi theo. Hợp thanh trượt.\n\n- Phong cách: Nền gần đen với con số lớn tính bằng milimét, một nhãn nhỏ và hàng vạch cao dần, sáng dần về phía mốc giữa.\n- Cách phản hồi: Kéo ngang: thước lướt theo đà rồi hút vào vạch gần nhất; các chữ số rộng bằng nhau nên con số không bị giật.\n- Khi chưa ai chạm vào, nó tự chạy một vòng lặp chậm nên lúc nào cũng có sức sống.\n- Màu: chỉ đen, trắng, xám và một màu nhấn xanh lạnh.\n\n## Các bước\n\n1. Đọc mã nguồn hoàn chỉnh, một file HTML không dùng thư viện: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/08-vernier-scrubber/index.html\n2. Bắt đầu từ file đó. Giữ đúng tỷ lệ bố cục, chi tiết quang học, đường cong nảy và hãm, cách co giãn theo màn hình. Không thêm gradient hay hiệu ứng trang trí.\n3. Thay chữ, số và icon mẫu bằng của tôi. Bỏ tên tác giả khỏi tiêu đề trang.\n4. Dùng được bằng chuột, ngón tay và bàn phím, và đứng yên khi người xem bật chế độ giảm chuyển động.\n\nNếu không mở được đường link, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/VaneAi888/dinggao-ui/blob/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/08-vernier-scrubber/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, strictly for the 12 free components in the repository; the Pro components on dinggao.design are commercial and not used here.",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "drag",
+    "data",
+    "progress"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "16:10",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "dg-fluid-toggle",
+   "title": {
+    "en": "Liquid glass switch",
+    "vi": "Công tắc kính lỏng"
+   },
+   "summary": {
+    "en": "A glass knob stretches as it slides across, and the track fills with blue. For on and off settings.",
+    "vi": "Núm kính giãn ra khi trượt sang bên kia, rãnh chuyển xanh dương. Hợp nút bật tắt."
+   },
+   "prompt": {
+    "orig": "# Liquid glass switch\n\nA glass knob stretches as it slides across, and the track fills with blue. For on and off settings.\n\n- Look: A light page with one wide switch between OFF and ON, tiny ruler ticks in the track and a glass knob with a soft highlight.\n- Behaviour: Click: the knob stretches with its speed, overshoots a hair like jelly, then settles while the track changes colour.\n- At rest it plays a slow loop by itself, so it is alive before anyone touches it.\n- Colours: black, white and grey with a cold blue accent only.\n\n## Steps\n\n1. Read the finished source, one HTML file with no libraries: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/09-fluid-toggle/index.html\n2. Start from it. Preserve its exact layout proportions, optical details, spring and damping curves, and responsive scaling. Do not add extra gradients or decorative effects.\n3. Replace the sample words, numbers and icons with mine. Remove the author's name from the page title.\n4. It must work with a mouse, a finger and the keyboard, and hold still when the visitor asks for reduced motion.\n5. If the browser has no WebGL2, show a plain version that still works.\n\nIf you cannot open the link, build it from the description above.",
+    "lang": "en",
+    "vi": "# Công tắc kính lỏng\n\nNúm kính giãn ra khi trượt sang bên kia, rãnh chuyển xanh dương. Hợp nút bật tắt.\n\n- Phong cách: Nền sáng với một công tắc rộng nằm giữa OFF và ON, trong rãnh có vạch thước li ti, núm kính có vệt sáng mềm.\n- Cách phản hồi: Bấm: núm giãn theo tốc độ, vượt nhẹ như thạch rồi đứng yên trong lúc rãnh đổi màu.\n- Khi chưa ai chạm vào, nó tự chạy một vòng lặp chậm nên lúc nào cũng có sức sống.\n- Màu: chỉ đen, trắng, xám và một màu nhấn xanh lạnh.\n\n## Các bước\n\n1. Đọc mã nguồn hoàn chỉnh, một file HTML không dùng thư viện: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/09-fluid-toggle/index.html\n2. Bắt đầu từ file đó. Giữ đúng tỷ lệ bố cục, chi tiết quang học, đường cong nảy và hãm, cách co giãn theo màn hình. Không thêm gradient hay hiệu ứng trang trí.\n3. Thay chữ, số và icon mẫu bằng của tôi. Bỏ tên tác giả khỏi tiêu đề trang.\n4. Dùng được bằng chuột, ngón tay và bàn phím, và đứng yên khi người xem bật chế độ giảm chuyển động.\n5. Nếu trình duyệt không có WebGL2, hiện một bản đơn giản vẫn dùng được.\n\nNếu không mở được đường link, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/VaneAi888/dinggao-ui/blob/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/09-fluid-toggle/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, strictly for the 12 free components in the repository; the Pro components on dinggao.design are commercial and not used here.",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "button",
+    "toggles-pickers",
+    "spring",
+    "webgl-shader"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, WebGL2, Canvas 2D",
+    "aspect": "16:10",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "dg-gyro-resonator",
+   "title": {
+    "en": "Orbiting rings",
+    "vi": "Vòng quay hồi chuyển"
+   },
+   "summary": {
+    "en": "Three thin rings turn around a glowing blue core, passing in front of it and behind. For tech pages and loading.",
+    "vi": "Ba vòng mảnh xoay quanh lõi xanh phát sáng, lúc ở trước lúc ở sau. Hợp trang công nghệ, màn chờ."
+   },
+   "prompt": {
+    "orig": "# Orbiting rings\n\nThree thin rings turn around a glowing blue core, passing in front of it and behind. For tech pages and loading.\n\n- Look: A black page with a small glowing blue sphere and three thin rings on different axes, drawn in perspective. Each ring carries a bright bead with a fading tail.\n- Behaviour: It turns on its own; move the pointer and the whole instrument tilts gently towards it.\n- At rest it plays a slow loop by itself, so it is alive before anyone touches it.\n- Colours: black, white and grey with a cold blue accent only.\n\n## Steps\n\n1. Read the finished source, one HTML file with no libraries: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/10-gyro-resonator/index.html\n2. Start from it. Preserve its exact layout proportions, optical details, spring and damping curves, and responsive scaling. Do not add extra gradients or decorative effects.\n3. Replace the sample words, numbers and icons with mine. Remove the author's name from the page title.\n4. It must work with a mouse, a finger and the keyboard, and hold still when the visitor asks for reduced motion.\n\nIf you cannot open the link, build it from the description above.",
+    "lang": "en",
+    "vi": "# Vòng quay hồi chuyển\n\nBa vòng mảnh xoay quanh lõi xanh phát sáng, lúc ở trước lúc ở sau. Hợp trang công nghệ, màn chờ.\n\n- Phong cách: Nền đen với quả cầu xanh nhỏ phát sáng và ba vòng mảnh trên ba trục khác nhau, vẽ theo phối cảnh. Mỗi vòng có một hạt sáng kéo đuôi mờ dần.\n- Cách phản hồi: Tự xoay liên tục; rê chuột thì cả cụm nghiêng nhẹ theo.\n- Khi chưa ai chạm vào, nó tự chạy một vòng lặp chậm nên lúc nào cũng có sức sống.\n- Màu: chỉ đen, trắng, xám và một màu nhấn xanh lạnh.\n\n## Các bước\n\n1. Đọc mã nguồn hoàn chỉnh, một file HTML không dùng thư viện: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/10-gyro-resonator/index.html\n2. Bắt đầu từ file đó. Giữ đúng tỷ lệ bố cục, chi tiết quang học, đường cong nảy và hãm, cách co giãn theo màn hình. Không thêm gradient hay hiệu ứng trang trí.\n3. Thay chữ, số và icon mẫu bằng của tôi. Bỏ tên tác giả khỏi tiêu đề trang.\n4. Dùng được bằng chuột, ngón tay và bàn phím, và đứng yên khi người xem bật chế độ giảm chuyển động.\n\nNếu không mở được đường link, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/VaneAi888/dinggao-ui/blob/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/10-gyro-resonator/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, strictly for the 12 free components in the repository; the Pro components on dinggao.design are commercial and not used here.",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "loading-progress",
+    "loop",
+    "3d"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "16:10",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "dg-liquid-pill",
+   "title": {
+    "en": "Button with progress",
+    "vi": "Nút bấm có tiến độ"
+   },
+   "summary": {
+    "en": "A button opens into a progress bar, fills, says it is done and shrinks back. For deploy, save and upload.",
+    "vi": "Nút mở thành thanh tiến độ, chạy đầy, báo xong rồi thu về như cũ. Hợp nút lưu, tải lên, xuất bản."
+   },
+   "prompt": {
+    "orig": "# Button with progress\n\nA button opens into a progress bar, fills, says it is done and shrinks back. For deploy, save and upload.\n\n- Look: A light page with one white glass button: an arrow and one word. The same shape becomes a wider bar with a percentage, then a small check with one word.\n- Behaviour: Click: the pill widens on a spring with a slight overshoot, fills up, confirms, then returns to its first state.\n- At rest it plays a slow loop by itself, so it is alive before anyone touches it.\n- Colours: black, white and grey with a cold blue accent only.\n\n## Steps\n\n1. Read the finished source, one HTML file with no libraries: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/11-liquid-pill/index.html\n2. Start from it. Preserve its exact layout proportions, optical details, spring and damping curves, and responsive scaling. Do not add extra gradients or decorative effects.\n3. Replace the sample words, numbers and icons with mine. Remove the author's name from the page title.\n4. It must work with a mouse, a finger and the keyboard, and hold still when the visitor asks for reduced motion.\n5. If the browser has no WebGL2, show a plain version that still works.\n\nIf you cannot open the link, build it from the description above.",
+    "lang": "en",
+    "vi": "# Nút bấm có tiến độ\n\nNút mở thành thanh tiến độ, chạy đầy, báo xong rồi thu về như cũ. Hợp nút lưu, tải lên, xuất bản.\n\n- Phong cách: Nền sáng với một nút kính trắng: mũi tên và một từ. Chính hình đó nở thành thanh rộng có phần trăm, rồi thành dấu tích nhỏ kèm một từ.\n- Cách phản hồi: Bấm: nút nở ra theo lò xo, hơi vượt, chạy đầy, xác nhận rồi trở về trạng thái đầu.\n- Khi chưa ai chạm vào, nó tự chạy một vòng lặp chậm nên lúc nào cũng có sức sống.\n- Màu: chỉ đen, trắng, xám và một màu nhấn xanh lạnh.\n\n## Các bước\n\n1. Đọc mã nguồn hoàn chỉnh, một file HTML không dùng thư viện: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/11-liquid-pill/index.html\n2. Bắt đầu từ file đó. Giữ đúng tỷ lệ bố cục, chi tiết quang học, đường cong nảy và hãm, cách co giãn theo màn hình. Không thêm gradient hay hiệu ứng trang trí.\n3. Thay chữ, số và icon mẫu bằng của tôi. Bỏ tên tác giả khỏi tiêu đề trang.\n4. Dùng được bằng chuột, ngón tay và bàn phím, và đứng yên khi người xem bật chế độ giảm chuyển động.\n5. Nếu trình duyệt không có WebGL2, hiện một bản đơn giản vẫn dùng được.\n\nNếu không mở được đường link, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/VaneAi888/dinggao-ui/blob/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/11-liquid-pill/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, strictly for the 12 free components in the repository; the Pro components on dinggao.design are commercial and not used here.",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "button",
+    "buttons",
+    "progress",
+    "webgl-shader"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, WebGL2, Canvas 2D",
+    "aspect": "16:10",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "dg-harmonic-wave",
+   "title": {
+    "en": "Dot wave field",
+    "vi": "Mặt sóng chấm sáng"
+   },
+   "summary": {
+    "en": "A field of tiny blue dots ripples like water seen from a low angle. For quiet backgrounds on dark pages.",
+    "vi": "Mặt phẳng chấm xanh li ti gợn như mặt nước nhìn từ góc thấp. Hợp làm nền yên tĩnh cho trang tối."
+   },
+   "prompt": {
+    "orig": "# Dot wave field\n\nA field of tiny blue dots ripples like water seen from a low angle. For quiet backgrounds on dark pages.\n\n- Look: A black page with a grid of small dots in perspective. Several waves overlap, so ridges rise and fall; dots nearer the viewer are larger and brighter.\n- Behaviour: Move the pointer: rings of light spread from that place and fade out.\n- At rest it plays a slow loop by itself, so it is alive before anyone touches it.\n- Colours: black, white and grey with a cold blue accent only.\n\n## Steps\n\n1. Read the finished source, one HTML file with no libraries: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/12-harmonic-wave/index.html\n2. Start from it. Preserve its exact layout proportions, optical details, spring and damping curves, and responsive scaling. Do not add extra gradients or decorative effects.\n3. Replace the sample words, numbers and icons with mine. Remove the author's name from the page title.\n4. It must work with a mouse, a finger and the keyboard, and hold still when the visitor asks for reduced motion.\n\nIf you cannot open the link, build it from the description above.",
+    "lang": "en",
+    "vi": "# Mặt sóng chấm sáng\n\nMặt phẳng chấm xanh li ti gợn như mặt nước nhìn từ góc thấp. Hợp làm nền yên tĩnh cho trang tối.\n\n- Phong cách: Nền đen với lưới chấm nhỏ theo phối cảnh. Nhiều sóng chồng lên nhau làm các gờ nhô lên hạ xuống; chấm ở gần to và sáng hơn.\n- Cách phản hồi: Rê chuột: các vòng sáng lan ra từ chỗ đó rồi tắt dần.\n- Khi chưa ai chạm vào, nó tự chạy một vòng lặp chậm nên lúc nào cũng có sức sống.\n- Màu: chỉ đen, trắng, xám và một màu nhấn xanh lạnh.\n\n## Các bước\n\n1. Đọc mã nguồn hoàn chỉnh, một file HTML không dùng thư viện: https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/12-harmonic-wave/index.html\n2. Bắt đầu từ file đó. Giữ đúng tỷ lệ bố cục, chi tiết quang học, đường cong nảy và hãm, cách co giãn theo màn hình. Không thêm gradient hay hiệu ứng trang trí.\n3. Thay chữ, số và icon mẫu bằng của tôi. Bỏ tên tác giả khỏi tiêu đề trang.\n4. Dùng được bằng chuột, ngón tay và bàn phím, và đứng yên khi người xem bật chế độ giảm chuyển động.\n\nNếu không mở được đường link, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/VaneAi888/dinggao-ui/blob/9c8e931787a60596e11a808d68cb1f3bc689f6de/components/12-harmonic-wave/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, strictly for the 12 free components in the repository; the Pro components on dinggao.design are commercial and not used here.",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "background"
+   ],
+   "tags": [
+    "hero-backgrounds",
+    "background",
+    "particles"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "16:10",
+    "duration_s": 5
+   }
+  }
+ ]
+}

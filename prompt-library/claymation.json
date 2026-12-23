@@ -1,0 +1,440 @@
+{
+ "source": {
+  "id": "claymation",
+  "name": "Claymation",
+  "url": "https://github.com/fournarin/claymation",
+  "author": "Narinthon Yangngam",
+  "license": "MIT",
+  "license_url": "https://github.com/fournarin/claymation/blob/1e39ece87493fc7b0c2a60609d86b2441f632ff4/LICENSE",
+  "license_evidence": "LICENSE: MIT, © 2026 Narinthon Yangngam, for the whole repository including the showcase clips.",
+  "attribution": "From fournarin/claymation, MIT, © 2026 Narinthon Yangngam",
+  "snapshot": {
+   "date": "2026-12-24",
+   "commit": "1e39ece87493fc7b0c2a60609d86b2441f632ff4"
+  },
+  "notes": "The 11 showcase clips. The first sentence of each prompt is the author's, verbatim; the clay look comes from the README and the steps are ours. The author made the clips with the claymation skill over several rounds, so a first try looks rougher.",
+  "rank": 3.3
+ },
+ "items": [
+  {
+   "id": "clay-pad-hop",
+   "title": {
+    "en": "Frog across the pond",
+    "vi": "Ếch vượt ao"
+   },
+   "summary": {
+    "en": "A clay frog hops from one drifting lily pad to the next across an endless pond.",
+    "vi": "Chú ếch đất nặn nhảy qua từng lá sen trôi trên mặt ao không có điểm dừng."
+   },
+   "prompt": {
+    "orig": "A frog crosses an endless pond by hopping onto drifting lily pads.\n\nMake it in clay, stop-motion, entirely with three.js code: no 3D models, no image or video AI.\n\n- Shapes: soft pressed pieces melted together at the joins, with lumps and thumb dents. Nothing is perfectly round.\n- Surface: waxy and matte, with finger smudges, tool pits and uneven colour. Only eyes, beads and wet parts shine.\n- Movement: poses change 12 times a second, and between them every surface shifts a little, as if touched again.\n- Set: a miniature tabletop with a paper backdrop, a warm key light and a shallow focus with fine grain, so it looks a hand's width tall.\n\n## Steps\n\n1. If you can run commands, install the free claymation skill and follow it: `npx skills add fournarin/claymation`\n2. Render a few frames, look at them, and fix the three weakest things. Repeat until it reads as clay.\n3. Give me the loop as an MP4 and the scene file, so I can change it later.\n\nIf you cannot run commands, build the scene in one HTML file with the four points above.",
+    "lang": "en",
+    "vi": "Một chú ếch vượt qua cái ao dài vô tận bằng cách nhảy lên những lá sen đang trôi.\n\nLàm bằng đất nặn kiểu stop-motion, hoàn toàn bằng code three.js: không dùng model 3D có sẵn, không dùng AI tạo ảnh hay video.\n\n- Hình khối: các mảnh nặn mềm, dính liền ở chỗ nối, có chỗ gồ và vết lõm ngón tay. Không có gì tròn tuyệt đối.\n- Bề mặt: như sáp, lì, có vệt ngón tay, vết dụng cụ và màu không đều. Chỉ mắt, hạt cườm và phần ướt mới bóng.\n- Chuyển động: đổi tư thế 12 lần mỗi giây, giữa các lần đó mọi bề mặt xê dịch một chút như vừa được chạm lại.\n- Bối cảnh: mô hình nhỏ trên mặt bàn, phông giấy, đèn chính màu ấm, vùng nét mỏng và hạt phim mịn, nhìn như chỉ cao bằng bàn tay.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill claymation miễn phí và làm theo: `npx skills add fournarin/claymation`\n2. Xuất vài khung hình, tự xem lại và sửa ba điểm yếu nhất. Lặp lại tới khi nhìn ra đúng đất nặn.\n3. Đưa tôi vòng lặp dạng MP4 và file cảnh để sau này còn sửa.\n\nNếu không chạy được lệnh, dựng cảnh trong một file HTML theo bốn điểm ở trên."
+   },
+   "source_url": "https://github.com/fournarin/claymation/blob/1e39ece87493fc7b0c2a60609d86b2441f632ff4/site/showcase/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Narinthon Yangngam, for the whole repository including the showcase clips.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "3d",
+    "characters",
+    "story",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js",
+    "aspect": "16:9",
+    "duration_s": 8
+   }
+  },
+  {
+   "id": "clay-lily-pond",
+   "title": {
+    "en": "Frog on lily pads",
+    "vi": "Ếch trên lá sen"
+   },
+   "summary": {
+    "en": "A clay frog hops between lily pads on a small pond, with a squash and a ripple at every landing.",
+    "vi": "Ếch đất nặn nhảy giữa các lá sen trong ao nhỏ, mỗi lần tiếp đất đều bẹp xuống và làm nước gợn."
+   },
+   "prompt": {
+    "orig": "A frog hopping between lily pads on a little clay pond, stop-motion, seamless loop.\n\nMake it in clay, stop-motion, entirely with three.js code: no 3D models, no image or video AI.\n\n- Shapes: soft pressed pieces melted together at the joins, with lumps and thumb dents. Nothing is perfectly round.\n- Surface: waxy and matte, with finger smudges, tool pits and uneven colour. Only eyes, beads and wet parts shine.\n- Movement: poses change 12 times a second, and between them every surface shifts a little, as if touched again.\n- Set: a miniature tabletop with a paper backdrop, a warm key light and a shallow focus with fine grain, so it looks a hand's width tall.\n\n## Steps\n\n1. If you can run commands, install the free claymation skill and follow it: `npx skills add fournarin/claymation`\n2. Render a few frames, look at them, and fix the three weakest things. Repeat until it reads as clay.\n3. Give me the loop as an MP4 and the scene file, so I can change it later.\n\nIf you cannot run commands, build the scene in one HTML file with the four points above.",
+    "lang": "en",
+    "vi": "Một chú ếch nhảy qua lại giữa các lá sen trên cái ao đất nặn nhỏ, kiểu stop-motion, lặp liền mạch.\n\nLàm bằng đất nặn kiểu stop-motion, hoàn toàn bằng code three.js: không dùng model 3D có sẵn, không dùng AI tạo ảnh hay video.\n\n- Hình khối: các mảnh nặn mềm, dính liền ở chỗ nối, có chỗ gồ và vết lõm ngón tay. Không có gì tròn tuyệt đối.\n- Bề mặt: như sáp, lì, có vệt ngón tay, vết dụng cụ và màu không đều. Chỉ mắt, hạt cườm và phần ướt mới bóng.\n- Chuyển động: đổi tư thế 12 lần mỗi giây, giữa các lần đó mọi bề mặt xê dịch một chút như vừa được chạm lại.\n- Bối cảnh: mô hình nhỏ trên mặt bàn, phông giấy, đèn chính màu ấm, vùng nét mỏng và hạt phim mịn, nhìn như chỉ cao bằng bàn tay.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill claymation miễn phí và làm theo: `npx skills add fournarin/claymation`\n2. Xuất vài khung hình, tự xem lại và sửa ba điểm yếu nhất. Lặp lại tới khi nhìn ra đúng đất nặn.\n3. Đưa tôi vòng lặp dạng MP4 và file cảnh để sau này còn sửa.\n\nNếu không chạy được lệnh, dựng cảnh trong một file HTML theo bốn điểm ở trên."
+   },
+   "source_url": "https://github.com/fournarin/claymation/blob/1e39ece87493fc7b0c2a60609d86b2441f632ff4/site/showcase/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Narinthon Yangngam, for the whole repository including the showcase clips.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "3d",
+    "characters",
+    "story",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js",
+    "aspect": "16:9",
+    "duration_s": 4.5
+   }
+  },
+  {
+   "id": "clay-breakfast",
+   "title": {
+    "en": "Clay breakfast",
+    "vi": "Bữa sáng đất nặn"
+   },
+   "summary": {
+    "en": "Egg on toast, strawberries and steaming coffee, all pressed from clay on a wooden table.",
+    "vi": "Bánh mì trứng, dâu tây và cà phê bốc khói, tất cả nặn bằng đất trên bàn gỗ. Hợp quán ăn, công thức."
+   },
+   "prompt": {
+    "orig": "A clay breakfast on a wooden table: fried egg on toast, strawberries, a mug of coffee with steam, jam and daisies.\n\nMake it in clay, stop-motion, entirely with three.js code: no 3D models, no image or video AI.\n\n- Shapes: soft pressed pieces melted together at the joins, with lumps and thumb dents. Nothing is perfectly round.\n- Surface: waxy and matte, with finger smudges, tool pits and uneven colour. Only eyes, beads and wet parts shine.\n- Movement: poses change 12 times a second, and between them every surface shifts a little, as if touched again.\n- Set: a miniature tabletop with a paper backdrop, a warm key light and a shallow focus with fine grain, so it looks a hand's width tall.\n\n## Steps\n\n1. If you can run commands, install the free claymation skill and follow it: `npx skills add fournarin/claymation`\n2. Render a few frames, look at them, and fix the three weakest things. Repeat until it reads as clay.\n3. Give me the loop as an MP4 and the scene file, so I can change it later.\n\nIf you cannot run commands, build the scene in one HTML file with the four points above.",
+    "lang": "en",
+    "vi": "Bữa sáng bằng đất nặn trên bàn gỗ: trứng ốp la trên bánh mì nướng, dâu tây, cốc cà phê bốc khói, mứt và hoa cúc.\n\nLàm bằng đất nặn kiểu stop-motion, hoàn toàn bằng code three.js: không dùng model 3D có sẵn, không dùng AI tạo ảnh hay video.\n\n- Hình khối: các mảnh nặn mềm, dính liền ở chỗ nối, có chỗ gồ và vết lõm ngón tay. Không có gì tròn tuyệt đối.\n- Bề mặt: như sáp, lì, có vệt ngón tay, vết dụng cụ và màu không đều. Chỉ mắt, hạt cườm và phần ướt mới bóng.\n- Chuyển động: đổi tư thế 12 lần mỗi giây, giữa các lần đó mọi bề mặt xê dịch một chút như vừa được chạm lại.\n- Bối cảnh: mô hình nhỏ trên mặt bàn, phông giấy, đèn chính màu ấm, vùng nét mỏng và hạt phim mịn, nhìn như chỉ cao bằng bàn tay.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill claymation miễn phí và làm theo: `npx skills add fournarin/claymation`\n2. Xuất vài khung hình, tự xem lại và sửa ba điểm yếu nhất. Lặp lại tới khi nhìn ra đúng đất nặn.\n3. Đưa tôi vòng lặp dạng MP4 và file cảnh để sau này còn sửa.\n\nNếu không chạy được lệnh, dựng cảnh trong một file HTML theo bốn điểm ở trên."
+   },
+   "source_url": "https://github.com/fournarin/claymation/blob/1e39ece87493fc7b0c2a60609d86b2441f632ff4/site/showcase/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Narinthon Yangngam, for the whole repository including the showcase clips.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "3d",
+    "product",
+    "story",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js",
+    "aspect": "16:9",
+    "duration_s": 3
+   }
+  },
+  {
+   "id": "clay-balloon-hill",
+   "title": {
+    "en": "Balloon island",
+    "vi": "Đảo khinh khí cầu"
+   },
+   "summary": {
+    "en": "A hot-air balloon bobs beside a floating clay island with a cottage, a tree and drifting clouds.",
+    "vi": "Khinh khí cầu nhấp nhô cạnh hòn đảo đất nặn lơ lửng có ngôi nhà nhỏ, cái cây và mây trôi."
+   },
+   "prompt": {
+    "orig": "A hot-air balloon bobbing beside a little floating clay island with a cottage and a tree, birds and clouds drifting by. Loops.\n\nMake it in clay, stop-motion, entirely with three.js code: no 3D models, no image or video AI.\n\n- Shapes: soft pressed pieces melted together at the joins, with lumps and thumb dents. Nothing is perfectly round.\n- Surface: waxy and matte, with finger smudges, tool pits and uneven colour. Only eyes, beads and wet parts shine.\n- Movement: poses change 12 times a second, and between them every surface shifts a little, as if touched again.\n- Set: a miniature tabletop with a paper backdrop, a warm key light and a shallow focus with fine grain, so it looks a hand's width tall.\n\n## Steps\n\n1. If you can run commands, install the free claymation skill and follow it: `npx skills add fournarin/claymation`\n2. Render a few frames, look at them, and fix the three weakest things. Repeat until it reads as clay.\n3. Give me the loop as an MP4 and the scene file, so I can change it later.\n\nIf you cannot run commands, build the scene in one HTML file with the four points above.",
+    "lang": "en",
+    "vi": "Khinh khí cầu nhấp nhô bên một hòn đảo đất nặn nhỏ lơ lửng, trên đảo có ngôi nhà tranh và một cái cây, chim và mây trôi qua. Lặp liền mạch.\n\nLàm bằng đất nặn kiểu stop-motion, hoàn toàn bằng code three.js: không dùng model 3D có sẵn, không dùng AI tạo ảnh hay video.\n\n- Hình khối: các mảnh nặn mềm, dính liền ở chỗ nối, có chỗ gồ và vết lõm ngón tay. Không có gì tròn tuyệt đối.\n- Bề mặt: như sáp, lì, có vệt ngón tay, vết dụng cụ và màu không đều. Chỉ mắt, hạt cườm và phần ướt mới bóng.\n- Chuyển động: đổi tư thế 12 lần mỗi giây, giữa các lần đó mọi bề mặt xê dịch một chút như vừa được chạm lại.\n- Bối cảnh: mô hình nhỏ trên mặt bàn, phông giấy, đèn chính màu ấm, vùng nét mỏng và hạt phim mịn, nhìn như chỉ cao bằng bàn tay.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill claymation miễn phí và làm theo: `npx skills add fournarin/claymation`\n2. Xuất vài khung hình, tự xem lại và sửa ba điểm yếu nhất. Lặp lại tới khi nhìn ra đúng đất nặn.\n3. Đưa tôi vòng lặp dạng MP4 và file cảnh để sau này còn sửa.\n\nNếu không chạy được lệnh, dựng cảnh trong một file HTML theo bốn điểm ở trên."
+   },
+   "source_url": "https://github.com/fournarin/claymation/blob/1e39ece87493fc7b0c2a60609d86b2441f632ff4/site/showcase/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Narinthon Yangngam, for the whole repository including the showcase clips.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "3d",
+    "landscape",
+    "story",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js",
+    "aspect": "16:9",
+    "duration_s": 4
+   }
+  },
+  {
+   "id": "clay-snail-log",
+   "title": {
+    "en": "Snail on a log",
+    "vi": "Ốc sên trên khúc gỗ"
+   },
+   "summary": {
+    "en": "A clay snail on a mossy log stretches out its eye stalks, looks around and tucks them back.",
+    "vi": "Ốc sên đất nặn trên khúc gỗ phủ rêu vươn râu mắt, ngó quanh rồi thu lại. Khung dọc cho video ngắn."
+   },
+   "prompt": {
+    "orig": "A clay snail on a mossy log in a little wood pokes out its eye stalks and looks around, then tucks them back. A 4 second loop for a reel.\n\nMake it in clay, stop-motion, entirely with three.js code: no 3D models, no image or video AI.\n\n- Shapes: soft pressed pieces melted together at the joins, with lumps and thumb dents. Nothing is perfectly round.\n- Surface: waxy and matte, with finger smudges, tool pits and uneven colour. Only eyes, beads and wet parts shine.\n- Movement: poses change 12 times a second, and between them every surface shifts a little, as if touched again.\n- Set: a miniature tabletop with a paper backdrop, a warm key light and a shallow focus with fine grain, so it looks a hand's width tall.\n\n## Steps\n\n1. If you can run commands, install the free claymation skill and follow it: `npx skills add fournarin/claymation`\n2. Render a few frames, look at them, and fix the three weakest things. Repeat until it reads as clay.\n3. Give me the loop as an MP4 and the scene file, so I can change it later.\n\nIf you cannot run commands, build the scene in one HTML file with the four points above.",
+    "lang": "en",
+    "vi": "Một chú ốc sên đất nặn trên khúc gỗ phủ rêu trong khu rừng nhỏ vươn hai râu mắt ra, ngó quanh rồi thu lại. Vòng lặp 4 giây cho video dọc.\n\nLàm bằng đất nặn kiểu stop-motion, hoàn toàn bằng code three.js: không dùng model 3D có sẵn, không dùng AI tạo ảnh hay video.\n\n- Hình khối: các mảnh nặn mềm, dính liền ở chỗ nối, có chỗ gồ và vết lõm ngón tay. Không có gì tròn tuyệt đối.\n- Bề mặt: như sáp, lì, có vệt ngón tay, vết dụng cụ và màu không đều. Chỉ mắt, hạt cườm và phần ướt mới bóng.\n- Chuyển động: đổi tư thế 12 lần mỗi giây, giữa các lần đó mọi bề mặt xê dịch một chút như vừa được chạm lại.\n- Bối cảnh: mô hình nhỏ trên mặt bàn, phông giấy, đèn chính màu ấm, vùng nét mỏng và hạt phim mịn, nhìn như chỉ cao bằng bàn tay.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill claymation miễn phí và làm theo: `npx skills add fournarin/claymation`\n2. Xuất vài khung hình, tự xem lại và sửa ba điểm yếu nhất. Lặp lại tới khi nhìn ra đúng đất nặn.\n3. Đưa tôi vòng lặp dạng MP4 và file cảnh để sau này còn sửa.\n\nNếu không chạy được lệnh, dựng cảnh trong một file HTML theo bốn điểm ở trên."
+   },
+   "source_url": "https://github.com/fournarin/claymation/blob/1e39ece87493fc7b0c2a60609d86b2441f632ff4/site/showcase/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Narinthon Yangngam, for the whole repository including the showcase clips.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "3d",
+    "social-vertical"
+   ],
+   "tags": [
+    "3d",
+    "characters",
+    "story",
+    "loop",
+    "vertical"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js",
+    "aspect": "9:16",
+    "duration_s": 4
+   }
+  },
+  {
+   "id": "clay-clay-letters",
+   "title": {
+    "en": "Letters in clay",
+    "vi": "Chữ đất nặn"
+   },
+   "summary": {
+    "en": "Rolled clay letters hop one after another, then a clay heart beside them beats twice.",
+    "vi": "Các chữ vê từ đất nặn lần lượt nhảy lên, rồi trái tim đất bên cạnh đập hai nhịp. Hợp lời chào, tên quán."
+   },
+   "prompt": {
+    "orig": "Rolled clay letters spelling HELLO hop one after another on a craft table, then the clay heart cut from a sheet beside them beats twice. Loops.\n\nMake it in clay, stop-motion, entirely with three.js code: no 3D models, no image or video AI.\n\n- Shapes: soft pressed pieces melted together at the joins, with lumps and thumb dents. Nothing is perfectly round.\n- Surface: waxy and matte, with finger smudges, tool pits and uneven colour. Only eyes, beads and wet parts shine.\n- Movement: poses change 12 times a second, and between them every surface shifts a little, as if touched again.\n- Set: a miniature tabletop with a paper backdrop, a warm key light and a shallow focus with fine grain, so it looks a hand's width tall.\n\n## Steps\n\n1. If you can run commands, install the free claymation skill and follow it: `npx skills add fournarin/claymation`\n2. Render a few frames, look at them, and fix the three weakest things. Repeat until it reads as clay.\n3. Give me the loop as an MP4 and the scene file, so I can change it later.\n\nIf you cannot run commands, build the scene in one HTML file with the four points above.",
+    "lang": "en",
+    "vi": "Những chữ cái vê bằng đất nặn ghép thành HELLO lần lượt nhảy lên trên bàn thủ công, rồi trái tim đất cắt từ tấm đất bên cạnh đập hai nhịp. Lặp liền mạch.\n\nLàm bằng đất nặn kiểu stop-motion, hoàn toàn bằng code three.js: không dùng model 3D có sẵn, không dùng AI tạo ảnh hay video.\n\n- Hình khối: các mảnh nặn mềm, dính liền ở chỗ nối, có chỗ gồ và vết lõm ngón tay. Không có gì tròn tuyệt đối.\n- Bề mặt: như sáp, lì, có vệt ngón tay, vết dụng cụ và màu không đều. Chỉ mắt, hạt cườm và phần ướt mới bóng.\n- Chuyển động: đổi tư thế 12 lần mỗi giây, giữa các lần đó mọi bề mặt xê dịch một chút như vừa được chạm lại.\n- Bối cảnh: mô hình nhỏ trên mặt bàn, phông giấy, đèn chính màu ấm, vùng nét mỏng và hạt phim mịn, nhìn như chỉ cao bằng bàn tay.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill claymation miễn phí và làm theo: `npx skills add fournarin/claymation`\n2. Xuất vài khung hình, tự xem lại và sửa ba điểm yếu nhất. Lặp lại tới khi nhìn ra đúng đất nặn.\n3. Đưa tôi vòng lặp dạng MP4 và file cảnh để sau này còn sửa.\n\nNếu không chạy được lệnh, dựng cảnh trong một file HTML theo bốn điểm ở trên."
+   },
+   "source_url": "https://github.com/fournarin/claymation/blob/1e39ece87493fc7b0c2a60609d86b2441f632ff4/site/showcase/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Narinthon Yangngam, for the whole repository including the showcase clips.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "3d",
+    "kinetic-type"
+   ],
+   "tags": [
+    "3d",
+    "text",
+    "story",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js",
+    "aspect": "16:9",
+    "duration_s": 3
+   }
+  },
+  {
+   "id": "clay-lighthouse",
+   "title": {
+    "en": "Lighthouse at night",
+    "vi": "Hải đăng trong đêm"
+   },
+   "summary": {
+    "en": "A clay lighthouse sweeps its beam over dark waves rolling onto the rock, in a vertical frame.",
+    "vi": "Ngọn hải đăng đất nặn quét đèn trên sóng đêm vỗ vào ghềnh đá, khung hình dọc."
+   },
+   "prompt": {
+    "orig": "A lighthouse on a rock with waves rolling in, at night, 9:16 reel.\n\nMake it in clay, stop-motion, entirely with three.js code: no 3D models, no image or video AI.\n\n- Shapes: soft pressed pieces melted together at the joins, with lumps and thumb dents. Nothing is perfectly round.\n- Surface: waxy and matte, with finger smudges, tool pits and uneven colour. Only eyes, beads and wet parts shine.\n- Movement: poses change 12 times a second, and between them every surface shifts a little, as if touched again.\n- Set: a miniature tabletop with a paper backdrop, a warm key light and a shallow focus with fine grain, so it looks a hand's width tall.\n\n## Steps\n\n1. If you can run commands, install the free claymation skill and follow it: `npx skills add fournarin/claymation`\n2. Render a few frames, look at them, and fix the three weakest things. Repeat until it reads as clay.\n3. Give me the loop as an MP4 and the scene file, so I can change it later.\n\nIf you cannot run commands, build the scene in one HTML file with the four points above.",
+    "lang": "en",
+    "vi": "Ngọn hải đăng trên ghềnh đá, sóng cuộn vào, ban đêm, video dọc 9:16.\n\nLàm bằng đất nặn kiểu stop-motion, hoàn toàn bằng code three.js: không dùng model 3D có sẵn, không dùng AI tạo ảnh hay video.\n\n- Hình khối: các mảnh nặn mềm, dính liền ở chỗ nối, có chỗ gồ và vết lõm ngón tay. Không có gì tròn tuyệt đối.\n- Bề mặt: như sáp, lì, có vệt ngón tay, vết dụng cụ và màu không đều. Chỉ mắt, hạt cườm và phần ướt mới bóng.\n- Chuyển động: đổi tư thế 12 lần mỗi giây, giữa các lần đó mọi bề mặt xê dịch một chút như vừa được chạm lại.\n- Bối cảnh: mô hình nhỏ trên mặt bàn, phông giấy, đèn chính màu ấm, vùng nét mỏng và hạt phim mịn, nhìn như chỉ cao bằng bàn tay.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill claymation miễn phí và làm theo: `npx skills add fournarin/claymation`\n2. Xuất vài khung hình, tự xem lại và sửa ba điểm yếu nhất. Lặp lại tới khi nhìn ra đúng đất nặn.\n3. Đưa tôi vòng lặp dạng MP4 và file cảnh để sau này còn sửa.\n\nNếu không chạy được lệnh, dựng cảnh trong một file HTML theo bốn điểm ở trên."
+   },
+   "source_url": "https://github.com/fournarin/claymation/blob/1e39ece87493fc7b0c2a60609d86b2441f632ff4/site/showcase/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Narinthon Yangngam, for the whole repository including the showcase clips.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "3d",
+    "social-vertical"
+   ],
+   "tags": [
+    "3d",
+    "landscape",
+    "story",
+    "loop",
+    "vertical"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js",
+    "aspect": "9:16",
+    "duration_s": 4
+   }
+  },
+  {
+   "id": "clay-balloons",
+   "title": {
+    "en": "Balloon festival",
+    "vi": "Lễ hội khinh khí cầu"
+   },
+   "summary": {
+    "en": "Many clay hot-air balloons rise and sway over soft green hills.",
+    "vi": "Nhiều khinh khí cầu đất nặn bay lên, đung đưa trên những ngọn đồi xanh mềm."
+   },
+   "prompt": {
+    "orig": "A hot air balloon festival over hills, wide 16:9 loop.\n\nMake it in clay, stop-motion, entirely with three.js code: no 3D models, no image or video AI.\n\n- Shapes: soft pressed pieces melted together at the joins, with lumps and thumb dents. Nothing is perfectly round.\n- Surface: waxy and matte, with finger smudges, tool pits and uneven colour. Only eyes, beads and wet parts shine.\n- Movement: poses change 12 times a second, and between them every surface shifts a little, as if touched again.\n- Set: a miniature tabletop with a paper backdrop, a warm key light and a shallow focus with fine grain, so it looks a hand's width tall.\n\n## Steps\n\n1. If you can run commands, install the free claymation skill and follow it: `npx skills add fournarin/claymation`\n2. Render a few frames, look at them, and fix the three weakest things. Repeat until it reads as clay.\n3. Give me the loop as an MP4 and the scene file, so I can change it later.\n\nIf you cannot run commands, build the scene in one HTML file with the four points above.",
+    "lang": "en",
+    "vi": "Lễ hội khinh khí cầu trên những ngọn đồi, vòng lặp khung rộng 16:9.\n\nLàm bằng đất nặn kiểu stop-motion, hoàn toàn bằng code three.js: không dùng model 3D có sẵn, không dùng AI tạo ảnh hay video.\n\n- Hình khối: các mảnh nặn mềm, dính liền ở chỗ nối, có chỗ gồ và vết lõm ngón tay. Không có gì tròn tuyệt đối.\n- Bề mặt: như sáp, lì, có vệt ngón tay, vết dụng cụ và màu không đều. Chỉ mắt, hạt cườm và phần ướt mới bóng.\n- Chuyển động: đổi tư thế 12 lần mỗi giây, giữa các lần đó mọi bề mặt xê dịch một chút như vừa được chạm lại.\n- Bối cảnh: mô hình nhỏ trên mặt bàn, phông giấy, đèn chính màu ấm, vùng nét mỏng và hạt phim mịn, nhìn như chỉ cao bằng bàn tay.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill claymation miễn phí và làm theo: `npx skills add fournarin/claymation`\n2. Xuất vài khung hình, tự xem lại và sửa ba điểm yếu nhất. Lặp lại tới khi nhìn ra đúng đất nặn.\n3. Đưa tôi vòng lặp dạng MP4 và file cảnh để sau này còn sửa.\n\nNếu không chạy được lệnh, dựng cảnh trong một file HTML theo bốn điểm ở trên."
+   },
+   "source_url": "https://github.com/fournarin/claymation/blob/1e39ece87493fc7b0c2a60609d86b2441f632ff4/site/showcase/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Narinthon Yangngam, for the whole repository including the showcase clips.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "3d",
+    "landscape",
+    "story",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js",
+    "aspect": "16:9",
+    "duration_s": 4
+   }
+  },
+  {
+   "id": "clay-race",
+   "title": {
+    "en": "Snail and turtle race",
+    "vi": "Ốc sên đua với rùa"
+   },
+   "summary": {
+    "en": "A clay snail and a clay turtle race along a garden path, kicking up small puffs of dust.",
+    "vi": "Ốc sên và rùa đất nặn đua nhau trên lối đi trong vườn, bụi tung lên thành từng cụm nhỏ."
+   },
+   "prompt": {
+    "orig": "A snail racing a turtle across a garden path, 5 second loop.\n\nMake it in clay, stop-motion, entirely with three.js code: no 3D models, no image or video AI.\n\n- Shapes: soft pressed pieces melted together at the joins, with lumps and thumb dents. Nothing is perfectly round.\n- Surface: waxy and matte, with finger smudges, tool pits and uneven colour. Only eyes, beads and wet parts shine.\n- Movement: poses change 12 times a second, and between them every surface shifts a little, as if touched again.\n- Set: a miniature tabletop with a paper backdrop, a warm key light and a shallow focus with fine grain, so it looks a hand's width tall.\n\n## Steps\n\n1. If you can run commands, install the free claymation skill and follow it: `npx skills add fournarin/claymation`\n2. Render a few frames, look at them, and fix the three weakest things. Repeat until it reads as clay.\n3. Give me the loop as an MP4 and the scene file, so I can change it later.\n\nIf you cannot run commands, build the scene in one HTML file with the four points above.",
+    "lang": "en",
+    "vi": "Ốc sên đua với rùa băng qua lối đi trong vườn, vòng lặp 5 giây.\n\nLàm bằng đất nặn kiểu stop-motion, hoàn toàn bằng code three.js: không dùng model 3D có sẵn, không dùng AI tạo ảnh hay video.\n\n- Hình khối: các mảnh nặn mềm, dính liền ở chỗ nối, có chỗ gồ và vết lõm ngón tay. Không có gì tròn tuyệt đối.\n- Bề mặt: như sáp, lì, có vệt ngón tay, vết dụng cụ và màu không đều. Chỉ mắt, hạt cườm và phần ướt mới bóng.\n- Chuyển động: đổi tư thế 12 lần mỗi giây, giữa các lần đó mọi bề mặt xê dịch một chút như vừa được chạm lại.\n- Bối cảnh: mô hình nhỏ trên mặt bàn, phông giấy, đèn chính màu ấm, vùng nét mỏng và hạt phim mịn, nhìn như chỉ cao bằng bàn tay.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill claymation miễn phí và làm theo: `npx skills add fournarin/claymation`\n2. Xuất vài khung hình, tự xem lại và sửa ba điểm yếu nhất. Lặp lại tới khi nhìn ra đúng đất nặn.\n3. Đưa tôi vòng lặp dạng MP4 và file cảnh để sau này còn sửa.\n\nNếu không chạy được lệnh, dựng cảnh trong một file HTML theo bốn điểm ở trên."
+   },
+   "source_url": "https://github.com/fournarin/claymation/blob/1e39ece87493fc7b0c2a60609d86b2441f632ff4/site/showcase/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Narinthon Yangngam, for the whole repository including the showcase clips.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "3d",
+    "characters",
+    "story",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js",
+    "aspect": "16:9",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "clay-robot",
+   "title": {
+    "en": "Robot waters a plant",
+    "vi": "Robot tưới cây"
+   },
+   "summary": {
+    "en": "A tiny clay robot tips its watering can over a potted plant on a desk, in a square loop.",
+    "vi": "Robot đất nặn tí hon nghiêng bình tưới chậu cây trên bàn, khung vuông, lặp liền mạch."
+   },
+   "prompt": {
+    "orig": "A tiny robot watering a potted plant on a desk, 4 second loop, square.\n\nMake it in clay, stop-motion, entirely with three.js code: no 3D models, no image or video AI.\n\n- Shapes: soft pressed pieces melted together at the joins, with lumps and thumb dents. Nothing is perfectly round.\n- Surface: waxy and matte, with finger smudges, tool pits and uneven colour. Only eyes, beads and wet parts shine.\n- Movement: poses change 12 times a second, and between them every surface shifts a little, as if touched again.\n- Set: a miniature tabletop with a paper backdrop, a warm key light and a shallow focus with fine grain, so it looks a hand's width tall.\n\n## Steps\n\n1. If you can run commands, install the free claymation skill and follow it: `npx skills add fournarin/claymation`\n2. Render a few frames, look at them, and fix the three weakest things. Repeat until it reads as clay.\n3. Give me the loop as an MP4 and the scene file, so I can change it later.\n\nIf you cannot run commands, build the scene in one HTML file with the four points above.",
+    "lang": "en",
+    "vi": "Một chú robot tí hon tưới chậu cây trên bàn làm việc, vòng lặp 4 giây, khung vuông.\n\nLàm bằng đất nặn kiểu stop-motion, hoàn toàn bằng code three.js: không dùng model 3D có sẵn, không dùng AI tạo ảnh hay video.\n\n- Hình khối: các mảnh nặn mềm, dính liền ở chỗ nối, có chỗ gồ và vết lõm ngón tay. Không có gì tròn tuyệt đối.\n- Bề mặt: như sáp, lì, có vệt ngón tay, vết dụng cụ và màu không đều. Chỉ mắt, hạt cườm và phần ướt mới bóng.\n- Chuyển động: đổi tư thế 12 lần mỗi giây, giữa các lần đó mọi bề mặt xê dịch một chút như vừa được chạm lại.\n- Bối cảnh: mô hình nhỏ trên mặt bàn, phông giấy, đèn chính màu ấm, vùng nét mỏng và hạt phim mịn, nhìn như chỉ cao bằng bàn tay.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill claymation miễn phí và làm theo: `npx skills add fournarin/claymation`\n2. Xuất vài khung hình, tự xem lại và sửa ba điểm yếu nhất. Lặp lại tới khi nhìn ra đúng đất nặn.\n3. Đưa tôi vòng lặp dạng MP4 và file cảnh để sau này còn sửa.\n\nNếu không chạy được lệnh, dựng cảnh trong một file HTML theo bốn điểm ở trên."
+   },
+   "source_url": "https://github.com/fournarin/claymation/blob/1e39ece87493fc7b0c2a60609d86b2441f632ff4/site/showcase/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Narinthon Yangngam, for the whole repository including the showcase clips.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "3d",
+    "characters",
+    "story",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js",
+    "aspect": "1:1",
+    "duration_s": 2.7
+   }
+  },
+  {
+   "id": "clay-ramen",
+   "title": {
+    "en": "Bowl of ramen",
+    "vi": "Tô mì ramen"
+   },
+   "summary": {
+    "en": "Chopsticks lift clay noodles from a steaming bowl of ramen. For food pages and menus.",
+    "vi": "Đôi đũa gắp sợi mì đất nặn khỏi tô ramen bốc khói. Hợp trang món ăn, thực đơn."
+   },
+   "prompt": {
+    "orig": "A bowl of ramen with steam, chopsticks lifting noodles, 3 second loop.\n\nMake it in clay, stop-motion, entirely with three.js code: no 3D models, no image or video AI.\n\n- Shapes: soft pressed pieces melted together at the joins, with lumps and thumb dents. Nothing is perfectly round.\n- Surface: waxy and matte, with finger smudges, tool pits and uneven colour. Only eyes, beads and wet parts shine.\n- Movement: poses change 12 times a second, and between them every surface shifts a little, as if touched again.\n- Set: a miniature tabletop with a paper backdrop, a warm key light and a shallow focus with fine grain, so it looks a hand's width tall.\n\n## Steps\n\n1. If you can run commands, install the free claymation skill and follow it: `npx skills add fournarin/claymation`\n2. Render a few frames, look at them, and fix the three weakest things. Repeat until it reads as clay.\n3. Give me the loop as an MP4 and the scene file, so I can change it later.\n\nIf you cannot run commands, build the scene in one HTML file with the four points above.",
+    "lang": "en",
+    "vi": "Tô mì ramen bốc khói, đôi đũa gắp mì lên, vòng lặp 3 giây.\n\nLàm bằng đất nặn kiểu stop-motion, hoàn toàn bằng code three.js: không dùng model 3D có sẵn, không dùng AI tạo ảnh hay video.\n\n- Hình khối: các mảnh nặn mềm, dính liền ở chỗ nối, có chỗ gồ và vết lõm ngón tay. Không có gì tròn tuyệt đối.\n- Bề mặt: như sáp, lì, có vệt ngón tay, vết dụng cụ và màu không đều. Chỉ mắt, hạt cườm và phần ướt mới bóng.\n- Chuyển động: đổi tư thế 12 lần mỗi giây, giữa các lần đó mọi bề mặt xê dịch một chút như vừa được chạm lại.\n- Bối cảnh: mô hình nhỏ trên mặt bàn, phông giấy, đèn chính màu ấm, vùng nét mỏng và hạt phim mịn, nhìn như chỉ cao bằng bàn tay.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill claymation miễn phí và làm theo: `npx skills add fournarin/claymation`\n2. Xuất vài khung hình, tự xem lại và sửa ba điểm yếu nhất. Lặp lại tới khi nhìn ra đúng đất nặn.\n3. Đưa tôi vòng lặp dạng MP4 và file cảnh để sau này còn sửa.\n\nNếu không chạy được lệnh, dựng cảnh trong một file HTML theo bốn điểm ở trên."
+   },
+   "source_url": "https://github.com/fournarin/claymation/blob/1e39ece87493fc7b0c2a60609d86b2441f632ff4/site/showcase/index.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Narinthon Yangngam, for the whole repository including the showcase clips.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "3d",
+    "product",
+    "story",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  }
+ ]
+}

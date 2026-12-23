@@ -1261,5 +1261,65 @@
   "file": null,
   "source": "cover",
   "skip": "site image is the author's blog banner, not the collection"
+ },
+ "animation-styles": {
+  "file": "animation-styles.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/deenukhan/animation-styles/7f7afbd4c5a216135e51be354cb245dcfabedb3a/media/videos/35_stained_glass.mp4",
+  "pick": {
+   "path": "media/videos/35_stained_glass.mp4, media/videos/62_claymation.mp4, media/videos/33_ukiyo_e.mp4"
+  },
+  "credit": "github.com/deenukhan/animation-styles",
+  "fetched": "2026-12-24"
+ },
+ "launch-video-skills": {
+  "file": "launch-video-skills.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/acooldora/launch-video-skills/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/previews/screen-with-cursor-tour.png",
+  "pick": {
+   "path": "launch-motion-library/recipes/previews/screen-with-cursor-tour.png"
+  },
+  "credit": "github.com/acooldora/launch-video-skills",
+  "fetched": "2026-12-24"
+ },
+ "claymation": {
+  "file": "claymation.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/fournarin/claymation/1e39ece87493fc7b0c2a60609d86b2441f632ff4/site/showcase/media/ramen.mp4",
+  "pick": {
+   "path": "site/showcase/media/ramen.mp4"
+  },
+  "credit": "github.com/fournarin/claymation",
+  "fetched": "2026-12-24"
+ },
+ "astra-animation-styles": {
+  "file": "astra-animation-styles.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/anstapnever/astra-animation-styles/815b85d62d90cc4f3bf617523820155df844d5fe/previews/01-pixel-art.webp",
+  "pick": {
+   "path": "previews/01-pixel-art.webp, previews/08-van-gogh.webp, previews/02-paper-cut.webp"
+  },
+  "credit": "github.com/anstapnever/astra-animation-styles",
+  "fetched": "2026-12-24"
+ },
+ "dinggao-ui": {
+  "file": "dinggao-ui.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/VaneAi888/dinggao-ui/9c8e931787a60596e11a808d68cb1f3bc689f6de/assets/cover.png",
+  "pick": {
+   "path": "assets/cover.png"
+  },
+  "credit": "github.com/VaneAi888/dinggao-ui",
+  "fetched": "2026-12-24"
+ },
+ "instalanding": {
+  "file": "instalanding.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/RayVelez27/instalanding.ai/3cac384102c6241fba70ff20779f17117f38de29/motion/hello-world-water/index.html",
+  "pick": {
+   "path": "motion/hello-world-water/index.html"
+  },
+  "credit": "github.com/RayVelez27/instalanding.ai",
+  "fetched": "2026-12-24"
  }
 }

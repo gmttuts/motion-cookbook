@@ -1,0 +1,900 @@
+{
+ "source": {
+  "id": "launch-video-skills",
+  "name": "Launch Video Skills",
+  "url": "https://github.com/acooldora/launch-video-skills",
+  "author": "Dora Akulshina",
+  "license": "MIT",
+  "license_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/LICENSE",
+  "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+  "attribution": "From acooldora/launch-video-skills, MIT, © 2026 Dora Akulshina",
+  "snapshot": {
+   "date": "2026-12-24",
+   "commit": "2e66e142a4e584d8e768d5b82920c0a632ee33be"
+  },
+  "notes": "The 24 ready shot recipes, all for the made-up product Pulsecraft. The repository has code and clips but no prompt per shot: the prompts are ours, written from the code. Not imported: the example films about real brands and the parts adapted from other projects.",
+  "rank": 7.4
+ },
+ "items": [
+  {
+   "id": "lv-ending-logo-part-dock",
+   "title": {
+    "en": "Logo piece docking",
+    "vi": "Mảnh logo ghép vào"
+   },
+   "summary": {
+    "en": "One piece of your logo pops up on black, slides into place, then the rest of the logo and a line appear.",
+    "vi": "Một mảnh logo hiện trên nền đen, trượt về đúng chỗ, rồi phần còn lại của logo và câu chốt xuất hiện."
+   },
+   "prompt": {
+    "orig": "# Logo piece docking\n\nOne piece of your logo pops up on black, slides into place, then the rest of the logo and a line appear.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2.4 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Full logo centred at x 960, y 420, about 57% of the frame width; closing line at y 635, web address at y 750, both centred.\n- Palette: flat black #000000, logo in its own light colours, closing line #F0F0FA, web address #FFFFFF. No grid, no shadow.\n- Text: Inter; closing line 64 px weight 500, at most 7 words; web address 48 px weight 600.\n- Order: 2.4 s. Piece appears 0–0.5 s (outCubic), slides 0.35–0.85 s (inOutCubic), rest of logo 0.85–1.35 s, line 1.35–1.85 s, address 1.45–1.95 s (outCubic).\n- Movement: piece grows 0.7→1.0 at centre, no overshoot or spin; the rest fades in whole, rising 6 px from a 4 px blur. Stage eases 1.08→1.00 over 1.0 s (inOutSine).\n- Replace: your logo as SVG with at least two separate shapes, which shape arrives first, your closing line and web address.\n- Keep: never slice letters or wipe with a mask; the piece must land exactly on its place. If the logo cannot be split, reveal it whole.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeEndingLogoPartDock` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Mảnh logo ghép vào\n\nMột mảnh logo hiện trên nền đen, trượt về đúng chỗ, rồi phần còn lại của logo và câu chốt xuất hiện.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2,4 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Logo đầy đủ canh giữa tại x 960, y 420, rộng khoảng 57% khung; câu chốt ở y 635, địa chỉ web ở y 750, đều canh giữa.\n- Bảng màu: nền đen phẳng #000000, logo giữ màu sáng của nó, câu chốt #F0F0FA, địa chỉ web #FFFFFF. Không lưới, không bóng.\n- Chữ: Inter; câu chốt 64 px độ đậm 500, tối đa 7 từ; địa chỉ web 48 px độ đậm 600.\n- Trình tự: 2.4 s. Mảnh logo hiện 0–0.5 s (outCubic), trượt 0.35–0.85 s (inOutCubic), phần còn lại 0.85–1.35 s, câu chốt 1.35–1.85 s, địa chỉ 1.45–1.95 s (outCubic).\n- Chuyển động: mảnh logo lớn từ 0.7→1.0 ở giữa, không overshoot, không xoay; phần còn lại hiện nguyên khối, nhích lên 6 px, hết blur 4 px. Khung thu 1.08→1.00 trong 1.0 s (inOutSine).\n- Thứ cần thay: logo của bạn dạng SVG có ít nhất hai hình tách rời, chọn hình nào đến trước, câu chốt và địa chỉ web.\n- Thứ cần giữ: không cắt ngang chữ, không wipe bằng mask; mảnh logo phải đáp đúng khít vị trí. Logo không tách được thì cho hiện nguyên cả khối.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeEndingLogoPartDock` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "logo"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "logo"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2.4
+   }
+  },
+  {
+   "id": "lv-ending-mark-dock-left",
+   "title": {
+    "en": "Icon slides left",
+    "vi": "Biểu tượng trượt trái"
+   },
+   "summary": {
+    "en": "Your app icon appears in the middle of black, slides left, and the whole name shows up beside it.",
+    "vi": "Biểu tượng app hiện giữa nền đen, trượt sang trái, rồi cả tên thương hiệu hiện ra bên cạnh."
+   },
+   "prompt": {
+    "orig": "# Icon slides left\n\nYour app icon appears in the middle of black, slides left, and the whole name shows up beside it.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. 200 px white rounded-square icon (radius 48), top 300, ends at x 360; name starts 44 px to its right; line at y 590, address at y 700.\n- Palette: flat black #000000, white #FFFFFF name and line, soft grey #D4D4D8 web address; no grid, no shadow Black symbol inside the white icon.\n- Text: Inter; name 150 px weight 800, tracking -0.03em; line 64 px weight 500; address 52 px weight 600.\n- Order: 2.0 s. Icon 0–0.55 s (outCubic), slide 0.45–0.95 s (inOutCubic), name 0.9–1.4 s, line and address together 1.35–1.75 s (outCubic).\n- Movement: icon fades in while growing 0.72→1.0 at centre; the name fades in whole, rising 8 px out of a 4 px blur; the last lines only fade.\n- Replace: your icon symbol, brand name, closing line and web address.\n- Keep: the name appears as one piece, never letter by letter; icon and name end as one centred-looking lockup.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeEndingMarkDockLeft` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Biểu tượng trượt trái\n\nBiểu tượng app hiện giữa nền đen, trượt sang trái, rồi cả tên thương hiệu hiện ra bên cạnh.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Biểu tượng vuông bo trắng 200 px (bo 48), đỉnh ở y 300, dừng tại x 360; tên bắt đầu cách nó 44 px về bên phải; câu chữ ở y 590, địa chỉ ở y 700.\n- Bảng màu: nền đen phẳng #000000, tên và câu chữ trắng #FFFFFF, địa chỉ web xám nhạt #D4D4D8; không lưới, không bóng Hình trong biểu tượng trắng màu đen.\n- Chữ: Inter; tên 150 px độ đậm 800, tracking -0.03em; câu chữ 64 px độ đậm 500; địa chỉ 52 px độ đậm 600.\n- Trình tự: 2.0 s. Biểu tượng 0–0.55 s (outCubic), trượt 0.45–0.95 s (inOutCubic), tên 0.9–1.4 s, câu chữ và địa chỉ cùng lúc 1.35–1.75 s (outCubic).\n- Chuyển động: biểu tượng vừa hiện vừa lớn từ 0.72→1.0 ở giữa; tên hiện nguyên khối, nhích lên 8 px và hết blur 4 px; hai dòng cuối chỉ fade.\n- Thứ cần thay: hình biểu tượng, tên thương hiệu, câu chốt và địa chỉ web của bạn.\n- Thứ cần giữ: tên hiện một lần nguyên khối, không chạy từng chữ; biểu tượng và tên kết thúc thành một cụm logo nhìn cân giữa.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeEndingMarkDockLeft` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "logo"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "logo"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-ending-dot-first-lockup",
+   "title": {
+    "en": "Dot then name",
+    "vi": "Chấm tròn rồi tên"
+   },
+   "summary": {
+    "en": "A blue dot pops up, glides to the right, and your name appears with the dot as its full stop.",
+    "vi": "Một chấm xanh bật ra, lướt sang phải, rồi tên hiện lên và chấm trở thành dấu chấm cuối tên."
+   },
+   "prompt": {
+    "orig": "# Dot then name\n\nA blue dot pops up, glides to the right, and your name appears with the dot as its full stop.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. 48 px dot starts centred at x 960, y 400 and ends right after the name (x 1558, y 428); name top at y 290; line at y 590, address at y 700.\n- Palette: flat black #000000, white #FFFFFF name and line, soft grey #D4D4D8 web address; no grid, no shadow Accent dot #2563EB.\n- Text: Inter; name 176 px weight 800, tracking -0.03em; line 64 px weight 500; address 52 px weight 600.\n- Order: 2.0 s. Dot 0–0.45 s (outCubic), slide 0.4–0.9 s (inOutCubic), name 0.85–1.35 s, line and address 1.3–1.7 s (outCubic).\n- Movement: dot fades in growing 0.5→1.0; name fades in whole, rising 6 px out of a 4 px blur; the last lines only fade.\n- Replace: your name, accent colour, closing line and web address.\n- Keep: one accent colour only, on the dot; move the dot's end point so it sits just after your last letter.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeEndingDotFirstLockup` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Chấm tròn rồi tên\n\nMột chấm xanh bật ra, lướt sang phải, rồi tên hiện lên và chấm trở thành dấu chấm cuối tên.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Chấm 48 px bắt đầu ở giữa x 960, y 400 và dừng ngay sau tên (x 1558, y 428); đỉnh tên ở y 290; câu chữ ở y 590, địa chỉ ở y 700.\n- Bảng màu: nền đen phẳng #000000, tên và câu chữ trắng #FFFFFF, địa chỉ web xám nhạt #D4D4D8; không lưới, không bóng Chấm nhấn #2563EB.\n- Chữ: Inter; tên 176 px độ đậm 800, tracking -0.03em; câu chữ 64 px độ đậm 500; địa chỉ 52 px độ đậm 600.\n- Trình tự: 2.0 s. Chấm 0–0.45 s (outCubic), trượt 0.4–0.9 s (inOutCubic), tên 0.85–1.35 s, câu chữ và địa chỉ 1.3–1.7 s (outCubic).\n- Chuyển động: chấm vừa hiện vừa lớn từ 0.5→1.0; tên hiện nguyên khối, nhích lên 6 px và hết blur 4 px; hai dòng cuối chỉ fade.\n- Thứ cần thay: tên của bạn, màu nhấn, câu chốt và địa chỉ web.\n- Thứ cần giữ: chỉ một màu nhấn, ở chấm; chỉnh điểm dừng để chấm nằm sát sau chữ cái cuối của tên bạn.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeEndingDotFirstLockup` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "logo"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "logo"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-ending-letters-assemble",
+   "title": {
+    "en": "Two-word name rise",
+    "vi": "Tên hai nhịp"
+   },
+   "summary": {
+    "en": "The two halves of your name rise one after the other on black, then a closing line and address.",
+    "vi": "Hai nửa của tên lần lượt trồi lên trên nền đen, rồi đến câu chốt và địa chỉ web."
+   },
+   "prompt": {
+    "orig": "# Two-word name rise\n\nThe two halves of your name rise one after the other on black, then a closing line and address.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. One centred column, 36 px between rows: the two word chunks side by side with a 44 px gap, then the line, then the address.\n- Palette: black #000000; first chunk white #FFFFFF, second chunk #D4D4D8; line #FFFFFF, address #D4D4D8.\n- Text: Inter; name 176 px weight 800, tracking -0.03em; line 64 px weight 500; address 52 px weight 600.\n- Order: 2.0 s. First chunk 0.1–0.65 s, second 0.32–0.87 s, line and address together 1.0–1.45 s, all outCubic.\n- Movement: each chunk fades in while rising 26 px; the closing line and address fade in place. No blur, no camera move.\n- Replace: your name split into two words or two halves, closing line and web address.\n- Keep: each chunk moves as one whole block, never letter by letter; the two-tone split between the halves.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeEndingLettersAssemble` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Tên hai nhịp\n\nHai nửa của tên lần lượt trồi lên trên nền đen, rồi đến câu chốt và địa chỉ web.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Một cột canh giữa, các hàng cách nhau 36 px: hai cụm chữ đứng cạnh nhau cách 44 px, rồi câu chữ, rồi địa chỉ.\n- Bảng màu: nền đen #000000; cụm đầu trắng #FFFFFF, cụm sau #D4D4D8; câu chữ #FFFFFF, địa chỉ #D4D4D8.\n- Chữ: Inter; tên 176 px độ đậm 800, tracking -0.03em; câu chữ 64 px độ đậm 500; địa chỉ 52 px độ đậm 600.\n- Trình tự: 2.0 s. Cụm đầu 0.1–0.65 s, cụm sau 0.32–0.87 s, câu chữ và địa chỉ cùng lúc 1.0–1.45 s, tất cả outCubic.\n- Chuyển động: mỗi cụm vừa fade vào vừa trồi lên 26 px; câu chốt và địa chỉ fade tại chỗ. Không blur, không chuyển động máy quay.\n- Thứ cần thay: tên của bạn tách làm hai từ hoặc hai nửa, câu chốt và địa chỉ web.\n- Thứ cần giữ: mỗi cụm đi nguyên khối, không chạy từng chữ cái; hai tông màu phân biệt hai nửa tên.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeEndingLettersAssemble` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "logo"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "logo"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-logo-lockup",
+   "title": {
+    "en": "Calm logo sign-off",
+    "vi": "Logo kết nhẹ nhàng"
+   },
+   "summary": {
+    "en": "Your whole logo sharpens into view on black while the frame eases back, then a line and address.",
+    "vi": "Cả logo rõ dần trên nền đen trong lúc khung hình lùi nhẹ, rồi đến câu chốt và địa chỉ web."
+   },
+   "prompt": {
+    "orig": "# Calm logo sign-off\n\nYour whole logo sharpens into view on black while the frame eases back, then a line and address.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Centred column with 36 px gaps: logo or name, closing line, web address.\n- Palette: flat black #000000, white #FFFFFF name and line, soft grey #D4D4D8 web address; no grid, no shadow.\n- Text: Inter; name 176 px weight 800, tracking -0.03em; line 64 px weight 500; address 52 px weight 600.\n- Order: 2.0 s. Logo 0.15–0.75 s, closing line and address together 0.7–1.2 s, both outCubic.\n- Movement: logo fades in rising 10 px out of a 4 px blur; the whole group scales 1.06→1.00 over the first 1.0 s with inOutSine.\n- Replace: your logo (any format, no splitting needed), closing line and web address.\n- Keep: the logo stays in one piece; one gentle pull-back and nothing else moving.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeLogoLockup` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Logo kết nhẹ nhàng\n\nCả logo rõ dần trên nền đen trong lúc khung hình lùi nhẹ, rồi đến câu chốt và địa chỉ web.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Một cột canh giữa, cách nhau 36 px: logo hoặc tên, câu chốt, địa chỉ web.\n- Bảng màu: nền đen phẳng #000000, tên và câu chữ trắng #FFFFFF, địa chỉ web xám nhạt #D4D4D8; không lưới, không bóng.\n- Chữ: Inter; tên 176 px độ đậm 800, tracking -0.03em; câu chữ 64 px độ đậm 500; địa chỉ 52 px độ đậm 600.\n- Trình tự: 2.0 s. Logo 0.15–0.75 s, câu chốt và địa chỉ cùng lúc 0.7–1.2 s, đều outCubic.\n- Chuyển động: logo fade vào, nhích lên 10 px và hết blur 4 px; cả cụm thu từ 1.06→1.00 trong 1.0 s đầu với inOutSine.\n- Thứ cần thay: logo của bạn (định dạng nào cũng được, không cần tách hình), câu chốt và địa chỉ web.\n- Thứ cần giữ: logo giữ nguyên một khối; chỉ một nhịp lùi nhẹ, không thêm chuyển động nào khác.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeLogoLockup` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "logo"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "logo"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-hook-with-metric",
+   "title": {
+    "en": "Big number opener",
+    "vi": "Mở bằng số lớn"
+   },
+   "summary": {
+    "en": "A headline over a wide card where one huge number counts up; suits the opening of a launch video.",
+    "vi": "Tiêu đề trên một card rộng có con số khổng lồ đếm tăng; hợp làm cảnh mở đầu video ra mắt."
+   },
+   "prompt": {
+    "orig": "# Big number opener\n\nA headline over a wide card where one huge number counts up; suits the opening of a launch video.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Card 1600×720 at x 160, y 210, radius 32, padding 64×72: label top left, pill badge top right, huge number middle, short line bottom.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57, badge #111111 with white text.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; label 56 px, number 240 px weight 800 tabular, badge 48 px, bottom line 60 px.\n- Order: 2.0 s. The number is already counting on the first frame and settles by about 0.87 s (expoOut); badge fades in 0.25–0.75 s (outCubic).\n- Movement: only the digits change and the badge fades; card and camera stay completely still.\n- Replace: your headline, what the number counts, the real number, the badge word and the bottom line.\n- Keep: nothing moves while the number counts; tabular digits so they do not jitter.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeHookWithMetric` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Mở bằng số lớn\n\nTiêu đề trên một card rộng có con số khổng lồ đếm tăng; hợp làm cảnh mở đầu video ra mắt.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Card 1600×720 tại x 160, y 210, bo 32, padding 64×72: nhãn góc trên trái, badge viên thuốc góc trên phải, số lớn ở giữa, câu ngắn ở dưới.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57, badge #111111 chữ trắng.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; nhãn 56 px, số 240 px độ đậm 800 kiểu tabular, badge 48 px, dòng dưới 60 px.\n- Trình tự: 2.0 s. Con số đã đang đếm ngay khung đầu tiên và dừng khoảng 0.87 s (expoOut); badge fade vào 0.25–0.75 s (outCubic).\n- Chuyển động: chỉ chữ số thay đổi và badge fade vào; card và máy quay đứng yên hoàn toàn.\n- Thứ cần thay: tiêu đề, số đó đếm cái gì, con số thật, chữ trên badge và dòng dưới cùng của bạn.\n- Thứ cần giữ: không gì di chuyển khi số đang đếm; dùng chữ số tabular để số không rung.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeHookWithMetric` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "charts"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "charts"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-speaker-portrait-row",
+   "title": {
+    "en": "Speaker portrait grid",
+    "vi": "Lưới ảnh diễn giả"
+   },
+   "summary": {
+    "en": "Twelve portrait tiles slide up in a sweep, then three of them get a bold outline.",
+    "vi": "Mười hai ô chân dung trồi lên theo đợt, rồi ba ô được viền đậm làm nổi bật."
+   },
+   "prompt": {
+    "orig": "# Speaker portrait grid\n\nTwelve portrait tiles slide up in a sweep, then three of them get a bold outline.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. 6×2 grid from x 110 to 1810, top 210, tiles 340 px tall, gap 28, radius 28: 140 px round photo above a first name.\n- Palette: paper #F7F6F2 with 64 px grid; tile tints #E9E4DA, #DCE5EA, #EDDDD6, #DEE7DA, #EBE3D1, #E0E1EC; ink and focus outline #111111.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; names 56 px weight 600.\n- Order: 2.0 s. Columns start 0.05 s apart from left to right, each tile taking 0.4 s (outCubic); the 5 px outlines switch on at about 0.71 s.\n- Movement: tiles fade in rising 20 px; the outlines appear instantly on three tiles; nothing scales.\n- Replace: your headline, twelve photos and names, and which three to highlight.\n- Keep: highlight only three, spread across both rows; both rows of one column enter together.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeSpeakerPortraitRow` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Lưới ảnh diễn giả\n\nMười hai ô chân dung trồi lên theo đợt, rồi ba ô được viền đậm làm nổi bật.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Lưới 6×2 từ x 110 đến 1810, đỉnh 210, ô cao 340 px, cách 28, bo 28: ảnh tròn 140 px phía trên, tên gọi phía dưới.\n- Bảng màu: nền giấy #F7F6F2 có lưới 64 px; màu ô #E9E4DA, #DCE5EA, #EDDDD6, #DEE7DA, #EBE3D1, #E0E1EC; chữ và viền nhấn #111111.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; tên 56 px độ đậm 600.\n- Trình tự: 2.0 s. Các cột vào lệch nhau 0.05 s từ trái sang phải, mỗi ô mất 0.4 s (outCubic); viền 5 px bật lên ở khoảng 0.71 s.\n- Chuyển động: các ô fade vào và trồi lên 20 px; viền hiện tức thì trên ba ô; không ô nào phóng to.\n- Thứ cần thay: tiêu đề, mười hai ảnh kèm tên và chọn ba người cần làm nổi bật.\n- Thứ cần giữ: chỉ làm nổi ba ô, rải ở cả hai hàng; hai ô cùng cột vào cùng lúc.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeSpeakerPortraitRow` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-kinetic-statement",
+   "title": {
+    "en": "Two-line statement",
+    "vi": "Tuyên bố hai dòng"
+   },
+   "summary": {
+    "en": "Two huge lines rise into a full-frame white card, one after the other; a strong opener.",
+    "vi": "Hai dòng chữ rất lớn lần lượt trồi lên trong card trắng gần kín khung; mở đầu rất chắc."
+   },
+   "prompt": {
+    "orig": "# Two-line statement\n\nTwo huge lines rise into a full-frame white card, one after the other; a strong opener.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. One card with a 120 px margin on all sides (1680×840), two centred lines 28 px apart. No caption above.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57; first line #111111, second line #5C5B57.\n- Text: Inter 124 px weight 800, tracking -0.03em, line height 1.12; each line about four or five words.\n- Order: 2.0 s. Line one 0–0.55 s, line two 0.22–0.77 s, both expoOut, then hold.\n- Movement: each line fades in while rising 48 px as a whole; no mask edge ever crosses the text.\n- Replace: your two-line statement: the claim on line one, its context on line two.\n- Keep: only these two lines on screen; shorten the words rather than shrink the type.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeKineticStatement` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Tuyên bố hai dòng\n\nHai dòng chữ rất lớn lần lượt trồi lên trong card trắng gần kín khung; mở đầu rất chắc.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Một card chừa lề 120 px bốn phía (1680×840), hai dòng canh giữa cách nhau 28 px. Không có tiêu đề phía trên.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57; dòng đầu #111111, dòng sau #5C5B57.\n- Chữ: Inter 124 px độ đậm 800, tracking -0.03em, line height 1.12; mỗi dòng khoảng bốn năm từ.\n- Trình tự: 2.0 s. Dòng một 0–0.55 s, dòng hai 0.22–0.77 s, đều expoOut, rồi giữ yên.\n- Chuyển động: mỗi dòng vừa fade vào vừa trồi 48 px nguyên khối; không để mép mask nào cắt qua chữ.\n- Thứ cần thay: câu hai dòng của bạn: ý chính ở dòng một, bối cảnh ở dòng hai.\n- Thứ cần giữ: trên màn hình chỉ có hai dòng này; dài quá thì bớt từ, không thu nhỏ chữ.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeKineticStatement` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "kinetic-type"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-list-stagger",
+   "title": {
+    "en": "Numbered feature list",
+    "vi": "Danh sách tính năng"
+   },
+   "summary": {
+    "en": "Four numbered rows rise in one after another, each with a short tag on the right.",
+    "vi": "Bốn hàng đánh số lần lượt trồi lên, mỗi hàng có một nhãn ngắn bên phải."
+   },
+   "prompt": {
+    "orig": "# Numbered feature list\n\nFour numbered rows rise in one after another, each with a short tag on the right.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Four white rows 1600×172, starting at x 160, y 200, 26 px apart, radius 24: number and title on the left, tag on the right.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57, tags #2563EB.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; numbers 56 px bold, titles 64 px weight 600, tags 52 px weight 600.\n- Order: 2.0 s. Rows start at 0.05, 0.19, 0.33 and 0.47 s, each taking 0.5 s with outCubic.\n- Movement: each row fades in while rising 28 px as one whole piece; no camera move.\n- Replace: your headline, four feature names and a one-word tag for each.\n- Keep: four rows at most at this size; do not shrink the type, cut words instead.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeListStagger` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Danh sách tính năng\n\nBốn hàng đánh số lần lượt trồi lên, mỗi hàng có một nhãn ngắn bên phải.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Bốn hàng trắng 1600×172, bắt đầu tại x 160, y 200, cách nhau 26 px, bo 24: số và tên bên trái, nhãn bên phải.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57, nhãn #2563EB.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; số 56 px đậm, tên 64 px độ đậm 600, nhãn 52 px độ đậm 600.\n- Trình tự: 2.0 s. Các hàng bắt đầu ở 0.05, 0.19, 0.33 và 0.47 s, mỗi hàng mất 0.5 s với outCubic.\n- Chuyển động: mỗi hàng vừa fade vào vừa trồi lên 28 px nguyên khối; máy quay đứng yên.\n- Thứ cần thay: tiêu đề, tên bốn tính năng và mỗi tính năng một nhãn một từ.\n- Thứ cần giữ: cỡ này tối đa bốn hàng; không thu nhỏ chữ, dài quá thì bớt từ.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeListStagger` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-screen-with-cursor-tour",
+   "title": {
+    "en": "Cursor product tour",
+    "vi": "Con trỏ dạo app"
+   },
+   "summary": {
+    "en": "A cursor glides along a curve to a button, clicks it, and the screen answers with a ripple and new state.",
+    "vi": "Con trỏ lướt theo đường cong tới nút, bấm, rồi màn hình phản hồi bằng gợn sóng và trạng thái mới."
+   },
+   "prompt": {
+    "orig": "# Cursor product tour\n\nA cursor glides along a curve to a button, clicks it, and the screen answers with a ripple and new state.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Panel 1560×740 at x 180, y 200; button 440×116 (radius 20) centred at x 1040, y 680; result line at x 244, y 800.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57, idle button #EFECE6, result line #15803D, white arrow cursor 44 px with #09090F outline 2.2.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; panel label 52 px, title 92 px bold, detail 56 px, button 52 px, result 52 px.\n- Order: 2.0 s. Cursor travels 0.2–0.92 s from x 380, y 820 to the button, hover from about 0.79 s, click at 1.05 s, UI reacts at 1.11 s.\n- Movement: cursor follows a bowed path with cubic-bezier(0.30,0.05,0.30,1); click dips to 0.94 in 80 ms, springs back in 220 ms, ripple 0.4 s, button turns #111111.\n- Replace: your screen's title and details, the button label, its after-click label and the result line, or a picture of your real app.\n- Keep: curved path, never straight or teleporting; the click lands dead centre on the button and the screen reacts after it.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeScreenWithCursorTour` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Con trỏ dạo app\n\nCon trỏ lướt theo đường cong tới nút, bấm, rồi màn hình phản hồi bằng gợn sóng và trạng thái mới.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Khung app 1560×740 tại x 180, y 200; nút 440×116 (bo 20) có tâm ở x 1040, y 680; dòng kết quả tại x 244, y 800.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57, nút chờ #EFECE6, dòng kết quả #15803D, con trỏ trắng 44 px viền #09090F dày 2.2.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; nhãn khung 52 px, tên 92 px đậm, chi tiết 56 px, nút 52 px, kết quả 52 px.\n- Trình tự: 2.0 s. Con trỏ đi 0.2–0.92 s từ x 380, y 820 tới nút, hover từ khoảng 0.79 s, bấm ở 1.05 s, UI phản hồi ở 1.11 s.\n- Chuyển động: con trỏ đi đường cong với cubic-bezier(0.30,0.05,0.30,1); bấm lún còn 0.94 trong 80 ms, nảy lại trong 220 ms, gợn sóng 0.4 s, nút chuyển #111111.\n- Thứ cần thay: tên và chi tiết màn hình, chữ trên nút, chữ sau khi bấm và dòng kết quả, hoặc ảnh app thật của bạn.\n- Thứ cần giữ: đường đi phải cong, không đi thẳng hay nhảy cóc; cú bấm rơi đúng giữa nút và màn hình phản hồi sau đó.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeScreenWithCursorTour` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "ui-demo"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product-ui"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-tilt-reveal",
+   "title": {
+    "en": "Tilted card settles",
+    "vi": "Card nghiêng hạ phẳng"
+   },
+   "summary": {
+    "en": "A large feature card starts tilted in 3D and swings flat to face you; good for one new feature.",
+    "vi": "Một card tính năng lớn đang nghiêng 3D xoay về mặt phẳng; hợp để giới thiệu một tính năng mới."
+   },
+   "prompt": {
+    "orig": "# Tilted card settles\n\nA large feature card starts tilted in 3D and swings flat to face you; good for one new feature.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Card 1500×680, radius 30, padding 64×72, centred a little low (centre y 600): small label, big feature name, one detail line.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57, label #2563EB.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; label 56 px weight 600, feature name 92 px bold, detail 56 px.\n- Order: 2.0 s. The card is on screen from the first frame and settles 0.08–0.95 s with expoOut, then holds still.\n- Movement: rotateX 18°→0° and rotateY -14°→0° together, perspective 1500 px; no fade, no slide.\n- Replace: your headline, the small label, the feature name and the detail line.\n- Keep: one single fast-then-soft settle, ending perfectly flat so the text reads cleanly.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeTiltReveal` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Card nghiêng hạ phẳng\n\nMột card tính năng lớn đang nghiêng 3D xoay về mặt phẳng; hợp để giới thiệu một tính năng mới.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Card 1500×680, bo 30, padding 64×72, đặt giữa hơi thấp (tâm y 600): nhãn nhỏ, tên tính năng lớn, một dòng mô tả.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57, nhãn #2563EB.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; nhãn 56 px độ đậm 600, tên tính năng 92 px đậm, mô tả 56 px.\n- Trình tự: 2.0 s. Card có mặt từ khung đầu, hạ phẳng trong 0.08–0.95 s với expoOut, rồi giữ yên.\n- Chuyển động: rotateX 18°→0° và rotateY -14°→0° cùng lúc, perspective 1500 px; không fade, không trượt.\n- Thứ cần thay: tiêu đề, nhãn nhỏ, tên tính năng và dòng mô tả của bạn.\n- Thứ cần giữ: chỉ một nhịp hạ nhanh rồi êm, kết thúc phẳng hẳn để chữ đọc rõ.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeTiltReveal` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-counter-and-chart",
+   "title": {
+    "en": "Numbers and growth line",
+    "vi": "Số liệu tăng trưởng"
+   },
+   "summary": {
+    "en": "Three figures count up side by side while a rising line draws beneath them inside one card.",
+    "vi": "Ba con số cùng đếm tăng trong khi một đường đi lên được vẽ bên dưới, tất cả trong một card."
+   },
+   "prompt": {
+    "orig": "# Numbers and growth line\n\nThree figures count up side by side while a rising line draws beneath them inside one card.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Card 1660×750 at x 130, y 200, padding 52×64: three columns (1 : 1.5 : 1, gap 56), a 2 px rule above each; line chart 1532×250 below.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57, chart line #111111, 8 px wide with round ends.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; figures 128 px bold tabular, labels 56 px muted.\n- Order: 2.0 s. Numbers and line start already under way on the first frame and both finish together by about 0.99 s with expoOut.\n- Movement: digits count up and the smooth Bezier line extends left to right; card and camera are locked.\n- Replace: your headline, three real numbers with their labels, and the shape of the growth line.\n- Keep: nothing else moves while data animates; the chart matches your real trend.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeCounterAndChart` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Số liệu tăng trưởng\n\nBa con số cùng đếm tăng trong khi một đường đi lên được vẽ bên dưới, tất cả trong một card.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Card 1660×750 tại x 130, y 200, padding 52×64: ba cột (1 : 1.5 : 1, cách 56), mỗi cột có vạch 2 px phía trên; biểu đồ đường 1532×250 bên dưới.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57, đường biểu đồ #111111 dày 8 px, đầu tròn.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; số 128 px đậm kiểu tabular, nhãn 56 px màu chữ phụ.\n- Trình tự: 2.0 s. Số và đường đã chạy sẵn từ khung đầu và cùng xong khoảng 0.99 s với expoOut.\n- Chuyển động: chữ số đếm lên và đường Bezier mượt vẽ dài từ trái sang phải; card và máy quay khoá cứng.\n- Thứ cần thay: tiêu đề, ba con số thật kèm nhãn và hình dạng đường tăng trưởng của bạn.\n- Thứ cần giữ: không gì khác di chuyển khi số liệu đang chạy; đường biểu đồ đúng với xu hướng thật.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeCounterAndChart` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "charts"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "charts"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-testimonial-card",
+   "title": {
+    "en": "Customer quote card",
+    "vi": "Card lời khách hàng"
+   },
+   "summary": {
+    "en": "A large quote with the person's initials, name and job rises in as one card.",
+    "vi": "Một câu trích lớn kèm chữ viết tắt, tên và chức danh người nói, trồi lên trong một card."
+   },
+   "prompt": {
+    "orig": "# Customer quote card\n\nA large quote with the person's initials, name and job rises in as one card.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Card 1600×720 at x 160, y 210, radius 30, padding 72×80: quote at top; 136 px rounded initials tile (radius 32), name and job at bottom.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57, initials tile #EFECE6.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; quote 84 px weight 600, line height 1.18; initials 56 px, name 60 px bold, job 52 px.\n- Order: 2.0 s. The card with everything in it enters 0–0.55 s with outCubic, then holds still for reading.\n- Movement: one fade-in with a 24 px rise; nothing inside the card moves on its own.\n- Replace: your headline, a real customer's quote, their name, job, company and initials or photo.\n- Keep: keep the quote to two lines; use only words the customer really said.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeTestimonialCard` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Card lời khách hàng\n\nMột câu trích lớn kèm chữ viết tắt, tên và chức danh người nói, trồi lên trong một card.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Card 1600×720 tại x 160, y 210, bo 30, padding 72×80: câu trích ở trên; ô chữ viết tắt 136 px (bo 32), tên và chức danh ở dưới.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57, ô chữ viết tắt #EFECE6.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; câu trích 84 px độ đậm 600, line height 1.18; chữ viết tắt 56 px, tên 60 px đậm, chức danh 52 px.\n- Trình tự: 2.0 s. Cả card cùng nội dung vào trong 0–0.55 s với outCubic, rồi giữ yên cho người xem đọc.\n- Chuyển động: một lần fade vào kèm trồi 24 px; bên trong card không có phần nào chuyển động riêng.\n- Thứ cần thay: tiêu đề, câu nói thật của khách, tên, chức danh, công ty và chữ viết tắt hoặc ảnh của họ.\n- Thứ cần giữ: câu trích gói trong hai dòng; chỉ dùng đúng lời khách đã nói.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeTestimonialCard` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-expert-card-trio",
+   "title": {
+    "en": "Three people cards",
+    "vi": "Ba card chuyên gia"
+   },
+   "summary": {
+    "en": "Three tall profile cards with initials, name, role and company rise in from left to right.",
+    "vi": "Ba card hồ sơ cao gồm chữ viết tắt, tên, vai trò và công ty, lần lượt trồi lên từ trái sang."
+   },
+   "prompt": {
+    "orig": "# Three people cards\n\nThree tall profile cards with initials, name, role and company rise in from left to right.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Three equal columns from x 100 to 1820, top 210, height 730, gap 32, padding 48: 200 px initials tile at top, name block at bottom.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57, initials tile #EFECE6, company #2563EB.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; initials 72 px, name 68 px bold, role 52 px, company 52 px weight 600.\n- Order: 2.0 s. Cards start at 0.06, 0.18 and 0.3 s, each taking 0.5 s with outCubic.\n- Movement: each card fades in while rising 26 px as one piece; no camera move.\n- Replace: your headline and three people: name, role, company, and initials or a square photo.\n- Keep: the three cards identical in structure; keep names short enough to fit one line.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeExpertCardTrio` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Ba card chuyên gia\n\nBa card hồ sơ cao gồm chữ viết tắt, tên, vai trò và công ty, lần lượt trồi lên từ trái sang.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Ba cột đều nhau từ x 100 đến 1820, đỉnh 210, cao 730, cách 32, padding 48: ô chữ viết tắt 200 px ở trên, cụm tên ở dưới.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57, ô chữ viết tắt #EFECE6, tên công ty #2563EB.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; chữ viết tắt 72 px, tên 68 px đậm, vai trò 52 px, công ty 52 px độ đậm 600.\n- Trình tự: 2.0 s. Các card bắt đầu ở 0.06, 0.18 và 0.3 s, mỗi card mất 0.5 s với outCubic.\n- Chuyển động: mỗi card vừa fade vào vừa trồi lên 26 px nguyên khối; máy quay đứng yên.\n- Thứ cần thay: tiêu đề và ba người: tên, vai trò, công ty, chữ viết tắt hoặc ảnh vuông.\n- Thứ cần giữ: ba card cùng một cấu trúc; tên đủ ngắn để nằm trên một dòng.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeExpertCardTrio` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-case-study-showcase",
+   "title": {
+    "en": "Spotlight one story",
+    "vi": "Rọi một câu chuyện"
+   },
+   "summary": {
+    "en": "Three case study cards sit side by side, then the view eases into the first while the others dim.",
+    "vi": "Ba card câu chuyện khách hàng đứng cạnh nhau, rồi khung tiến nhẹ vào card đầu, hai card kia mờ đi."
+   },
+   "prompt": {
+    "orig": "# Spotlight one story\n\nThree case study cards sit side by side, then the view eases into the first while the others dim.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Three cards from x 130 to 1790, top 210, height 700, gap 32, padding 48: category, headline, link from top to bottom.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57, chosen card outline #111111 2.5 px, links #2563EB.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; category 52 px muted, card headline 68 px bold, link 52 px weight 600.\n- Order: 2.0 s. All three are visible and still for 0.5 s; the focus move runs 0.5–1.35 s with inOutSine; then hold.\n- Movement: the card row scales 1.00→1.07 around a point inside the first card, while the other two fade to 60% opacity.\n- Replace: your headline and three stories: category, one-line result and link word.\n- Keep: one smooth zoom only, no more than 8%; the headline above does not scale.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeCaseStudyShowcase` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Rọi một câu chuyện\n\nBa card câu chuyện khách hàng đứng cạnh nhau, rồi khung tiến nhẹ vào card đầu, hai card kia mờ đi.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Ba card từ x 130 đến 1790, đỉnh 210, cao 700, cách 32, padding 48: từ trên xuống là ngành, tiêu đề, link.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57, card được chọn viền #111111 2.5 px, link #2563EB.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; ngành 52 px màu chữ phụ, tiêu đề card 68 px đậm, link 52 px độ đậm 600.\n- Trình tự: 2.0 s. Cả ba hiện và đứng yên 0.5 s; nhịp rọi chạy 0.5–1.35 s với inOutSine; rồi giữ yên.\n- Chuyển động: cả hàng card phóng 1.00→1.07 quanh một điểm trong card đầu, hai card còn lại mờ còn 60% opacity.\n- Thứ cần thay: tiêu đề và ba câu chuyện: ngành, kết quả một dòng và chữ trên link.\n- Thứ cần giữ: chỉ một lần zoom mượt, không quá 8%; tiêu đề phía trên không phóng theo.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeCaseStudyShowcase` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-before-after-split",
+   "title": {
+    "en": "Before and after",
+    "vi": "Trước và sau"
+   },
+   "summary": {
+    "en": "A dull grey Before panel appears, then a white After panel rises beside it.",
+    "vi": "Ô Trước màu xám nhạt hiện ra, rồi ô Sau màu trắng trồi lên bên cạnh."
+   },
+   "prompt": {
+    "orig": "# Before and after\n\nA dull grey Before panel appears, then a white After panel rises beside it.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Two equal panels from x 110 to 1810, top 210, height 720, gap 36, padding 56: label, huge value, short note.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57; Before panel #EFECE6 with no shadow, After outline #111111 2.5 px, its note #15803D.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; labels 56 px, values 136 px bold, notes 56 px. Before text is all muted #5C5B57.\n- Order: 2.0 s. Before fades in 0–0.45 s; After follows 0.35–0.85 s, both outCubic.\n- Movement: Before only fades; After fades while rising 28 px. No wipe, no divider slicing across.\n- Replace: your headline, the old and new values, and one short note for each side.\n- Keep: the contrast: old side flat and grey, new side white, outlined and lifted.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeBeforeAfterSplit` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Trước và sau\n\nÔ Trước màu xám nhạt hiện ra, rồi ô Sau màu trắng trồi lên bên cạnh.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Hai ô bằng nhau từ x 110 đến 1810, đỉnh 210, cao 720, cách 36, padding 56: nhãn, giá trị cỡ lớn, ghi chú ngắn.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57; ô Trước #EFECE6 không bóng, ô Sau viền #111111 2.5 px, ghi chú của nó #15803D.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; nhãn 56 px, giá trị 136 px đậm, ghi chú 56 px. Chữ ô Trước toàn bộ màu nhạt #5C5B57.\n- Trình tự: 2.0 s. Ô Trước fade vào 0–0.45 s; ô Sau theo sau 0.35–0.85 s, đều outCubic.\n- Chuyển động: ô Trước chỉ fade; ô Sau vừa fade vừa trồi 28 px. Không wipe, không vạch chia quét ngang.\n- Thứ cần thay: tiêu đề, giá trị cũ và mới, mỗi bên một ghi chú ngắn.\n- Thứ cần giữ: độ tương phản: bên cũ phẳng và xám, bên mới trắng, có viền và nổi lên.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeBeforeAfterSplit` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-node-flow-diagram",
+   "title": {
+    "en": "Three steps diagram",
+    "vi": "Sơ đồ ba bước"
+   },
+   "summary": {
+    "en": "Three step cards appear left to right while short connector lines draw between them.",
+    "vi": "Ba card bước lần lượt hiện từ trái sang phải, giữa chúng là các đoạn nối được vẽ ra."
+   },
+   "prompt": {
+    "orig": "# Three steps diagram\n\nThree step cards appear left to right while short connector lines draw between them.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Three cards 460×540 at x 130, 730 and 1330, y 270; connectors at y 540 across the 140 px gaps; step number, big word, note.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57, step numbers #2563EB; first connector #111111, second #2563EB, 6 px; middle card outlined #111111.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; step 48 px weight 600, big word 84 px bold, note 52 px.\n- Order: 2.0 s. Cards start at 0, 0.16 and 0.32 s, 0.5 s each (outCubic); both connectors draw together from 0.25 s (inOutCubic), complete by about 0.71 s.\n- Movement: cards fade in rising 20 px; lines grow from left to right; camera still.\n- Replace: your headline and three steps: one big word and a two-or-three-word note each.\n- Keep: exactly three equal cards; one word per step so it reads on a phone.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeNodeFlowDiagram` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Sơ đồ ba bước\n\nBa card bước lần lượt hiện từ trái sang phải, giữa chúng là các đoạn nối được vẽ ra.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Ba card 460×540 tại x 130, 730 và 1330, y 270; đường nối ở y 540 qua khoảng hở 140 px; số bước, từ lớn, ghi chú.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57, số bước #2563EB; đường nối đầu #111111, đường sau #2563EB, dày 6 px; card giữa viền #111111.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; số bước 48 px độ đậm 600, từ lớn 84 px đậm, ghi chú 52 px.\n- Trình tự: 2.0 s. Card bắt đầu ở 0, 0.16 và 0.32 s, mỗi card 0.5 s (outCubic); hai đường nối cùng vẽ từ 0.25 s (inOutCubic), xong khoảng 0.71 s.\n- Chuyển động: card fade vào và trồi 20 px; đường nối dài dần từ trái sang phải; máy quay đứng yên.\n- Thứ cần thay: tiêu đề và ba bước: mỗi bước một từ lớn và ghi chú hai ba từ.\n- Thứ cần giữ: đúng ba card bằng nhau; mỗi bước một từ để đọc được trên điện thoại.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeNodeFlowDiagram` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "explainer"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-command-bar-search",
+   "title": {
+    "en": "Search bar typing",
+    "vi": "Gõ ô tìm kiếm"
+   },
+   "summary": {
+    "en": "A search box types a query letter by letter, then three matching results appear.",
+    "vi": "Ô tìm kiếm gõ từ khoá từng ký tự, rồi ba kết quả khớp hiện ra."
+   },
+   "prompt": {
+    "orig": "# Search bar typing\n\nA search box types a query letter by letter, then three matching results appear.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Panel 1640 px wide at x 140, y 200: 168 px search row with a divider, then three result rows (radius 18) 24 px apart.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57, panel outline #111111 2 px, result rows #EFECE6, caret #2563EB.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; query 68 px weight 500 after a muted word \"Search\"; results 56 px weight 500; caret 5×68 px.\n- Order: 2.0 s. Typing runs 0.1–0.95 s at an even pace; the three results fade in together 0.85–1.3 s (outCubic).\n- Movement: characters appear one at a time; the caret blinks in hard on/off steps of 0.4 s; panel and camera are locked.\n- Replace: your headline, the search word, and three results that really match it.\n- Keep: a short query (about two words); nothing moves while typing.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeCommandBarSearch` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Gõ ô tìm kiếm\n\nÔ tìm kiếm gõ từ khoá từng ký tự, rồi ba kết quả khớp hiện ra.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Khung rộng 1640 px tại x 140, y 200: hàng tìm kiếm cao 168 px có vạch ngăn, dưới là ba hàng kết quả (bo 18) cách nhau 24 px.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57, khung viền #111111 2 px, hàng kết quả #EFECE6, con nháy #2563EB.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; từ khoá 68 px độ đậm 500 sau chữ nhạt \"Search\"; kết quả 56 px độ đậm 500; con nháy 5×68 px.\n- Trình tự: 2.0 s. Gõ chữ trong 0.1–0.95 s, nhịp đều; ba kết quả cùng fade vào 0.85–1.3 s (outCubic).\n- Chuyển động: ký tự hiện từng cái một; con nháy chớp tắt dứt khoát mỗi 0.4 s; khung và máy quay khoá cứng.\n- Thứ cần thay: tiêu đề, từ khoá tìm và ba kết quả thật sự khớp với nó.\n- Thứ cần giữ: từ khoá ngắn (khoảng hai từ); không gì di chuyển khi đang gõ.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeCommandBarSearch` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "ui-demo"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product-ui"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-notification-stack",
+   "title": {
+    "en": "Notification stack",
+    "vi": "Chồng thông báo"
+   },
+   "summary": {
+    "en": "Three status notifications rise in one by one, the last one outlined green as the good news.",
+    "vi": "Ba thông báo trạng thái lần lượt trồi lên, cái cuối viền xanh lá như tin vui."
+   },
+   "prompt": {
+    "orig": "# Notification stack\n\nThree status notifications rise in one by one, the last one outlined green as the good news.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Three cards 1480 px wide at x 220, starting y 200, 28 px apart, radius 24, padding 36×56: bold title and one muted line.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57, last card outline #15803D 2 px.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; notification title 64 px bold, detail 52 px.\n- Order: 2.0 s. Cards start at 0.08, 0.33 and 0.58 s, each taking 0.47 s with expoOut.\n- Movement: each card fades in while rising 32 px; earlier cards stay put and do not get pushed.\n- Replace: your headline and three events, each with a short detail.\n- Keep: order the events as they happen, with the best one last in green.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeNotificationStack` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Chồng thông báo\n\nBa thông báo trạng thái lần lượt trồi lên, cái cuối viền xanh lá như tin vui.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Ba card rộng 1480 px tại x 220, bắt đầu y 200, cách nhau 28 px, bo 24, padding 36×56: tiêu đề đậm và một dòng nhạt.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57, card cuối viền #15803D 2 px.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; tiêu đề thông báo 64 px đậm, chi tiết 52 px.\n- Trình tự: 2.0 s. Card bắt đầu ở 0.08, 0.33 và 0.58 s, mỗi card mất 0.47 s với expoOut.\n- Chuyển động: mỗi card vừa fade vào vừa trồi 32 px; card vào trước đứng yên, không bị đẩy đi.\n- Thứ cần thay: tiêu đề và ba sự kiện, mỗi sự kiện kèm một chi tiết ngắn.\n- Thứ cần giữ: xếp sự kiện đúng thứ tự xảy ra, tin hay nhất nằm cuối và viền xanh.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeNotificationStack` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "ui-demo"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product-ui"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-code-diff-reveal",
+   "title": {
+    "en": "Code change highlight",
+    "vi": "Làm nổi code sửa"
+   },
+   "summary": {
+    "en": "A removed red line stays put while two added green lines rise in under it.",
+    "vi": "Dòng bị xoá màu đỏ nằm sẵn, rồi hai dòng thêm màu xanh trồi lên bên dưới."
+   },
+   "prompt": {
+    "orig": "# Code change highlight\n\nA removed red line stays put while two added green lines rise in under it.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Card 1600 px wide at x 160, y 210, padding 56×64: file name, then three code rows (radius 18, padding 32×40) 28 px apart.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57; removed row rgba(220,38,38,0.10) with #B42318 text, added rows rgba(22,163,74,0.12) with #166534.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; file name 56 px muted; code 64 px weight 500 monospace, rows start with - or +.\n- Order: 2.0 s. Card, file name and red row are there from the start; both green rows enter together 0.15–0.75 s (outCubic).\n- Movement: the added rows fade in rising 16 px; nothing else moves.\n- Replace: your headline, file name, the old line and the new lines.\n- Keep: three short code lines at most so they read on a phone.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeCodeDiffReveal` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Làm nổi code sửa\n\nDòng bị xoá màu đỏ nằm sẵn, rồi hai dòng thêm màu xanh trồi lên bên dưới.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Card rộng 1600 px tại x 160, y 210, padding 56×64: tên file, rồi ba hàng code (bo 18, padding 32×40) cách nhau 28 px.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57; hàng xoá nền rgba(220,38,38,0.10) chữ #B42318, hàng thêm nền rgba(22,163,74,0.12) chữ #166534.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; tên file 56 px màu nhạt; code 64 px độ đậm 500 monospace, mỗi hàng mở đầu bằng - hoặc +.\n- Trình tự: 2.0 s. Card, tên file và hàng đỏ có sẵn từ đầu; hai hàng xanh vào cùng lúc 0.15–0.75 s (outCubic).\n- Chuyển động: hàng thêm fade vào và trồi 16 px; không gì khác di chuyển.\n- Thứ cần thay: tiêu đề, tên file, dòng cũ và các dòng mới của bạn.\n- Thứ cần giữ: tối đa ba dòng code ngắn để đọc được trên điện thoại.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeCodeDiffReveal` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "ui-demo"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product-ui"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-mobile-device-unfold",
+   "title": {
+    "en": "Two panels unfold",
+    "vi": "Mở tấm bản lề"
+   },
+   "summary": {
+    "en": "A second panel swings open from a hinge like a folding screen, showing two views side by side.",
+    "vi": "Tấm thứ hai mở ra quanh bản lề như màn hình gập, cho thấy hai phần nằm cạnh nhau."
+   },
+   "prompt": {
+    "orig": "# Two panels unfold\n\nA second panel swings open from a hinge like a folding screen, showing two views side by side.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Two panels 770×730 joined at the centre, a little low (centre y 595), outer corners radius 28, padding 56: label, heading, note.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57; left panel white, right panel #EFECE6 with #111111 outline and #2563EB label.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; panel label 52 px weight 600, heading 72 px bold, note 52 px.\n- Order: 2.0 s. Left panel is there from the start; the right one opens 0.08–0.95 s with inOutCubic, then holds.\n- Movement: right panel rotates on its left edge, rotateY 72°→0° with perspective 1600 px; no fade.\n- Replace: your headline and the content of both panels, such as input on the left and result on the right.\n- Keep: one hinge at the seam; the two panels end perfectly flat and flush.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeMobileDeviceUnfold` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Mở tấm bản lề\n\nTấm thứ hai mở ra quanh bản lề như màn hình gập, cho thấy hai phần nằm cạnh nhau.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Hai tấm 770×730 ghép ở giữa, đặt hơi thấp (tâm y 595), bo góc ngoài 28, padding 56: nhãn, đề mục, ghi chú.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57; tấm trái trắng, tấm phải #EFECE6 viền #111111, nhãn #2563EB.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; nhãn tấm 52 px độ đậm 600, đề mục 72 px đậm, ghi chú 52 px.\n- Trình tự: 2.0 s. Tấm trái có sẵn từ đầu; tấm phải mở trong 0.08–0.95 s với inOutCubic, rồi giữ yên.\n- Chuyển động: tấm phải xoay quanh cạnh trái, rotateY 72°→0° với perspective 1600 px; không fade.\n- Thứ cần thay: tiêu đề và nội dung hai tấm, ví dụ đầu vào bên trái và kết quả bên phải.\n- Thứ cần giữ: chỉ một bản lề ở đường ghép; hai tấm kết thúc phẳng hẳn và khít nhau.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeMobileDeviceUnfold` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "ui-demo"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product-ui"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-feature-bento-grid",
+   "title": {
+    "en": "Four-box feature grid",
+    "vi": "Lưới bốn tính năng"
+   },
+   "summary": {
+    "en": "Four feature boxes in a two-by-two grid pop up in quick order, each name in its own colour.",
+    "vi": "Bốn ô tính năng xếp lưới hai nhân hai nhanh chóng trồi lên, mỗi tên một màu riêng."
+   },
+   "prompt": {
+    "orig": "# Four-box feature grid\n\nFour feature boxes in a two-by-two grid pop up in quick order, each name in its own colour.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. 2×2 grid from x 110 to 1810, top 200, cells 360 px tall, gap 30, radius 28, padding 48×56: name at top, note at bottom.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57; feature names #111111, #2563EB, #B4532F, #15803D.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; feature name 76 px bold, note 56 px muted.\n- Order: 2.0 s. Cells start at 0, 0.1, 0.2 and 0.3 s in reading order, each taking 0.5 s with outCubic.\n- Movement: each cell fades in while rising 22 px; no scaling, no camera move.\n- Replace: your headline and four features with a short note each.\n- Keep: four equal cells; colour only on the feature names, everything else neutral.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeFeatureBentoGrid` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Lưới bốn tính năng\n\nBốn ô tính năng xếp lưới hai nhân hai nhanh chóng trồi lên, mỗi tên một màu riêng.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Lưới 2×2 từ x 110 đến 1810, đỉnh 200, ô cao 360 px, cách 30, bo 28, padding 48×56: tên ở trên, ghi chú ở dưới.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57; tên tính năng #111111, #2563EB, #B4532F, #15803D.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; tên tính năng 76 px đậm, ghi chú 56 px màu nhạt.\n- Trình tự: 2.0 s. Các ô bắt đầu ở 0, 0.1, 0.2 và 0.3 s theo thứ tự đọc, mỗi ô mất 0.5 s với outCubic.\n- Chuyển động: mỗi ô vừa fade vào vừa trồi 22 px; không phóng to, máy quay đứng yên.\n- Thứ cần thay: tiêu đề và bốn tính năng, mỗi cái kèm ghi chú ngắn.\n- Thứ cần giữ: bốn ô bằng nhau; màu chỉ đặt ở tên tính năng, còn lại giữ trung tính.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeFeatureBentoGrid` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-timeline-milestone",
+   "title": {
+    "en": "Progress bar steps",
+    "vi": "Tiến độ bốn bước"
+   },
+   "summary": {
+    "en": "A progress bar fills across a card and four steps light up as it passes them.",
+    "vi": "Thanh tiến độ chạy đầy ngang card, bốn bước lần lượt sáng lên khi thanh đi qua."
+   },
+   "prompt": {
+    "orig": "# Progress bar steps\n\nA progress bar fills across a card and four steps light up as it passes them.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Card 1660×680 at x 130, y 230, padding 80: 12 px rounded bar, then four equal columns 64 px below (gap 28): number over step name.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57; bar track rgba(17,17,17,0.10), fill #111111.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; step numbers 56 px bold muted, step names 80 px bold.\n- Order: 2.0 s. Bar fills 0.1–1.15 s with expoOut; step 1 is lit from the start, steps 2 to 4 light at about 0.15, 0.23 and 0.42 s.\n- Movement: unreached steps sit at 45% opacity and switch to full instantly; card and camera are locked.\n- Replace: your headline and the four step names, such as Script, Build, Review, Ship.\n- Keep: four one-word steps; only the bar and step brightness change.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeTimelineMilestone` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Tiến độ bốn bước\n\nThanh tiến độ chạy đầy ngang card, bốn bước lần lượt sáng lên khi thanh đi qua.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Card 1660×680 tại x 130, y 230, padding 80: thanh bo tròn dày 12 px, cách 64 px bên dưới là bốn cột đều (gap 28): số trên tên bước.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57, rãnh thanh rgba(17,17,17,0.10), phần đầy #111111.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; số bước 56 px đậm màu nhạt, tên bước 80 px đậm.\n- Trình tự: 2.0 s. Thanh đầy trong 0.1–1.15 s với expoOut; bước 1 sáng từ đầu, bước 2 đến 4 sáng ở khoảng 0.15, 0.23 và 0.42 s.\n- Chuyển động: bước chưa tới để 45% opacity rồi bật sáng tức thì; card và máy quay khoá cứng.\n- Thứ cần thay: tiêu đề và tên bốn bước của bạn, ví dụ Script, Build, Review, Ship.\n- Thứ cần giữ: bốn bước, mỗi bước một từ; chỉ thanh và độ sáng của bước thay đổi.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeTimelineMilestone` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "charts"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "charts"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "lv-voice-waveform-prompt",
+   "title": {
+    "en": "Voice prompt waveform",
+    "vi": "Sóng âm ra lệnh"
+   },
+   "summary": {
+    "en": "A card shows a spoken request while colored sound bars bounce in a pill underneath.",
+    "vi": "Card hiện câu lệnh bằng giọng nói, bên dưới là các vạch sóng âm hai màu nhấp nhô."
+   },
+   "prompt": {
+    "orig": "# Voice prompt waveform\n\nA card shows a spoken request while colored sound bars bounce in a pill underneath.\n\nMake this shot for a product launch video, with my content. It comes from the open launch-video-skills library, where it runs 2 seconds at 1920×1080 and 30 frames per second.\n\n- Layout: 1920×1080. Card 1600×490 at x 160, y 200; pill 920×230 at x 500, y 730 holding 11 rounded bars, 20 px wide, 26 px apart.\n- Palette: paper #F7F6F2 with a faint 1 px grid every 64 px, white cards, ink #111111, muted #5C5B57; bars alternate #111111 and #2563EB.\n- Text: Inter; 72 px bold caption centred 56 px from the top, visible from the start; card label 52 px weight 600 muted, spoken request 80 px weight 600.\n- Order: 2.0 s. Caption, cards and request are on screen from the first frame; the bars move the whole time.\n- Movement: each bar's height is its base (26–124 px) × (0.55 + 0.45×|sin(7t + 0.7i)|), so a wave ripples across.\n- Replace: your headline, the card label and the request someone would say out loud.\n- Keep: only the bars move; the request stays one or two lines.\n\n## Steps\n\n1. If you can run commands, read the Remotion code of `RecipeVoiceWaveformPrompt` in https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) and start from it.\n2. Replace every sample word, number and name with mine. The product \"Pulsecraft\" is made up: never leave it in.\n3. If my text is longer than the sample, shorten it with me or make room. Nothing may overflow or be cut.\n4. Hold the finished picture long enough to read it. If I ask for a longer shot, lengthen the hold, not the entrances.\n5. Show me one still, then render the MP4.\n\nIf you cannot run commands, build the same shot in one HTML file.",
+    "lang": "en",
+    "vi": "# Sóng âm ra lệnh\n\nCard hiện câu lệnh bằng giọng nói, bên dưới là các vạch sóng âm hai màu nhấp nhô.\n\nLàm cảnh này cho video ra mắt sản phẩm, với nội dung của tôi. Mẫu lấy từ thư viện mở launch-video-skills, bản gốc dài 2 giây, 1920×1080, 30 khung hình mỗi giây.\n\n- Bố cục: 1920×1080. Card 1600×490 tại x 160, y 200; viên thuốc 920×230 tại x 500, y 730 chứa 11 vạch bo tròn, rộng 20 px, cách 26 px.\n- Bảng màu: nền giấy #F7F6F2 có lưới mờ 1 px cách nhau 64 px, card trắng, mực #111111, chữ phụ #5C5B57, vạch xen kẽ #111111 và #2563EB.\n- Chữ: Inter; câu tiêu đề đậm 72 px canh giữa, cách mép trên 56 px, hiện ngay từ đầu; nhãn card 52 px độ đậm 600 màu nhạt, câu lệnh 80 px độ đậm 600.\n- Trình tự: 2.0 s. Tiêu đề, card và câu lệnh có mặt từ khung đầu; các vạch nhấp nhô suốt thời lượng.\n- Chuyển động: chiều cao mỗi vạch là mức gốc (26–124 px) × (0.55 + 0.45×|sin(7t + 0.7i)|), tạo sóng lan ngang.\n- Thứ cần thay: tiêu đề, nhãn card và câu người dùng sẽ nói thành lời.\n- Thứ cần giữ: chỉ các vạch chuyển động; câu lệnh gói trong một hai dòng.\n\n## Các bước\n\n1. Nếu chạy được lệnh, đọc code Remotion của `RecipeVoiceWaveformPrompt` trong https://github.com/acooldora/launch-video-skills (file `launch-motion-library/recipes/studio/src/Recipes.tsx`) và bắt đầu từ đó.\n2. Thay mọi chữ, số và tên mẫu bằng nội dung của tôi. Sản phẩm \"Pulsecraft\" là hư cấu: không được để sót.\n3. Chữ của tôi dài hơn mẫu thì rút gọn cùng tôi hoặc chừa thêm chỗ. Không để tràn hay bị cắt.\n4. Giữ yên hình cuối đủ lâu để đọc kịp. Nếu tôi muốn cảnh dài hơn, kéo dài đoạn giữ yên, đừng kéo dài đoạn xuất hiện.\n5. Cho tôi xem một ảnh tĩnh, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng cảnh này trong một file HTML."
+   },
+   "source_url": "https://github.com/acooldora/launch-video-skills/blob/2e66e142a4e584d8e768d5b82920c0a632ee33be/launch-motion-library/recipes/studio/src/Recipes.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dora Akulshina; README, Credits and licences: the skill is released under the MIT License.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "launch-video",
+    "ui-demo"
+   ],
+   "tags": [
+    "template",
+    "saas",
+    "product-ui"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React)",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  }
+ ]
+}

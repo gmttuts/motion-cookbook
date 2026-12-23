@@ -1,0 +1,1450 @@
+{
+ "source": {
+  "id": "animation-styles",
+  "name": "Animation Styles",
+  "url": "https://github.com/deenukhan/animation-styles",
+  "author": "Deenu Khan (@neuraltech.ai)",
+  "license": "MIT",
+  "license_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/LICENSE",
+  "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+  "attribution": "From deenukhan/animation-styles, MIT, © 2026 Deenu Khan (@neuraltech.ai)",
+  "snapshot": {
+   "date": "2026-12-24",
+   "commit": "7f7afbd4c5a216135e51be354cb245dcfabedb3a"
+  },
+  "notes": "All 39 styles. The repository is a skill with code and films but no prompt per style: the prompts are ours, written from each style's drawing code. The films are the author's own, whole length, silent.",
+  "rank": 3.5
+ },
+ "items": [
+  {
+   "id": "as-whiteboard",
+   "title": {
+    "en": "Whiteboard drawing",
+    "vi": "Vẽ bảng trắng"
+   },
+   "summary": {
+    "en": "A marker draws your subject in black on a white board, then scribbles colour into it; suits explainers.",
+    "vi": "Bút lông vẽ chủ thể bằng nét đen trên bảng trắng rồi tô màu nguệch ngoạc; hợp video giải thích."
+   },
+   "prompt": {
+    "orig": "# Whiteboard drawing\n\nA marker draws your subject in black on a white board, then scribbles colour into it; suits explainers.\n\nMake a five-second, silent film in this look with a scene of my own. Style 01 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: a clean whiteboard explainer: flat, no texture or filters, every mark is a marker stroke that appears as the pen travels along it.\n- Palette: board #f6f5f0, outline ink #1b2230, fills #c8643a and #7a3d12, light details such as vapour in #7b8798.\n- Line: round caps and joins; outlines 7 px, fill strokes 14–18 px laid as a tight zigzag clipped inside each shape, faint details 6 px.\n- Order: all outlines first from 0 s to about 2.4 s, then colour from 2.47 to 3.67 s, then the small finishing strokes until 4.93 s.\n- Movement: each stroke draws on at constant speed; between strokes the pen glides straight to the next start point without leaving a mark.\n- Finish: a marker with a red #c23b2e cap and band and an off-white #eceae2 barrel, held at 32°, follows the tip and slides away at the very end.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `01-whiteboard`. Its drawing code is in `src/styles/originals/originals.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Vẽ bảng trắng\n\nBút lông vẽ chủ thể bằng nét đen trên bảng trắng rồi tô màu nguệch ngoạc; hợp video giải thích.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 01 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: video giải thích trên bảng trắng sạch: phẳng, không texture hay filter, mọi nét đều là nét bút lông hiện ra khi đầu bút chạy qua.\n- Bảng màu: bảng #f6f5f0, mực viền #1b2230, mảng tô #c8643a và #7a3d12, chi tiết nhẹ như hơi nước màu #7b8798.\n- Nét vẽ: đầu nét và góc nối bo tròn; viền 7 px, nét tô 14–18 px chạy zigzag sát nhau và được cắt gọn trong từng hình, chi tiết mờ 6 px.\n- Trình tự: vẽ hết đường viền trước, từ 0 s đến khoảng 2.4 s, rồi tô màu từ 2.47 đến 3.67 s, cuối cùng là các nét nhỏ hoàn thiện đến 4.93 s.\n- Chuyển động: mỗi nét vẽ ra với tốc độ đều; giữa hai nét, đầu bút lướt thẳng đến điểm bắt đầu kế tiếp mà không để lại vệt.\n- Hoàn thiện: cây bút lông có nắp và đai đỏ #c23b2e, thân trắng ngà #eceae2, nghiêng 32°, bám theo đầu nét và trượt đi ở giây phút cuối.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `01-whiteboard`. Code vẽ nằm ở `src/styles/originals/originals.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/originals/originals.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "explainer",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story",
+    "line-art"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-chalkboard",
+   "title": {
+    "en": "Chalkboard",
+    "vi": "Bảng phấn"
+   },
+   "summary": {
+    "en": "Dusty coloured chalk on a green-black board in a wooden frame; suits lessons, menus and recipes.",
+    "vi": "Phấn màu lem bụi trên bảng xanh đen đóng khung gỗ; hợp bài giảng, thực đơn và công thức."
+   },
+   "prompt": {
+    "orig": "# Chalkboard\n\nDusty coloured chalk on a green-black board in a wooden frame; suits lessons, menus and recipes.\n\nMake a five-second, silent film in this look with a scene of my own. Style 02 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: a real slate board: your subject in thick chalk outlines over loose side-of-chalk colour strokes, with dust hanging off every line.\n- Palette: board #1b2925, white chalk #f6f2e6, coloured chalk #ef8a58, #f4c04e, #7cc6e2, #f2a7b8.\n- Line: white outlines 8–13 px and colour hatching 10–13 px; a noise mask breaks each stroke into grain, noise shifts it by up to scale 6, a blurred copy at 0.42 alpha makes dust.\n- Background: faint cloudy smudges at 0.13 opacity, a few 120 px blurred wipe marks, and a vignette darkening to 55% black at the edges.\n- Movement: hold every drawing for 2 frames at 30 fps and cycle 5 grain seeds so the chalk shimmers; 26 small dust specks keep falling.\n- Finish: a 46 px wooden frame (#8a5a33 to #4e2f18) with a ledge holding three chalk sticks and a felt eraser.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `02-chalkboard`. Its drawing code is in `src/styles/drawn/boards.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Bảng phấn\n\nPhấn màu lem bụi trên bảng xanh đen đóng khung gỗ; hợp bài giảng, thực đơn và công thức.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 02 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: bảng đen thật: chủ thể viền phấn dày đè lên các nét tô bằng cạnh phấn thoáng tay, nét nào cũng vương bụi phấn.\n- Bảng màu: bảng #1b2925, phấn trắng #f6f2e6, phấn màu #ef8a58, #f4c04e, #7cc6e2, #f2a7b8.\n- Nét vẽ: viền trắng 8–13 px, nét gạch màu 10–13 px; mask noise làm nét vỡ hạt, noise xô lệch nét với scale 6, bản sao blur ở alpha 0.42 tạo bụi.\n- Nền: vệt lem như mây mờ ở opacity 0.13, vài đường lau bảng rộng 120 px bị blur, và vignette tối dần đến 55% đen ở mép.\n- Chuyển động: mỗi bản vẽ giữ 2 khung ở 30 fps và xoay vòng 5 seed hạt để phấn rung nhẹ; 26 hạt bụi nhỏ rơi liên tục.\n- Hoàn thiện: khung gỗ 46 px (#8a5a33 sang #4e2f18) có gờ đỡ ba viên phấn và một cục lau bảng.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `02-chalkboard`. Code vẽ nằm ở `src/styles/drawn/boards.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/drawn/boards.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "explainer",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-notepad-doodle",
+   "title": {
+    "en": "Notepad doodle",
+    "vi": "Vẽ nguệch ngoạc trên vở"
+   },
+   "summary": {
+    "en": "Blue and red ballpoint doodles on lined, spiral-bound paper, retraced and scribbled; playful notes.",
+    "vi": "Hình vẽ bằng bút bi xanh đỏ trên giấy kẻ dòng đóng lò xo, tô đi tô lại; hợp ghi chú vui."
+   },
+   "prompt": {
+    "orig": "# Notepad doodle\n\nBlue and red ballpoint doodles on lined, spiral-bound paper, retraced and scribbled; playful notes.\n\nMake a five-second, silent film in this look with a scene of my own. Style 05 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: bored-in-class ballpoint drawing: outlines gone over several times, shading as one quick zigzag scribble, little doodles filling the margins.\n- Surface: paper #fbf9f0, ruled lines #9fc0e6 every 56 px, a double red margin #e77b82, a row of metal spiral rings across the top and light grain.\n- Line: blue pen #2243b8 at 4.2 px for the drawing, red pen #cf2438 at 3.6 px for liquid or accents; 3 retraced passes, each wobbling a few pixels.\n- Movement: redraw every 3 frames at 30 fps, cycling 4 wobble seeds; rising or flowing things become loop-the-loop scribbles that keep turning.\n- Layout: keep the subject in the middle and scatter stars, a spiral, a 3D box, an eye, zigzags and a lightning bolt around it in thinner 3.4 px pen.\n- Finish: moving objects get a paper-coloured fill at 0.86 opacity so lines behind them are mostly hidden.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `05-notepad-doodle`. Its drawing code is in `src/styles/drawn/boards.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Vẽ nguệch ngoạc trên vở\n\nHình vẽ bằng bút bi xanh đỏ trên giấy kẻ dòng đóng lò xo, tô đi tô lại; hợp ghi chú vui.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 05 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: kiểu vẽ bút bi lúc ngồi học chán: viền đồ đi đồ lại nhiều lần, đánh bóng bằng một đường zigzag nhanh, lề đầy hình vẽ vặt.\n- Bề mặt: giấy #fbf9f0, dòng kẻ #9fc0e6 cách nhau 56 px, lề đỏ kẻ đôi #e77b82, một hàng vòng lò xo kim loại ở mép trên và hạt giấy nhẹ.\n- Nét vẽ: bút xanh #2243b8 nét 4.2 px để vẽ hình, bút đỏ #cf2438 nét 3.6 px cho chất lỏng hoặc điểm nhấn; đồ 3 lượt, mỗi lượt lệch vài pixel.\n- Chuyển động: vẽ lại mỗi 3 khung ở 30 fps, xoay vòng 4 seed rung; thứ gì bay lên hay chảy thì thành nét xoắn lò xo quay không ngừng.\n- Bố cục: chủ thể nằm giữa, rải quanh là ngôi sao, hình xoắn ốc, khối hộp 3D, con mắt, đường zigzag và tia sét bằng nét mảnh hơn 3.4 px.\n- Hoàn thiện: vật chuyển động được lót màu giấy ở opacity 0.86 để che gần hết các nét phía sau.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `05-notepad-doodle`. Code vẽ nằm ở `src/styles/drawn/boards.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/drawn/boards.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-blueprint",
+   "title": {
+    "en": "Blueprint drawing",
+    "vi": "Bản vẽ kỹ thuật"
+   },
+   "summary": {
+    "en": "White technical drawing on blueprint blue with grid, section hatching and live dimension lines.",
+    "vi": "Bản vẽ kỹ thuật nét trắng trên nền xanh, có lưới, gạch mặt cắt và đường kích thước thay đổi theo hình."
+   },
+   "prompt": {
+    "orig": "# Blueprint drawing\n\nWhite technical drawing on blueprint blue with grid, section hatching and live dimension lines.\n\nMake a five-second, silent film in this look with a scene of my own. Style 06 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: an engineering sheet: the subject drawn as a flat elevation, containers cut open in section, with no perspective and no solid colour.\n- Palette: only two colours: blueprint blue #123f7f and drawing white #eef6ff.\n- Line: object edges 5 px, thin lines 2 px, centre lines dashed 48 12 6 12, hidden edges dashed 10 7, cut walls hatched at 45°.\n- Background: a fine grid every 30 px and a stronger one every 150 px, soft mottled darker patches, a double border and a title block at bottom right.\n- Movement: smooth at 30 fps; dimension arrows stretch as sizes change, an angle arc follows rotation, and flow is shown by dashes running along the path.\n- Text: no readable words or numbers: labels and dimension values are suggested with short bars.\n- Finish: run all white lines through a fine noise mask so they look printed rather than vector-clean.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `06-blueprint`. Its drawing code is in `src/styles/drawn/boards.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Bản vẽ kỹ thuật\n\nBản vẽ kỹ thuật nét trắng trên nền xanh, có lưới, gạch mặt cắt và đường kích thước thay đổi theo hình.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 06 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: tờ bản vẽ kỹ sư: chủ thể là hình chiếu phẳng, vật rỗng được cắt mặt cắt, không phối cảnh, không mảng màu đặc.\n- Bảng màu: chỉ hai màu: xanh bản vẽ #123f7f và trắng nét vẽ #eef6ff.\n- Nét vẽ: cạnh thấy 5 px, nét mảnh 2 px, đường tâm nét đứt 48 12 6 12, cạnh khuất nét đứt 10 7, thành bị cắt gạch chéo 45°.\n- Nền: lưới mảnh mỗi 30 px và lưới đậm hơn mỗi 150 px, các mảng loang sẫm nhẹ, khung viền đôi và khung tên ở góc dưới bên phải.\n- Chuyển động: mượt ở 30 fps; mũi tên kích thước giãn theo số đo, cung góc bám theo độ xoay, dòng chảy thể hiện bằng nét đứt chạy dọc đường đi.\n- Chữ: không có chữ hay số đọc được: nhãn và trị số kích thước chỉ gợi bằng các vạch ngắn.\n- Hoàn thiện: cho toàn bộ nét trắng đi qua mask noise mịn để trông như bản in chứ không phẳng lì kiểu vector.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `06-blueprint`. Code vẽ nằm ở `src/styles/drawn/boards.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/drawn/boards.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "explainer",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story",
+    "line-art"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-hand-drawn",
+   "title": {
+    "en": "Pencil sketch",
+    "vi": "Phác hoạ bút chì"
+   },
+   "summary": {
+    "en": "Wobbly graphite lines and soft hatched shading on warm paper, redrawn like hand animation.",
+    "vi": "Nét chì run run và mảng gạch bóng nhẹ trên giấy ấm màu, vẽ lại liên tục như hoạt hình tay."
+   },
+   "prompt": {
+    "orig": "# Pencil sketch\n\nWobbly graphite lines and soft hatched shading on warm paper, redrawn like hand animation.\n\nMake a five-second, silent film in this look with a scene of my own. Style 08 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: graphite and coloured pencil: every outline is drawn twice, shadows are diagonal hatching, colour stays muted and see-through.\n- Palette: paper #efe6d3 with grain at 0.75 opacity, graphite #39352f, muted fills such as #c9764a and #9c5a24.\n- Line: main pass 5 px at 0.85 opacity, second pass a bit over half as wide at 0.5 opacity, offset 3 px right and 2 px up.\n- Surface: hatch lines 11–12 px apart on the shadow side of each form, plus a hatched cast shadow and one long ground line.\n- Movement: hold each drawing for 2 frames at 30 fps (on twos) and cycle 6 noise seeds so the lines boil.\n- Finish: the wobble comes from displacing the whole drawing with fractal noise (frequency 0.035, scale 9).\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `08-hand-drawn`. Its drawing code is in `src/styles/originals/originals.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Phác hoạ bút chì\n\nNét chì run run và mảng gạch bóng nhẹ trên giấy ấm màu, vẽ lại liên tục như hoạt hình tay.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 08 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: bút chì than và chì màu: đường viền nào cũng vẽ hai lần, bóng là các nét gạch chéo, màu trầm và trong.\n- Bảng màu: giấy #efe6d3 có hạt ở opacity 0.75, chì #39352f, màu tô trầm như #c9764a và #9c5a24.\n- Nét vẽ: lượt chính 5 px ở opacity 0.85, lượt hai rộng hơn một nửa chút ở opacity 0.5, lệch phải 3 px và lên 2 px.\n- Bề mặt: nét gạch cách nhau 11–12 px ở phía tối của mỗi khối, thêm bóng đổ bằng nét gạch và một đường mặt đất kéo dài.\n- Chuyển động: mỗi bản vẽ giữ 2 khung ở 30 fps (on twos) và xoay vòng 6 seed noise để nét rung.\n- Hoàn thiện: độ run có được nhờ xô lệch cả bức vẽ bằng fractal noise (frequency 0.035, scale 9).\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `08-hand-drawn`. Code vẽ nằm ở `src/styles/originals/originals.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/originals/originals.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story",
+    "line-art"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-urban-sketch",
+   "title": {
+    "en": "Urban sketch",
+    "vi": "Ký hoạ đường phố"
+   },
+   "summary": {
+    "en": "Loose fineliner and off-register watercolour washes on a sketchbook page, with a street behind.",
+    "vi": "Nét bút kim thoáng tay và mảng màu nước lệch viền trên trang sổ ký hoạ, phía sau là phố."
+   },
+   "prompt": {
+    "orig": "# Urban sketch\n\nLoose fineliner and off-register watercolour washes on a sketchbook page, with a street behind.\n\nMake a five-second, silent film in this look with a scene of my own. Style 09 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: an on-the-spot travel sketch: quick ink over fast washes that miss the lines, the subject crisp and the street behind it lighter.\n- Line: ink #1e1a17 built from slightly bowed straight segments that overshoot corners and sometimes skip; subject 4.4 px, background 2.6 px at 0.72 opacity.\n- Palette: paper #efe7d6 with washes such as #d9401d, #e8a93f, #4f95cf, #8fa070, blended with multiply.\n- Surface: warp washes with low-frequency noise (scale 40), strengthen their edges and leave patchy gaps of paper; shift subject colour 10–16 px off its outline.\n- Movement: redraw every 3 frames at 30 fps, cycling 3 line variations; the background stays still.\n- Finish: paint splatter dots, a row of five paint swatches at the bottom, a book gutter shadow on the left and stacked page edges on the right.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `09-urban-sketch`. Its drawing code is in `src/styles/drawn/paint.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Ký hoạ đường phố\n\nNét bút kim thoáng tay và mảng màu nước lệch viền trên trang sổ ký hoạ, phía sau là phố.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 09 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: ký hoạ tại chỗ khi đi đường: mực vẽ nhanh trên mảng màu quệt vội lệch khỏi nét, chủ thể rõ còn phố phía sau nhạt hơn.\n- Nét vẽ: mực #1e1a17 ghép từ các đoạn thẳng hơi cong, vượt quá góc và đôi khi đứt quãng; chủ thể 4.4 px, hậu cảnh 2.6 px ở opacity 0.72.\n- Bảng màu: giấy #efe7d6 với các mảng màu như #d9401d, #e8a93f, #4f95cf, #8fa070, trộn kiểu multiply.\n- Bề mặt: bẻ mảng màu bằng noise tần số thấp (scale 40), làm đậm mép và chừa các khoảng giấy loang lổ; đẩy màu chủ thể lệch khỏi viền 10–16 px.\n- Chuyển động: vẽ lại mỗi 3 khung ở 30 fps, xoay vòng 3 biến thể nét; hậu cảnh đứng yên.\n- Hoàn thiện: các chấm màu bắn, một hàng năm ô thử màu ở đáy, bóng gáy sổ bên trái và mép giấy xếp chồng bên phải.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `09-urban-sketch`. Code vẽ nằm ở `src/styles/drawn/paint.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/drawn/paint.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story",
+    "painting"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-crayon-book",
+   "title": {
+    "en": "Crayon colouring book",
+    "vi": "Tô sáp màu"
+   },
+   "summary": {
+    "en": "Thick black colouring-book outlines filled with waxy crayon scribbles; suits children's topics.",
+    "vi": "Viền đen dày như sách tô màu, bên trong là nét sáp màu nguệch ngoạc; hợp đề tài thiếu nhi."
+   },
+   "prompt": {
+    "orig": "# Crayon colouring book\n\nThick black colouring-book outlines filled with waxy crayon scribbles; suits children's topics.\n\nMake a five-second, silent film in this look with a scene of my own. Style 10 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: a child's colouring book: printed black outlines, colour scribbled back and forth, spilling a little over the edges.\n- Palette: paper #fffdf6, outline #111, crayons #ff5a1f, #1a4fe0, #e8232b, #ffd400, sky #5cb8f0, ground #ffb400.\n- Line: outlines 11–17 px with round caps; wax strokes 11–14 px on objects and 24–30 px in the background.\n- Surface: mask the colour with high-contrast noise so white paper shows through the wax, and displace it slightly (scale 5–6).\n- Movement: move on threes (every 3 frames at 30 fps); object scribbles change between 3 versions, the background wax stays put.\n- Finish: a round sun with eight rays in one corner and three crayons lying along the bottom; objects sit on clean paper knocked out of the background.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `10-crayon-book`. Its drawing code is in `src/styles/drawn/paint.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Tô sáp màu\n\nViền đen dày như sách tô màu, bên trong là nét sáp màu nguệch ngoạc; hợp đề tài thiếu nhi.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 10 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: sách tô màu của trẻ con: viền đen in sẵn, màu quẹt qua quẹt lại, lem ra ngoài viền một chút.\n- Bảng màu: giấy #fffdf6, viền #111, sáp #ff5a1f, #1a4fe0, #e8232b, #ffd400, trời #5cb8f0, đất #ffb400.\n- Nét vẽ: viền 11–17 px đầu nét tròn; nét sáp 11–14 px trên đồ vật và 24–30 px ở hậu cảnh.\n- Bề mặt: che màu bằng noise tương phản cao để giấy trắng lộ qua lớp sáp, và xô lệch nhẹ (scale 5–6).\n- Chuyển động: chuyển động on threes (mỗi 3 khung ở 30 fps); nét tô trên đồ vật đổi giữa 3 phiên bản, sáp ở nền giữ yên.\n- Hoàn thiện: mặt trời tròn có tám tia ở một góc và ba cây sáp nằm dọc đáy trang; đồ vật nằm trên phần giấy trắng khoét ra khỏi nền.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `10-crayon-book`. Code vẽ nằm ở `src/styles/drawn/paint.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/drawn/paint.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story",
+    "painting"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-watercolour",
+   "title": {
+    "en": "Watercolour",
+    "vi": "Màu nước"
+   },
+   "summary": {
+    "en": "Soft wet-edged washes with no outlines on textured paper, taped down at the edges; calm scenes.",
+    "vi": "Mảng màu nước mềm, mép ướt, không viền, trên giấy nhám dán băng keo; hợp cảnh êm dịu."
+   },
+   "prompt": {
+    "orig": "# Watercolour\n\nSoft wet-edged washes with no outlines on textured paper, taped down at the edges; calm scenes.\n\nMake a five-second, silent film in this look with a scene of my own. Style 11 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: transparent washes only, no line at all: shapes are built from colour, pigment pools darker along wet edges and bleeds outward.\n- Palette: paper #fbf8f0; a sky fading #2f62b3, #7a8ccb, #e39bb0, #f7b16d; ground #c9812c; vapour #9b90c4.\n- Surface: warp each wash with noise (scale 12–70), blur 2.2–16, subtract a 15 px blur to darken the rim, mask with grain, blend with multiply.\n- Line: under each main shape lay a fainter, much blurrier copy as the colour bleed; shade forms with left-to-right gradients and leave a light band.\n- Movement: move on twos at 30 fps; the edge shapes of moving parts change every 6 frames among 3 versions, so the paint breathes slowly.\n- Finish: a lit paper-grain overlay at 0.8 opacity, a 46 px white margin and four slightly crooked strips of masking tape.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `11-watercolour`. Its drawing code is in `src/styles/drawn/paint.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Màu nước\n\nMảng màu nước mềm, mép ướt, không viền, trên giấy nhám dán băng keo; hợp cảnh êm dịu.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 11 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: chỉ có các mảng màu trong, không một đường viền: hình dựng bằng màu, sắc tố đọng đậm ở mép ướt và loang ra ngoài.\n- Bảng màu: giấy #fbf8f0; trời chuyển #2f62b3, #7a8ccb, #e39bb0, #f7b16d; đất #c9812c; hơi nước #9b90c4.\n- Bề mặt: bẻ từng mảng bằng noise (scale 12–70), blur 2.2–16, trừ đi bản blur 15 px để đậm viền mép, che bằng hạt và trộn multiply.\n- Nét vẽ: dưới mỗi hình chính lót một bản nhạt và nhoè hơn nhiều làm vệt loang; tạo khối bằng gradient trái sang phải và chừa một dải sáng.\n- Chuyển động: vẽ lại mỗi 2 khung (on twos) ở 30 fps; mép của phần chuyển động đổi mỗi 6 khung giữa 3 phiên bản nên màu như thở chậm.\n- Hoàn thiện: lớp vân giấy bắt sáng ở opacity 0.8, lề trắng 46 px và bốn dải băng keo giấy hơi lệch.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `11-watercolour`. Code vẽ nằm ở `src/styles/drawn/paint.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/drawn/paint.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story",
+    "painting"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-one-line",
+   "title": {
+    "en": "One line drawing",
+    "vi": "Vẽ một nét liền"
+   },
+   "summary": {
+    "en": "A single unbroken cream line draws the whole scene on a bold flat colour; elegant logo-like pieces.",
+    "vi": "Một đường kem liền mạch vẽ cả cảnh trên nền màu phẳng rực; hợp hình tối giản kiểu logo."
+   },
+   "prompt": {
+    "orig": "# One line drawing\n\nA single unbroken cream line draws the whole scene on a bold flat colour; elegant logo-like pieces.\n\nMake a five-second, silent film in this look with a scene of my own. Style 13 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: continuous-line art: every object, liquid and vapour belongs to one path that never lifts, and nothing else is on the page.\n- Palette: background #e64a2e with fine darker grain, line #fff4dd.\n- Line: one 10 px stroke with round caps; the path enters from off screen, loops around each form and travels on to the next.\n- Order: draw from 24% to the full path in the first 0.73 s, with a 13 px radius dot leading the tip.\n- Movement: smooth at 30 fps: the same line morphs; filling becomes a spiral that grows, vapour rises as the line goes up and comes back down.\n- Finish: to link two objects in action, let the joining segment straighten into the flow and ripple with a 22 px sine wave, here from about 1.33 to 3.4 s.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `13-one-line`. Its drawing code is in `src/styles/drawn/line.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Vẽ một nét liền\n\nMột đường kem liền mạch vẽ cả cảnh trên nền màu phẳng rực; hợp hình tối giản kiểu logo.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 13 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: tranh một nét: mọi đồ vật, chất lỏng và hơi nước thuộc cùng một đường không nhấc bút, trên trang không còn gì khác.\n- Bảng màu: nền #e64a2e có hạt sẫm mịn, đường vẽ màu #fff4dd.\n- Nét vẽ: một nét 10 px đầu tròn; đường đi vào từ ngoài khung hình, lượn quanh từng khối rồi chạy tiếp sang khối kế.\n- Trình tự: vẽ từ 24% đến trọn đường trong 0.73 s đầu, dẫn đầu là một chấm bán kính 13 px.\n- Chuyển động: mượt ở 30 fps: chính đường đó biến hình; đổ đầy thành vòng xoắn lớn dần, hơi bốc lên khi đường chạy lên rồi quay xuống.\n- Hoàn thiện: để nối hai vật đang tương tác, cho đoạn nối duỗi thành dòng chảy và gợn sóng sine 22 px, ở đây từ khoảng 1.33 đến 3.4 s.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `13-one-line`. Code vẽ nằm ở `src/styles/drawn/line.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/drawn/line.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story",
+    "line-art"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-cel-line-boil",
+   "title": {
+    "en": "Cel line boil",
+    "vi": "Hoạt hình cel nét rung"
+   },
+   "summary": {
+    "en": "Inked and flat-painted cels with outlines that jitter, over a still painted background.",
+    "vi": "Hình cel đi mực, tô phẳng, đường viền rung liên tục trên nền vẽ đứng yên."
+   },
+   "prompt": {
+    "orig": "# Cel line boil\n\nInked and flat-painted cels with outlines that jitter, over a still painted background.\n\nMake a five-second, silent film in this look with a scene of my own. Style 16 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: classic frame-by-frame cartoon: brush-inked characters and props in flat paint with one hard shadow and one highlight each.\n- Line: ink #14121a as tapered brush shapes, thin at the ends and fat in the middle, with about 30% width noise; 4 pre-made versions cycle.\n- Palette: teal wall #5f9c97, warm cels #e8743c with shadow #b24a24, red #d8342b with shadow #9c1f26, gold #ffc83c.\n- Background: soft gouache shapes, edges warped and blurred 1.2 px, with warm mottling; it never jitters, unlike the cels.\n- Movement: on twos at 30 fps; a heavy object squashes about 8% and rebounds when it arrives (0.73–1.27 s), then stretches as it leaves.\n- Finish: a faint cel shadow offset 9 px right and 11 px down, white outlined puffs for vapour and a few specks of film dust.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `16-cel-line-boil`. Its drawing code is in `src/styles/drawn/line.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Hoạt hình cel nét rung\n\nHình cel đi mực, tô phẳng, đường viền rung liên tục trên nền vẽ đứng yên.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 16 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: hoạt hình vẽ tay cổ điển: nhân vật và đồ vật đi mực bằng cọ, tô phẳng, mỗi vật một mảng bóng gắt và một vệt sáng.\n- Nét vẽ: mực #14121a là hình nét cọ thuôn, mảnh ở hai đầu, đậm ở giữa, độ rộng nhiễu khoảng 30%; luân phiên 4 phiên bản dựng sẵn.\n- Bảng màu: tường xanh mòng két #5f9c97, cel ấm #e8743c bóng #b24a24, đỏ #d8342b bóng #9c1f26, vàng #ffc83c.\n- Nền: các mảng bột màu mềm, mép méo nhẹ và blur 1.2 px, loang màu ấm; nền không bao giờ rung, khác với cel.\n- Chuyển động: on twos ở 30 fps; vật nặng bẹp khoảng 8% rồi nảy lại khi đến nơi (0.73–1.27 s), sau đó giãn ra khi rời đi.\n- Hoàn thiện: bóng cel mờ lệch phải 9 px, xuống 11 px, hơi nước là cụm trắng có viền và vài hạt bụi phim.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `16-cel-line-boil`. Code vẽ nằm ở `src/styles/drawn/line.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/drawn/line.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-flat-vector",
+   "title": {
+    "en": "Flat vector",
+    "vi": "Vector phẳng"
+   },
+   "summary": {
+    "en": "Clean flat shapes, bright colours, no outlines and lively little effects; suits app explainers.",
+    "vi": "Hình phẳng gọn, màu tươi, không viền, thêm hiệu ứng nhỏ sinh động; hợp video giới thiệu app."
+   },
+   "prompt": {
+    "orig": "# Flat vector\n\nClean flat shapes, bright colours, no outlines and lively little effects; suits app explainers.\n\nMake a five-second, silent film in this look with a scene of my own. Style 17 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: geometric 2D illustration: split-tone shading where one side of each shape is a darker flat colour, with no outlines, gradients or texture.\n- Palette: background #3f37c9, halo circle #4f46e0, table #2a2391, coral #ff7b5f, yellow #ffd166, orange #f26b3a, mint #2ed3a7.\n- Layout: the subject in front of one large 452 px radius circle, standing on a table band, with a simple plant and small floating dots, ring and plus sign.\n- Movement: smooth at 30 fps with eased motion; floating shapes drift on slow sine paths of about 8–12 px and the plus sign keeps rotating.\n- Finish: juice the action with expanding ripple rings, arcing droplets and a 3.5% squash and stretch on the receiving object.\n- Order: when the action completes, burst ten small dots outward in a ring with ease-out over 0.8 s.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `17-flat-vector`. Its drawing code is in `src/styles/toon-and-paper/toon.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Vector phẳng\n\nHình phẳng gọn, màu tươi, không viền, thêm hiệu ứng nhỏ sinh động; hợp video giới thiệu app.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 17 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: minh hoạ 2D hình học: tô hai sắc, một bên mỗi hình là màu phẳng đậm hơn, không viền, không gradient, không texture.\n- Bảng màu: nền #3f37c9, vòng tròn hào quang #4f46e0, mặt bàn #2a2391, san hô #ff7b5f, vàng #ffd166, cam #f26b3a, bạc hà #2ed3a7.\n- Bố cục: chủ thể đứng trước một vòng tròn lớn bán kính 452 px, trên dải mặt bàn, kèm chậu cây đơn giản và chấm, vòng, dấu cộng nhỏ lơ lửng.\n- Chuyển động: mượt ở 30 fps, chuyển động có easing; hình trang trí trôi theo sóng sine chậm khoảng 8–12 px, dấu cộng xoay đều.\n- Hoàn thiện: làm hành động đã mắt bằng vòng gợn lan rộng, giọt bắn theo cung và squash and stretch 3.5% ở vật tiếp nhận.\n- Trình tự: khi hành động xong, bung mười chấm nhỏ ra thành vòng với ease-out trong 0.8 s.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `17-flat-vector`. Code vẽ nằm ở `src/styles/toon-and-paper/toon.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/toon-and-paper/toon.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-cel-anime-80s",
+   "title": {
+    "en": "Retro 80s anime",
+    "vi": "Anime thập niên 80"
+   },
+   "summary": {
+    "en": "Hard cel shading, a sunset sky over a city, glow and star glints, like an 80s anime still.",
+    "vi": "Tô bóng cel gắt, trời hoàng hôn trên thành phố, ánh loá và sao lấp lánh kiểu anime thập niên 80."
+   },
+   "prompt": {
+    "orig": "# Retro 80s anime\n\nHard cel shading, a sunset sky over a city, glow and star glints, like an 80s anime still.\n\nMake a five-second, silent film in this look with a scene of my own. Style 21 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: painted dusk background with crisp cels in front: hard-edged shadows, bright reflection shapes and a pink rim light on shiny things.\n- Palette: sky #23185c, #6a2a8c, #e24e80, #ffa763, #ffdf9e; line #1a1233; metal #6d8bb4, shadow #2f3f73, highlight #e8f6ff.\n- Background: a glowing sun, long streaked clouds warped and blurred 7 px, a dark skyline with lit windows #ffd77a and a wooden tabletop.\n- Line: 4.5 px outlines with round joins; airbrush anything soft, such as vapour, with a 34 px stroke blurred 11 px.\n- Movement: cels held for 3 frames at 30 fps with a tiny jitter, while the background pans smoothly at 0.32 px a frame and the skyline slower still.\n- Finish: screen a blurred copy of the bright areas at 0.72 for bloom, flash four-point star glints on key moments, add rising motes and grain at 0.3.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `21-cel-anime-80s`. Its drawing code is in `src/styles/toon-and-paper/toon.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Anime thập niên 80\n\nTô bóng cel gắt, trời hoàng hôn trên thành phố, ánh loá và sao lấp lánh kiểu anime thập niên 80.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 21 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: nền hoàng hôn vẽ sơn, phía trước là cel sắc nét: bóng cạnh cứng, mảng phản chiếu sáng và viền sáng hồng trên vật bóng.\n- Bảng màu: trời #23185c, #6a2a8c, #e24e80, #ffa763, #ffdf9e; nét #1a1233; kim loại #6d8bb4, bóng #2f3f73, chỗ sáng #e8f6ff.\n- Nền: mặt trời toả sáng, dải mây dài bị méo và blur 7 px, đường chân trời thành phố sẫm có cửa sổ sáng #ffd77a và mặt bàn gỗ.\n- Nét vẽ: viền 4.5 px góc nối tròn; thứ gì mềm như hơi nước thì phun airbrush bằng nét 34 px blur 11 px.\n- Chuyển động: cel giữ 3 khung ở 30 fps và rung rất nhẹ, trong khi nền pan mượt 0.32 px mỗi khung, còn dãy nhà trôi chậm hơn nữa.\n- Hoàn thiện: screen bản blur của vùng sáng ở 0.72 để tạo bloom, loé sao bốn cánh ở khoảnh khắc chính, thêm hạt sáng bay lên và grain ở 0.3.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `21-cel-anime-80s`. Code vẽ nằm ở `src/styles/toon-and-paper/toon.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/toon-and-paper/toon.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-stick-figure",
+   "title": {
+    "en": "Stick figure",
+    "vi": "Người que"
+   },
+   "summary": {
+    "en": "A round-headed stick figure acts out the scene under one swinging lamp; humorous short stories.",
+    "vi": "Người que đầu tròn diễn cảnh dưới một chiếc đèn đung đưa; hợp truyện ngắn hài hước."
+   },
+   "prompt": {
+    "orig": "# Stick figure\n\nA round-headed stick figure acts out the scene under one swinging lamp; humorous short stories.\n\nMake a five-second, silent film in this look with a scene of my own. Style 22 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: a white round head with simple face, ink stick limbs and one coloured shirt, in a dim room lit by a single hanging lamp.\n- Palette: ink #0b0c10, white #f5f3ec, shirt #c8412b, accent #e8912a, wall from #a39877 at the centre to #14171f.\n- Line: limbs 11 px with round caps; props are white shapes with 9–13 px ink outlines.\n- Movement: on twos at 30 fps; solve knees and elbows with two-bone IK, walk with a bob and lifted feet, blink now and then, raise the brows when pleased.\n- Light: the lamp swings about 7°; the figure casts a soft shadow on the wall (blur 15 px, opacity 0.42) inside a faint light cone.\n- Finish: 22 floating dust motes, a strong vignette and film grain at 0.3.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `22-stick-figure`. Its drawing code is in `src/styles/toon-and-paper/toon.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Người que\n\nNgười que đầu tròn diễn cảnh dưới một chiếc đèn đung đưa; hợp truyện ngắn hài hước.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 22 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: đầu tròn trắng với khuôn mặt đơn giản, tay chân nét mực và một chiếc áo màu, trong căn phòng tối chỉ có một đèn treo.\n- Bảng màu: mực #0b0c10, trắng #f5f3ec, áo #c8412b, điểm nhấn #e8912a, tường từ #a39877 ở giữa sang #14171f.\n- Nét vẽ: tay chân 11 px đầu tròn; đạo cụ là hình trắng viền mực 9–13 px.\n- Chuyển động: on twos ở 30 fps; tính đầu gối và khuỷu tay bằng IK hai đốt, bước đi có nhún và nhấc chân, thỉnh thoảng chớp mắt, nhướn mày khi khoái chí.\n- Ánh sáng: đèn đung đưa khoảng 7°; nhân vật đổ bóng mềm lên tường (blur 15 px, opacity 0.42) trong chùm sáng mờ.\n- Hoàn thiện: 22 hạt bụi lơ lửng, vignette đậm và hạt phim ở 0.3.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `22-stick-figure`. Code vẽ nằm ở `src/styles/toon-and-paper/toon.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/toon-and-paper/toon.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "characters"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-cut-out",
+   "title": {
+    "en": "Paper cut-out collage",
+    "vi": "Cắt dán giấy"
+   },
+   "summary": {
+    "en": "Layered construction paper with torn edges and drop shadows, jerking like stop-motion puppets.",
+    "vi": "Giấy thủ công xếp lớp, mép xé, đổ bóng, chuyển động giật giật như rối stop-motion."
+   },
+   "prompt": {
+    "orig": "# Paper cut-out collage\n\nLayered construction paper with torn edges and drop shadows, jerking like stop-motion puppets.\n\nMake a five-second, silent film in this look with a scene of my own. Style 23 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: every shape is a separate piece of coloured paper stacked in layers; flat fills, no outlines.\n- Palette: backdrop #e7b24a, pale sun #f4d68a, brown #7d3f1f, terracotta #c95f33, blue #4f8496 and #27424f, cream #f1e3c4.\n- Surface: roughen edges by displacing with noise (frequency 0.05, scale 5) and give each piece a shadow 5 px right, 9 px down, blur 5, #2a1a0c at 0.42.\n- Movement: move on threes (every 3 frames at 30 fps); pieces stay rigid and slide or rotate, each shifting up to 1.6 px at every step.\n- Line: thin things such as liquid or vapour are cut paper strips 20–22 px wide.\n- Finish: change the torn edge among 5 versions and lay paper grain at 0.55 opacity over the whole picture.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `23-cut-out`. Its drawing code is in `src/styles/originals/originals.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Cắt dán giấy\n\nGiấy thủ công xếp lớp, mép xé, đổ bóng, chuyển động giật giật như rối stop-motion.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 23 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: mỗi hình là một miếng giấy màu riêng xếp chồng lớp; tô phẳng, không viền.\n- Bảng màu: phông #e7b24a, mặt trời nhạt #f4d68a, nâu #7d3f1f, đất nung #c95f33, xanh #4f8496 và #27424f, kem #f1e3c4.\n- Bề mặt: làm mép sần bằng noise (frequency 0.05, scale 5) và đổ bóng cho từng miếng: lệch phải 5 px, xuống 9 px, blur 5, #2a1a0c ở 0.42.\n- Chuyển động: chuyển động on threes (mỗi 3 khung ở 30 fps); miếng giấy cứng, chỉ trượt hoặc xoay, mỗi nhịp xê dịch tối đa 1.6 px.\n- Nét vẽ: những thứ mảnh như dòng nước hay làn hơi là dải giấy cắt rộng 20–22 px.\n- Hoàn thiện: đổi mép xé giữa 5 phiên bản và phủ vân giấy ở opacity 0.55 lên toàn cảnh.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `23-cut-out`. Code vẽ nằm ở `src/styles/originals/originals.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/originals/originals.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-red-papercut",
+   "title": {
+    "en": "Red papercut",
+    "vi": "Cắt giấy đỏ"
+   },
+   "summary": {
+    "en": "One sheet of red paper cut into lace, lit from behind by warm candlelight; suits festive themes.",
+    "vi": "Một tờ giấy đỏ trổ hoa văn, ánh nến ấm hắt từ phía sau; hợp chủ đề lễ hội."
+   },
+   "prompt": {
+    "orig": "# Red papercut\n\nOne sheet of red paper cut into lace, lit from behind by warm candlelight; suits festive themes.\n\nMake a five-second, silent film in this look with a scene of my own. Style 24 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: folk papercut: the whole picture is one red sheet, and every shape is either left solid or cut out so light shines through.\n- Palette: paper #e11c26, #c10f1a, #8d0a13; light behind #fff6d4, #ffd98a, #ef9630; glowing cut edges #ffa24a.\n- Layout: a scalloped window holds the subject; around it a border of diamonds, petal fans and rosettes, and a flowering vine fills the empty side.\n- Line: decorate solid shapes with petal and diamond holes and dashed slits, leaving small paper bridges so everything stays connected.\n- Movement: step every 3 frames at 30 fps; show a rising level as orange #ff4d00 light climbing behind the cut holes.\n- Finish: use one SVG mask for the cuts, add an inner edge glow blurred 7 px, streaky paper fibres and a gentle candle flicker.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `24-red-papercut`. Its drawing code is in `src/styles/toon-and-paper/paper.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Cắt giấy đỏ\n\nMột tờ giấy đỏ trổ hoa văn, ánh nến ấm hắt từ phía sau; hợp chủ đề lễ hội.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 24 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: cắt giấy dân gian: cả bức là một tờ đỏ, hình nào cũng hoặc giữ lại đặc hoặc trổ thủng cho ánh sáng lọt qua.\n- Bảng màu: giấy #e11c26, #c10f1a, #8d0a13; ánh sáng sau #fff6d4, #ffd98a, #ef9630; mép cắt hắt sáng #ffa24a.\n- Bố cục: cửa sổ viền vỏ sò ôm chủ thể; bao quanh là viền hình thoi, nan quạt và hoa thị, một dây hoa lấp phía còn trống.\n- Nét vẽ: trang trí mảng đặc bằng lỗ hình cánh hoa, hình thoi và đường rạch đứt quãng, chừa cầu giấy nhỏ để mọi thứ vẫn liền nhau.\n- Chuyển động: bước mỗi 3 khung ở 30 fps; mức dâng lên được thể hiện bằng ánh cam #ff4d00 dâng dần sau các lỗ trổ.\n- Hoàn thiện: dùng một SVG mask để trổ, thêm quầng sáng mép trong blur 7 px, thớ giấy thành vệt và ánh nến chập chờn nhẹ.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `24-red-papercut`. Code vẽ nằm ở `src/styles/toon-and-paper/paper.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/toon-and-paper/paper.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-paper-pop-up",
+   "title": {
+    "en": "Paper pop-up book",
+    "vi": "Sách dựng pop-up"
+   },
+   "summary": {
+    "en": "A pop-up book opens and layered cards stand up in real 3D with folds and shadows; story scenes.",
+    "vi": "Sách pop-up mở ra, các lớp bìa dựng lên trong 3D thật, có nếp gấp và bóng; hợp cảnh kể chuyện."
+   },
+   "prompt": {
+    "orig": "# Paper pop-up book\n\nA pop-up book opens and layered cards stand up in real 3D with folds and shadows; story scenes.\n\nMake a five-second, silent film in this look with a scene of my own. Style 25 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: thick card scenery on an open book: each layer has a cream #fbf6ea die-cut edge 12 px wide and casts a shadow on the one behind.\n- Layout: build it with CSS 3D (perspective 2300): back page, scenery, main object and foreground bushes as separate planes at depths 0 to 350 px.\n- Palette: covers #7a2a22, page #16404f, sun #f6c453, stall orange #f0a94a, backdrop from #55748a to #1d2e3d.\n- Order: cards tilt up from -46° to 4° in the first 1.13 s with ease-in-out, brightening from 0.7 to 1.\n- Movement: paper parts step on twos at 30 fps while the camera sways smoothly by about 1°; moving objects ride a visible paper pull strip pinned with a brad.\n- Finish: dashed fold lines on the page, glue tabs under the cards, a dark gutter shadow and light paper grain.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `25-paper-pop-up`. Its drawing code is in `src/styles/toon-and-paper/paper.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Sách dựng pop-up\n\nSách pop-up mở ra, các lớp bìa dựng lên trong 3D thật, có nếp gấp và bóng; hợp cảnh kể chuyện.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 25 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: phông bìa dày trên cuốn sách mở: mỗi lớp có mép bế màu kem #fbf6ea rộng 12 px và đổ bóng lên lớp sau.\n- Bố cục: dựng bằng CSS 3D (perspective 2300): trang sau, phông cảnh, vật chính và bụi cây tiền cảnh là các mặt phẳng riêng ở độ sâu 0 đến 350 px.\n- Bảng màu: bìa sách #7a2a22, trang #16404f, mặt trời #f6c453, cam quầy #f0a94a, phông chuyển #55748a sang #1d2e3d.\n- Trình tự: các lớp bìa dựng từ -46° lên 4° trong 1.13 s đầu với ease-in-out, sáng dần từ 0.7 lên 1.\n- Chuyển động: chi tiết giấy bước on twos ở 30 fps còn máy quay lắc mượt khoảng 1°; vật di chuyển gắn trên dải giấy kéo lộ rõ, ghim bằng đinh tán.\n- Hoàn thiện: đường gấp nét đứt trên trang, tai dán dưới các lớp bìa, bóng tối ở gáy và vân giấy nhẹ.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `25-paper-pop-up`. Code vẽ nằm ở `src/styles/toon-and-paper/paper.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/toon-and-paper/paper.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-shadow-puppet",
+   "title": {
+    "en": "Shadow puppet",
+    "vi": "Rối bóng"
+   },
+   "summary": {
+    "en": "Black puppets with cut-out holes on rods, moving behind a lamp-lit cloth screen; folk tales.",
+    "vi": "Con rối đen trổ lỗ gắn que, cử động sau tấm vải được đèn rọi; hợp truyện dân gian."
+   },
+   "prompt": {
+    "orig": "# Shadow puppet\n\nBlack puppets with cut-out holes on rods, moving behind a lamp-lit cloth screen; folk tales.\n\nMake a five-second, silent film in this look with a scene of my own. Style 27 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: jointed leather puppets in silhouette: ornamental holes let light through, pivot pins show as bright dots and the control rods are visible.\n- Palette: puppets #0d0907 on a cloth glowing from #fff2c6 through #f6d08a and #cc8537 to #7f4216, inside a dark wooden frame #4a2a14.\n- Background: a woven cloth texture at 0.4 opacity and a flickering lamp; scenery is silhouette too, such as a jointed tree and a scalloped ground.\n- Movement: smooth at 30 fps with a slight unsteady hand shake; loose parts such as lids and handles swing on their pins.\n- Order: a puppet enters and leaves by moving away from the screen: it grows up to 1.2 times and blurs from 0.7 to about 18.7 px.\n- Finish: show liquid as a thread of sliding black beads and vapour as soft strands blurred 7 px at 0.74 opacity.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `27-shadow-puppet`. Its drawing code is in `src/styles/toon-and-paper/paper.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Rối bóng\n\nCon rối đen trổ lỗ gắn que, cử động sau tấm vải được đèn rọi; hợp truyện dân gian.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 27 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: rối da có khớp thể hiện bằng bóng đen: lỗ hoa văn cho sáng lọt qua, chốt khớp là chấm sáng và que điều khiển lộ rõ.\n- Bảng màu: rối #0d0907 trên vải sáng từ #fff2c6 qua #f6d08a, #cc8537 đến #7f4216, trong khung gỗ sẫm #4a2a14.\n- Nền: vân vải dệt ở opacity 0.4 và ngọn đèn chập chờn; cảnh vật cũng là bóng đen, như cây có khớp và mặt đất lượn sóng.\n- Chuyển động: mượt ở 30 fps, hơi run như tay người điều khiển; bộ phận rời như nắp, quai đung đưa quanh chốt.\n- Trình tự: rối vào và ra bằng cách rời xa màn vải: to lên đến 1.2 lần và nhoè từ 0.7 đến khoảng 18.7 px.\n- Hoàn thiện: dòng chảy là chuỗi hạt đen trượt trên dây, hơi nước là sợi mềm blur 7 px ở opacity 0.74.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `27-shadow-puppet`. Code vẽ nằm ở `src/styles/toon-and-paper/paper.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/toon-and-paper/paper.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-woodcut",
+   "title": {
+    "en": "Woodcut print",
+    "vi": "Tranh khắc gỗ"
+   },
+   "summary": {
+    "en": "A black relief print on cream where all light is gouged out by hand; bold, rustic posters.",
+    "vi": "Bản in khắc gỗ đen trên giấy kem, mọi vùng sáng đều do đục mà ra; hợp poster mộc mạc, mạnh."
+   },
+   "prompt": {
+    "orig": "# Woodcut print\n\nA black relief print on cream where all light is gouged out by hand; bold, rustic posters.\n\nMake a five-second, silent film in this look with a scene of my own. Style 28 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: one black block, one cream paper: start solid black and carve every light area as lens-shaped gouge marks.\n- Palette: only ink #14110e and paper #e9dfc8, no greys at all.\n- Line: sky gouges radiate in rings from the subject, the table gets horizontal cuts, and cuts on objects follow their roundness; object outlines 20–24 px.\n- Surface: roughen edges with noise displacement (scale 8), then punch out long wood-grain streaks and tiny speckles where ink did not take.\n- Movement: on threes at 30 fps with 4 alternating edge seeds; flow and ripples are dashed cuts sliding along.\n- Finish: draw vapour as tapered ribbons, black with a cream cut inside, and keep a 46 px paper margin around the block.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `28-woodcut`. Its drawing code is in `src/styles/print-and-abstract/print.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Tranh khắc gỗ\n\nBản in khắc gỗ đen trên giấy kem, mọi vùng sáng đều do đục mà ra; hợp poster mộc mạc, mạnh.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 28 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: một bản khắc đen, một loại giấy kem: bắt đầu từ mảng đen đặc rồi khắc mọi vùng sáng bằng vết đục hình hạt thoi.\n- Bảng màu: chỉ mực #14110e và giấy #e9dfc8, hoàn toàn không có màu xám.\n- Nét vẽ: vết đục trên trời toả thành vòng quanh chủ thể, mặt bàn khắc ngang, vết khắc trên vật chạy theo độ tròn; viền vật 20–24 px.\n- Bề mặt: làm mép xơ bằng noise displacement (scale 8), rồi khoét các vệt vân gỗ dài và đốm li ti ở chỗ mực không ăn.\n- Chuyển động: on threes ở 30 fps, luân phiên 4 seed mép; dòng chảy và gợn nước là các vết khắc đứt quãng trượt đi.\n- Hoàn thiện: vẽ làn hơi thành dải thuôn, đen có vết khắc kem bên trong, và chừa lề giấy 46 px quanh bản khắc.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `28-woodcut`. Code vẽ nằm ở `src/styles/print-and-abstract/print.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/print-and-abstract/print.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-engraving",
+   "title": {
+    "en": "Banknote engraving",
+    "vi": "Khắc nét kiểu tiền giấy"
+   },
+   "summary": {
+    "en": "Fine parallel lines shade the subject like a banknote vignette, inside an ornate green frame.",
+    "vi": "Các đường song song mảnh tạo khối cho chủ thể như hình trên tờ tiền, trong khung xanh hoa văn."
+   },
+   "prompt": {
+    "orig": "# Banknote engraving\n\nFine parallel lines shade the subject like a banknote vignette, inside an ornate green frame.\n\nMake a five-second, silent film in this look with a scene of my own. Style 29 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: all tone comes from the width of fine parallel lines in one ink: thin in light areas, thick in shadow.\n- Palette: paper #e9ecd9, ink #123830, plus a pale pink #d4a3a0 rosette printed underneath.\n- Line: line spacing 6.6 px; above tone 0.58 add a second crossing set for the darkest areas.\n- Surface: paint a greyscale picture on canvas, then convert it per pixel so lines curve with each form: round the cup, concentric on liquid, gently wavy behind.\n- Layout: the picture sits inside a thin double frame with braided wave borders and a looping rosette in each corner.\n- Movement: redraw every 2 frames at 30 fps; the lines on a moving object rotate with it.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `29-engraving`. Its drawing code is in `src/styles/print-and-abstract/print.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Khắc nét kiểu tiền giấy\n\nCác đường song song mảnh tạo khối cho chủ thể như hình trên tờ tiền, trong khung xanh hoa văn.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 29 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: mọi sắc độ đến từ độ dày của các đường song song mảnh, một màu mực: vùng sáng nét mảnh, vùng tối nét đậm.\n- Bảng màu: giấy #e9ecd9, mực #123830, thêm hoa văn tròn hồng nhạt #d4a3a0 in lót bên dưới.\n- Nét vẽ: các đường cách nhau 6.6 px; từ sắc độ 0.58 trở lên thêm một lớp đường cắt chéo cho vùng tối nhất.\n- Bề mặt: vẽ ảnh xám trên canvas rồi đổi từng pixel thành đường cong theo khối: ôm vòng cốc, đồng tâm trên mặt nước, gợn nhẹ ở nền.\n- Bố cục: hình nằm trong khung đôi mảnh, viền sóng bện nhau và một hoa thị nhiều vòng ở mỗi góc.\n- Chuyển động: vẽ lại mỗi 2 khung ở 30 fps; đường khắc trên vật chuyển động xoay theo vật.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `29-engraving`. Code vẽ nằm ở `src/styles/print-and-abstract/print.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/print-and-abstract/print.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story",
+    "line-art"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-silkscreen-poster",
+   "title": {
+    "en": "Silkscreen poster",
+    "vi": "Poster in lụa"
+   },
+   "summary": {
+    "en": "Flat ink layers, turning sunburst rays and slight misregistration, like a screen-printed poster.",
+    "vi": "Các lớp mực phẳng, tia nắng xoay và in lệch màu nhẹ như poster in lụa."
+   },
+   "prompt": {
+    "orig": "# Silkscreen poster\n\nFlat ink layers, turning sunburst rays and slight misregistration, like a screen-printed poster.\n\nMake a five-second, silent film in this look with a scene of my own. Style 31 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: a gig-poster print: opaque flat inks pulled one screen at a time, then one transparent shadow ink overprinted across everything.\n- Palette: paper #f3e6c7, gold #f3a61f, red #e4432a, teal #0b6e72, navy #172a53.\n- Layout: sunburst of 14 rays behind an ivory disc of radius 420 px with a navy ring; the subject sits inside, with scallop and sawtooth bands top and bottom.\n- Surface: punch speckled holes in every ink layer and offset each layer by up to 1.5 px, choosing new offsets every 0.2 s.\n- Line: shadows are navy at 0.55 with multiply on one side of each object; vapour is a 13 px gold line inside a 38 px navy one, ending in a curl.\n- Movement: on twos at 30 fps; the rays rotate slowly the whole time.\n- Finish: a 60 px paper margin and an 8 px navy keyline around the printed area.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `31-silkscreen-poster`. Its drawing code is in `src/styles/print-and-abstract/print.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Poster in lụa\n\nCác lớp mực phẳng, tia nắng xoay và in lệch màu nhẹ như poster in lụa.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 31 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: poster in lưới thủ công: mực phẳng đục kéo từng khung một, cuối cùng in đè một lớp mực bóng trong lên tất cả.\n- Bảng màu: giấy #f3e6c7, vàng #f3a61f, đỏ #e4432a, xanh mòng két #0b6e72, xanh navy #172a53.\n- Bố cục: tia nắng 14 cánh sau đĩa màu ngà bán kính 420 px có vòng navy; chủ thể nằm trong, trên dưới là dải vỏ sò và răng cưa.\n- Bề mặt: khoét đốm lỗ li ti trên từng lớp mực và đẩy mỗi lớp lệch tối đa 1.5 px, cứ 0.2 s đổi độ lệch một lần.\n- Nét vẽ: bóng là navy ở 0.55, trộn multiply lên một bên vật; làn hơi là nét vàng 13 px nằm trong nét navy 38 px, kết bằng vòng xoắn.\n- Chuyển động: on twos ở 30 fps; các tia nắng xoay chậm suốt video.\n- Hoàn thiện: lề giấy 60 px và đường viền navy 8 px quanh vùng in.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `31-silkscreen-poster`. Code vẽ nằm ở `src/styles/print-and-abstract/print.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/print-and-abstract/print.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-ukiyo-e",
+   "title": {
+    "en": "Ukiyo-e woodblock print",
+    "vi": "Tranh khắc gỗ ukiyo-e"
+   },
+   "summary": {
+    "en": "Flat colour, ink outlines, carved patterns and curled clouds on cream paper, like a Japanese woodblock print.",
+    "vi": "Mảng màu phẳng, viền mực, hoa văn khắc và mây cuộn trên giấy kem, như tranh khắc gỗ Nhật Bản."
+   },
+   "prompt": {
+    "orig": "# Ukiyo-e woodblock print\n\nFlat colour, ink outlines, carved patterns and curled clouds on cream paper, like a Japanese woodblock print.\n\nMake a five-second, silent film in this look with a scene of my own. Style 33 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: a Japanese woodblock print made in SVG; flat shapes with ink keylines, suited to food, nature, travel and craft subjects.\n- Palette: sumi #1d1a17, cream paper #efe2c5, indigo #20406b into #172f52, vermilion #c6452c, rose #e7a79a, ochre #d7ad63.\n- Line: keylines 5–8 px, roughened by a turbulence displacement of scale 3.5 that cycles through three seeds, so edges quiver.\n- Surface: fill areas with carved repeats (nested wave scales, hemp-leaf stars, raised dots); liquids are bands crossed by parallel dashed lines.\n- Background: a graded sky fading from deep indigo at the top into cream, a rose dusk band, stepped cloud bars and a blossom branch in one corner.\n- Movement: hold every drawing for 3 frames at 30 fps; vapour becomes tapered cream ribbons with spiral curled heads and flowing lines step along.\n- Finish: horizontal wood grain at 0.3 and paper grain at 0.42, both multiplied; a 44 px cream margin, a thin black inner frame and a small red seal.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `33-ukiyo-e`. Its drawing code is in `src/styles/print-and-abstract/craft.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Tranh khắc gỗ ukiyo-e\n\nMảng màu phẳng, viền mực, hoa văn khắc và mây cuộn trên giấy kem, như tranh khắc gỗ Nhật Bản.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 33 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: tranh khắc gỗ Nhật Bản dựng bằng SVG; mảng phẳng viền mực, hợp chủ đề ẩm thực, thiên nhiên, du lịch, thủ công.\n- Bảng màu: mực sumi #1d1a17, giấy kem #efe2c5, chàm #20406b chuyển sang #172f52, son #c6452c, hồng #e7a79a, vàng đất #d7ad63.\n- Nét vẽ: viền 5–8 px, làm sần bằng displacement từ turbulence với scale 3.5, đổi vòng qua ba seed nên mép hơi rung.\n- Bề mặt: phủ hoa văn khắc lặp lại (sóng vảy lồng nhau, sao lá gai, chấm nổi); chất lỏng là dải màu có các nét đứt song song.\n- Nền: bầu trời chuyển từ chàm đậm ở trên sang màu kem, dải hoàng hôn hồng, mây dạng thanh giật bậc và một cành hoa ở góc.\n- Chuyển động: giữ mỗi hình 3 khung ở 30 fps; hơi nước thành dải kem thuôn dần, đầu cuộn xoắn ốc, nét dòng chảy nhích từng nấc.\n- Hoàn thiện: vân gỗ ngang 0.3 và hạt giấy 0.42, cùng hoà multiply; lề kem 44 px, khung đen mảnh bên trong và một con dấu đỏ nhỏ.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `33-ukiyo-e`. Code vẽ nằm ở `src/styles/print-and-abstract/craft.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/print-and-abstract/craft.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-art-deco",
+   "title": {
+    "en": "Art deco poster",
+    "vi": "Poster art deco"
+   },
+   "summary": {
+    "en": "Shimmering gold linework, stepped arches and a sunburst on black and emerald, like a 1920s poster.",
+    "vi": "Nét vàng kim lấp lánh, vòm giật bậc và tia mặt trời trên nền đen và lục bảo, như poster thập niên 1920."
+   },
+   "prompt": {
+    "orig": "# Art deco poster\n\nShimmering gold linework, stepped arches and a sunburst on black and emerald, like a 1920s poster.\n\nMake a five-second, silent film in this look with a scene of my own. Style 34 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: a symmetrical 1920s art deco poster built in SVG, suited to launches, events, menus and premium products.\n- Palette: near-black #0a0d12, emerald #0d3a3a, ivory #efe6cc and gold #d7ae57; gold is a gradient from #7c5a1e through #f7e6a8 to #6d4c18.\n- Layout: a stepped arch with emerald fill, two thin rectangular frames with corner diamonds, chevron stripes as a plinth, the subject on the centre axis.\n- Surface: decorate objects with vertical flutes alternating gold and faint ivory on black, gold outlines 8–9 px and diamond-shaped details.\n- Movement: a 31-ray sunburst opens from the centre outwards and a warm glow grows as the main action progresses.\n- Light: the gold highlights slide back and forth along the gradient on a slow sine wave of about 2.3 s, so the metal shimmers.\n- Finish: curves such as smoke or water become mirrored frozen-fountain lines; keep everything crisp, with no grain or texture.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `34-art-deco`. Its drawing code is in `src/styles/print-and-abstract/craft.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Poster art deco\n\nNét vàng kim lấp lánh, vòm giật bậc và tia mặt trời trên nền đen và lục bảo, như poster thập niên 1920.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 34 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: poster art deco thập niên 1920 đối xứng, dựng bằng SVG, hợp ra mắt, sự kiện, thực đơn và sản phẩm cao cấp.\n- Bảng màu: gần đen #0a0d12, lục bảo #0d3a3a, ngà #efe6cc và vàng kim #d7ae57; vàng là gradient từ #7c5a1e qua #f7e6a8 đến #6d4c18.\n- Bố cục: vòm giật bậc tô lục bảo, hai khung chữ nhật mảnh có hình thoi ở góc, sọc chữ V làm bệ, chủ thể nằm trên trục giữa.\n- Bề mặt: trang trí vật thể bằng rãnh dọc xen kẽ vàng kim và ngà mờ trên nền đen, viền vàng 8–9 px và chi tiết hình thoi.\n- Chuyển động: chùm 31 tia mặt trời mở dần từ giữa ra ngoài và một quầng sáng ấm lớn lên theo tiến trình của hành động chính.\n- Ánh sáng: vệt sáng trên vàng kim trượt qua lại dọc gradient theo sóng sin chậm chu kỳ khoảng 2.3 s, tạo ánh kim loại lấp lánh.\n- Hoàn thiện: đường cong như khói hay nước thành các nét đài phun đối xứng; mọi thứ giữ sắc nét, không hạt, không texture.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `34-art-deco`. Code vẽ nằm ở `src/styles/print-and-abstract/craft.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/print-and-abstract/craft.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-stained-glass",
+   "title": {
+    "en": "Stained glass window",
+    "vi": "Cửa kính màu"
+   },
+   "summary": {
+    "en": "Jewel-coloured glass panes held in black lead lines inside an arched window, lit by a slowly moving sun.",
+    "vi": "Các mảnh kính màu ngọc ghép bằng đường chì đen trong khung cửa vòm, được mặt trời di chuyển chậm chiếu qua."
+   },
+   "prompt": {
+    "orig": "# Stained glass window\n\nJewel-coloured glass panes held in black lead lines inside an arched window, lit by a slowly moving sun.\n\nMake a five-second, silent film in this look with a scene of my own. Style 35 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: a church-style stained glass window in SVG; the subject is cut into glass shards, suited to seasonal, heritage and celebratory pieces.\n- Palette: blues #1d4fb8 and #2c6fd6, golds #f4b63a and #f09a2a, reds #c1252e, greens #1f8a57, violet #6b3bb0, on a dark wall #14110f.\n- Background: seven rings of slightly jittered panes radiating from one centre, gold in the middle, blue outward, greens and reds low down.\n- Line: lead came in #101014 with a thin grey highlight down its middle, 9 px between panes and 12–13 px around the subject.\n- Surface: multiply a soft mottle over the glass, screen small bright seed bubbles, and add a blurred 26 px bloom spilling past the arch.\n- Light: a warm sun drifts from upper left toward the right over 5 s while each pane slowly pulses in opacity with its own phase.\n- Movement: update the moving pieces every 2 frames at 30 fps; filling is shown by a warm screen tint rising up through the glass.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `35-stained-glass`. Its drawing code is in `src/styles/print-and-abstract/craft.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Cửa kính màu\n\nCác mảnh kính màu ngọc ghép bằng đường chì đen trong khung cửa vòm, được mặt trời di chuyển chậm chiếu qua.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 35 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: cửa kính màu kiểu nhà thờ bằng SVG; chủ thể được chia thành mảnh kính, hợp chủ đề lễ hội, mùa và di sản.\n- Bảng màu: lam #1d4fb8 và #2c6fd6, vàng #f4b63a và #f09a2a, đỏ #c1252e, lục #1f8a57, tím #6b3bb0, trên tường tối #14110f.\n- Nền: bảy vòng mảnh kính hơi lệch ngẫu nhiên toả ra từ một tâm, giữa màu vàng, ra ngoài màu lam, phía dưới lục và đỏ.\n- Nét vẽ: đường chì màu #101014 có vệt xám mảnh ở giữa, rộng 9 px giữa các mảnh nền và 12–13 px quanh chủ thể.\n- Bề mặt: phủ vân loang mềm kiểu multiply, thêm bọt khí sáng li ti kiểu screen và bloom blur 26 px tràn ra ngoài vòm.\n- Ánh sáng: mặt trời ấm trôi từ góc trên trái sang phải trong 5 s, mỗi mảnh kính đậm nhạt chậm theo pha riêng.\n- Chuyển động: các phần chuyển động cập nhật mỗi 2 khung ở 30 fps; việc rót đầy thể hiện bằng lớp sáng ấm dâng dần trong kính.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `35-stained-glass`. Code vẽ nằm ở `src/styles/print-and-abstract/craft.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/print-and-abstract/craft.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-memphis-diorama",
+   "title": {
+    "en": "Memphis diorama",
+    "vi": "Sa bàn Memphis"
+   },
+   "summary": {
+    "en": "A loud little 1980s room with clashing patterns, squiggles, a checkered floor and thick extruded shapes.",
+    "vi": "Căn phòng nhỏ kiểu thập niên 1980 với hoa văn chỏi màu, nét ngoằn ngoèo, sàn caro và khối dày nổi."
+   },
+   "prompt": {
+    "orig": "# Memphis diorama\n\nA loud little 1980s room with clashing patterns, squiggles, a checkered floor and thick extruded shapes.\n\nMake a five-second, silent film in this look with a scene of my own. Style 39 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: 1980s Memphis design staged as a model set in one-point perspective; suited to youth brands, announcements and playful products.\n- Palette: pink #ff4f9a, teal #18c2b8, yellow #ffd23f, purple #6a4cff, orange #ff7a2e, black #111 and off-white #f8f4e8.\n- Background: a checkered floor, one striped wall, one dotted wall and a squiggle-patterned back panel, with geometric props and scattered confetti.\n- Surface: give objects depth by stacking 12–16 slightly scaled copies as a dark side face, then a flat patterned front with 7–8 px black outlines.\n- Line: thick round-capped squiggles and smoke ropes with a black copy offset a few pixels as a hard shadow.\n- Movement: redraw every 2 frames at 30 fps; the whole set sways 9 px side to side, far layers less than near ones, for parallax.\n- Finish: flat blurless shadow ellipses under objects and a soft purple-black vignette at the edges.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `39-memphis-diorama`. Its drawing code is in `src/styles/graphic-and-cinema/graphic-and-cinema.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Sa bàn Memphis\n\nCăn phòng nhỏ kiểu thập niên 1980 với hoa văn chỏi màu, nét ngoằn ngoèo, sàn caro và khối dày nổi.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 39 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: thiết kế Memphis thập niên 1980 dựng như sa bàn theo phối cảnh một điểm tụ; hợp thương hiệu trẻ, thông báo, sản phẩm vui.\n- Bảng màu: hồng #ff4f9a, xanh ngọc #18c2b8, vàng #ffd23f, tím #6a4cff, cam #ff7a2e, đen #111 và trắng ngà #f8f4e8.\n- Nền: sàn caro, một tường sọc, một tường chấm bi, tấm hậu hoa văn ngoằn ngoèo, kèm đạo cụ hình học và confetti rải rác.\n- Bề mặt: tạo độ dày bằng cách xếp 12–16 bản sao co nhẹ làm cạnh bên tối, rồi mặt trước phẳng có hoa văn, viền đen 7–8 px.\n- Nét vẽ: nét ngoằn ngoèo và dải khói dày, đầu tròn, có bản sao màu đen lệch vài pixel làm bóng cứng.\n- Chuyển động: vẽ lại mỗi 2 khung ở 30 fps; cả sa bàn lắc ngang 9 px, lớp xa lắc ít hơn lớp gần để tạo parallax.\n- Hoàn thiện: bóng elip phẳng không blur dưới vật thể và vignette tím đen nhẹ ở mép.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `39-memphis-diorama`. Code vẽ nằm ở `src/styles/graphic-and-cinema/graphic-and-cinema.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/graphic-and-cinema/graphic-and-cinema.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-sticker-explainer",
+   "title": {
+    "en": "Sticker explainer",
+    "vi": "Giải thích bằng sticker"
+   },
+   "summary": {
+    "en": "Die-cut stickers with white borders pop onto a blue surface with bold word labels, good for explaining steps.",
+    "vi": "Sticker bế viền trắng bật lên nền xanh dương kèm nhãn chữ đậm, hợp giải thích từng bước."
+   },
+   "prompt": {
+    "orig": "# Sticker explainer\n\nDie-cut stickers with white borders pop onto a blue surface with bold word labels, good for explaining steps.\n\nMake a five-second, silent film in this look with a scene of my own. Style 51 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: every object is a die-cut vinyl sticker stuck on a blue surface; suited to how-to steps, app tips and product explainers.\n- Palette: background #2342E2, ink #231613, mint #5BE0BD, yellow #FFD23F, hot pink #FF4F7B, orange #E8743B and white.\n- Line: each sticker gets a wide white die-cut border, then a dark outline about 7–10 px, flat fill and one white gloss stroke.\n- Light: every sticker casts the same drop shadow, offset 5 px right and 9 px down, blurred 5, in #0a1660 at 0.55.\n- Text: word labels and a starburst badge in Lilita One, white-bordered, slapped on one after another at each key moment.\n- Movement: a slap lasts 8 frames at 30 fps, scale 1.9 to 0.9 to 1.06 to 1 with a small rotation that settles.\n- Timing: big stickers hop to a new pose every 4 frames as if re-stuck, with slight jitter; progress such as filling advances in 7 steps.\n- Background: faint white shapes and short strokes at very low opacity, with a light paper grain over the blue.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `51-sticker-explainer`. Its drawing code is in `src/styles/info/info.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Giải thích bằng sticker\n\nSticker bế viền trắng bật lên nền xanh dương kèm nhãn chữ đậm, hợp giải thích từng bước.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 51 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: mỗi vật là một sticker vinyl bế hình dán trên nền xanh dương; hợp hướng dẫn từng bước, mẹo dùng app, giới thiệu sản phẩm.\n- Bảng màu: nền #2342E2, mực #231613, xanh bạc hà #5BE0BD, vàng #FFD23F, hồng đậm #FF4F7B, cam #E8743B và trắng.\n- Nét vẽ: mỗi sticker có viền bế trắng rộng, rồi viền tối khoảng 7–10 px, tô phẳng và một vệt bóng trắng.\n- Ánh sáng: mọi sticker đổ cùng một kiểu bóng, lệch phải 5 px, xuống 9 px, blur 5, màu #0a1660 ở độ mờ 0.55.\n- Chữ: nhãn từ và huy hiệu hình nổ dùng font Lilita One, viền trắng, lần lượt đập vào ở mỗi mốc quan trọng.\n- Chuyển động: mỗi cú dán kéo dài 8 khung ở 30 fps, scale 1.9 xuống 0.9, lên 1.06 rồi về 1, kèm góc xoay nhỏ ổn định dần.\n- Nhịp: sticker lớn nhảy sang dáng mới mỗi 4 khung như được dán lại, hơi run; tiến trình như rót đầy đi theo 7 nấc.\n- Nền: vài hình khối và nét ngắn màu trắng rất mờ, phủ thêm một lớp hạt giấy nhẹ trên nền xanh.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `51-sticker-explainer`. Code vẽ nằm ở `src/styles/info/info.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/info/info.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "explainer",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-math-diagram",
+   "title": {
+    "en": "Math diagram",
+    "vi": "Sơ đồ toán học"
+   },
+   "summary": {
+    "en": "A chalk-on-navy maths lesson with construction lines, a live angle, labelled points and a plotted graph.",
+    "vi": "Bài toán kiểu phấn trên nền xanh navy với đường dựng hình, góc đo trực tiếp, điểm có nhãn và đồ thị."
+   },
+   "prompt": {
+    "orig": "# Math diagram\n\nA chalk-on-navy maths lesson with construction lines, a live angle, labelled points and a plotted graph.\n\nMake a five-second, silent film in this look with a scene of my own. Style 52 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: the scene is analysed like a geometry proof; suited to science explainers, data stories and how-something-works clips.\n- Palette: navy #0D1530 with a #1E2C57 grid of 54 px, white #E9EEF8, yellow #FFD166, teal #58D6C7 and pink #FF7BA6.\n- Line: subjects are 4.5 px white outlines; axes, extensions and circles are 2.2 px dashed lines at 0.55 opacity; fills are 45° hatching.\n- Text: italic STIX Two Text for variables, points A and B, a radius r, and a large angle readout that updates every frame.\n- Layout: put the object centre frame and a small graph beside it that shares its vertical scale, linked by a dashed level line.\n- Movement: outlines finish drawing on within 0.73 s, then the angle arc, dotted trajectory, graph curve and sine-wave vapour follow the action.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `52-math-diagram`. Its drawing code is in `src/styles/info/info.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Sơ đồ toán học\n\nBài toán kiểu phấn trên nền xanh navy với đường dựng hình, góc đo trực tiếp, điểm có nhãn và đồ thị.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 52 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: cảnh được phân tích như một bài chứng minh hình học; hợp video giải thích khoa học, kể chuyện số liệu, cơ chế hoạt động.\n- Bảng màu: xanh navy #0D1530 có lưới 54 px màu #1E2C57, trắng #E9EEF8, vàng #FFD166, ngọc #58D6C7 và hồng #FF7BA6.\n- Nét vẽ: chủ thể là nét trắng 4.5 px; trục, đường kéo dài và đường tròn là nét đứt 2.2 px độ mờ 0.55; mảng tô bằng gạch chéo 45°.\n- Chữ: STIX Two Text nghiêng cho biến số, điểm A và B, bán kính r, và số đo góc cỡ lớn cập nhật theo từng khung.\n- Bố cục: đặt vật ở giữa khung, bên cạnh là đồ thị nhỏ chung thang đo dọc với vật, nối bằng một đường mức nét đứt.\n- Chuyển động: đường viền vẽ xong trong 0.73 s, sau đó cung góc, quỹ đạo chấm, đường đồ thị và hơi dạng sóng sin chạy theo hành động.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `52-math-diagram`. Code vẽ nằm ở `src/styles/info/info.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/info/info.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "explainer",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-low-poly-island",
+   "title": {
+    "en": "Low-poly island",
+    "vi": "Đảo low-poly"
+   },
+   "summary": {
+    "en": "A faceted 3D diorama: the subject on a tiny palm island in a moving polygon sea under a warm sky.",
+    "vi": "Sa bàn 3D đa giác: chủ thể trên hòn đảo cọ tí hon giữa biển đa giác chuyển động dưới trời ấm."
+   },
+   "prompt": {
+    "orig": "# Low-poly island\n\nA faceted 3D diorama: the subject on a tiny palm island in a moving polygon sea under a warm sky.\n\nMake a five-second, silent film in this look with a scene of my own. Style 57 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: low-poly 3D with flat-shaded faces; place the subject as a giant object on a small island, good for travel, holiday and game-like intros.\n- Palette: sea #17b6c9 and #0b8bb8, foam #d9f6ee, sand #f1d38a, grass #62b84a, rock #8b8f9c, coral #ec5a43 and cream #f7e6c4.\n- Surface: every triangle gets one colour with a small random brightness change; round things use very few sides.\n- Background: a sky graded from blue at the top to peach near the horizon, a few clumped clouds, palms and small rocks around the island.\n- Light: one warm sun with soft shadows and a cool blue ambient, slightly raised saturation and a faint vignette.\n- Movement: sea vertices ride two sine waves, clouds drift slowly, and liquid or vapour is made of faceted tubes and puffs.\n- Camera: locked, looking down 15° with the subject centred above the island.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `57-low-poly-island`. Its drawing code is in `src/styles/3d/island-and-bricks.ts`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Đảo low-poly\n\nSa bàn 3D đa giác: chủ thể trên hòn đảo cọ tí hon giữa biển đa giác chuyển động dưới trời ấm.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 57 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: 3D low-poly tô phẳng từng mặt; đặt chủ thể như vật khổng lồ trên đảo nhỏ, hợp du lịch, kỳ nghỉ, mở đầu kiểu game.\n- Bảng màu: biển #17b6c9 và #0b8bb8, bọt #d9f6ee, cát #f1d38a, cỏ #62b84a, đá #8b8f9c, san hô #ec5a43 và kem #f7e6c4.\n- Bề mặt: mỗi tam giác một màu, độ sáng lệch ngẫu nhiên chút ít; vật tròn chỉ dùng rất ít cạnh.\n- Nền: trời chuyển từ xanh ở trên sang màu đào gần chân trời, vài cụm mây, cây cọ và đá nhỏ quanh đảo.\n- Ánh sáng: một mặt trời ấm đổ bóng mềm, ánh sáng môi trường xanh mát, saturation tăng nhẹ và vignette mờ.\n- Chuyển động: đỉnh lưới biển nhấp nhô theo hai sóng sin, mây trôi chậm, chất lỏng và hơi là ống và cụm khói đa giác.\n- Máy quay: đứng yên, chúi xuống 15°, chủ thể ở giữa phía trên đảo.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `57-low-poly-island`. Code vẽ nằm ở `src/styles/3d/island-and-bricks.ts`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/3d/island-and-bricks.ts",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story",
+    "3d"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-brick-toy",
+   "title": {
+    "en": "Brick toy",
+    "vi": "Gạch đồ chơi"
+   },
+   "summary": {
+    "en": "Everything is rebuilt from glossy toy bricks and studs on a green baseplate, moving in stepped stop-motion.",
+    "vi": "Mọi thứ được lắp lại bằng gạch đồ chơi bóng có núm trên tấm nền xanh lá, chuyển động giật kiểu stop-motion."
+   },
+   "prompt": {
+    "orig": "# Brick toy\n\nEverything is rebuilt from glossy toy bricks and studs on a green baseplate, moving in stepped stop-motion.\n\nMake a five-second, silent film in this look with a scene of my own. Style 58 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: voxelise any subject into brick-toy pieces 2–4 studs long with tiny gaps; suited to kids, building, progress and launch stories.\n- Surface: a brick is 1.2 times taller than one stud pitch, studs are short cylinders, plastic has soft shadows, crevice darkening and glossy glints.\n- Palette: blue #1d63c8, yellow #f7c61a, red #d3261f, terracotta #c9672d, cream #f2dfb0, green #2f7d3b and white #f2f4f6.\n- Background: a studded green baseplate and a wall of large cream bricks that darkens away from the centre.\n- Movement: update every 2 frames at 30 fps; filling adds one brick layer at a time, liquid is a stack of round bricks, vapour round flat plates.\n- Camera: locked, looking down 24° so the studs read clearly, with a soft vignette.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `58-brick-toy`. Its drawing code is in `src/styles/3d/island-and-bricks.ts`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Gạch đồ chơi\n\nMọi thứ được lắp lại bằng gạch đồ chơi bóng có núm trên tấm nền xanh lá, chuyển động giật kiểu stop-motion.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 58 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: voxel hoá chủ thể thành gạch đồ chơi dài 2–4 núm có khe hở nhỏ; hợp chủ đề trẻ em, xây dựng, tiến độ, ra mắt.\n- Bề mặt: viên gạch cao gấp 1.2 lần bước núm, núm là trụ thấp, nhựa có bóng mềm, khe tối và đốm phản quang bóng.\n- Bảng màu: xanh dương #1d63c8, vàng #f7c61a, đỏ #d3261f, đất nung #c9672d, kem #f2dfb0, xanh lá #2f7d3b và trắng #f2f4f6.\n- Nền: tấm nền xanh lá đầy núm và bức tường gạch lớn màu kem tối dần khi ra xa tâm.\n- Chuyển động: cập nhật mỗi 2 khung ở 30 fps; rót đầy là thêm từng lớp gạch, chất lỏng là cột gạch tròn, hơi là miếng tròn dẹt.\n- Máy quay: đứng yên, chúi xuống 24° để thấy rõ các núm, kèm vignette nhẹ.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `58-brick-toy`. Code vẽ nằm ở `src/styles/3d/island-and-bricks.ts`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/3d/island-and-bricks.ts",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story",
+    "3d"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-glass-product",
+   "title": {
+    "en": "Glass product shot",
+    "vi": "Cảnh quay sản phẩm thuỷ tinh"
+   },
+   "summary": {
+    "en": "Clear glass objects on a dark polished floor with bright rim light, refraction and a warm glowing liquid.",
+    "vi": "Vật thuỷ tinh trong trên sàn bóng tối màu, viền sáng rõ, khúc xạ và chất lỏng ấm phát sáng."
+   },
+   "prompt": {
+    "orig": "# Glass product shot\n\nClear glass objects on a dark polished floor with bright rim light, refraction and a warm glowing liquid.\n\nMake a five-second, silent film in this look with a scene of my own. Style 59 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: a studio product render where the subject is clear glass on near-black; suited to drinks, cosmetics, tech objects and premium reveals.\n- Surface: draw shape with fresnel reflections and edges; bend the background through the glass and tint thick parts slightly blue.\n- Light: three softboxes (a white key on the left, a bluish strip on the right, one from the top) reflected on the glass, plus bloom.\n- Background: deep navy-black with a soft blue halo behind the subject, a blurred mirror reflection and a warm caustic patch on the floor.\n- Palette: the only strong colour is the amber liquid, which glows from inside and sloshes to stay level as its container tilts.\n- Movement: smooth at 30 fps with no stepping; a rippled stream and soft drifting smoke carry the action.\n- Camera: locked, looking down 17°, with a vignette and filmic tone map.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `59-glass-product`. Its drawing code is in `src/styles/3d/glass.ts`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Cảnh quay sản phẩm thuỷ tinh\n\nVật thuỷ tinh trong trên sàn bóng tối màu, viền sáng rõ, khúc xạ và chất lỏng ấm phát sáng.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 59 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: render sản phẩm studio, chủ thể bằng thuỷ tinh trong trên nền gần đen; hợp đồ uống, mỹ phẩm, đồ công nghệ, màn ra mắt cao cấp.\n- Bề mặt: tả hình bằng phản xạ fresnel và đường mép; bẻ cong nền khi nhìn xuyên thuỷ tinh, phần dày ngả xanh nhẹ.\n- Ánh sáng: ba softbox (đèn chính trắng bên trái, dải xanh nhạt bên phải, một đèn từ trên) phản chiếu trên thuỷ tinh, thêm bloom.\n- Nền: xanh đen sâu có quầng xanh mềm sau chủ thể, ảnh phản chiếu nhoè trên sàn và vệt caustic ấm dưới đáy.\n- Bảng màu: màu mạnh duy nhất là chất lỏng hổ phách, phát sáng từ bên trong và giữ mặt ngang khi bình nghiêng.\n- Chuyển động: mượt ở 30 fps, không giật nấc; dòng chảy gợn sóng và làn khói mềm trôi dẫn dắt hành động.\n- Máy quay: đứng yên, chúi xuống 17°, có vignette và tone map kiểu phim.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `59-glass-product`. Code vẽ nằm ở `src/styles/3d/glass.ts`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/3d/glass.ts",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story",
+    "3d"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-claymation",
+   "title": {
+    "en": "Claymation",
+    "vi": "Hoạt hình đất nặn"
+   },
+   "summary": {
+    "en": "Lumpy plasticine shapes with fingerprints and soft studio light, boiling in stop-motion steps.",
+    "vi": "Khối đất nặn sần có dấu vân tay, ánh đèn studio mềm, rung nhẹ theo nhịp stop-motion."
+   },
+   "prompt": {
+    "orig": "# Claymation\n\nLumpy plasticine shapes with fingerprints and soft studio light, boiling in stop-motion steps.\n\nMake a five-second, silent film in this look with a scene of my own. Style 62 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: hand-shaped plasticine on a clay tabletop; suited to friendly explainers, food, children's and craft subjects.\n- Palette: floor #d69c3e, wall #a9c3d6, terracotta #c95a2b, teal #3fb39a, yellow #f2d34a, red #d8382f, off-white #f5f0e2.\n- Surface: push vertices along normals with noise so outlines are lumpy, and bump-map elongated thumbprints with swirling ridges over everything.\n- Light: wrap-around key light with soft shadows, a warm bleed at the shadow edge and a weak waxy sheen.\n- Movement: hold every pose for 3 frames at 30 fps; the lumps re-form on each step and fingerprints move every 0.4 s.\n- Keep: liquids and vapour are solid too, shaped as twisted clay ropes with uneven thickness.\n- Camera: locked, looking down 21° at the tabletop, with a gentle vignette around the edges.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `62-claymation`. Its drawing code is in `src/styles/3d/clay-and-lidar.ts`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Hoạt hình đất nặn\n\nKhối đất nặn sần có dấu vân tay, ánh đèn studio mềm, rung nhẹ theo nhịp stop-motion.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 62 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: đồ đất nặn bằng tay trên mặt bàn đất sét; hợp video giải thích thân thiện, ẩm thực, thiếu nhi, thủ công.\n- Bảng màu: sàn #d69c3e, tường #a9c3d6, đất nung #c95a2b, xanh ngọc #3fb39a, vàng #f2d34a, đỏ #d8382f, trắng ngà #f5f0e2.\n- Bề mặt: đẩy đỉnh lưới theo pháp tuyến bằng noise cho viền sần, bump thêm dấu ngón tay thuôn dài có vân xoáy khắp nơi.\n- Ánh sáng: đèn chính kiểu wrap ôm khối, bóng mềm, viền chuyển sáng tối ám ấm và độ bóng sáp yếu.\n- Chuyển động: giữ mỗi dáng 3 khung ở 30 fps; độ sần thay đổi ở mỗi nấc, dấu vân tay đổi chỗ mỗi 0.4 s.\n- Thứ cần giữ: chất lỏng và hơi nước cũng là khối đặc, nặn thành dây đất xoắn dày mỏng không đều.\n- Máy quay: đứng yên, chúi xuống mặt bàn 21°, có vignette nhẹ quanh mép.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `62-claymation`. Code vẽ nằm ở `src/styles/3d/clay-and-lidar.ts`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/3d/clay-and-lidar.ts",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story",
+    "3d"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-lidar-survey",
+   "title": {
+    "en": "Lidar survey scan",
+    "vi": "Bản quét lidar"
+   },
+   "summary": {
+    "en": "A glowing point cloud on black, coloured by height, swept by a scanning beam as the camera slowly orbits.",
+    "vi": "Đám mây điểm phát sáng trên nền đen, tô màu theo độ cao, được tia quét lướt qua khi máy quay xoay chậm."
+   },
+   "prompt": {
+    "orig": "# Lidar survey scan\n\nA glowing point cloud on black, coloured by height, swept by a scanning beam as the camera slowly orbits.\n\nMake a five-second, silent film in this look with a scene of my own. Style 80 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: the whole scene exists only as laser return points; suited to tech, mapping, architecture and discovery reveals.\n- Palette: black ground; points run blue, cyan, green, yellow to orange-red with height, the liquid is solid orange and vapour pale blue.\n- Surface: sample points on each mesh, keep only those the sensor can see, and cut objects into thin horizontal scan bands.\n- Background: concentric rings on gently uneven ground around an off-centre sensor, with data shadows behind objects and a few boxes and cylinders.\n- Light: additive points with bloom; a beam swings back and forth about every 2.3 s and points it just crossed flare several times brighter.\n- Camera: looks down 25° and turns from -13° to 9° over 5 s around the subject.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `80-lidar-survey`. Its drawing code is in `src/styles/3d/clay-and-lidar.ts`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Bản quét lidar\n\nĐám mây điểm phát sáng trên nền đen, tô màu theo độ cao, được tia quét lướt qua khi máy quay xoay chậm.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 80 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: cả cảnh chỉ tồn tại dưới dạng điểm laser phản hồi; hợp chủ đề công nghệ, bản đồ, kiến trúc, màn khám phá.\n- Bảng màu: nền đen; điểm chuyển từ lam, lơ, lục, vàng đến đỏ cam theo độ cao, chất lỏng màu cam đặc, hơi nước xanh nhạt.\n- Bề mặt: lấy mẫu điểm trên từng mesh, chỉ giữ điểm cảm biến nhìn thấy được, chia vật thành các dải quét ngang mảnh.\n- Nền: các vòng đồng tâm trên mặt đất hơi gồ ghề quanh cảm biến đặt lệch, có vùng khuất sau vật và vài khối hộp, trụ.\n- Ánh sáng: điểm cộng sáng kèm bloom; một tia quét đảo qua lại chu kỳ khoảng 2.3 s, điểm vừa bị quét loé sáng gấp vài lần.\n- Máy quay: chúi xuống 25° và xoay từ -13° đến 9° quanh chủ thể trong 5 s.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `80-lidar-survey`. Code vẽ nằm ở `src/styles/3d/clay-and-lidar.ts`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/3d/clay-and-lidar.ts",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story",
+    "3d"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-silent-film",
+   "title": {
+    "en": "Silent film",
+    "vi": "Phim câm"
+   },
+   "summary": {
+    "en": "Black and white 1920s film with a stage curtain, intertitle cards, iris transitions, flicker and scratches.",
+    "vi": "Phim đen trắng thập niên 1920 có màn sân khấu, bảng chữ xen cảnh, chuyển cảnh iris, nhấp nháy và vết xước."
+   },
+   "prompt": {
+    "orig": "# Silent film\n\nBlack and white 1920s film with a stage curtain, intertitle cards, iris transitions, flicker and scratches.\n\nMake a five-second, silent film in this look with a scene of my own. Style 70 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: a 1920s silent film shot on a stage set in soft silver greys; suited to vintage stories, announcements and comedy beats.\n- Surface: greyscale gradients for metal and clay, patterned wallpaper, dark curtains at both sides, a tablecloth, and a 1.5 px blur over the scene.\n- Text: intertitle cards in Limelight, cream on black with a double frame and corner flourishes, at 0–0.53 s and 3.2–3.73 s.\n- Order: a title card, an iris opens from 0.53 to 0.93 s, the action plays, a second card interrupts, then the iris closes from 4.47 s.\n- Movement: redraw every 2 frames at 30 fps and shake the whole picture a few pixels, like an unsteady film gate.\n- Finish: a dark oval matte, random flicker from a black layer at 0.04–0.24, overlay grain, up to 4 scratches and 7 dust flecks per drawing.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `70-silent-film`. Its drawing code is in `src/styles/graphic-and-cinema/graphic-and-cinema.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Phim câm\n\nPhim đen trắng thập niên 1920 có màn sân khấu, bảng chữ xen cảnh, chuyển cảnh iris, nhấp nháy và vết xước.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 70 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: phim câm thập niên 1920 quay trên sân khấu với sắc xám bạc mềm; hợp chuyện hoài cổ, thông báo, đoạn hài.\n- Bề mặt: gradient xám cho kim loại và gốm, giấy dán tường hoa văn, màn tối hai bên, khăn trải bàn, blur 1.5 px phủ cả cảnh.\n- Chữ: bảng chữ xen cảnh dùng Limelight, màu kem trên đen, khung đôi có hoa văn góc, hiện lúc 0–0.53 s và 3.2–3.73 s.\n- Trình tự: bảng tiêu đề, iris mở từ 0.53 đến 0.93 s, hành động diễn ra, bảng thứ hai chen vào, rồi iris khép từ 4.47 s.\n- Chuyển động: vẽ lại mỗi 2 khung ở 30 fps và rung cả hình vài pixel, như phim chạy không vững trong máy chiếu.\n- Hoàn thiện: khung oval tối, nhấp nháy ngẫu nhiên bằng lớp đen 0.04–0.24, hạt kiểu overlay, tối đa 4 vết xước và 7 đốm bụi mỗi hình.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `70-silent-film`. Code vẽ nằm ở `src/styles/graphic-and-cinema/graphic-and-cinema.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/graphic-and-cinema/graphic-and-cinema.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-newsreel",
+   "title": {
+    "en": "Vintage newsreel",
+    "vi": "Phim thời sự xưa"
+   },
+   "summary": {
+    "en": "Sepia 1940s newsreel with a spinning front page, hard punch-ins, slanted headline banners and film damage.",
+    "vi": "Phim thời sự nâu sepia thập niên 1940 có trang báo xoay, cắt cận dứt khoát, băng tít nghiêng và phim xước."
+   },
+   "prompt": {
+    "orig": "# Vintage newsreel\n\nSepia 1940s newsreel with a spinning front page, hard punch-ins, slanted headline banners and film damage.\n\nMake a five-second, silent film in this look with a scene of my own. Style 71 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: scratched 1940s reportage with hard light and heavy black shadows; suited to big announcements, recaps and mock-historic teasers.\n- Background: a dark brick wall and plank floor; the subject is grey with black shadow sides, white highlight bars and a hard offset cast shadow.\n- Order: a newspaper page spins in by 0.47 s and flies off at 0.8–1.07 s; hard punch-ins follow at 1.4, 2.4 and 3.47 s.\n- Text: at each cut a black banner tilted -3° with white rules slams in from the left, Oswald Bold 118 px; the front page uses Alfa Slab One.\n- Movement: every shot creeps inward and shakes with random jitter; a pale diagonal wipe crosses the screen for 0.2 s around each cut.\n- Finish: sepia #b89b6a multiplied at 0.22, flickering darkness, heavy vignette, grain, up to 13 scratches, 20 flecks and a stray hair.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `71-newsreel`. Its drawing code is in `src/styles/graphic-and-cinema/graphic-and-cinema.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Phim thời sự xưa\n\nPhim thời sự nâu sepia thập niên 1940 có trang báo xoay, cắt cận dứt khoát, băng tít nghiêng và phim xước.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 71 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: phóng sự thập niên 1940 xước xát, đèn gắt, bóng đen đậm; hợp thông báo lớn, điểm tin, teaser giả sử liệu.\n- Nền: tường gạch tối và sàn ván; chủ thể màu xám, mặt tối đen, vệt sáng trắng và bóng đổ cứng lệch sang bên.\n- Trình tự: trang báo xoay vào xong lúc 0.47 s và bay đi ở 0.8–1.07 s; tiếp theo là các cú cắt cận lúc 1.4, 2.4 và 3.47 s.\n- Chữ: mỗi lần cắt, băng đen nghiêng -3° có kẻ trắng lao vào từ trái, Oswald Bold 118 px; trang báo dùng Alfa Slab One.\n- Chuyển động: mỗi cảnh từ từ đẩy vào và rung ngẫu nhiên; một vệt wipe chéo màu nhạt quét ngang màn hình trong 0.2 s ở mỗi lần cắt.\n- Hoàn thiện: phủ sepia #b89b6a kiểu multiply 0.22, độ tối nhấp nháy, vignette đậm, hạt phim, tối đa 13 vết xước, 20 đốm và một sợi tóc.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `71-newsreel`. Code vẽ nằm ở `src/styles/graphic-and-cinema/graphic-and-cinema.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/graphic-and-cinema/graphic-and-cinema.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-pixel-art-rpg",
+   "title": {
+    "en": "Pixel art RPG",
+    "vi": "Pixel art game nhập vai"
+   },
+   "summary": {
+    "en": "Chunky pixel sprites in a cosy inn with a torch, an idle character and a typewriter dialogue box.",
+    "vi": "Sprite pixel to hạt trong quán trọ ấm cúng có đuốc, nhân vật đứng chờ và hộp thoại chạy chữ."
+   },
+   "prompt": {
+    "orig": "# Pixel art RPG\n\nChunky pixel sprites in a cosy inn with a torch, an idle character and a typewriter dialogue box.\n\nMake a five-second, silent film in this look with a scene of my own. Style 64 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: a 16-bit role-playing game scene: render into a 108×135 pixel buffer and upscale 10 times with no smoothing.\n- Palette: a fixed 24 colours, including #15101f, #4b3763, #a05f35, #d2924f, #f5c96a, #fff1c9, #101b45 and #3f85ad.\n- Surface: sprites use four tones with checkerboard dithering between them and a 1-pixel dark outline.\n- Background: a stone-brick inn wall, night window, shelf of bottles, plank floor and counter, with an original chibi shopkeeper.\n- Movement: action updates every 3 frames, rotation snaps to 9.5° steps, the torch has three flame drawings, the character bobs, blinks and hops.\n- Text: a bottom dialogue box in a hand-made 3×5 pixel font types one letter every 1.2 frames, then blinks a small arrow.\n- Finish: add twinkling cross-shaped sparkles when the goal is reached.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `64-pixel-art-rpg`. Its drawing code is in `src/styles/screens/pixel.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Pixel art game nhập vai\n\nSprite pixel to hạt trong quán trọ ấm cúng có đuốc, nhân vật đứng chờ và hộp thoại chạy chữ.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 64 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: cảnh game nhập vai 16-bit: vẽ vào bộ đệm 108×135 pixel rồi phóng to 10 lần, không làm mịn.\n- Bảng màu: cố định 24 màu, gồm #15101f, #4b3763, #a05f35, #d2924f, #f5c96a, #fff1c9, #101b45 và #3f85ad.\n- Bề mặt: sprite dùng bốn sắc độ, chuyển sắc bằng dithering kiểu bàn cờ, viền tối dày 1 pixel.\n- Nền: tường đá quán trọ, cửa sổ đêm, kệ chai lọ, sàn ván và quầy, có một chủ quán chibi tự thiết kế.\n- Chuyển động: hành động cập nhật mỗi 3 khung, góc xoay nhảy nấc 9.5°, đuốc có ba hình lửa, nhân vật nhún, chớp mắt và nhảy.\n- Chữ: hộp thoại ở đáy dùng font pixel 3×5 tự làm, gõ một chữ mỗi 1.2 khung rồi nhấp nháy mũi tên nhỏ.\n- Hoàn thiện: thêm tia lấp lánh hình chữ thập nhấp nháy khi đạt mục tiêu.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `64-pixel-art-rpg`. Code vẽ nằm ở `src/styles/screens/pixel.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/screens/pixel.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-microscope",
+   "title": {
+    "en": "Microscope view",
+    "vi": "Góc nhìn kính hiển vi"
+   },
+   "summary": {
+    "en": "A round eyepiece view of drifting bubbles and specks as warm liquid floods across a grainy surface.",
+    "vi": "Thị kính tròn nhìn thấy bọt và hạt li ti trôi khi chất lỏng ấm lan khắp bề mặt sần hạt."
+   },
+   "prompt": {
+    "orig": "# Microscope view\n\nA round eyepiece view of drifting bubbles and specks as warm liquid floods across a grainy surface.\n\nMake a five-second, silent film in this look with a scene of my own. Style 81 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: brightfield microscopy in a circular lens on black; retell the subject as what happens on a slide, good for science and material stories.\n- Surface: a pale grain plate #e6d6b6; amber liquid with blurred milky swirls, globules with bright cores and dark rings, and jagged brown fragments.\n- Movement: the slide drifts steadily, specks jiggle like Brownian motion, a wobbly flood front with a bright meniscus spreads, drops leave ripples.\n- Order: things outside the focal plane appear only as soft shadows or condensation beads; vapour rises as blurred pale droplets late on.\n- Camera: focus racks from 9 px of blur to sharp in the first 0.53 s and softens briefly near 3.47 s.\n- Finish: crosshair ruler with ticks and no numbers, edge falloff, thin red and blue colour fringes and a slowly turning knurled ring.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `81-microscope`. Its drawing code is in `src/styles/screens/microscope.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Góc nhìn kính hiển vi\n\nThị kính tròn nhìn thấy bọt và hạt li ti trôi khi chất lỏng ấm lan khắp bề mặt sần hạt.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 81 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: kính hiển vi trường sáng trong ống kính tròn trên nền đen; kể lại chủ thể như chuyện trên lam kính, hợp khoa học, vật liệu.\n- Bề mặt: nền hạt nhạt #e6d6b6; chất lỏng hổ phách có vân sữa nhoè, giọt cầu lõi sáng viền tối và mảnh vụn nâu lởm chởm.\n- Chuyển động: lam kính trôi đều, hạt rung kiểu Brown, mép chất lỏng gợn sóng có viền khum sáng lan ra, giọt rơi để lại gợn tròn.\n- Trình tự: thứ nằm ngoài mặt phẳng nét chỉ hiện thành bóng mờ hoặc hạt ngưng tụ; cuối đoạn, hơi nước bốc lên thành giọt nhạt nhoè.\n- Máy quay: kéo nét từ blur 9 px đến sắc trong 0.53 s đầu và hơi mờ lại một lúc quanh mốc 3.47 s.\n- Hoàn thiện: thước chữ thập có vạch, không số, tối dần về rìa, viền sai sắc đỏ và xanh mảnh, vòng khía xoay chậm.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `81-microscope`. Code vẽ nằm ở `src/styles/screens/microscope.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/screens/microscope.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "explainer",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-hologram-hud",
+   "title": {
+    "en": "Hologram HUD",
+    "vi": "HUD hologram"
+   },
+   "summary": {
+    "en": "A cyan wireframe hologram with spinning meridians, scanlines, gauges and readouts tracking the action.",
+    "vi": "Hologram khung dây màu lơ với kinh tuyến xoay, scanline, đồng hồ đo và số liệu bám theo hành động."
+   },
+   "prompt": {
+    "orig": "# Hologram HUD\n\nA cyan wireframe hologram with spinning meridians, scanlines, gauges and readouts tracking the action.\n\nMake a five-second, silent film in this look with a scene of my own. Style 84 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: a sci-fi instrument panel projecting the subject as a wireframe; suited to tech products, progress, status and data moments.\n- Palette: cyan #49e8ff, dim teal #1b89a6 and orange #ffb03a for liquid and live values, on a radial dark from #0a3144 to #01060b.\n- Line: build shapes from rings and meridians; back lines 1.6 px at 0.34, front lines 2.6 px at 0.95, meridians rotating.\n- Text: Share Tech Mono step chips that light up in turn, a target reticle with a tag, percentage readouts, a radial gauge and a live line graph.\n- Light: a two-layer glow, an upward emitter beam over pad rings, 0.9–1 flicker and an occasional sideways glitch.\n- Finish: a faint 40 px dot grid, corner brackets, a tick ruler and horizontal scanlines every 6 px over everything.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `84-hologram-hud`. Its drawing code is in `src/styles/screens/hologram.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# HUD hologram\n\nHologram khung dây màu lơ với kinh tuyến xoay, scanline, đồng hồ đo và số liệu bám theo hành động.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 84 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: bảng điều khiển viễn tưởng chiếu chủ thể thành khung dây; hợp sản phẩm công nghệ, tiến trình, trạng thái, số liệu.\n- Bảng màu: lơ #49e8ff, xanh mờ #1b89a6, cam #ffb03a cho chất lỏng và giá trị đang chạy, trên nền toả tối từ #0a3144 đến #01060b.\n- Nét vẽ: dựng hình bằng vòng tròn và kinh tuyến; nét phía sau 1.6 px độ mờ 0.34, nét trước 2.6 px độ mờ 0.95, kinh tuyến xoay.\n- Chữ: Share Tech Mono cho các ô bước sáng lần lượt, vòng ngắm có nhãn, số phần trăm, đồng hồ tròn và đồ thị đường chạy trực tiếp.\n- Ánh sáng: glow hai lớp, chùm sáng từ đế phát hắt lên trên các vòng, nhấp nháy 0.9–1 và thỉnh thoảng giật ngang.\n- Hoàn thiện: lưới chấm mờ 40 px, ngoặc góc, thước vạch và scanline ngang mỗi 6 px phủ toàn khung.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `84-hologram-hud`. Code vẽ nằm ở `src/styles/screens/hologram.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/screens/hologram.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "explainer",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-circuit-board",
+   "title": {
+    "en": "Circuit board",
+    "vi": "Bảng mạch điện tử"
+   },
+   "summary": {
+    "en": "A green circuit board where objects are components and flow is a glowing current along gold traces.",
+    "vi": "Bảng mạch xanh lá nơi vật thể là linh kiện và dòng chảy là dòng điện sáng chạy trên đường mạch vàng."
+   },
+   "prompt": {
+    "orig": "# Circuit board\n\nA green circuit board where objects are components and flow is a glowing current along gold traces.\n\nMake a five-second, silent film in this look with a scene of my own. Style 85 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: a macro view of a printed circuit board; redraw the subject as chips and parts, good for tech, process flows and pipelines.\n- Palette: board #0b3b2a, copper #2a9a68, gold #d9b25a, chip black #17181c, silkscreen #eaf4e6 and hot current #ffcf6b.\n- Background: traces turning at 45° with parallel buses, gold vias, chips with silver pins, small surface-mount parts and a woven fibre noise.\n- Movement: faint pulses run along idle traces; the main route lights from start to end in 0.4 s and carries moving dashes, then drains.\n- Order: progress fills a stack of 9 charge bars, then a red LED turns on; vapour is serpentine traces lighting up one by one.\n- Text: short silkscreen labels in Share Tech Mono on chips and beside the route.\n- Light: a two-layer glow only on live current and LEDs, with a diagonal sheen sliding across the board.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `85-circuit-board`. Its drawing code is in `src/styles/screens/circuit.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Bảng mạch điện tử\n\nBảng mạch xanh lá nơi vật thể là linh kiện và dòng chảy là dòng điện sáng chạy trên đường mạch vàng.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 85 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: cận cảnh bảng mạch in; vẽ lại chủ thể thành chip và linh kiện, hợp công nghệ, sơ đồ quy trình, pipeline.\n- Bảng màu: nền mạch #0b3b2a, đồng #2a9a68, vàng #d9b25a, đen chip #17181c, chữ lụa #eaf4e6 và dòng nóng #ffcf6b.\n- Nền: đường mạch bẻ góc 45° cùng các bus song song, lỗ via vàng, chip chân bạc, linh kiện dán nhỏ và noise sợi dệt.\n- Chuyển động: xung mờ chạy trên các đường rỗi; tuyến chính sáng từ đầu đến cuối trong 0.4 s, có nét đứt chạy, rồi tắt dần từ đầu.\n- Trình tự: tiến trình thắp dần cột 9 vạch sạc, rồi LED đỏ bật; hơi nước là các đường mạch uốn lượn sáng lần lượt.\n- Chữ: nhãn lụa ngắn bằng Share Tech Mono trên chip và cạnh tuyến mạch.\n- Ánh sáng: glow hai lớp chỉ cho dòng điện đang chạy và LED, thêm vệt bóng chéo trượt qua mặt mạch.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `85-circuit-board`. Code vẽ nằm ở `src/styles/screens/circuit.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/screens/circuit.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "explainer",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-liquid-motion",
+   "title": {
+    "en": "Liquid motion",
+    "vi": "Chuyển động chất lỏng"
+   },
+   "summary": {
+    "en": "Glossy gooey shapes that stretch, splash, pinch off and merge on a deep purple background.",
+    "vi": "Hình khối bóng dẻo kéo giãn, bắn toé, tách giọt rồi nhập lại trên nền tím đậm."
+   },
+   "prompt": {
+    "orig": "# Liquid motion\n\nGlossy gooey shapes that stretch, splash, pinch off and merge on a deep purple background.\n\nMake a five-second, silent film in this look with a scene of my own. Style 87 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: every part is soft glossy fluid; suited to playful brand idents, drinks, beauty and abstract transitions.\n- Surface: a gooey SVG filter (blur, then alpha multiplied by 30 minus 13) fuses nearby shapes, and specular lighting from the upper left adds gloss.\n- Palette: background #25094c to #0d1f4a, liquid #f0a02a, coral #e7774a, mint #7fe6d0 and lilac-white #f7ecff.\n- Background: large dim blobs drift slowly and merge behind the subject.\n- Movement: moving objects stretch along their speed, up to 34% wider and 20% flatter, and keep a slight wobble at rest.\n- Order: streams are chains of blobs with drips at the end, filling has a sloshing wavy top and arcing splash drops, vapour is bubbles that pinch off.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `87-liquid-motion`. Its drawing code is in `src/styles/print-and-abstract/abstract.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Chuyển động chất lỏng\n\nHình khối bóng dẻo kéo giãn, bắn toé, tách giọt rồi nhập lại trên nền tím đậm.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 87 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: mọi bộ phận đều là chất lỏng mềm và bóng; hợp ident thương hiệu vui, đồ uống, làm đẹp, chuyển cảnh trừu tượng.\n- Bề mặt: filter gooey bằng SVG (blur rồi nhân alpha 30 trừ 13) làm các hình gần nhau dính lại, specular từ góc trên trái tạo độ bóng.\n- Bảng màu: nền từ #25094c đến #0d1f4a, chất lỏng #f0a02a, san hô #e7774a, xanh bạc hà #7fe6d0 và trắng tím #f7ecff.\n- Nền: các khối lớn màu tối trôi chậm và nhập vào nhau phía sau chủ thể.\n- Chuyển động: vật di chuyển giãn theo tốc độ, rộng thêm tối đa 34% và dẹt đi 20%, đứng yên vẫn hơi rung rinh.\n- Trình tự: dòng chảy là chuỗi giọt, cuối dòng nhỏ giọt; khi rót đầy mặt nước sóng sánh, bắn giọt hình vòng cung, hơi là bong bóng tách ra.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `87-liquid-motion`. Code vẽ nằm ở `src/styles/print-and-abstract/abstract.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/print-and-abstract/abstract.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "as-generative-abstract",
+   "title": {
+    "en": "Generative abstract",
+    "vi": "Trừu tượng generative"
+   },
+   "summary": {
+    "en": "Thousands of tiny glowing strokes and particles in a flow field gather into the subject, then burst apart.",
+    "vi": "Hàng nghìn nét và hạt nhỏ phát sáng trong flow field tụ lại thành chủ thể rồi nổ tung."
+   },
+   "prompt": {
+    "orig": "# Generative abstract\n\nThousands of tiny glowing strokes and particles in a flow field gather into the subject, then burst apart.\n\nMake a five-second, silent film in this look with a scene of my own. Style 89 of the open animation-styles library, drawn entirely in code with Remotion.\n\n- Look: generative art on canvas where forms are only dense particles with additive blending; suited to data, AI, music and event openers.\n- Background: on #04050b, a grid of short strokes every 30 px, 2.8 px wide and 7–20 px long, turning with slow sine waves.\n- Movement: the field swirls around the main object and streams along the action, shifting from blue toward orange where energy is high.\n- Order: 3200 points fly in from random places and form the subject within 1.13 s, then burst outward between 3.4 and 4.2 s.\n- Palette: cyan #7fe9ff points, dim rust #a2492a points that light to #ffae3a as progress passes them, pale #e6eeff vapour.\n- Keep: use a seeded random generator so every frame renders the same; add ripple rings on surfaces and streak particles for streams.\n\n## Steps\n\n1. If you can run commands, download https://github.com/deenukhan/animation-styles, read SKILL.md and start from the style `89-generative-abstract`. Its drawing code is in `src/styles/print-and-abstract/abstract.tsx`.\n2. The sample film shows a kettle pouring tea into a clay cup. Replace it with my subject and my action, and redraw them in this look. A filter over an ordinary drawing is not enough.\n3. Size: 1080×1350, 30 frames per second, 5 seconds, unless I ask for another format.\n4. Show me three stills before the full film.\n5. Fix what looks wrong, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Trừu tượng generative\n\nHàng nghìn nét và hạt nhỏ phát sáng trong flow field tụ lại thành chủ thể rồi nổ tung.\n\nLàm một phim 5 giây, không tiếng, theo phong cách này với cảnh của riêng tôi. Đây là phong cách 89 trong thư viện mở animation-styles, vẽ hoàn toàn bằng code với Remotion.\n\n- Phong cách: nghệ thuật generative trên canvas, hình khối chỉ là hạt dày đặc hoà cộng sáng; hợp dữ liệu, AI, âm nhạc, mở màn sự kiện.\n- Nền: trên màu #04050b, lưới nét ngắn cách nhau 30 px, rộng 2.8 px, dài 7–20 px, xoay theo các sóng sin chậm.\n- Chuyển động: trường vector xoáy quanh vật chính và chảy theo hành động, chuyển từ xanh sang cam ở chỗ nhiều năng lượng.\n- Trình tự: 3200 điểm bay từ vị trí ngẫu nhiên, ghép thành chủ thể trong 1.13 s, rồi nổ tung ra ngoài trong khoảng 3.4 đến 4.2 s.\n- Bảng màu: điểm lơ #7fe9ff, điểm nâu đỏ mờ #a2492a sáng thành #ffae3a khi tiến trình đi qua, hơi nhạt #e6eeff.\n- Thứ cần giữ: dùng bộ sinh số ngẫu nhiên có seed cố định để khung nào render cũng giống nhau; thêm vòng gợn trên mặt và vệt hạt cho dòng chảy.\n\n## Các bước\n\n1. Nếu chạy được lệnh, tải https://github.com/deenukhan/animation-styles, đọc SKILL.md và bắt đầu từ phong cách `89-generative-abstract`. Code vẽ nằm ở `src/styles/print-and-abstract/abstract.tsx`.\n2. Phim mẫu có ấm nước rót trà vào chiếc cốc đất. Thay bằng chủ thể và hành động của tôi, rồi vẽ lại theo phong cách này. Phủ bộ lọc lên hình vẽ thường là chưa đủ.\n3. Kích thước: 1080×1350, 30 khung hình mỗi giây, 5 giây, trừ khi tôi yêu cầu khổ khác.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Sửa chỗ chưa ổn rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng đúng phong cách và chuyển động này trong một file HTML."
+   },
+   "source_url": "https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/src/styles/print-and-abstract/abstract.tsx",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Deenu Khan (@neuraltech.ai); README: every frame is drawn by code, no image or video model.",
+   "engines": [
+    "remotion"
+   ],
+   "focus": [
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "story"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Remotion (React, SVG, Canvas)",
+    "aspect": "4:5",
+    "duration_s": 5
+   }
+  }
+ ]
+}

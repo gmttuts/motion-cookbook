@@ -347,6 +347,31 @@
       f("brand", ["Tên hoặc sản phẩm cần xuất hiện", "Name or product to include"], ["Tiệm Nhà Lá", "Leaf House"], { half: 1, opt: 1, m: ["Tên hoặc sản phẩm", "Name or product"] }), len("6 giây", "6 seconds")],
       needs: ["Thêm bộ biên dịch C++, Python và FFmpeg, đều miễn phí; trợ lý sẽ chỉ cách cài. Không cần card đồ hoạ.", "Also a C++ compiler, Python and FFmpeg, all free; the assistant will show you how to install them. No graphics card needed."],
       rules: (c) => [c._("Cảnh trong mẫu chỉ là ví dụ: giữ chất liệu, ánh sáng và nhịp, thay bằng cảnh của tôi.", "The scene in the template is only an example: keep the material, light and timing, and use my scene."), c._("Gửi tôi ba ảnh tĩnh trước, tôi đồng ý rồi mới xuất cả đoạn.", "Send me three stills first and render the whole shot only after my OK.")] },
+    "animation-styles": { fields: [
+      f("scene", ["Cảnh của bạn: ai, làm gì, ở đâu", "Your scene: who, does what, where"], ["Cô chủ tiệm tưới chậu trầu bà bên cửa sổ", "A shop owner waters a plant by the window"], { area: 2, m: ["Cảnh", "Scene"] }),
+      f("brand", ["Tên hoặc sản phẩm cần xuất hiện", "Name or product to include"], ["Tiệm Nhà Lá", "Leaf House"], { half: 1, opt: 1, m: ["Tên hoặc sản phẩm", "Name or product"] }), len("5 giây", "5 seconds")],
+      needs: ["Thêm Node.js, miễn phí; trợ lý sẽ chỉ cách cài.", "Also Node.js, which is free; the assistant will show you how to install it."],
+      rules: (c) => [c._("Ấm trà và chiếc cốc trong mẫu chỉ là ví dụ: giữ nét vẽ, màu và nhịp, thay bằng cảnh của tôi.", "The kettle and cup in the template are only an example: keep the drawing, colours and timing, and use my scene.")] },
+    "astra-animation-styles": { fields: [
+      f("scene", ["Ý tưởng của bạn: ai, làm gì, ở đâu", "Your idea: who, does what, where"], ["Chú mèo cam đạp xe giao hoa qua cầu", "An orange cat delivers flowers by bike over a bridge"], { area: 2, m: ["Ý tưởng của tôi", "My idea"] }), len("6 giây, lặp lại", "6 seconds, looping")],
+      rules: (c) => [c._("Đặt ý tưởng trên vào ô “Ý TƯỞNG CỦA TÔI” trong mẫu, thay cho phi hành gia.", "Put the idea above in the template's “MY IDEA” slot, instead of the astronaut.")] },
+    "claymation": { fields: [
+      f("scene", ["Cảnh đất nặn của bạn", "Your clay scene"], ["Bát phở bốc khói, đôi đũa gắp bánh phở lên", "A steaming bowl of pho, chopsticks lifting the noodles"], { area: 2, m: ["Cảnh", "Scene"] }),
+      f("brand", ["Chữ hoặc tên nặn bằng đất", "Words or a name made of clay"], ["Phở Nhà Mây", "Cloud Kitchen"], { half: 1, opt: 1, m: ["Chữ đất nặn", "Clay words"] }), len("4 giây, lặp lại", "4 seconds, looping")],
+      rules: (c) => [c._("Cảnh trong mẫu chỉ là ví dụ: giữ chất đất nặn, ánh sáng và nhịp, thay bằng cảnh của tôi.", "The scene in the template is only an example: keep the clay, light and timing, and use my scene.")] },
+    "launch-video-skills": { fields: [
+      f("brand", ["Tên sản phẩm hoặc thương hiệu", "Product or brand name"], ["Tiệm Nhà Lá", "Leaf House"], { half: 1, m: ["Tên", "Name"] }), len("2 giây", "2 seconds"),
+      f("words", ["Chữ và số cần hiện ra, mỗi dòng một ý", "Words and numbers to show, one per line"], ["Cây xanh giao trong ngày\nHơn 1.200 khách đã mua\ntiemnhala.vn", "Plants delivered the same day\nOver 1,200 customers\nleafhouse.com"], { area: 3, m: ["Chữ hiện ra", "Text to show"] })],
+      needs: ["Thêm Node.js, miễn phí; trợ lý sẽ chỉ cách cài.", "Also Node.js, which is free; the assistant will show you how to install it."],
+      rules: (c) => [c._("Chỗ nào mẫu cần chữ hoặc số mà tôi chưa đưa thì hỏi tôi, đừng tự bịa.", "If the template needs words or numbers I did not give, ask me. Do not make them up.")] },
+    "dinggao-ui": { samples: 1, fields: [
+      f("words", ["Chữ hiện trong hiệu ứng, mỗi dòng một câu", "Text in the effect, one per line"], ["Trang chủ\nThực đơn\nĐặt bàn", "Home\nMenu\nBook"], { area: 3, opt: 1, m: ["Chữ hiện ra", "Text to show"] }),
+      f("brand", ["Tên thương hiệu", "Brand name"], ["Bếp Nhà Mây", "Cloud Kitchen"], { half: 1, opt: 1 })],
+      note: NOT_WIRED, rules: (c) => [c._("Không tìm được mã nguồn theo đường link trong mẫu thì nói cho tôi biết, rồi dựng theo mô tả.", "If you cannot open the source link in the template, tell me, then build it from the description.")] },
+    "instalanding": { samples: 1, fields: [
+      f("words", ["Chữ hiện ra, mỗi dòng một câu", "Text to show, one per line"], ["XIN CHÀO\nMÙA HÈ", "HELLO\nSUMMER"], { area: 2, opt: 1, m: ["Chữ hiện ra", "Text to show"] }),
+      f("scene", ["Muốn đổi hình ảnh gì", "What to change in the picture"], ["Đổi lá vàng thành hoa giấy hồng", "Pink petals instead of autumn leaves"], { area: 2, opt: 1, m: ["Đổi hình ảnh", "Change the picture"] })],
+      rules: (c) => [c._("Giữ cách chuyển động và cách người xem điều khiển của mẫu, chỉ đổi những gì tôi ghi ở trên.", "Keep how the template moves and how visitors control it; change only what I wrote above.")] },
     "lumreels": { fields: [
       f("topic", ["Video nói về gì", "What the video is about"], ["3 mẹo để dành tiền cho người mới đi làm: chuyển 10% ngay ngày lương, ghi chi tiêu mỗi tối, chờ 24 giờ trước khi mua", "3 saving tips for a first job: move 10% on payday, note what you spend each evening, wait 24 hours before buying"], { area: 3, m: ["Video nói về", "What the video is about"] }),
       f("brand", ["Tên kênh hoặc thương hiệu", "Channel or brand"], ["Tiệm Nhà Lá", "Leaf House"], { half: 1, opt: 1, m: ["Kênh hoặc thương hiệu", "Channel or brand"] }),

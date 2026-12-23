@@ -1,0 +1,281 @@
+{
+ "source": {
+  "id": "instalanding",
+  "name": "InstaLanding Motion",
+  "url": "https://github.com/RayVelez27/instalanding.ai",
+  "author": "Ray Velez",
+  "license": "MIT",
+  "license_url": "https://github.com/RayVelez27/instalanding.ai/blob/3cac384102c6241fba70ff20779f17117f38de29/LICENSE",
+  "license_evidence": "LICENSE: MIT, © 2026 Ray Velez; README: use the pages and prompts in personal and commercial work.",
+  "attribution": "From RayVelez27/instalanding.ai, MIT, © 2026 Ray Velez",
+  "snapshot": {
+   "date": "2026-12-24",
+   "commit": "3cac384102c6241fba70ff20779f17117f38de29"
+  },
+  "notes": "7 of 18 motion studies: the author's one-shot prompts, verbatim. Left out: pieces built on another designer's work (coverflow, dusk valley, neon room, conveyor, card disintegration), the Warhammer 40,000 painting, and five pieces decoded from Rive files whose origin the repository does not state. Two kept pieces name an inspiration and are drawn anew by the author: jelly squeeze (after Voicu Apostol) and stretch type (after volumkonferansen.no). Vietnamese by Motion Cookbook.",
+  "rank": 3.9
+ },
+ "items": [
+  {
+   "id": "insta-elastic-portrait-accordion",
+   "title": {
+    "en": "Portrait accordion",
+    "vi": "Accordion chân dung"
+   },
+   "summary": {
+    "en": "Five tall portrait cards where the clicked one springs wide and shows a caption, fit for editorial galleries.",
+    "vi": "Năm thẻ chân dung cao, thẻ được bấm bật rộng ra và hiện chú thích, hợp gallery kiểu tạp chí."
+   },
+   "prompt": {
+    "orig": "Build an elastic portrait accordion as one HTML file: an editorial row of five tall rounded portrait cards (\"The Portrait Edit, Vol. I\"); click one and it springs wide, zooms in a touch and reveals an italic caption, while the others squeeze thin. GSAP 3.12 from cdnjs; Google Fonts Cormorant Garamond (italic 400/500) and Inter (400/500). No other libraries, no image files.\n\nTHE STAGE\n- body is a full-height flex centre on a 135deg gradient #295fd5 → #9d8ce0, user-select none, Inter. A small mark top-left: \"The Portrait Edit\" in Cormorant italic 20px, then \"VOL. I\" in 11px caps tracked .32em, white at 85%.\n- One .group with white-space: nowrap, overflow hidden, padding 7vh 2vw 9vh. Each .item: inline-block, 15vw wide, 75vh tall, 1vw margin, 3vw radius, overflow hidden, isolation isolate, cursor pointer, a deep indigo drop shadow. ::after draws an inset 1px white hairline and a brighter top edge; ::before darkens the bottom 38% for the caption.\n- Captions (.cap) sit bottom-left, hidden: \"N° 02 — PORTRAIT\" in 10px caps tracked .34em, the name in Cormorant italic clamp(26px, 5vh, 52px), and a 36px hairline rule.\n\nTHE PORTRAITS (one SVG function, five palettes)\n- portrait(sitter, id) returns a 200x200 SVG (xMidYMid slice) with gradients namespaced by id: a background, drifting blurred orbs, then a gently breathing group with back hair, a garment, neck with shadow, ears, a face path filled with a radial skin gradient plus a side shade and a blurred rim light, highlight and blush ellipses, brows, eyes (white, gradient iris, pupil, catchlights, lids and a liner flick, all clipped to the eye shape; or closed with lashes), a nose and nostril shadow, lips from two gradient paths with highlights, then front hair and extras. A vignette and a feTurbulence grain overlay finish it.\n- Sitters: Ember (long dark waves, sunset studio, a gold pendant), Lagoon (curls built from seeded circles, deep teal, gold hoops), Velvet (burgundy bob, eyes closed, black lapels), Aurum (copper bun, round gold frames, a ribbed green collar), Nocturne (pixie crop, moonlit sky with twinkling stars, pearl drop earrings). Use a seeded PRNG so the curls and stars are the same on every load.\n- Ambient life in CSS: orbs drift (11-17s), eyes blink (scaleY .08 at 95.5% of a 6s loop), earrings sway ±5deg, the figure breathes 0.6px, stars twinkle. transform-box: fill-box so each shape moves around itself. All of it stops under prefers-reduced-motion.\n- The SVG is absolutely positioned at top 0, left 50%, width max(75vh, 100%) with a negative margin of half that, height 75vh: it stays centred and covers the card at any width.\n\nTHE MOTION\n- expand(item, i): mark every other card unclicked; tween all cards to width item.clicked ? 15vw : 8vw over 2s with ease elastic(1, 0.6); flip item.clicked; tween the clicked card to item.clicked ? 42vw : 15vw over 2.5s with ease elastic(1, 0.3). Both with overwrite: true.\n- Every caption fades out and drops 12px (0.35s, power2.in); every portrait eases back to scale 1 (1.6s, power3.out). If the card opened: its caption rises in after 0.55s (1s, power3.out) and its portrait pushes in to scale 1.06 (2.4s, power3.out, transform-origin 50% 45%).\n\nTHINGS THAT BREAK\n- Without overwrite, a quick second click leaves the first card's longer tween running after the new one ends, and two cards stay open.\n- A fixed 75vh-wide SVG is narrower than a 42vw card on wide screens, which shows the card's edges and loses its rounded corners. Size it max(75vh, 100%).\n- Namespace every gradient, clip path and filter id per portrait, or all five paint with the first one's colours.\n- Keep the row on one line (nowrap): 4 × 8vw + 42vw plus margins stays under 100vw.\n\nTHE FLOOR\n- Under prefers-reduced-motion, run the springs almost instantly and stop the ambient loops. Cards are clickable divs in the original; for production make them buttons with aria-expanded and give each SVG a label. Works at 390px wide (the widths are viewport units).",
+    "lang": "en",
+    "vi": "Dựng một accordion chân dung đàn hồi trong một file HTML: một hàng kiểu tạp chí gồm năm thẻ chân dung cao, bo góc (\"The Portrait Edit, Vol. I\"); bấm vào một thẻ thì nó bật rộng ra như lò xo, phóng to nhẹ và hiện một chú thích chữ nghiêng, còn các thẻ khác bị ép mỏng lại. GSAP 3.12 từ cdnjs; Google Fonts Cormorant Garamond (italic 400/500) và Inter (400/500). Không dùng thư viện nào khác, không dùng file ảnh.\n\nKHUNG HÌNH\n- body là một flex cao hết màn hình, căn giữa, trên nền gradient 135deg #295fd5 → #9d8ce0, user-select none, Inter. Một dấu hiệu nhỏ ở góc trên trái: \"The Portrait Edit\" bằng Cormorant italic 20px, rồi đến \"VOL. I\" chữ hoa 11px giãn chữ .32em, màu trắng 85%.\n- Một .group với white-space: nowrap, overflow hidden, padding 7vh 2vw 9vh. Mỗi .item: inline-block, rộng 15vw, cao 75vh, margin 1vw, bo góc 3vw, overflow hidden, isolation isolate, cursor pointer, đổ bóng màu chàm đậm. ::after vẽ một đường viền trắng mảnh 1px phía trong và một mép trên sáng hơn; ::before làm tối 38% phía dưới để đặt chú thích.\n- Chú thích (.cap) nằm ở góc dưới trái, mặc định ẩn: \"N° 02 — PORTRAIT\" chữ hoa 10px giãn chữ .34em, tên bằng Cormorant italic clamp(26px, 5vh, 52px), và một đường kẻ mảnh 36px.\n\nCÁC BỨC CHÂN DUNG (một hàm SVG, năm bảng màu)\n- portrait(sitter, id) trả về một SVG 200x200 (xMidYMid slice) với các gradient đặt tên theo id: một nền, các quầng tròn mờ trôi lững lờ, rồi một group thở nhẹ gồm tóc phía sau, trang phục, cổ có bóng, tai, một path khuôn mặt tô gradient da toả tròn cộng một lớp bóng bên và đèn viền làm mờ, các ellipse điểm sáng và má hồng, lông mày, mắt (tròng trắng, mống mắt gradient, con ngươi, đốm bắt sáng, mí và một nét eyeliner hất, tất cả được clip theo hình mắt; hoặc nhắm lại với hàng mi), mũi và bóng lỗ mũi, môi ghép từ hai path gradient có điểm sáng, rồi tóc mái phía trước và các phụ kiện. Trên cùng là một vignette và lớp hạt feTurbulence.\n- Người mẫu: Ember (tóc dài tối màu gợn sóng, studio ánh hoàng hôn, một mặt dây chuyền vàng), Lagoon (tóc xoăn dựng từ các hình tròn có seed, nền xanh mòng két đậm, khuyên tròn vàng), Velvet (tóc bob đỏ rượu vang, mắt nhắm, ve áo đen), Aurum (búi tóc màu đồng, kính gọng tròn vàng, cổ áo len gân màu xanh lá), Nocturne (tóc tém pixie, trời đêm có trăng với sao lấp lánh, hoa tai ngọc trai giọt). Dùng bộ sinh số ngẫu nhiên có seed cố định để tóc xoăn và sao giống nhau ở mỗi lần tải.\n- Sự sống nền bằng CSS: các quầng tròn trôi (11-17s), mắt chớp (scaleY .08 tại 95.5% của vòng lặp 6s), hoa tai lắc ±5deg, người mẫu thở 0.6px, sao lấp lánh. Dùng transform-box: fill-box để mỗi hình chuyển động quanh chính nó. Tất cả dừng lại khi có prefers-reduced-motion.\n- SVG đặt absolute tại top 0, left 50%, rộng max(75vh, 100%) với margin âm bằng một nửa giá trị đó, cao 75vh: luôn nằm giữa và phủ kín thẻ ở mọi bề rộng.\n\nCHUYỂN ĐỘNG\n- expand(item, i): đánh dấu mọi thẻ khác là chưa bấm; tween tất cả thẻ về bề rộng item.clicked ? 15vw : 8vw trong 2s với ease elastic(1, 0.6); đảo item.clicked; tween thẻ được bấm đến item.clicked ? 42vw : 15vw trong 2.5s với ease elastic(1, 0.3). Cả hai đều dùng overwrite: true.\n- Mọi chú thích mờ dần và hạ xuống 12px (0.35s, power2.in); mọi chân dung trở về scale 1 (1.6s, power3.out). Nếu thẻ vừa mở: chú thích của nó trồi lên sau 0.55s (1s, power3.out) và chân dung tiến vào đến scale 1.06 (2.4s, power3.out, transform-origin 50% 45%).\n\nNHỮNG CHỖ DỄ HỎNG\n- Không có overwrite, bấm nhanh lần thứ hai sẽ khiến tween dài hơn của thẻ đầu vẫn chạy sau khi tween mới kết thúc, và hai thẻ cùng ở trạng thái mở.\n- SVG cố định rộng 75vh sẽ hẹp hơn thẻ 42vw trên màn hình rộng, làm lộ mép và mất góc bo của thẻ. Đặt kích thước max(75vh, 100%).\n- Đặt tên riêng theo từng chân dung cho mọi id gradient, clip path và filter, nếu không cả năm sẽ tô bằng màu của bức đầu tiên.\n- Giữ cả hàng trên một dòng (nowrap): 4 × 8vw + 42vw cộng margin vẫn dưới 100vw.\n\nMỨC TỐI THIỂU\n- Khi có prefers-reduced-motion, cho các spring chạy gần như tức thì và dừng các vòng lặp nền. Trong bản gốc thẻ là div bấm được; khi làm bản chính thức hãy đổi thành button có aria-expanded và gắn label cho mỗi SVG. Chạy tốt ở bề rộng 390px (các bề rộng tính theo đơn vị viewport)."
+   },
+   "source_url": "https://github.com/RayVelez27/instalanding.ai/blob/3cac384102c6241fba70ff20779f17117f38de29/motion/elastic-portrait-accordion/PROMPT.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Ray Velez; README: use the pages and prompts in personal and commercial work.",
+   "engines": [
+    "gsap",
+    "html-css"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "gallery",
+    "spring",
+    "product"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, GSAP",
+    "aspect": "16:9",
+    "duration_s": 7
+   }
+  },
+  {
+   "id": "insta-hello-world-water",
+   "title": {
+    "en": "Words from water",
+    "vi": "Chữ từ nước"
+   },
+   "summary": {
+    "en": "A pool seen from above where water rises into words and collapses into ripples, with leaves, rain and splashes.",
+    "vi": "Hồ nước nhìn từ trên, nước dâng thành chữ rồi tan thành gợn sóng, có lá, mưa và nước bắn."
+   },
+   "prompt": {
+    "orig": "Build an interactive pool seen from straight above, where the water rises into the word HELLO, holds, collapses into ripples, and then rises into WORLD, in a loop. One HTML file, three.js 0.180 as an ES module from jsdelivr, no images.\n\nTHE STAGE\n- Page #eef0ec, a canvas centred at min(900px, 90vw, 123vh) wide with a 20:13 aspect and a soft teal shadow. A perspective camera (42°) looking straight down, fitted so the 8 × 5.2 pool fills it. ACES tone mapping, sRGB output.\n- If WebGL 2 or float render targets are missing, show a plain error message instead.\n\nTHE SIMULATION (GPU)\n- A 256×256 half-float height field ping-ponged between two render targets at a fixed 1/120s step (accumulate dt, cap 1/20). Red is height, green is velocity.\n- Each step: velocity += laplacian (weighted for the non-square cells) × 1.21 × dt, damped by exp(−0.64 dt); then a spring toward the word: velocity += (mask.r × letterHeight × form − height) × 95 × pull × dt with pull = form × (0.18 + 0.82 × mask.g), extra damping exp(−4 pull dt); height += velocity × dt. Up to 16 queued impulses per step add (1 − q) e^−q bumps.\n- Word masks: draw the word in 900-weight Arial Black on a 256 canvas, scaled vertically by 8/5.2 so letters stay square on the water; a light blur for the letter (r) and a wide normalised blur for the pull (g).\n\nTHE TIMELINE\n- form eases up over 2.8s (smootherstep), holds 3.8s, then lets go fast (9× the rise rate) for 1.6s, rests 1s, and the next word takes over. While rising, fine spray lifts off the strokes; on release, 11 splashes burst at random points of the word and push the leaves away.\n- An ambient sum of ten directional sine waves (domain-warped, sheltered, and calmed 72% while the word stands) rides on top, in the shader and in a matching CPU function so floating things bob in sync.\n\nRENDERING\n- The water mesh (256×256 plane) displaces by the height map plus ambient waves; normals by central differences.\n- Fragment: refract the view ray (1/1.333) into a box basin (floor at −1.35, walls at ±4 / ±2.6) with procedural tiles (two teals, darker grout), wall caustics, ambient occlusion near edges, absorption exp(−(0.34, 0.075, 0.032) t), and soft shadows from leaves and splashes projected along the sun. Reflect into a generated sky with Fresnel (0.02037 + 0.97963 (1 − cos)^5), a sharp sun highlight, and lift raised water brighter and greener with a pale rim on steep flanks so the word reads.\n- Caustics: a second pass renders the same grid refracted to the floor into a 1024 target, intensity = area before refraction ÷ area after (dFdx/dFdy cross products), additive.\n- The sun drifts slowly round; a hemisphere light and a sun light for the leaves and droplets.\n\nTHE LIFE IN IT\n- Splashes: instanced glassy droplets with gravity that make a small impulse where they land, plus a crown mesh (a ring of 64 quads with lobed height) that grows and fades in 0.4–0.6s.\n- Ten leaves (six afloat, the rest falling in every 7–13s): drift on a current with two pool-return jets, bob and tilt on the ambient swell, collide softly, spin down, ride up over raised letters and are shouldered downhill off them.\n- Rain (W or a control): eases in, adds a fine chop to the shader, greys the sky, dims the sun, and drops streaks that make tiny impulses and occasional droplets.\n\nINPUTS\n- Drag: segmented impulses along the path and leaf stirring; fast drags throw splashes. Click: a pebble (deep impulse, crown, leaves pushed). Double-click: a cannonball (bigger cavity, a central jet 210ms later). Keys: R reset, W rain, N next word, Space a random pebble.\n\nTHE FLOOR\n- The canvas is focusable with a visible focus ring and an aria-label describing the loop. Handle context loss with a message and reload on restore. Cap the pixel ratio at 1.7 and pause while the tab is hidden.",
+    "lang": "en",
+    "vi": "Dựng một hồ nước tương tác nhìn thẳng từ trên xuống, nơi nước dâng lên thành chữ HELLO, giữ yên, sụp xuống thành gợn sóng, rồi dâng lên thành WORLD, lặp đi lặp lại. Một file HTML, three.js 0.180 dạng ES module từ jsdelivr, không dùng ảnh.\n\nKHUNG HÌNH\n- Trang màu #eef0ec, một canvas căn giữa rộng min(900px, 90vw, 123vh), tỷ lệ 20:13, có bóng đổ màu mòng két nhạt. Máy quay phối cảnh (42°) nhìn thẳng xuống, canh sao cho hồ 8 × 5.2 lấp đầy khung. Tone map ACES, đầu ra sRGB.\n- Nếu thiếu WebGL 2 hoặc render target dạng float, hiện một thông báo lỗi đơn giản thay thế.\n\nPHẦN MÔ PHỎNG (GPU)\n- Một trường độ cao half-float 256×256 luân phiên giữa hai render target với bước cố định 1/120s (cộng dồn dt, chặn ở 1/20). Kênh đỏ là độ cao, kênh xanh lá là vận tốc.\n- Mỗi bước: velocity += laplacian (có trọng số cho các ô không vuông) × 1.21 × dt, tắt dần bằng exp(−0.64 dt); sau đó một spring kéo về phía chữ: velocity += (mask.r × letterHeight × form − height) × 95 × pull × dt với pull = form × (0.18 + 0.82 × mask.g), giảm chấn thêm exp(−4 pull dt); height += velocity × dt. Tối đa 16 xung lực xếp hàng mỗi bước cộng vào các gờ (1 − q) e^−q.\n- Mask chữ: vẽ chữ bằng Arial Black đậm 900 trên canvas 256, kéo giãn theo chiều dọc 8/5.2 để chữ vẫn cân đối trên mặt nước; một lớp blur nhẹ cho nét chữ (r) và một lớp blur rộng đã chuẩn hoá cho lực kéo (g).\n\nTIMELINE\n- form tăng dần trong 2.8s (smootherstep), giữ 3.8s, rồi nhả nhanh (9× tốc độ dâng) trong 1.6s, nghỉ 1s, và chữ tiếp theo vào thay. Khi đang dâng, bụi nước mịn bay lên từ các nét chữ; khi nhả, 11 cú nước bắn nổ ra ở các điểm ngẫu nhiên trên chữ và đẩy lá ra xa.\n- Phủ lên trên là sóng nền cộng từ mười sóng sin có hướng (bóp méo miền, có vùng khuất, và lặng đi 72% khi chữ đang đứng), tính trong shader và trong một hàm CPU tương ứng để đồ nổi nhấp nhô đồng bộ.\n\nRENDER\n- Lưới mặt nước (plane 256×256) dịch chuyển theo bản đồ độ cao cộng sóng nền; pháp tuyến tính bằng sai phân trung tâm.\n- Fragment: khúc xạ tia nhìn (1/1.333) vào một bể hình hộp (đáy ở −1.35, thành ở ±4 / ±2.6) với gạch lát tạo bằng code (hai màu xanh mòng két, mạch vữa tối hơn), caustic trên thành bể, ambient occlusion gần các cạnh, hấp thụ exp(−(0.34, 0.075, 0.032) t), và bóng mềm của lá và nước bắn chiếu theo hướng mặt trời. Phản chiếu một bầu trời tự sinh với Fresnel (0.02037 + 0.97963 (1 − cos)^5), một điểm chói mặt trời sắc nét, và làm vùng nước dâng cao sáng và xanh hơn, có viền nhạt ở sườn dốc để đọc được chữ.\n- Caustic: một lượt render thứ hai vẽ cùng lưới đó, khúc xạ xuống đáy vào một target 1024, cường độ = diện tích trước khúc xạ ÷ diện tích sau (tích có hướng của dFdx/dFdy), cộng dồn kiểu additive.\n- Mặt trời trôi chậm vòng quanh; một hemisphere light và một đèn mặt trời cho lá và giọt nước.\n\nSỰ SỐNG TRONG HỒ\n- Nước bắn: các giọt trong như thuỷ tinh vẽ bằng instancing, chịu trọng lực, tạo một xung lực nhỏ ở chỗ rơi xuống, cộng thêm lưới hình vương miện (vòng 64 quad với các thuỳ cao thấp) lớn lên rồi mờ đi trong 0.4–0.6s.\n- Mười chiếc lá (sáu chiếc đang nổi, số còn lại cứ 7–13s lại rơi vào): trôi theo dòng chảy có hai tia nước hồi của hồ, nhấp nhô và nghiêng theo sóng nền, va nhau nhẹ, xoay chậm dần, cưỡi lên chữ đang nổi rồi bị đẩy trượt xuống khỏi chữ.\n- Mưa (phím W hoặc một nút điều khiển): vào từ từ, thêm sóng lăn tăn vào shader, làm trời xám, mặt trời mờ đi, và thả những vệt mưa tạo xung lực li ti, thỉnh thoảng bắn giọt nước.\n\nTƯƠNG TÁC\n- Kéo: các xung lực từng đoạn dọc đường kéo và khuấy lá; kéo nhanh làm nước bắn lên. Bấm: ném một viên sỏi (xung lực sâu, vương miện nước, lá bị đẩy ra). Bấm đúp: một cú nhảy ôm gối (hõm nước lớn hơn, một cột nước giữa vọt lên sau 210ms). Phím: R đặt lại, W mưa, N chữ tiếp theo, Space ném một viên sỏi ngẫu nhiên.\n\nMỨC TỐI THIỂU\n- Canvas nhận được focus, có vòng focus nhìn thấy rõ và aria-label mô tả vòng lặp. Xử lý mất context bằng một thông báo và tải lại khi khôi phục. Chặn pixel ratio ở 1.7 và tạm dừng khi tab bị ẩn."
+   },
+   "source_url": "https://github.com/RayVelez27/instalanding.ai/blob/3cac384102c6241fba70ff20779f17117f38de29/motion/hello-world-water/PROMPT.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Ray Velez; README: use the pages and prompts in personal and commercial work.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "ui-animation",
+    "3d",
+    "kinetic-type"
+   ],
+   "tags": [
+    "hero-backgrounds",
+    "3d",
+    "kinetic-type",
+    "webgl-shader"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, three.js, GLSL",
+    "aspect": "16:9",
+    "duration_s": 10
+   }
+  },
+  {
+   "id": "insta-only-the-wind",
+   "title": {
+    "en": "Only the wind",
+    "vi": "Chỉ còn gió"
+   },
+   "summary": {
+    "en": "Two travellers silhouetted by a sunset lake as cherry petals blow past, and a click sends a gust.",
+    "vi": "Hai lữ khách ngược sáng bên hồ hoàng hôn, cánh anh đào bay ngang, bấm một cái là gió nổi."
+   },
+   "prompt": {
+    "orig": "Build an ambient, backlit evening scene as one HTML file: two travellers by a lake at sunset while cherry petals blow past in three depths, with a click that sends a gust through everything. No libraries and no image files: canvas 2D, inline SVG and CSS only. Google Fonts Shippori Mincho B1 (500/700) and Cormorant Garamond (italic 300/400).\n\nTHE PHOTOGRAPH (procedural, drawn once to a canvas)\n- A seeded PRNG (mulberry32) and a tiling value-noise fBm.\n- Sky gradient #a2979f → #c6b0a4 → #e7c69e → #f8dfb2 to the horizon at 66.5%; the sun at (38%, 54%) as a large radial scatter and a white core.\n- Four mountain ridges from midpoint displacement, coloured by aerial perspective (mix #efd2ab haze toward #2c2027 ink by depth), the nearer two topped with tree bumps and one with a small five-tier pagoda; each ridge edge rim-lit where it crosses the sun. Haze pools in the valleys.\n- A lake below the horizon: mirrored ridges at low alpha, thin ripple strokes, and a glittering sun path that widens toward the viewer. A near hill (dark #2c2023 → #0b0708) rim-lit along its top.\n- Separate canvases: tileable fBm clouds lit from below that drift over 380s; crepuscular rays as thin wedges from the sun (screen blend, slow rotate); two bands of drifting mist; diffraction spikes.\n\nTHE FIGURES (inline SVG, backlit)\n- A traveller in a straw hat, haori and hakama, a sword at the hip; a girl in a furisode with an obi, a hair ornament with dangles, holding a glowing oiled-paper parasol. A temple eave top-right with tile ends and rafters, a paper lantern with the character 風 and a glass wind chime with a paper strip.\n- Each silhouette gets a rim-light filter: offset the alpha, subtract it, blur, flood with #ffdcaa and merge twice, so the sun wraps around the edges.\n- Robes and hair strands breathe with SMIL path morphs (3–4s, spline eased); the lantern and chime swing (rotate −3° to 3.6°, 5s and 3.1s, alternate) and the strip flutters faster.\n\nTHE PETALS\n- Three notched petal shapes drawn once to 160px sprites in two palettes (lit: #f29a83 → #ffd4c0 → #fff6e8; shade: #c66d8a → #e6a9bc → #f6dbe3) with veins, a deep base and a light edge; blurred copies (4 halvings) for the near field and a haze-tinted copy for the far one.\n- Fields: far (130, 5–14px, hazed), mid (46, 15–32px) and near (9, 60–115px, blurred, three trailing ghosts). Scale counts by viewport area.\n- Each petal: eases its vx toward a wind speed between min and max (smaller petals catch more wind), adds gravity × (1.5 − windFactor), adds sin(x × 0.01 + phase) × turbulence, damps vy by 0.98, tumbles on three axes, and respawns off the right edge when it leaves.\n- Draw with setTransform from two axis vectors rotated by (angleX, angleY, angleZ): the shade sprite first, then the lit sprite at an alpha from how face-on it is plus a gaussian of its distance to the sun.\n\nTHE AIR AND THE LENS\n- Grass: about one blade per 2.4px, each a quadratic curve swaying on two sines and bent by the gust, batched into six tone buckets (one fill each) with a rim stroke near the sun, batched by brightness.\n- Dust motes that glow near the sun, soft bokeh rings drifting left, and lake glitter that twinkles (pow(sin, 8)).\n- A lens flare that follows the sun on screen: bloom, a white core, a horizontal streak, the spikes, and six ghosts (dot, hexagon, ring, warm) placed along the line from the sun through the centre at k = 0.42 … 2.2.\n- The camera breathes (scale 1.035 → 1.042, 16s alternate); the pointer parallaxes sky (8px), figures (12px) and grass (16px). Film finish: a soft-light grade, a vignette, animated grain, and a white flash that fades out on load.\n\nTHE WIND\n- gust starts at 0; a click or Space adds 2.2 (capped at 3.5) and each frame multiplies it by 0.972. Petal speed × (1 + gust), turbulence × (1 + gust × 0.6), grass leans by gust × 0.28, dust and bokeh speed up.\n\nTHE HAIKU\n- 花は散り / 名を覚えている / 風ばかり, set vertical (writing-mode vertical-rl) top-left in Shippori Mincho with a rough ink displacement filter; each character fades in from blur(8px), 0.13s apart. A thin rule grows under it and a red hanko seal (風) stamps in with an overshoot. An italic English caption bottom-left; a \"Click to summon the wind\" hint after 7s.\n\nTHE FLOOR\n- prefers-reduced-motion stops every loop and the gust and cuts the petal count to 40%. Rebuild the canvases on resize (debounced). Cap the device pixel ratio at 1.5–2. The haiku moves in and the caption hides below 760px.",
+    "lang": "en",
+    "vi": "Dựng một cảnh chiều tà ngược sáng, nhẹ nhàng làm nền, trong một file HTML: hai lữ khách bên hồ lúc hoàng hôn trong khi cánh hoa anh đào bay qua ở ba lớp xa gần, và một cú bấm sẽ thổi một cơn gió mạnh qua mọi thứ. Không dùng thư viện và file ảnh: chỉ canvas 2D, SVG inline và CSS. Google Fonts Shippori Mincho B1 (500/700) và Cormorant Garamond (italic 300/400).\n\nBỨC ẢNH (tạo bằng code, vẽ một lần lên canvas)\n- Một bộ sinh số ngẫu nhiên có seed (mulberry32) và fBm value noise lát liền mạch.\n- Gradient bầu trời #a2979f → #c6b0a4 → #e7c69e → #f8dfb2 đến đường chân trời ở 66.5%; mặt trời tại (38%, 54%) là một vùng tán xạ toả tròn lớn và một lõi trắng.\n- Bốn dãy núi tạo bằng midpoint displacement, tô màu theo phối cảnh không khí (pha sương #efd2ab về màu mực #2c2027 theo độ sâu), hai dãy gần hơn có các tán cây lổn nhổn trên đỉnh và một dãy có ngôi tháp nhỏ năm tầng; mỗi sống núi được viền sáng ở chỗ cắt ngang mặt trời. Sương đọng trong thung lũng.\n- Một mặt hồ dưới chân trời: núi soi bóng ở alpha thấp, các nét gợn sóng mảnh, và một vệt nắng lấp lánh loe rộng dần về phía người xem. Một ngọn đồi gần (tối #2c2023 → #0b0708) được viền sáng dọc đỉnh.\n- Các canvas riêng: mây fBm lát liền được chiếu sáng từ dưới lên, trôi trong chu kỳ 380s; tia nắng chiều là những nêm mảnh toả từ mặt trời (hoà trộn screen, xoay chậm); hai dải sương trôi; các gai nhiễu xạ.\n\nNHÂN VẬT (SVG inline, ngược sáng)\n- Một lữ khách đội nón rơm, mặc haori và hakama, đeo kiếm bên hông; một cô gái mặc furisode thắt obi, cài trâm có tua rủ, cầm chiếc ô giấy dầu phát sáng. Góc trên phải là mái hiên chùa với đầu ngói và rui, một đèn lồng giấy có chữ 風 và một chuông gió thuỷ tinh treo dải giấy.\n- Mỗi bóng hình có filter đèn viền: dịch kênh alpha, lấy bản gốc trừ đi, blur, đổ màu #ffdcaa và merge hai lần, để nắng ôm quanh các mép.\n- Áo và lọn tóc phập phồng theo path morph SMIL (3–4s, easing spline); đèn lồng và chuông đung đưa (xoay từ −3° đến 3.6°, 5s và 3.1s, alternate) còn dải giấy phất phới nhanh hơn.\n\nCÁNH HOA\n- Ba dáng cánh hoa có khía, vẽ một lần thành sprite 160px theo hai bảng màu (được chiếu sáng: #f29a83 → #ffd4c0 → #fff6e8; khuất sáng: #c66d8a → #e6a9bc → #f6dbe3) có gân, gốc đậm và mép sáng; các bản làm mờ (thu nhỏ nửa 4 lần) cho lớp gần và một bản ám màu sương cho lớp xa.\n- Các lớp: xa (130, 5–14px, phủ sương), giữa (46, 15–32px) và gần (9, 60–115px, làm mờ, kéo theo ba bóng mờ). Tăng giảm số lượng theo diện tích viewport.\n- Mỗi cánh hoa: đưa dần vx về một tốc độ gió nằm giữa min và max (cánh nhỏ đón gió nhiều hơn), cộng trọng lực × (1.5 − windFactor), cộng sin(x × 0.01 + phase) × turbulence, giảm vy theo hệ số 0.98, lộn nhào trên ba trục, và khi bay khỏi khung thì sinh lại ở mép phải.\n- Vẽ bằng setTransform từ hai vector trục được xoay theo (angleX, angleY, angleZ): sprite khuất sáng trước, rồi sprite được chiếu sáng với alpha tính từ mức độ quay mặt về người xem cộng một hàm gaussian theo khoảng cách đến mặt trời.\n\nKHÔNG KHÍ VÀ ỐNG KÍNH\n- Cỏ: khoảng một lá mỗi 2.4px, mỗi lá là một đường cong bậc hai đung đưa theo hai hàm sin và bị cơn gió bẻ cong, gom vào sáu nhóm sắc độ (mỗi nhóm một lần fill) với nét viền sáng gần mặt trời, gom theo độ sáng.\n- Hạt bụi phát sáng gần mặt trời, các vòng bokeh mềm trôi sang trái, và ánh lấp lánh trên mặt hồ (pow(sin, 8)).\n- Một lens flare bám theo mặt trời trên màn hình: bloom, lõi trắng, một vệt ngang, các gai sáng, và sáu bóng ma (chấm, lục giác, vòng, đốm ấm) đặt dọc đường thẳng từ mặt trời qua tâm tại k = 0.42 … 2.2.\n- Máy quay như đang thở (scale 1.035 → 1.042, alternate 16s); con trỏ tạo parallax cho bầu trời (8px), nhân vật (12px) và cỏ (16px). Hoàn thiện kiểu phim: một lớp chỉnh màu soft-light, vignette, hạt phim chuyển động, và một chớp trắng mờ dần khi tải trang.\n\nGIÓ\n- gust bắt đầu từ 0; một cú bấm hoặc phím Space cộng thêm 2.2 (chặn ở 3.5) và mỗi khung hình nhân nó với 0.972. Tốc độ cánh hoa × (1 + gust), độ nhiễu loạn × (1 + gust × 0.6), cỏ ngả theo gust × 0.28, bụi và bokeh trôi nhanh hơn.\n\nBÀI HAIKU\n- 花は散り / 名を覚えている / 風ばかり, viết dọc (writing-mode vertical-rl) ở góc trên trái bằng Shippori Mincho với filter dịch chuyển tạo nét mực thô; từng chữ hiện ra từ blur(8px), cách nhau 0.13s. Một đường kẻ mảnh mọc dài bên dưới và một con dấu hanko đỏ (風) đóng xuống với overshoot. Một chú thích tiếng Anh chữ nghiêng ở góc dưới trái; gợi ý \"Click to summon the wind\" hiện sau 7s.\n\nMỨC TỐI THIỂU\n- prefers-reduced-motion dừng mọi vòng lặp cùng cơn gió và giảm số cánh hoa còn 40%. Dựng lại các canvas khi đổi kích thước (có debounce). Chặn device pixel ratio ở 1.5–2. Dưới 760px, bài haiku dịch vào trong và chú thích được ẩn."
+   },
+   "source_url": "https://github.com/RayVelez27/instalanding.ai/blob/3cac384102c6241fba70ff20779f17117f38de29/motion/only-the-wind/PROMPT.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Ray Velez; README: use the pages and prompts in personal and commercial work.",
+   "engines": [
+    "canvas",
+    "svg"
+   ],
+   "focus": [
+    "background"
+   ],
+   "tags": [
+    "hero-backgrounds",
+    "background",
+    "particles",
+    "landscape"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D, SVG",
+    "aspect": "16:9",
+    "duration_s": 8
+   }
+  },
+  {
+   "id": "insta-pixel-swell",
+   "title": {
+    "en": "Pixel swell",
+    "vi": "Sóng pixel"
+   },
+   "summary": {
+    "en": "Striped pixel waves roll under a red sun as the page scrolls and the sky deepens to navy.",
+    "vi": "Những dải sóng pixel có sọc cuộn dưới mặt trời đỏ khi cuộn trang, trời sẫm dần thành navy."
+   },
+   "prompt": {
+    "orig": "Build a scroll-driven pixel-art seascape as one HTML file, in CSS: four bands of striped, stair-stepped waves roll under a red sun as the page scrolls, and the sky deepens to navy. No canvas and no libraries; a few lines of script only to create the bars and to fill in where new CSS isn't supported.\n\nTHE STAGE\n- Palette as custom properties: --punch-red #e63946, --honeydew #f1faee, --frosted-blue #a8dadc, --pacific-blue #77abbd, --cerulean #457b9d, --baltic-blue #31587a, --oxford-navy #1d3557.\n- html background punch red, and html::after a fixed, click-through 16px punch-red border on top of everything (z-index 100): the frame.\n- body 600vh tall with no margin. Its background is the whole sky and the sun: radial-gradient(circle 500vh at 50% 50vh, punch red 0 30vh, honeydew 30.7vh, frosted blue 100vh, oxford navy 400vh). The sun is the first stop, so it scrolls away with the page.\n- body::after is film grain: fixed, z-index 16, mix-blend-mode overlay at 0.35, four radial-gradient dot grids (white 0.9 and 0.7, black 0.8 and 0.6, about 0.5–0.6px dots) at 3, 5, 7 and 11px so the pattern never visibly repeats, each offset with random(0px, size).\n- Four .wave rows, each position fixed to the bottom, 70vh tall, display flex, align-items flex-end, holding 60 <i> bars (flex: 1).\n\nTHE CHOREOGRAPHY\n- @property --a { syntax \"<angle>\"; inherits: true; initial-value 0deg }, plus --amp (<number>, 1) and --off (<angle>, 0deg), not inherited.\n- .wave runs @keyframes roll { to { --a: 360deg } } with animation: roll linear both and animation-timeline: scroll(root). Multiply by --turns (2) in the formula, so the knob doesn't need new keyframes.\n- Per band, back to front: base 46/38/30/22vh, swing 4/5/6/6vh, speed 1/−1/2/−2, step 14/18/22/26deg, and a two-colour vertical gradient stepping through frosted blue → pacific → cerulean → baltic → oxford navy.\n- Each bar: --amp: random(0.5, 0.9); --off: random(-5deg, 5deg); height: round(down, calc(base + sin(calc(--a × turns × speed + sibling-index() × step + --off)) × swing × amp), 8px); background linear-gradient(c1, c2); mask-image repeating-linear-gradient(0deg, #000 0 6px, transparent 0 8px).\n\nTHINGS THAT BREAK\n- Register --a with @property, or the keyframe can't interpolate it and the waves jump.\n- Use --a's inherited value in the bars, so animate it on the .wave and let it inherit; --amp and --off must not inherit, or every bar gets its parent's single random value.\n- sibling-index() and random() are new: give each bar an inline --i (1..60) and seeded --amp / --off from script, and switch to the native functions inside @supports. Without scroll timelines (Firefox), write scrollY / max × 360deg into --a on scroll.\n- Set history.scrollRestoration = \"manual\" and start at the top, or a restored mid-scroll lands with the sun gone.\n\nTHE FLOOR\n- Nothing moves unless the reader scrolls; the only idle motion is a small SCROLL cue bobbing inside the sun, which prefers-reduced-motion stops. Everything decorative is aria-hidden and click-through. No horizontal scroll at 390px.",
+    "lang": "en",
+    "vi": "Dựng một cảnh biển pixel art điều khiển bằng cuộn trang trong một file HTML, bằng CSS: bốn dải sóng có sọc, dạng bậc thang, cuộn sóng dưới mặt trời đỏ khi trang được cuộn, còn bầu trời sẫm dần thành xanh navy. Không dùng canvas và thư viện; chỉ vài dòng script để tạo các thanh và để bù vào chỗ CSS mới chưa được hỗ trợ.\n\nKHUNG HÌNH\n- Bảng màu đặt thành custom property: --punch-red #e63946, --honeydew #f1faee, --frosted-blue #a8dadc, --pacific-blue #77abbd, --cerulean #457b9d, --baltic-blue #31587a, --oxford-navy #1d3557.\n- Nền của html màu punch red, và html::after là một viền punch-red 16px cố định, bấm xuyên qua được, nằm trên mọi thứ (z-index 100): đó là khung tranh.\n- body cao 600vh, không margin. Nền của body là toàn bộ bầu trời và mặt trời: radial-gradient(circle 500vh at 50% 50vh, punch red 0 30vh, honeydew 30.7vh, frosted blue 100vh, oxford navy 400vh). Mặt trời là điểm dừng màu đầu tiên, nên nó cuộn đi cùng trang.\n- body::after là hạt phim: cố định, z-index 16, mix-blend-mode overlay ở 0.35, bốn lưới chấm radial-gradient (trắng 0.9 và 0.7, đen 0.8 và 0.6, chấm khoảng 0.5–0.6px) ở 3, 5, 7 và 11px để hoạ tiết không bao giờ lặp lại thấy rõ, mỗi lưới lệch đi random(0px, size).\n- Bốn hàng .wave, mỗi hàng position fixed ở đáy, cao 70vh, display flex, align-items flex-end, chứa 60 thanh <i> (flex: 1).\n\nBIÊN ĐẠO CHUYỂN ĐỘNG\n- @property --a { syntax \"<angle>\"; inherits: true; initial-value 0deg }, cùng với --amp (<number>, 1) và --off (<angle>, 0deg), không kế thừa.\n- .wave chạy @keyframes roll { to { --a: 360deg } } với animation: roll linear both và animation-timeline: scroll(root). Nhân với --turns (2) ngay trong công thức, để khi chỉnh thông số này không cần viết keyframe mới.\n- Theo từng dải, từ sau ra trước: nền 46/38/30/22vh, biên độ 4/5/6/6vh, tốc độ 1/−1/2/−2, bước 14/18/22/26deg, và một gradient dọc hai màu chuyển bậc qua frosted blue → pacific → cerulean → baltic → oxford navy.\n- Mỗi thanh: --amp: random(0.5, 0.9); --off: random(-5deg, 5deg); height: round(down, calc(base + sin(calc(--a × turns × speed + sibling-index() × step + --off)) × swing × amp), 8px); background linear-gradient(c1, c2); mask-image repeating-linear-gradient(0deg, #000 0 6px, transparent 0 8px).\n\nNHỮNG CHỖ DỄ HỎNG\n- Đăng ký --a bằng @property, nếu không keyframe không nội suy được và sóng sẽ giật.\n- Các thanh dùng giá trị kế thừa của --a, nên chạy animation cho nó trên .wave và để các thanh kế thừa; --amp và --off không được kế thừa, nếu không mọi thanh sẽ nhận cùng một giá trị ngẫu nhiên duy nhất của phần tử cha.\n- sibling-index() và random() còn mới: cho mỗi thanh một --i inline (1..60) và --amp / --off có seed từ script, rồi chuyển sang hàm gốc bên trong @supports. Khi không có scroll timeline (Firefox), ghi scrollY / max × 360deg vào --a mỗi khi cuộn.\n- Đặt history.scrollRestoration = \"manual\" và bắt đầu ở đầu trang, nếu không trình duyệt khôi phục vị trí cuộn giữa chừng và mặt trời đã biến mất.\n\nMỨC TỐI THIỂU\n- Không có gì chuyển động nếu người đọc không cuộn; chuyển động chờ duy nhất là một gợi ý SCROLL nhỏ nhấp nhô bên trong mặt trời, và prefers-reduced-motion sẽ dừng nó. Mọi thứ trang trí đều aria-hidden và bấm xuyên qua được. Không có thanh cuộn ngang ở 390px."
+   },
+   "source_url": "https://github.com/RayVelez27/instalanding.ai/blob/3cac384102c6241fba70ff20779f17117f38de29/motion/pixel-swell/PROMPT.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Ray Velez; README: use the pages and prompts in personal and commercial work.",
+   "engines": [
+    "html-css"
+   ],
+   "focus": [
+    "background",
+    "ui-animation"
+   ],
+   "tags": [
+    "scroll",
+    "hero-backgrounds",
+    "background"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, CSS scroll timelines",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "insta-t-minus",
+   "title": {
+    "en": "Tile countdown",
+    "vi": "Đếm ngược ô kính"
+   },
+   "summary": {
+    "en": "A 5×5 grid of frosted glass tiles slices one giant digit while counting down, ending in shockwaves.",
+    "vi": "Lưới 5×5 ô kính mờ cắt một chữ số khổng lồ khi đếm ngược, kết thúc bằng sóng xung kích."
+   },
+   "prompt": {
+    "orig": "Build a countdown loop as one HTML file: a 5×5 grid of frosted glass tiles counting from nine to zero, every tile cropping its own slice of one giant numeral. No libraries; Bricolage Grotesque 700 for the digit and JetBrains Mono for the HUD, from Google Fonts.\n\nTHE STAGE\n- Near-black radial background; a blurred aurora of three hue-tinted radial gradients that drifts slowly; a vignette; animated film grain. Keep the oversized layers inside fixed, overflow-hidden boxes so phones do not widen the layout.\n- Centred: a square of min(60vmin, 620px) holding the grid, a blurred copy of the digit behind it that swells with the pulse, four corner brackets and three hidden shockwave rings. The grid has a faint reflection below (-webkit-box-reflect) and tilts toward the pointer (perspective 1400px), swaying gently when idle.\n- HUD in mono caps: Live / Paused with a blinking dot and Sequence 001 top-left; a T−00:09.000 timecode and the current hue top-right; ten progress segments and Space / R hints at the bottom.\n\nTHE TILES\n- Each tile: rounded, a 1px inner line, a soft top gloss, backdrop blur, and a radial light that follows the pointer across the whole grid.\n- Its digit is a ::before at the full grid size (size ÷ 0.73, text-box: trim-both cap alphabetic), filled with a three-stop gradient clipped to the text. With dx, dy the tile's offset from the centre and pitch = (size + gap) ÷ 5: translate(−dx·pitch·t, −dy·pitch·t) scale(m + (1 − m)·t), where t = 0.2 + 0.8·zoom and m = 0.7 ÷ 5. At zoom 1 the tiles join into one numeral; at 0 each shows a small whole digit.\n\nTHE MOTION\n- Clock in JS. Each tile reads the time minus 0.06s per step of Manhattan distance from the centre; its digit is 9 − floor(local) mod 10 and its --zoom is a cubic in-out of a triangle wave over each second (registered with @property).\n- One registered --h: 205 + 20 per second counted (blue → magenta → orange), transitioned over 900ms; tiles add (dx + dy) × 7.\n- At zero: three rings scale from 0.15 to 2.8 and fade (staggered 0.1s), a screen-blended flash, and the grid kicks to 1.045.\n- Space pauses, R or a click restarts, arrow keys pause and step a quarter second.\n- prefers-reduced-motion: start paused on a full-size digit; no tilt, drift, grain or shockwave.",
+    "lang": "en",
+    "vi": "Dựng một vòng lặp đếm ngược trong một file HTML: một lưới 5×5 ô kính mờ đếm từ chín về không, mỗi ô cắt lấy một mảnh riêng của một chữ số khổng lồ. Không dùng thư viện; Bricolage Grotesque 700 cho chữ số và JetBrains Mono cho HUD, lấy từ Google Fonts.\n\nKHUNG HÌNH\n- Nền radial gần đen; một dải cực quang mờ gồm ba radial gradient ám màu trôi chậm; vignette; hạt phim chuyển động. Đặt các lớp quá khổ bên trong những hộp fixed, overflow-hidden để điện thoại không làm rộng layout.\n- Ở giữa: một hình vuông min(60vmin, 620px) chứa lưới, phía sau là một bản sao làm mờ của chữ số phình ra theo nhịp đập, bốn dấu ngoặc góc và ba vòng sóng xung kích đang ẩn. Lưới có bóng phản chiếu mờ bên dưới (-webkit-box-reflect) và nghiêng về phía con trỏ (perspective 1400px), đung đưa nhẹ khi để yên.\n- HUD chữ hoa mono: Live / Paused kèm một chấm nhấp nháy và Sequence 001 ở góc trên trái; timecode T−00:09.000 và hue hiện tại ở góc trên phải; mười đoạn thanh tiến trình và gợi ý phím Space / R ở dưới.\n\nCÁC Ô\n- Mỗi ô: bo góc, đường viền trong 1px, một vệt bóng mềm phía trên, backdrop blur, và một vùng sáng radial đi theo con trỏ trên toàn lưới.\n- Chữ số của ô là một ::before có kích thước bằng cả lưới (size ÷ 0.73, text-box: trim-both cap alphabetic), tô bằng gradient ba điểm màu clip theo chữ. Với dx, dy là độ lệch của ô so với tâm và pitch = (size + gap) ÷ 5: translate(−dx·pitch·t, −dy·pitch·t) scale(m + (1 − m)·t), trong đó t = 0.2 + 0.8·zoom và m = 0.7 ÷ 5. Khi zoom bằng 1, các ô ghép thành một chữ số; khi bằng 0, mỗi ô hiện trọn một chữ số nhỏ.\n\nCHUYỂN ĐỘNG\n- Đồng hồ viết bằng JS. Mỗi ô đọc thời gian trừ đi 0.06s cho mỗi bước khoảng cách Manhattan tính từ tâm; chữ số của ô là 9 − floor(local) mod 10 và --zoom là đường cubic in-out của một sóng tam giác trong mỗi giây (đăng ký bằng @property).\n- Một biến đã đăng ký --h: 205 + 20 cho mỗi giây đã đếm (xanh dương → tím hồng → cam), chuyển tiếp trong 900ms; mỗi ô cộng thêm (dx + dy) × 7.\n- Khi về không: ba vòng phóng từ 0.15 đến 2.8 rồi mờ đi (stagger 0.1s), một chớp sáng hoà trộn screen, và lưới giật nảy lên 1.045.\n- Space tạm dừng, R hoặc bấm chuột chạy lại, phím mũi tên tạm dừng và bước một phần tư giây.\n- prefers-reduced-motion: bắt đầu ở trạng thái tạm dừng trên một chữ số cỡ đầy đủ; không nghiêng, không trôi, không hạt phim hay sóng xung kích."
+   },
+   "source_url": "https://github.com/RayVelez27/instalanding.ai/blob/3cac384102c6241fba70ff20779f17117f38de29/motion/t-minus/PROMPT.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Ray Velez; README: use the pages and prompts in personal and commercial work.",
+   "engines": [
+    "html-css"
+   ],
+   "focus": [
+    "kinetic-type",
+    "ui-animation"
+   ],
+   "tags": [
+    "text",
+    "loop",
+    "sections-content"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, CSS",
+    "aspect": "16:9",
+    "duration_s": 10
+   }
+  },
+  {
+   "id": "insta-jelly-squeeze",
+   "title": {
+    "en": "Jelly squeeze",
+    "vi": "Ép thạch"
+   },
+   "summary": {
+    "en": "Drag a clear press down onto a glossy raspberry jelly, then let go and watch it spring back wobbling.",
+    "vi": "Kéo tấm ép trong suốt xuống khối thạch phúc bồn tử bóng loáng, thả ra là thạch bật lên rung rinh."
+   },
+   "prompt": {
+    "orig": "Build a drag-to-squeeze jelly toy as one HTML file: a glossy raspberry jelly on a white plate under a clear acrylic press. Drag vertically to press it flat; let go and it springs back with a wobble. No libraries, no images: everything is drawn in Canvas 2D.\n\nTHE STAGE\n- Page #b1b3c0, ink #464e60, system-ui. One screen, overflow hidden, user-select none. A small tracked caps mark top-left. Centred, a 4:3 canvas wrapper, width min(640px, 94vw, (100svh − 96px) × 4/3), canvas radius clamp(22px, 6vw, 42px), fading and scaling in from 0.92.\n- Bottom centre: an h1 \"Drag vertically to squeeze\" (17px, weight 450) and a custom \"Follow mouse\" checkbox (16px box, ink fill and white tick when checked), hidden on coarse pointers.\n- Over the middle of the canvas, an invisible drag pad (72% × 78%, pill radius, cursor grab, touch-action none) with role=\"slider\", aria-valuenow 0-100 and aria-valuetext.\n\nTHE SCENE (a 640 × 480 design space scaled to the canvas; DPR capped at 2)\n- Background: vertical gradient #d4d5df → #c2c4d0 → #a7a9b8, a soft white floor glow.\n- Plate: a shadow ellipse, a white-to-#d9dae6 ellipse (rx 236, ry 36) and an inner #eceef6 well, floor at y 352.\n- Jelly: a superellipse outline (n = 3.6) sampled at 120 points in its own (u, v) space, mapped as x = cx + u·w/2·(1 − 0.13v + bulge), y = floor − v·h. Rest size 250 × 196.\n- Fill inside a Path2D: a vertical gradient #ff9db0 → #f0416a → #a50f3c at 94% alpha; clipped to it, a warm screen-blend glow low right, twelve faint wide strokes for darker edges, 16 seeded bubbles (ring, faint fill, highlight dot), a white sheen down from the top face, a left rim light (stroke with a horizontal white → clear gradient), a rotated soft specular top-left and a small sharp one right. Outside: a 1px deep-pink outline, a dark contact shadow and a pink caustic glow on the plate.\n- The press: a 42px translucent stem from the top and a 430 × 26 rounded acrylic slab (white gradient, white hairline, an inner highlight line), tinted pink where it touches the jelly. As it nears the jelly, darken the jelly's top face.\n\nTHE MOTION\n- goal (0 lifted … 1 full squeeze) comes from the drag: Δy ÷ 220px (× 0.55 on touch). Keep the last 6 samples; on release, velocity = Δgoal ÷ Δt over them (0 if the pointer had stopped for 80ms). The throw: goal += vel·dt, vel ×= e^(−dt/0.28), stop dead at 0 or 1.\n- shown += (goal − shown) × (1 − e^(−0.11·60·dt)). The press bottom sits at floor − (196 + 46) + shown × (196 + 46 − 0.42 × 196).\n- The jelly height h is a damped spring toward 196: a = ω²(196 − h) − 2ζω·hv, ω = 2π·2.1, ζ = 0.05 + (1 − wobble) × 0.55, four sub-steps per frame. If h passes the gap under the press, clamp it and drop upward speed.\n- Width w = 250 × (196 ÷ h)^0.55; bulge = squash × 0.26 × sin(πv)^1.4 where squash = 1 − h/196. Ripple r = 1 + min(|hv| / 5200, 0.035) × sin(5a − 17t) × sin(πv); the top face domes by clamp(hv × 0.035, −10, 14) × (1 − u²) above v 0.55. Bubbles go through the same map.\n- Follow mouse: when ticked, goal = clientY ÷ innerHeight on every mousemove, and the drag is off.\n- Keyboard on the slider: arrows ±0.1, Page Up/Down ±0.25, Home 0, End 1.\n\nTHINGS THAT BREAK\n- Scrubbing pre-rendered frames needs hundreds of images; drawing the jelly live keeps it one file and lets the spring overshoot, which frames can't.\n- Without the press as a hard ceiling the spring pushes the jelly through the slab on release.\n- Clamp dt (50ms max) so a backgrounded tab doesn't come back to an exploded spring.\n- A few wide edge strokes band visibly; use many faint ones.\n\nTHE FLOOR\n- prefers-reduced-motion: no throw, no ripple or dome, a critically damped jelly that just follows the press, no fade-in. The canvas is aria-hidden; the slider carries the state. No horizontal scroll at 390px.",
+    "lang": "en",
+    "vi": "Dựng một món đồ chơi thạch kéo để ép trong một file HTML: một khối thạch phúc bồn tử bóng loáng trên đĩa trắng, bên dưới một tấm ép acrylic trong suốt. Kéo dọc để ép bẹp; thả ra thì thạch bật trở lại và rung rinh. Không dùng thư viện, không dùng ảnh: mọi thứ vẽ bằng Canvas 2D.\n\nKHUNG HÌNH\n- Trang màu #b1b3c0, màu mực #464e60, system-ui. Một màn hình, overflow hidden, user-select none. Một dấu hiệu chữ hoa nhỏ giãn chữ ở góc trên trái. Ở giữa là khung bọc canvas tỷ lệ 4:3, rộng min(640px, 94vw, (100svh − 96px) × 4/3), bo góc canvas clamp(22px, 6vw, 42px), hiện dần và phóng từ 0.92.\n- Giữa phía dưới: một h1 \"Drag vertically to squeeze\" (17px, độ đậm 450) và một checkbox \"Follow mouse\" tự thiết kế (ô 16px, tô màu mực với dấu tích trắng khi được chọn), ẩn trên thiết bị có con trỏ thô.\n- Đè lên giữa canvas là một vùng kéo vô hình (72% × 78%, bo góc kiểu viên thuốc, cursor grab, touch-action none) có role=\"slider\", aria-valuenow 0-100 và aria-valuetext.\n\nCẢNH (không gian thiết kế 640 × 480 co theo canvas; DPR chặn ở 2)\n- Nền: gradient dọc #d4d5df → #c2c4d0 → #a7a9b8, một quầng sáng trắng mềm trên sàn.\n- Đĩa: một ellipse bóng đổ, một ellipse chuyển từ trắng sang #d9dae6 (rx 236, ry 36) và một lòng đĩa #eceef6, sàn ở y 352.\n- Thạch: đường bao superellipse (n = 3.6) lấy mẫu 120 điểm trong không gian (u, v) riêng, ánh xạ theo x = cx + u·w/2·(1 − 0.13v + bulge), y = floor − v·h. Kích thước nghỉ 250 × 196.\n- Tô bên trong một Path2D: gradient dọc #ff9db0 → #f0416a → #a50f3c ở alpha 94%; clip theo đó, vẽ một quầng sáng ấm hoà trộn screen ở góc dưới phải, mười hai nét rộng thật mờ để các mép đậm hơn, 16 bọt khí có seed (vòng, lớp tô mờ, chấm sáng), một vệt bóng trắng đổ xuống từ mặt trên, một đèn viền bên trái (stroke bằng gradient ngang từ trắng → trong suốt), một điểm phản chiếu mềm nghiêng ở góc trên trái và một điểm nhỏ sắc nét bên phải. Bên ngoài: viền hồng đậm 1px, bóng tiếp xúc tối và một vệt caustic hồng trên đĩa.\n- Tấm ép: một trục trong mờ 42px từ trên xuống và một phiến acrylic bo góc 430 × 26 (gradient trắng, viền trắng mảnh, một đường sáng phía trong), ám hồng ở chỗ chạm thạch. Khi tấm ép tiến gần thạch, làm tối mặt trên của thạch.\n\nCHUYỂN ĐỘNG\n- goal (0 nhấc lên … 1 ép hết cỡ) lấy từ thao tác kéo: Δy ÷ 220px (× 0.55 khi chạm). Giữ 6 mẫu cuối; khi thả, vận tốc = Δgoal ÷ Δt trên các mẫu đó (bằng 0 nếu con trỏ đã đứng yên 80ms). Cú quăng: goal += vel·dt, vel ×= e^(−dt/0.28), dừng hẳn tại 0 hoặc 1.\n- shown += (goal − shown) × (1 − e^(−0.11·60·dt)). Đáy tấm ép nằm ở floor − (196 + 46) + shown × (196 + 46 − 0.42 × 196).\n- Chiều cao thạch h là một spring có giảm chấn hướng về 196: a = ω²(196 − h) − 2ζω·hv, ω = 2π·2.1, ζ = 0.05 + (1 − wobble) × 0.55, bốn bước con mỗi khung hình. Nếu h vượt quá khoảng hở dưới tấm ép, chặn lại và bỏ vận tốc hướng lên.\n- Bề rộng w = 250 × (196 ÷ h)^0.55; bulge = squash × 0.26 × sin(πv)^1.4 với squash = 1 − h/196. Gợn sóng r = 1 + min(|hv| / 5200, 0.035) × sin(5a − 17t) × sin(πv); mặt trên phồng thành vòm theo clamp(hv × 0.035, −10, 14) × (1 − u²) ở phần v trên 0.55. Bọt khí đi qua cùng phép ánh xạ đó.\n- Follow mouse: khi được tích, goal = clientY ÷ innerHeight ở mỗi mousemove, và thao tác kéo bị tắt.\n- Bàn phím trên slider: phím mũi tên ±0.1, Page Up/Down ±0.25, Home 0, End 1.\n\nNHỮNG CHỖ DỄ HỎNG\n- Tua các khung hình render sẵn cần hàng trăm ảnh; vẽ thạch trực tiếp giữ mọi thứ trong một file và cho spring được overshoot, điều mà khung hình dựng sẵn không làm được.\n- Không có tấm ép làm trần cứng, spring sẽ đẩy thạch xuyên qua phiến khi thả.\n- Chặn dt (tối đa 50ms) để tab chạy nền khi quay lại không gặp một spring nổ tung.\n- Vài nét viền rộng sẽ lộ thành dải rõ; hãy dùng nhiều nét mờ.\n\nMỨC TỐI THIỂU\n- prefers-reduced-motion: không quăng, không gợn sóng hay vòm, thạch giảm chấn tới hạn chỉ đi theo tấm ép, không hiện dần. Canvas được aria-hidden; slider mang trạng thái. Không có thanh cuộn ngang ở 390px."
+   },
+   "source_url": "https://github.com/RayVelez27/instalanding.ai/blob/3cac384102c6241fba70ff20779f17117f38de29/motion/jelly-squeeze/PROMPT.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Ray Velez; README: use the pages and prompts in personal and commercial work.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "drag",
+    "spring",
+    "product"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "insta-stretch-type",
+   "title": {
+    "en": "Stretch type",
+    "vi": "Chữ co giãn"
+   },
+   "summary": {
+    "en": "The word MOTION in tall red block letters on black, stacked copies stretching against each other.",
+    "vi": "Chữ MOTION khối đỏ trên nền đen, ba bản xếp chồng kéo giãn và co lại đối nhau."
+   },
+   "prompt": {
+    "orig": "Build a kinetic-type loop as one HTML file: the word MOTION in condensed red block letters on black, stacked three times, each letter's copies stretching and shrinking against each other. No libraries; the letters are SVG paths generated in JavaScript every frame.\n\nTHE STAGE\n- Page #000, ink #ff3c38, system-ui. One screen, overflow hidden, user-select none. A small tracked caps mark top-left; a short caption at the bottom (\"Drag up or down to scrub · Space to pause\").\n- Centred: an SVG, height min(70vh, 70svh), max-width 92vw, one path per letter copy (six letters × three copies), filled with currentColor. The stage wrapper is focusable with role=\"img\" and a label; the SVG is aria-hidden.\n\nTHE LETTERS (design units: each column 486 tall, stroke 15.565, 11 between letters)\n- Each glyph is draw(x, y, h, w) returning path data. I: a rect 16 wide. T: a 40-wide bar 15.565 tall and a centred stem. O: 38 wide, a rounded rect (r 13) plus a reversed inner rounded rect inset by the stroke, so nonzero fill leaves a counter.\n- M (60 wide): two stems plus two diagonal bands 17 across, from the top corners to a centre apex at max(2.6 × stroke, 0.5h).\n- N (50 wide): two stems plus a band from the inner top-left to the inner bottom-right whose vertical thickness is stroke × √(gap² + h²) ÷ gap, capped at 0.42h.\n- Draw every subpath clockwise so overlaps merge under nonzero.\n\nTHE MOTION\n- Per column, p = power1.inOut of a triangle wave: forward over 2.5s, back over 2.5s. Heights: top = short + (tall − short)·p, middle 162, bottom = tall − (tall − short)·p, where short = 72 and tall = 486 − 42 − 162 − short. Copies stack with 21-unit gaps.\n- Each column runs on its own clock: (t + seek) × tempo, seek [1, 0, 1.5, 1, 0.5, 2], tempo [0.8, 1, 1.2, 1, 0.9, 1.1].\n- Drag vertically on the stage to scrub (time += Δy ÷ stage height × 1.6 durations, holding while dragging). Space pauses; arrow keys pause and step a quarter stretch.\n- prefers-reduced-motion: start paused on a mid pose; scrubbing and stepping still work.",
+    "lang": "en",
+    "vi": "Dựng một vòng lặp chữ động trong một file HTML: từ MOTION bằng chữ khối hẹp màu đỏ trên nền đen, xếp chồng ba lần, các bản sao của mỗi chữ cái kéo giãn và co lại đối nhau. Không dùng thư viện; chữ cái là các path SVG được JavaScript tạo ra ở mỗi khung hình.\n\nKHUNG HÌNH\n- Trang màu #000, màu mực #ff3c38, system-ui. Một màn hình, overflow hidden, user-select none. Một dấu hiệu chữ hoa nhỏ giãn chữ ở góc trên trái; một chú thích ngắn ở dưới (\"Drag up or down to scrub · Space to pause\").\n- Ở giữa: một SVG, cao min(70vh, 70svh), max-width 92vw, mỗi bản sao chữ cái là một path (sáu chữ cái × ba bản sao), tô bằng currentColor. Khung bọc nhận được focus, có role=\"img\" và một label; SVG được aria-hidden.\n\nCHỮ CÁI (đơn vị thiết kế: mỗi cột cao 486, nét dày 15.565, cách nhau 11 giữa các chữ)\n- Mỗi glyph là một hàm draw(x, y, h, w) trả về dữ liệu path. I: một hình chữ nhật rộng 16. T: một thanh ngang rộng 40 cao 15.565 và một thân ở giữa. O: rộng 38, một hình chữ nhật bo góc (r 13) cộng một hình chữ nhật bo góc bên trong vẽ ngược chiều, thụt vào đúng bằng độ dày nét, để quy tắc tô nonzero chừa lại phần ruột chữ.\n- M (rộng 60): hai thân cộng hai dải chéo ngang 17, từ hai góc trên chụm về một đỉnh giữa tại max(2.6 × stroke, 0.5h).\n- N (rộng 50): hai thân cộng một dải từ góc trên trái bên trong đến góc dưới phải bên trong, có độ dày theo phương dọc là stroke × √(gap² + h²) ÷ gap, chặn ở 0.42h.\n- Vẽ mọi subpath theo chiều kim đồng hồ để các phần chồng nhau hợp lại theo nonzero.\n\nCHUYỂN ĐỘNG\n- Theo từng cột, p = power1.inOut của một sóng tam giác: đi tới trong 2.5s, quay về trong 2.5s. Chiều cao: trên = short + (tall − short)·p, giữa 162, dưới = tall − (tall − short)·p, với short = 72 và tall = 486 − 42 − 162 − short. Các bản sao xếp chồng cách nhau 21 đơn vị.\n- Mỗi cột chạy theo đồng hồ riêng: (t + seek) × tempo, seek [1, 0, 1.5, 1, 0.5, 2], tempo [0.8, 1, 1.2, 1, 0.9, 1.1].\n- Kéo dọc trên khung để tua (time += Δy ÷ chiều cao khung × 1.6 lần thời lượng, giữ yên trong lúc đang kéo). Space tạm dừng; phím mũi tên tạm dừng và bước một phần tư nhịp giãn.\n- prefers-reduced-motion: bắt đầu ở trạng thái tạm dừng tại một tư thế giữa chừng; tua và bước vẫn hoạt động."
+   },
+   "source_url": "https://github.com/RayVelez27/instalanding.ai/blob/3cac384102c6241fba70ff20779f17117f38de29/motion/stretch-type/PROMPT.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Ray Velez; README: use the pages and prompts in personal and commercial work.",
+   "engines": [
+    "svg"
+   ],
+   "focus": [
+    "kinetic-type",
+    "background"
+   ],
+   "tags": [
+    "kinetic-type",
+    "text",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, SVG",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  }
+ ]
+}

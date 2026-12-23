@@ -122,7 +122,7 @@ async function getEntry({ id }) {
 const TOOLS = [
   {
     name: "search_prompts",
-    description: "Search Motion Cookbook's prompt library: over 1,250 openly licensed (CC0, MIT, Apache-2.0, CC BY) motion prompts imported from other collections (AI CSS Animations, motion-prompt, mg-styles-15, Lucian UI prompts…), many with full Vietnamese translations. Returns ids, titles and summaries in Vietnamese and English; call get_prompt for the text. Matching ignores Vietnamese diacritics.",
+    description: "Search Motion Cookbook's prompt library: over 1,350 openly licensed (CC0, MIT, Apache-2.0, CC BY) motion prompts imported from other collections (AI CSS Animations, motion-prompt, mg-styles-15, Lucian UI prompts…), many with full Vietnamese translations. Returns ids, titles and summaries in Vietnamese and English; call get_prompt for the text. Matching ignores Vietnamese diacritics.",
     inputSchema: {
       type: "object",
       properties: {

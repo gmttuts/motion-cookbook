@@ -128,6 +128,12 @@ The exact commit of each is in `source.snapshot.commit` of its JSON file; licenc
 | astra-ghost-corridor, edinburgh-lens | see each file | CC BY 4.0 | films made with GPT-6.3 Astra, with the author's original prompt |
 | openengineering | gulnoorCheema/OpenEngineering | CC BY 4.0 | six machine explainers made with GPT-6 Astra; prompts are ours, after the author's brief |
 | cpp-3d-styles | petergpt/cpp-3d-styles | MIT | 73 of 630 styles; the repository does not say which model made the samples, so no model is shown |
+| animation-styles | deenukhan/animation-styles | MIT | all 39 styles; the prompts are ours, written from the drawing code |
+| launch-video-skills | acooldora/launch-video-skills | MIT | 24 shot recipes; the prompts are ours, written from the code. The example films about real brands are not used |
+| astra-animation-styles | anstapnever/astra-animation-styles | MIT | the author's 12 prompts, verbatim, written for GPT-6.3 Astra |
+| dinggao-ui | VaneAi888/dinggao-ui | MIT, the 12 free components only | the prompts are ours, around the author's porting instruction; the code is linked |
+| instalanding | RayVelez27/instalanding.ai | MIT | 7 of 18 motion studies, prompts verbatim; the rest build on other people's works or on files with no stated origin |
+| claymation | fournarin/claymation | MIT | 11 showcase clips; the first sentence of each prompt is the author's |
 
 LumReels sample videos are not in its repository. We take them as MIT because the page that shows them says "© 2026 Lumtek · Giấy phép MIT" and THIRD_PARTY_NOTICES.md says the demo media are renders made by LumReels itself. If Lumtek disagrees, remove `media/lumreels/` and its entries in `previews.json`.
 

@@ -15,6 +15,9 @@ A preview is only made when it shows the source's own work, not our guess at it:
 | anstapnever/snow-globe, ezjones/cab-9-chase, millZach/agent-demos (MIT) | The authors' own films made with Claude Opus 5.6, whole length, audio dropped: `ffmpeg -an -vf "scale=960:540,fps=24" -crf 30 -maxrate 1100k` (854x480, `-crf 32 -maxrate 800k` for the two fast films), poster = one frame at 640 px wide. | by hand, 2026-12-23 |
 | lumtekvn/lumreels (MIT) | The project's own sample videos from reels.lumtek.net, scaled to 432x768, audio dropped: `ffmpeg -an -vf "scale=432:768,fps=30" -crf 30 -maxrate 700k`; poster at 5.5 s. | by hand, 2026-12-23 |
 | heygen-com/hyperframes registry blocks (Apache-2.0) | We render every template ourselves from its source at the pinned commit. Name tags and four small graphics are then cropped to a 960x540 part of the frame so they can be read. | `hyperframes-templates.mjs` |
+| deenukhan/animation-styles, acooldora/launch-video-skills, fournarin/claymation (MIT) | The authors' own films, whole length, no sound: `ffmpeg -an -vf "scale=540:676" -crf 27 -maxrate 1000k` (854x480 for wide films, 432x768 for vertical ones). | by hand, 2026-12-24 |
+| anstapnever/astra-animation-styles (MIT) | The author's animated WebP previews, decoded frame by frame in Chrome with their own timing and encoded at 24 fps. | by hand, 2026-12-24 |
+| VaneAi888/dinggao-ui (MIT, free components), RayVelez27/instalanding.ai (MIT) | The author's own page on a virtual clock in headless Chrome, 30 fps; pages that wait for a visitor get a few scripted clicks, drags or scrolls. Small controls are cropped to the middle of the page. | `record-pages.mjs <folder with both checkouts>` |
 
 Not done: AI CSS Animations (the site's videos are not covered by its CC0 statement for prompts, so they
 are linked, not copied), youtube-ai-motion-graphics, film-director and athemeroy (pipeline and research prompts, no

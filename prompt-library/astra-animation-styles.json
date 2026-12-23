@@ -1,0 +1,476 @@
+{
+ "source": {
+  "id": "astra-animation-styles",
+  "name": "Astra Animation Styles",
+  "url": "https://github.com/anstapnever/astra-animation-styles",
+  "author": "anstap",
+  "license": "MIT",
+  "license_url": "https://github.com/anstapnever/astra-animation-styles/blob/815b85d62d90cc4f3bf617523820155df844d5fe/LICENSE",
+  "license_evidence": "LICENSE: MIT, © 2026 anstap, for the whole repository including the previews.",
+  "attribution": "From anstapnever/astra-animation-styles, MIT, © 2026 anstap",
+  "snapshot": {
+   "date": "2026-12-24",
+   "commit": "815b85d62d90cc4f3bf617523820155df844d5fe"
+  },
+  "notes": "The author's 12 prompts, verbatim, written for GPT-6.3 Astra; they work with any assistant that builds a web page. The previews are the author's reference renders in Canvas 2D; the README does not say which model made them, so they carry no model label. Vietnamese by Motion Cookbook.",
+  "rank": 3.2
+ },
+ "items": [
+  {
+   "id": "astra-style-pixel-art",
+   "title": {
+    "en": "Pixel art",
+    "vi": "Pixel art"
+   },
+   "summary": {
+    "en": "A night scene in chunky 16-bit pixels with dithered skies and a soft glow, like an old console game.",
+    "vi": "Cảnh đêm bằng pixel 16-bit thô, trời dither và quầng sáng nhẹ, như một game console đời cũ."
+   },
+   "prompt": {
+    "orig": "Make a short looping animation in this style: pixel art, like a 16-bit console game at night.\n\nMY IDEA\n[YOUR IDEA, for example: an astronaut runs across a small planet and catches falling stars]\n\nLOOK\n- The whole picture lives on a small grid of 216 x 270 blocks. One block is 5 x 5 real pixels. Scale it up with image smoothing turned off, so every edge is a hard step.\n- Use few colors. The background has at most 16 levels per color channel, and a 4 x 4 Bayer dither pattern hides the steps. The dither must be visible in the sky. The hero keeps the exact colors below.\n- Sky from top to bottom: #0a0b25, #1a1750, #4a2a7c, #8a3f86. Ground: #5a4fae with a bright top line #8f84e0.\n- Hero: #f3f5ff in the light, #aab4e0 in the shadow. Accents: orange #ff8a3d and gold #ffd35c.\n- Every shape has only two tones, light and shadow. No smooth gradients on the hero.\n- Add a very soft glow over the final picture: blur a copy by 20 pixels and add it at 25 percent.\n\nHOW IT MOVES\n- Redraw the art 30 times per second, not 60. That small step is part of the style.\n- Moving things snap to the 5 pixel grid. Nothing may sit between two blocks.\n\nBUILD\n- One index.html file, Canvas 2D, 1080 x 1350 pixels. No libraries and no image files: draw everything with code.\n- Every frame comes from one function draw(t). The same t must always give the same picture, so use a seeded random and never call Math.random inside draw.\n- The loop is 6 seconds long. The last frame must flow into the first one with no jump, so everything that moves must repeat a whole number of times in 6 seconds.\n\nTHE HERO\n- The hero is big: about half of the frame, close to the middle. Leave a lot of empty space only if this style asks for it.\n- If my hero has its own well-known color (a fox is orange), keep that color, take the closest one from the list and use a darker version of it as the shadow.\n- My idea comes first. If it names a place (a roof, a road, a kitchen), draw that place in this style and drop the parts of the background that do not fit.\n- If my idea is not about space, then the helmet, the planet and the stars in this prompt are only examples. Use the same lines, colors and tricks on the things from my idea and do not add an astronaut.\n\nMOVEMENT\n- The hero has weight. It squashes a little when it lands and stretches a little when it jumps. Legs bend at the knee.\n- Feet never slide: a foot on the ground moves at exactly the same speed as the ground. A boat or a car must ride on its surface in the same honest way.\n- The world reacts to the hero: a splash, dust or sparks when it lands, hits or catches something.\n- Things close to the camera move faster than things far away. The camera stays still.\n- Put no text in the frame unless my idea or this style asks for it.\n\nCHECK YOUR OWN WORK\n- Save the frames at 0, 1.5, 3 and 4.5 seconds as images and look at them.\n- Ask yourself: can I read the hero on a phone screen? Is anything cut off? Do the colors match the list above? Does it really look like this style, or like a normal drawing with a filter on top?\n- Fix the biggest problem, look again, and repeat until it is clean.\n- Then export a 60 fps MP4 with ffmpeg. If this style redraws slower than that, hold each drawing for several frames. If you have no ffmpeg, give me the HTML file.",
+    "lang": "en",
+    "vi": "Làm một hoạt hình lặp ngắn theo phong cách: pixel art, như một game console 16-bit vào ban đêm.\n\nÝ TƯỞNG CỦA TÔI\n[Ý TƯỞNG CỦA BẠN, ví dụ: một phi hành gia chạy ngang qua một hành tinh nhỏ và bắt những ngôi sao rơi]\n\nPHONG CÁCH\n- Toàn bộ hình nằm trên một lưới nhỏ 216 x 270 khối. Một khối là 5 x 5 pixel thật. Phóng to với làm mịn ảnh đã tắt, để mọi cạnh đều là bậc sắc nét.\n- Dùng ít màu. Nền có tối đa 16 mức cho mỗi kênh màu, và một mẫu dither Bayer 4 x 4 che các bậc chuyển. Phải nhìn thấy dither trên bầu trời. Nhân vật chính giữ đúng các màu bên dưới.\n- Bầu trời từ trên xuống: #0a0b25, #1a1750, #4a2a7c, #8a3f86. Mặt đất: #5a4fae với một đường sáng trên mép #8f84e0.\n- Nhân vật chính: #f3f5ff ở vùng sáng, #aab4e0 ở vùng tối. Màu nhấn: cam #ff8a3d và vàng kim #ffd35c.\n- Mọi hình chỉ có hai sắc độ, sáng và tối. Không dùng gradient mịn trên nhân vật chính.\n- Thêm một quầng sáng rất nhẹ lên hình cuối: blur một bản sao 20 pixel và cộng vào ở mức 25 phần trăm.\n\nCÁCH CHUYỂN ĐỘNG\n- Vẽ lại hình 30 lần mỗi giây, không phải 60. Bước giật nhỏ đó là một phần của phong cách.\n- Vật chuyển động bám theo lưới 5 pixel. Không có gì được nằm lửng giữa hai khối.\n\nCÁCH DỰNG\n- Một file index.html, Canvas 2D, 1080 x 1350 pixel. Không dùng thư viện và file ảnh: vẽ mọi thứ bằng code.\n- Mọi khung hình đều sinh ra từ một hàm duy nhất draw(t). Cùng một t phải luôn cho ra cùng một hình, nên dùng bộ sinh số ngẫu nhiên có seed và không bao giờ gọi Math.random trong draw.\n- Vòng lặp dài 6 giây. Khung cuối phải nối liền vào khung đầu không bị giật, nên mọi thứ chuyển động phải lặp lại đúng một số nguyên lần trong 6 giây.\n\nNHÂN VẬT CHÍNH\n- Nhân vật chính to: khoảng một nửa khung hình, gần chính giữa. Chỉ chừa nhiều khoảng trống khi phong cách này yêu cầu.\n- Nếu nhân vật chính của tôi có màu riêng quen thuộc (con cáo màu cam), giữ màu đó, lấy màu gần nhất trong danh sách và dùng một sắc đậm hơn của nó làm bóng.\n- Ý tưởng của tôi được ưu tiên. Nếu ý tưởng nêu một nơi chốn (mái nhà, con đường, căn bếp), hãy vẽ nơi đó theo phong cách này và bỏ những phần nền không hợp.\n- Nếu ý tưởng của tôi không nói về vũ trụ, thì mũ phi hành gia, hành tinh và các ngôi sao trong prompt này chỉ là ví dụ. Áp dụng cùng nét vẽ, màu sắc và mẹo làm cho những thứ trong ý tưởng của tôi, và đừng thêm phi hành gia.\n\nCỬ ĐỘNG\n- Nhân vật chính có sức nặng. Hơi bẹp xuống khi tiếp đất và hơi giãn ra khi nhảy. Chân gập ở đầu gối.\n- Chân không bao giờ trượt: bàn chân chạm đất di chuyển đúng bằng tốc độ mặt đất. Thuyền hay ô tô cũng phải đi trên bề mặt của nó một cách chân thực như vậy.\n- Thế giới phản ứng với nhân vật chính: nước bắn, bụi hoặc tia lửa khi nhân vật tiếp đất, va chạm hay bắt được thứ gì.\n- Vật gần máy quay chuyển động nhanh hơn vật ở xa. Máy quay đứng yên.\n- Không đưa chữ vào khung hình, trừ khi ý tưởng của tôi hoặc phong cách này yêu cầu.\n\nTỰ KIỂM TRA SẢN PHẨM\n- Lưu các khung hình tại 0, 1.5, 3 và 4.5 giây thành ảnh và xem lại.\n- Tự hỏi: trên màn hình điện thoại có nhìn rõ nhân vật chính không? Có gì bị cắt mất không? Màu có khớp danh sách ở trên không? Nhìn có thật sự ra phong cách này, hay chỉ là hình vẽ thường phủ thêm một bộ lọc?\n- Sửa lỗi lớn nhất, xem lại, và lặp lại cho đến khi sạch.\n- Sau đó xuất MP4 60 fps bằng ffmpeg. Nếu phong cách này vẽ lại chậm hơn mức đó, giữ mỗi hình vẽ trong vài khung. Nếu không có ffmpeg, đưa tôi file HTML."
+   },
+   "source_url": "https://github.com/anstapnever/astra-animation-styles/blob/815b85d62d90cc4f3bf617523820155df844d5fe/prompts/01-pixel-art.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 anstap, for the whole repository including the previews.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "showreel",
+    "social-vertical"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "characters",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "4:5",
+    "duration_s": 3.2
+   }
+  },
+  {
+   "id": "astra-style-paper-cut",
+   "title": {
+    "en": "Paper cut",
+    "vi": "Cắt giấy"
+   },
+   "summary": {
+    "en": "Layered sheets of colored paper with real shadows move in stop motion, a gentle look for children's stories.",
+    "vi": "Các lớp giấy màu đổ bóng thật chuyển động kiểu stop motion, dịu dàng, hợp truyện thiếu nhi."
+   },
+   "prompt": {
+    "orig": "Make a short looping animation in this style: layered paper cut-out animation, like a handmade pop-up book filmed from above.\n\nMY IDEA\n[YOUR IDEA, for example: an astronaut runs across a small planet and catches falling stars]\n\nLOOK\n- Every part is a separate sheet of colored paper: each arm, each leg, the head, each hill, each star. Flat color only, no gradients and no outlines.\n- Each sheet casts a real shadow on the sheet below it: color rgba(6,8,28,0.55), moved 4 pixels right and 8 pixels down, blurred by 13 pixels. Big background sheets get a bigger and softer shadow.\n- Each sheet has a thin light edge, like the white core of cut paper.\n- Background: 4 big wavy rings of dark blue paper stacked around the planet: #111a3f, #17224f, #1d2a5f, #243470.\n- Hero: cream #f7efdf and #e3d6bd. Accents: #ef6a3a, #f6a74a, #f7bf45, #58b98a. Ground: #5066ad.\n- The planet hangs on a thin thread from the top of the frame.\n- Cover the picture with a paper fiber texture: thousands of short curved hairs in light and dark gray, blended with overlay.\n\nHOW IT MOVES\n- Stop motion feeling: redraw only 15 times per second.\n- Shift the fiber texture a little 5 times per second, as if each photo was taken again.\n- Stars swing softly on their own, like paper on a string.\n\nBUILD\n- One index.html file, Canvas 2D, 1080 x 1350 pixels. No libraries and no image files: draw everything with code.\n- Every frame comes from one function draw(t). The same t must always give the same picture, so use a seeded random and never call Math.random inside draw.\n- The loop is 6 seconds long. The last frame must flow into the first one with no jump, so everything that moves must repeat a whole number of times in 6 seconds.\n\nTHE HERO\n- The hero is big: about half of the frame, close to the middle. Leave a lot of empty space only if this style asks for it.\n- If my hero has its own well-known color (a fox is orange), keep that color, take the closest one from the list and use a darker version of it as the shadow.\n- My idea comes first. If it names a place (a roof, a road, a kitchen), draw that place in this style and drop the parts of the background that do not fit.\n- If my idea is not about space, then the helmet, the planet and the stars in this prompt are only examples. Use the same lines, colors and tricks on the things from my idea and do not add an astronaut.\n\nMOVEMENT\n- The hero has weight. It squashes a little when it lands and stretches a little when it jumps. Legs bend at the knee.\n- Feet never slide: a foot on the ground moves at exactly the same speed as the ground. A boat or a car must ride on its surface in the same honest way.\n- The world reacts to the hero: a splash, dust or sparks when it lands, hits or catches something.\n- Things close to the camera move faster than things far away. The camera stays still.\n- Put no text in the frame unless my idea or this style asks for it.\n\nCHECK YOUR OWN WORK\n- Save the frames at 0, 1.5, 3 and 4.5 seconds as images and look at them.\n- Ask yourself: can I read the hero on a phone screen? Is anything cut off? Do the colors match the list above? Does it really look like this style, or like a normal drawing with a filter on top?\n- Fix the biggest problem, look again, and repeat until it is clean.\n- Then export a 60 fps MP4 with ffmpeg. If this style redraws slower than that, hold each drawing for several frames. If you have no ffmpeg, give me the HTML file.",
+    "lang": "en",
+    "vi": "Làm một hoạt hình lặp ngắn theo phong cách: hoạt hình cắt giấy nhiều lớp, như một cuốn sách pop-up làm thủ công được quay từ trên xuống.\n\nÝ TƯỞNG CỦA TÔI\n[Ý TƯỞNG CỦA BẠN, ví dụ: một phi hành gia chạy ngang qua một hành tinh nhỏ và bắt những ngôi sao rơi]\n\nPHONG CÁCH\n- Mỗi bộ phận là một tờ giấy màu riêng: từng cánh tay, từng cái chân, cái đầu, từng ngọn đồi, từng ngôi sao. Chỉ dùng màu phẳng, không gradient và không viền.\n- Mỗi tờ đổ bóng thật lên tờ nằm dưới: màu rgba(6,8,28,0.55), dịch sang phải 4 pixel và xuống 8 pixel, blur 13 pixel. Các tờ nền lớn có bóng to hơn và mềm hơn.\n- Mỗi tờ có một viền sáng mảnh, giống lõi trắng của giấy cắt.\n- Nền: 4 vòng lượn sóng lớn bằng giấy xanh đậm xếp chồng quanh hành tinh: #111a3f, #17224f, #1d2a5f, #243470.\n- Nhân vật chính: màu kem #f7efdf và #e3d6bd. Màu nhấn: #ef6a3a, #f6a74a, #f7bf45, #58b98a. Mặt đất: #5066ad.\n- Hành tinh treo bằng một sợi chỉ mảnh từ mép trên khung hình.\n- Phủ lên hình một texture thớ giấy: hàng nghìn sợi lông ngắn cong màu xám sáng và xám tối, hoà trộn bằng overlay.\n\nCÁCH CHUYỂN ĐỘNG\n- Cảm giác stop motion: chỉ vẽ lại 15 lần mỗi giây.\n- Xê dịch texture thớ giấy một chút 5 lần mỗi giây, như thể mỗi tấm ảnh được chụp lại.\n- Các ngôi sao tự đung đưa nhẹ, như giấy treo trên dây.\n\nCÁCH DỰNG\n- Một file index.html, Canvas 2D, 1080 x 1350 pixel. Không dùng thư viện và file ảnh: vẽ mọi thứ bằng code.\n- Mọi khung hình đều sinh ra từ một hàm duy nhất draw(t). Cùng một t phải luôn cho ra cùng một hình, nên dùng bộ sinh số ngẫu nhiên có seed và không bao giờ gọi Math.random trong draw.\n- Vòng lặp dài 6 giây. Khung cuối phải nối liền vào khung đầu không bị giật, nên mọi thứ chuyển động phải lặp lại đúng một số nguyên lần trong 6 giây.\n\nNHÂN VẬT CHÍNH\n- Nhân vật chính to: khoảng một nửa khung hình, gần chính giữa. Chỉ chừa nhiều khoảng trống khi phong cách này yêu cầu.\n- Nếu nhân vật chính của tôi có màu riêng quen thuộc (con cáo màu cam), giữ màu đó, lấy màu gần nhất trong danh sách và dùng một sắc đậm hơn của nó làm bóng.\n- Ý tưởng của tôi được ưu tiên. Nếu ý tưởng nêu một nơi chốn (mái nhà, con đường, căn bếp), hãy vẽ nơi đó theo phong cách này và bỏ những phần nền không hợp.\n- Nếu ý tưởng của tôi không nói về vũ trụ, thì mũ phi hành gia, hành tinh và các ngôi sao trong prompt này chỉ là ví dụ. Áp dụng cùng nét vẽ, màu sắc và mẹo làm cho những thứ trong ý tưởng của tôi, và đừng thêm phi hành gia.\n\nCỬ ĐỘNG\n- Nhân vật chính có sức nặng. Hơi bẹp xuống khi tiếp đất và hơi giãn ra khi nhảy. Chân gập ở đầu gối.\n- Chân không bao giờ trượt: bàn chân chạm đất di chuyển đúng bằng tốc độ mặt đất. Thuyền hay ô tô cũng phải đi trên bề mặt của nó một cách chân thực như vậy.\n- Thế giới phản ứng với nhân vật chính: nước bắn, bụi hoặc tia lửa khi nhân vật tiếp đất, va chạm hay bắt được thứ gì.\n- Vật gần máy quay chuyển động nhanh hơn vật ở xa. Máy quay đứng yên.\n- Không đưa chữ vào khung hình, trừ khi ý tưởng của tôi hoặc phong cách này yêu cầu.\n\nTỰ KIỂM TRA SẢN PHẨM\n- Lưu các khung hình tại 0, 1.5, 3 và 4.5 giây thành ảnh và xem lại.\n- Tự hỏi: trên màn hình điện thoại có nhìn rõ nhân vật chính không? Có gì bị cắt mất không? Màu có khớp danh sách ở trên không? Nhìn có thật sự ra phong cách này, hay chỉ là hình vẽ thường phủ thêm một bộ lọc?\n- Sửa lỗi lớn nhất, xem lại, và lặp lại cho đến khi sạch.\n- Sau đó xuất MP4 60 fps bằng ffmpeg. Nếu phong cách này vẽ lại chậm hơn mức đó, giữ mỗi hình vẽ trong vài khung. Nếu không có ffmpeg, đưa tôi file HTML."
+   },
+   "source_url": "https://github.com/anstapnever/astra-animation-styles/blob/815b85d62d90cc4f3bf617523820155df844d5fe/prompts/02-paper-cut.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 anstap, for the whole repository including the previews.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "showreel",
+    "social-vertical"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "characters",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "4:5",
+    "duration_s": 3.2
+   }
+  },
+  {
+   "id": "astra-style-neon-lines",
+   "title": {
+    "en": "Neon lines",
+    "vi": "Nét neon"
+   },
+   "summary": {
+    "en": "Glowing neon tube outlines on a nearly black wall, with sparks and bright flashes, suited to music videos.",
+    "vi": "Đường nét ống neon phát sáng trên nền gần đen, có tia lửa và chớp sáng, hợp video âm nhạc."
+   },
+   "prompt": {
+    "orig": "Make a short looping animation in this style: glowing neon line art, like bent glass tubes on a black wall.\n\nMY IDEA\n[YOUR IDEA, for example: an astronaut runs across a small planet and catches falling stars]\n\nLOOK\n- Background is almost black: #05050d at the top, #0a0820 in the middle, #1a0d3c near the ground.\n- All shapes are filled with near black #06060f, so parts in front hide parts behind. Only the outlines glow.\n- Lines are 4.5 pixels wide with round ends. Each line has a glow of its own color, blurred by 18 pixels.\n- Give each part its own color: body #eef2ff, helmet glass #48e0ff, belt and trim #ff8a3d, gloves #ffb13d, shoe soles and planet #ff4fa0, hills and craters #7a6bff, small creatures #4dffa6.\n- Below the ground line, add a soft purple glow that fades out in 150 pixels.\n- Keep big empty black areas. Neon looks expensive only when there is a lot of dark around it.\n\nHOW IT MOVES\n- Smooth, 60 frames per second.\n- When the hero catches something, that object flashes brighter for 0.2 seconds and throws short sparks.\n\nBUILD\n- One index.html file, Canvas 2D, 1080 x 1350 pixels. No libraries and no image files: draw everything with code.\n- Every frame comes from one function draw(t). The same t must always give the same picture, so use a seeded random and never call Math.random inside draw.\n- The loop is 6 seconds long. The last frame must flow into the first one with no jump, so everything that moves must repeat a whole number of times in 6 seconds.\n\nTHE HERO\n- The hero is big: about half of the frame, close to the middle. Leave a lot of empty space only if this style asks for it.\n- My idea comes first. If it names a place (a roof, a road, a kitchen), draw that place in this style and drop the parts of the background that do not fit.\n- If my idea is not about space, then the helmet, the planet and the stars in this prompt are only examples. Use the same lines, colors and tricks on the things from my idea and do not add an astronaut.\n\nMOVEMENT\n- The hero has weight. It squashes a little when it lands and stretches a little when it jumps. Legs bend at the knee.\n- Feet never slide: a foot on the ground moves at exactly the same speed as the ground. A boat or a car must ride on its surface in the same honest way.\n- The world reacts to the hero: a splash, dust or sparks when it lands, hits or catches something.\n- Things close to the camera move faster than things far away. The camera stays still.\n- Put no text in the frame unless my idea or this style asks for it.\n\nCHECK YOUR OWN WORK\n- Save the frames at 0, 1.5, 3 and 4.5 seconds as images and look at them.\n- Ask yourself: can I read the hero on a phone screen? Is anything cut off? Do the colors match the list above? Does it really look like this style, or like a normal drawing with a filter on top?\n- Fix the biggest problem, look again, and repeat until it is clean.\n- Then export a 60 fps MP4 with ffmpeg. If this style redraws slower than that, hold each drawing for several frames. If you have no ffmpeg, give me the HTML file.",
+    "lang": "en",
+    "vi": "Làm một hoạt hình lặp ngắn theo phong cách: tranh nét neon phát sáng, như những ống thuỷ tinh uốn cong trên tường đen.\n\nÝ TƯỞNG CỦA TÔI\n[Ý TƯỞNG CỦA BẠN, ví dụ: một phi hành gia chạy ngang qua một hành tinh nhỏ và bắt những ngôi sao rơi]\n\nPHONG CÁCH\n- Nền gần như đen: #05050d ở trên, #0a0820 ở giữa, #1a0d3c gần mặt đất.\n- Mọi hình được tô màu gần đen #06060f, để phần ở trước che phần phía sau. Chỉ đường viền phát sáng.\n- Nét rộng 4.5 pixel, đầu bo tròn. Mỗi nét có quầng sáng cùng màu với nó, blur 18 pixel.\n- Cho mỗi bộ phận một màu riêng: thân #eef2ff, kính mũ #48e0ff, thắt lưng và viền trang trí #ff8a3d, găng tay #ffb13d, đế giày và hành tinh #ff4fa0, đồi và hố thiên thạch #7a6bff, các sinh vật nhỏ #4dffa6.\n- Bên dưới đường mặt đất, thêm một quầng tím mềm mờ dần trong 150 pixel.\n- Giữ những mảng đen trống lớn. Neon chỉ trông đắt giá khi xung quanh có nhiều khoảng tối.\n\nCÁCH CHUYỂN ĐỘNG\n- Mượt, 60 khung hình mỗi giây.\n- Khi nhân vật chính bắt được thứ gì, vật đó loé sáng hơn trong 0.2 giây và bắn ra những tia lửa ngắn.\n\nCÁCH DỰNG\n- Một file index.html, Canvas 2D, 1080 x 1350 pixel. Không dùng thư viện và file ảnh: vẽ mọi thứ bằng code.\n- Mọi khung hình đều sinh ra từ một hàm duy nhất draw(t). Cùng một t phải luôn cho ra cùng một hình, nên dùng bộ sinh số ngẫu nhiên có seed và không bao giờ gọi Math.random trong draw.\n- Vòng lặp dài 6 giây. Khung cuối phải nối liền vào khung đầu không bị giật, nên mọi thứ chuyển động phải lặp lại đúng một số nguyên lần trong 6 giây.\n\nNHÂN VẬT CHÍNH\n- Nhân vật chính to: khoảng một nửa khung hình, gần chính giữa. Chỉ chừa nhiều khoảng trống khi phong cách này yêu cầu.\n- Ý tưởng của tôi được ưu tiên. Nếu ý tưởng nêu một nơi chốn (mái nhà, con đường, căn bếp), hãy vẽ nơi đó theo phong cách này và bỏ những phần nền không hợp.\n- Nếu ý tưởng của tôi không nói về vũ trụ, thì mũ phi hành gia, hành tinh và các ngôi sao trong prompt này chỉ là ví dụ. Áp dụng cùng nét vẽ, màu sắc và mẹo làm cho những thứ trong ý tưởng của tôi, và đừng thêm phi hành gia.\n\nCỬ ĐỘNG\n- Nhân vật chính có sức nặng. Hơi bẹp xuống khi tiếp đất và hơi giãn ra khi nhảy. Chân gập ở đầu gối.\n- Chân không bao giờ trượt: bàn chân chạm đất di chuyển đúng bằng tốc độ mặt đất. Thuyền hay ô tô cũng phải đi trên bề mặt của nó một cách chân thực như vậy.\n- Thế giới phản ứng với nhân vật chính: nước bắn, bụi hoặc tia lửa khi nhân vật tiếp đất, va chạm hay bắt được thứ gì.\n- Vật gần máy quay chuyển động nhanh hơn vật ở xa. Máy quay đứng yên.\n- Không đưa chữ vào khung hình, trừ khi ý tưởng của tôi hoặc phong cách này yêu cầu.\n\nTỰ KIỂM TRA SẢN PHẨM\n- Lưu các khung hình tại 0, 1.5, 3 và 4.5 giây thành ảnh và xem lại.\n- Tự hỏi: trên màn hình điện thoại có nhìn rõ nhân vật chính không? Có gì bị cắt mất không? Màu có khớp danh sách ở trên không? Nhìn có thật sự ra phong cách này, hay chỉ là hình vẽ thường phủ thêm một bộ lọc?\n- Sửa lỗi lớn nhất, xem lại, và lặp lại cho đến khi sạch.\n- Sau đó xuất MP4 60 fps bằng ffmpeg. Nếu phong cách này vẽ lại chậm hơn mức đó, giữ mỗi hình vẽ trong vài khung. Nếu không có ffmpeg, đưa tôi file HTML."
+   },
+   "source_url": "https://github.com/anstapnever/astra-animation-styles/blob/815b85d62d90cc4f3bf617523820155df844d5fe/prompts/03-neon-lines.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 anstap, for the whole repository including the previews.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "showreel",
+    "social-vertical"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "characters",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "4:5",
+    "duration_s": 3.2
+   }
+  },
+  {
+   "id": "astra-style-comic-book",
+   "title": {
+    "en": "Comic book",
+    "vi": "Truyện tranh"
+   },
+   "summary": {
+    "en": "A printed comic page comes alive with thick ink, halftone dots, speed lines and star bursts.",
+    "vi": "Trang truyện tranh in giấy sống dậy với viền mực dày, chấm halftone, vạch tốc độ và tia nổ."
+   },
+   "prompt": {
+    "orig": "Make a short looping animation in this style: a printed superhero comic page that came to life.\n\nMY IDEA\n[YOUR IDEA, for example: an astronaut runs across a small planet and catches falling stars]\n\nLOOK\n- Thick black ink outline around everything: #0b0a14, 7 pixels wide on the hero.\n- Shadows are never soft. Fill them with halftone dots: a dot every 6 pixels, dot radius 3.5 pixels, in a regular diagonal grid. The lit side stays flat.\n- Hero: #fffaf0 with blue dots #4f7dff in the shadow. Accents: #ff6a2b, #ffb52e, #ffd23f. Planet: #ff3f7f with dark dots #7a1468.\n- Background: 40 wide rays from one center point behind the hero, in two close purples #231659 and #2a1c6b.\n- The helmet glass has two hard diagonal shines, one blue #57b7ff and one white.\n\nHOW IT MOVES\n- Redraw 30 times per second.\n- The rays turn in small steps, about 7 times per second, like a hand-made loop.\n- White speed lines behind the hero change place 15 times per second.\n- When the hero catches something, show a star-shaped burst in 4 layers: black, yellow, orange, cream. It pops out fast and shrinks slowly. No words inside it.\n\nBUILD\n- One index.html file, Canvas 2D, 1080 x 1350 pixels. No libraries and no image files: draw everything with code.\n- Every frame comes from one function draw(t). The same t must always give the same picture, so use a seeded random and never call Math.random inside draw.\n- The loop is 6 seconds long. The last frame must flow into the first one with no jump, so everything that moves must repeat a whole number of times in 6 seconds.\n\nTHE HERO\n- The hero is big: about half of the frame, close to the middle. Leave a lot of empty space only if this style asks for it.\n- If my hero has its own well-known color (a fox is orange), keep that color, take the closest one from the list and use a darker version of it as the shadow.\n- My idea comes first. If it names a place (a roof, a road, a kitchen), draw that place in this style and drop the parts of the background that do not fit.\n- If my idea is not about space, then the helmet, the planet and the stars in this prompt are only examples. Use the same lines, colors and tricks on the things from my idea and do not add an astronaut.\n\nMOVEMENT\n- The hero has weight. It squashes a little when it lands and stretches a little when it jumps. Legs bend at the knee.\n- Feet never slide: a foot on the ground moves at exactly the same speed as the ground. A boat or a car must ride on its surface in the same honest way.\n- The world reacts to the hero: a splash, dust or sparks when it lands, hits or catches something.\n- Things close to the camera move faster than things far away. The camera stays still.\n- Put no text in the frame unless my idea or this style asks for it.\n\nCHECK YOUR OWN WORK\n- Save the frames at 0, 1.5, 3 and 4.5 seconds as images and look at them.\n- Ask yourself: can I read the hero on a phone screen? Is anything cut off? Do the colors match the list above? Does it really look like this style, or like a normal drawing with a filter on top?\n- Fix the biggest problem, look again, and repeat until it is clean.\n- Then export a 60 fps MP4 with ffmpeg. If this style redraws slower than that, hold each drawing for several frames. If you have no ffmpeg, give me the HTML file.",
+    "lang": "en",
+    "vi": "Làm một hoạt hình lặp ngắn theo phong cách: một trang truyện tranh siêu anh hùng in giấy bỗng sống dậy.\n\nÝ TƯỞNG CỦA TÔI\n[Ý TƯỞNG CỦA BẠN, ví dụ: một phi hành gia chạy ngang qua một hành tinh nhỏ và bắt những ngôi sao rơi]\n\nPHONG CÁCH\n- Viền mực đen dày quanh mọi thứ: #0b0a14, rộng 7 pixel trên nhân vật chính.\n- Bóng không bao giờ mềm. Tô bóng bằng chấm halftone: mỗi 6 pixel một chấm, bán kính chấm 3.5 pixel, theo lưới chéo đều đặn. Phía được chiếu sáng để phẳng.\n- Nhân vật chính: #fffaf0 với chấm xanh #4f7dff ở vùng tối. Màu nhấn: #ff6a2b, #ffb52e, #ffd23f. Hành tinh: #ff3f7f với chấm đậm #7a1468.\n- Nền: 40 tia rộng toả từ một tâm điểm phía sau nhân vật chính, bằng hai sắc tím gần nhau #231659 và #2a1c6b.\n- Kính mũ có hai vệt bóng chéo sắc cạnh, một xanh #57b7ff và một trắng.\n\nCÁCH CHUYỂN ĐỘNG\n- Vẽ lại 30 lần mỗi giây.\n- Các tia xoay theo từng bước nhỏ, khoảng 7 lần mỗi giây, như một vòng lặp vẽ tay.\n- Các vạch tốc độ màu trắng phía sau nhân vật chính đổi chỗ 15 lần mỗi giây.\n- Khi nhân vật chính bắt được thứ gì, hiện một tia nổ hình sao gồm 4 lớp: đen, vàng, cam, kem. Bung ra nhanh và thu lại chậm. Bên trong không có chữ.\n\nCÁCH DỰNG\n- Một file index.html, Canvas 2D, 1080 x 1350 pixel. Không dùng thư viện và file ảnh: vẽ mọi thứ bằng code.\n- Mọi khung hình đều sinh ra từ một hàm duy nhất draw(t). Cùng một t phải luôn cho ra cùng một hình, nên dùng bộ sinh số ngẫu nhiên có seed và không bao giờ gọi Math.random trong draw.\n- Vòng lặp dài 6 giây. Khung cuối phải nối liền vào khung đầu không bị giật, nên mọi thứ chuyển động phải lặp lại đúng một số nguyên lần trong 6 giây.\n\nNHÂN VẬT CHÍNH\n- Nhân vật chính to: khoảng một nửa khung hình, gần chính giữa. Chỉ chừa nhiều khoảng trống khi phong cách này yêu cầu.\n- Nếu nhân vật chính của tôi có màu riêng quen thuộc (con cáo màu cam), giữ màu đó, lấy màu gần nhất trong danh sách và dùng một sắc đậm hơn của nó làm bóng.\n- Ý tưởng của tôi được ưu tiên. Nếu ý tưởng nêu một nơi chốn (mái nhà, con đường, căn bếp), hãy vẽ nơi đó theo phong cách này và bỏ những phần nền không hợp.\n- Nếu ý tưởng của tôi không nói về vũ trụ, thì mũ phi hành gia, hành tinh và các ngôi sao trong prompt này chỉ là ví dụ. Áp dụng cùng nét vẽ, màu sắc và mẹo làm cho những thứ trong ý tưởng của tôi, và đừng thêm phi hành gia.\n\nCỬ ĐỘNG\n- Nhân vật chính có sức nặng. Hơi bẹp xuống khi tiếp đất và hơi giãn ra khi nhảy. Chân gập ở đầu gối.\n- Chân không bao giờ trượt: bàn chân chạm đất di chuyển đúng bằng tốc độ mặt đất. Thuyền hay ô tô cũng phải đi trên bề mặt của nó một cách chân thực như vậy.\n- Thế giới phản ứng với nhân vật chính: nước bắn, bụi hoặc tia lửa khi nhân vật tiếp đất, va chạm hay bắt được thứ gì.\n- Vật gần máy quay chuyển động nhanh hơn vật ở xa. Máy quay đứng yên.\n- Không đưa chữ vào khung hình, trừ khi ý tưởng của tôi hoặc phong cách này yêu cầu.\n\nTỰ KIỂM TRA SẢN PHẨM\n- Lưu các khung hình tại 0, 1.5, 3 và 4.5 giây thành ảnh và xem lại.\n- Tự hỏi: trên màn hình điện thoại có nhìn rõ nhân vật chính không? Có gì bị cắt mất không? Màu có khớp danh sách ở trên không? Nhìn có thật sự ra phong cách này, hay chỉ là hình vẽ thường phủ thêm một bộ lọc?\n- Sửa lỗi lớn nhất, xem lại, và lặp lại cho đến khi sạch.\n- Sau đó xuất MP4 60 fps bằng ffmpeg. Nếu phong cách này vẽ lại chậm hơn mức đó, giữ mỗi hình vẽ trong vài khung. Nếu không có ffmpeg, đưa tôi file HTML."
+   },
+   "source_url": "https://github.com/anstapnever/astra-animation-styles/blob/815b85d62d90cc4f3bf617523820155df844d5fe/prompts/04-comic-book.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 anstap, for the whole repository including the previews.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "showreel",
+    "social-vertical"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "characters",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "4:5",
+    "duration_s": 3.2
+   }
+  },
+  {
+   "id": "astra-style-woodblock-print",
+   "title": {
+    "en": "Woodblock print",
+    "vi": "Tranh khắc gỗ"
+   },
+   "summary": {
+    "en": "A moving Japanese woodblock print with flat old pigments, curling waves, a snowy mountain and wood grain.",
+    "vi": "Tranh khắc gỗ Nhật Bản chuyển động: màu cổ phẳng, sóng cuộn, núi tuyết và vân gỗ."
+   },
+   "prompt": {
+    "orig": "Make a short looping animation in this style: an old Japanese woodblock print (ukiyo-e) that moves.\n\nMY IDEA\n[YOUR IDEA, for example: an astronaut runs across a small planet and catches falling stars]\n\nLOOK\n- Flat areas of ink with a thin dark contour #161a2b, about 3.5 pixels wide.\n- Only a few old pigments: deep blue #17335a, sea blue #2d5f88, cream #efe3c4, brick red #c9402c, ochre #e0a83c, soft green #6f9d74.\n- The sky uses one slow hand-wiped gradient: #0d1a38, #17335a, #3d6a86, and warm #b98f62 at the horizon.\n- Far away stands one mountain with a snow cap. In front of it roll big curling waves with claw-shaped foam made of small cream circles.\n- The ground is the classic pattern of overlapping wave circles in cream and blue.\n- Long flat clouds with round ends cross the sky.\n- Cover everything with a wood grain texture: long wavy lines that bend around one knot, blended with overlay at about 55 percent.\n- Put one small red seal in the top left corner with a simple star sign. Do not write fake Japanese letters.\n\nHOW IT MOVES\n- Redraw 15 times per second. Each pose should look like its own print.\n- The waves move slower than the ground, the mountain does not move at all.\n\nBUILD\n- One index.html file, Canvas 2D, 1080 x 1350 pixels. No libraries and no image files: draw everything with code.\n- Every frame comes from one function draw(t). The same t must always give the same picture, so use a seeded random and never call Math.random inside draw.\n- The loop is 6 seconds long. The last frame must flow into the first one with no jump, so everything that moves must repeat a whole number of times in 6 seconds.\n\nTHE HERO\n- The hero is big: about half of the frame, close to the middle. Leave a lot of empty space only if this style asks for it.\n- If my hero has its own well-known color (a fox is orange), keep that color, take the closest one from the list and use a darker version of it as the shadow.\n- My idea comes first. If it names a place (a roof, a road, a kitchen), draw that place in this style and drop the parts of the background that do not fit.\n- If my idea is not about space, then the helmet, the planet and the stars in this prompt are only examples. Use the same lines, colors and tricks on the things from my idea and do not add an astronaut.\n\nMOVEMENT\n- The hero has weight. It squashes a little when it lands and stretches a little when it jumps. Legs bend at the knee.\n- Feet never slide: a foot on the ground moves at exactly the same speed as the ground. A boat or a car must ride on its surface in the same honest way.\n- The world reacts to the hero: a splash, dust or sparks when it lands, hits or catches something.\n- Things close to the camera move faster than things far away. The camera stays still.\n- Put no text in the frame unless my idea or this style asks for it.\n\nCHECK YOUR OWN WORK\n- Save the frames at 0, 1.5, 3 and 4.5 seconds as images and look at them.\n- Ask yourself: can I read the hero on a phone screen? Is anything cut off? Do the colors match the list above? Does it really look like this style, or like a normal drawing with a filter on top?\n- Fix the biggest problem, look again, and repeat until it is clean.\n- Then export a 60 fps MP4 with ffmpeg. If this style redraws slower than that, hold each drawing for several frames. If you have no ffmpeg, give me the HTML file.",
+    "lang": "en",
+    "vi": "Làm một hoạt hình lặp ngắn theo phong cách: một bức tranh khắc gỗ Nhật Bản cổ (ukiyo-e) biết chuyển động.\n\nÝ TƯỞNG CỦA TÔI\n[Ý TƯỞNG CỦA BẠN, ví dụ: một phi hành gia chạy ngang qua một hành tinh nhỏ và bắt những ngôi sao rơi]\n\nPHONG CÁCH\n- Các mảng mực phẳng với đường viền tối mảnh #161a2b, rộng khoảng 3.5 pixel.\n- Chỉ dùng vài màu bột cổ: xanh đậm #17335a, xanh biển #2d5f88, kem #efe3c4, đỏ gạch #c9402c, vàng đất #e0a83c, xanh lá dịu #6f9d74.\n- Bầu trời dùng một dải gradient chuyển chậm kiểu lau mực bằng tay: #0d1a38, #17335a, #3d6a86, và màu ấm #b98f62 ở chân trời.\n- Đằng xa là một ngọn núi đỉnh phủ tuyết. Phía trước núi cuộn lên những con sóng lớn cong vút, bọt sóng hình móng vuốt ghép từ các hình tròn nhỏ màu kem.\n- Mặt đất là hoạ tiết sóng cổ điển gồm các vòng tròn chồng lên nhau màu kem và xanh.\n- Những đám mây dài, phẳng, đầu tròn trôi ngang bầu trời.\n- Phủ lên tất cả một texture vân gỗ: những đường lượn sóng dài uốn quanh một mắt gỗ, hoà trộn bằng overlay ở khoảng 55 phần trăm.\n- Đặt một con dấu đỏ nhỏ ở góc trên bên trái với ký hiệu ngôi sao đơn giản. Không viết chữ Nhật giả.\n\nCÁCH CHUYỂN ĐỘNG\n- Vẽ lại 15 lần mỗi giây. Mỗi tư thế phải trông như một bản in riêng.\n- Sóng chuyển động chậm hơn mặt đất, ngọn núi hoàn toàn không chuyển động.\n\nCÁCH DỰNG\n- Một file index.html, Canvas 2D, 1080 x 1350 pixel. Không dùng thư viện và file ảnh: vẽ mọi thứ bằng code.\n- Mọi khung hình đều sinh ra từ một hàm duy nhất draw(t). Cùng một t phải luôn cho ra cùng một hình, nên dùng bộ sinh số ngẫu nhiên có seed và không bao giờ gọi Math.random trong draw.\n- Vòng lặp dài 6 giây. Khung cuối phải nối liền vào khung đầu không bị giật, nên mọi thứ chuyển động phải lặp lại đúng một số nguyên lần trong 6 giây.\n\nNHÂN VẬT CHÍNH\n- Nhân vật chính to: khoảng một nửa khung hình, gần chính giữa. Chỉ chừa nhiều khoảng trống khi phong cách này yêu cầu.\n- Nếu nhân vật chính của tôi có màu riêng quen thuộc (con cáo màu cam), giữ màu đó, lấy màu gần nhất trong danh sách và dùng một sắc đậm hơn của nó làm bóng.\n- Ý tưởng của tôi được ưu tiên. Nếu ý tưởng nêu một nơi chốn (mái nhà, con đường, căn bếp), hãy vẽ nơi đó theo phong cách này và bỏ những phần nền không hợp.\n- Nếu ý tưởng của tôi không nói về vũ trụ, thì mũ phi hành gia, hành tinh và các ngôi sao trong prompt này chỉ là ví dụ. Áp dụng cùng nét vẽ, màu sắc và mẹo làm cho những thứ trong ý tưởng của tôi, và đừng thêm phi hành gia.\n\nCỬ ĐỘNG\n- Nhân vật chính có sức nặng. Hơi bẹp xuống khi tiếp đất và hơi giãn ra khi nhảy. Chân gập ở đầu gối.\n- Chân không bao giờ trượt: bàn chân chạm đất di chuyển đúng bằng tốc độ mặt đất. Thuyền hay ô tô cũng phải đi trên bề mặt của nó một cách chân thực như vậy.\n- Thế giới phản ứng với nhân vật chính: nước bắn, bụi hoặc tia lửa khi nhân vật tiếp đất, va chạm hay bắt được thứ gì.\n- Vật gần máy quay chuyển động nhanh hơn vật ở xa. Máy quay đứng yên.\n- Không đưa chữ vào khung hình, trừ khi ý tưởng của tôi hoặc phong cách này yêu cầu.\n\nTỰ KIỂM TRA SẢN PHẨM\n- Lưu các khung hình tại 0, 1.5, 3 và 4.5 giây thành ảnh và xem lại.\n- Tự hỏi: trên màn hình điện thoại có nhìn rõ nhân vật chính không? Có gì bị cắt mất không? Màu có khớp danh sách ở trên không? Nhìn có thật sự ra phong cách này, hay chỉ là hình vẽ thường phủ thêm một bộ lọc?\n- Sửa lỗi lớn nhất, xem lại, và lặp lại cho đến khi sạch.\n- Sau đó xuất MP4 60 fps bằng ffmpeg. Nếu phong cách này vẽ lại chậm hơn mức đó, giữ mỗi hình vẽ trong vài khung. Nếu không có ffmpeg, đưa tôi file HTML."
+   },
+   "source_url": "https://github.com/anstapnever/astra-animation-styles/blob/815b85d62d90cc4f3bf617523820155df844d5fe/prompts/05-woodblock-print.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 anstap, for the whole repository including the previews.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "showreel",
+    "social-vertical"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "characters",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "4:5",
+    "duration_s": 3.2
+   }
+  },
+  {
+   "id": "astra-style-1930s-cartoon",
+   "title": {
+    "en": "1930s cartoon",
+    "vi": "Hoạt hình thập niên 1930"
+   },
+   "summary": {
+    "en": "A black and white rubber hose cartoon with bouncing faces, film grain, scratches and a shaky picture.",
+    "vi": "Hoạt hình đen trắng tay chân ống cao su, mọi thứ nhún theo nhịp, có hạt phim, vết xước và rung."
+   },
+   "prompt": {
+    "orig": "Make a short looping animation in this style: a black and white cartoon from the 1930s, scanned from old film.\n\nMY IDEA\n[YOUR IDEA, for example: an astronaut runs across a small planet and catches falling stars]\n\nLOOK\n- Only black, white and grays. No other color at all.\n- Rubber hose arms and legs: smooth bent tubes with no elbows and no knees. Thick black outline, 6 pixels.\n- The hero has a big white face with tall black pie-cut eyes (an oval with a slice missing) and a wide open smile.\n- White gloves with three short black lines on the back of the hand. Big dark shoes.\n- Give a face to something that should not have one: the planet, a rock, a tree.\n- Background: gray watercolor look, light in the middle #5a5a5a and dark at the edges #111111.\n\nOLD FILM\n- Film grain over everything, changed on every drawing.\n- The whole picture shakes by 1 to 3 pixels, as if the film is loose.\n- A few thin white scratches from top to bottom, small black dust spots, a dark vignette that flickers a little.\n\nHOW IT MOVES\n- 20 drawings per second.\n- Everything bounces to one steady beat, also the things in the background.\n- The hero blinks once every 3 seconds.\n\nBUILD\n- One index.html file, Canvas 2D, 1080 x 1350 pixels. No libraries and no image files: draw everything with code.\n- Every frame comes from one function draw(t). The same t must always give the same picture, so use a seeded random and never call Math.random inside draw.\n- The loop is 6 seconds long. The last frame must flow into the first one with no jump, so everything that moves must repeat a whole number of times in 6 seconds.\n\nTHE HERO\n- The hero is big: about half of the frame, close to the middle. Leave a lot of empty space only if this style asks for it.\n- My idea comes first. If it names a place (a roof, a road, a kitchen), draw that place in this style and drop the parts of the background that do not fit.\n- If my idea is not about space, then the helmet, the planet and the stars in this prompt are only examples. Use the same lines, colors and tricks on the things from my idea and do not add an astronaut.\n\nMOVEMENT\n- The hero has weight. It squashes a little when it lands and stretches a little when it jumps. Legs bend at the knee.\n- Feet never slide: a foot on the ground moves at exactly the same speed as the ground. A boat or a car must ride on its surface in the same honest way.\n- The world reacts to the hero: a splash, dust or sparks when it lands, hits or catches something.\n- Things close to the camera move faster than things far away. The camera stays still.\n- Put no text in the frame unless my idea or this style asks for it.\n\nCHECK YOUR OWN WORK\n- Save the frames at 0, 1.5, 3 and 4.5 seconds as images and look at them.\n- Ask yourself: can I read the hero on a phone screen? Is anything cut off? Do the colors match the list above? Does it really look like this style, or like a normal drawing with a filter on top?\n- Fix the biggest problem, look again, and repeat until it is clean.\n- Then export a 60 fps MP4 with ffmpeg. If this style redraws slower than that, hold each drawing for several frames. If you have no ffmpeg, give me the HTML file.",
+    "lang": "en",
+    "vi": "Làm một hoạt hình lặp ngắn theo phong cách: phim hoạt hình đen trắng thập niên 1930, quét lại từ phim nhựa cũ.\n\nÝ TƯỞNG CỦA TÔI\n[Ý TƯỞNG CỦA BẠN, ví dụ: một phi hành gia chạy ngang qua một hành tinh nhỏ và bắt những ngôi sao rơi]\n\nPHONG CÁCH\n- Chỉ có đen, trắng và các sắc xám. Tuyệt đối không có màu nào khác.\n- Tay chân kiểu ống cao su: những ống cong mượt, không khuỷu tay, không đầu gối. Viền đen dày, 6 pixel.\n- Nhân vật chính có khuôn mặt trắng to, đôi mắt đen cao kiểu pie-cut (hình bầu dục khuyết một lát) và nụ cười há rộng.\n- Găng tay trắng với ba vạch đen ngắn trên mu bàn tay. Giày to màu tối.\n- Gắn khuôn mặt cho một thứ vốn không có mặt: hành tinh, tảng đá, cái cây.\n- Nền: kiểu màu nước xám, sáng ở giữa #5a5a5a và tối ở rìa #111111.\n\nPHIM CŨ\n- Hạt phim phủ lên mọi thứ, thay đổi ở mỗi hình vẽ.\n- Cả khung hình rung lệch 1 đến 3 pixel, như cuộn phim bị lỏng.\n- Vài vết xước trắng mảnh chạy từ trên xuống, những đốm bụi đen nhỏ, một vignette tối hơi chập chờn.\n\nCÁCH CHUYỂN ĐỘNG\n- 20 hình vẽ mỗi giây.\n- Mọi thứ nhún theo một nhịp đều đặn, kể cả những vật ở nền.\n- Nhân vật chính chớp mắt 3 giây một lần.\n\nCÁCH DỰNG\n- Một file index.html, Canvas 2D, 1080 x 1350 pixel. Không dùng thư viện và file ảnh: vẽ mọi thứ bằng code.\n- Mọi khung hình đều sinh ra từ một hàm duy nhất draw(t). Cùng một t phải luôn cho ra cùng một hình, nên dùng bộ sinh số ngẫu nhiên có seed và không bao giờ gọi Math.random trong draw.\n- Vòng lặp dài 6 giây. Khung cuối phải nối liền vào khung đầu không bị giật, nên mọi thứ chuyển động phải lặp lại đúng một số nguyên lần trong 6 giây.\n\nNHÂN VẬT CHÍNH\n- Nhân vật chính to: khoảng một nửa khung hình, gần chính giữa. Chỉ chừa nhiều khoảng trống khi phong cách này yêu cầu.\n- Ý tưởng của tôi được ưu tiên. Nếu ý tưởng nêu một nơi chốn (mái nhà, con đường, căn bếp), hãy vẽ nơi đó theo phong cách này và bỏ những phần nền không hợp.\n- Nếu ý tưởng của tôi không nói về vũ trụ, thì mũ phi hành gia, hành tinh và các ngôi sao trong prompt này chỉ là ví dụ. Áp dụng cùng nét vẽ, màu sắc và mẹo làm cho những thứ trong ý tưởng của tôi, và đừng thêm phi hành gia.\n\nCỬ ĐỘNG\n- Nhân vật chính có sức nặng. Hơi bẹp xuống khi tiếp đất và hơi giãn ra khi nhảy. Chân gập ở đầu gối.\n- Chân không bao giờ trượt: bàn chân chạm đất di chuyển đúng bằng tốc độ mặt đất. Thuyền hay ô tô cũng phải đi trên bề mặt của nó một cách chân thực như vậy.\n- Thế giới phản ứng với nhân vật chính: nước bắn, bụi hoặc tia lửa khi nhân vật tiếp đất, va chạm hay bắt được thứ gì.\n- Vật gần máy quay chuyển động nhanh hơn vật ở xa. Máy quay đứng yên.\n- Không đưa chữ vào khung hình, trừ khi ý tưởng của tôi hoặc phong cách này yêu cầu.\n\nTỰ KIỂM TRA SẢN PHẨM\n- Lưu các khung hình tại 0, 1.5, 3 và 4.5 giây thành ảnh và xem lại.\n- Tự hỏi: trên màn hình điện thoại có nhìn rõ nhân vật chính không? Có gì bị cắt mất không? Màu có khớp danh sách ở trên không? Nhìn có thật sự ra phong cách này, hay chỉ là hình vẽ thường phủ thêm một bộ lọc?\n- Sửa lỗi lớn nhất, xem lại, và lặp lại cho đến khi sạch.\n- Sau đó xuất MP4 60 fps bằng ffmpeg. Nếu phong cách này vẽ lại chậm hơn mức đó, giữ mỗi hình vẽ trong vài khung. Nếu không có ffmpeg, đưa tôi file HTML."
+   },
+   "source_url": "https://github.com/anstapnever/astra-animation-styles/blob/815b85d62d90cc4f3bf617523820155df844d5fe/prompts/06-1930s-cartoon.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 anstap, for the whole repository including the previews.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "showreel",
+    "social-vertical"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "characters",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "4:5",
+    "duration_s": 3.2
+   }
+  },
+  {
+   "id": "astra-style-anime",
+   "title": {
+    "en": "Anime sky",
+    "vi": "Bầu trời anime"
+   },
+   "summary": {
+    "en": "Clean two-tone cel drawing in front of a bright painted sky with soft clouds, bloom and shooting stars.",
+    "vi": "Nét cel sạch hai sắc độ trước bầu trời rực rỡ với mây mềm, bloom và sao băng."
+   },
+   "prompt": {
+    "orig": "Make a short looping animation in this style: a modern anime film, clean cel drawing in front of a bright painted sky.\n\nMY IDEA\n[YOUR IDEA, for example: an astronaut runs across a small planet and catches falling stars]\n\nLOOK\n- The hero is drawn with thin lines, 2.6 pixels, in dark purple #262052. Never use pure black.\n- Cel shading with exactly two tones and a hard edge between them: white #ffffff in the light, blue #9db2f2 in the shadow. Accents: #ff7a3c and #ffb25e.\n- Sky from top to bottom: #0c1550, #2b3aa8, #7a56c8, #ff8fb0, #ffd2a0. The horizon is the brightest place.\n- Big soft clouds built from circles in three layers: purple shadow #b98fe0, pink middle #ffc2d0, warm white top #fff3e6.\n- The helmet glass shows a small sunset and a few stars, plus one curved white shine.\n- Over 100 small stars in the dark part of the sky, and a wide soft band of light across it.\n\nLIGHT\n- Add bloom: blur a copy of the picture by 16 pixels and add it with screen at about 34 percent.\n- A warm glow rises from the horizon on one side.\n- The top and the bottom of the frame get a little darker and bluer.\n\nHOW IT MOVES\n- Smooth, 60 frames per second. Clouds drift in two layers at different speeds.\n- A shooting star crosses the sky for half a second now and then.\n\nBUILD\n- One index.html file, Canvas 2D, 1080 x 1350 pixels. No libraries and no image files: draw everything with code.\n- Every frame comes from one function draw(t). The same t must always give the same picture, so use a seeded random and never call Math.random inside draw.\n- The loop is 6 seconds long. The last frame must flow into the first one with no jump, so everything that moves must repeat a whole number of times in 6 seconds.\n\nTHE HERO\n- The hero is big: about half of the frame, close to the middle. Leave a lot of empty space only if this style asks for it.\n- If my hero has its own well-known color (a fox is orange), keep that color, take the closest one from the list and use a darker version of it as the shadow.\n- My idea comes first. If it names a place (a roof, a road, a kitchen), draw that place in this style and drop the parts of the background that do not fit.\n- If my idea is not about space, then the helmet, the planet and the stars in this prompt are only examples. Use the same lines, colors and tricks on the things from my idea and do not add an astronaut.\n\nMOVEMENT\n- The hero has weight. It squashes a little when it lands and stretches a little when it jumps. Legs bend at the knee.\n- Feet never slide: a foot on the ground moves at exactly the same speed as the ground. A boat or a car must ride on its surface in the same honest way.\n- The world reacts to the hero: a splash, dust or sparks when it lands, hits or catches something.\n- Things close to the camera move faster than things far away. The camera stays still.\n- Put no text in the frame unless my idea or this style asks for it.\n\nCHECK YOUR OWN WORK\n- Save the frames at 0, 1.5, 3 and 4.5 seconds as images and look at them.\n- Ask yourself: can I read the hero on a phone screen? Is anything cut off? Do the colors match the list above? Does it really look like this style, or like a normal drawing with a filter on top?\n- Fix the biggest problem, look again, and repeat until it is clean.\n- Then export a 60 fps MP4 with ffmpeg. If this style redraws slower than that, hold each drawing for several frames. If you have no ffmpeg, give me the HTML file.",
+    "lang": "en",
+    "vi": "Làm một hoạt hình lặp ngắn theo phong cách: phim anime hiện đại, nét vẽ cel sạch trên nền trời vẽ tay rực rỡ.\n\nÝ TƯỞNG CỦA TÔI\n[Ý TƯỞNG CỦA BẠN, ví dụ: một phi hành gia chạy ngang qua một hành tinh nhỏ và bắt những ngôi sao rơi]\n\nPHONG CÁCH\n- Nhân vật chính được vẽ bằng nét mảnh, 2.6 pixel, màu tím đậm #262052. Không bao giờ dùng đen tuyền.\n- Đổ bóng cel đúng hai sắc độ với ranh giới sắc nét giữa chúng: trắng #ffffff ở vùng sáng, xanh #9db2f2 ở vùng tối. Màu nhấn: #ff7a3c và #ffb25e.\n- Bầu trời từ trên xuống: #0c1550, #2b3aa8, #7a56c8, #ff8fb0, #ffd2a0. Đường chân trời là nơi sáng nhất.\n- Những đám mây to mềm mại dựng từ các hình tròn thành ba lớp: bóng tím #b98fe0, phần giữa hồng #ffc2d0, phần đỉnh trắng ấm #fff3e6.\n- Kính mũ phản chiếu một cảnh hoàng hôn nhỏ và vài ngôi sao, thêm một vệt bóng cong màu trắng.\n- Hơn 100 ngôi sao nhỏ ở phần tối của bầu trời, và một dải sáng rộng, mềm vắt ngang qua.\n\nÁNH SÁNG\n- Thêm bloom: blur một bản sao của hình 16 pixel và cộng vào bằng chế độ screen ở khoảng 34 phần trăm.\n- Một quầng sáng ấm dâng lên từ chân trời ở một phía.\n- Mép trên và mép dưới khung hình hơi tối hơn và ngả xanh hơn.\n\nCÁCH CHUYỂN ĐỘNG\n- Mượt, 60 khung hình mỗi giây. Mây trôi thành hai lớp với tốc độ khác nhau.\n- Thỉnh thoảng một ngôi sao băng vụt qua bầu trời trong nửa giây.\n\nCÁCH DỰNG\n- Một file index.html, Canvas 2D, 1080 x 1350 pixel. Không dùng thư viện và file ảnh: vẽ mọi thứ bằng code.\n- Mọi khung hình đều sinh ra từ một hàm duy nhất draw(t). Cùng một t phải luôn cho ra cùng một hình, nên dùng bộ sinh số ngẫu nhiên có seed và không bao giờ gọi Math.random trong draw.\n- Vòng lặp dài 6 giây. Khung cuối phải nối liền vào khung đầu không bị giật, nên mọi thứ chuyển động phải lặp lại đúng một số nguyên lần trong 6 giây.\n\nNHÂN VẬT CHÍNH\n- Nhân vật chính to: khoảng một nửa khung hình, gần chính giữa. Chỉ chừa nhiều khoảng trống khi phong cách này yêu cầu.\n- Nếu nhân vật chính của tôi có màu riêng quen thuộc (con cáo màu cam), giữ màu đó, lấy màu gần nhất trong danh sách và dùng một sắc đậm hơn của nó làm bóng.\n- Ý tưởng của tôi được ưu tiên. Nếu ý tưởng nêu một nơi chốn (mái nhà, con đường, căn bếp), hãy vẽ nơi đó theo phong cách này và bỏ những phần nền không hợp.\n- Nếu ý tưởng của tôi không nói về vũ trụ, thì mũ phi hành gia, hành tinh và các ngôi sao trong prompt này chỉ là ví dụ. Áp dụng cùng nét vẽ, màu sắc và mẹo làm cho những thứ trong ý tưởng của tôi, và đừng thêm phi hành gia.\n\nCỬ ĐỘNG\n- Nhân vật chính có sức nặng. Hơi bẹp xuống khi tiếp đất và hơi giãn ra khi nhảy. Chân gập ở đầu gối.\n- Chân không bao giờ trượt: bàn chân chạm đất di chuyển đúng bằng tốc độ mặt đất. Thuyền hay ô tô cũng phải đi trên bề mặt của nó một cách chân thực như vậy.\n- Thế giới phản ứng với nhân vật chính: nước bắn, bụi hoặc tia lửa khi nhân vật tiếp đất, va chạm hay bắt được thứ gì.\n- Vật gần máy quay chuyển động nhanh hơn vật ở xa. Máy quay đứng yên.\n- Không đưa chữ vào khung hình, trừ khi ý tưởng của tôi hoặc phong cách này yêu cầu.\n\nTỰ KIỂM TRA SẢN PHẨM\n- Lưu các khung hình tại 0, 1.5, 3 và 4.5 giây thành ảnh và xem lại.\n- Tự hỏi: trên màn hình điện thoại có nhìn rõ nhân vật chính không? Có gì bị cắt mất không? Màu có khớp danh sách ở trên không? Nhìn có thật sự ra phong cách này, hay chỉ là hình vẽ thường phủ thêm một bộ lọc?\n- Sửa lỗi lớn nhất, xem lại, và lặp lại cho đến khi sạch.\n- Sau đó xuất MP4 60 fps bằng ffmpeg. Nếu phong cách này vẽ lại chậm hơn mức đó, giữ mỗi hình vẽ trong vài khung. Nếu không có ffmpeg, đưa tôi file HTML."
+   },
+   "source_url": "https://github.com/anstapnever/astra-animation-styles/blob/815b85d62d90cc4f3bf617523820155df844d5fe/prompts/07-anime.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 anstap, for the whole repository including the previews.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "showreel",
+    "social-vertical"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "characters",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "4:5",
+    "duration_s": 3.2
+   }
+  },
+  {
+   "id": "astra-style-van-gogh",
+   "title": {
+    "en": "Van Gogh brushwork",
+    "vi": "Nét cọ Van Gogh"
+   },
+   "summary": {
+    "en": "A thick oil painting where every brush stroke shows and the sky swirls slowly around the stars.",
+    "vi": "Tranh sơn dầu dày nhìn rõ từng nét cọ, bầu trời xoáy chậm quanh các ngôi sao."
+   },
+   "prompt": {
+    "orig": "Make a short looping animation in this style: a thick oil painting in the manner of Van Gogh, with every brush stroke visible.\n\nMY IDEA\n[YOUR IDEA, for example: an astronaut runs across a small planet and catches falling stars]\n\nLOOK\n- First draw the scene with simple flat shapes on a hidden canvas. Then paint it again with brush strokes that take their color from that hidden picture. Show only the strokes.\n- Three passes: big strokes 40 x 12 pixels, middle strokes 23 x 7, small strokes 14 x 5. The small ones go only where there are edges and details: the face, the hands, the outline.\n- Strokes in the sky follow a flow field: they swirl around the planet and around every star. On the edge of an object, strokes run along the edge.\n- Every stroke is different: change its length and width by up to 40 percent, make it a little lighter, darker, warmer or colder than its neighbor, and bend it slightly. Add a thin light line on its upper side and a thin dark line on its lower side, so the paint looks thick.\n- Colors of the sky mix into each other through the strokes. There are no clean bands with a hard border.\n- Sky: #102a6b, #1f4c9c, #4f8fb8, and #a9c9a6 near the horizon. Stars are big yellow spots #fff3a6 with rings of yellow and blue around them.\n- Hero: warm white #f4ecc8 with blue shadows #8fb0cf. Accents: #ee8a24, #f4b73a, #ffe14d.\n\nHOW IT MOVES\n- 15 paintings per second.\n- Keep every stroke at the same place from frame to frame and change only its color and, slowly, its angle. If the strokes jump around, the picture flickers and the style breaks.\n\nEXTRA CHECK\n- The hero must be easy to see. If it melts into the sky, add more small strokes on the hero and more contrast around it.\n- If the picture looks like embroidery, the strokes are too small and too equal. Make the big ones bigger.\n\nBUILD\n- One index.html file, Canvas 2D, 1080 x 1350 pixels. No libraries and no image files: draw everything with code.\n- Every frame comes from one function draw(t). The same t must always give the same picture, so use a seeded random and never call Math.random inside draw.\n- The loop is 6 seconds long. The last frame must flow into the first one with no jump, so everything that moves must repeat a whole number of times in 6 seconds.\n\nTHE HERO\n- The hero is big: about half of the frame, close to the middle. Leave a lot of empty space only if this style asks for it.\n- If my hero has its own well-known color (a fox is orange), keep that color, take the closest one from the list and use a darker version of it as the shadow.\n- My idea comes first. If it names a place (a roof, a road, a kitchen), draw that place in this style and drop the parts of the background that do not fit.\n- If my idea is not about space, then the helmet, the planet and the stars in this prompt are only examples. Use the same lines, colors and tricks on the things from my idea and do not add an astronaut.\n\nMOVEMENT\n- The hero has weight. It squashes a little when it lands and stretches a little when it jumps. Legs bend at the knee.\n- Feet never slide: a foot on the ground moves at exactly the same speed as the ground. A boat or a car must ride on its surface in the same honest way.\n- The world reacts to the hero: a splash, dust or sparks when it lands, hits or catches something.\n- Things close to the camera move faster than things far away. The camera stays still.\n- Put no text in the frame unless my idea or this style asks for it.\n\nCHECK YOUR OWN WORK\n- Save the frames at 0, 1.5, 3 and 4.5 seconds as images and look at them.\n- Ask yourself: can I read the hero on a phone screen? Is anything cut off? Do the colors match the list above? Does it really look like this style, or like a normal drawing with a filter on top?\n- Fix the biggest problem, look again, and repeat until it is clean.\n- Then export a 60 fps MP4 with ffmpeg. If this style redraws slower than that, hold each drawing for several frames. If you have no ffmpeg, give me the HTML file.",
+    "lang": "en",
+    "vi": "Làm một hoạt hình lặp ngắn theo phong cách: tranh sơn dầu dày theo lối Van Gogh, nhìn rõ từng nét cọ.\n\nÝ TƯỞNG CỦA TÔI\n[Ý TƯỞNG CỦA BẠN, ví dụ: một phi hành gia chạy ngang qua một hành tinh nhỏ và bắt những ngôi sao rơi]\n\nPHONG CÁCH\n- Trước tiên vẽ cảnh bằng các hình phẳng đơn giản trên một canvas ẩn. Sau đó vẽ lại bằng các nét cọ lấy màu từ hình ẩn đó. Chỉ hiển thị các nét cọ.\n- Ba lượt: nét lớn 40 x 12 pixel, nét vừa 23 x 7, nét nhỏ 14 x 5. Nét nhỏ chỉ đặt ở nơi có đường biên và chi tiết: khuôn mặt, bàn tay, đường viền.\n- Nét cọ trên trời đi theo một trường dòng chảy: xoáy quanh hành tinh và quanh từng ngôi sao. Ở mép vật thể, nét chạy dọc theo mép.\n- Mỗi nét một khác: thay đổi chiều dài và bề rộng tới 40 phần trăm, cho sáng hơn, tối hơn, ấm hơn hoặc lạnh hơn nét bên cạnh một chút, và uốn cong nhẹ. Thêm một đường sáng mảnh ở cạnh trên và một đường tối mảnh ở cạnh dưới để sơn trông dày.\n- Màu trời hoà vào nhau qua các nét cọ. Không có dải màu gọn gàng với ranh giới cứng.\n- Bầu trời: #102a6b, #1f4c9c, #4f8fb8, và #a9c9a6 gần chân trời. Sao là những đốm vàng to #fff3a6 có các vòng vàng và xanh bao quanh.\n- Nhân vật chính: trắng ấm #f4ecc8 với bóng xanh #8fb0cf. Màu nhấn: #ee8a24, #f4b73a, #ffe14d.\n\nCÁCH CHUYỂN ĐỘNG\n- 15 bức vẽ mỗi giây.\n- Giữ mỗi nét cọ ở nguyên một chỗ từ khung này sang khung khác, chỉ đổi màu của nó và, thật chậm, góc nghiêng. Nếu các nét nhảy lung tung, hình sẽ nhấp nháy và phong cách bị hỏng.\n\nKIỂM TRA THÊM\n- Nhân vật chính phải dễ nhìn thấy. Nếu bị tan vào bầu trời, thêm nhiều nét nhỏ trên nhân vật và tăng tương phản xung quanh.\n- Nếu hình trông như tranh thêu thì các nét đang quá nhỏ và quá đều nhau. Làm các nét lớn to hơn.\n\nCÁCH DỰNG\n- Một file index.html, Canvas 2D, 1080 x 1350 pixel. Không dùng thư viện và file ảnh: vẽ mọi thứ bằng code.\n- Mọi khung hình đều sinh ra từ một hàm duy nhất draw(t). Cùng một t phải luôn cho ra cùng một hình, nên dùng bộ sinh số ngẫu nhiên có seed và không bao giờ gọi Math.random trong draw.\n- Vòng lặp dài 6 giây. Khung cuối phải nối liền vào khung đầu không bị giật, nên mọi thứ chuyển động phải lặp lại đúng một số nguyên lần trong 6 giây.\n\nNHÂN VẬT CHÍNH\n- Nhân vật chính to: khoảng một nửa khung hình, gần chính giữa. Chỉ chừa nhiều khoảng trống khi phong cách này yêu cầu.\n- Nếu nhân vật chính của tôi có màu riêng quen thuộc (con cáo màu cam), giữ màu đó, lấy màu gần nhất trong danh sách và dùng một sắc đậm hơn của nó làm bóng.\n- Ý tưởng của tôi được ưu tiên. Nếu ý tưởng nêu một nơi chốn (mái nhà, con đường, căn bếp), hãy vẽ nơi đó theo phong cách này và bỏ những phần nền không hợp.\n- Nếu ý tưởng của tôi không nói về vũ trụ, thì mũ phi hành gia, hành tinh và các ngôi sao trong prompt này chỉ là ví dụ. Áp dụng cùng nét vẽ, màu sắc và mẹo làm cho những thứ trong ý tưởng của tôi, và đừng thêm phi hành gia.\n\nCỬ ĐỘNG\n- Nhân vật chính có sức nặng. Hơi bẹp xuống khi tiếp đất và hơi giãn ra khi nhảy. Chân gập ở đầu gối.\n- Chân không bao giờ trượt: bàn chân chạm đất di chuyển đúng bằng tốc độ mặt đất. Thuyền hay ô tô cũng phải đi trên bề mặt của nó một cách chân thực như vậy.\n- Thế giới phản ứng với nhân vật chính: nước bắn, bụi hoặc tia lửa khi nhân vật tiếp đất, va chạm hay bắt được thứ gì.\n- Vật gần máy quay chuyển động nhanh hơn vật ở xa. Máy quay đứng yên.\n- Không đưa chữ vào khung hình, trừ khi ý tưởng của tôi hoặc phong cách này yêu cầu.\n\nTỰ KIỂM TRA SẢN PHẨM\n- Lưu các khung hình tại 0, 1.5, 3 và 4.5 giây thành ảnh và xem lại.\n- Tự hỏi: trên màn hình điện thoại có nhìn rõ nhân vật chính không? Có gì bị cắt mất không? Màu có khớp danh sách ở trên không? Nhìn có thật sự ra phong cách này, hay chỉ là hình vẽ thường phủ thêm một bộ lọc?\n- Sửa lỗi lớn nhất, xem lại, và lặp lại cho đến khi sạch.\n- Sau đó xuất MP4 60 fps bằng ffmpeg. Nếu phong cách này vẽ lại chậm hơn mức đó, giữ mỗi hình vẽ trong vài khung. Nếu không có ffmpeg, đưa tôi file HTML."
+   },
+   "source_url": "https://github.com/anstapnever/astra-animation-styles/blob/815b85d62d90cc4f3bf617523820155df844d5fe/prompts/08-van-gogh.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 anstap, for the whole repository including the previews.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "showreel",
+    "social-vertical"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "characters",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "4:5",
+    "duration_s": 3.2
+   }
+  },
+  {
+   "id": "astra-style-blueprint",
+   "title": {
+    "en": "Blueprint",
+    "vi": "Bản vẽ kỹ thuật"
+   },
+   "summary": {
+    "en": "Thin white technical lines on blue with measurements and a title block, good for showing how things work.",
+    "vi": "Nét kỹ thuật trắng mảnh trên nền xanh, có kích thước và khung tên, hợp giải thích cách vận hành."
+   },
+   "prompt": {
+    "orig": "Make a short looping animation in this style: an engineering blueprint where the drawing moves.\n\nMY IDEA\n[YOUR IDEA, for example: an astronaut runs across a small planet and catches falling stars]\n\nLOOK\n- Background: solid blue #0f3f97 with a square grid every 25 pixels. Every fifth line is brighter.\n- Everything is thin white line art #f2f8ff, 1.8 to 2.4 pixels. Fill the shapes with half transparent dark blue, so you can see the parts behind.\n- One second color only: warm yellow #ffcf7a, for center lines and important parts.\n- Show how the object is built: joints as small circles with a cross, dashed center lines, hidden edges as dashes, diagonal hatching on glass and under the ground line.\n- Add measurement lines with arrows on both ends: one for the height of the hero, one for the width of another object. The numbers must fit the drawing.\n- A white frame around the sheet and a small title block in the bottom right corner with the name of the object, the scale and the sheet number. Use a monospace font.\n\nHOW IT MOVES\n- Smooth, 60 frames per second.\n- The center lines and the round guide on the head move together with the hero. The measurement line stays on the ground.\n\nBUILD\n- One index.html file, Canvas 2D, 1080 x 1350 pixels. No libraries and no image files: draw everything with code.\n- Every frame comes from one function draw(t). The same t must always give the same picture, so use a seeded random and never call Math.random inside draw.\n- The loop is 6 seconds long. The last frame must flow into the first one with no jump, so everything that moves must repeat a whole number of times in 6 seconds.\n\nTHE HERO\n- The hero is big: about half of the frame, close to the middle. Leave a lot of empty space only if this style asks for it.\n- My idea comes first. If it names a place (a roof, a road, a kitchen), draw that place in this style and drop the parts of the background that do not fit.\n- If my idea is not about space, then the helmet, the planet and the stars in this prompt are only examples. Use the same lines, colors and tricks on the things from my idea and do not add an astronaut.\n\nMOVEMENT\n- The hero has weight. It squashes a little when it lands and stretches a little when it jumps. Legs bend at the knee.\n- Feet never slide: a foot on the ground moves at exactly the same speed as the ground. A boat or a car must ride on its surface in the same honest way.\n- The world reacts to the hero: a splash, dust or sparks when it lands, hits or catches something.\n- Things close to the camera move faster than things far away. The camera stays still.\n- Put no text in the frame unless my idea or this style asks for it.\n\nCHECK YOUR OWN WORK\n- Save the frames at 0, 1.5, 3 and 4.5 seconds as images and look at them.\n- Ask yourself: can I read the hero on a phone screen? Is anything cut off? Do the colors match the list above? Does it really look like this style, or like a normal drawing with a filter on top?\n- Fix the biggest problem, look again, and repeat until it is clean.\n- Then export a 60 fps MP4 with ffmpeg. If this style redraws slower than that, hold each drawing for several frames. If you have no ffmpeg, give me the HTML file.",
+    "lang": "en",
+    "vi": "Làm một hoạt hình lặp ngắn theo phong cách: bản vẽ kỹ thuật blueprint mà hình vẽ biết chuyển động.\n\nÝ TƯỞNG CỦA TÔI\n[Ý TƯỞNG CỦA BẠN, ví dụ: một phi hành gia chạy ngang qua một hành tinh nhỏ và bắt những ngôi sao rơi]\n\nPHONG CÁCH\n- Nền: xanh đặc #0f3f97 với lưới ô vuông cách nhau 25 pixel. Cứ mỗi đường thứ năm thì sáng hơn.\n- Mọi thứ là nét vẽ trắng mảnh #f2f8ff, 1.8 đến 2.4 pixel. Tô các hình bằng màu xanh đậm trong suốt một nửa, để vẫn thấy các phần phía sau.\n- Chỉ một màu phụ: vàng ấm #ffcf7a, dành cho đường tâm và các chi tiết quan trọng.\n- Cho thấy vật được cấu tạo thế nào: khớp là các hình tròn nhỏ có dấu chữ thập, đường tâm nét đứt, cạnh khuất vẽ bằng nét đứt, gạch chéo trên mặt kính và dưới đường mặt đất.\n- Thêm đường ghi kích thước có mũi tên ở hai đầu: một cho chiều cao của nhân vật chính, một cho chiều rộng của một vật khác. Con số phải khớp với bản vẽ.\n- Một khung trắng viền quanh tờ bản vẽ và một khung tên nhỏ ở góc dưới bên phải ghi tên vật thể, tỷ lệ và số tờ. Dùng font monospace.\n\nCÁCH CHUYỂN ĐỘNG\n- Mượt, 60 khung hình mỗi giây.\n- Đường tâm và vòng định vị tròn trên đầu di chuyển cùng nhân vật chính. Đường ghi kích thước nằm yên trên mặt đất.\n\nCÁCH DỰNG\n- Một file index.html, Canvas 2D, 1080 x 1350 pixel. Không dùng thư viện và file ảnh: vẽ mọi thứ bằng code.\n- Mọi khung hình đều sinh ra từ một hàm duy nhất draw(t). Cùng một t phải luôn cho ra cùng một hình, nên dùng bộ sinh số ngẫu nhiên có seed và không bao giờ gọi Math.random trong draw.\n- Vòng lặp dài 6 giây. Khung cuối phải nối liền vào khung đầu không bị giật, nên mọi thứ chuyển động phải lặp lại đúng một số nguyên lần trong 6 giây.\n\nNHÂN VẬT CHÍNH\n- Nhân vật chính to: khoảng một nửa khung hình, gần chính giữa. Chỉ chừa nhiều khoảng trống khi phong cách này yêu cầu.\n- Ý tưởng của tôi được ưu tiên. Nếu ý tưởng nêu một nơi chốn (mái nhà, con đường, căn bếp), hãy vẽ nơi đó theo phong cách này và bỏ những phần nền không hợp.\n- Nếu ý tưởng của tôi không nói về vũ trụ, thì mũ phi hành gia, hành tinh và các ngôi sao trong prompt này chỉ là ví dụ. Áp dụng cùng nét vẽ, màu sắc và mẹo làm cho những thứ trong ý tưởng của tôi, và đừng thêm phi hành gia.\n\nCỬ ĐỘNG\n- Nhân vật chính có sức nặng. Hơi bẹp xuống khi tiếp đất và hơi giãn ra khi nhảy. Chân gập ở đầu gối.\n- Chân không bao giờ trượt: bàn chân chạm đất di chuyển đúng bằng tốc độ mặt đất. Thuyền hay ô tô cũng phải đi trên bề mặt của nó một cách chân thực như vậy.\n- Thế giới phản ứng với nhân vật chính: nước bắn, bụi hoặc tia lửa khi nhân vật tiếp đất, va chạm hay bắt được thứ gì.\n- Vật gần máy quay chuyển động nhanh hơn vật ở xa. Máy quay đứng yên.\n- Không đưa chữ vào khung hình, trừ khi ý tưởng của tôi hoặc phong cách này yêu cầu.\n\nTỰ KIỂM TRA SẢN PHẨM\n- Lưu các khung hình tại 0, 1.5, 3 và 4.5 giây thành ảnh và xem lại.\n- Tự hỏi: trên màn hình điện thoại có nhìn rõ nhân vật chính không? Có gì bị cắt mất không? Màu có khớp danh sách ở trên không? Nhìn có thật sự ra phong cách này, hay chỉ là hình vẽ thường phủ thêm một bộ lọc?\n- Sửa lỗi lớn nhất, xem lại, và lặp lại cho đến khi sạch.\n- Sau đó xuất MP4 60 fps bằng ffmpeg. Nếu phong cách này vẽ lại chậm hơn mức đó, giữ mỗi hình vẽ trong vài khung. Nếu không có ffmpeg, đưa tôi file HTML."
+   },
+   "source_url": "https://github.com/anstapnever/astra-animation-styles/blob/815b85d62d90cc4f3bf617523820155df844d5fe/prompts/09-blueprint.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 anstap, for the whole repository including the previews.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "showreel",
+    "social-vertical"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "characters",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "4:5",
+    "duration_s": 3.2
+   }
+  },
+  {
+   "id": "astra-style-chalkboard",
+   "title": {
+    "en": "Chalkboard",
+    "vi": "Bảng phấn"
+   },
+   "summary": {
+    "en": "Wobbly chalk lines and hatching on a dusty green school board, well suited to lessons.",
+    "vi": "Nét phấn rung rinh và gạch chéo trên bảng xanh bám bụi phấn, rất hợp cho bài giảng."
+   },
+   "prompt": {
+    "orig": "Make a short looping animation in this style: a chalk drawing on a school board that moves.\n\nMY IDEA\n[YOUR IDEA, for example: an astronaut runs across a small planet and catches falling stars]\n\nLOOK\n- Board: dark green #1b2b26 with wide, very soft smears of old chalk dust, as if somebody wiped it five minutes ago.\n- All lines are chalk: 5 pixels wide, broken by a grain texture so the board shows through. Draw each outline twice, the second time thinner and moved by 2 pixels.\n- Never fill a shape with solid color. Fill it with diagonal chalk hatching.\n- Chalk colors: white #f4f4ee, blue #8fc7e8, orange #ff9a5c, yellow #ffd166, pink #ff8fa3, green #8fe0a0. Use white for the hero and color for the small parts.\n- A little chalk dust glows around the bright lines.\n\nHOW IT MOVES\n- 15 drawings per second.\n- The lines boil: make 4 slightly different wobbles of the picture and switch between them about 7 times per second. The wobble is only 2 pixels.\n- The grain changes together with the wobble.\n\nBUILD\n- One index.html file, Canvas 2D, 1080 x 1350 pixels. No libraries and no image files: draw everything with code.\n- Every frame comes from one function draw(t). The same t must always give the same picture, so use a seeded random and never call Math.random inside draw.\n- The loop is 6 seconds long. The last frame must flow into the first one with no jump, so everything that moves must repeat a whole number of times in 6 seconds.\n\nTHE HERO\n- The hero is big: about half of the frame, close to the middle. Leave a lot of empty space only if this style asks for it.\n- My idea comes first. If it names a place (a roof, a road, a kitchen), draw that place in this style and drop the parts of the background that do not fit.\n- If my idea is not about space, then the helmet, the planet and the stars in this prompt are only examples. Use the same lines, colors and tricks on the things from my idea and do not add an astronaut.\n\nMOVEMENT\n- The hero has weight. It squashes a little when it lands and stretches a little when it jumps. Legs bend at the knee.\n- Feet never slide: a foot on the ground moves at exactly the same speed as the ground. A boat or a car must ride on its surface in the same honest way.\n- The world reacts to the hero: a splash, dust or sparks when it lands, hits or catches something.\n- Things close to the camera move faster than things far away. The camera stays still.\n- Put no text in the frame unless my idea or this style asks for it.\n\nCHECK YOUR OWN WORK\n- Save the frames at 0, 1.5, 3 and 4.5 seconds as images and look at them.\n- Ask yourself: can I read the hero on a phone screen? Is anything cut off? Do the colors match the list above? Does it really look like this style, or like a normal drawing with a filter on top?\n- Fix the biggest problem, look again, and repeat until it is clean.\n- Then export a 60 fps MP4 with ffmpeg. If this style redraws slower than that, hold each drawing for several frames. If you have no ffmpeg, give me the HTML file.",
+    "lang": "en",
+    "vi": "Làm một hoạt hình lặp ngắn theo phong cách: hình vẽ phấn trên bảng lớp học biết chuyển động.\n\nÝ TƯỞNG CỦA TÔI\n[Ý TƯỞNG CỦA BẠN, ví dụ: một phi hành gia chạy ngang qua một hành tinh nhỏ và bắt những ngôi sao rơi]\n\nPHONG CÁCH\n- Bảng: xanh lá đậm #1b2b26 với những vệt bụi phấn cũ rộng và rất mờ, như thể ai đó vừa lau bảng năm phút trước.\n- Mọi đường nét đều là phấn: rộng 5 pixel, bị texture hạt làm đứt quãng để lộ mặt bảng. Vẽ mỗi đường viền hai lần, lần thứ hai mảnh hơn và lệch đi 2 pixel.\n- Không bao giờ tô đặc một hình. Tô bằng các nét phấn gạch chéo.\n- Màu phấn: trắng #f4f4ee, xanh dương #8fc7e8, cam #ff9a5c, vàng #ffd166, hồng #ff8fa3, xanh lá #8fe0a0. Dùng trắng cho nhân vật chính và màu cho các chi tiết nhỏ.\n- Một chút bụi phấn toả sáng quanh các đường sáng màu.\n\nCÁCH CHUYỂN ĐỘNG\n- 15 hình vẽ mỗi giây.\n- Đường nét rung rinh: tạo 4 phiên bản run tay hơi khác nhau của hình và chuyển qua lại khoảng 7 lần mỗi giây. Độ run chỉ 2 pixel.\n- Hạt phấn thay đổi cùng lúc với độ run.\n\nCÁCH DỰNG\n- Một file index.html, Canvas 2D, 1080 x 1350 pixel. Không dùng thư viện và file ảnh: vẽ mọi thứ bằng code.\n- Mọi khung hình đều sinh ra từ một hàm duy nhất draw(t). Cùng một t phải luôn cho ra cùng một hình, nên dùng bộ sinh số ngẫu nhiên có seed và không bao giờ gọi Math.random trong draw.\n- Vòng lặp dài 6 giây. Khung cuối phải nối liền vào khung đầu không bị giật, nên mọi thứ chuyển động phải lặp lại đúng một số nguyên lần trong 6 giây.\n\nNHÂN VẬT CHÍNH\n- Nhân vật chính to: khoảng một nửa khung hình, gần chính giữa. Chỉ chừa nhiều khoảng trống khi phong cách này yêu cầu.\n- Ý tưởng của tôi được ưu tiên. Nếu ý tưởng nêu một nơi chốn (mái nhà, con đường, căn bếp), hãy vẽ nơi đó theo phong cách này và bỏ những phần nền không hợp.\n- Nếu ý tưởng của tôi không nói về vũ trụ, thì mũ phi hành gia, hành tinh và các ngôi sao trong prompt này chỉ là ví dụ. Áp dụng cùng nét vẽ, màu sắc và mẹo làm cho những thứ trong ý tưởng của tôi, và đừng thêm phi hành gia.\n\nCỬ ĐỘNG\n- Nhân vật chính có sức nặng. Hơi bẹp xuống khi tiếp đất và hơi giãn ra khi nhảy. Chân gập ở đầu gối.\n- Chân không bao giờ trượt: bàn chân chạm đất di chuyển đúng bằng tốc độ mặt đất. Thuyền hay ô tô cũng phải đi trên bề mặt của nó một cách chân thực như vậy.\n- Thế giới phản ứng với nhân vật chính: nước bắn, bụi hoặc tia lửa khi nhân vật tiếp đất, va chạm hay bắt được thứ gì.\n- Vật gần máy quay chuyển động nhanh hơn vật ở xa. Máy quay đứng yên.\n- Không đưa chữ vào khung hình, trừ khi ý tưởng của tôi hoặc phong cách này yêu cầu.\n\nTỰ KIỂM TRA SẢN PHẨM\n- Lưu các khung hình tại 0, 1.5, 3 và 4.5 giây thành ảnh và xem lại.\n- Tự hỏi: trên màn hình điện thoại có nhìn rõ nhân vật chính không? Có gì bị cắt mất không? Màu có khớp danh sách ở trên không? Nhìn có thật sự ra phong cách này, hay chỉ là hình vẽ thường phủ thêm một bộ lọc?\n- Sửa lỗi lớn nhất, xem lại, và lặp lại cho đến khi sạch.\n- Sau đó xuất MP4 60 fps bằng ffmpeg. Nếu phong cách này vẽ lại chậm hơn mức đó, giữ mỗi hình vẽ trong vài khung. Nếu không có ffmpeg, đưa tôi file HTML."
+   },
+   "source_url": "https://github.com/anstapnever/astra-animation-styles/blob/815b85d62d90cc4f3bf617523820155df844d5fe/prompts/10-chalkboard.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 anstap, for the whole repository including the previews.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "showreel",
+    "social-vertical"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "characters",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "4:5",
+    "duration_s": 3.2
+   }
+  },
+  {
+   "id": "astra-style-game-boy",
+   "title": {
+    "en": "Handheld green",
+    "vi": "Máy game xanh"
+   },
+   "summary": {
+    "en": "A tiny pixel game in exactly four shades of green with a fine LCD grid, like an old handheld console.",
+    "vi": "Game pixel nhỏ đúng bốn sắc xanh lá với lưới LCD mảnh, như máy chơi game cầm tay đời cũ."
+   },
+   "prompt": {
+    "orig": "Make a short looping animation in this style: a game on an old green handheld console from 1989.\n\nMY IDEA\n[YOUR IDEA, for example: an astronaut runs across a small planet and catches falling stars]\n\nLOOK\n- The whole picture uses exactly four colors: #0f2a18, #2a5628, #789e24, #c0d640. Not one pixel may have another color before the screen effect.\n- The grid is 180 x 225 blocks, one block is 6 x 6 real pixels. Image smoothing is off.\n- Draw the scene in gray first. Then turn brightness into the four greens with a 4 x 4 Bayer dither.\n- The hero must stand out: use the lightest green on the hero, a thick darkest outline around it, and the two middle greens for the background.\n- Details are big and simple. The helmet glass is one dark shape with two light blocks as a shine.\n\nTHE SCREEN\n- On top, draw a thin dark line between all blocks, like a real LCD.\n- Add a very light reflection in the top left corner.\n\nHOW IT MOVES\n- 15 frames per second. Everything jumps from block to block.\n\nBUILD\n- One index.html file, Canvas 2D, 1080 x 1350 pixels. No libraries and no image files: draw everything with code.\n- Every frame comes from one function draw(t). The same t must always give the same picture, so use a seeded random and never call Math.random inside draw.\n- The loop is 6 seconds long. The last frame must flow into the first one with no jump, so everything that moves must repeat a whole number of times in 6 seconds.\n\nTHE HERO\n- The hero is big: about half of the frame, close to the middle. Leave a lot of empty space only if this style asks for it.\n- My idea comes first. If it names a place (a roof, a road, a kitchen), draw that place in this style and drop the parts of the background that do not fit.\n- If my idea is not about space, then the helmet, the planet and the stars in this prompt are only examples. Use the same lines, colors and tricks on the things from my idea and do not add an astronaut.\n\nMOVEMENT\n- The hero has weight. It squashes a little when it lands and stretches a little when it jumps. Legs bend at the knee.\n- Feet never slide: a foot on the ground moves at exactly the same speed as the ground. A boat or a car must ride on its surface in the same honest way.\n- The world reacts to the hero: a splash, dust or sparks when it lands, hits or catches something.\n- Things close to the camera move faster than things far away. The camera stays still.\n- Put no text in the frame unless my idea or this style asks for it.\n\nCHECK YOUR OWN WORK\n- Save the frames at 0, 1.5, 3 and 4.5 seconds as images and look at them.\n- Ask yourself: can I read the hero on a phone screen? Is anything cut off? Do the colors match the list above? Does it really look like this style, or like a normal drawing with a filter on top?\n- Fix the biggest problem, look again, and repeat until it is clean.\n- Then export a 60 fps MP4 with ffmpeg. If this style redraws slower than that, hold each drawing for several frames. If you have no ffmpeg, give me the HTML file.",
+    "lang": "en",
+    "vi": "Làm một hoạt hình lặp ngắn theo phong cách: một game trên máy chơi game cầm tay màn hình xanh lá đời cũ từ năm 1989.\n\nÝ TƯỞNG CỦA TÔI\n[Ý TƯỞNG CỦA BẠN, ví dụ: một phi hành gia chạy ngang qua một hành tinh nhỏ và bắt những ngôi sao rơi]\n\nPHONG CÁCH\n- Toàn bộ hình dùng đúng bốn màu: #0f2a18, #2a5628, #789e24, #c0d640. Trước hiệu ứng màn hình, không một pixel nào được mang màu khác.\n- Lưới là 180 x 225 khối, một khối là 6 x 6 pixel thật. Tắt làm mịn ảnh.\n- Vẽ cảnh bằng màu xám trước. Sau đó chuyển độ sáng thành bốn sắc xanh lá bằng dither Bayer 4 x 4.\n- Nhân vật chính phải nổi bật: dùng xanh lá sáng nhất cho nhân vật, viền dày bằng màu tối nhất bao quanh, và hai sắc xanh trung gian cho nền.\n- Chi tiết to và đơn giản. Kính mũ là một hình tối với hai khối sáng làm vệt bóng.\n\nMÀN HÌNH\n- Phủ lên trên một đường tối mảnh giữa tất cả các khối, như màn LCD thật.\n- Thêm một vệt phản chiếu rất nhẹ ở góc trên bên trái.\n\nCÁCH CHUYỂN ĐỘNG\n- 15 khung hình mỗi giây. Mọi thứ nhảy từ khối này sang khối khác.\n\nCÁCH DỰNG\n- Một file index.html, Canvas 2D, 1080 x 1350 pixel. Không dùng thư viện và file ảnh: vẽ mọi thứ bằng code.\n- Mọi khung hình đều sinh ra từ một hàm duy nhất draw(t). Cùng một t phải luôn cho ra cùng một hình, nên dùng bộ sinh số ngẫu nhiên có seed và không bao giờ gọi Math.random trong draw.\n- Vòng lặp dài 6 giây. Khung cuối phải nối liền vào khung đầu không bị giật, nên mọi thứ chuyển động phải lặp lại đúng một số nguyên lần trong 6 giây.\n\nNHÂN VẬT CHÍNH\n- Nhân vật chính to: khoảng một nửa khung hình, gần chính giữa. Chỉ chừa nhiều khoảng trống khi phong cách này yêu cầu.\n- Ý tưởng của tôi được ưu tiên. Nếu ý tưởng nêu một nơi chốn (mái nhà, con đường, căn bếp), hãy vẽ nơi đó theo phong cách này và bỏ những phần nền không hợp.\n- Nếu ý tưởng của tôi không nói về vũ trụ, thì mũ phi hành gia, hành tinh và các ngôi sao trong prompt này chỉ là ví dụ. Áp dụng cùng nét vẽ, màu sắc và mẹo làm cho những thứ trong ý tưởng của tôi, và đừng thêm phi hành gia.\n\nCỬ ĐỘNG\n- Nhân vật chính có sức nặng. Hơi bẹp xuống khi tiếp đất và hơi giãn ra khi nhảy. Chân gập ở đầu gối.\n- Chân không bao giờ trượt: bàn chân chạm đất di chuyển đúng bằng tốc độ mặt đất. Thuyền hay ô tô cũng phải đi trên bề mặt của nó một cách chân thực như vậy.\n- Thế giới phản ứng với nhân vật chính: nước bắn, bụi hoặc tia lửa khi nhân vật tiếp đất, va chạm hay bắt được thứ gì.\n- Vật gần máy quay chuyển động nhanh hơn vật ở xa. Máy quay đứng yên.\n- Không đưa chữ vào khung hình, trừ khi ý tưởng của tôi hoặc phong cách này yêu cầu.\n\nTỰ KIỂM TRA SẢN PHẨM\n- Lưu các khung hình tại 0, 1.5, 3 và 4.5 giây thành ảnh và xem lại.\n- Tự hỏi: trên màn hình điện thoại có nhìn rõ nhân vật chính không? Có gì bị cắt mất không? Màu có khớp danh sách ở trên không? Nhìn có thật sự ra phong cách này, hay chỉ là hình vẽ thường phủ thêm một bộ lọc?\n- Sửa lỗi lớn nhất, xem lại, và lặp lại cho đến khi sạch.\n- Sau đó xuất MP4 60 fps bằng ffmpeg. Nếu phong cách này vẽ lại chậm hơn mức đó, giữ mỗi hình vẽ trong vài khung. Nếu không có ffmpeg, đưa tôi file HTML."
+   },
+   "source_url": "https://github.com/anstapnever/astra-animation-styles/blob/815b85d62d90cc4f3bf617523820155df844d5fe/prompts/11-game-boy.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 anstap, for the whole repository including the previews.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "showreel",
+    "social-vertical"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "characters",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "4:5",
+    "duration_s": 3.2
+   }
+  },
+  {
+   "id": "astra-style-ascii",
+   "title": {
+    "en": "ASCII animation",
+    "vi": "Hoạt hình ASCII"
+   },
+   "summary": {
+    "en": "The whole animation is built from colored text symbols on a black screen, with fixed cells that keep changing.",
+    "vi": "Cả đoạn hoạt hình ghép từ ký tự có màu trên nền đen, ô đứng yên còn ký tự liên tục đổi."
+   },
+   "prompt": {
+    "orig": "Make a short looping animation in this style: a movie made only of colored text symbols on a black screen.\n\nMY IDEA\n[YOUR IDEA, for example: an astronaut runs across a small planet and catches falling stars]\n\nLOOK\n- First draw the scene in bright colors on a hidden canvas. Then cover the frame with cells of 8 x 12 pixels and put one symbol in each cell.\n- Choose the symbol by brightness, from dark to bright: space . : - = + * c o a s z X O D # % @\n- Color each symbol with the color of the scene under it, and make it a bit brighter than the original.\n- Bold monospace font, 13 pixels. Background #040409. Under the symbols, show the hidden picture at 20 percent, so the shapes hold together.\n- Scene colors: hero #ffffff with blue shadow #8ea2ff, orange #ff8a3d, gold #ffe04d, pink planet #ff6a9a, purple ground #4a3fb0, almost black sky.\n- Keep the sky empty, with only a few stars. The hero must be the brightest thing in the frame.\n\nHOW IT MOVES\n- Redraw 30 times per second. The cells never move, only the symbols inside them change.\n\nEXTRA CHECK\n- Look at the result at phone size. If the hero is hard to read, use simpler shapes and more contrast, not smaller letters.\n\nBUILD\n- One index.html file, Canvas 2D, 1080 x 1350 pixels. No libraries and no image files: draw everything with code.\n- Every frame comes from one function draw(t). The same t must always give the same picture, so use a seeded random and never call Math.random inside draw.\n- The loop is 6 seconds long. The last frame must flow into the first one with no jump, so everything that moves must repeat a whole number of times in 6 seconds.\n\nTHE HERO\n- The hero is big: about half of the frame, close to the middle. Leave a lot of empty space only if this style asks for it.\n- If my hero has its own well-known color (a fox is orange), keep that color, take the closest one from the list and use a darker version of it as the shadow.\n- My idea comes first. If it names a place (a roof, a road, a kitchen), draw that place in this style and drop the parts of the background that do not fit.\n- If my idea is not about space, then the helmet, the planet and the stars in this prompt are only examples. Use the same lines, colors and tricks on the things from my idea and do not add an astronaut.\n\nMOVEMENT\n- The hero has weight. It squashes a little when it lands and stretches a little when it jumps. Legs bend at the knee.\n- Feet never slide: a foot on the ground moves at exactly the same speed as the ground. A boat or a car must ride on its surface in the same honest way.\n- The world reacts to the hero: a splash, dust or sparks when it lands, hits or catches something.\n- Things close to the camera move faster than things far away. The camera stays still.\n- Put no text in the frame unless my idea or this style asks for it.\n\nCHECK YOUR OWN WORK\n- Save the frames at 0, 1.5, 3 and 4.5 seconds as images and look at them.\n- Ask yourself: can I read the hero on a phone screen? Is anything cut off? Do the colors match the list above? Does it really look like this style, or like a normal drawing with a filter on top?\n- Fix the biggest problem, look again, and repeat until it is clean.\n- Then export a 60 fps MP4 with ffmpeg. If this style redraws slower than that, hold each drawing for several frames. If you have no ffmpeg, give me the HTML file.",
+    "lang": "en",
+    "vi": "Làm một hoạt hình lặp ngắn theo phong cách: một bộ phim chỉ gồm các ký tự chữ có màu trên màn hình đen.\n\nÝ TƯỞNG CỦA TÔI\n[Ý TƯỞNG CỦA BẠN, ví dụ: một phi hành gia chạy ngang qua một hành tinh nhỏ và bắt những ngôi sao rơi]\n\nPHONG CÁCH\n- Trước tiên vẽ cảnh bằng màu tươi trên một canvas ẩn. Sau đó phủ khung hình bằng các ô 8 x 12 pixel và đặt một ký tự vào mỗi ô.\n- Chọn ký tự theo độ sáng, từ tối đến sáng: khoảng trắng . : - = + * c o a s z X O D # % @\n- Tô mỗi ký tự bằng màu của cảnh nằm bên dưới nó, và làm sáng hơn bản gốc một chút.\n- Font monospace đậm, 13 pixel. Nền #040409. Bên dưới các ký tự, hiện hình ẩn ở mức 20 phần trăm để các hình khối không bị rời rạc.\n- Màu của cảnh: nhân vật chính #ffffff với bóng xanh #8ea2ff, cam #ff8a3d, vàng kim #ffe04d, hành tinh hồng #ff6a9a, mặt đất tím #4a3fb0, bầu trời gần như đen.\n- Để trời trống, chỉ có vài ngôi sao. Nhân vật chính phải là thứ sáng nhất trong khung hình.\n\nCÁCH CHUYỂN ĐỘNG\n- Vẽ lại 30 lần mỗi giây. Các ô không bao giờ di chuyển, chỉ ký tự bên trong thay đổi.\n\nKIỂM TRA THÊM\n- Xem kết quả ở cỡ màn hình điện thoại. Nếu khó nhận ra nhân vật chính, dùng hình đơn giản hơn và tăng tương phản, đừng thu nhỏ chữ.\n\nCÁCH DỰNG\n- Một file index.html, Canvas 2D, 1080 x 1350 pixel. Không dùng thư viện và file ảnh: vẽ mọi thứ bằng code.\n- Mọi khung hình đều sinh ra từ một hàm duy nhất draw(t). Cùng một t phải luôn cho ra cùng một hình, nên dùng bộ sinh số ngẫu nhiên có seed và không bao giờ gọi Math.random trong draw.\n- Vòng lặp dài 6 giây. Khung cuối phải nối liền vào khung đầu không bị giật, nên mọi thứ chuyển động phải lặp lại đúng một số nguyên lần trong 6 giây.\n\nNHÂN VẬT CHÍNH\n- Nhân vật chính to: khoảng một nửa khung hình, gần chính giữa. Chỉ chừa nhiều khoảng trống khi phong cách này yêu cầu.\n- Nếu nhân vật chính của tôi có màu riêng quen thuộc (con cáo màu cam), giữ màu đó, lấy màu gần nhất trong danh sách và dùng một sắc đậm hơn của nó làm bóng.\n- Ý tưởng của tôi được ưu tiên. Nếu ý tưởng nêu một nơi chốn (mái nhà, con đường, căn bếp), hãy vẽ nơi đó theo phong cách này và bỏ những phần nền không hợp.\n- Nếu ý tưởng của tôi không nói về vũ trụ, thì mũ phi hành gia, hành tinh và các ngôi sao trong prompt này chỉ là ví dụ. Áp dụng cùng nét vẽ, màu sắc và mẹo làm cho những thứ trong ý tưởng của tôi, và đừng thêm phi hành gia.\n\nCỬ ĐỘNG\n- Nhân vật chính có sức nặng. Hơi bẹp xuống khi tiếp đất và hơi giãn ra khi nhảy. Chân gập ở đầu gối.\n- Chân không bao giờ trượt: bàn chân chạm đất di chuyển đúng bằng tốc độ mặt đất. Thuyền hay ô tô cũng phải đi trên bề mặt của nó một cách chân thực như vậy.\n- Thế giới phản ứng với nhân vật chính: nước bắn, bụi hoặc tia lửa khi nhân vật tiếp đất, va chạm hay bắt được thứ gì.\n- Vật gần máy quay chuyển động nhanh hơn vật ở xa. Máy quay đứng yên.\n- Không đưa chữ vào khung hình, trừ khi ý tưởng của tôi hoặc phong cách này yêu cầu.\n\nTỰ KIỂM TRA SẢN PHẨM\n- Lưu các khung hình tại 0, 1.5, 3 và 4.5 giây thành ảnh và xem lại.\n- Tự hỏi: trên màn hình điện thoại có nhìn rõ nhân vật chính không? Có gì bị cắt mất không? Màu có khớp danh sách ở trên không? Nhìn có thật sự ra phong cách này, hay chỉ là hình vẽ thường phủ thêm một bộ lọc?\n- Sửa lỗi lớn nhất, xem lại, và lặp lại cho đến khi sạch.\n- Sau đó xuất MP4 60 fps bằng ffmpeg. Nếu phong cách này vẽ lại chậm hơn mức đó, giữ mỗi hình vẽ trong vài khung. Nếu không có ffmpeg, đưa tôi file HTML."
+   },
+   "source_url": "https://github.com/anstapnever/astra-animation-styles/blob/815b85d62d90cc4f3bf617523820155df844d5fe/prompts/12-ascii.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 anstap, for the whole repository including the previews.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "showreel",
+    "social-vertical"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "characters",
+    "loop"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML, Canvas 2D",
+    "aspect": "4:5",
+    "duration_s": 3.2
+   }
+  }
+ ]
+}
