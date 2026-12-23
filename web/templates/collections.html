@@ -1438,19 +1438,19 @@ const libHref = (c) => withLang(`prompt-library.html?src=${encodeURIComponent(c.
 function cardHTML(c) {
   const s = c._src;
   const foot = s
-    ? `<div class="lib in"><a class="libl" href="${libHref(c)}"><svg class="ic"><use href="#i-lib"/></svg><span class="tx"><b>${esc(t("inLib", MC.fmtInt(s.n)))}</b> <small>· ${esc(s.nVid ? t("withVid", s.nVid) : t("noVidHere"))}</small></span><svg class="ic go"><use href="#i-right"/></svg></a><span class="sep" aria-hidden="true"></span><a class="ext" href="${esc(c.url)}" rel="noopener" target="_blank" aria-label="${esc(t("openSite"))}: ${esc(c.name)}" title="${esc(MC.hostPath(c.url))}"><svg class="ic"><use href="#i-ext"/></svg></a></div>`
-    : `<div class="lib"><span class="only"><svg class="ic"><use href="#i-link"/></svg>${esc(t("linkOnly"))}</span><a class="ext" href="${esc(c.url)}" rel="noopener" target="_blank" aria-label="${esc(t("openSite"))}: ${esc(c.name)}"><span>${esc(host(c.url))}</span><svg class="ic"><use href="#i-ext"/></svg></a></div>`;
+    ? `<div class="lib in"><a class="libl" href="${libHref(c)}"><svg class="ic"><use href="#i-lib"/></svg><span class="tx"><b>${esc(t("inLib", MC.fmtInt(s.n)))}</b> <small>· ${esc(s.nVid ? t("withVid", s.nVid) : t("noVidHere"))}</small></span><svg class="ic go"><use href="#i-right"/></svg></a><span class="sep" aria-hidden="true"></span><a class="ext" href="${esc(c.url)}" rel="noopener" target="_blank" aria-label="${esc(t("openSite"))}: ${esc(c.name)}" title="${esc(MC.hostPath(c.url))}"><svg class="ic"><use href="#${/github\.com/.test(c.url) ? "i-gh" : "i-ext"}"/></svg></a></div>`
+    : `<div class="lib"><span class="only"><svg class="ic"><use href="#i-link"/></svg>${esc(t("linkOnly"))}</span><a class="ext" href="${esc(c.url)}" rel="noopener" target="_blank" aria-label="${esc(t("openSite"))}: ${esc(c.name)}"><span>${esc(host(c.url))}</span><svg class="ic"><use href="#${/github\.com/.test(c.url) ? "i-gh" : "i-ext"}"/></svg></a></div>`;
   return `<li class="ccol" data-hover-host data-id="${esc(c.id)}"><div class="hit">${shotHTML(c)}<div class="b">
       <div class="l1"><h3><a href="${withLang("collections.html?id=" + encodeURIComponent(c.id))}" data-open="${esc(c.id)}">${esc(c.name)}</a></h3>${c.official ? `<svg class="ic off" role="img" aria-label="${esc(t("official"))}"><title>${esc(t("official"))}</title><use href="#i-shield"/></svg>` : ""}</div>
       <div class="by">${esc(c.author)}</div>
       <p class="sum">${esc(pick(c.summary))}</p>
-      <div class="tags">${(c.models || []).map((m) => `<span class="badge">${esc(m.replace(/^Claude /, ""))}</span>`).join("")}${licBadge(c)}<span class="badge${c.price !== "free" ? " info" : ""}">${esc(lab("price", c.price))}</span><span class="badge" title="${esc(c.language.map((x) => lab("langName", x)).join(", "))}">${esc(langCodes(c))}</span>${c.stars != null ? `<span class="st" title="${esc(t("dStars"))}"><svg class="ic"><use href="#i-star"/></svg>${fmtNum(c.stars)}</span>` : ""}</div>
+      <div class="tags">${(c.models || []).map((m) => `<span class="badge">${MC_LOGO(m)}${esc(m.replace(/^Claude /, ""))}</span>`).join("")}${licBadge(c)}<span class="badge${c.price !== "free" ? " info" : ""}">${esc(lab("price", c.price))}</span><span class="badge" title="${esc(c.language.map((x) => lab("langName", x)).join(", "))}">${esc(langCodes(c))}</span>${c.stars != null ? `<span class="st" title="${esc(t("dStars"))}"><svg class="ic"><use href="#i-star"/></svg>${fmtNum(c.stars)}</span>` : ""}</div>
     </div></div>${foot}</li>`;
 }
 function rowHTML(c) {
   const s = c._src; const pv = PREV[c.id];
   return `<li class="crow item" data-id="${esc(c.id)}" aria-current="${st.id === c.id}">
-    <span class="th${pv ? "" : " none"}">${pv ? `<img src="${MC.skillThumb(c.id)}" alt="" loading="lazy" width="640" height="360">` : esc(MC.initials(c))}</span>
+    ${pv ? `<span class="th"><img src="${MC.skillThumb(c.id)}" alt="" loading="lazy" width="640" height="360"></span>` : window.MC_COVER ? MC_COVER.small(c, "th none") : `<span class="th none">${esc(MC.initials(c))}</span>`}
     <div class="nm"><div class="l1"><a class="t" href="${withLang("collections.html?id=" + encodeURIComponent(c.id))}" data-open="${esc(c.id)}">${esc(c.name)}</a>${c.official ? `<svg class="ic off" role="img" aria-label="${esc(t("official"))}"><title>${esc(t("official"))}</title><use href="#i-shield"/></svg>` : ""}</div><div class="l2">${esc(c.author)} · ${esc(lab("kind", c.kind))} · ${esc(lab("price", c.price))} · <span class="mono">${esc(langCodes(c))}</span></div></div>
     <span class="kd">${esc(cap(lab("kind", c.kind)))}</span>
     <span class="lc">${licBadge(c)}</span>
@@ -1487,8 +1487,8 @@ function openDrawer(id) {
       <dt>${esc(t("dLic"))}</dt><dd>${esc(t("lic")?.[c.license] ? licText(c) : c.license + " · " + lab("licGroupLong", c.license_group))}</dd>
       ${!vi && c.reuse_terms ? `<dt>${esc(t("dReuse"))}</dt><dd${en} style="color:var(--ink-2)">${esc(c.reuse_terms)}</dd>` : ""}
       <dt>${esc(t("dAdapt"))}</dt><dd>${esc(c.can_adapt ? t("yes") : t("no"))}</dd>
-      <dt>${esc(t("dAgents"))}</dt><dd>${c.agents.map((a) => `<span class="ag">${esc(lab("agent", a))}</span>`).join("")}</dd>
-      <dt>${esc(t("dEngines"))}</dt><dd>${c.engines.map((a) => `<span class="ag">${esc(lab("engine", a))}</span>`).join("")}</dd>
+      <dt>${esc(t("dAgents"))}</dt><dd>${c.agents.map((a) => `<span class="ag">${MC_AGENT(a)}${esc(lab("agent", a))}</span>`).join("")}</dd>
+      <dt>${esc(t("dEngines"))}</dt><dd>${c.engines.map((a) => `<span class="ag">${MC_TOOL(a)}${esc(lab("engine", a))}</span>`).join("")}</dd>
       <dt>${esc(t("dFocus"))}</dt><dd>${c.focus.map((a) => `<span class="ag">${esc(lab("focus", a))}</span>`).join("")}</dd>
       <dt>${esc(t("dLang"))}</dt><dd>${esc(c.language.map((x) => lab("langName", x)).join(", "))}</dd>
       ${!vi && c.size ? `<dt>${esc(t("dSize"))}</dt><dd${en}>${esc(c.size)}</dd>` : ""}

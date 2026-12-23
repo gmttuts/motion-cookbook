@@ -1471,7 +1471,7 @@ function render() {
   const shown = Math.min(st.shown, n), page = filtered.slice(0, shown);
   $("#results").innerHTML = st.view === "grid" ? `<div class="tgrid${upright ? " v" : ""}">${page.map(card).join("")}</div>` : `<div class="list" id="list" role="listbox" tabindex="0" aria-label="${esc(t("pl.title"))}">${page.map(rowHTML).join("")}</div>`;
   bind($("#results"));
-  $("#pager").innerHTML = shown < n ? `<button class="btn lg" type="button" data-more>${esc(t("moreN", Math.min(PAGE, n - shown)))}</button>` : "";
+  $("#pager").innerHTML = shown < n ? `<button class="btn lg" type="button" data-more><svg class="ic"><use href="#i-chev"/></svg>${esc(t("moreN", Math.min(PAGE, n - shown)))}</button>` : "";
   if (st.view !== "list") return;
   if (!st.sel || !filtered.some((x) => x.id === st.sel)) st.sel = filtered[0].id;
   select(st.sel, false);
@@ -1488,20 +1488,20 @@ function emptyHTML(ac, other, kc, none) {
 const playBtn = (it) => `<button class="play" type="button" aria-label="${esc(t("playT"))}: ${esc(pick(it._t))}"><svg class="ic"><use href="#i-play"/></svg></button>`;
 const mediaOf = (it, alt = "") => { const p = it.preview; return `<div class="media${tall(it) ? " tall" : ""}"${tall(it) ? ` style="--p:url('${esc(p.poster)}')"` : ""} data-video="${esc(p.video)}"><img src="${esc(p.poster)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="${p.width}" height="${p.height}">${playBtn(it)}</div>`; };
 // What you get, plus the engine when the card stands for another version than the usual one.
-const resLine = (it) => MC_RESULT(it, MC.lang) + (it.r && it._e > 0 && !detail && (st.engine.length || st.q) ? ` · ${lab("engine", it.engine)}` : "") + (it._m ? ` · ${it._m.short}` : "") + (it.preview ? "" : t("noPvS"));
-const engineLinks = (it) => { const vs = variants(it); return vs.length > 1 ? vs.map((v) => `<a href="${href(v)}"${v === it ? ' aria-current="true"' : ""}>${esc(lab("engine", v.engine))}</a>`).join(" · ") : esc(it.engines.map((e) => lab("engine", e)).join(", ")); };
+const resLine = (it) => MC_META(it, MC.lang, { model: st.model.length !== 1 }) + (it.r && it._e > 0 && !detail && (st.engine.length || st.q) ? `<span>${esc(lab("engine", it.engine))}</span>` : "") + (it.preview ? "" : `<span>${esc(t("noPvS").replace(/^[\s·,]+/, ""))}</span>`);
+const engineLinks = (it) => { const vs = variants(it); return vs.length > 1 ? vs.map((v) => `<a href="${href(v)}"${v === it ? ' aria-current="true"' : ""}>${esc(lab("engine", v.engine))}</a>`).join(" · ") : esc(it.engines.map((e) => lab("engine", e)).join(", ")).replace(/^/, MC_TOOL(it.engines[0]) + " "); };
 const srcLic = (it) => { const who = it.r ? "" : MC.srcAuthor[it.source]; const s = L.srcShort[it.source]; return `${s}${who && who !== s ? ` (${who})` : ""} · ${L.lic[it.license] || it.license}`; };
 function card(it) {
   const title = pick(it._t);
   const quick = detail ? "" : `<button class="c-cp" type="button" data-raw="${esc(it.id)}" title="${esc(t("rawCopy"))}" aria-label="${esc(t("rawCopy"))}: ${esc(title)}"><svg class="ic"><use href="#i-copy"/></svg><svg class="ic ok"><use href="#i-check"/></svg></button>`;
   const tech = !detail ? "" : `<div class="c-tech"><span>${engineLinks(it)}</span><span>${esc(srcLic(it))}</span></div><div class="c-acts"><button class="btn sm" type="button" data-raw="${esc(it.id)}" aria-label="${esc(t("rawCopy"))}: ${esc(title)}">${MC.copyLabel(t("rawCopy"))}</button>${it.r ? `<button class="btn sm" type="button" data-inst="${esc(it.id)}" aria-label="${esc(t("instCopy"))}: ${esc(title)}">${MC.copyLabel(t("instCopy"), "i-term")}</button>` : ""}</div>`;
   return `<article class="pcard" data-hover-host data-id="${esc(it.id)}">${it.preview ? mediaOf(it) : `<div class="nopv"><p>${esc(pick(it.summary))}</p></div>`}
-    <h3><a href="${href(it)}">${esc(title)}</a></h3><div class="c-l"><p class="c-res">${esc(resLine(it))}</p>${quick}</div>${tech}</article>`;
+    <h3><a href="${href(it)}">${esc(title)}</a></h3><div class="c-l"><p class="c-res mks">${resLine(it)}</p>${quick}</div>${tech}</article>`;
 }
 function rowHTML(it) {
   const title = pick(it._t);
   return `<div class="prow" role="option" id="r-${esc(it.id)}" data-id="${esc(it.id)}" aria-selected="false"><div class="th">${it.preview ? mediaOf(it) : ""}</div>
-    <div class="tx"><a class="ttl" href="${href(it)}" tabindex="-1">${esc(title)}</a><div class="m">${esc(resLine(it))}</div>${detail ? `<div class="tk">${esc(variants(it).flatMap((v) => v.engines).map((e) => lab("engine", e)).join(", "))} · ${esc(srcLic(it))}</div>` : ""}</div>
+    <div class="tx"><a class="ttl" href="${href(it)}" tabindex="-1">${esc(title)}</a><div class="m mks">${resLine(it)}</div>${detail ? `<div class="tk">${esc(variants(it).flatMap((v) => v.engines).map((e) => lab("engine", e)).join(", "))} · ${esc(srcLic(it))}</div>` : ""}</div>
     <button class="btn sm cp" type="button" data-raw="${esc(it.id)}" aria-label="${esc(t("rawCopy"))}: ${esc(title)}" tabindex="-1">${MC.copyLabel(t("copy"))}</button></div>`;
 }
 function bind(root) {
@@ -1535,7 +1535,7 @@ function select(id, scroll = true) {
   const p = it.preview, tok = ++paneTok;
   $("#pane").innerHTML = `<div class="ph"><span>${esc(t("pl.preview"))}</span><span class="mono">${esc(t("pos", filtered.indexOf(it) + 1, filtered.length))}</span></div><div class="pb">
     ${p ? mediaOf(it, pick(it._t)).replace('class="media', `style="aspect-ratio:${p.width}/${p.height}" class="media`) : ""}
-    <h2>${esc(pick(it._t))}</h2><p class="res">${esc(resLine(it))}</p><p class="sum">${esc(pick(it.summary))}</p>
+    <h2>${esc(pick(it._t))}</h2><p class="res mks">${resLine(it)}</p><p class="sum">${esc(pick(it.summary))}</p>
     ${detail ? `<dl><dt>${esc(t("use"))}</dt><dd>${it.focus.map((f) => esc(lab("focus", f))).join(", ")}</dd><dt>${esc(t("fEngine"))}</dt><dd>${engineLinks(it)}</dd><dt>${esc(t("source"))}</dt><dd>${esc(srcLic(it))}</dd>${p?.credit ? `<dt>${esc(t("video"))}</dt><dd>${esc(p.credit)}</dd>` : ""}</dl>` : ""}
     <div class="ex"><div class="exh"><span id="ex-l">…</span><span class="mono" id="ex-n"></span></div><pre id="ex">${"\n".repeat(3)}</pre></div>
     <div class="acts"><a class="btn primary" href="${href(it)}">${esc(t("openT"))}<svg class="ic"><use href="#i-right"/></svg></a><button class="btn" type="button" data-raw="${esc(it.id)}">${MC.copyLabel(t("rawCopy"))}</button></div></div>
@@ -1554,7 +1554,7 @@ function move(d) { if (st.view !== "list" || !filtered.length) return; let i = f
 /* ---------- filter panel ---------- */
 function renderFP() {
   const sec = (title, inner, small) => `<section><h3>${esc(title)}${small ? `<small>${esc(small)}</small>` : ""}</h3><div class="opts">${inner}</div></section>`;
-  const facet = (k, vals, label) => { const c = counts(k); return vals.map((v) => chip(`data-f="${k}" data-v="${esc(v)}"`, label(v), c[v] || 0, st[k].includes(v))).join(""); };
+  const facet = (k, vals, label) => { const c = counts(k); return vals.map((v) => { const h = chip(`data-f="${k}" data-v="${esc(v)}"`, label(v), c[v] || 0, st[k].includes(v)); const m = k === "model" ? MC_LOGO(label(v)) : k === "engine" ? MC_TOOL(v) : ""; return m ? h.replace(">", ">" + m) : h; }).join(""); };
   const by = (k) => { const n = {}; items.forEach((it) => FACETS[k](it).forEach((v) => (n[v] = (n[v] || 0) + 1))); return Object.keys(n).sort((a, b) => n[b] - n[a]); };
   const g = items.filter((it) => pass(it, "get")), m = items.filter((it) => pass(it, "media"));
   $("#fp-body").innerHTML = `<div class="fp-g">` +

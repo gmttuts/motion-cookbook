@@ -461,7 +461,6 @@ a.link:hover{text-decoration:underline}
       <div class="sec-h"><div><h2 id="rel-h" data-i18n="d.related">Mẫu tương tự</h2><p id="rel-p"></p></div></div>
       <div class="pgrid six" id="rel"></div>
     </section>
-    <nav class="pn" id="pn"></nav>
   </div>
 </main>
 <div class="k-bar" id="mbar" hidden></div>
@@ -1040,7 +1039,7 @@ const { $, esc, t, lab, L, pick, withLang } = MC;
 Object.assign(MC.S.vi, {
   "d.related": "Mẫu tương tự",
   back: "Về kết quả", prevL: "Mẫu trước", nextL: "Mẫu sau", pos: (i, n) => `${i} / ${n}`, tabOrig: (l) => (l === "en" ? "English" : `Bản gốc (${lab("langName", l)})`),
-  toastCode: "Đã chép mã", vidBy: (c) => `Video xem trước: ${c}.`, noVid: "Mẫu này chưa có video xem trước. Hình trên chỉ để trang trí.", by: (a) => `Tác giả: ${a}`,
+  toastCode: "Đã chép mã", vidL: "Video xem trước", noVid: "Mẫu này chưa có video xem trước. Hình trên chỉ để trang trí.", by: (a) => `Tác giả: ${a}`,
   srcCard: "Nguồn và quyền sử dụng", licText: "Toàn văn giấy phép", seeOrig: "Xem bản gốc", attr: "Dòng ghi công", origName: "Tên gốc",
   dev: "Dành cho người biết code", fUse: "Dùng cho", fEngine: "Công cụ", fTags: "Thẻ", fStack: "Cách chạy", id: "Mã prompt", keys: "Phím tắt", keysP: "⌘ hoặc Ctrl + Enter: chép lời nhắn · C: chép prompt gốc · ← →: mẫu trước, mẫu sau",
   notFound: "Không tìm thấy mẫu này.", all: "Xem tất cả mẫu",
@@ -1048,7 +1047,7 @@ Object.assign(MC.S.vi, {
 Object.assign(MC.S.en, {
   "d.related": "Similar templates",
   back: "Back to results", prevL: "Previous template", nextL: "Next template", pos: (i, n) => `${i} / ${n}`, tabOrig: (l) => (l === "en" ? "English" : `Original (${lab("langName", l)})`),
-  toastCode: "Code copied", vidBy: (c) => `Preview video: ${c}.`, noVid: "This template has no preview video yet. The picture above is only decoration.", by: (a) => `By ${a}`,
+  toastCode: "Code copied", vidL: "Preview video", noVid: "This template has no preview video yet. The picture above is only decoration.", by: (a) => `By ${a}`,
   srcCard: "Source and usage rights", licText: "Full licence text", seeOrig: "See the original", attr: "Attribution", origName: "Original name",
   dev: "For people who code", fUse: "Use", fEngine: "Tools", fTags: "Tags", fStack: "How it runs", id: "Prompt id", keys: "Shortcuts", keysP: "⌘ or Ctrl + Enter: copy the message · C: copy the original prompt · ← →: previous, next template",
   notFound: "Template not found.", all: "See all templates",
@@ -1065,22 +1064,22 @@ function render() {
   const from = MC_RESULTS("p/" + id), back = from?.url, ids = D.items.filter((x) => x.source === IT.source).sort((a, b) => a._i - b._i).map((x) => x.id);
   const i = from ? from.i : ids.indexOf(id), total = from ? from.n : ids.length, byId = Object.fromEntries(D.items.map((x) => [x.id, x])), prev = from ? from.prev : byId[ids[i - 1]], next = from ? from.next : byId[ids[i + 1]];
   ctx = { prev, next };
-  $("#crumbs").innerHTML = `<a href="${withLang("prompt-library.html")}">${esc(t("nav.prompts"))}</a><span class="sep">/</span><a href="${libUse}">${esc(lab("focus", f))}</a><span class="sep">/</span><span class="cur" aria-current="page">${esc(pick(IT.title))}</span>`;
+  $("#crumbs").innerHTML = `<a href="${withLang("prompt-library.html")}">${esc(t("nav.prompts"))}</a><span class="sep">/</span><a href="${libUse}">${esc(lab("focus", f))}</a>`;
   const step = (x, name, icon, key) => `<a class="btn sm" ${x ? `href="${to(x)}"` : 'aria-disabled="true"'} aria-label="${esc(t(name))}" title="${esc(t(name))} (${key})">${ico(icon)}</a>`;
   $("#navpn").innerHTML = `<a class="btn sm ghost" href="${back ? withLang(back) : libUse}">${ico("left")}${esc(t("back"))}</a><span class="pos">${esc(t("pos", i + 1, total))}</span>${step(prev, "prevL", "left", "←")}${step(next, "nextL", "right", "→")}`;
   const src = D.sources.find((s) => s.id === IT.source), p = IT.preview, si = P.source_info, lic = L.lic[P.license] || P.license, title = pick(IT.title);
   const dl = (rows) => `<dl class="k-dl">${rows.filter(Boolean).map(([a, b]) => `<dt>${esc(t(a))}</dt><dd>${b}</dd>`).join("")}</dl>`;
-  const chips = (xs, key, dim) => xs.map((x) => `<a href="${withLang(`prompt-library.html?${key}=${x}`)}">${esc(lab(dim, x))}</a>`).join(", ");
+  const chips = (xs, key, dim) => xs.map((x) => `<a href="${withLang(`prompt-library.html?${key}=${x}`)}">${dim === "engine" ? MC_TOOL(x) + " " : ""}${esc(lab(dim, x))}</a>`).join(", ");
   const tags = [...new Set(IT.tags)].filter((x) => !IT.focus.includes(x) && !IT.engines.includes(x));
   $("#detail").innerHTML = `<div class="k-item">
     <div class="k-main"><h1>${esc(title)}</h1><p class="k-res">${MC_KIT.resHTML(IT)}<span>${esc(t("by", src.author))}</span></p>
       ${p ? MC_KIT.videoHTML({ poster: p.poster, video: p.video, w: p.width, h: p.height, title }) : `<div class="k-none">${MC_COVER.fill(IT)}</div>`}
-      <p class="k-cap">${esc(p ? t("vidBy", p.credit) : t("noVid"))}</p>
+      ${p ? "" : `<p class="k-cap">${esc(t("noVid"))}</p>`}
       <p class="k-sum">${esc(pick(IT.summary))}</p></div>
     <aside class="k-side" id="k-side" aria-labelledby="side-h"></aside>
     <div class="k-more"><section class="k-msg" id="k-msg" aria-labelledby="msg-h"></section>
       <div class="k-det">
-        <details id="source"><summary>${MC_KIT.ic("chevr")}${esc(t("srcCard"))}</summary>${dl([["source", `<a href="${esc(si.url)}" rel="noopener">${esc(si.name)}</a>`], ["author", esc(src.author)], ["license", `${esc(lic)} · <a href="${esc(si.license_url)}" rel="noopener">${esc(t("licText"))}</a>`], ["attr", `<code>${esc(P.attribution)}</code>`], ["lang", esc(lab("langName", P.prompt?.lang || IT.lang))], MC.lang === "vi" && IT.title.en !== IT.title.vi && ["origName", `<span lang="en">${esc(IT.title.en)}</span>`]])}
+        <details id="source"><summary>${MC_KIT.ic("chevr")}${esc(t("srcCard"))}</summary>${dl([["source", `<a href="${esc(si.url)}" rel="noopener">${esc(si.name)}</a>`], ["author", esc(src.author)], p && ["vidL", esc(p.credit)], ["license", `${esc(lic)} · <a href="${esc(si.license_url)}" rel="noopener">${esc(t("licText"))}</a>`], ["attr", `<code>${esc(P.attribution)}</code>`], ["lang", esc(lab("langName", P.prompt?.lang || IT.lang))], MC.lang === "vi" && IT.title.en !== IT.title.vi && ["origName", `<span lang="en">${esc(IT.title.en)}</span>`]])}
           <div class="k-acts"><a class="btn sm" href="${esc(P.source_url)}" rel="noopener">${esc(t("seeOrig"))}${ico("ext")}</a><button class="btn sm ghost" type="button" data-copy-text="${esc(location.href.split("#")[0])}" data-toast="${esc(t("toastLink"))}">${MC.copyLabel(t("copyLink"), "i-link")}</button></div></details>
         <details id="dev"><summary>${MC_KIT.ic("chevr")}${esc(t("dev"))}</summary>${dl([["fUse", chips(IT.focus, "use", "focus")], ["fEngine", chips(IT.engines, "engine", "engine")], P.meta?.stack && ["fStack", esc(P.meta.stack)], tags.length && ["fTags", esc(tags.join(", "))], ["id", `<code>${esc(id)}</code>`], ["keys", esc(t("keysP"))]])}</details>
       </div></div></div>`;
@@ -1091,9 +1090,6 @@ function render() {
   add(MC.recOrder(D.items.filter((x) => x.focus.includes(f))));
   add(D.items.filter((x) => x.source === IT.source));
   $("#related").hidden = false; $("#rel").innerHTML = rel.map((x) => MC_KIT.card(x, to(x))).join(""); MC.bindMedia($("#rel"));
-  const pn = (x, cls, a, b) => (x ? `<a class="${cls}" href="${to(x)}"><span>${a}${esc(t(cls + "L"))}${b}</span><b>${esc(pick(x.title))}</b></a>` : "<span></span>");
-  $("#pn").setAttribute("aria-label", `${t("prevL")} / ${t("nextL")}`);
-  $("#pn").innerHTML = pn(prev, "prev", "← ", "") + pn(next, "next", "", " →");
   if (location.hash) openHash();
 }
 function openHash() { const d = document.getElementById(location.hash.slice(1)); if (!d) return; if (d.tagName === "DETAILS") d.open = true; d.scrollIntoView(); }

@@ -18,3 +18,16 @@
 .howto .more1{display:inline-block;margin-top:10px;font-size:13px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .howto .linkbtn{appearance:none;background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (max-width:520px){.howto dl{grid-template-columns:1fr;gap:2px}.howto dd{margin-bottom:8px}.howto dd:last-child{margin-bottom:0}}
+
+/* product logos and the short line under a card title */
+.mlogo{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px;color:var(--ink)}
+svg.mlogo:not(.ic){fill:currentColor}
+img.mlogo{object-fit:contain}
+[data-theme=dark] img.mlogo.mono{filter:brightness(0) invert(1)}
+.ag:has(.mlogo),.badge:has(.mlogo){display:inline-flex;align-items:center;gap:5px}
+.ag .mlogo,.badge .mlogo{width:12px;height:12px;vertical-align:0}
+.mk{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.mk .ic{width:15px;height:15px;flex:none}
+.mk .mlogo{width:14px;height:14px}
+.mk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mks{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}

@@ -18,7 +18,7 @@
 //   prompt-library/, p/<id>/ (+ en/)          openly licensed motion prompts with Vietnamese translations, credited to their source
 //   api/catalog.json, api/entries/<id>.json   public JSON
 //   install/<id>.md, llms.txt, llms-full.txt, sitemap.xml, robots.txt
-import { buildWeb, routeOf } from "./web.mjs";
+import { buildWeb, routeOf, HERO_FILES } from "./web.mjs";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, cpSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -566,6 +566,9 @@ ${api.map((a) => `- [${a.title.en}](${abs(`/install/${a.id}.md`)}): ${a.summary.
 - [HyperFrames registry index](${abs("/r/registry.json")})
 `);
 cpSync(join(ROOT, "AUTHORING.md"), join(OUT, "AUTHORING.md"));
+const LOGOS = new Set(readdirSync(join(ROOT, "web", "logos")).filter((f) => /\.(svg|webp)$/.test(f)).map((f) => f.replace(/\.\w+$/, "")));
+cpSync(join(ROOT, "web", "logos"), join(OUT, "assets", "logos"), { recursive: true, filter: (p) => !p.endsWith(".md") });
+for (const f of HERO_FILES) cpSync(join(ROOT, "web", "hero", f), join(OUT, "assets", "hero", f));
 cpSync(join(ROOT, "schema"), join(OUT, "schema"), { recursive: true });
 write("llms-full.txt", `# ${config.name.en}: full text\n\n${config.tagline.en}\n\n` + api.map(installMd).join("\n---\n\n"));
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${abs("/sitemap.xml")}\n`);
@@ -637,6 +640,13 @@ const cmpData = (lang) => `<template id="cmp-data">${pairs.map((ids) => `<sectio
     colImages: Object.fromEntries(DIR.prompts.filter((d) => PREV[d.id]?.file).map((d) => [d.id, [PREV[d.id].source, PREV[d.id].credit, PREV[d.id].fetched]])),
     thumbs: Object.keys(PREV).filter((k) => PREV[k]?.file).sort(),
     // First engine of each directory item: a generated cover takes its tint from it.
+    // Real logos on the covers of items without an image: the tools a skill works with, the model a collection is about.
+    coverMarks: Object.fromEntries([...DIR.skills.map((d) => [d, false]), ...DIR.prompts.map((d) => [d, true])].filter(([d]) => !PREV[d.id]?.file).map(([d, collection]) => {
+      const named = [[/cinema4d/, "cinema4d"], [/spine/, "spine"], [/davinci/, "davinci"]].find(([re]) => re.test(d.id))?.[1];
+      const about = `${d.id} ${d.name} ${(d.models || []).join(" ")}`, model = collection && (/claude|opus/i.test(about) ? "claude" : /gpt|astra/i.test(about) ? "openai" : "");
+      const tools = d.engines?.[0] === "mixed" ? [] : (d.engines || []).filter((e) => LOGOS.has(e)).slice(0, 3);
+      return [d.id, named ? [named] : model ? [model] : tools.length ? tools : !collection && d.agents?.includes("claude-code") ? ["claude"] : []];
+    }).filter(([, m]) => m.length)),
     coverEngines: Object.fromEntries([...DIR.skills, ...DIR.prompts].map((d) => [d.id, d.engines?.[0] || ""])),
     defaultPromptId: PL.items.find((it) => PLPREV[it.id])?.id || PL.items[0]?.id,
     defaultRecipeId: api.find((a) => a.id === "kinetic-title") ? "kinetic-title" : api[0].id,

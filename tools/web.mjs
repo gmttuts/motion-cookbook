@@ -121,6 +121,15 @@ const SHARED_JS = readFileSync(new URL("../web/shared.js", import.meta.url), "ut
 const KIT_PAGES = new Set(["prompt", "recipe", "agents"]);
 const KIT_JS = ["forms.js", "kit.js"].map((f) => readFileSync(new URL(`../web/${f}`, import.meta.url), "utf8")).join("\n");
 const KIT_CSS = readFileSync(new URL("../web/kit.css", import.meta.url), "utf8");
+// The home page hero: films packed by tools/hero.mjs, copied to assets/hero/ by tools/site.mjs.
+const HERO = new URL("../web/hero/", import.meta.url);
+const HERO_JS = readFileSync(new URL("../web/hero.js", import.meta.url), "utf8");
+const HERO_CSS = readFileSync(new URL("../web/hero.css", import.meta.url), "utf8");
+export const HERO_FILES = ["wide.webp", "wide.mp4", "small.webp", "small.mp4"];
+const heroData = (href) => Object.fromEntries(["wide", "small"].map((k) => {
+  const url = (x) => { const f = `${k}.${x}`; return `${href(`/assets/hero/${f}`)}?v=${createHash("sha1").update(readFileSync(new URL(f, HERO))).digest("hex").slice(0, 8)}`; };
+  return [k, { ...JSON.parse(readFileSync(new URL(`${k}.json`, HERO), "utf8")), sheet: url("webp"), video: url("mp4") }];
+}));
 const COVER_CSS = readFileSync(new URL("../web/cover.css", import.meta.url), "utf8") + "\n" + readFileSync(new URL("../web/shared.css", import.meta.url), "utf8");
 
 function patchJs(js, name, ctx) {
@@ -169,7 +178,7 @@ function patchJs(js, name, ctx) {
   // Small square thumbnails (skills list, home rows, palette rows): the cover's motif instead of initials.
   must('probeThumb(el.dataset.thumb).then((ok) => { if (ok) el.innerHTML = `<img src="${skillThumb(el.dataset.thumb)}" alt="" loading="lazy">`; }); });',
     'probeThumb(el.dataset.thumb).then((ok) => { if (ok) el.innerHTML = `<img src="${skillThumb(el.dataset.thumb)}" alt="" loading="lazy">`; else if (window.MC_COVER) MC_COVER.mini(el); }); });', "mini cover");
-  const out = `window.MC_ENGINE = ${json(ctx.coverEngines || {})};\n` + SHARED_JS + "\n" + COVER_JS + "\n" + (KIT_PAGES.has(name) ? KIT_JS + "\n" : "") + js + LINKFIX;
+  const out = `window.MC_ENGINE = ${json(ctx.coverEngines || {})};\nwindow.MC_MARKS = ${json(ctx.coverMarks || {})};\n` + SHARED_JS + "\n" + COVER_JS + "\n" + (KIT_PAGES.has(name) ? KIT_JS + "\n" : "") + js + (name === "index" ? `\n;window.MC_HERO = ${json(heroData(ctx.href))};\n${HERO_JS}` : "") + LINKFIX;
   try { new vm.Script(out, { filename: `${name}.js` }); } catch (e) { throw new Error(`web.mjs: ${name}.js does not parse: ${e.message}`); }
   return out;
 }
@@ -242,7 +251,7 @@ export function buildWeb(ctx) {
     const { css, js, body } = parseTemplate(`${root}/web/templates/${name}.html`);
     const dict = strings(js);
     const outJs = patchJs(js, name, ctx);
-    const allCss = css + "\n" + COVER_CSS + (KIT_PAGES.has(name) ? "\n" + KIT_CSS : "");
+    const allCss = css + "\n" + COVER_CSS + (KIT_PAGES.has(name) ? "\n" + KIT_CSS : "") + (name === "index" ? "\n" + HERO_CSS : "");
     const v = createHash("sha1").update(allCss + outJs).digest("hex").slice(0, 10);
     write(`assets/d/${name}.css`, fontCss + "\n" + allCss);
     write(`assets/d/${name}.js`, outJs);

@@ -1290,7 +1290,7 @@ const KIND = { vi: { template: "Cảnh hoàn chỉnh", block: "Khối ghép" }, 
 const vt = (v) => VT[MC.lang][v] || v;
 const kind = (k) => KIND[MC.lang][k] || k;
 const eng = (e) => lab("engine", e);
-const dot = (e) => `<i class="edot e-${esc(e)}" aria-hidden="true"></i>`;
+const dot = (e) => MC_TOOL(e) || `<i class="edot e-${esc(e)}" aria-hidden="true"></i>`;
 const num = (n, d = 1) => { if (n == null || isNaN(n)) return "—"; const s = (Math.round(n * 10 ** d) / 10 ** d).toString(); return MC.lang === "vi" ? s.replace(".", ",") : s; };
 const secs = (n) => `${num(n, 2)} s`;
 const vid = (id, l = MC.lang) => `${SITE}/media/${id}/${id}-${l}.mp4`;
@@ -1463,7 +1463,7 @@ function render() {
   const idx = cat.findIndex((x) => x.id === e.id); const from = MC_RESULTS("e/" + e.id), prev = from ? from.prev : cat[idx - 1], next = from ? from.next : cat[idx + 1], hop = (x) => (x.page ? withLang(x.page) : R.href(x.id));
   document.title = `${pick(e.title)} · ${t("rc.recipes")} · Motion Cookbook`;
   const u0 = (e.video_type || [])[0];
-  $("#crumbs").innerHTML = `<a href="${withLang("recipes.html")}">${esc(t("rc.recipes"))}</a><span class="sep">/</span><a href="${withLang("recipes.html?use=" + u0)}">${esc(R.vt(u0))}</a><span class="sep last">/</span><span class="cur">${esc(R.shortTitle(e))}</span>`;
+  $("#crumbs").innerHTML = `<a href="${withLang("recipes.html")}">${esc(t("rc.recipes"))}</a><span class="sep">/</span><a href="${withLang("recipes.html?use=" + u0)}">${esc(R.vt(u0))}</a>`;
   $("#pn").innerHTML = `<a class="btn ghost sm back" href="${from ? withLang(from.url) : withLang("recipes.html")}"><svg class="ic"><use href="#i-left"/></svg>${esc(t(from ? "backR" : "back"))}</a><span class="pos">${esc(from ? t("of", from.i + 1, from.n) : t("of", idx + 1, cat.length))}</span><a class="btn sm" ${prev ? `href="${hop(prev)}"` : 'aria-disabled="true"'} aria-label="${esc(t("prev"))}"><svg class="ic"><use href="#i-left"/></svg></a><a class="btn sm" ${next ? `href="${hop(next)}"` : 'aria-disabled="true"'} aria-label="${esc(t("next"))}"><svg class="ic"><use href="#i-right"/></svg></a>`;
   const toc = [["get", t("tGet")], ["about", t("tAbout")], ["vars", t("tVars")], ["files", t("tFiles")], ["why", t("tWhy")], ["checks", t("tChecks")], ["agents", t("tAgents")]];
   const ki = e.known_issues && (e.known_issues[l] || e.known_issues.en);

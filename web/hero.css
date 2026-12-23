@@ -1,0 +1,53 @@
+/* Home page hero (web/hero.js). Every theme colour is a real colour property, so light/dark fades instead of jumping. */
+@property --bg{syntax:"<color>";inherits:true;initial-value:#888}
+@property --bg-sub{syntax:"<color>";inherits:true;initial-value:#888}
+@property --bg-hover{syntax:"<color>";inherits:true;initial-value:#888}
+@property --surface{syntax:"<color>";inherits:true;initial-value:#888}
+@property --sunken{syntax:"<color>";inherits:true;initial-value:#888}
+@property --line{syntax:"<color>";inherits:true;initial-value:#888}
+@property --line-2{syntax:"<color>";inherits:true;initial-value:#888}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#888}
+@property --ink-2{syntax:"<color>";inherits:true;initial-value:#888}
+@property --ink-3{syntax:"<color>";inherits:true;initial-value:#888}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#888}
+@property --accent-soft{syntax:"<color>";inherits:true;initial-value:#888}
+@property --accent-line{syntax:"<color>";inherits:true;initial-value:#888}
+@property --sel{syntax:"<color>";inherits:true;initial-value:#888}
+@property --ok{syntax:"<color>";inherits:true;initial-value:#888}
+@property --ok-soft{syntax:"<color>";inherits:true;initial-value:#888}
+@property --ok-line{syntax:"<color>";inherits:true;initial-value:#888}
+@property --btn-ink{syntax:"<color>";inherits:true;initial-value:#888}
+@property --btn-ink-fg{syntax:"<color>";inherits:true;initial-value:#888}
+@media (prefers-reduced-motion:no-preference){:root{transition:--bg .7s cubic-bezier(.4,0,.2,1),--bg-sub .7s cubic-bezier(.4,0,.2,1),--bg-hover .7s cubic-bezier(.4,0,.2,1),--surface .7s cubic-bezier(.4,0,.2,1),--sunken .7s cubic-bezier(.4,0,.2,1),--line .7s cubic-bezier(.4,0,.2,1),--line-2 .7s cubic-bezier(.4,0,.2,1),--ink .7s cubic-bezier(.4,0,.2,1),--ink-2 .7s cubic-bezier(.4,0,.2,1),--ink-3 .7s cubic-bezier(.4,0,.2,1),--accent .7s cubic-bezier(.4,0,.2,1),--accent-soft .7s cubic-bezier(.4,0,.2,1),--accent-line .7s cubic-bezier(.4,0,.2,1),--sel .7s cubic-bezier(.4,0,.2,1),--ok .7s cubic-bezier(.4,0,.2,1),--ok-soft .7s cubic-bezier(.4,0,.2,1),--ok-line .7s cubic-bezier(.4,0,.2,1),--btn-ink .7s cubic-bezier(.4,0,.2,1),--btn-ink-fg .7s cubic-bezier(.4,0,.2,1)}}
+.hx{position:relative;height:calc(100svh - var(--head));min-height:560px;overflow:hidden;background:var(--bg);color:var(--ink);isolation:isolate}
+.hx canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease}
+.hx.in canvas{opacity:1}
+.hx.flat canvas{display:none}.hx.flat{background:var(--sheet) center/cover var(--bg)}
+.hx-v{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+.hx::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 58% 35% at 50% 50%,color-mix(in srgb,var(--bg) 95%,transparent) 0,color-mix(in srgb,var(--bg) 82%,transparent) 56%,transparent 100%)}
+.hx-mid{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;pointer-events:none}
+.hx-mid a{pointer-events:auto}
+.hx-h{margin:0;font-weight:800;letter-spacing:-.05em;line-height:1.04;font-size:clamp(28px,6.3vw,120px)}
+html[lang=en] .hx-h{font-size:clamp(34px,7.2vw,136px)}
+.hx-h span{display:block;white-space:nowrap;overflow:hidden;padding:.12em .06em .16em;margin:-.12em 0 -.16em}
+.hx-h span+span{color:var(--accent)}
+.hx-h i{display:block;font-style:normal}
+.hx-cta{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:27px;background:var(--btn-ink);color:var(--btn-ink-fg);font-size:17px;font-weight:600;white-space:nowrap;transition:transform .16s var(--ease-out)}
+.hx-cta .ic{width:18px;height:18px}
+.hx-cta:hover{transform:translateY(-2px)}
+.hx-cta:focus-visible,.hx-pp:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:27px}
+.hx-pp{position:absolute;z-index:3;right:24px;bottom:24px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:22px;background:var(--btn-ink);color:var(--btn-ink-fg)}
+.hx-pp[hidden]{display:none}
+.hx-pp .ic{width:16px;height:16px}
+.hx-pp .i-playf,.hx-pp[data-paused] .i-pause{display:none}.hx-pp[data-paused] .i-playf{display:block}
+@media (prefers-reduced-motion:no-preference){.hx-h i{animation:hx-up .8s cubic-bezier(.16,1,.3,1) both}.hx-h span+span i{animation-delay:.09s}}
+@keyframes hx-up{from{transform:translateY(105%)}}
+@media (max-width:760px){
+  .hx::after{background:radial-gradient(ellipse 110% 24% at 50% 50%,color-mix(in srgb,var(--bg) 96%,transparent) 0,color-mix(in srgb,var(--bg) 82%,transparent) 60%,transparent 100%)}
+  .hx-h{font-size:min(7.7vw,56px)}html[lang=en] .hx-h{font-size:min(9.8vw,64px)}
+  .hx-cta{height:50px;font-size:16px}
+  .hx-pp{bottom:auto;top:14px;right:14px}
+}
+/* the showreel with its prompt is now the second section */
+.h5.h5b{padding:72px 0 0}
+@media (max-width:640px){.h5.h5b{padding-top:44px}}

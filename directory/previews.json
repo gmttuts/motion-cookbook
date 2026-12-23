@@ -129,7 +129,7 @@
  "blender-lab-mcp": {
   "file": null,
   "source": "cover",
-  "checked": "2026-12-19"
+  "checked": "2026-12-23"
  },
  "blender-skills-arjun988": {
   "file": null,
@@ -183,9 +183,14 @@
   "fetched": "2026-12-19"
  },
  "cc-blender-skill": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
+  "file": "cc-blender-skill.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/RobLe3/cc-blender-skill/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/text-to-blender/assets/v0.8.0-chair-validation/chair_FINAL_v0.8.0.webp",
+  "pick": {
+   "path": "plugin/skills/text-to-blender/assets/v0.8.0-chair-validation/chair_FINAL_v0.8.0.webp"
+  },
+  "credit": "github.com/RobLe3/cc-blender-skill",
+  "fetched": "2026-12-23"
  },
  "charlie947-motion-graphics-skills": {
   "file": "charlie947-motion-graphics-skills.webp",
@@ -209,7 +214,7 @@
  "cinema4d-mcp-server": {
   "file": null,
   "source": "cover",
-  "checked": "2026-12-19"
+  "checked": "2026-12-23"
  },
  "cinematic-skill": {
   "file": "cinematic-skill.webp",
@@ -293,6 +298,16 @@
   "credit": "github.com/jub0t/Concat",
   "fetched": "2026-12-19"
  },
+ "cpp-3d-styles": {
+  "file": "cpp-3d-styles.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/petergpt/cpp-3d-styles/21d98c164488e72c8a36d21b4824247d39ea9118/docs/viewer.webp",
+  "pick": {
+   "path": "docs/viewer.webp"
+  },
+  "credit": "github.com/petergpt/cpp-3d-styles",
+  "fetched": "2026-12-23"
+ },
  "davinci-resolve-mcp-gursky": {
   "file": "davinci-resolve-mcp-gursky.webp",
   "source": "readme",
@@ -303,7 +318,7 @@
  "davinci-resolve-studio-mcp": {
   "file": null,
   "source": "cover",
-  "checked": "2026-12-19"
+  "checked": "2026-12-23"
  },
  "davinci-video-editor-skills": {
   "file": null,
@@ -325,7 +340,7 @@
  "emilkowalski-skills": {
   "file": null,
   "source": "cover",
-  "checked": "2026-12-19"
+  "checked": "2026-12-23"
  },
  "evalcases-awesome-claude-opus-5-6": {
   "file": "evalcases-awesome-claude-opus-5-6.webp",
@@ -547,6 +562,11 @@
   "source": "cover",
   "checked": "2026-12-23"
  },
+ "jackchen-gpt-6-3-astra-blender": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-23"
+ },
  "jakubkrehel-better-motion": {
   "file": "jakubkrehel-better-motion.webp",
   "source": "github-og",
@@ -646,6 +666,22 @@
   "credit": "github.com/Seokwoooo/lucian-uxui-prompt",
   "fetched": "2026-12-19"
  },
+ "lumreels": {
+  "file": "lumreels.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/lumtekvn/lumreels/49ac3bd2c727b4bb687155f7fb7aa62d2a8656a3/docs/img/readme/banner-en.jpg",
+  "pick": {
+   "path": "docs/img/readme/banner-en.jpg",
+   "crop": [
+    0.012,
+    0,
+    0.889,
+    1
+   ]
+  },
+  "credit": "github.com/lumtekvn/lumreels",
+  "fetched": "2026-12-23"
+ },
  "make-the-film": {
   "file": "make-the-film.webp",
   "source": "github-og",
@@ -714,9 +750,14 @@
   "fetched": "2026-12-19"
  },
  "millzach-agent-demos": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-23"
+  "file": "millzach-agent-demos.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/millZach/agent-demos/024bbbf6b99159c294304563473d6f21853ec23b/prompts/desk-park/generations/claude-opus-5-5-claude-code/thumbnail.jpg",
+  "pick": {
+   "path": "prompts/desk-park/generations/claude-opus-5-5-claude-code/thumbnail.jpg"
+  },
+  "credit": "github.com/millZach/agent-demos",
+  "fetched": "2026-12-23"
  },
  "montaj-turkish": {
   "file": "montaj-turkish.webp",
@@ -918,6 +959,22 @@
   "from": "https://prompt-motion.com/opengraph-image.png?opengraph-image.0u2a7-97cmv1d.png",
   "credit": "prompt-motion.com",
   "fetched": "2026-12-19"
+ },
+ "qiushi-gpt-6-3-astra": {
+  "file": "qiushi-gpt-6-3-astra.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/qiushi-dev/awesome-gpt-6.3-astra/a609d2cbd31346f551cd147ba2c0a1245fe291ba/assets/cover.jpg",
+  "pick": {
+   "path": "assets/cover.jpg",
+   "crop": [
+    0.047,
+    0,
+    0.507,
+    1
+   ]
+  },
+  "credit": "github.com/qiushi-dev/awesome-gpt-6.3-astra",
+  "fetched": "2026-12-23"
  },
  "raea": {
   "file": "raea.webp",
@@ -1188,6 +1245,12 @@
   "source": "cover",
   "skip": "the README image is a wall of other creators' stills",
   "checked": "2026-12-23"
+ },
+ "yihui-gpt-astra-6-3": {
+  "file": null,
+  "source": "cover",
+  "skip": "the README image is an advert for another site",
+  "checked": "2026-12-24"
  },
  "youmind-opus-5-5-prompts": {
   "file": null,

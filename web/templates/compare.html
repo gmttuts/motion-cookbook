@@ -1217,7 +1217,7 @@ const KIND = { vi: { template: "Cảnh hoàn chỉnh", block: "Khối ghép" }, 
 const vt = (v) => VT[MC.lang][v] || v;
 const kind = (k) => KIND[MC.lang][k] || k;
 const eng = (e) => lab("engine", e);
-const dot = (e) => `<i class="edot e-${esc(e)}" aria-hidden="true"></i>`;
+const dot = (e) => MC_TOOL(e) || `<i class="edot e-${esc(e)}" aria-hidden="true"></i>`;
 const num = (n, d = 1) => { if (n == null || isNaN(n)) return "—"; const s = (Math.round(n * 10 ** d) / 10 ** d).toString(); return MC.lang === "vi" ? s.replace(".", ",") : s; };
 const secs = (n) => `${num(n, 2)} s`;
 const vid = (id, l = MC.lang) => `${SITE}/media/${id}/${id}-${l}.mp4`;

@@ -21,16 +21,21 @@
     return `<svg class="cv-svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${trail}<path class="cv-ln" d="${d}"/>${keys}<circle class="cv-dt cv-end" cx="${end[0]}" cy="${end[1]}" r="7"/></svg>`;
   }
   // Card cover: name and address over the motif. cls adds the page's own classes ("shot cover", …).
+  // The real logos of what the item is about (window.MC_MARKS, made by tools/site.mjs): the tools of a skill, the model of a collection.
+  const marks = (id) => { const m = (window.MC_MARKS || {})[id]; return m && window.MC_MARK ? `<span class="cv-marks" aria-hidden="true">${m.map((k) => `<span>${window.MC_MARK(k)}</span>`).join("")}</span>` : ""; };
   function card(it, { name, host, cls = "", attrs = "" } = {}) {
-    return `<div class="${cls} mc-cv" style="--cv-h:${hue(it)}"${attrs}>${svg(it.id)}${name ? `<span class="cv-name">${esc(name)}</span>` : ""}${host ? `<span class="cv-host">${esc(host)}</span>` : ""}</div>`;
+    const mk = marks(it.id);
+    return `<div class="${cls} mc-cv${mk ? " mc-marked" : ""}${name ? "" : " mc-bare"}" style="--cv-h:${hue(it)}"${attrs}>${svg(it.id)}${mk}${name ? `<span class="cv-name">${esc(name)}</span>` : ""}${host ? `<span class="cv-host">${esc(host)}</span>` : ""}</div>`;
   }
   // Fill: the motif alone, for a box that already shows the name elsewhere.
-  const fill = (it) => `<div class="mc-cv mc-fill" style="--cv-h:${hue(it)}">${svg(it.id)}</div>`;
+  const fill = (it) => { const mk = marks(it.id); return `<div class="mc-cv mc-fill mc-bare${mk ? " mc-marked" : ""}" style="--cv-h:${hue(it)}">${svg(it.id)}${mk}</div>`; };
   // Mini: turn a small square thumbnail (initials) into the motif, tinted like the item's card cover.
   function mini(el) {
     const id = el.dataset.thumb; if (!id) return;
     el.classList.add("mc-cv", "mc-mini"); el.style.setProperty("--cv-h", hue({ id }));
-    el.innerHTML = svg(id);
+    const mk = marks(id); el.classList.toggle("mc-marked", !!mk); el.innerHTML = mk || svg(id);
   }
-  window.MC_COVER = { hue, svg, card, fill, mini };
+  // Small: the same small square as a string, for lists that build their rows in one go.
+  const small = (it, cls) => `<span class="${cls} mc-cv mc-mini${marks(it.id) ? " mc-marked" : ""}" style="--cv-h:${hue(it)}" aria-hidden="true">${marks(it.id) || svg(it.id)}</span>`;
+  window.MC_COVER = { hue, svg, card, fill, mini, small };
 })();

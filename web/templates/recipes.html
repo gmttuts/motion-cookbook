@@ -1217,7 +1217,7 @@ const KIND = { vi: { template: "Cảnh hoàn chỉnh", block: "Khối ghép" }, 
 const vt = (v) => VT[MC.lang][v] || v;
 const kind = (k) => KIND[MC.lang][k] || k;
 const eng = (e) => lab("engine", e);
-const dot = (e) => `<i class="edot e-${esc(e)}" aria-hidden="true"></i>`;
+const dot = (e) => MC_TOOL(e) || `<i class="edot e-${esc(e)}" aria-hidden="true"></i>`;
 const num = (n, d = 1) => { if (n == null || isNaN(n)) return "—"; const s = (Math.round(n * 10 ** d) / 10 ** d).toString(); return MC.lang === "vi" ? s.replace(".", ",") : s; };
 const secs = (n) => `${num(n, 2)} s`;
 const vid = (id, l = MC.lang) => `${SITE}/media/${id}/${id}-${l}.mp4`;
@@ -1247,7 +1247,7 @@ function tile(it, o = {}) {
     <div class="media-wrap"><div class="media${tall(it) ? " tall" : ""}" data-video="${esc(vid(it.id))}"><img src="${esc(poster(it.id))}" alt="${esc(title)}" loading="${o.eager ? "eager" : "lazy"}" decoding="async" width="${it.format.width}" height="${it.format.height}"><button class="play" type="button" aria-label="${esc(t("playPv"))}: ${esc(title)}"><svg class="ic"><use href="#i-play"/></svg></button></div>
     ${o.noCopy ? "" : `<div class="acts"><button class="btn sm" type="button" data-rc-copy="${esc(it.id)}" aria-label="${esc(t("copyInstallShort"))}: ${esc(title)}">${MC.copyLabel(t("copyInstallShort"))}</button></div>`}</div>
     <h3><a href="${href(it.id)}">${esc(title)}</a></h3>
-    <p class="res">${esc(MC_RESULT(it, l))}${tall(it) ? ` · ${esc(t("tall"))}` : ""}</p>
+    <p class="res mks">${MC_META(it, l)}${tall(it) ? `<span>${esc(t("tall"))}</span>` : ""}</p>
     <div class="meta"><span class="who">${dot(it.engine)}<span>${esc(eng(it.engine))} · ${esc(kind(it.kind))} · ${esc((it.video_type || []).map(vt).join(", "))}</span></span><span class="badge vi" title="${esc(l === "vi" ? "Demo tiếng Việt và tiếng Anh" : "Vietnamese and English demos")}">${esc(t("bilingual"))}</span></div>
     ${o.group && v.length > 1 ? `<div class="vars" aria-label="Engine">${v.map((x) => `<a href="${href(x.id)}"${x.id === it.id ? ' aria-current="true"' : ""}>${dot(x.engine)}${esc(eng(x.engine))}</a>`).join("")}</div>` : `<div class="cr"><svg class="ic"><use href="#i-check"/></svg><span>${esc(t("verifiedOn", MC.fmtDate(it.checked_at)))} · ${esc(t("rel_" + it.relationship))} · ${esc(it.license)}</span></div>`}
   </article>`;

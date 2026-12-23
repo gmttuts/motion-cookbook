@@ -343,6 +343,7 @@ a.link:hover{text-decoration:underline}
   .top .wrap{gap:8px}
   .searchbtn{height:38px;flex:1 1 0;max-width:none;font-size:13.5px}
 }
+#hw-ai b .mlogo{width:18px;height:18px;margin-right:7px;vertical-align:-4px}
 </style>
 <title>Cách dùng · Motion Cookbook</title>
 <meta name="description" content="Ba bước: chọn mẫu, điền nội dung rồi chép, dán vào trợ lý AI trên máy tính. Kèm phần plugin, MCP và API cho người dùng thành thạo.">
@@ -503,8 +504,13 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
 .hw-two dl div{padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
 .hw-two dt{font-weight:600}
 .hw-two dd{margin:1px 0 0;color:var(--ink-2)}
-.hw-qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 56px;margin-top:20px}
-.hw-qa>div{scroll-margin-top:0}
+.hw-qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:14px;align-items:start}
+.hw-qa details{border-top:1px solid var(--line);padding-bottom:4px;scroll-margin-top:calc(var(--head) + 12px)}
+.hw-qa details[open]{padding-bottom:18px}
+.hw-qa summary,.hw-fold summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;list-style:none}
+.hw-qa summary::-webkit-details-marker,.hw-fold summary::-webkit-details-marker{display:none}
+.hw-qa summary .ic,.hw-fold summary .ic{flex:none;color:var(--ink-3);transition:transform .2s var(--ease-out)}
+.hw-qa details[open]>summary .ic,.hw-fold[open]>summary .ic{transform:rotate(180deg)}
 .hw-qa h3{font-size:16.5px;line-height:1.35;font-weight:700;letter-spacing:-.01em}
 .hw-qa p{margin-top:4px;font-size:15px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
 .hw-qa p a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -793,7 +799,7 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
           <li><h3 data-i18n="hw.2h"></h3><p data-i18n="hw.2"></p></li>
           <li><h3 data-i18n="hw.3h"></h3><p data-i18n="hw.3"></p></li>
         </ol>
-        <div class="hw-go"><a class="btn primary lg" href="prompt-library.html" data-keep-lang data-i18n="hw.go"></a><p><span data-i18n="hw.try"></span> <a class="l" href="recipe.html?id=price-card" data-keep-lang data-i18n="hw.try1"></a> <span data-i18n="hw.try1k"></span> <a class="l" href="prompt.html?id=lux-006-ink-ripple-subscribe-button" data-keep-lang data-i18n="hw.try2"></a> <span data-i18n="hw.try2k"></span></p></div>
+        <div class="hw-go"><a class="btn primary lg" href="prompt-library.html" data-keep-lang><svg class="ic"><use href="#i-grid"/></svg><span data-i18n="hw.go">Chọn một mẫu</span></a><p><span data-i18n="hw.try"></span> <a class="l" href="recipe.html?id=price-card" data-keep-lang data-i18n="hw.try1"></a> <span data-i18n="hw.try1k"></span> <a class="l" href="prompt.html?id=lux-006-ink-ripple-subscribe-button" data-keep-lang data-i18n="hw.try2"></a> <span data-i18n="hw.try2k"></span></p></div>
       </section>
       <section class="hw-sec" id="paste" aria-labelledby="h-paste">
         <h2 id="h-paste" data-i18n="hw.wh"></h2>
@@ -810,19 +816,19 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
       <section class="hw-sec" id="questions" aria-labelledby="h-qa">
         <h2 id="h-qa" data-i18n="hw.qa"></h2>
         <div class="hw-qa">
-          <div id="no-app"><h3 data-i18n="q.no-app.h"></h3><p class="inl" data-h="q.no-app"></p></div>
-          <div id="permission"><h3 data-i18n="q.permission.h"></h3><p class="inl" data-h="q.permission"></p></div>
-          <div id="change"><h3 data-i18n="q.change.h"></h3><p class="inl" data-h="q.change"></p><ul class="hw-say"><li data-i18n="say.1"></li><li data-i18n="say.2"></li><li data-i18n="say.3"></li><li data-i18n="say.4"></li></ul></div>
-          <div id="capcut"><h3 data-i18n="q.capcut.h"></h3><p class="inl" data-h="q.capcut"></p></div>
-          <div id="accents"><h3 data-i18n="q.accents.h"></h3><p class="inl" data-h="q.accents"></p></div>
-          <div id="phone"><h3 data-i18n="q.phone.h"></h3><p class="inl" data-h="q.phone"></p></div>
-          <div id="message"><h3 data-i18n="q.message.h"></h3><p class="inl" data-h="q.message"></p></div>
-          <div id="file"><h3 data-i18n="q.file.h"></h3><p class="inl" data-h="q.file"></p></div>
+          <details id="no-app"><summary><h3 data-i18n="q.no-app.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.no-app"></p></details>
+          <details id="permission"><summary><h3 data-i18n="q.permission.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.permission"></p></details>
+          <details id="change"><summary><h3 data-i18n="q.change.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.change"></p><ul class="hw-say"><li data-i18n="say.1"></li><li data-i18n="say.2"></li><li data-i18n="say.3"></li><li data-i18n="say.4"></li></ul></details>
+          <details id="capcut"><summary><h3 data-i18n="q.capcut.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.capcut"></p></details>
+          <details id="accents"><summary><h3 data-i18n="q.accents.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.accents"></p></details>
+          <details id="phone"><summary><h3 data-i18n="q.phone.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.phone"></p></details>
+          <details id="message"><summary><h3 data-i18n="q.message.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.message"></p></details>
+          <details id="file"><summary><h3 data-i18n="q.file.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.file"></p></details>
         </div>
       </section>
       <section class="hw-sec" id="words" aria-labelledby="h-words">
-        <h2 id="h-words" data-i18n="hw.words"></h2>
-        <dl class="hw-w10" id="wordlist"></dl>
+        <details class="hw-fold"><summary><h2 id="h-words" data-i18n="hw.words"></h2><svg class="ic"><use href="#i-chev"/></svg></summary>
+        <dl class="hw-w10" id="wordlist"></dl></details>
       </section>
     </div>
 
@@ -1793,7 +1799,7 @@ function renderHead() {
 
 function renderTabs() {
   $("#agtabs").setAttribute("aria-label", "Agent");
-  $("#agtabs").innerHTML = AGENTS.map((a) => `<button type="button" role="tab" id="tab-${a.id}" aria-controls="panel-${a.id}" aria-selected="${a.id === agent}" tabindex="${a.id === agent ? 0 : -1}" data-agent="${a.id}"><span class="dot${a.plugin ? " ok" : ""}" aria-hidden="true"></span>${esc(agName(a))}</button>`).join("");
+  $("#agtabs").innerHTML = AGENTS.map((a) => `<button type="button" role="tab" id="tab-${a.id}" aria-controls="panel-${a.id}" aria-selected="${a.id === agent}" tabindex="${a.id === agent ? 0 : -1}" data-agent="${a.id}">${MC_LOGO(agName(a)) || `<span class="dot" aria-hidden="true"></span>`}${esc(agName(a))}</button>`).join("");
   $("#agpanels").innerHTML = AGENTS.map((a) => `<div class="tabpanel" role="tabpanel" id="panel-${a.id}" aria-labelledby="tab-${a.id}" tabindex="0"${a.id === agent ? "" : " hidden"}>${panelHTML(a)}</div>`).join("");
 }
 function step(h, p, body) { return `<li><div class="st-h">${esc(h)}</div>${p ? `<p class="st-p">${p}</p>` : ""}${body || ""}</li>`; }
@@ -1851,6 +1857,9 @@ const LOCAL = {
 };
 const KIT = window.MC_KIT || {};
 const assistants = () => (KIT.assistants ? KIT : LOCAL).assistants(MC.lang);
+// a link such as #capcut opens its answer
+const openQ = () => { const d = document.getElementById(location.hash.slice(1)), x = d?.matches?.(".hw-qa details") ? d : d?.querySelector?.(":scope>.hw-fold"); if (x) x.open = true; };
+addEventListener("hashchange", openQ); openQ();
 const AI_KEY = KIT.AI_KEY || "mc-ai";
 let ai = ""; try { ai = (localStorage.getItem(AI_KEY) || "").replace(/"/g, ""); } catch {}
 function renderPaste() {
@@ -1863,7 +1872,7 @@ function renderPaste() {
   $("#hw-panel").innerHTML = steps + how + (note || doc ? `<p class="hw-note">${note} ${doc}</p>` : "");
 }
 function renderBegin() {
-  $("#hw-ai").innerHTML = `<legend class="sr">${esc(t("hw.q"))}</legend>` + assistants().map((a) => `<label><input type="radio" name="hw-ai" value="${esc(a.id)}"${a.id === ai ? " checked" : ""}><span><b>${esc(a.name)}</b><small>${esc(a.sub)}</small></span></label>`).join("");
+  $("#hw-ai").innerHTML = `<legend class="sr">${esc(t("hw.q"))}</legend>` + assistants().map((a) => `<label><input type="radio" name="hw-ai" value="${esc(a.id)}"${a.id === ai ? " checked" : ""}><span><b>${MC_LOGO(a.name)}${esc(a.name)}</b><small>${esc(a.sub)}</small></span></label>`).join("");
   renderPaste();
   $("#wordlist").innerHTML = WORDS[MC.lang].map(([w, d]) => `<div><dt>${esc(w)}</dt><dd>${esc(d)}</dd></div>`).join("");
 }

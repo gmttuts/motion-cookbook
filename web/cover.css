@@ -28,3 +28,13 @@
 .mc-cv.mc-mini{color:transparent!important;font-size:0!important;border-color:transparent}
 .mc-cv.mc-mini .cv-tr{display:none}
 .mc-cv.mc-mini .cv-ln{stroke-width:2}
+/* the logos on a cover: white tiles, so every mark keeps its own colours in both themes */
+.cv-marks{position:absolute;z-index:1;left:0;right:0;top:0;bottom:36%;display:flex;align-items:center;justify-content:center;gap:12px}
+.mc-bare .cv-marks,.mc-mini .cv-marks{bottom:0}
+.cv-marks>span{display:grid;place-items:center;width:58px;height:58px;border-radius:15px;background:#fff;color:#141416;box-shadow:0 1px 2px rgba(20,20,22,.08),0 6px 18px -6px rgba(20,20,22,.22)}
+.cv-marks .mlogo,.mc-cv .cv-marks img.mlogo{position:static!important;width:34px!important;height:34px!important;color:#141416;vertical-align:0;object-fit:contain!important}
+[data-theme=dark] .cv-marks img.mlogo.mono{filter:none}
+.mc-marked .cv-svg{opacity:.28}
+.mc-mini .cv-marks{gap:0}.mc-mini .cv-marks>span{width:100%;height:100%;border-radius:0;box-shadow:none;background:#fff}
+.mc-mini .cv-marks>span+span{display:none}
+.mc-mini .cv-marks .mlogo,.mc-cv.mc-mini .cv-marks img.mlogo{width:58%!important;height:58%!important}
