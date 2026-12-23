@@ -1,0 +1,57 @@
+{
+ "source": {
+  "id": "video-gen",
+  "name": "Video-Gen",
+  "url": "https://github.com/AltanEsmer/Video-Gen",
+  "author": "Altan Esmer",
+  "license": "MIT",
+  "license_url": "https://github.com/AltanEsmer/Video-Gen/blob/97784cba2768504f42a02f8fa73ad2c45097b14f/LICENSE",
+  "license_evidence": "LICENSE: MIT, \"Copyright (c) 2026 Altan Esmer\"; the film is in examples/.",
+  "attribution": "From AltanEsmer/Video-Gen, MIT, © 2026 Altan Esmer",
+  "snapshot": {
+   "date": "2026-12-23",
+   "commit": "97784cba2768504f42a02f8fa73ad2c45097b14f"
+  },
+  "notes": "README: \"Astra 6.3 authors editable timelines in Codex\". The author gives a list of beats (examples/from-brief-to-video.json), not a prompt; the prompt is ours, written from that list and the film.",
+  "rank": 7.7
+ },
+ "items": [
+  {
+   "id": "astra-three-words",
+   "title": {
+    "en": "Three words, three steps",
+    "vi": "Ba bước, mỗi bước một từ"
+   },
+   "summary": {
+    "en": "Each step gets one big word and one lively flat drawing on its own colour.",
+    "vi": "Mỗi bước là một từ thật to và một hình vẽ phẳng vui mắt trên nền màu riêng."
+   },
+   "prompt": {
+    "orig": "# Three words, three steps\n\nMake a 10-second, 1920×1080 flat motion graphic that explains a process in three steps. Each step is one screen with one word.\n\n- Left: the word, very large, extra bold, ending with a full stop in the accent colour. Right: one simple drawing with thick dark outlines that acts out the word.\n- Step 1, 3 seconds, cream background: \"Write.\" A pencil draws a line on a notepad.\n- Step 2, 4 seconds, bright blue background: \"Animate.\" A smiling ball bounces along a dotted path over a pink grid circle, squashing when it lands.\n- Step 3, 3 seconds, yellow background: \"Export.\" A film frame with a play button pops in and gets a green tick.\n- Change screens with a circle of the next colour that grows to fill the frame. Small stars twinkle around each drawing.\n- Words slide up and settle with a slight overshoot. Hold every word still for at least one second so it can be read.\n- Keep a small label at the top left in the same place on all three screens.\n\nBuild it with code that renders the same picture for the same time. Check the first, middle and last frame of every step before you render the MP4.",
+    "lang": "en",
+    "vi": "# Ba bước, mỗi bước một từ\n\nLàm một đồ hoạ động phẳng dài 10 giây, 1920×1080, giải thích một quy trình qua ba bước. Mỗi bước là một màn hình với một từ.\n\n- Bên trái: từ đó thật to, rất đậm, kết thúc bằng dấu chấm màu nhấn. Bên phải: một hình vẽ đơn giản viền đậm, diễn tả đúng từ đó.\n- Bước 1, 3 giây, nền kem: \"Viết.\" Cây bút chì vẽ một nét lên sổ tay.\n- Bước 2, 4 giây, nền xanh dương tươi: \"Chuyển động.\" Quả bóng cười nảy theo đường chấm trên vòng tròn hồng kẻ ô, bẹp nhẹ khi chạm đất.\n- Bước 3, 3 giây, nền vàng: \"Xuất file.\" Khung phim có nút phát bật ra rồi được đánh dấu tích xanh.\n- Chuyển màn hình bằng một hình tròn màu kế tiếp nở ra kín khung. Vài ngôi sao nhỏ lấp lánh quanh hình vẽ.\n- Chữ trượt lên rồi dừng, hơi quá đà một chút. Giữ mỗi từ đứng yên ít nhất một giây để kịp đọc.\n- Nhãn nhỏ ở góc trên bên trái nằm yên một chỗ trên cả ba màn hình.\n\nDựng bằng code sao cho cùng một thời điểm luôn ra cùng một hình. Xem khung đầu, giữa và cuối của từng bước rồi mới xuất file MP4."
+   },
+   "source_url": "https://github.com/AltanEsmer/Video-Gen",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, \"Copyright (c) 2026 Altan Esmer\"; the film is in examples/.",
+   "engines": [
+    "three",
+    "canvas"
+   ],
+   "focus": [
+    "explainer",
+    "kinetic-type"
+   ],
+   "tags": [
+    "astra",
+    "steps"
+   ],
+   "meta": {
+    "model": "GPT-6.3 Astra",
+    "stack": "three.js",
+    "aspect": "16:9",
+    "duration_s": 10
+   }
+  }
+ ]
+}

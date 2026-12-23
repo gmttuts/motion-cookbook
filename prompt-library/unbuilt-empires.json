@@ -1,0 +1,57 @@
+{
+ "source": {
+  "id": "unbuilt-empires",
+  "name": "Unbuilt Empires",
+  "url": "https://github.com/ashlikesai/unbuilt-empires",
+  "author": "ashlikesai",
+  "license": "MIT",
+  "license_url": "https://github.com/ashlikesai/unbuilt-empires/blob/0e39894a591ca36cb069308c418ce84389f6ab27/LICENSE",
+  "license_evidence": "LICENSE: MIT; README: \"Released as open source under the MIT License\"; the film is a file of release v1.0.0.",
+  "attribution": "From ashlikesai/unbuilt-empires, MIT, © 2026 ashlikesai",
+  "snapshot": {
+   "date": "2026-12-23",
+   "commit": "0e39894a591ca36cb069308c418ce84389f6ab27"
+  },
+  "notes": "README: \"Everything in this project was made with GPT-6.3 Astra on persistent mode\". No prompt was published; the prompt is ours, written from the README's shot list and the film.",
+  "rank": 9.4
+ },
+ "items": [
+  {
+   "id": "astra-unbuilt-empires",
+   "title": {
+    "en": "Unbuilt empires, a film in three parts",
+    "vi": "Ba đế chế chưa từng xây"
+   },
+   "summary": {
+    "en": "Three imagined wonders in 30 seconds: a giant head is raised, a whale enters a sea gate, a golden sun crosses the snow.",
+    "vi": "Ba kỳ quan tưởng tượng trong 30 giây: dựng tượng khổng lồ, cá voi qua cổng biển, mặt trời vàng băng qua tuyết."
+   },
+   "prompt": {
+    "orig": "# Unbuilt empires\n\nMake a 30-second 3D film in three chapters of 10 seconds. Each chapter shows one monument that never existed, and people give it its scale.\n\n1. Warm morning, a building site. Start very close on a painter's brush at the corner of a carved stone eye. Pull back: a colossal head hangs from a wooden crane while workers haul the ropes. End on a fruit seller resting in its shadow.\n2. Noon, turquoise water. Follow a rower through a stone water gate. A pale whale passes under the small boat. Rise until the round harbour is seen from above.\n3. Blue dusk, a mountain pass. Begin on a flame, drift back to the people who carry it, then reveal a huge engraved golden disc being drawn along a snowy ridge.\n\n- Join the chapters by shape or light: the eye, the round harbour and the disc echo each other.\n- One clear camera move per shot, slow and heavy. No more than four shots in a chapter.\n- Real sense of size: tiny people, dust, rope tension, spray, breath in the cold.\n- Build geometry, materials and sound in code. Use no downloaded models, footage or music.\n\nFirst show me one still per chapter and wait for my OK. Then make a low-resolution draft of the whole film, fix what looks wrong in motion, and only then render the final version.",
+    "lang": "en",
+    "vi": "# Ba đế chế chưa từng xây\n\nLàm một phim 3D dài 30 giây gồm ba chương, mỗi chương 10 giây. Mỗi chương là một công trình chưa từng tồn tại, con người xuất hiện để thấy nó lớn cỡ nào.\n\n1. Buổi sáng ấm, công trường. Mở đầu thật gần ở đầu cọ của người thợ bên khoé mắt đá. Lùi ra: một cái đầu khổng lồ treo trên cần cẩu gỗ, thợ đang kéo dây. Kết ở người bán trái cây ngồi nghỉ dưới bóng của nó.\n2. Giữa trưa, nước xanh ngọc. Đi theo người chèo thuyền qua cổng đá trên biển. Một con cá voi trắng lướt dưới chiếc thuyền nhỏ. Bay lên cho tới khi thấy cả bến cảng tròn từ trên cao.\n3. Chiều xanh lạnh, đèo núi. Bắt đầu từ ngọn lửa, lùi về phía những người đang rước nó, rồi lộ ra chiếc đĩa vàng khổng lồ chạm khắc được kéo dọc sống núi phủ tuyết.\n\n- Nối các chương bằng hình dáng hoặc ánh sáng: con mắt, bến cảng tròn và chiếc đĩa gợi nhau.\n- Mỗi cảnh một chuyển động máy rõ ràng, chậm và nặng. Mỗi chương không quá bốn cảnh.\n- Cho thấy kích thước thật: người bé xíu, bụi, dây căng, bọt nước, hơi thở trong giá lạnh.\n- Dựng hình khối, chất liệu và âm thanh bằng code. Không dùng mô hình, cảnh quay hay nhạc tải về.\n\nTrước hết gửi tôi mỗi chương một ảnh tĩnh và chờ tôi đồng ý. Sau đó làm bản nháp độ phân giải thấp cho cả phim, sửa chỗ chuyển động chưa ổn, rồi mới xuất bản cuối."
+   },
+   "source_url": "https://github.com/ashlikesai/unbuilt-empires",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT; README: \"Released as open source under the MIT License\"; the film is a file of release v1.0.0.",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "astra",
+    "film",
+    "history"
+   ],
+   "meta": {
+    "model": "GPT-6.3 Astra",
+    "stack": "Blender, Python",
+    "aspect": "2.1:1",
+    "duration_s": 30
+   }
+  }
+ ]
+}

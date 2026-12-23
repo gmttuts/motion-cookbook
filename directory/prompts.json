@@ -2638,5 +2638,166 @@
    "https://reels.lumtek.net/"
   ],
   "checked": "2026-12-23"
+ },
+ {
+  "id": "cpp-3d-styles",
+  "kind": "prompt-repo",
+  "name": "C++ 3D Styles",
+  "url": "https://github.com/petergpt/cpp-3d-styles",
+  "repo": "petergpt/cpp-3d-styles",
+  "author": "Peter Gostev",
+  "official": false,
+  "agents": [
+   "codex",
+   "claude"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "showreel",
+   "3d"
+  ],
+  "size": "630 visual styles, each with a six-second film, a recipe and its C++ code",
+  "license": "MIT",
+  "reuse_terms": "MIT for code, recipes and original films; OpenAI and Apple footage excluded",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 2850,
+  "last_update": "2026-12-20",
+  "language": [
+   "en"
+  ],
+  "notability": "The author made it for creating C++ videos with GPT-6.3 Astra.",
+  "summary": {
+   "vi": "630 phong cách hình ảnh, mỗi cái có phim 6 giây, công thức và mã C++. Kho của chúng tôi có 73 phong cách.",
+   "en": "630 visual styles, each with a six-second film, a recipe and C++ code. 73 of them are in our library."
+  },
+  "evidence": [
+   "https://github.com/petergpt/cpp-3d-styles"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "jackchen-gpt-6-3-astra-blender",
+  "kind": "prompt-repo",
+  "name": "Awesome GPT-6.3 Astra Blender and 3D videos",
+  "url": "https://github.com/JackChen-me/awesome-gpt-6.3-astra-blender",
+  "repo": "JackChen-me/awesome-gpt-6.3-astra-blender",
+  "author": "JackChen-me",
+  "official": false,
+  "agents": [
+   "codex",
+   "claude"
+  ],
+  "engines": [
+   "other",
+   "three"
+  ],
+  "focus": [
+   "3d",
+   "showreel"
+  ],
+  "size": "407 videos, 134 with the creator's prompt",
+  "license": "CC0-1.0",
+  "reuse_terms": "CC0 covers the list only; prompts and videos stay with their creators",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 20,
+  "last_update": "2026-12-23",
+  "language": [
+   "en",
+   "zh",
+   "ja"
+  ],
+  "notability": "Updated as creators post new work.",
+  "summary": {
+   "vi": "Danh sách 407 video Blender và 3D làm bằng GPT-6.3 Astra, 134 video có prompt của tác giả. Video thuộc về người làm ra.",
+   "en": "407 Blender and 3D videos made with GPT-6.3 Astra, 134 with the creator's prompt. The videos belong to their makers."
+  },
+  "evidence": [
+   "https://github.com/JackChen-me/awesome-gpt-6.3-astra-blender"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "yihui-gpt-astra-6-3",
+  "kind": "prompt-repo",
+  "name": "Awesome GPT Astra 6.3",
+  "url": "https://github.com/yihui-dev/awesome-gpt-astra-6-3",
+  "repo": "yihui-dev/awesome-gpt-astra-6-3",
+  "author": "yihui-dev",
+  "official": false,
+  "agents": [
+   "codex",
+   "claude"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "showreel"
+  ],
+  "size": "145 videos, 3 with prompts",
+  "license": "MIT",
+  "reuse_terms": "MIT covers the list; videos and prompts stay with their creators",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 20,
+  "last_update": "2026-12-19",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Has a 90-second highlight reel.",
+  "summary": {
+   "vi": "145 video làm bằng GPT-6.3 Astra, có ghi tác giả và bài gốc. Chỉ 3 video có kèm prompt.",
+   "en": "145 GPT-6.3 Astra videos with creator credits and original posts. Only 3 come with a prompt."
+  },
+  "evidence": [
+   "https://github.com/yihui-dev/awesome-gpt-astra-6-3"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "qiushi-gpt-6-3-astra",
+  "kind": "prompt-repo",
+  "name": "Astra Studies",
+  "url": "https://github.com/qiushi-dev/awesome-gpt-6.3-astra",
+  "repo": "qiushi-dev/awesome-gpt-6.3-astra",
+  "author": "qiushi-dev",
+  "official": false,
+  "agents": [
+   "codex",
+   "claude"
+  ],
+  "engines": [
+   "html-css",
+   "canvas"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "size": "4,700+ linked posts and the author's own interactive pages",
+  "license": "MIT",
+  "reuse_terms": "MIT for the author's own pages; linked works stay with their creators",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 2,
+  "last_update": "2026-12-14",
+  "language": [
+   "en",
+   "zh",
+   "ja"
+  ],
+  "notability": "Every page runs offline in one file.",
+  "summary": {
+   "vi": "Trang tương tác do tác giả tự làm bằng GPT-6.3 Astra, kèm hơn 4.700 bài đăng để tham khảo. Bốn trang đã có trong kho.",
+   "en": "The author's own interactive pages made with GPT-6.3 Astra, plus links to over 4,700 posts. Four of the pages are in our library."
+  },
+  "evidence": [
+   "https://github.com/qiushi-dev/awesome-gpt-6.3-astra"
+  ],
+  "checked": "2026-12-23"
  }
 ]

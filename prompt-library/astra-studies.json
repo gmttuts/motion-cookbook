@@ -1,0 +1,173 @@
+{
+ "source": {
+  "id": "astra-studies",
+  "name": "Astra Studies",
+  "url": "https://github.com/qiushi-dev/awesome-gpt-6.3-astra",
+  "author": "qiushi-dev",
+  "license": "MIT",
+  "license_url": "https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/a609d2cbd31346f551cd147ba2c0a1245fe291ba/LICENSE",
+  "license_evidence": "LICENSE: MIT, © 2026 qiushi-dev; notes/replay.md: all scenes come from the included studies (the OpenAI logo files are excluded and not used here).",
+  "attribution": "From qiushi-dev/awesome-gpt-6.3-astra, MIT, © 2026 qiushi-dev",
+  "snapshot": {
+   "date": "2026-12-23",
+   "commit": "a609d2cbd31346f551cd147ba2c0a1245fe291ba"
+  },
+  "notes": "The author's own four interactive pages, titled \"Astra Studies · GPT-6.3 Astra\". The prompts are the author's reconstruction prompts, verbatim; the author says they describe the intended behaviour and are not a transcript. Vietnamese by Motion Cookbook. The other works listed in that repository belong to their creators and are not used.",
+  "rank": 5.5
+ },
+ "items": [
+  {
+   "id": "astra-scroll",
+   "title": {
+    "en": "Jade Passage, a living landscape scroll",
+    "vi": "Thanh Lục, cuộn tranh sơn thuỷ biết đi"
+   },
+   "summary": {
+    "en": "A Chinese landscape scroll you can drag: peaks, pines and a red sail move at different depths.",
+    "vi": "Cuộn tranh sơn thuỷ kéo qua kéo lại được: núi, thông và cánh buồm đỏ trôi ở các lớp xa gần."
+   },
+   "prompt": {
+    "orig": "Build a living horizontal handscroll in a single offline HTML file. Paint distant peaks in washes of blue-green mineral pigment, jagged ink cliffs with pines and a hilltop pagoda, fine gold contours, a vermilion sail, birds and rippled reflections. Procedurally draw everything. Let the reader drag across depths, switch daylight, sunset and moonlight, and save the exact composition. Use seeded geometry and a clock you can scrub. No images, fonts or libraries from a network.",
+    "lang": "en",
+    "vi": "Dựng một cuộn tranh ngang sống động trong một file HTML chạy không cần mạng. Vẽ núi xa bằng các lớp màu khoáng lam lục, vách đá mực lởm chởm có thông và ngọn tháp trên đỉnh, đường viền vàng mảnh, cánh buồm đỏ son, chim và bóng nước gợn. Vẽ tất cả bằng thuật toán. Cho người xem kéo ngang qua các lớp xa gần, chuyển giữa ban ngày, hoàng hôn và đêm trăng, và lưu lại đúng bố cục đang xem. Dùng hình tạo từ một hạt giống cố định và một đồng hồ tua được. Không lấy hình ảnh, font hay thư viện từ mạng."
+   },
+   "source_url": "https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/a609d2cbd31346f551cd147ba2c0a1245fe291ba/play/scroll.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 qiushi-dev; notes/replay.md: all scenes come from the included studies (the OpenAI logo files are excluded and not used here).",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "background",
+    "ui-animation"
+   ],
+   "tags": [
+    "astra",
+    "hero-backgrounds",
+    "background",
+    "landscape"
+   ],
+   "meta": {
+    "model": "GPT-6.3 Astra",
+    "stack": "HTML, Canvas",
+    "aspect": "16:9",
+    "duration_s": 2.8
+   }
+  },
+  {
+   "id": "astra-sand",
+   "title": {
+    "en": "Starfall hourglass",
+    "vi": "Đồng hồ cát sao rơi"
+   },
+   "summary": {
+    "en": "Glowing grains fall through an hourglass. Turn it over at any moment and the count stays right.",
+    "vi": "Hạt cát phát sáng rơi qua đồng hồ cát. Lật lúc nào cũng được, số hạt vẫn đếm đúng."
+   },
+   "prompt": {
+    "orig": "Send a fixed set of glowing grains through a transparent hourglass. Allow the viewer to turn it over while grains are falling. Display the counts in the upper bulb, neck and lower bulb. Add a slow-motion control.",
+    "lang": "en",
+    "vi": "Cho một số lượng cố định các hạt phát sáng chảy qua chiếc đồng hồ cát trong suốt. Người xem lật được đồng hồ ngay khi cát đang rơi. Hiện số hạt ở bầu trên, cổ và bầu dưới. Thêm nút xem chậm."
+   },
+   "source_url": "https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/a609d2cbd31346f551cd147ba2c0a1245fe291ba/play/sand.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 qiushi-dev; notes/replay.md: all scenes come from the included studies (the OpenAI logo files are excluded and not used here).",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "ui-animation"
+   ],
+   "tags": [
+    "astra",
+    "loading-progress",
+    "particles"
+   ],
+   "meta": {
+    "model": "GPT-6.3 Astra",
+    "stack": "HTML, Canvas",
+    "aspect": "16:9",
+    "duration_s": 2.8
+   }
+  },
+  {
+   "id": "astra-phase",
+   "title": {
+    "en": "Phase Garden, pendulums that play music",
+    "vi": "Vườn con lắc biết chơi nhạc"
+   },
+   "summary": {
+    "en": "Eighteen glass pendulums drift apart and meet again after a minute, ringing a note each time they cross.",
+    "vi": "Mười tám con lắc thuỷ tinh lệch nhịp dần rồi gặp lại sau một phút, mỗi lần qua giữa lại ngân một nốt."
+   },
+   "prompt": {
+    "orig": "Make a one-file kinetic sound sculpture in a dark gallery. Suspend eighteen luminous glass pendulums on fine wires. Give each a different integer count of swings per minute so the entire wave realigns after a minute. Show their paths and the moment each crosses the center. Map crossings to a soft pentatonic instrument synthesized in the browser. Add orbit, mute, scrub, and three distinct material and timbre presets. Work offline. Derive every position from time, never accumulated frames.",
+    "lang": "en",
+    "vi": "Làm một tác phẩm âm thanh chuyển động trong một file, đặt giữa phòng trưng bày tối. Treo mười tám con lắc thuỷ tinh phát sáng trên những sợi dây mảnh. Cho mỗi con lắc một số lần đung đưa nguyên khác nhau trong một phút, để cả làn sóng thẳng hàng trở lại sau đúng một phút. Hiện đường đi và khoảnh khắc mỗi con lắc qua điểm giữa. Mỗi lần qua giữa phát ra một nốt nhạc ngũ cung êm, tạo ngay trong trình duyệt. Thêm xoay góc nhìn, tắt tiếng, tua, và ba bộ chất liệu kèm âm sắc khác nhau. Chạy không cần mạng. Tính mọi vị trí từ thời gian, không cộng dồn theo khung hình."
+   },
+   "source_url": "https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/a609d2cbd31346f551cd147ba2c0a1245fe291ba/play/phase.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 qiushi-dev; notes/replay.md: all scenes come from the included studies (the OpenAI logo files are excluded and not used here).",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "ui-animation",
+    "3d"
+   ],
+   "tags": [
+    "astra",
+    "hero-backgrounds",
+    "music"
+   ],
+   "meta": {
+    "model": "GPT-6.3 Astra",
+    "stack": "HTML, Canvas",
+    "aspect": "16:9",
+    "duration_s": 2.8
+   }
+  },
+  {
+   "id": "astra-drift",
+   "title": {
+    "en": "Ghost Current, a creature only motion can show",
+    "vi": "Sinh vật chỉ hiện khi chuyển động"
+   },
+   "summary": {
+    "en": "A manta ray hides in a field of dots. Stop the motion and it disappears.",
+    "vi": "Con cá đuối ẩn trong biển chấm sáng. Dừng chuyển động là nó biến mất."
+   },
+   "prompt": {
+    "orig": "Design an original motion-perception exhibit. Hide an animated manta ray, whale or jellyfish in a nocturnal ocean of luminous point particles. Both sides of the silhouette must use the same color, size and density distribution. Only the direction of motion should give it away. Pausing must freeze the actual frame, not swap an image. Include a slider down to identical motion, a separate outline reveal and a shareable time and seed. Draw locally in one offline HTML file.",
+    "lang": "en",
+    "vi": "Thiết kế một góc trưng bày độc đáo về cách mắt nhìn chuyển động. Giấu một con cá đuối, cá voi hoặc sứa đang bơi trong đại dương đêm gồm các chấm sáng. Hai bên đường viền phải có cùng màu, cỡ và mật độ chấm. Chỉ hướng chuyển động làm lộ ra con vật. Khi tạm dừng phải đứng đúng khung hình thật, không tráo ảnh khác. Có thanh kéo giảm chênh lệch chuyển động về không, một nút riêng để hiện đường viền, và chia sẻ được thời điểm cùng hạt giống. Vẽ ngay trên máy trong một file HTML không cần mạng."
+   },
+   "source_url": "https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/a609d2cbd31346f551cd147ba2c0a1245fe291ba/play/drift.html",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 qiushi-dev; notes/replay.md: all scenes come from the included studies (the OpenAI logo files are excluded and not used here).",
+   "engines": [
+    "html-css",
+    "canvas"
+   ],
+   "focus": [
+    "background",
+    "ui-animation"
+   ],
+   "tags": [
+    "astra",
+    "hero-backgrounds",
+    "background",
+    "particles"
+   ],
+   "meta": {
+    "model": "GPT-6.3 Astra",
+    "stack": "HTML, Canvas",
+    "aspect": "16:9",
+    "duration_s": 2.8
+   }
+  }
+ ]
+}

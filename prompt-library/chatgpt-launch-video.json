@@ -1,0 +1,95 @@
+{
+ "source": {
+  "id": "chatgpt-launch-video",
+  "name": "Launch video from a link",
+  "url": "https://github.com/51bodila/chatgpt-launch-video",
+  "author": "51bodila",
+  "license": "MIT",
+  "license_url": "https://github.com/51bodila/chatgpt-launch-video/blob/9e5305b44759b9c155f92771217dbfbe2ca64d93/LICENSE",
+  "license_evidence": "LICENSE: MIT, \"Copyright (c) 2026 51bodila\"; the films are in the repository's media/ folder.",
+  "attribution": "From 51bodila/chatgpt-launch-video, MIT, © 2026 51bodila",
+  "snapshot": {
+   "date": "2026-12-23",
+   "commit": "9e5305b44759b9c155f92771217dbfbe2ca64d93"
+  },
+  "notes": "A skill that turns a website link into a launch film with HyperFrames. The first two lines of each prompt are the author's quick start (MIT); the look and the rules are summed up by us. The author is not OpenAI. README: both films were made \"with this repo by GPT-6.3 Astra in Codex\".",
+  "rank": 7.6
+ },
+ "items": [
+  {
+   "id": "astra-launch-studio",
+   "title": {
+    "en": "Launch film from a link, studio look",
+    "vi": "Video ra mắt từ đường link, kiểu studio"
+   },
+   "summary": {
+    "en": "Give it a website link and get a 20-second launch film with glossy 3D objects and big type.",
+    "vi": "Đưa đường link trang web, nhận phim ra mắt 20 giây với vật thể 3D bóng và chữ to."
+   },
+   "prompt": {
+    "orig": "https://github.com/51bodila/chatgpt-launch-video\nMake me a 20 s launch video for https://your-site.com\n\nLook to aim for: dark blue studio, glossy 3D objects, big clean type, one idea carried through the whole film.\nDo the steps in INSTALL-PROMPT.md first and ask me before installing any system package. Then follow .agents/skills/launch-video/SKILL.md. Every claim in the film must come from the site, and use no footage, music or logos taken from anyone else.",
+    "lang": "en",
+    "vi": "https://github.com/51bodila/chatgpt-launch-video\nLàm cho tôi một video ra mắt dài 20 giây cho https://your-site.com\n\nHướng hình ảnh: phòng quay xanh đậm, vật thể 3D bóng, chữ to gọn, một ý tưởng xuyên suốt cả phim.\nLàm các bước trong INSTALL-PROMPT.md trước, hỏi tôi trước khi cài gói hệ thống nào. Sau đó theo .agents/skills/launch-video/SKILL.md. Mọi điều nói trong phim phải lấy từ trang web, không dùng cảnh quay, nhạc hay logo của người khác."
+   },
+   "source_url": "https://github.com/51bodila/chatgpt-launch-video",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, \"Copyright (c) 2026 51bodila\"; the films are in the repository's media/ folder.",
+   "engines": [
+    "hyperframes",
+    "gsap"
+   ],
+   "focus": [
+    "launch-video",
+    "3d"
+   ],
+   "tags": [
+    "astra",
+    "launch",
+    "website"
+   ],
+   "meta": {
+    "model": "GPT-6.3 Astra",
+    "stack": "HyperFrames",
+    "aspect": "16:9",
+    "duration_s": 20
+   }
+  },
+  {
+   "id": "astra-launch-paper",
+   "title": {
+    "en": "Launch film from a link, paper look",
+    "vi": "Video ra mắt từ đường link, kiểu giấy"
+   },
+   "summary": {
+    "en": "A calm 20-second launch film in one continuous shot, with serif type and one blue accent.",
+    "vi": "Phim ra mắt 20 giây nhẹ nhàng, một cảnh liền không cắt, chữ có chân và một màu xanh nhấn."
+   },
+   "prompt": {
+    "orig": "https://github.com/51bodila/chatgpt-launch-video\nMake me a 20 s launch video for https://your-site.com\n\nLook to aim for: warm white paper, serif type with one blue accent, one continuous shot with no hard cuts, moves timed to the beat.\nDo the steps in INSTALL-PROMPT.md first and ask me before installing any system package. Then follow .agents/skills/launch-video/SKILL.md. Every claim in the film must come from the site, and use no footage, music or logos taken from anyone else.",
+    "lang": "en",
+    "vi": "https://github.com/51bodila/chatgpt-launch-video\nLàm cho tôi một video ra mắt dài 20 giây cho https://your-site.com\n\nHướng hình ảnh: nền giấy trắng ấm, chữ có chân, một màu xanh nhấn, một cảnh liền không cắt, chuyển động theo nhịp nhạc.\nLàm các bước trong INSTALL-PROMPT.md trước, hỏi tôi trước khi cài gói hệ thống nào. Sau đó theo .agents/skills/launch-video/SKILL.md. Mọi điều nói trong phim phải lấy từ trang web, không dùng cảnh quay, nhạc hay logo của người khác."
+   },
+   "source_url": "https://github.com/51bodila/chatgpt-launch-video",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, \"Copyright (c) 2026 51bodila\"; the films are in the repository's media/ folder.",
+   "engines": [
+    "hyperframes",
+    "gsap"
+   ],
+   "focus": [
+    "launch-video"
+   ],
+   "tags": [
+    "astra",
+    "launch",
+    "website"
+   ],
+   "meta": {
+    "model": "GPT-6.3 Astra",
+    "stack": "HyperFrames",
+    "aspect": "16:9",
+    "duration_s": 20
+   }
+  }
+ ]
+}

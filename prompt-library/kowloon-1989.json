@@ -1,0 +1,58 @@
+{
+ "source": {
+  "id": "kowloon-1989",
+  "name": "Kowloon Walled City 1989",
+  "url": "https://github.com/danyiimp/astra-worlds-2026-kowloon-1989",
+  "author": "Daniil Malai (danyiimp)",
+  "license": "MIT",
+  "license_url": "https://github.com/danyiimp/astra-worlds-2026-kowloon-1989/blob/507c8e82d80a3dde0d22c9a61c5845daabec30a3/LICENSE",
+  "license_evidence": "LICENSE: MIT, \"Copyright (c) 2026 Daniil Malai (danyiimp)\"; README: made in code, no external model or texture files.",
+  "attribution": "From danyiimp/astra-worlds-2026-kowloon-1989, MIT, © 2026 Daniil Malai (danyiimp)",
+  "snapshot": {
+   "date": "2026-12-23",
+   "commit": "507c8e82d80a3dde0d22c9a61c5845daabec30a3"
+  },
+  "notes": "README: \"written, modelled, scored and tested by GPT-6.3 Astra running in Codex\", directed by the author. No prompt was published; the prompt is ours, written from the README and the film. The preview is a 30-second part of the 2:04 film.",
+  "rank": 9.8
+ },
+ "items": [
+  {
+   "id": "astra-city-through-time",
+   "title": {
+    "en": "A city district through time",
+    "vi": "Một khu phố đi qua thời gian"
+   },
+   "summary": {
+    "en": "The same streets grow from a village to a neon maze and then a park, in one browser film.",
+    "vi": "Cùng những con phố ấy lớn lên từ ngôi làng thành mê cung đèn neon rồi thành công viên, chạy ngay trong trình duyệt."
+   },
+   "prompt": {
+    "orig": "# A city district through time\n\nBuild a two-minute film that plays in the browser with Three.js. It tells the life of one real district on the same plots of land, from its first houses to today.\n\n- Research the place first. Write down the dates and facts you can source, and mark what is only imagined. Put one short dated caption on each chapter.\n- Give every plot a life: empty, small house, taller house, crowded block, demolished. Drive it from the film's clock so the same second always gives the same city and I can drag back and forth.\n- Open high above the district, then come down to the street: narrow lanes, washing lines, umbrellas, wet ground, shop signs that light the walls.\n- Go through a window into one family's room and out through another, so the big story has people in it.\n- End when the buildings are gone and something new stands in the same place.\n- Make every building, person and object from code. Use no downloaded models or photos. Make up the shop names.\n- Build the sound in code as well: rain, market, distant traffic. Start muted, with a button for sound.\n\nShow me the list of chapters with dates and sources before you build. Then make one street at final quality, wait for my OK, and only after that do the rest.",
+    "lang": "en",
+    "vi": "# Một khu phố đi qua thời gian\n\nDựng một phim hai phút chạy ngay trong trình duyệt bằng Three.js. Phim kể cuộc đời của một khu phố có thật trên đúng những thửa đất đó, từ những ngôi nhà đầu tiên tới hôm nay.\n\n- Tìm hiểu nơi đó trước. Ghi lại mốc thời gian và dữ kiện có nguồn, đánh dấu phần nào chỉ là tưởng tượng. Mỗi chương có một dòng chú thích ngắn kèm năm.\n- Cho mỗi thửa đất một cuộc đời: đất trống, nhà nhỏ, nhà cao hơn, khối nhà chen chúc, bị phá đi. Điều khiển theo đồng hồ của phim để cùng một giây luôn ra cùng một thành phố, và tôi kéo tới kéo lui được.\n- Mở đầu từ trên cao, rồi hạ xuống đường: ngõ hẹp, dây phơi, dù che, nền đất ướt, biển hiệu hắt sáng lên tường.\n- Chui qua một ô cửa sổ vào căn phòng của một gia đình rồi ra bằng cửa sổ khác, để câu chuyện lớn có con người ở trong.\n- Kết khi các toà nhà không còn và một thứ mới đứng ở chính chỗ ấy.\n- Mọi toà nhà, con người và đồ vật đều tạo bằng code. Không dùng mô hình hay ảnh tải về. Tự đặt tên cửa hàng.\n- Âm thanh cũng tạo bằng code: mưa, chợ, xe cộ xa xa. Mặc định tắt tiếng, có nút bật.\n\nGửi tôi danh sách chương kèm năm và nguồn trước khi dựng. Sau đó làm một con phố ở chất lượng cuối, chờ tôi đồng ý, rồi mới làm phần còn lại."
+   },
+   "source_url": "https://github.com/danyiimp/astra-worlds-2026-kowloon-1989",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, \"Copyright (c) 2026 Daniil Malai (danyiimp)\"; README: made in code, no external model or texture files.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "3d",
+    "explainer"
+   ],
+   "tags": [
+    "astra",
+    "film",
+    "city",
+    "history"
+   ],
+   "meta": {
+    "model": "GPT-6.3 Astra",
+    "stack": "Three.js",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  }
+ ]
+}

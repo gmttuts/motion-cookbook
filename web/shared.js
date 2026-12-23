@@ -39,7 +39,7 @@
 
   // What the visitor ends up with. Recipes come from catalog.json (they have a format), prompts from prompt-library.json.
   //   video: a finished video file · web: an effect that runs in the browser · fx: one movement to add to a video or page
-  const VIDEO = new Set(["mg-styles-15", "athemeroy", "snow-globe", "cab-9-chase", "millzach-agent-demos", "lumreels", "hyperframes-templates"]), STEP = new Set(["youtube-ai-motion-graphics", "film-director"]), WEB = new Set(["lucian-uxui-prompt", "ai-css-animations"]);
+  const VIDEO = new Set(["mg-styles-15", "athemeroy", "snow-globe", "cab-9-chase", "millzach-agent-demos", "lumreels", "hyperframes-templates", "chatgpt-launch-video", "video-gen", "astra-ghost-corridor", "unbuilt-empires", "edinburgh-lens", "kowloon-1989", "openengineering", "cpp-3d-styles"]), STEP = new Set(["youtube-ai-motion-graphics", "film-director"]), WEB = new Set(["lucian-uxui-prompt", "ai-css-animations", "astra-studies"]);
   window.MC_KIND = (it) => (it.format || VIDEO.has(it.source) ? "video" : WEB.has(it.source) ? "web" : "fx");
   /** One step of making a video, not a finished thing. */
   window.MC_STEP = (it) => STEP.has(it.source);

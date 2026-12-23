@@ -124,6 +124,11 @@ The exact commit of each is in `source.snapshot.commit` of its JSON file; licenc
 | lumreels | lumtekvn/lumreels | MIT | 163 vertical video styles (Vietnamese and English text, both by the author) and their sample videos |
 | hyperframes-templates | heygen-com/hyperframes, `registry/blocks` | Apache-2.0 | prompts of our own for the finished templates; the templates are installed from the catalog, not copied |
 
+| chatgpt-launch-video, video-gen, unbuilt-empires, kowloon-1989, astra-studies | see each file | MIT | works whose authors say they were made with GPT-6.3 Astra; own films only |
+| astra-ghost-corridor, edinburgh-lens | see each file | CC BY 4.0 | films made with GPT-6.3 Astra, with the author's original prompt |
+| openengineering | gulnoorCheema/OpenEngineering | CC BY 4.0 | six machine explainers made with GPT-6 Astra; prompts are ours, after the author's brief |
+| cpp-3d-styles | petergpt/cpp-3d-styles | MIT | 73 of 630 styles; the repository does not say which model made the samples, so no model is shown |
+
 LumReels sample videos are not in its repository. We take them as MIT because the page that shows them says "© 2026 Lumtek · Giấy phép MIT" and THIRD_PARTY_NOTICES.md says the demo media are renders made by LumReels itself. If Lumtek disagrees, remove `media/lumreels/` and its entries in `previews.json`.
 
 The model named on the site is always the one the author states. A source that names none shows none.

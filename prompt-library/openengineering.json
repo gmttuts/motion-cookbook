@@ -1,0 +1,248 @@
+{
+ "source": {
+  "id": "openengineering",
+  "name": "OpenEngineering",
+  "url": "https://github.com/gulnoorCheema/OpenEngineering",
+  "author": "OpenEngineering contributors",
+  "license": "CC-BY-4.0",
+  "license_url": "https://github.com/gulnoorCheema/OpenEngineering/blob/b92f78dda4574629b5a8ff6c813dba6feda4643d/LICENSE",
+  "license_evidence": "CONTENT-LICENSE.md: exhibit text, models and illustrations are CC BY 4.0; code and developer documentation are MIT.",
+  "attribution": "From gulnoorCheema/OpenEngineering, CC-BY-4.0, © 2026 OpenEngineering contributors",
+  "snapshot": {
+   "date": "2026-12-23",
+   "commit": "b92f78dda4574629b5a8ff6c813dba6feda4643d"
+  },
+  "notes": "README: \"built with GPT-6 Astra\". The author publishes a reusable brief (docs/ASTRA-BRIEF.md), not one prompt per machine; the prompts are ours, following that brief, the exhibit's chapters and the clip. Not related to The Open University.",
+  "rank": 7.8
+ },
+ "items": [
+  {
+   "id": "astra-how-sewing-machine",
+   "title": {
+    "en": "How a sewing machine makes a stitch",
+    "vi": "Máy may tạo mũi chỉ thế nào"
+   },
+   "summary": {
+    "en": "The needle carries the upper thread down, a hook takes the loop around the bobbin, and two threads lock.",
+    "vi": "Kim đưa chỉ trên xuống, móc quàng vòng chỉ quanh suốt, hai sợi khoá vào nhau."
+   },
+   "prompt": {
+    "orig": "# How a sewing machine makes a stitch\n\nMake a 20-second vertical 3D explainer (1080×1920) that answers one question for a curious beginner: \"How does a needle leave a stitch behind?\"\n\nFour chapters, about 5 seconds each. One short line of text per chapter:\n1. A needle leaves a stitch: the eye carries the upper thread through the cloth.\n2. The secret is underneath: a hook catches the loop and takes it around the bobbin.\n3. Two threads interlock in the cloth.\n4. One stitch, then a step: the cloth moves on and it starts again.\n\n- Screen: a small header on top, the machine on a dark square stage in the middle, the text on a warm off-white panel below. The layout never moves.\n- Build the machine from code as clean machined parts. Cut away the housing where the action is hidden, and give the part that matters now a warm orange colour.\n- Drive every part from one angle or phase, so the parts always fit together. Do the arithmetic separately from the drawing and test it, including the extreme cases.\n- The camera moves only between chapters, slowly.\n- Before drawing, check how the mechanism works in two reliable sources. Separate what is exact from what is simplified, and say so at the end.\n- Do not copy drawings, models or sentences from the sources.\n\nShow me one frame per chapter first. After my OK, render the MP4.",
+    "lang": "en",
+    "vi": "# Máy may tạo mũi chỉ thế nào\n\nLàm một video 3D giải thích khung dọc dài 20 giây (1080×1920), trả lời một câu hỏi cho người mới tò mò: \"Cây kim để lại mũi chỉ bằng cách nào?\"\n\nBốn chương, mỗi chương khoảng 5 giây. Mỗi chương một dòng chữ ngắn:\n1. Kim để lại mũi chỉ: lỗ kim mang chỉ trên xuyên qua vải.\n2. Bí mật nằm bên dưới: móc bắt lấy vòng chỉ và quàng quanh suốt.\n3. Hai sợi chỉ khoá vào nhau trong lớp vải.\n4. Một mũi rồi một bước: vải dịch đi và lặp lại.\n\n- Màn hình: tiêu đề nhỏ trên cùng, cỗ máy trên sân khấu vuông nền tối ở giữa, chữ nằm trên nền trắng ngà ấm bên dưới. Bố cục không xê dịch.\n- Dựng cỗ máy bằng code với các chi tiết gọn gàng như gia công thật. Cắt mở vỏ ở chỗ bị che, và tô cam ấm bộ phận đang nói tới.\n- Điều khiển mọi bộ phận từ một góc quay chung để chúng luôn khớp nhau. Tách phần tính toán khỏi phần vẽ và kiểm tra nó, kể cả trường hợp ở hai đầu.\n- Máy quay chỉ di chuyển giữa các chương, thật chậm.\n- Trước khi vẽ, đối chiếu cách hoạt động với hai nguồn đáng tin. Tách phần chính xác khỏi phần đã đơn giản hoá và ghi rõ ở cuối.\n- Không chép hình vẽ, mô hình hay câu chữ từ nguồn.\n\nGửi tôi mỗi chương một khung hình trước. Tôi đồng ý rồi mới xuất file MP4."
+   },
+   "source_url": "https://github.com/gulnoorCheema/OpenEngineering/blob/b92f78dda4574629b5a8ff6c813dba6feda4643d/src/content/exhibits/sewing-machine.ts",
+   "license": "CC-BY-4.0",
+   "license_evidence": "CONTENT-LICENSE.md: exhibit text, models and illustrations are CC BY 4.0; code and developer documentation are MIT.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "explainer",
+    "3d",
+    "social-vertical"
+   ],
+   "tags": [
+    "astra",
+    "how-it-works",
+    "vertical"
+   ],
+   "meta": {
+    "model": "GPT-6 Astra",
+    "stack": "Three.js",
+    "aspect": "9:16",
+    "duration_s": 20
+   }
+  },
+  {
+   "id": "astra-how-jet-engine",
+   "title": {
+    "en": "How a jet engine pushes air",
+    "vi": "Động cơ phản lực đẩy không khí thế nào"
+   },
+   "summary": {
+    "en": "A cutaway turbofan shows two streams of air: a little goes through the fire, most goes around it.",
+    "vi": "Động cơ cắt đôi cho thấy hai luồng khí: một ít đi qua lửa, phần lớn đi vòng ngoài."
+   },
+   "prompt": {
+    "orig": "# How a jet engine pushes air\n\nMake a 20-second vertical 3D explainer (1080×1920) that answers one question for a curious beginner: \"How does moving air move an airplane?\"\n\nFour chapters, about 5 seconds each. One short line of text per chapter:\n1. A river of air enters and the fan speeds it up.\n2. A fire inside the core: a small part is squeezed, heated and expands.\n3. Two shafts share the work: turbines at the back turn the fan at the front.\n4. Most air misses the fire and gives most of the push.\n\n- Screen: a small header on top, the machine on a dark square stage in the middle, the text on a warm off-white panel below. The layout never moves.\n- Build the machine from code as clean machined parts. Cut away the housing where the action is hidden, and give the part that matters now a warm orange colour.\n- Drive every part from one angle or phase, so the parts always fit together. Do the arithmetic separately from the drawing and test it, including the extreme cases.\n- The camera moves only between chapters, slowly.\n- Before drawing, check how the mechanism works in two reliable sources. Separate what is exact from what is simplified, and say so at the end.\n- Do not copy drawings, models or sentences from the sources.\n\nShow me one frame per chapter first. After my OK, render the MP4.",
+    "lang": "en",
+    "vi": "# Động cơ phản lực đẩy không khí thế nào\n\nLàm một video 3D giải thích khung dọc dài 20 giây (1080×1920), trả lời một câu hỏi cho người mới tò mò: \"Không khí chuyển động đẩy máy bay đi bằng cách nào?\"\n\nBốn chương, mỗi chương khoảng 5 giây. Mỗi chương một dòng chữ ngắn:\n1. Một dòng sông không khí đi vào, cánh quạt làm nó nhanh lên.\n2. Ngọn lửa trong lõi: một phần nhỏ bị nén, đốt nóng và nở ra.\n3. Hai trục chia việc: tua-bin phía sau quay cánh quạt phía trước.\n4. Phần lớn không khí không đi qua lửa, và chính nó tạo ra phần lớn lực đẩy.\n\n- Màn hình: tiêu đề nhỏ trên cùng, cỗ máy trên sân khấu vuông nền tối ở giữa, chữ nằm trên nền trắng ngà ấm bên dưới. Bố cục không xê dịch.\n- Dựng cỗ máy bằng code với các chi tiết gọn gàng như gia công thật. Cắt mở vỏ ở chỗ bị che, và tô cam ấm bộ phận đang nói tới.\n- Điều khiển mọi bộ phận từ một góc quay chung để chúng luôn khớp nhau. Tách phần tính toán khỏi phần vẽ và kiểm tra nó, kể cả trường hợp ở hai đầu.\n- Máy quay chỉ di chuyển giữa các chương, thật chậm.\n- Trước khi vẽ, đối chiếu cách hoạt động với hai nguồn đáng tin. Tách phần chính xác khỏi phần đã đơn giản hoá và ghi rõ ở cuối.\n- Không chép hình vẽ, mô hình hay câu chữ từ nguồn.\n\nGửi tôi mỗi chương một khung hình trước. Tôi đồng ý rồi mới xuất file MP4."
+   },
+   "source_url": "https://github.com/gulnoorCheema/OpenEngineering/blob/b92f78dda4574629b5a8ff6c813dba6feda4643d/src/content/exhibits/jet-engine.ts",
+   "license": "CC-BY-4.0",
+   "license_evidence": "CONTENT-LICENSE.md: exhibit text, models and illustrations are CC BY 4.0; code and developer documentation are MIT.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "explainer",
+    "3d",
+    "social-vertical"
+   ],
+   "tags": [
+    "astra",
+    "how-it-works",
+    "vertical"
+   ],
+   "meta": {
+    "model": "GPT-6 Astra",
+    "stack": "Three.js",
+    "aspect": "9:16",
+    "duration_s": 20
+   }
+  },
+  {
+   "id": "astra-how-mechanical-watch",
+   "title": {
+    "en": "How a mechanical watch keeps time",
+    "vi": "Đồng hồ cơ giữ nhịp thế nào"
+   },
+   "summary": {
+    "en": "A spring stores the energy, and a tiny lever lets it out one tick at a time.",
+    "vi": "Dây cót giữ năng lượng, một chiếc đòn nhỏ thả ra từng nhịp tích tắc."
+   },
+   "prompt": {
+    "orig": "# How a mechanical watch keeps time\n\nMake a 20-second vertical 3D explainer (1080×1920) that answers one question for a curious beginner: \"How does a spring keep time?\"\n\nFour chapters, about 5 seconds each. One short line of text per chapter:\n1. The wound spring wants to spin everything at once.\n2. First, stop the wheel: a small lever blocks one tooth.\n3. Then release a little motion: the swinging balance lets one tooth pass.\n4. The hands count the rhythm.\n\n- Screen: a small header on top, the machine on a dark square stage in the middle, the text on a warm off-white panel below. The layout never moves.\n- Build the machine from code as clean machined parts. Cut away the housing where the action is hidden, and give the part that matters now a warm orange colour.\n- Drive every part from one angle or phase, so the parts always fit together. Do the arithmetic separately from the drawing and test it, including the extreme cases.\n- The camera moves only between chapters, slowly.\n- Before drawing, check how the mechanism works in two reliable sources. Separate what is exact from what is simplified, and say so at the end.\n- Do not copy drawings, models or sentences from the sources.\n\nShow me one frame per chapter first. After my OK, render the MP4.",
+    "lang": "en",
+    "vi": "# Đồng hồ cơ giữ nhịp thế nào\n\nLàm một video 3D giải thích khung dọc dài 20 giây (1080×1920), trả lời một câu hỏi cho người mới tò mò: \"Một cuộn dây cót giữ thời gian bằng cách nào?\"\n\nBốn chương, mỗi chương khoảng 5 giây. Mỗi chương một dòng chữ ngắn:\n1. Dây cót đã lên muốn quay tất cả cùng một lúc.\n2. Trước hết chặn bánh xe: một đòn nhỏ giữ lại một răng.\n3. Rồi thả một chút chuyển động: con lắc đung đưa cho một răng đi qua.\n4. Kim đồng hồ đếm nhịp đó.\n\n- Màn hình: tiêu đề nhỏ trên cùng, cỗ máy trên sân khấu vuông nền tối ở giữa, chữ nằm trên nền trắng ngà ấm bên dưới. Bố cục không xê dịch.\n- Dựng cỗ máy bằng code với các chi tiết gọn gàng như gia công thật. Cắt mở vỏ ở chỗ bị che, và tô cam ấm bộ phận đang nói tới.\n- Điều khiển mọi bộ phận từ một góc quay chung để chúng luôn khớp nhau. Tách phần tính toán khỏi phần vẽ và kiểm tra nó, kể cả trường hợp ở hai đầu.\n- Máy quay chỉ di chuyển giữa các chương, thật chậm.\n- Trước khi vẽ, đối chiếu cách hoạt động với hai nguồn đáng tin. Tách phần chính xác khỏi phần đã đơn giản hoá và ghi rõ ở cuối.\n- Không chép hình vẽ, mô hình hay câu chữ từ nguồn.\n\nGửi tôi mỗi chương một khung hình trước. Tôi đồng ý rồi mới xuất file MP4."
+   },
+   "source_url": "https://github.com/gulnoorCheema/OpenEngineering/blob/b92f78dda4574629b5a8ff6c813dba6feda4643d/src/content/exhibits/mechanical-watch.ts",
+   "license": "CC-BY-4.0",
+   "license_evidence": "CONTENT-LICENSE.md: exhibit text, models and illustrations are CC BY 4.0; code and developer documentation are MIT.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "explainer",
+    "3d",
+    "social-vertical"
+   ],
+   "tags": [
+    "astra",
+    "how-it-works",
+    "vertical"
+   ],
+   "meta": {
+    "model": "GPT-6 Astra",
+    "stack": "Three.js",
+    "aspect": "9:16",
+    "duration_s": 20
+   }
+  },
+  {
+   "id": "astra-how-engine",
+   "title": {
+    "en": "How a four-stroke engine turns",
+    "vi": "Động cơ bốn kỳ quay thế nào"
+   },
+   "summary": {
+    "en": "Burning gas pushes a piston, a crank turns the push into rotation, and four cylinders share the work.",
+    "vi": "Khí cháy đẩy pít-tông, trục khuỷu biến lực đẩy thành vòng quay, bốn xi-lanh chia nhau công việc."
+   },
+   "prompt": {
+    "orig": "# How a four-stroke engine turns\n\nMake a 20-second vertical 3D explainer (1080×1920) that answers one question for a curious beginner: \"How does burning fuel turn a wheel?\"\n\nFour chapters, about 5 seconds each. One short line of text per chapter:\n1. A push: burning gas drives the piston down.\n2. One end travels in a line, the other in a circle.\n3. Four strokes make a cycle: intake, compression, power, exhaust.\n4. Spread the power strokes: four cylinders take turns.\n\n- Screen: a small header on top, the machine on a dark square stage in the middle, the text on a warm off-white panel below. The layout never moves.\n- Build the machine from code as clean machined parts. Cut away the housing where the action is hidden, and give the part that matters now a warm orange colour.\n- Drive every part from one angle or phase, so the parts always fit together. Do the arithmetic separately from the drawing and test it, including the extreme cases.\n- The camera moves only between chapters, slowly.\n- Before drawing, check how the mechanism works in two reliable sources. Separate what is exact from what is simplified, and say so at the end.\n- Do not copy drawings, models or sentences from the sources.\n\nShow me one frame per chapter first. After my OK, render the MP4.",
+    "lang": "en",
+    "vi": "# Động cơ bốn kỳ quay thế nào\n\nLàm một video 3D giải thích khung dọc dài 20 giây (1080×1920), trả lời một câu hỏi cho người mới tò mò: \"Nhiên liệu cháy làm quay bánh xe bằng cách nào?\"\n\nBốn chương, mỗi chương khoảng 5 giây. Mỗi chương một dòng chữ ngắn:\n1. Một cú đẩy: khí cháy ép pít-tông đi xuống.\n2. Một đầu đi thẳng, đầu kia đi vòng tròn.\n3. Bốn kỳ thành một chu trình: hút, nén, nổ, xả.\n4. Chia đều các kỳ nổ: bốn xi-lanh thay phiên nhau.\n\n- Màn hình: tiêu đề nhỏ trên cùng, cỗ máy trên sân khấu vuông nền tối ở giữa, chữ nằm trên nền trắng ngà ấm bên dưới. Bố cục không xê dịch.\n- Dựng cỗ máy bằng code với các chi tiết gọn gàng như gia công thật. Cắt mở vỏ ở chỗ bị che, và tô cam ấm bộ phận đang nói tới.\n- Điều khiển mọi bộ phận từ một góc quay chung để chúng luôn khớp nhau. Tách phần tính toán khỏi phần vẽ và kiểm tra nó, kể cả trường hợp ở hai đầu.\n- Máy quay chỉ di chuyển giữa các chương, thật chậm.\n- Trước khi vẽ, đối chiếu cách hoạt động với hai nguồn đáng tin. Tách phần chính xác khỏi phần đã đơn giản hoá và ghi rõ ở cuối.\n- Không chép hình vẽ, mô hình hay câu chữ từ nguồn.\n\nGửi tôi mỗi chương một khung hình trước. Tôi đồng ý rồi mới xuất file MP4."
+   },
+   "source_url": "https://github.com/gulnoorCheema/OpenEngineering/blob/b92f78dda4574629b5a8ff6c813dba6feda4643d/src/content/exhibits/engine.ts",
+   "license": "CC-BY-4.0",
+   "license_evidence": "CONTENT-LICENSE.md: exhibit text, models and illustrations are CC BY 4.0; code and developer documentation are MIT.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "explainer",
+    "3d",
+    "social-vertical"
+   ],
+   "tags": [
+    "astra",
+    "how-it-works",
+    "vertical"
+   ],
+   "meta": {
+    "model": "GPT-6 Astra",
+    "stack": "Three.js",
+    "aspect": "9:16",
+    "duration_s": 20
+   }
+  },
+  {
+   "id": "astra-how-gears",
+   "title": {
+    "en": "How gears trade speed for force",
+    "vi": "Bánh răng đổi tốc độ lấy lực thế nào"
+   },
+   "summary": {
+    "en": "A small gear drives a bigger one: it turns slower but stronger. Then try the opposite.",
+    "vi": "Bánh nhỏ kéo bánh lớn thì quay chậm hơn nhưng khoẻ hơn. Rồi thử làm ngược lại."
+   },
+   "prompt": {
+    "orig": "# How gears trade speed for force\n\nMake a 20-second vertical 3D explainer (1080×1920) that answers one question for a curious beginner: \"How can gears make something stronger but slower?\"\n\nFour chapters, about 5 seconds each. One short line of text per chapter:\n1. Make it stronger: two equal gears first, for comparison.\n2. 16 teeth drive 32: half the speed, twice the turning force.\n3. 16 teeth drive 48: a third of the speed, three times the force.\n4. Try the opposite: big drives small.\n\n- Screen: a small header on top, the machine on a dark square stage in the middle, the text on a warm off-white panel below. The layout never moves.\n- Build the machine from code as clean machined parts. Cut away the housing where the action is hidden, and give the part that matters now a warm orange colour.\n- Drive every part from one angle or phase, so the parts always fit together. Do the arithmetic separately from the drawing and test it, including the extreme cases.\n- The camera moves only between chapters, slowly.\n- Before drawing, check how the mechanism works in two reliable sources. Separate what is exact from what is simplified, and say so at the end.\n- Do not copy drawings, models or sentences from the sources.\n\nShow me one frame per chapter first. After my OK, render the MP4.",
+    "lang": "en",
+    "vi": "# Bánh răng đổi tốc độ lấy lực thế nào\n\nLàm một video 3D giải thích khung dọc dài 20 giây (1080×1920), trả lời một câu hỏi cho người mới tò mò: \"Vì sao bánh răng làm một vật khoẻ hơn nhưng chậm hơn?\"\n\nBốn chương, mỗi chương khoảng 5 giây. Mỗi chương một dòng chữ ngắn:\n1. Làm cho khoẻ hơn: trước tiên là hai bánh bằng nhau để so sánh.\n2. 16 răng kéo 32 răng: tốc độ còn một nửa, lực xoay gấp đôi.\n3. 16 răng kéo 48 răng: tốc độ còn một phần ba, lực gấp ba.\n4. Thử ngược lại: bánh lớn kéo bánh nhỏ.\n\n- Màn hình: tiêu đề nhỏ trên cùng, cỗ máy trên sân khấu vuông nền tối ở giữa, chữ nằm trên nền trắng ngà ấm bên dưới. Bố cục không xê dịch.\n- Dựng cỗ máy bằng code với các chi tiết gọn gàng như gia công thật. Cắt mở vỏ ở chỗ bị che, và tô cam ấm bộ phận đang nói tới.\n- Điều khiển mọi bộ phận từ một góc quay chung để chúng luôn khớp nhau. Tách phần tính toán khỏi phần vẽ và kiểm tra nó, kể cả trường hợp ở hai đầu.\n- Máy quay chỉ di chuyển giữa các chương, thật chậm.\n- Trước khi vẽ, đối chiếu cách hoạt động với hai nguồn đáng tin. Tách phần chính xác khỏi phần đã đơn giản hoá và ghi rõ ở cuối.\n- Không chép hình vẽ, mô hình hay câu chữ từ nguồn.\n\nGửi tôi mỗi chương một khung hình trước. Tôi đồng ý rồi mới xuất file MP4."
+   },
+   "source_url": "https://github.com/gulnoorCheema/OpenEngineering/blob/b92f78dda4574629b5a8ff6c813dba6feda4643d/src/content/exhibits/gears.ts",
+   "license": "CC-BY-4.0",
+   "license_evidence": "CONTENT-LICENSE.md: exhibit text, models and illustrations are CC BY 4.0; code and developer documentation are MIT.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "explainer",
+    "3d",
+    "social-vertical"
+   ],
+   "tags": [
+    "astra",
+    "how-it-works",
+    "vertical"
+   ],
+   "meta": {
+    "model": "GPT-6 Astra",
+    "stack": "Three.js",
+    "aspect": "9:16",
+    "duration_s": 20
+   }
+  },
+  {
+   "id": "astra-how-differential",
+   "title": {
+    "en": "Why wheels turn at different speeds",
+    "vi": "Vì sao hai bánh xe quay khác tốc độ"
+   },
+   "summary": {
+    "en": "In a bend the outer wheel travels further. Small gears inside the axle allow the difference.",
+    "vi": "Khi vào cua, bánh ngoài phải đi xa hơn. Các bánh răng nhỏ trong cầu xe cho phép chênh lệch đó."
+   },
+   "prompt": {
+    "orig": "# Why wheels turn at different speeds\n\nMake a 20-second vertical 3D explainer (1080×1920) that answers one question for a curious beginner: \"How can two wheels share an engine but turn at different speeds?\"\n\nFour chapters, about 5 seconds each. One short line of text per chapter:\n1. One engine, two wheels: on a straight road they turn together.\n2. In a bend the outside path is longer.\n3. Small gears allow a difference: one slows down, the other speeds up by the same amount.\n4. Hold one side still on a bench: the other turns twice as fast.\n\n- Screen: a small header on top, the machine on a dark square stage in the middle, the text on a warm off-white panel below. The layout never moves.\n- Build the machine from code as clean machined parts. Cut away the housing where the action is hidden, and give the part that matters now a warm orange colour.\n- Drive every part from one angle or phase, so the parts always fit together. Do the arithmetic separately from the drawing and test it, including the extreme cases.\n- The camera moves only between chapters, slowly.\n- Before drawing, check how the mechanism works in two reliable sources. Separate what is exact from what is simplified, and say so at the end.\n- Do not copy drawings, models or sentences from the sources.\n\nShow me one frame per chapter first. After my OK, render the MP4.",
+    "lang": "en",
+    "vi": "# Vì sao hai bánh xe quay khác tốc độ\n\nLàm một video 3D giải thích khung dọc dài 20 giây (1080×1920), trả lời một câu hỏi cho người mới tò mò: \"Vì sao hai bánh chung một động cơ mà quay khác tốc độ?\"\n\nBốn chương, mỗi chương khoảng 5 giây. Mỗi chương một dòng chữ ngắn:\n1. Một động cơ, hai bánh xe: đường thẳng thì quay cùng nhau.\n2. Vào cua, đường phía ngoài dài hơn.\n3. Các bánh răng nhỏ cho phép chênh lệch: bên này chậm lại, bên kia nhanh lên đúng bằng đó.\n4. Giữ chặt một bên trên bàn thử: bên kia quay nhanh gấp đôi.\n\n- Màn hình: tiêu đề nhỏ trên cùng, cỗ máy trên sân khấu vuông nền tối ở giữa, chữ nằm trên nền trắng ngà ấm bên dưới. Bố cục không xê dịch.\n- Dựng cỗ máy bằng code với các chi tiết gọn gàng như gia công thật. Cắt mở vỏ ở chỗ bị che, và tô cam ấm bộ phận đang nói tới.\n- Điều khiển mọi bộ phận từ một góc quay chung để chúng luôn khớp nhau. Tách phần tính toán khỏi phần vẽ và kiểm tra nó, kể cả trường hợp ở hai đầu.\n- Máy quay chỉ di chuyển giữa các chương, thật chậm.\n- Trước khi vẽ, đối chiếu cách hoạt động với hai nguồn đáng tin. Tách phần chính xác khỏi phần đã đơn giản hoá và ghi rõ ở cuối.\n- Không chép hình vẽ, mô hình hay câu chữ từ nguồn.\n\nGửi tôi mỗi chương một khung hình trước. Tôi đồng ý rồi mới xuất file MP4."
+   },
+   "source_url": "https://github.com/gulnoorCheema/OpenEngineering/blob/b92f78dda4574629b5a8ff6c813dba6feda4643d/src/content/exhibits/differential.ts",
+   "license": "CC-BY-4.0",
+   "license_evidence": "CONTENT-LICENSE.md: exhibit text, models and illustrations are CC BY 4.0; code and developer documentation are MIT.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "explainer",
+    "3d",
+    "social-vertical"
+   ],
+   "tags": [
+    "astra",
+    "how-it-works",
+    "vertical"
+   ],
+   "meta": {
+    "model": "GPT-6 Astra",
+    "stack": "Three.js",
+    "aspect": "9:16",
+    "duration_s": 20
+   }
+  }
+ ]
+}
