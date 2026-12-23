@@ -238,6 +238,8 @@ a.link:hover{text-decoration:underline}
 .cmdk .pv dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:12.5px}
 .cmdk .pv dt{color:var(--ink-3)}
 .cmdk .pv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+/* the page as text, until its data arrives */
+.pre{max-width:764px}.pre img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain;background:var(--surface);border-radius:12px;margin:14px 0}.pre pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 inherit;font-family:inherit}
 .cmdk .pv pre{margin:0;padding:10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);font:12px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:120px;overflow:auto}
 .cmdk .pv .row{display:flex;gap:6px;flex-wrap:wrap}
 .cmdk .foot{display:flex;align-items:center;gap:16px;height:40px;padding:0 14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
@@ -1103,9 +1105,10 @@ document.addEventListener("keydown", (e) => {
 });
 async function init() {
   try {
+    const one = MC.loadPrompt(id); one.catch(() => {}); // both files at once, not one after the other
     D = await MC.prompts(); IT = D.items.find((x) => x.id === id);
     if (!IT) { $("#detail").innerHTML = `<div class="nf"><h1>${esc(t("notFound"))}</h1><a class="btn primary" href="${withLang("prompt-library.html")}">${esc(t("all"))}</a></div>`; return; }
-    P = await MC.loadPrompt(id); render();
+    P = await one; render();
   } catch (e) { $("#detail").innerHTML = `<div class="notice">${esc(t("loadErr"))}</div>`; console.error(e); }
 }
 MC.onLang(() => { if (P) location.reload(); });

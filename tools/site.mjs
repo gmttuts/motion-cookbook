@@ -677,7 +677,7 @@ const cmpData = (lang) => `<template id="cmp-data">${pairs.map((ids) => `<sectio
       W("prompt", lang, {
         id: it.id, title: `${title} · ${lang === "vi" ? "Prompt motion" : "Motion prompt"} · ${name[lang]}`, description: summary, image: pv?.poster,
         jsonld: { "@context": "https://schema.org", "@type": "CreativeWork", name: title, description: summary, inLanguage: lang, license: src.license_url || lic, author: src.attribution, isBasedOn: it.source_url, isPartOf: site, ...(pv ? { video: { "@type": "VideoObject", name: title, description: summary, thumbnailUrl: pv.poster, contentUrl: pv.video, uploadDate: build } } : {}) },
-        pre: { detail: `<article class="pre"><h1>${esc(title)}</h1><p>${esc(summary)}</p><p>${esc(src.name)} · ${esc(lic)} · <a href="${esc(it.source_url)}">${lang === "vi" ? "Nguồn" : "Source"}</a></p><pre>${esc(text)}</pre></article>` },
+        pre: { detail: `<article class="pre"><h1>${esc(title)}</h1>${pv ? `<img src="${esc(pv.poster)}" alt="" width="${pv.width}" height="${pv.height}">` : ""}<p>${esc(summary)}</p><p>${esc(src.name)} · ${esc(lic)} · <a href="${esc(it.source_url)}">${lang === "vi" ? "Nguồn" : "Source"}</a></p><pre>${esc(text)}</pre></article>` },
       });
     }
     for (const a of api) {
