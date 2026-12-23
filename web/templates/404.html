@@ -485,7 +485,7 @@ a.link:hover{text-decoration:underline}
       <button class="iconbtn theme-t" type="button" data-theme-toggle aria-label="Đổi giao diện sáng/tối" data-i18n-attr="aria-label:theme.toggle">
         <svg class="ic i-sun"><use href="#i-sun"/></svg><svg class="ic i-moon"><use href="#i-moon"/></svg>
       </button>
-      <a class="iconbtn gh" href="https://github.com/gmttuts/motion-cookbook" rel="noopener" aria-label="GitHub: gmttuts/motion-cookbook"><svg class="ic"><use href="#i-gh"/></svg></a>
+      <a class="iconbtn gh" href="https://github.com/gmttuts/motioncookbook" rel="noopener" aria-label="GitHub: gmttuts/motioncookbook"><svg class="ic"><use href="#i-gh"/></svg></a>
       <button class="iconbtn menubtn" type="button" data-open-menu aria-label="Mở menu" data-i18n-attr="aria-label:menu.open" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -500,7 +500,7 @@ a.link:hover{text-decoration:underline}
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
+      <a href="https://github.com/gmttuts/motioncookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
     </nav>
     <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px">
       <span data-i18n="theme.label">Giao diện</span>
@@ -531,7 +531,7 @@ a.link:hover{text-decoration:underline}
         <kbd data-kbd-mod>⌘K</kbd>
       </button>
       <div class="dym" id="dym" hidden></div>
-      <div class="subacts"><span data-i18n="nf.or">Hoặc:</span><a class="chip" href="index.html" data-keep-lang><svg class="ic" style="width:14px;height:14px"><use href="#i-left"/></svg><span data-i18n="nf.home">Về trang chủ</span></a><a class="chip" id="report" href="https://github.com/gmttuts/motion-cookbook/issues/new" rel="noopener" target="_blank"><span data-i18n="nf.report">Báo liên kết hỏng</span><svg class="ic" style="width:13px;height:13px"><use href="#i-ext"/></svg></a></div>
+      <div class="subacts"><span data-i18n="nf.or">Hoặc:</span><a class="chip" href="index.html" data-keep-lang><svg class="ic" style="width:14px;height:14px"><use href="#i-left"/></svg><span data-i18n="nf.home">Về trang chủ</span></a><a class="chip" id="report" href="https://github.com/gmttuts/motioncookbook/issues/new" rel="noopener" target="_blank"><span data-i18n="nf.report">Báo liên kết hỏng</span><svg class="ic" style="width:13px;height:13px"><use href="#i-ext"/></svg></a></div>
 
       <nav class="secs" id="secs" aria-label="Các mục chính" data-i18n-attr="aria-label:nf.secsLabel"></nav>
 
@@ -572,9 +572,9 @@ a.link:hover{text-decoration:underline}
       <ul>
         <li><a href="about.html#method" data-keep-lang data-i18n="foot.method">Giới thiệu và phương pháp</a></li>
         <li><a href="about.html#sources" data-keep-lang data-i18n="foot.sources">Nguồn và giấy phép</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook/issues" rel="noopener" data-i18n="foot.takedown">Yêu cầu gỡ nội dung</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook/issues/new" rel="noopener" data-i18n="foot.suggest">Đề xuất prompt hoặc skill</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook/issues" rel="noopener" data-i18n="foot.takedown">Yêu cầu gỡ nội dung</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook/issues/new" rel="noopener" data-i18n="foot.suggest">Đề xuất prompt hoặc skill</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook" rel="noopener">GitHub</a></li>
       </ul>
     </div>
     <div class="base">
@@ -617,7 +617,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fold = (x) => String(x ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
-const fixUrl = (u) => (u ? String(u).replace(/^https?:\/\/(127\.0\.0\.1:\d+|localhost:\d+|gmtcity\.com\/motion-cookbook)/, SITE) : u);
+const fixUrl = (u) => (u ? String(u).replace(/^https?:\/\/(127\.0\.0\.1:\d+|localhost:\d+|gmtcity\.com\/motion-?cookbook)/, SITE) : u);
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const canHover = matchMedia("(hover: hover) and (pointer: fine)");
@@ -696,7 +696,7 @@ const L = {
   },
   madeShort: { vi: { rendered: "render từ mã MIT của tác giả", "author-film": "phim của tác giả", "recorded-demo": "demo do tác giả ghi", "author-gif": "cắt từ GIF của tác giả" }, en: { rendered: "rendered from author's MIT code", "author-film": "author's film", "recorded-demo": "author's recorded demo", "author-gif": "cut from author's GIF" } },
   langName: { vi: { en: "tiếng Anh", pt: "tiếng Bồ Đào Nha", zh: "tiếng Trung", vi: "tiếng Việt", ja: "tiếng Nhật" }, en: { en: "English", pt: "Portuguese", zh: "Chinese", vi: "Vietnamese", ja: "Japanese" } },
-  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library" },
+  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library", "snow-globe": "Snow Globe", "cab-9-chase": "Cab 9 Chase", "millzach-agent-demos": "Agent demos", "film-director": "film-director", "lumreels": "LumReels", "hyperframes-templates": "HyperFrames" },
   lic: { "CC0-1.0": "CC0 1.0", "CC-BY-4.0": "CC BY 4.0" },
 };
 let lang = params().get("lang") === "en" ? "en" : "vi";
@@ -1146,7 +1146,7 @@ const PAGES = ["index", "prompt-library", "prompt", "skills", "collections", "re
 const OLD = { "prompt-library": "prompt-library.html", skills: "skills.html", prompts: "collections.html", collections: "collections.html", recipes: "recipes.html", compare: "compare.html", elements: "recipes.html", install: "agents.html", agents: "agents.html", about: "about.html", "cach-dung": "agents.html#begin", "huong-dan": "agents.html#begin", "how-to-use": "agents.html#begin", help: "agents.html#begin", start: "agents.html#begin", mau: "prompt-library.html", templates: "prompt-library.html" };
 // What a page is called in the menu, for the suggestion line.
 const PAGE_NAME = { "index.html": "nf.home", "prompt-library.html": "nav.prompts", "prompt.html": "nav.prompts", "skills.html": "nav.skills", "collections.html": "nav.collections", "recipes.html": "nav.recipes", "recipe.html": "nav.recipes", "compare.html": "pgCompare", "agents.html": "nav.agents", "about.html": "pgAbout" };
-const NOISE = new Set(["html", "htm", "index", "en", "vi", "d", "p", "e", "www", "motion", "cookbook", "motion-cookbook", "php"]);
+const NOISE = new Set(["html", "htm", "index", "en", "vi", "d", "p", "e", "www", "motion", "cookbook", "motion-cookbook", "motioncookbook", "php"]);
 function lev(a, b) { const m = a.length, n = b.length; const d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]); for (let j = 1; j <= n; j++) d[0][j] = j; for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
 const segs = bad.split(/[?#]/)[0].split("/").filter(Boolean).map((s) => decodeURIComponent(s).toLowerCase());
 // a segment that is a (mistyped) page name is a route, not a search word
@@ -1172,7 +1172,7 @@ let data = null, nPrompts = null, nVideo = null, dymInfo = null;
 function render() {
   $("#badpath").hidden = !bad; $("#badpath").textContent = bad; $("#badpath").title = bad;
   $("#bs-t").innerHTML = query ? `<span class="q">${esc(t("searchFor", query))}</span>` : esc(t("search.ph"));
-  $("#report").href = "https://github.com/gmttuts/motion-cookbook/issues/new" + (bad ? "?title=" + encodeURIComponent(t("reportT", bad)) : "");
+  $("#report").href = "https://github.com/gmttuts/motioncookbook/issues/new" + (bad ? "?title=" + encodeURIComponent(t("reportT", bad)) : "");
   const dym = $("#dym");
   if (dymInfo) { dym.hidden = false; dym.innerHTML = `<svg class="ic"><use href="#i-right"/></svg><span>${esc(dymInfo.moved ? t("moved") : t("dym"))} <a href="${withLang(dymInfo.href)}">${esc(dymInfo.name ? t(dymInfo.name) + dymInfo.tail : dymInfo.label)}</a>${dymInfo.moved ? "" : "?"}</span>`; } else dym.hidden = true;
   if (!data) return;

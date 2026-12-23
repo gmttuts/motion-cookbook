@@ -645,7 +645,7 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
       <button class="iconbtn theme-t" type="button" data-theme-toggle aria-label="Đổi giao diện sáng/tối" data-i18n-attr="aria-label:theme.toggle">
         <svg class="ic i-sun"><use href="#i-sun"/></svg><svg class="ic i-moon"><use href="#i-moon"/></svg>
       </button>
-      <a class="iconbtn gh" href="https://github.com/gmttuts/motion-cookbook" rel="noopener" aria-label="GitHub: gmttuts/motion-cookbook"><svg class="ic"><use href="#i-gh"/></svg></a>
+      <a class="iconbtn gh" href="https://github.com/gmttuts/motioncookbook" rel="noopener" aria-label="GitHub: gmttuts/motioncookbook"><svg class="ic"><use href="#i-gh"/></svg></a>
       <button class="iconbtn menubtn" type="button" data-open-menu aria-label="Mở menu" data-i18n-attr="aria-label:menu.open" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -660,7 +660,7 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
+      <a href="https://github.com/gmttuts/motioncookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
     </nav>
     <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px">
       <span data-i18n="theme.label">Giao diện</span>
@@ -718,7 +718,7 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
         </section>
         <section class="dsec" id="license" aria-labelledby="h-license">
           <h2 id="h-license"><span data-i18n="ab.s.license">Giấy phép của Motion Cookbook</span></h2>
-          <p class="sub" data-i18n="ab.licenseP">Theo README và file LICENSE trong repo gmttuts/motion-cookbook.</p>
+          <p class="sub" data-i18n="ab.licenseP">Theo README và file LICENSE trong repo gmttuts/motioncookbook.</p>
           <div class="lcards" id="lcards"></div>
         </section>
         <section class="dsec" id="takedown" aria-labelledby="h-takedown">
@@ -731,8 +731,8 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
         <h2 id="toc-h" data-i18n="toc.h">Trên trang này</h2>
         <ol id="toc"></ol>
         <div class="toc-foot">
-          <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>gmttuts/motion-cookbook</a>
-          <a href="https://github.com/gmttuts/motion-cookbook/issues" rel="noopener"><svg class="ic"><use href="#i-warn"/></svg><span data-i18n="foot.takedown">Yêu cầu gỡ nội dung</span></a>
+          <a href="https://github.com/gmttuts/motioncookbook" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>gmttuts/motioncookbook</a>
+          <a href="https://github.com/gmttuts/motioncookbook/issues" rel="noopener"><svg class="ic"><use href="#i-warn"/></svg><span data-i18n="foot.takedown">Yêu cầu gỡ nội dung</span></a>
           <a href="agents.html" data-keep-lang><svg class="ic"><use href="#i-term"/></svg><span data-i18n="nav.agents">Cách dùng</span></a>
         </div>
       </aside>
@@ -768,9 +768,9 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
       <ul>
         <li><a href="about.html#method" data-keep-lang data-i18n="foot.method">Giới thiệu và phương pháp</a></li>
         <li><a href="about.html#sources" data-keep-lang data-i18n="foot.sources">Nguồn và giấy phép</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook/issues" rel="noopener" data-i18n="foot.takedown">Yêu cầu gỡ nội dung</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook/issues/new" rel="noopener" data-i18n="foot.suggest">Đề xuất prompt hoặc skill</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook/issues" rel="noopener" data-i18n="foot.takedown">Yêu cầu gỡ nội dung</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook/issues/new" rel="noopener" data-i18n="foot.suggest">Đề xuất prompt hoặc skill</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook" rel="noopener">GitHub</a></li>
       </ul>
     </div>
     <div class="base">
@@ -813,7 +813,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fold = (x) => String(x ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
-const fixUrl = (u) => (u ? String(u).replace(/^https?:\/\/(127\.0\.0\.1:\d+|localhost:\d+|gmtcity\.com\/motion-cookbook)/, SITE) : u);
+const fixUrl = (u) => (u ? String(u).replace(/^https?:\/\/(127\.0\.0\.1:\d+|localhost:\d+|gmtcity\.com\/motion-?cookbook)/, SITE) : u);
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const canHover = matchMedia("(hover: hover) and (pointer: fine)");
@@ -892,7 +892,7 @@ const L = {
   },
   madeShort: { vi: { rendered: "render từ mã MIT của tác giả", "author-film": "phim của tác giả", "recorded-demo": "demo do tác giả ghi", "author-gif": "cắt từ GIF của tác giả" }, en: { rendered: "rendered from author's MIT code", "author-film": "author's film", "recorded-demo": "author's recorded demo", "author-gif": "cut from author's GIF" } },
   langName: { vi: { en: "tiếng Anh", pt: "tiếng Bồ Đào Nha", zh: "tiếng Trung", vi: "tiếng Việt", ja: "tiếng Nhật" }, en: { en: "English", pt: "Portuguese", zh: "Chinese", vi: "Vietnamese", ja: "Japanese" } },
-  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library" },
+  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library", "snow-globe": "Snow Globe", "cab-9-chase": "Cab 9 Chase", "millzach-agent-demos": "Agent demos", "film-director": "film-director", "lumreels": "LumReels", "hyperframes-templates": "HyperFrames" },
   lic: { "CC0-1.0": "CC0 1.0", "CC-BY-4.0": "CC BY 4.0" },
 };
 let lang = params().get("lang") === "en" ? "en" : "vi";
@@ -1311,7 +1311,7 @@ window.MC = { THUMBS, $, $$, esc, fold, fixUrl, t, lab, L, S, get lang() { retur
 <script>
 (() => {
 const { $, $$, esc, t, pick, withLang, fmtDate, fmtInt, L } = MC;
-const REPO = "https://github.com/gmttuts/motion-cookbook";
+const REPO = "https://github.com/gmttuts/motioncookbook";
 const ICON = (id) => `<svg class="ic"><use href="#${id}"/></svg>`;
 const HOWS = ["rendered", "recorded-demo", "author-film", "author-gif"];
 
@@ -1324,7 +1324,7 @@ Object.assign(MC.S.vi, {
   "ab.s.previews": "Cách làm video xem trước", "ab.previewsP": "Chỉ làm video khi nó cho thấy chính tác phẩm của tác giả, không phải phỏng đoán của chúng tôi. Mỗi video ghi rõ được làm bằng cách nào.",
   "ab.s.recipes": "Công thức video được kiểm tra thế nào", "ab.s.sources": "Nguồn và giấy phép",
   "ab.sourcesP": "Có hai loại nguồn. Nguồn đã nhập: nội dung nằm trên trang này, kèm giấy phép gốc. Nguồn chỉ liên kết: chúng tôi viết mô tả riêng và dẫn bạn sang trang của tác giả.",
-  "ab.s.license": "Giấy phép của Motion Cookbook", "ab.licenseP": "Theo README và file LICENSE trong repo gmttuts/motion-cookbook.",
+  "ab.s.license": "Giấy phép của Motion Cookbook", "ab.licenseP": "Theo README và file LICENSE trong repo gmttuts/motioncookbook.",
   "ab.s.takedown": "Gỡ nội dung và đề xuất", "ab.takedownP": "Cả hai gửi qua mục Issues trên GitHub (cần có tài khoản GitHub), để mọi thay đổi đều công khai.",
   "ab.toc.mission": "Để làm gì", "ab.toc.method": "Cách thu thập prompt", "ab.toc.previews": "Video xem trước", "ab.toc.recipes": "Công thức", "ab.toc.sources": "Nguồn và giấy phép", "ab.toc.license": "Giấy phép của trang", "ab.toc.takedown": "Gỡ và đề xuất",
   "ab.k.prompts": (n) => `prompt từ ${n} nguồn mở`, "ab.k.video": "prompt có video xem trước", "ab.k.vi": "prompt dịch đủ tiếng Việt", "ab.k.skills": "skill, plugin, MCP", "ab.k.cols": "nơi tìm thêm", "ab.k.recipes": "công thức tự làm",
@@ -1348,6 +1348,7 @@ Object.assign(MC.S.vi, {
   "ab.nv.h": (n) => `${fmtInt(n)} prompt chưa có video, và vì sao`,
   "ab.nv.ai-css-animations": "Video trên trang không nằm trong tuyên bố CC0 dành cho prompt, nên chỉ liên kết, không chép.",
   "ab.nv.youtube-ai-motion-graphics": "Prompt về quy trình, không có demo riêng cho từng prompt.",
+  "ab.nv.film-director": "Prompt cho từng bước làm phim, không có demo riêng cho từng prompt.",
   "ab.nv.athemeroy": "Prompt nghiên cứu và mẫu viết, không có demo riêng cho từng prompt.",
   "ab.nv.ai-motion-library": "Các công thức cảnh không có demo của tác giả.",
   "ab.rec.sub": (n, eng, d) => `${fmtInt(n)} công thức do Motion Cookbook tự làm: ${eng}. Trước khi đăng, máy tự kiểm tra từng công thức theo sáu bước dưới đây; lần gần nhất ngày ${d}. Phần này hơi kỹ thuật, bạn có thể bỏ qua.`,
@@ -1390,7 +1391,7 @@ Object.assign(MC.S.en, {
   "ab.s.previews": "How preview videos are made", "ab.previewsP": "A video is made only when it shows the author's own work, not our guess at it. Every video says how it was made.",
   "ab.s.recipes": "How the video recipes are checked", "ab.s.sources": "Sources and licences",
   "ab.sourcesP": "There are two kinds of source. Imported: the content is on this site with its original licence. Link only: we write our own description and send you to the author's site.",
-  "ab.s.license": "Motion Cookbook's licence", "ab.licenseP": "As stated in the README and the LICENSE file in the gmttuts/motion-cookbook repo.",
+  "ab.s.license": "Motion Cookbook's licence", "ab.licenseP": "As stated in the README and the LICENSE file in the gmttuts/motioncookbook repo.",
   "ab.s.takedown": "Takedown and suggestions", "ab.takedownP": "Both go through GitHub Issues (you need a GitHub account), so every change is public.",
   "ab.toc.mission": "What it is for", "ab.toc.method": "How prompts are gathered", "ab.toc.previews": "Preview videos", "ab.toc.recipes": "Recipes", "ab.toc.sources": "Sources and licences", "ab.toc.license": "Site licence", "ab.toc.takedown": "Takedown and suggestions",
   "ab.k.prompts": (n) => `prompts from ${n} open sources`, "ab.k.video": "prompts with a preview video", "ab.k.vi": "prompts fully in Vietnamese", "ab.k.skills": "skills, plugins, MCP", "ab.k.cols": "other sources listed", "ab.k.recipes": "recipes we made",
@@ -1414,6 +1415,7 @@ Object.assign(MC.S.en, {
   "ab.nv.h": (n) => `${fmtInt(n)} prompts without video, and why`,
   "ab.nv.ai-css-animations": "The site's videos are not covered by its CC0 statement for prompts, so they are linked, not copied.",
   "ab.nv.youtube-ai-motion-graphics": "Pipeline prompts with no per-prompt demo of their own.",
+  "ab.nv.film-director": "Prompts for single steps of making a film, with no per-prompt demo.",
   "ab.nv.athemeroy": "Research prompts and templates with no per-prompt demo of their own.",
   "ab.nv.ai-motion-library": "The scene recipes have no demo from the author.",
   "ab.rec.sub": (n, eng, d) => `${fmtInt(n)} recipes made by Motion Cookbook: ${eng}. Before publishing, each one goes through the six automatic checks below; the latest was ${d}. This part is technical, so feel free to skip it.`,

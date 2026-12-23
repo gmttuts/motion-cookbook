@@ -39,8 +39,16 @@
 
   // What the visitor ends up with. Recipes come from catalog.json (they have a format), prompts from prompt-library.json.
   //   video: a finished video file · web: an effect that runs in the browser · fx: one movement to add to a video or page
-  const VIDEO = new Set(["mg-styles-15", "athemeroy"]), WEB = new Set(["lucian-uxui-prompt", "ai-css-animations"]);
+  const VIDEO = new Set(["mg-styles-15", "athemeroy", "snow-globe", "cab-9-chase", "millzach-agent-demos", "lumreels", "hyperframes-templates"]), STEP = new Set(["youtube-ai-motion-graphics", "film-director"]), WEB = new Set(["lucian-uxui-prompt", "ai-css-animations"]);
   window.MC_KIND = (it) => (it.format || VIDEO.has(it.source) ? "video" : WEB.has(it.source) ? "web" : "fx");
+  /** One step of making a video, not a finished thing. */
+  window.MC_STEP = (it) => STEP.has(it.source);
+  /** The AI model the source (or our own recipe) says it was made with: { id: "opus-5-6", name: "Claude Opus 5.6", short: "Opus 5.6" }, or null when it does not say. */
+  window.MC_MODEL = (it) => {
+    const m = it?.model || it?.meta?.model || it?.made_by?.model; if (!m) return null;
+    const name = /^claude-[a-z]+-\d+(-\d+)?$/.test(m) ? m.replace(/^claude-([a-z])([a-z]+)-(\d+)(?:-(\d+))?$/, (_, a, b, x, y) => `Claude ${a.toUpperCase()}${b} ${x}${y ? "." + y : ""}`) : m, short = name.replace(/^Claude /, "");
+    return { id: short.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name, short };
+  };
   const RES = {
     vi: { video: "Video MP4", web: "Hiệu ứng web", fx: "Chuyển động để ghép", step: "Một bước khi làm video", sec: (n) => `${String(n).replace(".", ",")} giây` },
     en: { video: "MP4 video", web: "Web effect", fx: "Movement to add", step: "One step of making a video", sec: (n) => `${n} seconds` },
@@ -48,7 +56,7 @@
   /** One plain line under a title: "Video MP4 · 6 giây", "Hiệu ứng web". */
   window.MC_RESULT = (it, lang) => {
     const L = RES[lang === "en" ? "en" : "vi"], k = window.MC_KIND(it);
-    if (it.source === "youtube-ai-motion-graphics") return L.step;
+    if (window.MC_STEP(it)) return L.step;
     const d = it.format?.duration_s ?? it.preview?.duration_s;
     return k === "video" && d ? `${L.video} · ${L.sec(Math.round(d * 10) / 10)}` : L[k];
   };

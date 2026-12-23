@@ -18,7 +18,7 @@ Use the first source that works:
 2. **HTTP.** Read `<library>/api/catalog.json`, then `<library>/api/entries/<id>.json`. `<library>/install/<id>.md` has the same content as text.
 3. **Overview.** `<library>/llms.txt` lists every entry in one line each.
 
-`<library>` is the library's base URL: `MOTION_COOKBOOK_URL` if it is set, otherwise <!-- library-url -->https://gmtcity.com/motion-cookbook<!-- /library-url -->.
+`<library>` is the library's base URL: `MOTION_COOKBOOK_URL` if it is set, otherwise <!-- library-url -->https://gmtcity.com/motioncookbook<!-- /library-url -->.
 
 Choose by:
 - `video_type`;

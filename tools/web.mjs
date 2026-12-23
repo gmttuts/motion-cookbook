@@ -134,6 +134,7 @@ function patchJs(js, name, ctx) {
   must(/function withLang\(href\) \{[\s\S]*?\n\}/, WITHLANG, "withLang");
   must(/function setLang\(l\) \{[\s\S]*?\n\}/, SETLANG, "setLang");
   must(/const THUMBS = new Set\(\[[^\]]*\]\);/, `const THUMBS = new Set(${json(ctx.thumbs)});`, "THUMBS");
+  if (name === "collections") must(/const PREV = \{.*\};/, `const PREV = ${json(ctx.colImages)};`, "PREV");
   must(/fmtDate\("\d{4}-\d{2}-\d{2}"\)/g, "fmtDate(window.MC_BUILD)", "build date");
   if (name === "prompt") must('MC.params().get("id") ||', '(window.MC_ID || MC.params().get("id")) ||', "prompt id");
   if (name === "recipe") must('const id = p.get("id") || DEFAULT_ID;', "const id = window.MC_ID || p.get(\"id\") || DEFAULT_ID;", "recipe id");

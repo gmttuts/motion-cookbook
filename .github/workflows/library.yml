@@ -66,7 +66,7 @@ jobs:
       - run: node tools/catalog.mjs
         if: always()
       # Static site, registry, API and llms.txt. Only entries whose build passed are published.
-      # SITE_URL defaults to site.config.json (https://gmtcity.com/motion-cookbook).
+      # SITE_URL defaults to site.config.json (https://gmtcity.com/motioncookbook).
       - run: node tools/site.mjs
         env:
           SITE_URL: ${{ vars.SITE_URL }}

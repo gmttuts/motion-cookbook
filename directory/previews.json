@@ -161,6 +161,13 @@
   "credit": "github.com/buildfastwithai/buildfast-skills",
   "fetched": "2026-12-19"
  },
+ "cab-9-chase-film": {
+  "file": "cab-9-chase-film.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/ezjones/cab-9-chase/main/docs/4-final.gif",
+  "credit": "github.com/ezjones/cab-9-chase",
+  "fetched": "2026-12-23"
+ },
  "capcut-cli": {
   "file": "capcut-cli.webp",
   "source": "github-og",
@@ -320,6 +327,13 @@
   "source": "cover",
   "checked": "2026-12-19"
  },
+ "evalcases-awesome-claude-opus-5-6": {
+  "file": "evalcases-awesome-claude-opus-5-6.webp",
+  "source": "site-og",
+  "from": "https://files.evalcases.com/models/claude-opus-5-6/cover-896f2ec8ea50.jpg",
+  "credit": "github.com/evalcases/awesome-claude-opus-5-6-cases",
+  "fetched": "2026-12-23"
+ },
  "explainroo": {
   "file": "explainroo.webp",
   "source": "readme",
@@ -341,6 +355,12 @@
   "credit": "github.com/DareDev256/fcp-mcp-server",
   "fetched": "2026-12-19"
  },
+ "fengyiqicoder-awesome-opus-5-6": {
+  "file": null,
+  "source": "cover",
+  "skip": "the README image is a frame of someone else's work",
+  "checked": "2026-12-23"
+ },
  "ffmpeg-skill": {
   "file": "ffmpeg-skill.webp",
   "source": "github-og",
@@ -355,12 +375,25 @@
   "credit": "github.com/figma",
   "fetched": "2026-12-19"
  },
+ "film-director": {
+  "file": null,
+  "source": "cover",
+  "skip": "the pictures in docs/img are not covered by the licence (NOTICE)",
+  "checked": "2026-12-23"
+ },
  "fliki-claude-motion-graphics": {
   "file": "fliki-claude-motion-graphics.webp",
   "source": "site-og",
   "from": "https://cdn.fliki.ai/public/image/ogp/default.png",
   "credit": "fliki.ai",
   "fetched": "2026-12-19"
+ },
+ "flowith-awesome-claude-opus-5-6": {
+  "file": "flowith-awesome-claude-opus-5-6.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/flowith-ai/awesome-claude-opus-5.6/main/assets/hero.webp",
+  "credit": "github.com/flowith-ai/awesome-claude-opus-5.6",
+  "fetched": "2026-12-23"
  },
  "flowith-awesome-gpt-6-3-astra": {
   "file": "flowith-awesome-gpt-6-3-astra.webp",
@@ -495,12 +528,24 @@
   "credit": "github.com/ibelick/skills",
   "fetched": "2026-12-19"
  },
+ "imaginative-prompting-opus-5-6-tests": {
+  "file": "imaginative-prompting-opus-5-6-tests.webp",
+  "source": "site-og",
+  "from": "https://media.imaginativeprompting.com/b95ff26af58636ca0a27b4fde173f76d.jpg",
+  "credit": "github.com/Imaginative-Prompting/opus-5-6-tests",
+  "fetched": "2026-12-23"
+ },
  "impeccable-animate": {
   "file": "impeccable-animate.webp",
   "source": "readme",
   "from": "https://raw.githubusercontent.com/pbakaus/impeccable/main/docs/images/readme-without.webp",
   "credit": "github.com/pbakaus/impeccable",
   "fetched": "2026-12-19"
+ },
+ "jackchen-awesome-claude-opus-5-6-videos": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-23"
  },
  "jakubkrehel-better-motion": {
   "file": "jakubkrehel-better-motion.webp",
@@ -526,12 +571,24 @@
   "credit": "getkeyframes.com",
   "fetched": "2026-12-19"
  },
+ "kingao294-awesome-opus5-6-videos": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-23"
+ },
  "kinocut": {
   "file": "kinocut.webp",
   "source": "github-og",
   "from": "https://repository-images.githubusercontent.com/1187652783/c9fc9fdc-7930-4665-b1ba-c10a7719faaa",
   "credit": "github.com/KyaniteLabs/kinocut",
   "fetched": "2026-12-19"
+ },
+ "kodlaciz-opus-5-6-ilk-denemeler": {
+  "file": "kodlaciz-opus-5-6-ilk-denemeler.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/kodlaciz/opus5.6-ilk-denemeler/main/01-korsan-savasi/ekran/1.jpg",
+  "credit": "github.com/kodlaciz/opus5.6-ilk-denemeler",
+  "fetched": "2026-12-23"
  },
  "leadde-awesome-opus-5-5-video-prompts": {
   "file": "leadde-awesome-opus-5-5-video-prompts.webp",
@@ -656,6 +713,11 @@
   "credit": "github.com/Vincentwei1021/mg-styles-15",
   "fetched": "2026-12-19"
  },
+ "millzach-agent-demos": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-23"
+ },
  "montaj-turkish": {
   "file": "montaj-turkish.webp",
   "source": "readme",
@@ -721,6 +783,13 @@
   "from": "https://motionvideo.xyz/og.jpg",
   "credit": "github.com/motionvideohq/motionvideo.xyz",
   "fetched": "2026-12-19"
+ },
+ "motionvideohq-awesome-opus-5-6-motion-design": {
+  "file": "motionvideohq-awesome-opus-5-6-motion-design.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/334878246?v=4&s=400",
+  "credit": "github.com/motionvideohq",
+  "fetched": "2026-12-23"
  },
  "oil-motion": {
   "file": "oil-motion.webp",
@@ -999,6 +1068,13 @@
   "credit": "github.com/shadcn-labs",
   "fetched": "2026-12-19"
  },
+ "snow-globe-film": {
+  "file": "snow-globe-film.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1507212886/dae37e66-1260-43a2-990d-08e596dfa5c1",
+  "credit": "github.com/anstapnever/snow-globe",
+  "fetched": "2026-12-23"
+ },
  "spine-animation-ai": {
   "file": null,
   "source": "cover",
@@ -1106,6 +1182,12 @@
   "file": null,
   "source": "cover",
   "checked": "2026-12-19"
+ },
+ "yihui-awesome-opus5-6-videos": {
+  "file": null,
+  "source": "cover",
+  "skip": "the README image is a wall of other creators' stills",
+  "checked": "2026-12-23"
  },
  "youmind-opus-5-5-prompts": {
   "file": null,

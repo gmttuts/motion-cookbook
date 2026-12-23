@@ -5147,5 +5147,44 @@
    "https://github.com/mcp-use/remotion-mcp-app"
   ],
   "checked": "2026-12-19"
+ },
+ {
+  "id": "film-director",
+  "kind": "skill",
+  "name": "film-director",
+  "url": "https://github.com/nocodehack/film-director",
+  "repo": "nocodehack/film-director",
+  "author": "NoCodeHack",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "html-css"
+  ],
+  "focus": [
+   "3d",
+   "showreel"
+  ],
+  "install": "git clone https://github.com/nocodehack/film-director ~/.claude/skills/film-director",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 11,
+  "installs": null,
+  "last_update": "2026-12-22",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "New (22 December 2026); seven checked steps, written for people who do not code. The author's film was made with Claude Opus 5.6.",
+  "models": [
+   "Claude Opus 5.6"
+  ],
+  "summary": {
+   "vi": "Dẫn bạn làm phim 3D bằng code qua bảy bước, bước nào cũng chờ bạn duyệt rồi mới làm tiếp. Không cần Blender. Các prompt của skill đã có trong kho.",
+   "en": "Guides you through making a 3D film from code in seven steps, each waiting for your OK. No Blender needed. Its prompts are in our library."
+  },
+  "evidence": [
+   "https://github.com/nocodehack/film-director"
+  ],
+  "checked": "2026-12-23"
  }
 ]

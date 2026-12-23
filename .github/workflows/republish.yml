@@ -1,0 +1,57 @@
+name: republish
+
+# Publishes the site again from the renders of an earlier `library` run, without rendering anything.
+# For changes that touch only pages, data or the site address: a few minutes on Ubuntu instead of a
+# full macOS build. The renders (artifact `library-dist`) are kept for 14 days.
+# Not for changes under entries/: those need the full `library` run, which also checks them.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Id of a successful `library` run on main (the number in its address)
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  site:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg zip
+      - run: npm ci
+      - run: npm ci --prefix engines/remotion
+      - run: node tools/validate.mjs
+      - run: node tools/directory.mjs
+      - run: node tools/prompt-library.mjs
+      - uses: actions/download-artifact@v8
+        with:
+          name: library-dist
+          path: dist
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: node tools/site.mjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/
+
+  deploy:
+    needs: site
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

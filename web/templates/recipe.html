@@ -651,7 +651,7 @@ a.link:hover{text-decoration:underline}
       <button class="iconbtn theme-t" type="button" data-theme-toggle aria-label="Đổi giao diện sáng/tối" data-i18n-attr="aria-label:theme.toggle">
         <svg class="ic i-sun"><use href="#i-sun"/></svg><svg class="ic i-moon"><use href="#i-moon"/></svg>
       </button>
-      <a class="iconbtn gh" href="https://github.com/gmttuts/motion-cookbook" rel="noopener" aria-label="GitHub: gmttuts/motion-cookbook"><svg class="ic"><use href="#i-gh"/></svg></a>
+      <a class="iconbtn gh" href="https://github.com/gmttuts/motioncookbook" rel="noopener" aria-label="GitHub: gmttuts/motioncookbook"><svg class="ic"><use href="#i-gh"/></svg></a>
       <button class="iconbtn menubtn" type="button" data-open-menu aria-label="Mở menu" data-i18n-attr="aria-label:menu.open" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -666,7 +666,7 @@ a.link:hover{text-decoration:underline}
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
+      <a href="https://github.com/gmttuts/motioncookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
     </nav>
     <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px">
       <span data-i18n="theme.label">Giao diện</span>
@@ -714,9 +714,9 @@ a.link:hover{text-decoration:underline}
       <ul>
         <li><a href="about.html#method" data-keep-lang data-i18n="foot.method">Giới thiệu và phương pháp</a></li>
         <li><a href="about.html#sources" data-keep-lang data-i18n="foot.sources">Nguồn và giấy phép</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook/issues" rel="noopener" data-i18n="foot.takedown">Yêu cầu gỡ nội dung</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook/issues/new" rel="noopener" data-i18n="foot.suggest">Đề xuất prompt hoặc skill</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook/issues" rel="noopener" data-i18n="foot.takedown">Yêu cầu gỡ nội dung</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook/issues/new" rel="noopener" data-i18n="foot.suggest">Đề xuất prompt hoặc skill</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook" rel="noopener">GitHub</a></li>
       </ul>
     </div>
     <div class="base">
@@ -759,7 +759,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fold = (x) => String(x ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
-const fixUrl = (u) => (u ? String(u).replace(/^https?:\/\/(127\.0\.0\.1:\d+|localhost:\d+|gmtcity\.com\/motion-cookbook)/, SITE) : u);
+const fixUrl = (u) => (u ? String(u).replace(/^https?:\/\/(127\.0\.0\.1:\d+|localhost:\d+|gmtcity\.com\/motion-?cookbook)/, SITE) : u);
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const canHover = matchMedia("(hover: hover) and (pointer: fine)");
@@ -838,7 +838,7 @@ const L = {
   },
   madeShort: { vi: { rendered: "render từ mã MIT của tác giả", "author-film": "phim của tác giả", "recorded-demo": "demo do tác giả ghi", "author-gif": "cắt từ GIF của tác giả" }, en: { rendered: "rendered from author's MIT code", "author-film": "author's film", "recorded-demo": "author's recorded demo", "author-gif": "cut from author's GIF" } },
   langName: { vi: { en: "tiếng Anh", pt: "tiếng Bồ Đào Nha", zh: "tiếng Trung", vi: "tiếng Việt", ja: "tiếng Nhật" }, en: { en: "English", pt: "Portuguese", zh: "Chinese", vi: "Vietnamese", ja: "Japanese" } },
-  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library" },
+  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library", "snow-globe": "Snow Globe", "cab-9-chase": "Cab 9 Chase", "millzach-agent-demos": "Agent demos", "film-director": "film-director", "lumreels": "LumReels", "hyperframes-templates": "HyperFrames" },
   lic: { "CC0-1.0": "CC0 1.0", "CC-BY-4.0": "CC BY 4.0" },
 };
 let lang = params().get("lang") === "en" ? "en" : "vi";
@@ -1260,7 +1260,7 @@ const RC = (() => {
 const { $, $$, esc, t, lab, pick, withLang, fixUrl, SITE } = MC;
 // Commands are shown with the live site's base URL (the build writes its own base into every command).
 // Links on this page go to the local build (../site/), as everywhere else in D.
-const CMD_BASE = "https://gmtcity.com/motion-cookbook/";
+const CMD_BASE = "https://gmtcity.com/motioncookbook/";
 // The API writes its snippets for the English demo; on a Vietnamese page they ask for the Vietnamese one
 // (a block that already renders both languages stays as it is).
 const toLang = (s) => (MC.lang !== "vi" || /--lang vi\b/.test(s) ? s : s.replace(/"lang":"en"/g, '"lang":"vi"').replace(/\blang="en"/g, 'lang="vi"').replace(/--lang en\b/g, "--lang vi").replace(/-en\.mp4/g, "-vi.mp4"));
@@ -1516,7 +1516,7 @@ function render() {
           <dt>${esc(t("pBy"))}</dt><dd class="mono" style="font-size:12.5px">${esc(e.made_by.agent)} · ${esc(e.made_by.model)} · ${esc(t("rounds", e.made_by.iterations))}${e.prompt.kind === "original" ? ` · ${esc(t("ownPrompt"))}` : ""}</dd>
           ${engLic ? `<dt>${esc(t("pEngLic"))}</dt><dd><a href="${esc(engLic.url)}" rel="noopener">${esc(engLic.name)}</a>${e.engine === "fframes" ? `<span>${esc(t("ffLic"))}</span>` : ""}</dd>` : ""}
           <dt>${esc(t("pDemo"))}</dt><dd>${esc(t("fiction"))}</dd>
-          <dt>${esc(t("pTake"))}</dt><dd><span>${esc(t("takeTxt"))}</span> <a href="https://github.com/gmttuts/motion-cookbook/issues" rel="noopener">github.com/gmttuts/motion-cookbook/issues</a></dd>
+          <dt>${esc(t("pTake"))}</dt><dd><span>${esc(t("takeTxt"))}</span> <a href="https://github.com/gmttuts/motioncookbook/issues" rel="noopener">github.com/gmttuts/motioncookbook/issues</a></dd>
         </dl>`)}
       </div></div></div>
 

@@ -289,6 +289,19 @@
     "acv-zero-asset-canvas": brief([topic("Một hạt cà phê đi từ vườn tới ly", "A coffee bean's trip from farm to cup"), aud, len("45 giây", "45 seconds")]),
   });
 
+  /* ---------- short 3D films made with Claude Opus 5.6 ---------- */
+  const HEAVY = (vi, en) => [`Thêm ${vi}. Dựng và xuất phim có thể mất nhiều giờ.`, `Also ${en}. Building and rendering the film can take many hours.`];
+  const film = (fields, o = {}) => ({ fields, noColor: 1, sound: () => ["có nhạc và tiếng động như mẫu yêu cầu, chỉ dùng loại miễn phí hoặc tự tạo", "with music and sound effects as the template asks, free or self-made only"],
+    rules: (c) => [c._("Câu chuyện, nhân vật và bối cảnh trong mẫu chỉ là ví dụ: thay bằng của tôi, giữ lại cách kể, ánh sáng, máy quay và các phép kiểm.", "The story, character and setting in the template are only examples: use mine, and keep the storytelling, light, camera and checks."), c._("Làm một bản nháp ngắn, độ phân giải thấp và cho tôi xem trước. Chỉ xuất bản đầy đủ khi tôi đồng ý.", "Make a short, low-resolution draft and show it to me first. Render the full film only after my OK."), ...(o.extra ? [o.extra(c)] : [])], ...o });
+  const story = (vi, en) => f("topic", ["Câu chuyện của phim", "The story"], [vi, en], { area: 3, m: ["Câu chuyện", "Story"] });
+  const hero = (vi, en) => f("hero", ["Nhân vật hoặc vật chính", "Main character or object"], [vi, en], { half: 1, m: ["Nhân vật chính", "Main character"] });
+  Object.assign(P, {
+    "snow-globe": film([story("Chú mèo nhỏ của tiệm hoa đi tìm bông hoa nở giữa mùa đông", "A flower shop's little cat looks for a flower that blooms in winter"), hero("Chú mèo cam đeo khăn xanh", "An orange cat with a blue scarf"), len("30 giây", "30 seconds")], { needs: HEAVY("Blender (miễn phí) và một card đồ hoạ mạnh, tác giả gợi ý từ RTX 3060 Ti", "Blender (free) and a strong graphics card; the author suggests an RTX 3060 Ti or better") }),
+    "cab-9-chase": film([story("Chiếc xe giao hoa bay qua thành phố mưa đêm để kịp giờ", "A flower delivery car flies through a rainy night city to arrive on time"), hero("Chiếc xe giao hoa màu hồng, hơi cũ", "A slightly worn pink delivery car"), len("30 giây", "30 seconds")], { needs: HEAVY("một card đồ hoạ mạnh có ray tracing; tác giả chạy trên Windows", "a strong graphics card with ray tracing; the author ran it on Windows"), extra: (c) => c._("Mẫu là các tin nhắn tác giả gửi qua ba vòng. Gộp lại, làm ngay theo ý của vòng cuối.", "The template is what the author wrote over three rounds. Combine them and aim straight for the last round.") }),
+    "floating-japanese-city": film([story("Hòn đảo nổi có ruộng bậc thang, nhà sàn và chợ phiên lúc hoàng hôn", "A floating island with rice terraces, stilt houses and a market at sunset"), f("must", ["Những thứ phải có trong cảnh, mỗi dòng một thứ", "Things that must be in the scene, one per line"], ["Ruộng bậc thang mùa lúa chín\nNgười đi chợ\nThác nước", "Ripe rice terraces\nPeople at the market\nA waterfall"], { area: 3, m: ["Phải có trong cảnh", "Must be in the scene"] }), len("20 giây", "20 seconds")], { needs: HEAVY("Blender (miễn phí) và một card đồ hoạ mạnh", "Blender (free) and a strong graphics card"), extra: (c) => c._("Mẫu có nhắc chọn model và số agent: bỏ qua, dùng model tôi đang mở.", "The template mentions which model and agents to use: ignore that and use the model I have open.") }),
+    "down-the-rabbit-hole": film([story("Rơi chậm qua một tiệm sách cũ nhiều tầng, càng xuống sâu càng xưa", "A slow fall through an old bookshop with many floors, older the deeper it goes"), len("40 giây", "40 seconds")], { needs: HEAVY("Blender (miễn phí) và card đồ hoạ rất mạnh; tác giả thuê máy có tám card", "Blender (free) and very strong graphics; the author rented a machine with eight cards"), extra: (c) => c._("Trong mẫu có người tên Zach: đó là tác giả. Chỗ nào cần Zach đồng ý thì hỏi tôi.", "The template mentions Zach, its author. Where it needs Zach's yes, ask me.") }),
+  });
+
   /* ---------- shared fields for the rest, by source ---------- */
   const S = {
     "lucian-uxui-prompt": { note: NOT_WIRED, samples: 1, fields: [
@@ -306,6 +319,15 @@
       f("words", ["Thứ cần chuyển động", "What should move"], ["Con số 1.200 khách hàng, bên dưới là tên quán", "The number 1,200 customers with our name below"], { area: 3 })] },
     "ai-motion-library": { fields: [
       f("words", ["Thứ cần chuyển động", "What should move"], ["Dòng chữ “Khai trương 1/3”, bên dưới là tên quán", "The words “Open from 1 March” with our name below"], { area: 3 })] },
+    "lumreels": { fields: [
+      f("topic", ["Video nói về gì", "What the video is about"], ["3 mẹo để dành tiền cho người mới đi làm: chuyển 10% ngay ngày lương, ghi chi tiêu mỗi tối, chờ 24 giờ trước khi mua", "3 saving tips for a first job: move 10% on payday, note what you spend each evening, wait 24 hours before buying"], { area: 3, m: ["Video nói về", "What the video is about"] }),
+      f("brand", ["Tên kênh hoặc thương hiệu", "Channel or brand"], ["Tiệm Nhà Lá", "Leaf House"], { half: 1, opt: 1, m: ["Kênh hoặc thương hiệu", "Channel or brand"] }),
+      f("cta", ["Câu kết", "Closing line"], ["Lưu lại để dùng", "Save this for later"], { half: 1, opt: 1, m: ["Câu kết", "Closing line"] }), len("8 giây", "8 seconds")],
+      rules: (c) => [c._("Bảng “Ô nội dung” trong mẫu cho biết cần những chữ, số và hình nào. Tự viết từ nội dung của tôi cho vừa giới hạn, rồi cho tôi duyệt trước khi dựng.", "The “Content slots” table in the template lists the words, numbers and pictures it needs. Write them from my content within the limits, and let me approve them before you build."),
+        c._("Chỗ nào mẫu nhắc tới AUTHORING hay phần mềm LumReels thì bỏ qua. Dựng bằng công cụ miễn phí xuất được video từ code.", "Ignore what the template says about AUTHORING or the LumReels app. Build it with any free tool that makes video from code.")] },
+    "film-director": { sq: 1, fields: [
+      f("about", ["Phim của bạn nói về gì", "What your film is about"], ["Chú robot nhỏ canh ngọn hải đăng trong đêm bão", "A small robot keeps a lighthouse on through a storm"], { m: ["Phim nói về", "What the film is about"], area: 2 }),
+      f("have", ["Bạn đang có gì trong thư mục", "What you already have in the folder"], ["kịch bản và 12 hình phân cảnh", "a script and 12 storyboard pictures"], { noex: 1, opt: 1, m: ["Những gì tôi đang có", "What I already have"], hint: ["Ví dụ kịch bản, file giọng đọc, các hình phân cảnh.", "Such as a script, a recording or storyboard pictures."] })] },
     "youtube-ai-motion-graphics": { fields: [
       f("about", ["Video của bạn nói về gì", "What your video is about"], ["Cách ủ cà phê tại nhà", "How to brew coffee at home"], { m: ["Video nói về", "What the video is about"] }),
       f("have", ["Bạn đang có gì trong thư mục", "What you already have in the folder"], ["voice.mp3 và 6 bảng HTML", "voice.mp3 and 6 HTML boards"], { noex: 1, opt: 1, m: ["Những gì tôi đang có", "What I already have"], hint: ["Ví dụ file giọng đọc, bản chép lời, các bảng đã làm.", "Such as a recording, a transcript or the boards made so far."] })] },
@@ -313,7 +335,23 @@
 
   const base = (id) => (R[id] ? id : R[id.replace(/-(remotion|fframes)$/, "")] ? id.replace(/-(remotion|fframes)$/, "") : R[id + "-remotion"] ? id + "-remotion" : id);
   /** The form of an item: a recipe (catalog.json / entries) or a prompt (prompt-library). key: where the draft is kept. */
+  // HyperFrames templates: one form, with an example that fits the kind of template.
+  const HF = {
+    chart: ["Doanh thu 6 tháng đầu năm\nTháng 1: 120 triệu\nTháng 2: 150 triệu\nTháng 3: 210 triệu", "Revenue, first half\nJanuary: 120\nFebruary: 150\nMarch: 210"],
+    map: ["Số cửa hàng theo tỉnh thành\nHà Nội: 12\nĐà Nẵng: 5\nTP. Hồ Chí Minh: 18", "Shops by country\nVietnam: 35\nThailand: 12\nJapan: 8"],
+    name: ["Nguyễn Minh Anh\nBác sĩ dinh dưỡng", "Maya Chen\nNutritionist"], title: ["Làm ít lại. Sống nhiều hơn.", "Do less. Live more."],
+    logo: ["Tiệm Nhà Lá\nCây xanh cho căn hộ nhỏ\ntiemnhala.vn", "Leaf House\nPlants for small homes\nleafhouse.com"],
+    product: ["App ghi chú Nhịp\nNói xong là có chữ\n1.200 người dùng mỗi ngày", "Beat, a notes app\nSpeak and it types\n1,200 daily users"],
+    flow: ["1. Khách đặt hàng\n2. Xác nhận trong 5 phút\n3. Giao trong ngày", "1. The customer orders\n2. We confirm in 5 minutes\n3. Same-day delivery"],
+    chat: ["Hỏi: Quán cà phê yên tĩnh ở quận 3?\nĐáp: Tiệm Nhà Lá, mở tới 22 giờ, có góc làm việc", "Question: A quiet café nearby?\nAnswer: Leaf House, open until 10 pm, with desks"],
+    code: ["function tong(a, b) { return a + b }", "function sum(a, b) { return a + b }"], other: ["Tín hiệu ổn định", "Signal is stable"],
+  };
+  const hf = (it) => { const g = Object.keys(HF).find((k) => it.tags?.includes(k)) || "title", code = g === "code"; return { noFirst: 1,
+    fields: [f("content", code ? ["Đoạn mã muốn hiện", "The code to show"] : ["Chữ và số muốn hiện", "Words and numbers to show"], HF[g], { area: 4, m: code ? ["Đoạn mã", "The code"] : ["Chữ và số", "Words and numbers"], hint: ["Mỗi dòng một ý.", "One item per line."] }), len(...(it.preview ? [`${String(Math.round(it.preview.duration_s)).replace(".", ",")} giây`, `${Math.round(it.preview.duration_s)} seconds`] : ["6 giây", "6 seconds"]))],
+    rules: (c) => [c._("Mẫu có sẵn trong kho HyperFrames: cài về rồi thay nội dung, đừng dựng lại từ đầu.", "The template already exists in the HyperFrames catalog: install it and replace the content, do not rebuild it."), g === "map" && c._("Nếu nội dung của tôi thuộc nước khác với bản đồ mẫu, thay bằng bản đồ của nước đó và ghi nguồn dữ liệu bản đồ.", "If my content is about another country than the sample map, use a map of that country and name the map data source.")].filter(Boolean),
+    ...(g === "name" ? { note: ["Bảng tên thường đặt chồng lên cảnh quay. Có sẵn video thì đưa vào thư mục và nói với trợ lý.", "Name tags usually sit on top of footage. If you have a video, put it in the folder and tell the assistant."] } : {}) }; };
   function get(it) {
+    if (it.source === "hyperframes-templates") return { key: it.id, own: true, ...hf(it) };
     if (it.format) { const b = base(it.id); return { key: b, own: !!R[b], ...(R[b] || S["motion-prompt"]) }; }
     const own = P[it.id] || P[it.id.replace(/^(lux-\d+).*/, "$1")] || (it.id.startsWith("mg15-") ? P["mg15-"] : null);
     return { key: it.id, own: !!own, ...(own || S[it.source] || S["motion-prompt"]) };

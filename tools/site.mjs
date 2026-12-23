@@ -362,7 +362,7 @@ const plSource = Object.fromEntries(PL.sources.map((x) => [x.id, x]));
 const PLPREV = existsSync(join(ROOT, "prompt-library", "previews.json")) ? JSON.parse(readFileSync(join(ROOT, "prompt-library", "previews.json"), "utf8")) : {};
 if (existsSync(join(ROOT, "prompt-library", "media"))) cpSync(join(ROOT, "prompt-library", "media"), join(OUT, "prompt-library", "media"), { recursive: true });
 const plPreview = (id) => { const v = PLPREV[id]; return v ? { video: abs(`/prompt-library/${v.video}`), poster: abs(`/prompt-library/${v.poster}`), width: v.width, height: v.height, duration_s: v.duration_s, made: v.how, credit: v.credit } : null; };
-const plIndex = (it) => ({ id: it.id, title: it.title, summary: it.summary, source: it.source, license: it.license || plSource[it.source].license, lang: it.prompt.lang, has_vi: Boolean(it.prompt.vi), engines: it.engines, focus: it.focus, tags: it.tags || [], url: abs(pUrl("en", it.id)), json: abs(`/api/prompt-library/${it.id}.json`), source_url: it.source_url, preview: plPreview(it.id) });
+const plIndex = (it) => ({ id: it.id, title: it.title, summary: it.summary, source: it.source, license: it.license || plSource[it.source].license, lang: it.prompt.lang, has_vi: Boolean(it.prompt.vi), engines: it.engines, focus: it.focus, tags: it.tags || [], model: it.meta?.model ?? null, url: abs(pUrl("en", it.id)), json: abs(`/api/prompt-library/${it.id}.json`), source_url: it.source_url, preview: plPreview(it.id) });
 if (PL.items.length) {
   write("api/prompt-library.json", JSON.stringify({ name: `${config.name.en}: motion prompt library`, url: abs(plUrl("en")), note: "Openly licensed prompts imported from other collections, each with its source link and licence; Vietnamese translations by Motion Cookbook under the same licence as the original.", sources: PL.sources.map(({ notes, ...x }) => x), count: PL.items.length, items: PL.items.map(plIndex) }, null, 2) + "\n");
   for (const it of PL.items) write(`api/prompt-library/${it.id}.json`, JSON.stringify({ ...it, license: it.license || plSource[it.source].license, attribution: plSource[it.source].attribution, source_info: { name: plSource[it.source].name, url: plSource[it.source].url, license_url: plSource[it.source].license_url }, preview: plPreview(it.id) }, null, 2) + "\n");
@@ -383,7 +383,7 @@ ${relements.map((a) => `- [${a.title.en}](${abs(`/install/${a.id}.md`)}): ${a.su
 write("api/catalog.json", JSON.stringify({
   name: "motion-cookbook", url: abs("/"), generated_at: new Date().toISOString(), count: api.length,
   endpoints: { entry: abs("/api/entries/{id}.json"), registry: abs("/r/registry.json"), remotion_element: abs("/r/elements/{id}.json"), install: abs("/install/{id}.md"), llms: abs("/llms.txt") },
-  items: api.map((a) => ({ id: a.id, url: a.url, kind: a.kind, title: a.title, summary: a.summary, video_type: a.video_type, tags: a.tags, engine: a.engine, engine_version: a.engine_version, same_brief: a.same_brief, format: a.format, languages: a.languages, license: a.license, relationship: a.relationship, poster: a.preview.en.poster, entry_json: abs(`/api/entries/${a.id}.json`), install_md: abs(`/install/${a.id}.md`), checked_at: a.verification?.checked_at, status: a.verification?.status })),
+  items: api.map((a) => ({ id: a.id, url: a.url, kind: a.kind, title: a.title, summary: a.summary, video_type: a.video_type, tags: a.tags, engine: a.engine, engine_version: a.engine_version, same_brief: a.same_brief, format: a.format, languages: a.languages, license: a.license, relationship: a.relationship, model: a.made_by?.model ?? null, poster: a.preview.en.poster, entry_json: abs(`/api/entries/${a.id}.json`), install_md: abs(`/install/${a.id}.md`), checked_at: a.verification?.checked_at, status: a.verification?.status })),
 }, null, 2) + "\n");
 
 // ---------- install.md + llms ----------
@@ -634,6 +634,7 @@ const cmpData = (lang) => `<template id="cmp-data">${pairs.map((ids) => `<sectio
   const fontCss = faces;
   const page = buildWeb({
     root: ROOT, write, href, abs, config, LANGS, build, fontCss, fontPreload: fontFace,
+    colImages: Object.fromEntries(DIR.prompts.filter((d) => PREV[d.id]?.file).map((d) => [d.id, [PREV[d.id].source, PREV[d.id].credit, PREV[d.id].fetched]])),
     thumbs: Object.keys(PREV).filter((k) => PREV[k]?.file).sort(),
     // First engine of each directory item: a generated cover takes its tint from it.
     coverEngines: Object.fromEntries([...DIR.skills, ...DIR.prompts].map((d) => [d.id, d.engines?.[0] || ""])),

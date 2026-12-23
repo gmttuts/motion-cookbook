@@ -107,3 +107,25 @@ None were found among the imported items. The only overlap noted is in athemeroy
 ## Scripts
 
 The one-off import scripts are not kept in this repository.
+
+---
+
+## Update 2026-12-23: sources made with Claude Opus 5.6
+
+The exact commit of each is in `source.snapshot.commit` of its JSON file; licence texts are in `licenses/`.
+
+| Source id | Repository | Licence | Imported |
+|---|---|---|---|
+| snow-globe | anstapnever/snow-globe | MIT | 1 prompt and its film |
+| cab-9-chase | ezjones/cab-9-chase | MIT | 1 item (the author's messages over three rounds) and its film |
+| millzach-agent-demos | millZach/agent-demos | MIT | 2 prompts whose finished run used Claude Opus 5.6, and their films |
+| film-director | nocodehack/film-director | Apache-2.0 | 8 step prompts; the pictures in `docs/img` are not covered by the licence and were not copied |
+
+| lumreels | lumtekvn/lumreels | MIT | 163 vertical video styles (Vietnamese and English text, both by the author) and their sample videos |
+| hyperframes-templates | heygen-com/hyperframes, `registry/blocks` | Apache-2.0 | prompts of our own for the finished templates; the templates are installed from the catalog, not copied |
+
+LumReels sample videos are not in its repository. We take them as MIT because the page that shows them says "© 2026 Lumtek · Giấy phép MIT" and THIRD_PARTY_NOTICES.md says the demo media are renders made by LumReels itself. If Lumtek disagrees, remove `media/lumreels/` and its entries in `previews.json`.
+
+The model named on the site is always the one the author states. A source that names none shows none.
+
+Looked at and only linked in `directory/prompts.json`: lists whose works belong to other creators. Left out: lists run by API resellers, non-commercial or missing licences, works showing a real person's likeness, and films with distressing content.

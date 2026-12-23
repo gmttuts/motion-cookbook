@@ -9,7 +9,7 @@ This entry is an fframes port of the `bar-chart-reveal` entry, which is a modifi
 
 ## What changed (Apache-2.0 §4(b))
 
-Every change listed in the `bar-chart-reveal` entry's NOTICE.md (https://github.com/gmttuts/motion-cookbook/blob/main/entries/bar-chart-reveal/NOTICE.md) applies here too. On top of those:
+Every change listed in the `bar-chart-reveal` entry's NOTICE.md (https://github.com/gmttuts/motioncookbook/blob/main/entries/bar-chart-reveal/NOTICE.md) applies here too. On top of those:
 
 | # | Change | Why |
 |---|---|---|

@@ -9,7 +9,7 @@ This entry is a Remotion port of the `lower-third-mask` entry, which is itself a
 
 ## What changed (Apache-2.0 §4(b))
 
-All changes listed in the `lower-third-mask` entry's NOTICE.md (https://github.com/gmttuts/motion-cookbook/blob/main/entries/lower-third-mask/NOTICE.md) apply. On top of them:
+All changes listed in the `lower-third-mask` entry's NOTICE.md (https://github.com/gmttuts/motioncookbook/blob/main/entries/lower-third-mask/NOTICE.md) apply. On top of them:
 
 | # | Change | Why |
 |---|---|---|

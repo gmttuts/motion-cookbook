@@ -13,6 +13,8 @@
 .k-res b{font-weight:500}
 .k-res .ic{width:17px;height:17px;color:var(--accent)}
 .k-res span{color:var(--ink-3)}
+.k-res .k-model a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2,var(--line))}
+.k-res .k-model a:hover{color:var(--accent)}
 .k-res span::before{content:"·";margin-right:7px}
 .k-vid{position:relative;border-radius:14px;overflow:hidden;background:#0c0d10}
 .k-fr{position:relative;width:100%;height:100%}

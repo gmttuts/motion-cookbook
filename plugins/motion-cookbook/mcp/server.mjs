@@ -105,7 +105,7 @@ async function searchPrompts({ query = "", engine, focus, source, vietnamese, li
     total: scored.length,
     note: plCache.data.note,
     sources: plCache.data.sources.map((x) => ({ id: x.id, name: x.name, license: x.license, url: x.url })),
-    items: scored.slice(0, Math.max(1, Math.min(50, limit))).map(({ it }) => ({ id: it.id, title: it.title, summary: it.summary, source: it.source, license: it.license, has_vi: it.has_vi, engines: it.engines, focus: it.focus, url: it.url, preview_video: it.preview?.video || null })),
+    items: scored.slice(0, Math.max(1, Math.min(50, limit))).map(({ it }) => ({ id: it.id, title: it.title, summary: it.summary, source: it.source, license: it.license, made_with_model: it.model ?? null, has_vi: it.has_vi, engines: it.engines, focus: it.focus, url: it.url, preview_video: it.preview?.video || null })),
   };
 }
 
@@ -122,7 +122,7 @@ async function getEntry({ id }) {
 const TOOLS = [
   {
     name: "search_prompts",
-    description: "Search Motion Cookbook's prompt library: about 900 openly licensed (CC0, MIT, CC BY) motion prompts imported from other collections (AI CSS Animations, motion-prompt, mg-styles-15, Lucian UI prompts…), many with full Vietnamese translations. Returns ids, titles and summaries in Vietnamese and English; call get_prompt for the text. Matching ignores Vietnamese diacritics.",
+    description: "Search Motion Cookbook's prompt library: over 1,100 openly licensed (CC0, MIT, Apache-2.0, CC BY) motion prompts imported from other collections (AI CSS Animations, motion-prompt, mg-styles-15, Lucian UI prompts…), many with full Vietnamese translations. Returns ids, titles and summaries in Vietnamese and English; call get_prompt for the text. Matching ignores Vietnamese diacritics.",
     inputSchema: {
       type: "object",
       properties: {

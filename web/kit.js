@@ -23,7 +23,7 @@
   const REMOTION_LIC = "https://www.remotion.dev/docs/license";
 
   /* ---------- state ---------- */
-  const kindOf = (it) => (it.source === "youtube-ai-motion-graphics" ? "step" : window.MC_KIND(it));
+  const kindOf = (it) => (window.MC_STEP(it) ? "step" : window.MC_KIND(it));
   const aspectOf = (it) => { const f = it.format || it.preview; if (!f) return "16:9"; const r = f.width / f.height; return r < 0.9 ? "9:16" : it.format && r < 1.1 ? "1:1" : "16:9"; };
   const onLang = (st) => st.set.lang || st.lang;
   const isVideoState = (st) => st.kind === "video" || (st.kind === "fx" && st.set.use === "video");
@@ -74,7 +74,7 @@
         add(_("Tôi chưa điền gì. Trước khi làm, hãy hỏi tôi các mục sau trong một lần, rồi chờ tôi trả lời:\n", "I have not filled anything in. Before you start, ask me for all of the following in one go, then wait for my answer:\n"));
         R.miss.forEach((q) => li({ v: P(q.ask) ? askOf(q).charAt(0).toUpperCase() + askOf(q).slice(1) : lab(q) }));
         R.skip.forEach((q) => li({ v: lab(q) }, q.quiet || k === "step" ? _(" (không bắt buộc)", " (optional)") : _(" (không bắt buộc, không có thì bỏ phần đó)", " (optional: if I have none, leave that part out)")));
-        if (k !== "step") add(_("Đã chọn sẵn, tôi có thể đổi khi trả lời:\n", "Already chosen, and I may change it when I answer:\n"));
+        if (k !== "step" && !(form.noColor && !R.all.some((q) => q.sel && !q.pick))) add(_("Đã chọn sẵn, tôi có thể đổi khi trả lời:\n", "Already chosen, and I may change it when I answer:\n"));
         R.all.filter((q) => q.sel && !q.pick).forEach(item1); colour(); return;
       }
       if (R.mode === "trial") { H("NỘI DUNG THỬ, CÒN VÍ DỤ", "TRIAL CONTENT, STILL WITH EXAMPLES"); add(_("Đây là bản làm thử. Mục ghi (ví dụ) không phải thông tin thật của tôi: cứ dùng để dựng thử, và nhắc tôi thay khi giao.\n", "This is a trial. Items marked (example) are not my real details: use them for the trial, and remind me to replace them when you deliver.\n")); }
@@ -120,6 +120,7 @@
       add(_(`Giúp tôi một bước khi làm video: “${title}”. Yêu cầu của bước này nằm ở cuối tin nhắn. Tôi không biết code. ${plain}\n\n`, `Help me with one step of making a video: “${title}”. What the step asks for is at the end of this message. I do not write code. ${plain}\n\n`));
       content(); add("\n"); rule();
       li(_("Yêu cầu bên dưới là một bước trong một chuỗi việc. Nếu nó cần thứ tôi chưa có (bản chép lời, bảng minh hoạ, template, file checks.md), nói tôi biết cần làm gì trước, đừng tự bịa ra.", "The request below is one step in a chain. If it needs something I do not have yet (a transcript, boards, a template, a checks.md file), tell me what to do first. Do not make it up."));
+      if (form.sq && /\[[^\]]+\]/.test(raw)) li(_("Chữ trong [ngoặc vuông] là chỗ trống, lấy từ nội dung ở trên; thiếu thì hỏi tôi.", "Words in [square brackets] are blanks, filled from my content above; ask me if something is missing."));
       li(_(`Chữ hiện trên hình bằng ${tongue}.`, `On-screen text is in ${tongue}.`)); translate();
       if (web) li(_("Đây là khung chat trên web: việc nào phải chạy trên máy tính thì nói rõ, đừng nói là đã làm.", "This is a web chat: if something has to run on a computer, say so. Do not claim it is done."));
       add("\n"); H("CÁCH GIAO", "HOW TO DELIVER");
@@ -471,7 +472,9 @@
     return `<div class="k-vid${tall ? " tall" : ""}" id="k-vid"${tall ? "" : ` style="aspect-ratio:${w}/${h}"`}><div class="k-fr"${tall ? ` style="aspect-ratio:${w}/${h}"` : ""}><img src="${esc(poster)}" alt=""><video id="rvid" controls muted loop playsinline preload="metadata"${still() ? "" : " autoplay"} poster="${esc(poster)}" src="${esc(video)}" aria-label="${esc(L.vid + title)}"></video><i class="k-spot" hidden></i></div></div>`;
   }
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const resHTML = (it) => { const k = window.MC_KIND(it), l = MC.lang; return `${ic(k)}<b>${esc(window.MC_RESULT(it, l))}${k === "web" ? (l === "en" ? ", not a video" : ", không phải video") : ""}</b>`; };
+  /** "Made with Claude Opus 5.6", linked to everything made with that model. */
+  const modelHTML = (it) => { const m = window.MC_MODEL(it); return m ? `<span class="k-model">${MC.lang === "en" ? "Made with" : "Làm bằng"} <a href="${esc(MC.withLang(`prompt-library.html?get=all&model=${m.id}&media=all`))}">${esc(m.name)}</a></span>` : ""; };
+  const resHTML = (it) => { const k = window.MC_KIND(it), l = MC.lang; return `${ic(k)}<b>${esc(window.MC_RESULT(it, l))}${k === "web" ? (l === "en" ? ", not a video" : ", không phải video") : ""}</b>${modelHTML(it)}`; };
   /** One card for the "similar templates" rows: picture, title, what you get. */
   function card(it, href, media) {
     const title = esc(MC.pick(it.title)), k = window.MC_KIND(it);

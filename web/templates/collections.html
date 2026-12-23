@@ -638,7 +638,7 @@ a.link:hover{text-decoration:underline}
       <button class="iconbtn theme-t" type="button" data-theme-toggle aria-label="Đổi giao diện sáng/tối" data-i18n-attr="aria-label:theme.toggle">
         <svg class="ic i-sun"><use href="#i-sun"/></svg><svg class="ic i-moon"><use href="#i-moon"/></svg>
       </button>
-      <a class="iconbtn gh" href="https://github.com/gmttuts/motion-cookbook" rel="noopener" aria-label="GitHub: gmttuts/motion-cookbook"><svg class="ic"><use href="#i-gh"/></svg></a>
+      <a class="iconbtn gh" href="https://github.com/gmttuts/motioncookbook" rel="noopener" aria-label="GitHub: gmttuts/motioncookbook"><svg class="ic"><use href="#i-gh"/></svg></a>
       <button class="iconbtn menubtn" type="button" data-open-menu aria-label="Mở menu" data-i18n-attr="aria-label:menu.open" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -653,7 +653,7 @@ a.link:hover{text-decoration:underline}
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
+      <a href="https://github.com/gmttuts/motioncookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
     </nav>
     <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px">
       <span data-i18n="theme.label">Giao diện</span>
@@ -702,7 +702,7 @@ a.link:hover{text-decoration:underline}
       <h2 class="sr" id="howto-h" data-i18n="co.howH">Danh sách này được làm thế nào</h2>
       <div><h3><svg class="ic"><use href="#i-out"/></svg><span data-i18n="co.how1h">Ở trang gốc</span></h3><p data-i18n="co.how1p">Chúng tôi chỉ viết mô tả và dẫn liên kết. Prompt, video và ảnh thuộc về tác giả, bạn xem ở trang của họ.</p></div>
       <div><h3><svg class="ic"><use href="#i-lib"/></svg><span data-i18n="co.how2h">Có sẵn ở đây</span></h3><p id="how2p"></p><a class="link" href="prompt-library.html" data-keep-lang data-i18n="co.how2a">Xem tất cả mẫu →</a></div>
-      <div><h3><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="co.how3h">Biết một nơi hay?</span></h3><p data-i18n="co.how3p">Gửi liên kết qua GitHub (cần có tài khoản GitHub). Chúng tôi kiểm tra giấy phép trước khi thêm.</p><a class="link" href="https://github.com/gmttuts/motion-cookbook/issues/new" rel="noopener" data-i18n="co.how3a">Đề xuất một nơi ↗</a></div>
+      <div><h3><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="co.how3h">Biết một nơi hay?</span></h3><p data-i18n="co.how3p">Gửi liên kết qua GitHub (cần có tài khoản GitHub). Chúng tôi kiểm tra giấy phép trước khi thêm.</p><a class="link" href="https://github.com/gmttuts/motioncookbook/issues/new" rel="noopener" data-i18n="co.how3a">Đề xuất một nơi ↗</a></div>
     </section>
   </div>
 </main>
@@ -749,9 +749,9 @@ a.link:hover{text-decoration:underline}
       <ul>
         <li><a href="about.html#method" data-keep-lang data-i18n="foot.method">Giới thiệu và phương pháp</a></li>
         <li><a href="about.html#sources" data-keep-lang data-i18n="foot.sources">Nguồn và giấy phép</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook/issues" rel="noopener" data-i18n="foot.takedown">Yêu cầu gỡ nội dung</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook/issues/new" rel="noopener" data-i18n="foot.suggest">Đề xuất prompt hoặc skill</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook/issues" rel="noopener" data-i18n="foot.takedown">Yêu cầu gỡ nội dung</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook/issues/new" rel="noopener" data-i18n="foot.suggest">Đề xuất prompt hoặc skill</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook" rel="noopener">GitHub</a></li>
       </ul>
     </div>
     <div class="base">
@@ -794,7 +794,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fold = (x) => String(x ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
-const fixUrl = (u) => (u ? String(u).replace(/^https?:\/\/(127\.0\.0\.1:\d+|localhost:\d+|gmtcity\.com\/motion-cookbook)/, SITE) : u);
+const fixUrl = (u) => (u ? String(u).replace(/^https?:\/\/(127\.0\.0\.1:\d+|localhost:\d+|gmtcity\.com\/motion-?cookbook)/, SITE) : u);
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const canHover = matchMedia("(hover: hover) and (pointer: fine)");
@@ -873,7 +873,7 @@ const L = {
   },
   madeShort: { vi: { rendered: "render từ mã MIT của tác giả", "author-film": "phim của tác giả", "recorded-demo": "demo do tác giả ghi", "author-gif": "cắt từ GIF của tác giả" }, en: { rendered: "rendered from author's MIT code", "author-film": "author's film", "recorded-demo": "author's recorded demo", "author-gif": "cut from author's GIF" } },
   langName: { vi: { en: "tiếng Anh", pt: "tiếng Bồ Đào Nha", zh: "tiếng Trung", vi: "tiếng Việt", ja: "tiếng Nhật" }, en: { en: "English", pt: "Portuguese", zh: "Chinese", vi: "Vietnamese", ja: "Japanese" } },
-  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library" },
+  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library", "snow-globe": "Snow Globe", "cab-9-chase": "Cab 9 Chase", "millzach-agent-demos": "Agent demos", "film-director": "film-director", "lumreels": "LumReels", "hyperframes-templates": "HyperFrames" },
   lic: { "CC0-1.0": "CC0 1.0", "CC-BY-4.0": "CC BY 4.0" },
 };
 let lang = params().get("lang") === "en" ? "en" : "vi";
@@ -1387,7 +1387,7 @@ function render() {
   filtered = items.filter((s) => matchQ(s) && pass(s)).sort(sorters[st.sort] || sorters.rec); writeURL();
   const n = filtered.length, shown = Math.min(st.shown, n);
   const imp = items.filter((c) => c._src);
-  $("#counts").innerHTML = t("cnt", items.length, imp.length, MC.fmtInt(PL.items.length), items.filter((c) => c.price === "free").length, fmtDate(items[0].checked)).map((x) => `<span>${x}</span>`).join("");
+  $("#counts").innerHTML = t("cnt", items.length, imp.length, MC.fmtInt(PL.items.length), items.filter((c) => c.price === "free").length, fmtDate(items.map((c) => c.checked).sort().at(-1))).map((x) => `<span>${x}</span>`).join("");
   const lics = [...new Set(PL.sources.map((s) => (L.lic[s.license] || s.license)))].join(", ");
   $("#how2p").textContent = t("how2p", PL.sources.length, MC.fmtInt(PL.items.length), lics);
   // mode segment: the page's main split (imported vs link only), with live counts
@@ -1444,7 +1444,7 @@ function cardHTML(c) {
       <div class="l1"><h3><a href="${withLang("collections.html?id=" + encodeURIComponent(c.id))}" data-open="${esc(c.id)}">${esc(c.name)}</a></h3>${c.official ? `<svg class="ic off" role="img" aria-label="${esc(t("official"))}"><title>${esc(t("official"))}</title><use href="#i-shield"/></svg>` : ""}</div>
       <div class="by">${esc(c.author)}</div>
       <p class="sum">${esc(pick(c.summary))}</p>
-      <div class="tags">${licBadge(c)}<span class="badge${c.price !== "free" ? " info" : ""}">${esc(lab("price", c.price))}</span><span class="badge" title="${esc(c.language.map((x) => lab("langName", x)).join(", "))}">${esc(langCodes(c))}</span>${c.stars != null ? `<span class="st" title="${esc(t("dStars"))}"><svg class="ic"><use href="#i-star"/></svg>${fmtNum(c.stars)}</span>` : ""}</div>
+      <div class="tags">${(c.models || []).map((m) => `<span class="badge">${esc(m.replace(/^Claude /, ""))}</span>`).join("")}${licBadge(c)}<span class="badge${c.price !== "free" ? " info" : ""}">${esc(lab("price", c.price))}</span><span class="badge" title="${esc(c.language.map((x) => lab("langName", x)).join(", "))}">${esc(langCodes(c))}</span>${c.stars != null ? `<span class="st" title="${esc(t("dStars"))}"><svg class="ic"><use href="#i-star"/></svg>${fmtNum(c.stars)}</span>` : ""}</div>
     </div></div>${foot}</li>`;
 }
 function rowHTML(c) {
@@ -1545,7 +1545,7 @@ async function init() {
     for (const it of pl.items) { const s = bySrc.get(it.source); if (!s) continue; s.n++; if (it.has_vi) s.nVi++; if (it.preview) { s.nVid++; if (!s.sample || (!s.sample.has_vi && it.has_vi)) s.sample = it; } }
     for (const c of items) { const s = [...bySrc.values()].find((s) => norm(s.url) === norm(c.url) || (c.repo && norm(s.url) === norm("github.com/" + c.repo))); c._src = s || null; }
     const lc = {}; items.forEach((c) => c.language.forEach((l) => (lc[l] = (lc[l] || 0) + 1))); LANGS = Object.keys(lc).sort((a, b) => lc[b] - lc[a]);
-    docs = new Map(items.map((c) => [c.id, fold([c.name, c.author, c.repo, c.url, c.summary.vi, c.summary.en, c.kind, L.kind.vi[c.kind], L.kind.en[c.kind], c.engines.join(" "), c.engines.map((x) => lab("engine", x)).join(" "), c.focus.map((f) => L.focus.vi[f] + " " + L.focus.en[f]).join(" "), c.agents.join(" "), c.size, c._src ? c._src.name : ""].join(" "))]));
+    docs = new Map(items.map((c) => [c.id, fold([c.name, c.author, c.repo, c.url, c.summary.vi, c.summary.en, c.kind, L.kind.vi[c.kind], L.kind.en[c.kind], c.engines.join(" "), c.engines.map((x) => lab("engine", x)).join(" "), c.focus.map((f) => L.focus.vi[f] + " " + L.focus.en[f]).join(" "), c.agents.join(" "), c.size, (c.models || []).join(" "), c._src ? c._src.name : ""].join(" "))]));
     render(); if (st.id) openDrawer(st.id);
   } catch (e) { console.warn(e); $("#results").innerHTML = `<div class="notice">${esc(t("loadErr"))}</div>`; }
 }

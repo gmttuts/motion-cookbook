@@ -357,15 +357,19 @@ a.link:hover{text-decoration:underline}
 .pagehead .lead{font-size:16px;line-height:1.55;max-width:68ch;margin-top:8px}
 
 /* the three results */
-.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-bottom:1px solid var(--line)}
-.kinds button{position:relative;display:flex;flex-direction:column;gap:4px;padding:0 0 18px;border:0;background:none;text-align:left;color:var(--ink-3)}
-.kinds button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease-out)}
-.kinds button[aria-pressed=true]::after{transform:none}
-.kinds button:hover .k-t,.kinds button[aria-pressed=true] .k-t{color:var(--ink)}
-.kinds button[aria-pressed=true] .k-p{color:var(--ink-2)}
-.k-t{display:flex;align-items:baseline;gap:9px;font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.018em;color:var(--ink-2)}
-.k-t .n{font:500 14px var(--mono);letter-spacing:0;color:var(--ink-3)}
-.k-p{font-size:14.5px;line-height:1.5;text-wrap:pretty;max-width:38ch}
+.kinds-h{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kinds button{position:relative;display:grid;grid-template-columns:124px minmax(0,1fr);gap:0 16px;align-items:center;padding:10px 14px 10px 10px;border:1px solid var(--line-2);border-radius:14px;background:var(--bg);text-align:left;color:var(--ink-2);cursor:pointer;transition:border-color .16s,background-color .16s,box-shadow .16s}
+.kinds button:hover{border-color:var(--ink-3);box-shadow:0 2px 10px rgb(0 0 0/.07)}
+.kinds button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.kinds button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--accent-soft)}
+.kinds .media{width:124px;aspect-ratio:1/.86;border-radius:9px}
+.k-tx{display:grid;gap:3px;min-width:0}
+.k-t{display:flex;align-items:baseline;gap:8px;font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.k-p{font-size:13.5px;line-height:1.45;text-wrap:pretty}
+.k-go{display:inline-flex;align-items:center;gap:5px;margin-top:3px;font-size:13.5px;font-weight:600;color:var(--accent)}
+.k-go .ic{width:14px;height:14px;transition:transform .16s}
+.kinds button:hover .k-go .ic-r{transform:translateX(3px)}
 .k-now{display:none}
 
 /* search, filters, the technical switch */
@@ -417,6 +421,9 @@ a.link:hover{text-decoration:underline}
 .tgrid .media{aspect-ratio:16/10;border-radius:10px}
 .tgrid .media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent);pointer-events:none}
 .media.tall{background:#0d0f14}.media.tall img,.media.tall video{object-fit:contain}
+.media.tall::before{content:"";position:absolute;inset:-14%;background:var(--p) center/cover;filter:blur(16px) brightness(.72) saturate(1.15)}
+/* a list of vertical videos gets vertical cards */
+.tgrid.v{grid-template-columns:repeat(5,minmax(0,1fr))}.tgrid.v .media{aspect-ratio:9/14}.tgrid.v .media.tall img,.tgrid.v .media.tall video{object-fit:cover}.tgrid.v .media.tall::before{content:none}.tgrid.v .media:not(.tall){background:#0d0f14}.tgrid.v .media:not(.tall) img,.tgrid.v .media:not(.tall) video{object-fit:contain}
 .tgrid .pcard:hover .media,.tgrid .pcard:hover .nopv{box-shadow:0 0 0 2px var(--ink)}
 .tgrid h3{margin-top:12px;font-size:16px;line-height:1.35;font-weight:600;letter-spacing:-.008em}
 .tgrid .pcard:hover h3 a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -518,13 +525,15 @@ a.link:hover{text-decoration:underline}
   #fsheet .grab{display:none}
   .fp-g{padding:0 6px}
 }
-@media (max-width:1180px){.browse{grid-template-columns:minmax(0,1fr) 380px}.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1180px){.kinds button{grid-template-columns:88px minmax(0,1fr)}.kinds .media{width:88px;aspect-ratio:1/1.1}.browse{grid-template-columns:minmax(0,1fr) 380px}.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.tgrid.v{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:760px){
   .desk-only{display:none!important}
   .mobile-only{display:inline-flex!important}
   .pagehead{padding:20px 0 14px}.pagehead h1{font-size:31px}.pagehead .lead{font-size:15px}
-  .kinds{grid-template-columns:auto auto auto;justify-content:space-between;gap:0 10px}
-  .kinds .k-p,.kinds .k-t .n{display:none}.kinds button{padding:10px 0 13px;min-height:46px}.k-t{font-size:16px;white-space:nowrap}
+  .kinds{gap:8px}.kinds .k-p{display:none}
+  .kinds button{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:6px 6px 10px;border-radius:12px}
+  .kinds .media{width:100%;aspect-ratio:16/11;border-radius:8px}
+  .k-tx{gap:2px;padding:0 3px}.k-t{font-size:14.5px;letter-spacing:-.02em}.k-go{margin:0;font-size:13px;font-weight:500}.kinds button[aria-pressed=false] .k-go{color:var(--ink-3)}.kinds button[aria-pressed=false] .k-go .ic{display:none}
   .k-now{display:block;margin-top:12px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
   .tb{padding:10px 0}
   .tb-row .field{max-width:none}.tb-row .field input{height:46px;font-size:16px}.tb-row .field kbd{display:none}
@@ -541,7 +550,7 @@ a.link:hover{text-decoration:underline}
   .acts-f .chip{height:40px}.acts-f .linkb,.also .linkb{min-height:32px}
   .browse{grid-template-columns:1fr;padding-top:14px}
   .pane{display:none}
-  .tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .tgrid,.tgrid.v{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
   .tgrid h3{font-size:15px;margin-top:9px}.c-res{font-size:13.5px}.c-l{min-height:0}
   .nopv{padding:11px}.nopv p{font-size:13px;line-height:1.5;-webkit-line-clamp:4}
   .c-acts .btn{min-height:44px}
@@ -617,7 +626,7 @@ a.link:hover{text-decoration:underline}
       <button class="iconbtn theme-t" type="button" data-theme-toggle aria-label="Đổi giao diện sáng/tối" data-i18n-attr="aria-label:theme.toggle">
         <svg class="ic i-sun"><use href="#i-sun"/></svg><svg class="ic i-moon"><use href="#i-moon"/></svg>
       </button>
-      <a class="iconbtn gh" href="https://github.com/gmttuts/motion-cookbook" rel="noopener" aria-label="GitHub: gmttuts/motion-cookbook"><svg class="ic"><use href="#i-gh"/></svg></a>
+      <a class="iconbtn gh" href="https://github.com/gmttuts/motioncookbook" rel="noopener" aria-label="GitHub: gmttuts/motioncookbook"><svg class="ic"><use href="#i-gh"/></svg></a>
       <button class="iconbtn menubtn" type="button" data-open-menu aria-label="Mở menu" data-i18n-attr="aria-label:menu.open" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -632,7 +641,7 @@ a.link:hover{text-decoration:underline}
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
-      <a href="https://github.com/gmttuts/motion-cookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
+      <a href="https://github.com/gmttuts/motioncookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
     </nav>
     <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px">
       <span data-i18n="theme.label">Giao diện</span>
@@ -647,10 +656,11 @@ a.link:hover{text-decoration:underline}
       <h1 class="x" data-i18n="pl.title">Mẫu</h1>
       <p class="lead" data-i18n="pl.lead">Xem trước, thích mẫu nào thì mở mẫu đó, điền nội dung của bạn rồi dán vào trợ lý AI. Tất cả miễn phí và có ghi nguồn.</p>
     </header>
-    <div class="kinds" id="kinds" role="group" aria-label="Bạn muốn nhận được gì" data-i18n-attr="aria-label:pl.kinds">
-      <button type="button" data-get="video" aria-pressed="true"><span class="k-t"><span class="x" data-i18n="k.video">Video</span><span class="n"></span></span><span class="k-p" data-i18n="k.videoP">File MP4 để đăng, trình chiếu hoặc đưa vào phần mềm dựng phim.</span></button>
-      <button type="button" data-get="web" aria-pressed="false"><span class="k-t"><span class="x" data-i18n="k.web">Hiệu ứng web</span><span class="n"></span></span><span class="k-p" data-i18n="k.webP">Nút, menu, nền động chạy ngay trong trình duyệt. Không phải file video.</span></button>
-      <button type="button" data-get="fx" aria-pressed="false"><span class="k-t"><span class="x" data-i18n="k.fx">Chuyển động lẻ</span><span class="n"></span></span><span class="k-p" data-i18n="k.fxP">Một kiểu chuyển động để ghép thêm vào video hoặc trang web đang làm.</span></button>
+    <p class="kinds-h" id="kinds-h" data-i18n="pl.kinds">Bạn cần loại nào? Bấm để đổi nhóm.</p>
+    <div class="kinds" id="kinds" role="group" aria-labelledby="kinds-h">
+      <button type="button" data-get="video" data-hover-host aria-pressed="true"><span class="media" data-kpic="video"></span><span class="k-tx"><span class="k-t"><span class="x" data-i18n="k.video">Video</span></span><span class="k-p" data-i18n="k.videoP">File MP4 để đăng, trình chiếu hoặc dựng phim.</span><span class="k-go"></span></span></button>
+      <button type="button" data-get="web" data-hover-host aria-pressed="false"><span class="media" data-kpic="web"></span><span class="k-tx"><span class="k-t"><span class="x" data-i18n="k.web">Hiệu ứng web</span></span><span class="k-p" data-i18n="k.webP">Nút, menu, nền động chạy trong trình duyệt.</span><span class="k-go"></span></span></button>
+      <button type="button" data-get="fx" data-hover-host aria-pressed="false"><span class="media" data-kpic="fx"></span><span class="k-tx"><span class="k-t"><span class="x" data-i18n="k.fx">Chuyển động lẻ</span></span><span class="k-p" data-i18n="k.fxP">Một chuyển động để ghép vào video hay trang web.</span><span class="k-go"></span></span></button>
     </div>
     <p class="k-now" id="k-now"></p>
   </div>
@@ -734,9 +744,9 @@ a.link:hover{text-decoration:underline}
       <ul>
         <li><a href="about.html#method" data-keep-lang data-i18n="foot.method">Giới thiệu và phương pháp</a></li>
         <li><a href="about.html#sources" data-keep-lang data-i18n="foot.sources">Nguồn và giấy phép</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook/issues" rel="noopener" data-i18n="foot.takedown">Yêu cầu gỡ nội dung</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook/issues/new" rel="noopener" data-i18n="foot.suggest">Đề xuất prompt hoặc skill</a></li>
-        <li><a href="https://github.com/gmttuts/motion-cookbook" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook/issues" rel="noopener" data-i18n="foot.takedown">Yêu cầu gỡ nội dung</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook/issues/new" rel="noopener" data-i18n="foot.suggest">Đề xuất prompt hoặc skill</a></li>
+        <li><a href="https://github.com/gmttuts/motioncookbook" rel="noopener">GitHub</a></li>
       </ul>
     </div>
     <div class="base">
@@ -779,7 +789,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fold = (x) => String(x ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
-const fixUrl = (u) => (u ? String(u).replace(/^https?:\/\/(127\.0\.0\.1:\d+|localhost:\d+|gmtcity\.com\/motion-cookbook)/, SITE) : u);
+const fixUrl = (u) => (u ? String(u).replace(/^https?:\/\/(127\.0\.0\.1:\d+|localhost:\d+|gmtcity\.com\/motion-?cookbook)/, SITE) : u);
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const canHover = matchMedia("(hover: hover) and (pointer: fine)");
@@ -858,7 +868,7 @@ const L = {
   },
   madeShort: { vi: { rendered: "render từ mã MIT của tác giả", "author-film": "phim của tác giả", "recorded-demo": "demo do tác giả ghi", "author-gif": "cắt từ GIF của tác giả" }, en: { rendered: "rendered from author's MIT code", "author-film": "author's film", "recorded-demo": "author's recorded demo", "author-gif": "cut from author's GIF" } },
   langName: { vi: { en: "tiếng Anh", pt: "tiếng Bồ Đào Nha", zh: "tiếng Trung", vi: "tiếng Việt", ja: "tiếng Nhật" }, en: { en: "English", pt: "Portuguese", zh: "Chinese", vi: "Vietnamese", ja: "Japanese" } },
-  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library" },
+  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library", "snow-globe": "Snow Globe", "cab-9-chase": "Cab 9 Chase", "millzach-agent-demos": "Agent demos", "film-director": "film-director", "lumreels": "LumReels", "hyperframes-templates": "HyperFrames" },
   lic: { "CC0-1.0": "CC0 1.0", "CC-BY-4.0": "CC BY 4.0" },
 };
 let lang = params().get("lang") === "en" ? "en" : "vi";
@@ -1279,8 +1289,8 @@ window.MC = { THUMBS, $, $$, esc, fold, fixUrl, t, lab, L, S, get lang() { retur
 const { $, $$, esc, t, lab, L, pick, withLang } = MC;
 Object.assign(MC.S.vi, {
   "pl.title": "Mẫu", "pl.lead": "Xem trước, thích mẫu nào thì mở mẫu đó, điền nội dung của bạn rồi dán vào trợ lý AI. Tất cả miễn phí và có ghi nguồn.",
-  "pl.kinds": "Bạn muốn nhận được gì", "k.video": "Video", "k.web": "Hiệu ứng web", "k.fx": "Chuyển động lẻ",
-  "k.videoP": "File MP4 để đăng, trình chiếu hoặc đưa vào phần mềm dựng phim.", "k.webP": "Nút, menu, nền động chạy ngay trong trình duyệt. Không phải file video.", "k.fxP": "Một kiểu chuyển động để ghép thêm vào video hoặc trang web đang làm.",
+  "pl.kinds": "Bạn cần loại nào? Bấm để đổi nhóm.", kOn: (n) => `Đang xem ${n} mẫu`, kGo: (n) => `Xem ${n} mẫu`, kGoS: (n) => `${n} mẫu`, "k.video": "Video", "k.web": "Hiệu ứng web", "k.fx": "Chuyển động lẻ",
+  "k.videoP": "File MP4 để đăng, trình chiếu hoặc dựng phim.", "k.webP": "Nút, menu, nền động chạy trong trình duyệt.", "k.fxP": "Một chuyển động để ghép vào video hay trang web.",
   "pl.searchLabel": "Tìm trong các mẫu", "pl.ph": "Tìm: nút bấm, biểu đồ, phụ đề…", phM: "Nút bấm, biểu đồ…", "pl.filters": "Bộ lọc", "pl.sort": "Sắp xếp", "pl.view": "Kiểu xem", "pl.list": "Danh sách", "pl.grid": "Lưới", "pl.preview": "Xem trước", "pl.topics": "Nhóm",
   "pl.detail": "Chi tiết kỹ thuật", "pl.detailM": "Hiện chi tiết kỹ thuật trên thẻ", "pl.srcs": "Nguồn và giấy phép", "pl.method": "Cách chúng tôi chọn và kiểm tra nguồn", "pl.clear": "Xoá bộ lọc",
   sortRec: "Đề xuất", sortAz: "Tên A–Z", sortSrc: "Theo nguồn", all: "Tất cả",
@@ -1288,7 +1298,7 @@ Object.assign(MC.S.vi, {
   cntQ: (q) => ` khớp “${q}”`, addNone: (n) => `Kèm ${n} mẫu chưa có video xem trước`, moreN: (n) => `Xem thêm ${n} mẫu`, showN: (n) => `Xem ${n} mẫu`,
   also: "Cũng khớp:", seeAll3: "xem cả ba loại", elsewhere: (q) => `Không có mẫu nào khớp “${q}” trong phần bạn đang chọn. Dưới đây là các mẫu khớp ở phần khác.`, better: (q) => `Mẫu khớp nhất với “${q}” nằm ở loại khác, nên đang hiện cả ba loại.`, near: (q) => `Không thấy “${q}”. Dưới đây là các mẫu có tên gần giống.`,
   noPvS: ", chưa có video", rawCopy: "Chép prompt gốc", instCopy: "Chép lệnh cài", toastPrompt: "Đã chép prompt. Giờ dán vào trợ lý AI của bạn.", copyFail: "Chưa chép được. Mở mẫu rồi chép ở đó nhé.",
-  fGet: "Bạn nhận được", getAll: "Cả ba loại", fMedia: "Xem trước", mVideo: "Có video", mNone: "Chưa có video", mAll: "Cả hai", fLang: "Ngôn ngữ", viFull: "Có bản tiếng Việt đầy đủ", fUse: "Dùng cho", fEngine: "Công nghệ", fEngineS: "cho người biết code", fSource: "Nguồn", fLic: "Giấy phép", rmF: "Bỏ lọc",
+  fGet: "Bạn nhận được", getAll: "Cả ba loại", fMedia: "Xem trước", mVideo: "Có video", mNone: "Chưa có video", mAll: "Cả hai", fLang: "Ngôn ngữ", viFull: "Có bản tiếng Việt đầy đủ", fUse: "Dùng cho", fEngine: "Công nghệ", fEngineS: "cho người biết code", fModel: "Làm bằng model", fModelS: "theo tác giả công bố", fSource: "Nguồn", fLic: "Giấy phép", rmF: "Bỏ lọc",
   e0q: (q) => `Chưa có mẫu nào khớp “${q}”`, e0qP: "Thử từ ngắn hơn, hoặc chọn một nhóm. Mẫu được đặt tên theo kiểu chuyển động, nên sản phẩm nào cũng điền vào được.",
   e0qf: (q) => `Không có mẫu nào khớp cả “${q}” lẫn bộ lọc`, e0f: "Không có mẫu nào khớp các bộ lọc này", e0fP: "Bỏ bớt một bộ lọc:", eOther: "Nhưng có ở phần khác:", seeN: (n, w) => `Xem ${n} ${w}`,
   try4: "Bốn mẫu nên thử trước", sugg: "Thiếu mẫu bạn cần?", suggA: "Gợi ý cho chúng tôi (qua GitHub)",
@@ -1298,8 +1308,8 @@ Object.assign(MC.S.vi, {
 });
 Object.assign(MC.S.en, {
   "pl.title": "Templates", "pl.lead": "Watch the previews, open the one you like, fill in your own content and paste it into your AI assistant. Everything is free and credited.",
-  "pl.kinds": "What you want to get", "k.video": "Video", "k.web": "Web effects", "k.fx": "Single movements",
-  "k.videoP": "An MP4 file to post, present or bring into a video editor.", "k.webP": "Buttons, menus and moving backgrounds that run in the browser. Not a video file.", "k.fxP": "One movement to add to a video or web page you are already making.",
+  "pl.kinds": "Which kind do you need? Click to switch.", kOn: (n) => `Showing ${n}`, kGo: (n) => `See ${n} templates`, kGoS: (n) => `${n} templates`, "k.video": "Video", "k.web": "Web effects", "k.fx": "Single movements",
+  "k.videoP": "An MP4 file to post, present or edit.", "k.webP": "Buttons, menus and backgrounds that run in a browser.", "k.fxP": "One movement to add to a video or web page.",
   "pl.searchLabel": "Search the templates", "pl.ph": "Try: button, chart, captions…", phM: "Button, chart…", "pl.filters": "Filters", "pl.sort": "Sort", "pl.view": "View", "pl.list": "List", "pl.grid": "Grid", "pl.preview": "Preview", "pl.topics": "Topics",
   "pl.detail": "Technical details", "pl.detailM": "Show technical details on cards", "pl.srcs": "Sources and licences", "pl.method": "How we choose and check sources", "pl.clear": "Clear filters",
   sortRec: "Recommended", sortAz: "Name A–Z", sortSrc: "By source", all: "All",
@@ -1307,7 +1317,7 @@ Object.assign(MC.S.en, {
   cntQ: (q) => ` for “${q}”`, addNone: (n) => `Include ${n} without a preview video`, moreN: (n) => `Show ${n} more`, showN: (n) => `Show ${n} ${n === 1 ? "template" : "templates"}`,
   also: "Also matching:", seeAll3: "see all three kinds", elsewhere: (q) => `Nothing matches “${q}” in the part you picked. These match elsewhere on the shelf.`, better: (q) => `The best matches for “${q}” are of another kind, so all three are shown.`, near: (q) => `No exact match for “${q}”. These have similar names.`,
   noPvS: ", no video yet", rawCopy: "Copy original prompt", instCopy: "Copy install command", toastPrompt: "Prompt copied. Now paste it into your AI assistant.", copyFail: "Couldn't copy. Open the template and copy it there.",
-  fGet: "What you get", getAll: "All three kinds", fMedia: "Preview", mVideo: "Has a video", mNone: "No video yet", mAll: "Both", fLang: "Language", viFull: "Full Vietnamese translation", fUse: "Use", fEngine: "Technology", fEngineS: "for developers", fSource: "Source", fLic: "Licence", rmF: "Remove filter",
+  fGet: "What you get", getAll: "All three kinds", fMedia: "Preview", mVideo: "Has a video", mNone: "No video yet", mAll: "Both", fLang: "Language", viFull: "Full Vietnamese translation", fUse: "Use", fEngine: "Technology", fEngineS: "for developers", fModel: "Made with", fModelS: "as stated by the author", fSource: "Source", fLic: "Licence", rmF: "Remove filter",
   e0q: (q) => `Nothing matches “${q}” yet`, e0qP: "Try a shorter word, or pick a group. Templates are named after the movement, so any product fits in them.",
   e0qf: (q) => `Nothing matches both “${q}” and your filters`, e0f: "No template matches these filters", e0fP: "Remove a filter:", eOther: "But there are some elsewhere:", seeN: (n, w) => `See ${n} ${w}`,
   try4: "Four good ones to try first", sugg: "Missing something?", suggA: "Suggest it (on GitHub)",
@@ -1321,23 +1331,25 @@ const KINDS = ["video", "web", "fx"], NOUN = { video: "nVideo", web: "nWeb", fx:
 const ENGINES = ["hyperframes", "remotion", "fframes"];
 // A recipe's scene types, in the words of the "use" filter.
 const VT = { chart: ["charts"], stat: ["charts"], feature: ["launch-video"], "app-ui": ["ui-demo"], title: ["kinetic-type"], captions: ["captions"], "end-card": ["launch-video"], steps: ["explainer"], logo: ["logo"], "lower-third": ["kinetic-type"], price: ["launch-video"], transition: ["transition"], testimonial: ["launch-video"] };
+// The picture on each of the three kind cards.
+const KPIC = { video: "mg15-bauhaus", web: "lux-465-pull-cord-light", fx: "mp-229-gauge-chart" };
 // Newcomer picks: they have a preview, need no extra files, and open the shelf in this order.
 const START = ["price-card", "bar-chart-reveal", "kinetic-title", "app-ui-phone", "testimonial-card", "mg15-bauhaus", "stat-count-up", "how-it-works-steps", "map-vietnam-pins", "logo-sting",
   "lux-006-ink-ripple-subscribe-button", "lux-002-magnetic-arrow-button", "lux-022-heart-burst-like", "lux-447-day-night-dark-mode-toggle", "lux-246-rank-swapping-bar-race", "lux-465-pull-cord-light",
   "mp-229-gauge-chart", "aml-20-mask-reveal", "mp-013-liquid-motion", "mp-008-kinetic-typography"];
 const has = (...w) => (i) => w.some((x) => i.tags.includes(x) || i.focus.includes(x)), vt = (...w) => (i) => (i.video_type || []).some((x) => w.includes(x)), tall = (i) => !!i.preview && i.preview.height > i.preview.width;
 const TOPICS = {
-  video: [["product", { vi: "Giới thiệu sản phẩm", en: "Product" }, (i) => vt("feature", "app-ui", "price", "testimonial", "end-card", "steps")(i) || i.focus.includes("launch-video")], ["data", { vi: "Số liệu", en: "Data" }, has("charts")], ["text", { vi: "Chữ và tiêu đề", en: "Text and titles" }, has("kinetic-type")], ["logo", { vi: "Logo", en: "Logo" }, has("logo")], ["captions", { vi: "Phụ đề", en: "Captions" }, has("captions")], ["vertical", { vi: "Khung dọc", en: "Vertical" }, (i) => tall(i) || i.focus.includes("social-vertical")], ["style", { vi: "Phim theo phong cách", en: "Style films" }, (i) => i.source === "mg-styles-15"]],
+  video: [["product", { vi: "Giới thiệu sản phẩm", en: "Product" }, (i) => vt("feature", "app-ui", "price", "testimonial", "end-card", "steps")(i) || i.focus.includes("launch-video")], ["data", { vi: "Số liệu", en: "Data" }, has("charts")], ["text", { vi: "Chữ và tiêu đề", en: "Text and titles" }, has("kinetic-type")], ["logo", { vi: "Logo", en: "Logo" }, has("logo")], ["captions", { vi: "Phụ đề", en: "Captions" }, has("captions")], ["names", { vi: "Bảng tên người nói", en: "Name tags" }, (i) => /lower-third/.test(i.id) || i.tags?.includes("lower-third")], ["maps", { vi: "Bản đồ", en: "Maps" }, (i) => i.tags?.includes("map") || /^map-/.test(i.id)], ["story", { vi: "Kể chuyện, giải thích", en: "Stories, explainers" }, has("explainer")], ["vn", { vi: "Chất Việt Nam", en: "Vietnamese style" }, (i) => i.tags?.includes("vietnam") || i.id === "map-vietnam-pins"], ["3d", { vi: "3D", en: "3D" }, has("3d")], ["vertical", { vi: "Khung dọc", en: "Vertical" }, (i) => tall(i) || i.focus.includes("social-vertical")], ["style", { vi: "Phim theo phong cách", en: "Style films" }, (i) => i.source === "mg-styles-15"]],
   web: [["buttons", { vi: "Nút bấm", en: "Buttons" }, has("buttons", "button")], ["text", { vi: "Chữ", en: "Text" }, has("text-motion", "kinetic-type")], ["data", { vi: "Số liệu", en: "Data" }, has("data-motion", "charts", "widgets-charts")], ["background", { vi: "Nền động", en: "Backgrounds" }, has("hero-backgrounds", "background")], ["scroll", { vi: "Cuộn trang", en: "Scrolling" }, has("scroll-motion", "scroll")], ["menu", { vi: "Menu", en: "Menus" }, has("navigation", "menus-tabs")], ["shop", { vi: "Bán hàng", en: "Shop" }, has("commerce-pricing", "promos-rewards")], ["loading", { vi: "Đang tải", en: "Loading" }, has("loading-progress")], ["form", { vi: "Biểu mẫu", en: "Forms" }, has("sign-in-sign-up", "forms-input", "inputs-search")], ["toggle", { vi: "Công tắc", en: "Switches" }, has("toggles-pickers")], ["3d", { vi: "3D", en: "3D" }, has("3d")]],
-  fx: [["text", { vi: "Chữ", en: "Text" }, has("kinetic-type")], ["data", { vi: "Số liệu", en: "Data" }, has("charts")], ["transition", { vi: "Chuyển cảnh", en: "Transitions" }, has("transition")], ["camera", { vi: "Máy quay", en: "Camera" }, has("camera", "camera2")], ["ui", { vi: "Nút và giao diện", en: "Buttons and UI" }, has("ui-animation")], ["workflow", { vi: "Quy trình làm video", en: "Video workflow" }, (i) => i.source === "youtube-ai-motion-graphics"]],
+  fx: [["text", { vi: "Chữ", en: "Text" }, has("kinetic-type")], ["data", { vi: "Số liệu", en: "Data" }, has("charts")], ["transition", { vi: "Chuyển cảnh", en: "Transitions" }, has("transition")], ["camera", { vi: "Máy quay", en: "Camera" }, has("camera", "camera2")], ["ui", { vi: "Nút và giao diện", en: "Buttons and UI" }, has("ui-animation")], ["workflow", { vi: "Quy trình làm video", en: "Video workflow" }, MC_STEP]],
 };
 // Words people type that the items themselves do not use.
 const WORDS = [[(it) => it.r && /^(bar-chart-reveal|line-chart-data|stat-count-up)/.test(it.id), "doanh thu doanh số bán hàng báo cáo kinh doanh revenue sales report"], [(it) => it.r && /^price-card/.test(it.id), "giảm giá khuyến mãi ưu đãi sale discount offer"], [(it) => it.r && /^(product-|kinetic-title)/.test(it.id), "bán hàng sản phẩm quảng cáo giới thiệu ad promo"], [has("buttons", "button"), "nút bấm nút nhấn button"], [has("kinetic-type"), "chữ chạy chữ động tiêu đề kinetic text"], [has("captions"), "phụ đề caption captions subtitle subtitles"], [has("charts"), "biểu đồ số liệu thống kê thuyết trình powerpoint slide chart charts"], [tall, "video dọc khung dọc tiktok reels shorts vertical"], [(i) => vt("price")(i) || has("commerce-pricing")(i), "giá bảng giá bán hàng price pricing"], [vt("testimonial"), "khách hàng khen review"], [has("launch-video"), "quảng cáo giới thiệu sản phẩm ra mắt ad promo"], [vt("lower-third"), "thanh tên người nói"], [has("loading-progress"), "đang tải loading"]];
 
-const FACETS = { use: (it) => it.focus, engine: (it) => it.engines, src: (it) => [it.source], lic: (it) => [it.license], vi: (it) => (it.has_vi ? ["1"] : []) };
+const FACETS = { use: (it) => it.focus, engine: (it) => it.engines, src: (it) => [it.source], lic: (it) => [it.license], vi: (it) => (it.has_vi ? ["1"] : []), model: (it) => (it._m ? [it._m.id] : []) };
 // media: "" = only templates with a preview (the default), "none" = only those without, "all" = both.
-const st = { get: "video", topic: "", q: "", use: [], engine: [], src: [], lic: [], vi: [], media: "", sort: "rec", view: "grid", sel: null, shown: PAGE };
-let D = null, items = [], filtered = [], byId = {}, note = "", oldLink = false, picked = false, mixed = false;
+const st = { get: "video", topic: "", q: "", use: [], engine: [], src: [], lic: [], vi: [], model: [], media: "", sort: "rec", view: "grid", sel: null, shown: PAGE };
+let D = null, items = [], filtered = [], byId = {}, note = "", oldLink = false, picked = false, mixed = false, upright = false;
 let detail = false; try { detail = localStorage.getItem("mc-detail") === "1"; } catch {}
 
 /* ---------- url ---------- */
@@ -1359,7 +1371,7 @@ function settleOldLink() {
   if (st.media === "all" && hit.length && hit.every((it) => it.preview)) st.media = "";
 }
 function writeURL() {
-  const o = { topic: st.topic || null, q: st.q || null, use: st.use, engine: st.engine, src: st.src, lic: st.lic, vi: st.vi, media: st.media || null, sort: st.sort === "rec" ? null : st.sort, view: st.view === "grid" ? null : "list", sel: st.view === "list" ? st.sel : null };
+  const o = { topic: st.topic || null, q: st.q || null, use: st.use, engine: st.engine, src: st.src, lic: st.lic, vi: st.vi, model: st.model, media: st.media || null, sort: st.sort === "rec" ? null : st.sort, view: st.view === "grid" ? null : "list", sel: st.view === "list" ? st.sel : null };
   const plain = st.get === "video" && Object.values(o).every((v) => !v || (Array.isArray(v) && !v.length));
   MC.setParams({ get: plain ? null : st.get, ...o });
 }
@@ -1368,7 +1380,7 @@ function writeURL() {
 const wordsOf = (s) => String(s).toLowerCase().normalize("NFC").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const bare = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
 const titleOf = (it) => it.title.vi + " " + it.title.en;
-const bodyOf = (it) => [it.summary.vi, it.summary.en, it.tags.join(" "), it.focus.map((f) => L.focus.vi[f] + " " + L.focus.en[f]).join(" . "), it.engines.map((e) => e + " " + lab("engine", e)).join(" "), L.srcShort[it.source], WORDS.filter(([fn]) => fn(it)).map((x) => x[1]).join(" . "), it.id].join(" . ");
+const bodyOf = (it) => [it.summary.vi, it.summary.en, it.tags.join(" "), it.focus.map((f) => L.focus.vi[f] + " " + L.focus.en[f]).join(" . "), it.engines.map((e) => e + " " + lab("engine", e)).join(" "), L.srcShort[it.source], it._m ? it._m.name : "", WORDS.filter(([fn]) => fn(it)).map((x) => x[1]).join(" . "), it.id].join(" . ");
 let S = { q: "", score: null, loose: false };
 function runSearch() {
   if (S.q === st.q) return; S = { q: st.q, score: null, loose: false }; if (!st.q) return;
@@ -1414,7 +1426,8 @@ function compute() {
   if (list.length && S.score && !S.loose && !picked && st.get !== "all" && best(list) < 20) { const all = items.filter((it) => pass(it, "", "all", st.media, "")); if (best(all) >= 30) { list = all; note = t("better", st.q); mixed = true; } }
   // Typing "nút bấm" while the shelf shows videos: show the matches that exist instead of an empty page.
   if (!list.length && S.score) for (const a of [[st.get, st.media, ""], [st.get, "all", ""], ["all", st.media, ""], ["all", "all", ""]]) { list = items.filter((it) => pass(it, "", ...a)); if (list.length) { if (!S.loose) note = t("elsewhere", st.q); mixed = a[0] === "all"; break; } }
-  filtered = order(group(list));
+  filtered = order(group(list)); upright = filtered.filter(tall).length >= filtered.length * .8;
+  if (upright && st.sort === "rec" && !S.score) filtered = [...filtered.filter(tall), ...filtered.filter((x) => !tall(x))];
   // For the item page: ids = prompts in this order (prev/next), all = prompts (p/…) and recipes (e/…) in this order, url = "back to results".
   try { sessionStorage.setItem("mc-results", JSON.stringify({ ids: filtered.filter((x) => !x.r).map((x) => x.id), recipes: filtered.filter((x) => x.r).map((x) => x.id), all: filtered.map((x) => (x.r ? "e/" : "p/") + x.id), titles: filtered.map((x) => ({ vi: x.title.vi, en: x.title.en })), url: location.pathname + location.search })); } catch {}
 }
@@ -1423,12 +1436,17 @@ function compute() {
 const href = (it) => withLang(`${it.r ? "recipe" : "prompt"}.html?id=${encodeURIComponent(it.id)}`);
 const noun = (k, n) => t(NOUN[k], n, st.q);
 const chip = (attr, label, n, on, extra = "") => `<button class="chip" type="button" ${attr} aria-pressed="${on}"${n === 0 && !on ? " data-zero" : ""}>${esc(label)}${n == null ? "" : `<span class="n">${n}</span>`}${extra}</button>`;
-const activeFilters = () => [...st.use.map((v) => ["use", v, lab("focus", v)]), ...st.engine.map((v) => ["engine", v, lab("engine", v)]), ...st.src.map((v) => ["src", v, L.srcShort[v] || v]), ...st.lic.map((v) => ["lic", v, L.lic[v] || v]), ...st.vi.map((v) => ["vi", v, t("viFull")]), ...(st.media === "none" ? [["media", "", t("mNone")]] : [])];
+const modelName = (v) => items.find((x) => x._m?.id === v)?._m.name || v;
+const activeFilters = () => [...st.use.map((v) => ["use", v, lab("focus", v)]), ...st.engine.map((v) => ["engine", v, lab("engine", v)]), ...st.src.map((v) => ["src", v, L.srcShort[v] || v]), ...st.lic.map((v) => ["lic", v, L.lic[v] || v]), ...st.vi.map((v) => ["vi", v, t("viFull")]), ...st.model.map((v) => ["model", v, modelName(v)]), ...(st.media === "none" ? [["media", "", t("mNone")]] : [])];
 function render() {
   runSearch(); writeURL(); compute();
   // three kinds
   const kc = {}; for (const k of KINDS) kc[k] = nCards(items.filter((it) => it._k === k && pass(it, "get")));
-  $$("#kinds [data-get]").forEach((b) => { const k = b.dataset.get; b.setAttribute("aria-pressed", String(!mixed && st.get === k)); $(".n", b).textContent = kc[k]; });
+  $$("#kinds [data-get]").forEach((b) => {
+    const k = b.dataset.get, on = !mixed && st.get === k, n = MC.fmtInt(kc[k]), m = $(".media", b), it = byId[KPIC[k]], p = it?.preview, small = matchMedia("(max-width:760px)").matches; b.setAttribute("aria-pressed", String(on));
+    $(".k-go", b).innerHTML = on ? `<svg class="ic"><use href="#i-check"/></svg>${esc(t("kOn", n))}` : `${esc(t(small ? "kGoS" : "kGo", n))}<svg class="ic ic-r"><use href="#i-right"/></svg>`;
+    if (p && !m.firstChild) { m.dataset.video = p.video; m.innerHTML = `<img src="${esc(p.poster)}" alt="" width="${p.width}" height="${p.height}" decoding="async">`; }
+  });
   $("#k-now").textContent = mixed ? "" : t(`k.${st.get}P`); $("#k-now").hidden = mixed;
   // topics
   const tp = TOPICS[st.get], pool = tp ? items.filter((it) => pass(it, "topic")) : [];
@@ -1451,7 +1469,7 @@ function render() {
   $("#browse").classList.toggle("grid", st.view === "grid" || !n);
   if (!n) { $("#results").innerHTML = emptyHTML(ac, other, kc, none); $("#pager").innerHTML = ""; $("#pane").innerHTML = ""; bind($("#results")); return; }
   const shown = Math.min(st.shown, n), page = filtered.slice(0, shown);
-  $("#results").innerHTML = st.view === "grid" ? `<div class="tgrid">${page.map(card).join("")}</div>` : `<div class="list" id="list" role="listbox" tabindex="0" aria-label="${esc(t("pl.title"))}">${page.map(rowHTML).join("")}</div>`;
+  $("#results").innerHTML = st.view === "grid" ? `<div class="tgrid${upright ? " v" : ""}">${page.map(card).join("")}</div>` : `<div class="list" id="list" role="listbox" tabindex="0" aria-label="${esc(t("pl.title"))}">${page.map(rowHTML).join("")}</div>`;
   bind($("#results"));
   $("#pager").innerHTML = shown < n ? `<button class="btn lg" type="button" data-more>${esc(t("moreN", Math.min(PAGE, n - shown)))}</button>` : "";
   if (st.view !== "list") return;
@@ -1459,7 +1477,7 @@ function render() {
   select(st.sel, false);
 }
 function emptyHTML(ac, other, kc, none) {
-  const sg = `<p class="sg">${esc(t("sugg"))} <a class="linkb" href="https://github.com/gmttuts/motion-cookbook/issues/new" rel="noopener">${esc(t("suggA"))}</a></p>`;
+  const sg = `<p class="sg">${esc(t("sugg"))} <a class="linkb" href="https://github.com/gmttuts/motioncookbook/issues/new" rel="noopener">${esc(t("suggA"))}</a></p>`;
   const groups = [["web", "buttons", "gButton"], ["fx", "text", "gType"], ["video", "data", "gChart"], ["video", "captions", "gCap"], ["video", "logo", "gLogo"]];
   if (!ac.length && !st.topic && st.q) return `<div class="empty-st"><h2>${esc(t("e0q", st.q))}</h2><p>${esc(t("e0qP"))}</p><div class="chips">${groups.map(([g, tp, l]) => `<button class="chip" type="button" data-go="${g}/${tp}">${esc(t(l))}</button>`).join("")}</div>${sg}</div>
     <section class="try4" aria-labelledby="try4-h"><h2 id="try4-h">${esc(t("try4"))}</h2><div class="tgrid">${START.slice(0, 4).map((id) => byId[id]).filter(Boolean).map(card).join("")}</div></section>`;
@@ -1468,9 +1486,9 @@ function emptyHTML(ac, other, kc, none) {
   return `<div class="empty-st"><h2>${esc(st.q ? t("e0qf", st.q) : t("e0f"))}</h2>${see ? `<p>${esc(t("eOther"))}</p><div class="chips">${see}</div>` : ""}${rm ? `<p${see ? ' style="margin-top:22px"' : ""}>${esc(t("e0fP"))}</p><div class="chips">${rm}</div>` : ""}${sg}</div>`;
 }
 const playBtn = (it) => `<button class="play" type="button" aria-label="${esc(t("playT"))}: ${esc(pick(it._t))}"><svg class="ic"><use href="#i-play"/></svg></button>`;
-const mediaOf = (it, alt = "") => { const p = it.preview; return `<div class="media${tall(it) ? " tall" : ""}" data-video="${esc(p.video)}"><img src="${esc(p.poster)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="${p.width}" height="${p.height}">${playBtn(it)}</div>`; };
+const mediaOf = (it, alt = "") => { const p = it.preview; return `<div class="media${tall(it) ? " tall" : ""}"${tall(it) ? ` style="--p:url('${esc(p.poster)}')"` : ""} data-video="${esc(p.video)}"><img src="${esc(p.poster)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="${p.width}" height="${p.height}">${playBtn(it)}</div>`; };
 // What you get, plus the engine when the card stands for another version than the usual one.
-const resLine = (it) => MC_RESULT(it, MC.lang) + (it.r && it._e > 0 && !detail && (st.engine.length || st.q) ? ` · ${lab("engine", it.engine)}` : "") + (it.preview ? "" : t("noPvS"));
+const resLine = (it) => MC_RESULT(it, MC.lang) + (it.r && it._e > 0 && !detail && (st.engine.length || st.q) ? ` · ${lab("engine", it.engine)}` : "") + (it._m ? ` · ${it._m.short}` : "") + (it.preview ? "" : t("noPvS"));
 const engineLinks = (it) => { const vs = variants(it); return vs.length > 1 ? vs.map((v) => `<a href="${href(v)}"${v === it ? ' aria-current="true"' : ""}>${esc(lab("engine", v.engine))}</a>`).join(" · ") : esc(it.engines.map((e) => lab("engine", e)).join(", ")); };
 const srcLic = (it) => { const who = it.r ? "" : MC.srcAuthor[it.source]; const s = L.srcShort[it.source]; return `${s}${who && who !== s ? ` (${who})` : ""} · ${L.lic[it.license] || it.license}`; };
 function card(it) {
@@ -1496,7 +1514,7 @@ function bind(root) {
 const recipes = {};
 const full = (it) => (it.r ? (recipes[it.id] ||= fetch(`${MC.SITE}/api/entries/${encodeURIComponent(it.id)}.json`).then((r) => { if (!r.ok) throw new Error(it.id); return r.json(); }).catch((e) => { delete recipes[it.id]; throw e; })) : MC.loadPrompt(it.id));
 const rawOf = async (it) => { if (!it.r) return MC.promptCopyText(it.id); const p = (await full(it)).prompt || {}; return p[MC.lang] || p.en || p.vi || ""; };
-const live = (s) => String(s ?? "").replace(/https?:\/\/(127\.0\.0\.1|localhost):\d+\//g, "https://gmtcity.com/motion-cookbook/");
+const live = (s) => String(s ?? "").replace(/https?:\/\/(127\.0\.0\.1|localhost):\d+\//g, "https://gmtcity.com/motioncookbook/");
 function installOf(e) { const i = e.install || {}; if (e.engine === "hyperframes") return `// hyperframes.json\n"registry": "${live(i.registry)}"\n\n${live(i.add)}`; if (e.engine === "remotion") return live(i.use); return (i.zip_steps || []).map(live).join("\n"); }
 async function copyOut(get, btn, msg) { try { const s = await get(); if (!s || !(await MC.copyText(s))) throw 0; if (btn) MC.flashBtn(btn); MC.toast(t(msg)); } catch { MC.toast(t("copyFail")); } }
 const copyRaw = (id, btn) => copyOut(() => rawOf(byId[id]), btn, "toastPrompt");
@@ -1544,6 +1562,7 @@ function renderFP() {
     sec(t("fMedia"), [["", "mVideo", (it) => it.preview], ["none", "mNone", (it) => !it.preview], ["all", "mAll", () => true]].map(([v, l, fn]) => chip(`data-m="${v}"`, t(l), nCards(m.filter(fn)), st.media === v)).join("")) +
     sec(t("fUse"), facet("use", by("use"), (v) => lab("focus", v))) +
     sec(t("fEngine"), facet("engine", by("engine"), (v) => lab("engine", v)), t("fEngineS")) +
+    sec(t("fModel"), facet("model", by("model"), modelName), t("fModelS")) +
     sec(t("fSource"), facet("src", [MINE, ...D.sources.map((s) => s.id)], (v) => L.srcShort[v] || v)) +
     `<div style="display:grid;gap:20px;align-content:start">` + sec(t("fLic"), facet("lic", by("lic"), (v) => L.lic[v] || v)) + sec(t("fLang"), facet("vi", ["1"], () => t("viFull"))) + `</div></div>`;
   $("#fp-done").textContent = t("showN", filtered.length);
@@ -1620,7 +1639,7 @@ function prepare(pl, ca) {
   const l = MC.lang, suffix = /\s*\((Remotion|fframes)\)$/i;
   const rs = ca.items.map((r) => ({ ...r, r: 1, source: MINE, engines: [r.engine], has_vi: true, lang: "en", focus: [...new Set([...r.video_type.flatMap((v) => VT[v] || []), ...(r.format.height > r.format.width ? ["social-vertical"] : [])])], preview: { video: `${MC.SITE}/media/${r.id}/${r.id}-${l}.mp4`, poster: `${MC.SITE}/media/${r.id}/poster-${l}.jpg`, width: r.format.width, height: r.format.height, duration_s: r.format.duration_s }, _g: "r:" + [r.id, ...(r.same_brief || [])].sort()[0], _e: Math.max(0, ENGINES.indexOf(r.engine)), _t: { vi: r.title.vi.replace(suffix, ""), en: r.title.en.replace(suffix, "") } }));
   items = [...rs, ...pl.items.map((p) => Object.assign(p, { _g: p.id, _e: 0, _t: p.title }))];
-  items.forEach((it, i) => { it._i = i; it._k = MC_KIND(it); it._r = START.indexOf(it.id) < 0 ? 99 : START.indexOf(it.id); byId[it.id] = it; });
+  items.forEach((it, i) => { it._i = i; it._k = MC_KIND(it); it._m = MC_MODEL(it); it._r = START.indexOf(it.id) < 0 ? 99 : START.indexOf(it.id); byId[it.id] = it; });
 }
 async function init() {
   const was = kept(); if (was) history.scrollRestoration = "manual";

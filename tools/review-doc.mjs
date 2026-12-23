@@ -36,7 +36,7 @@ for (const id of ids) {
   for (const b of e.beats ?? []) add(`Nhịp ${b.at}s`, b);
   parts.push(`## ${e.title.vi}
 
-\`${id}\` · ${e.engine} · [trang](https://gmtcity.com/motion-cookbook/e/${id}/) · [prompt](https://github.com/gmttuts/motion-cookbook/blob/main/entries/${id}/prompt.md)
+\`${id}\` · ${e.engine} · [trang](https://gmtcity.com/motioncookbook/e/${id}/) · [prompt](https://github.com/gmttuts/motioncookbook/blob/main/entries/${id}/prompt.md)
 
 - [ ] Đã duyệt, không cần sửa
 - Cần sửa:

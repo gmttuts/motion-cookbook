@@ -1,0 +1,100 @@
+{
+ "source": {
+  "id": "millzach-agent-demos",
+  "name": "Agent demos (millZach)",
+  "url": "https://github.com/millZach/agent-demos",
+  "author": "Zach Miller (millZach)",
+  "license": "MIT",
+  "license_url": "https://github.com/millZach/agent-demos/blob/024bbbf6b99159c294304563473d6f21853ec23b/LICENSE",
+  "license_evidence": "GitHub licence API: MIT; LICENSE \"Copyright (c) 2026 Zach Miller (millZach)\"; no exceptions for prompts or films are stated in the README.",
+  "attribution": "From millZach/agent-demos, MIT, © 2026 Zach Miller (millZach)",
+  "snapshot": {
+   "date": "2026-12-23",
+   "commit": "024bbbf6b99159c294304563473d6f21853ec23b"
+  },
+  "notes": "Two of the three prompts with a Claude Opus 5.6 generation (generation.json: model claude-opus-5-6). down-the-rabbit-hole: prompt.md verbatim. hanagasumi: the first prompt and the follow-ups for the Opus 5.6 film, verbatim; follow-ups for the two other models were left out. Not imported: pelican-asylum, a horror film set in a psychiatric hospital. Previews are the author's films (generations/claude-opus-5-6-claude-code/final.mp4), scaled down and silent.",
+  "rank": 10
+ },
+ "items": [
+  {
+   "id": "floating-japanese-city",
+   "title": {
+    "en": "Floating Japanese city",
+    "vi": "Đảo nổi Nhật Bản mùa hoa"
+   },
+   "summary": {
+    "en": "A 20-second flight over a floating Japanese city at golden hour, with cherry blossoms, boats and a pagoda.",
+    "vi": "Chuyến bay 20 giây quanh hòn đảo Nhật Bản lơ lửng lúc nắng vàng, có hoa anh đào, thuyền và tháp chùa."
+   },
+   "prompt": {
+    "orig": "# Hanagasumi\n\nOkay, I need you to create a floating Japanese metropolis, kind of like a floating island that is extremely detailed. I want it to have cherry blossoms. I want it to have a beautiful like landscape. I want it to have a pagodas. I want it to have like a small little village. I want it to have people doing things. I want it to have like water, boats, people fishing. I want it to be at golden hour. I want the cherry blossoms to be in bloom. I just want this to be like incredibly visually amazing looking. Please only use Sonnet 5.6 extra high subagents for this. And then make a little 20-second video with Japanese style like guitar music in the background for showing off what you made.\n\n## Follow-up instructions for the Claude Opus 5.6 film\n\nBuild everything with Opus 5.6 agents on xhigh\n\nYou can use the laptop if needed\n\nwe will render in 1080p30\n\nShamisen",
+    "lang": "en",
+    "vi": "# Hanagasumi\n\nĐược rồi, tôi cần bạn tạo một đô thị Nhật Bản lơ lửng, kiểu như một hòn đảo nổi cực kỳ chi tiết. Tôi muốn có hoa anh đào. Tôi muốn có phong cảnh thật đẹp. Tôi muốn có những ngôi chùa tháp. Tôi muốn có một ngôi làng nhỏ. Tôi muốn có người đang làm việc này việc kia. Tôi muốn có nước, thuyền, người câu cá. Tôi muốn lúc đó là giờ vàng. Tôi muốn hoa anh đào đang nở rộ. Tôi chỉ muốn thứ này trông tuyệt đẹp đến kinh ngạc. Vui lòng chỉ dùng subagent Sonnet 5.6 extra high cho việc này. Rồi làm một video nhỏ dài 20 giây, nền là nhạc kiểu guitar Nhật Bản, để khoe thứ bạn đã làm.\n\n## Chỉ dẫn tiếp theo cho bản phim Claude Opus 5.6\n\nDựng mọi thứ bằng agent Opus 5.6 ở mức xhigh\n\nBạn có thể dùng laptop nếu cần\n\nchúng ta sẽ xuất ở 1080p30\n\nĐàn shamisen"
+   },
+   "source_url": "https://github.com/millZach/agent-demos/blob/024bbbf6b99159c294304563473d6f21853ec23b/prompts/hanagasumi/prompt.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 024bbbf6b99159c294304563473d6f21853ec23b",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "blender",
+    "landscape",
+    "flythrough",
+    "city",
+    "3d",
+    "short-film"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.6",
+    "stack": "Blender Cycles (Claude Code)",
+    "aspect": "16:9",
+    "duration_s": 20
+   }
+  },
+  {
+   "id": "down-the-rabbit-hole",
+   "title": {
+    "en": "Down the Rabbit Hole",
+    "vi": "Rơi xuống hang thỏ"
+   },
+   "summary": {
+    "en": "A slow first-person fall past a pantry, a library and hundreds of clocks, in one unbroken 40-second shot.",
+    "vi": "Cú rơi chậm qua tủ bếp, thư viện và hàng trăm chiếc đồng hồ, góc nhìn thứ nhất, một cú máy 40 giây."
+   },
+   "prompt": {
+    "orig": "# Down the Rabbit Hole\n\nOne unbroken fall past shelves, clocks and lamps. This would be amazing. [...] Model everything in blender and make it look hyper realistic. take some artisitic liberties as well. I think this could be awesome.\n\n## The brief\n\nAnother agent of the same user turned the words above into this brief. Its parts about the shared render machine are left out.\n\n- One continuous camera move with no visible cuts, about 40 seconds, with sound. My suggestion is 2560x1440 at 24 or 30 fps.\n- The source is chapter 1 of Lewis Carroll's *Alice's Adventures in Wonderland* (1865), which is in the public domain. Read the chapter first (Project Gutenberg has it). The fall is strangely slow. The sides of the well are \"filled with cupboards and book-shelves\", with maps and pictures hung on pegs. Alice takes down a jar labelled ORANGE MARMALADE, finds it empty, and puts it back in a cupboard as she passes. She lands on a heap of sticks and dry leaves. The clocks and falling lamps are Zach's additions, and he wants them.\n- It should have a shape: an opening, a build with a few memorable moments, and an ending. Forty seconds of the same shelves going by would fail. Let the well change as it goes down, in its age, scale, light, gravity or logic.\n- Artistic liberties are welcome. The mood should be taken seriously: beautiful, uncanny and tactile, not cartoonish or jokey.\n- Whether we see Alice is an open choice. A convincing realistic child is the hardest thing here to get right, so I would imply her (a first-person view, a sleeve or a boot, a shadow, a reflection) and avoid her face. If she appears, she is an ordinary, fully dressed Victorian child.\n- Work from the book and John Tenniel's original illustrations, which are also in the public domain. Do not borrow designs, music or staging from the Disney films, the Tim Burton films or any other later adaptation.\n- \"Model everything in Blender\" means the objects are your own models, with no downloaded or AI-generated ones. I read that as still allowing CC0 surface textures and lighting images (Poly Haven, ambientCG). Keep a list of what you use. For sound, use your own synthesis, CC0 recordings, or a public-domain composition you perform yourself. Paid services need Zach's yes first.\n\nWhat usually separates photoreal from \"good CG\" in a scene like this: real-world scale, bevelled edges, wear, dust and fingerprints that make sense, varied objects instead of visible repeats, light that comes from lamps in the scene with believable falloff, haze, true lens blur and motion blur, and restrained colour. Look at reference photographs of Victorian cabinets, clocks and oil lamps before modelling. Denoiser flicker and sparkle only show in motion, so test runs of consecutive frames as well as stills.\n\nCheckpoints: framing first (two or three clearly different rough takes), then finished-quality stills, then a preview film with sound. The full render starts only after Zach's yes.\n\n## Follow-up instructions\n\n60fps not 30\n\nfor alice I think first person and seeing her look down at her dress would be amazing. no blinking though\n\nmake it a vibrant blue and white dress. REally got to make sure the hands are right\n\ntransisitions should be fluid and smooth not knee jerk fast cuts that dont make sense\n\nYes and yes (render the final; keep the White Rabbit's lantern)",
+    "lang": "en",
+    "vi": "# Rơi xuống hang thỏ\n\nMột cú rơi liền mạch qua kệ, đồng hồ và đèn. Thứ này sẽ tuyệt lắm. [...] Dựng mọi thứ trong blender và làm cho trông siêu thực. cũng cứ phóng tay sáng tạo một chút. Tôi nghĩ cái này có thể rất đỉnh.\n\n## Bản yêu cầu\n\nMột agent khác của cùng người dùng đã viết những lời trên thành bản yêu cầu này. Phần nói về máy render dùng chung đã được lược bỏ.\n\n- Một chuyển động máy quay liên tục, không thấy chỗ cắt, khoảng 40 giây, có âm thanh. Tôi đề xuất 2560x1440 ở 24 hoặc 30 khung/giây.\n- Nguồn là chương 1 của *Alice's Adventures in Wonderland* của Lewis Carroll (1865), đã thuộc phạm vi công cộng. Đọc chương đó trước (Project Gutenberg có). Cú rơi chậm một cách kỳ lạ. Thành giếng \"đầy tủ chạn và kệ sách\", có bản đồ và tranh treo trên móc. Alice lấy xuống một chiếc lọ ghi ORANGE MARMALADE, thấy nó rỗng, và đặt lại vào tủ khi đi ngang qua. Cô bé đáp xuống đống cành và lá khô. Đồng hồ và những ngọn đèn rơi là phần Zach thêm vào, và anh ấy muốn có chúng.\n- Phim cần có hình hài: một mở đầu, một đoạn dâng lên với vài khoảnh khắc đáng nhớ, và một kết thúc. Bốn mươi giây toàn những chiếc kệ giống nhau trôi qua là thất bại. Hãy để cái giếng thay đổi khi xuống sâu, về thời đại, kích thước, ánh sáng, trọng lực hay logic.\n- Hoan nghênh phóng tác. Không khí phim phải nghiêm túc: đẹp, kỳ lạ và chân thực đến mức chạm được, không hoạt hình, không đùa cợt.\n- Có cho thấy Alice hay không là lựa chọn mở. Một đứa trẻ trông như thật và thuyết phục là phần khó làm đúng nhất ở đây, nên tôi sẽ chỉ gợi ý sự có mặt của cô bé (góc nhìn thứ nhất, một ống tay áo hay chiếc ủng, cái bóng, hình phản chiếu) và tránh khuôn mặt. Nếu xuất hiện, cô bé là một đứa trẻ thời Victoria bình thường, ăn mặc đầy đủ.\n- Làm theo cuốn sách và tranh minh hoạ gốc của John Tenniel, cũng thuộc phạm vi công cộng. Không mượn thiết kế, âm nhạc hay cách dàn cảnh từ phim Disney, phim của Tim Burton hay bất kỳ bản chuyển thể nào về sau.\n- \"Dựng mọi thứ trong Blender\" nghĩa là các đồ vật là mô hình do bạn tự làm, không có mô hình tải về hay do AI tạo. Tôi hiểu rằng vẫn được dùng texture bề mặt và ảnh chiếu sáng CC0 (Poly Haven, ambientCG). Ghi lại danh sách những gì bạn dùng. Về âm thanh, tự tổng hợp, dùng bản thu CC0, hoặc tự trình diễn một tác phẩm thuộc phạm vi công cộng. Dịch vụ trả phí cần Zach đồng ý trước.\n\nĐiều thường tách ảnh như thật khỏi \"đồ hoạ máy tính tốt\" trong một cảnh thế này: kích thước đúng đời thật, cạnh được vát, dấu hao mòn, bụi và vân tay hợp lý, đồ vật đa dạng thay vì lặp lại lộ liễu, ánh sáng đến từ những ngọn đèn trong cảnh với độ suy giảm đáng tin, màn sương, nhoè ống kính và nhoè chuyển động đúng thật, và màu sắc tiết chế. Xem ảnh tham khảo về tủ, đồng hồ và đèn dầu thời Victoria trước khi dựng mô hình. Nhấp nháy do khử nhiễu và đốm sáng chỉ lộ khi chuyển động, nên hãy thử cả những đoạn khung hình liên tiếp chứ không chỉ ảnh tĩnh.\n\nCác chặng duyệt: khung hình trước (hai hoặc ba bản thô khác nhau rõ rệt), rồi ảnh tĩnh ở chất lượng hoàn thiện, rồi phim xem trước có âm thanh. Chỉ xuất bản đầy đủ sau khi Zach đồng ý.\n\n## Chỉ dẫn tiếp theo\n\n60 khung/giây chứ không phải 30\n\nvới alice tôi nghĩ góc nhìn thứ nhất và thấy cô bé nhìn xuống chiếc váy của mình sẽ rất tuyệt. nhưng không chớp mắt\n\nlàm chiếc váy xanh trắng rực rỡ. Nhất định phải làm đôi tay cho đúng\n\nchuyển cảnh phải trôi chảy và mượt, không phải những cú cắt nhanh giật cục vô lý\n\nĐồng ý và đồng ý (xuất bản cuối; giữ chiếc đèn lồng của Thỏ Trắng)"
+   },
+   "source_url": "https://github.com/millZach/agent-demos/blob/024bbbf6b99159c294304563473d6f21853ec23b/prompts/down-the-rabbit-hole/prompt.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 024bbbf6b99159c294304563473d6f21853ec23b",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "blender",
+    "story",
+    "one-shot",
+    "first-person",
+    "3d",
+    "short-film"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.6",
+    "stack": "Blender Cycles (Claude Code)",
+    "aspect": "16:9",
+    "duration_s": 40
+   }
+  }
+ ]
+}

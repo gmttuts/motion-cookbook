@@ -28,5 +28,5 @@ Out: scrapers and lookalikes of other libraries, unauthorised mirrors, resellers
 
 ## Thêm, sửa, gỡ · Add, fix, remove
 
-Mở issue tại https://github.com/gmttuts/motion-cookbook/issues với đường dẫn và lý do. Tác giả muốn gỡ mục của mình: mục được gỡ ngay.
-Open an issue at https://github.com/gmttuts/motion-cookbook/issues with the link and the reason. Authors who want their item removed get it removed at once.
+Mở issue tại https://github.com/gmttuts/motioncookbook/issues với đường dẫn và lý do. Tác giả muốn gỡ mục của mình: mục được gỡ ngay.
+Open an issue at https://github.com/gmttuts/motioncookbook/issues with the link and the reason. Authors who want their item removed get it removed at once.

@@ -77,7 +77,7 @@
    "charts",
    "logo"
   ],
-  "size": "661 entries: 430 in-house (free ones CC0, some Premium), the rest community links",
+  "size": "710 prompts: 419 free in-house ones (CC0), the rest Premium or credited to other creators",
   "license": "terms",
   "reuse_terms": "The free ones are CC0, no credit needed.",
   "can_adapt": true,
@@ -89,15 +89,19 @@
   ],
   "notability": "Largest library of original, self-rendered prompts; engine label and licence on every card; CC0 subset is the cleanest source to adapt.",
   "summary": {
-   "vi": "Thư mục 661 prompt motion, trong đó 430 prompt do chính trang viết và render; mỗi thẻ ghi engine, prompt nội bộ miễn phí dùng CC0, phần cộng đồng chỉ dẫn link về nguồn.",
-   "en": "661 motion prompts, 430 written and rendered in-house; each card names its engine, free in-house prompts are CC0, and community entries link to their source."
+   "vi": "Thư mục 710 prompt motion, trong đó 479 prompt do chính trang viết và render; mỗi thẻ ghi engine, prompt nội bộ miễn phí dùng CC0, phần cộng đồng chỉ dẫn link về nguồn.",
+   "en": "710 motion prompts, 479 written and rendered in-house; each card names its engine, free in-house prompts are CC0, and community entries link to their source."
   },
   "evidence": [
    "https://www.aicssanimations.com/directory/Motion-Prompts",
    "https://www.aicssanimations.com/directory/Motion-Prompts/swiss-grid-typography"
   ],
-  "checked": "2026-12-19",
-  "featured": 2
+  "checked": "2026-12-23",
+  "featured": 2,
+  "models": [
+   "Claude Opus 5.6",
+   "Claude Opus 5.5"
+  ]
  },
  {
   "id": "awesome-claude-motion-graphics",
@@ -288,7 +292,10 @@
    "https://github.com/yihui-dev/awesome-gemini4-argon-videos",
    "https://github.com/yihui-dev/awesome-gpt-astra-6-3"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-19",
+  "models": [
+   "Claude Opus 5.5"
+  ]
  },
  {
   "id": "zhuyansen-awesome-opus-5-5-video",
@@ -334,7 +341,10 @@
    "https://github.com/zhuyansen/awesome-opus-5.5-video",
    "https://jasonzhu.ai/en/prompts/claude-opus-5-5"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-19",
+  "models": [
+   "Claude Opus 5.5"
+  ]
  },
  {
   "id": "leadde-awesome-opus-5-5-video-prompts",
@@ -377,7 +387,10 @@
   "evidence": [
    "https://github.com/LeaddeOpenLab/awesome-opus-5-5-video-prompts"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-19",
+  "models": [
+   "Claude Opus 5.5"
+  ]
  },
  {
   "id": "athemeroy-awesome-claude-5-5-videos",
@@ -422,7 +435,11 @@
    "https://github.com/athemeroy/awesome-claude-5-5-videos"
   ],
   "checked": "2026-12-19",
-  "featured": 5
+  "featured": 5,
+  "models": [
+   "Claude Opus 5.5",
+   "Claude Fable 5.2"
+  ]
  },
  {
   "id": "li-evan-awesome-opus-5-5-video-prompts",
@@ -463,7 +480,10 @@
   "evidence": [
    "https://github.com/Li-Evan/awesome-opus-5.5-video-prompts"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-19",
+  "models": [
+   "Claude Opus 5.5"
+  ]
  },
  {
   "id": "guanmo-awesome-ai-motion",
@@ -549,7 +569,10 @@
   "evidence": [
    "https://github.com/joeseesun/opus-video-prompts"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-19",
+  "models": [
+   "Claude Opus 5.5"
+  ]
  },
  {
   "id": "xianyu110-awesome-claude-opus-5-5",
@@ -589,7 +612,10 @@
   "evidence": [
    "https://github.com/xianyu110/awesome-claude-opus-5.5"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-19",
+  "models": [
+   "Claude Opus 5.5"
+  ]
  },
  {
   "id": "opusvideo-awesome-claude-video",
@@ -629,7 +655,10 @@
   "evidence": [
    "https://github.com/opusvideo/awesome-claude-video"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-19",
+  "models": [
+   "Claude Opus 5.5"
+  ]
  },
  {
   "id": "tripo-awesome-opus-5-5-prompts",
@@ -671,7 +700,10 @@
   "evidence": [
    "https://github.com/TripoGrowthLab/awesome-opus-5-5-prompts"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-19",
+  "models": [
+   "Claude Opus 5.5"
+  ]
  },
  {
   "id": "flowith-awesome-gpt-6-3-astra",
@@ -758,7 +790,10 @@
    "https://github.com/Vincentwei1021/mg-styles-15"
   ],
   "checked": "2026-12-19",
-  "featured": 4
+  "featured": 4,
+  "models": [
+   "Claude Opus 5.5"
+  ]
  },
  {
   "id": "lemo-opuscar",
@@ -844,7 +879,10 @@
   "evidence": [
    "https://github.com/GODGOD126/opus-5-5-86-styles-in-motion"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-19",
+  "models": [
+   "Claude Opus 5.5"
+  ]
  },
  {
   "id": "showheyohtaki-motion-prompt",
@@ -1245,7 +1283,10 @@
   "evidence": [
    "https://fliki.ai/features/claude-motion-graphics"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-19",
+  "models": [
+   "Claude Opus 5.5"
+  ]
  },
  {
   "id": "youmind-opus-5-5-prompts",
@@ -1288,7 +1329,10 @@
   "evidence": [
    "https://youmind.com/opus-5-5-prompts"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-19",
+  "models": [
+   "Claude Opus 5.5"
+  ]
  },
  {
   "id": "carat-prompt-gallery",
@@ -2024,5 +2068,575 @@
    "https://github.com/github/dmca/blob/master/2026/09/2026-09-09-motionsites.md"
   ],
   "checked": "2026-12-19"
+ },
+ {
+  "id": "motionvideohq-awesome-opus-5-6-motion-design",
+  "kind": "prompt-repo",
+  "name": "Awesome Opus 5.6 Motion Design",
+  "url": "https://github.com/motionvideohq/awesome-opus-5-6-motion-design",
+  "repo": "motionvideohq/awesome-opus-5-6-motion-design",
+  "author": "MotionVideo",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "launch-video",
+   "kinetic-type",
+   "explainer",
+   "charts",
+   "general"
+  ],
+  "size": "167 videos: 164 with a prompt, 3 with an agent skill",
+  "license": "MIT",
+  "reuse_terms": "Videos, prompts and post text belong to their creators; the list itself is MIT",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 0,
+  "last_update": "2026-12-22",
+  "language": [
+   "en"
+  ],
+  "notability": "Motion design only, sorted by type, from the MotionVideo catalogue.",
+  "models": [
+   "Claude Opus 5.6"
+  ],
+  "summary": {
+   "vi": "167 video motion design làm bằng Opus 5.6, xếp theo loại: phim sản phẩm, chữ chuyển động, biểu đồ, giải thích. 164 video có prompt kèm theo.",
+   "en": "167 motion design videos made with Opus 5.6, sorted by type: launch films, kinetic text, charts, explainers. 164 come with a prompt."
+  },
+  "evidence": [
+   "https://github.com/motionvideohq/awesome-opus-5-6-motion-design",
+   "https://motionvideo.xyz/model/opus-5-6"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "kingao294-awesome-opus5-6-videos",
+  "kind": "prompt-repo",
+  "name": "Awesome Opus 5.6 Videos (KinGao294)",
+  "url": "https://github.com/KinGao294/awesome-opus5-6-videos",
+  "repo": "KinGao294/awesome-opus5-6-videos",
+  "author": "KinGao294",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "general",
+   "3d",
+   "showreel"
+  ],
+  "size": "2,313 videos; most prompts are guessed from the frames and labelled so",
+  "license": "MIT",
+  "reuse_terms": "MIT covers the repository; the videos come from posts on X",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 58,
+  "last_update": "2026-12-23",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "The largest list for this model; clearly marks which prompts are the creators' own.",
+  "models": [
+   "Claude Opus 5.6"
+  ],
+  "summary": {
+   "vi": "Danh sách lớn nhất về Opus 5.6: 2.313 video từ X, video nào cũng có prompt. Phần lớn prompt do kho suy ra từ khung hình và có ghi rõ, không phải lời gốc của tác giả.",
+   "en": "The largest Opus 5.6 list: 2,313 videos from X, each with a prompt. Most prompts were guessed from the frames and are labelled as such, not the creators' words."
+  },
+  "evidence": [
+   "https://github.com/KinGao294/awesome-opus5-6-videos"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "yihui-awesome-opus5-6-videos",
+  "kind": "prompt-repo",
+  "name": "Awesome Opus 5.6 Videos (Skillry)",
+  "url": "https://github.com/yihui-dev/awesome-opus5-6-videos",
+  "repo": "yihui-dev/awesome-opus5-6-videos",
+  "author": "yihui-dev (Skillry)",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "general",
+   "explainer",
+   "3d"
+  ],
+  "size": "254 works by 231 creator accounts, with remix prompts",
+  "license": "MIT",
+  "reuse_terms": "The original works, their stills and the quoted posts belong to their creators",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 5,
+  "last_update": "2026-12-22",
+  "language": [
+   "en"
+  ],
+  "notability": "Remix prompts written by the curators; pairs each video with a Skillry skill.",
+  "models": [
+   "Claude Opus 5.6"
+  ],
+  "summary": {
+   "vi": "254 video làm bằng Opus 5.6 của 231 tài khoản, có link bài gốc. Prompt để làm bản tương tự do nhóm tuyển chọn viết.",
+   "en": "254 videos made with Opus 5.6 by 231 accounts, linked to the original posts. The prompts for making your own version are written by the curators."
+  },
+  "evidence": [
+   "https://github.com/yihui-dev/awesome-opus5-6-videos"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "flowith-awesome-claude-opus-5-6",
+  "kind": "awesome-list",
+  "name": "Awesome Claude Opus 5.6 (flowith)",
+  "url": "https://github.com/flowith-ai/awesome-claude-opus-5.6",
+  "repo": "flowith-ai/awesome-claude-opus-5.6",
+  "author": "flowith-ai",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed",
+   "three",
+   "blender"
+  ],
+  "focus": [
+   "general",
+   "3d"
+  ],
+  "size": "679 posts from X: 306 works and 373 side-by-side tests",
+  "license": "CC0-1.0",
+  "reuse_terms": "The works, posts and videos belong to their authors",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 46,
+  "last_update": "2026-12-14",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Collected before the official release, from early tests; not updated since 14 December.",
+  "models": [
+   "Claude Opus 5.6"
+  ],
+  "summary": {
+   "vi": "679 bài đăng trên X về Opus 5.6, gồm 306 tác phẩm và 373 bài so sánh. Thu thập trước ngày phát hành chính thức nên là kết quả của bản thử sớm.",
+   "en": "679 posts from X about Opus 5.6: 306 works and 373 comparisons. Collected before the official release, so they show early test versions."
+  },
+  "evidence": [
+   "https://github.com/flowith-ai/awesome-claude-opus-5.6"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "fengyiqicoder-awesome-opus-5-6",
+  "kind": "awesome-list",
+  "name": "Awesome Opus 5.6: works you can open",
+  "url": "https://github.com/fengyiqicoder/awesome-opus-5.6",
+  "repo": "fengyiqicoder/awesome-opus-5.6",
+  "author": "fengyiqicoder",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "three",
+   "canvas",
+   "blender",
+   "mixed"
+  ],
+  "focus": [
+   "3d",
+   "general",
+   "showreel"
+  ],
+  "size": "131 live works and 25 video demos; 17 films with source code",
+  "license": "CC0-1.0",
+  "reuse_terms": "All works belong to their creators; the list itself is CC0",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 13,
+  "last_update": "2026-12-23",
+  "language": [
+   "en",
+   "zh"
+  ],
+  "notability": "Every work opens in the browser or has source code; links are checked.",
+  "models": [
+   "Claude Opus 5.6"
+  ],
+  "summary": {
+   "vi": "131 tác phẩm Opus 5.6 mở ra dùng được ngay: trò chơi, thế giới 3D, trang web, cùng 17 phim có mã nguồn. Link được kiểm tra đều.",
+   "en": "131 Opus 5.6 works you can open right away: games, 3D worlds, web pages, plus 17 films with source code. Links are checked regularly."
+  },
+  "evidence": [
+   "https://github.com/fengyiqicoder/awesome-opus-5.6"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "jackchen-awesome-claude-opus-5-6-videos",
+  "kind": "prompt-repo",
+  "name": "Awesome Claude Opus 5.6 Videos (JackChen)",
+  "url": "https://github.com/JackChen-me/awesome-claude-opus-5.6-videos",
+  "repo": "JackChen-me/awesome-claude-opus-5.6-videos",
+  "author": "JackChen-me",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "general",
+   "showreel",
+   "launch-video",
+   "3d"
+  ],
+  "size": "65 videos, 17 with the creator's own prompt",
+  "license": "CC0-1.0",
+  "reuse_terms": "Each video credits its creator and links to the original post",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 3,
+  "last_update": "2026-12-23",
+  "language": [
+   "en",
+   "zh",
+   "ja"
+  ],
+  "notability": "Small and clean; puts the videos that have the creator's real prompt first.",
+  "models": [
+   "Claude Opus 5.6"
+  ],
+  "summary": {
+   "vi": "65 video chọn lọc làm bằng Opus 5.6; 17 video có prompt do chính tác giả chia sẻ, được xếp lên đầu.",
+   "en": "65 picked videos made with Opus 5.6; the 17 with the creator's own prompt come first."
+  },
+  "evidence": [
+   "https://github.com/JackChen-me/awesome-claude-opus-5.6-videos"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "evalcases-awesome-claude-opus-5-6",
+  "kind": "showcase",
+  "name": "Claude Opus 5.6 cases (EvalCases)",
+  "url": "https://www.evalcases.com/models/claude-opus-5-6",
+  "repo": "evalcases/awesome-claude-opus-5-6-cases",
+  "author": "EvalCases",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "general",
+   "3d"
+  ],
+  "size": "About 90 picked cases with context, prompt when shared, and output",
+  "license": "none",
+  "reuse_terms": "Prompts and outputs belong to their original authors",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 1,
+  "last_update": "2026-12-23",
+  "language": [
+   "en"
+  ],
+  "notability": "Explains the context of each case, not only the clip.",
+  "models": [
+   "Claude Opus 5.6"
+  ],
+  "summary": {
+   "vi": "Khoảng 90 ví dụ nổi bật làm bằng Opus 5.6, mỗi ví dụ có bối cảnh, kết quả và prompt nếu tác giả chia sẻ.",
+   "en": "About 90 standout Opus 5.6 examples, each with its context, the result, and the prompt when the author shared it."
+  },
+  "evidence": [
+   "https://www.evalcases.com/models/claude-opus-5-6",
+   "https://github.com/evalcases/awesome-claude-opus-5-6-cases"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "imaginative-prompting-opus-5-6-tests",
+  "kind": "showcase",
+  "name": "Five tests, three AI models",
+  "url": "https://imaginativeprompting.com/tests/opus-5-6/",
+  "repo": "Imaginative-Prompting/opus-5-6-tests",
+  "author": "Imaginative Prompting",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "blender",
+   "three",
+   "mixed"
+  ],
+  "focus": [
+   "3d",
+   "general"
+  ],
+  "size": "Five prompts, each run once by Opus 5.6, GPT-6.3 Astra and Gemini 4 Neon",
+  "license": "MIT",
+  "reuse_terms": "The code is under the MIT License; other people's work keeps its own license",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 1,
+  "last_update": "2026-12-22",
+  "language": [
+   "en"
+  ],
+  "notability": "Same words for three models, with run times, the full rules and the source code.",
+  "models": [
+   "Claude Opus 5.6",
+   "GPT-6.3 Astra",
+   "Gemini 4 Neon"
+  ],
+  "summary": {
+   "vi": "Cùng năm prompt giao cho Opus 5.6, GPT-6.3 Astra và Gemini 4 Neon, xem được phim của từng model cạnh nhau, có thời gian làm và mã nguồn.",
+   "en": "The same five prompts given to Opus 5.6, GPT-6.3 Astra and Gemini 4 Neon: see the films side by side, with run times and source code."
+  },
+  "evidence": [
+   "https://imaginativeprompting.com/tests/opus-5-6/",
+   "https://github.com/Imaginative-Prompting/opus-5-6-tests"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "kodlaciz-opus-5-6-ilk-denemeler",
+  "kind": "showcase",
+  "name": "Opus 5.6 ilk denemeler (Kodla Çiz)",
+  "url": "https://github.com/kodlaciz/opus5.6-ilk-denemeler",
+  "repo": "kodlaciz/opus5.6-ilk-denemeler",
+  "author": "Kodla Çiz",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "three",
+   "canvas",
+   "mixed"
+  ],
+  "focus": [
+   "3d",
+   "showreel",
+   "general"
+  ],
+  "size": "12 projects with prompt, build time and source: 7 films and 5 games",
+  "license": "MIT",
+  "reuse_terms": "The code in this repository is shared under the MIT licence",
+  "can_adapt": false,
+  "price": "free",
+  "stars": 0,
+  "last_update": "2026-12-22",
+  "language": [
+   "tr"
+  ],
+  "notability": "Short, plain prompts next to what they produced and how long it took. In Turkish.",
+  "models": [
+   "Claude Opus 5.6"
+  ],
+  "summary": {
+   "vi": "12 dự án làm trong đêm Opus 5.6 ra mắt, gồm 7 phim và 5 trò chơi, có prompt ngắn, thời gian làm và mã nguồn. Viết bằng tiếng Thổ Nhĩ Kỳ.",
+   "en": "12 projects made the night Opus 5.6 came out, 7 films and 5 games, with the short prompts, build times and source code. Written in Turkish."
+  },
+  "evidence": [
+   "https://github.com/kodlaciz/opus5.6-ilk-denemeler"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "millzach-agent-demos",
+  "kind": "prompt-repo",
+  "name": "Agent demos (millZach)",
+  "url": "https://github.com/millZach/agent-demos",
+  "repo": "millZach/agent-demos",
+  "author": "Zach Miller (millZach)",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "blender",
+   "three",
+   "mixed"
+  ],
+  "focus": [
+   "3d",
+   "showreel"
+  ],
+  "size": "A few dozen prompts, each with the film, model, settings and source",
+  "license": "MIT",
+  "reuse_terms": "MIT",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 6,
+  "last_update": "2026-12-23",
+  "language": [
+   "en"
+  ],
+  "notability": "Records the exact model, effort and build time of every run, with the finished film.",
+  "models": [
+   "Claude Opus 5.6",
+   "GPT-6.3 Astra",
+   "Claude Sonnet 5.6"
+  ],
+  "summary": {
+   "vi": "Kho prompt phim 3D, mỗi lần làm đều ghi rõ model, mức suy luận, thời gian và có phim hoàn chỉnh. Hai phim Opus 5.6 đã có trong kho của Motion Cookbook.",
+   "en": "3D film prompts where every run records its model, effort and build time, with the finished film. Two of its Opus 5.6 films are in our library."
+  },
+  "evidence": [
+   "https://github.com/millZach/agent-demos"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "snow-globe-film",
+  "kind": "showcase",
+  "name": "Snow Globe",
+  "url": "https://github.com/anstapnever/snow-globe",
+  "repo": "anstapnever/snow-globe",
+  "author": "anstapnever",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "blender"
+  ],
+  "focus": [
+   "3d",
+   "showreel"
+  ],
+  "size": "One 30-second film with the full prompt and source",
+  "license": "MIT",
+  "reuse_terms": "MIT; two textures are CC0",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 1,
+  "last_update": "2026-12-22",
+  "language": [
+   "en"
+  ],
+  "notability": "A complete story film with its whole production brief.",
+  "models": [
+   "Claude Opus 5.6"
+  ],
+  "summary": {
+   "vi": "Phim hoạt hình 30 giây dựng hoàn toàn bằng code, có prompt đầy đủ và mã nguồn. Phim và prompt đã có trong kho.",
+   "en": "A 30-second animated film built entirely from code, with the full prompt and source. The film and prompt are in our library."
+  },
+  "evidence": [
+   "https://github.com/anstapnever/snow-globe"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "cab-9-chase-film",
+  "kind": "showcase",
+  "name": "Cab 9 Chase",
+  "url": "https://github.com/ezjones/cab-9-chase",
+  "repo": "ezjones/cab-9-chase",
+  "author": "Ez Jones",
+  "official": false,
+  "agents": [
+   "claude"
+  ],
+  "engines": [
+   "mixed"
+  ],
+  "focus": [
+   "3d",
+   "showreel"
+  ],
+  "size": "One 37.5-second film with the author's prompts and source",
+  "license": "MIT",
+  "reuse_terms": "MIT; third-party code keeps its own licenses",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 37,
+  "last_update": "2026-12-22",
+  "language": [
+   "en"
+  ],
+  "notability": "Shows how the film improved over three rounds of notes.",
+  "models": [
+   "Claude Opus 5.6"
+  ],
+  "summary": {
+   "vi": "Cảnh rượt đuổi taxi bay dài 37 giây, kèm lời nhắn của tác giả qua từng vòng sửa. Phim và prompt đã có trong kho.",
+   "en": "A 37-second flying taxi chase, with the author's notes from each round of changes. The film and prompts are in our library."
+  },
+  "evidence": [
+   "https://github.com/ezjones/cab-9-chase"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "lumreels",
+  "kind": "prompt-repo",
+  "name": "LumReels",
+  "url": "https://github.com/lumtekvn/lumreels",
+  "repo": "lumtekvn/lumreels",
+  "author": "Lumtek",
+  "official": false,
+  "agents": [
+   "claude",
+   "codex",
+   "gemini"
+  ],
+  "engines": [
+   "hyperframes",
+   "three",
+   "canvas",
+   "svg"
+  ],
+  "focus": [
+   "social-vertical",
+   "explainer",
+   "launch-video"
+  ],
+  "size": "163 vertical video styles, each a full written guide with a sample video",
+  "license": "MIT",
+  "reuse_terms": "MIT; style guides are original, thumbnails and demo media are rendered by LumReels itself",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 987,
+  "last_update": "2026-12-23",
+  "language": [
+   "vi",
+   "en"
+  ],
+  "notability": "The largest open set of Vietnamese motion prompts we found; made in Vietnam.",
+  "summary": {
+   "vi": "163 phong cách video dọc có prompt tiếng Việt đầy đủ và video mẫu, từ quảng cáo tới chất liệu dân gian Việt Nam. Toàn bộ đã có trong kho.",
+   "en": "163 vertical video styles with full prompts in Vietnamese, most also in English, and a sample video each, from ads to Vietnamese folk art. All are in our library."
+  },
+  "evidence": [
+   "https://github.com/lumtekvn/lumreels",
+   "https://reels.lumtek.net/"
+  ],
+  "checked": "2026-12-23"
  }
 ]

@@ -7,10 +7,10 @@
     "vi": "Thư mục skill và kho prompt Motion cho Claude, Codex, Gemini, cùng các công thức video sản phẩm có demo tiếng Việt và tiếng Anh, mã nguồn mở, cài bằng một lệnh.",
     "en": "A directory of motion skills and prompt collections for Claude, Codex and Gemini, plus product-video recipes with Vietnamese and English demos, open source and installable with one command."
   },
-  "siteUrl": "https://gmtcity.com/motion-cookbook",
-  "repoUrl": "https://github.com/gmttuts/motion-cookbook",
+  "siteUrl": "https://gmtcity.com/motioncookbook",
+  "repoUrl": "https://github.com/gmttuts/motioncookbook",
   "takedown": {
-    "vi": "Gỡ nội dung: mở issue tại https://github.com/gmttuts/motion-cookbook/issues với đường dẫn tới mục và lý do; mục sẽ được gỡ trong khi xem xét.",
-    "en": "Takedown: open an issue at https://github.com/gmttuts/motion-cookbook/issues with the entry path and the reason; the entry is removed while it is reviewed."
+    "vi": "Gỡ nội dung: mở issue tại https://github.com/gmttuts/motioncookbook/issues với đường dẫn tới mục và lý do; mục sẽ được gỡ trong khi xem xét.",
+    "en": "Takedown: open an issue at https://github.com/gmttuts/motioncookbook/issues with the entry path and the reason; the entry is removed while it is reviewed."
   }
 }

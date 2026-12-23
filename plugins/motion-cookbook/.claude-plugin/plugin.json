@@ -4,7 +4,7 @@
   "description": "Find, install and customise tested HyperFrames motion templates for product videos, with Vietnamese and English demos. Skill plus a read-only MCP (search_entries, get_entry).",
   "author": {
     "name": "Motion Cookbook",
-    "url": "https://github.com/gmttuts/motion-cookbook"
+    "url": "https://github.com/gmttuts/motioncookbook"
   },
   "license": "Apache-2.0",
   "keywords": [
@@ -14,6 +14,6 @@
     "vietnamese",
     "templates"
   ],
-  "homepage": "https://gmtcity.com/motion-cookbook/",
-  "repository": "https://github.com/gmttuts/motion-cookbook"
+  "homepage": "https://gmtcity.com/motioncookbook/",
+  "repository": "https://github.com/gmttuts/motioncookbook"
 }

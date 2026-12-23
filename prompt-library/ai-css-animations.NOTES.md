@@ -111,3 +111,10 @@ Titles and summaries: 50,594 characters, 8,139 words.
 - **The directory's engine counts cover all 430 in-house prompts** (Canvas 150, three.js 102, SVG 89, HTML/CSS 89). The imported 370 free prompts are a subset.
 - **`duration_s` sources**: the prompt's `Duration:` input when there is one (50 prompts), otherwise the page's preview length (`media.duration` and the JSON-LD `PT10S`). Both say 10 s for every item.
 - **The site is still growing** (lastmod 2026-12-07, 2,635 searchable items in total). A later re-import should compare slugs with this snapshot.
+
+## Update 2026-12-23: prompts made with Claude Opus 5.6
+
+- 49 more free in-house prompts were added (419 in all). Every one passed the same checks as in step 6 above: CC0 in the JSON-LD, the page data and the visible line; author AI CSS Animations; not Premium.
+- `meta.model` is what the page itself says ("Made with Claude Opus 5.6 in Claude Code"); the first 370 say Claude Opus 5.5.
+- Titles and summaries are our own words in English and Vietnamese. `prompt.vi` is `null`, as for the first 370.
+- The CC0 line covers the prompt only, so the site's videos are still linked, not copied.

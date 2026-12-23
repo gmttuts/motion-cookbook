@@ -2,11 +2,11 @@
 
 Thư viện motion song ngữ cho video sản phẩm · A bilingual motion library for product videos.
 
-**Site:** https://gmtcity.com/motion-cookbook/ · **Cho agent · For agents:** https://gmtcity.com/motion-cookbook/llms.txt
+**Site:** https://gmtcity.com/motioncookbook/ · **Cho agent · For agents:** https://gmtcity.com/motioncookbook/llms.txt
 
-Thư mục skill Motion (Claude, Codex, Gemini, Cursor, MCP) và kho prompt Motion, chỉ liên kết và tự viết mô tả: [skills](https://gmtcity.com/motion-cookbook/skills/), [prompts](https://gmtcity.com/motion-cookbook/prompts/). A directory of motion skills and prompt collections, links only with our own descriptions. Dữ liệu ở `directory/` · data in `directory/`.
+Thư mục skill Motion (Claude, Codex, Gemini, Cursor, MCP) và kho prompt Motion, chỉ liên kết và tự viết mô tả: [skills](https://gmtcity.com/motioncookbook/skills/), [prompts](https://gmtcity.com/motioncookbook/prompts/). A directory of motion skills and prompt collections, links only with our own descriptions. Dữ liệu ở `directory/` · data in `directory/`.
 
-Thư viện prompt Motion: khoảng 900 prompt có giấy phép mở (CC0, MIT, CC BY) lấy từ AI CSS Animations, motion-prompt, mg-styles-15, Lucian UX/UI Prompt và các kho khác, 504 prompt có bản dịch tiếng Việt đầy đủ: [prompt-library](https://gmtcity.com/motion-cookbook/prompt-library/). Mỗi prompt ghi nguồn, tác giả và giấy phép; bản dịch dùng cùng giấy phép với bản gốc. A library of openly licensed motion prompts with Vietnamese translations, each credited to its source. Dữ liệu ở `prompt-library/` · data in `prompt-library/`; giấy phép gốc ở `prompt-library/licenses/`.
+Thư viện prompt Motion: hơn 1.100 prompt có giấy phép mở (CC0, MIT, Apache-2.0, CC BY) lấy từ AI CSS Animations, motion-prompt, mg-styles-15, Lucian UX/UI Prompt, LumReels, HyperFrames và các kho khác, hơn 740 prompt có bản tiếng Việt đầy đủ: [prompt-library](https://gmtcity.com/motioncookbook/prompt-library/). Mỗi prompt ghi nguồn, tác giả và giấy phép; bản dịch dùng cùng giấy phép với bản gốc. A library of openly licensed motion prompts with Vietnamese translations, each credited to its source. Dữ liệu ở `prompt-library/` · data in `prompt-library/`; giấy phép gốc ở `prompt-library/licenses/`.
 
 Cùng với đó là các công thức motion graphics cho video giới thiệu sản phẩm. Mỗi mục có demo tiếng Việt và tiếng Anh được render thật, mã nguồn tái tạo đúng từng khung hình, và một prompt để agent làm bản tương tự.
 
@@ -44,7 +44,7 @@ Một mục · one entry: `node tools/build.mjs kinetic-title`. Cập nhật bas
 
 ## Dùng thư viện · Use the library
 
-`<site>`: https://gmtcity.com/motion-cookbook
+`<site>`: https://gmtcity.com/motioncookbook
 
 - **Một mục vào dự án HyperFrames · One entry into a HyperFrames project:** đặt · set `"registry": "<site>/r"` trong · in `hyperframes.json`, rồi · then `npx --yes hyperframes@0.10.49 add <id> --no-clipboard`, rồi dán đoạn gắn block của mục · then paste the entry's mount snippet.
 - **Mục Remotion vào dự án Remotion · A Remotion entry into a Remotion project** (Remotion ≥ 4.0.542): `npx remotion elements use <site>/en/e/<id>/ --composition <YourComposition>`. Remotion có giấy phép riêng: công ty từ 4 người cần Company License · Remotion has its own licence: companies of 4 or more need a Company License (https://www.remotion.dev/docs/license).
@@ -55,10 +55,10 @@ Một mục · one entry: `node tools/build.mjs kinetic-title`. Cập nhật bas
 - **Plugin Claude Code** (skill và MCP chỉ đọc `search_entries`, `get_entry`, `search_directory`, `search_prompts`, `get_prompt` · skill plus a read-only MCP):
 
   ```
-  /plugin install motion-cookbook --marketplace gmttuts/motion-cookbook
+  /plugin install motion-cookbook --marketplace gmttuts/motioncookbook
   ```
 
-- **Chỉ skill, cho mọi agent · Skill only, any agent:** `npx skills add gmttuts/motion-cookbook`.
+- **Chỉ skill, cho mọi agent · Skill only, any agent:** `npx skills add gmttuts/motioncookbook`.
 
 ## Kiểm tra những gì · What the build checks
 
@@ -89,6 +89,6 @@ Xem `AUTHORING.md` · See `AUTHORING.md`.
 - Mục phỏng theo giữ giấy phép và ghi công của nguồn, xem `NOTICE.md` của từng mục · Adapted entries keep their source's licence and attribution; see each entry's `NOTICE.md`.
 - Thương hiệu "Nhịp" trong demo là hư cấu · The "Nhịp" brand in the demos is fictional.
 
-Gỡ nội dung: mở [issue](https://github.com/gmttuts/motion-cookbook/issues) với đường dẫn tới mục và lý do; mục sẽ được gỡ trong khi xem xét.
+Gỡ nội dung: mở [issue](https://github.com/gmttuts/motioncookbook/issues) với đường dẫn tới mục và lý do; mục sẽ được gỡ trong khi xem xét.
 
-Takedown: open an [issue](https://github.com/gmttuts/motion-cookbook/issues) with the entry path and the reason; the entry is removed while it is reviewed.
+Takedown: open an [issue](https://github.com/gmttuts/motioncookbook/issues) with the entry path and the reason; the entry is removed while it is reviewed.

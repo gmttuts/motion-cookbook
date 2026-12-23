@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://gmtcity.com/motion-cookbook/schema/entry.schema.json",
+  "$id": "https://gmtcity.com/motioncookbook/schema/entry.schema.json",
   "title": "Motion Cookbook entry",
   "description": "One entry of the library: entries/<id>/entry.json. Authored by hand. Machine results live in verification.json next to it.",
   "type": "object",

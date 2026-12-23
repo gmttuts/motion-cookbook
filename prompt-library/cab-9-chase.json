@@ -1,0 +1,61 @@
+{
+ "source": {
+  "id": "cab-9-chase",
+  "name": "Cab 9 Chase (Ez Jones)",
+  "url": "https://github.com/ezjones/cab-9-chase",
+  "author": "Ez Jones",
+  "license": "MIT",
+  "license_url": "https://github.com/ezjones/cab-9-chase/blob/212e82f7d5e977be9d5f8e63448a9afc8f091fcf/LICENSE",
+  "license_evidence": "GitHub licence API: MIT; LICENSE \"Copyright (c) 2026 Ez Jones\"; README: \"MIT. The third-party code above keeps its own licenses.\"",
+  "attribution": "From ezjones/cab-9-chase, MIT, © 2026 Ez Jones",
+  "snapshot": {
+   "date": "2026-12-23",
+   "commit": "212e82f7d5e977be9d5f8e63448a9afc8f091fcf"
+  },
+  "notes": "The author's own prompts from the README section \"How it was made\" (rounds 1 to 3), verbatim; the author says they are trimmed with typos fixed. The commentary between them was left out. README: \"Made with Claude Opus 5.6 in Claude Code\". The preview is the author's film from the repository's release, scaled down and silent.",
+  "rank": 9
+ },
+ "items": [
+  {
+   "id": "cab-9-chase",
+   "title": {
+    "en": "Flying cab chase",
+    "vi": "Rượt đuổi taxi bay"
+   },
+   "summary": {
+    "en": "Four police cars chase a rusty flying cab through a rainy neon city, in one continuous 37-second shot.",
+    "vi": "Bốn xe cảnh sát rượt chiếc taxi bay hoen gỉ qua thành phố neon mưa đêm, một cú máy liền dài 37 giây."
+   },
+   "prompt": {
+    "orig": "## 1. The first prompt\n\nMake a 3D city in C++ with flying cars and a cab flying around at night with rain and realistic shaders, PBR materials, dense buildings and geometry and lots of traffic on the ground, rusty cars. Camera follows the cab as it flies in the city and around the buildings at fast speed. Motion blur, frantic chase with camera shake.\n\nBuild it but run it on the Windows side. Doesn't have to be realtime.\n\n## 2. \"Like a videogame\"\n\nRender quality is good, only problem is the camera. It stays always behind the car like a videogame, we want it to feel more cinematic. [...] Also cop cars don't feel like they are chasing the car, they appear in sync and they don't try to fight or stop the car. They also hitch or are jumpy during turns.\n\nRender a grayscale render without effects so I can preview it and then we can iterate on it. Print frame numbers on it when rendering so I can comment.\n\n## 3. Weight, sparks and shake\n\nOverall it is better, just need to add more weight to the car movements. Now they turn too quickly without effort.\n\nWe will also have to add realistic sparks when cop cars hit the cab. Also when the cop cars hit the cab add a realistic camera shake.",
+    "lang": "en",
+    "vi": "## 1. Prompt đầu tiên\n\nLàm một thành phố 3D bằng C++ có xe bay và một chiếc taxi bay vòng quanh, ban đêm, trời mưa, shader chân thực, vật liệu PBR, nhà cửa và hình khối dày đặc, dưới đất đông xe cộ, xe cộ hoen gỉ. Máy quay bám theo chiếc taxi khi nó bay với tốc độ cao trong thành phố và vòng quanh các toà nhà. Có nhoè chuyển động, cuộc rượt đuổi cuồng loạn, máy quay rung lắc.\n\nDựng nó nhưng chạy ở phía Windows. Không cần chạy theo thời gian thực.\n\n## 2. \"Như trò chơi điện tử\"\n\nChất lượng hình tốt, chỉ có máy quay là vấn đề. Nó lúc nào cũng ở sau xe như trò chơi điện tử, chúng tôi muốn cảm giác điện ảnh hơn. [...] Xe cảnh sát cũng không giống đang rượt đuổi, chúng xuất hiện đồng loạt và không cố đánh hay chặn chiếc xe. Chúng còn khựng hoặc giật khi vào cua.\n\nXuất một bản xám không hiệu ứng để tôi xem trước rồi cùng chỉnh tiếp. Khi xuất thì in số khung hình lên hình để tôi góp ý.\n\n## 3. Sức nặng, tia lửa và rung lắc\n\nNhìn chung đã tốt hơn, chỉ cần thêm sức nặng cho chuyển động của xe. Hiện giờ chúng rẽ quá nhanh, không tốn chút sức nào.\n\nChúng ta cũng phải thêm tia lửa chân thực khi xe cảnh sát tông vào taxi. Khi xe cảnh sát tông vào taxi thì thêm cả rung máy quay chân thực."
+   },
+   "source_url": "https://github.com/ezjones/cab-9-chase/blob/212e82f7d5e977be9d5f8e63448a9afc8f091fcf/README.md#how-it-was-made",
+   "license": "MIT",
+   "license_evidence": "LICENSE at commit 212e82f7d5e977be9d5f8e63448a9afc8f091fcf",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "cpp",
+    "vulkan",
+    "path-tracing",
+    "chase",
+    "city",
+    "3d",
+    "short-film"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.6",
+    "stack": "C++ + Vulkan path tracer (Claude Code)",
+    "aspect": "16:9",
+    "duration_s": 37.5
+   }
+  }
+ ]
+}

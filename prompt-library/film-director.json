@@ -1,0 +1,315 @@
+{
+ "source": {
+  "id": "film-director",
+  "name": "film-director (NoCodeHack)",
+  "url": "https://github.com/nocodehack/film-director",
+  "author": "NoCodeHack",
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/nocodehack/film-director/blob/ef8364e01cb448a350696b84680f7a5efb64c2da/LICENSE",
+  "license_evidence": "GitHub licence API: Apache-2.0; NOTICE \"Copyright 2026 NoCodeHack\" asks to keep the notice and link back; README: \"I made the film with Claude Opus 5.6.\"",
+  "attribution": "From nocodehack/film-director, Apache-2.0, © 2026 NoCodeHack",
+  "snapshot": {
+   "date": "2026-12-23",
+   "commit": "ef8364e01cb448a350696b84680f7a5efb64c2da"
+  },
+  "notes": "The eight ready-to-paste messages in references/prompts.md, verbatim. meta.model is the model the author says the film was made with. The pictures in docs/img are not covered by the licence and were not copied. The skill itself is linked, not copied. Vietnamese translations are ours (a change from the original, as Apache-2.0 asks us to say).",
+  "rank": 11
+ },
+ "items": [
+  {
+   "id": "fd-script",
+   "title": {
+    "en": "Script from one idea",
+    "vi": "Kịch bản từ một ý tưởng"
+   },
+   "summary": {
+    "en": "Turns your idea into a one-minute list of shots the camera can really see, and waits for your OK.",
+    "vi": "Biến ý tưởng của bạn thành danh sách cảnh quay dài một phút, chỉ gồm thứ máy quay thấy được, rồi chờ bạn duyệt."
+   },
+   "prompt": {
+    "orig": "Here is my idea: [your idea]. Turn it into a one minute script. What is the character's job? What breaks? What hard choice does he have to make? Write it as a list of shots. Every line must be something the camera can see. Hide a secret in the first shot. Show me the script and wait for my OK.",
+    "lang": "en",
+    "vi": "Đây là ý tưởng của tôi: [ý tưởng của bạn]. Biến nó thành kịch bản một phút. Nhân vật làm công việc gì? Thứ gì bị hỏng? Nhân vật phải đưa ra lựa chọn khó nào? Viết thành danh sách cảnh quay. Dòng nào cũng phải là thứ máy quay thấy được. Giấu một bí mật trong cảnh đầu tiên. Cho tôi xem kịch bản và chờ tôi đồng ý."
+   },
+   "source_url": "https://github.com/nocodehack/film-director/blob/ef8364e01cb448a350696b84680f7a5efb64c2da/references/prompts.md#script",
+   "license": "Apache-2.0",
+   "license_evidence": "LICENSE and NOTICE at commit ef8364e01cb448a350696b84680f7a5efb64c2da",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "workflow",
+    "film",
+    "script",
+    "story"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.6",
+    "stack": "Film drawn by code (Claude Code)",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "fd-voice",
+   "title": {
+    "en": "Match action to the voice",
+    "vi": "Khớp hành động với giọng đọc"
+   },
+   "summary": {
+    "en": "Saves when each spoken word starts and ends, so every action lands on its word.",
+    "vi": "Lưu thời điểm bắt đầu và kết thúc của từng từ, để hành động nào cũng rơi đúng lời đọc."
+   },
+   "prompt": {
+    "orig": "Make the voice with timestamps and save when every word starts and ends. Put every action on its word. If you cut the voice, find the real silences in the sound file and cut only there.",
+    "lang": "en",
+    "vi": "Tạo giọng đọc kèm mốc thời gian và lưu lại lúc mỗi từ bắt đầu và kết thúc. Đặt mỗi hành động đúng vào từ của nó. Nếu bạn cắt giọng đọc, hãy tìm những khoảng lặng thật trong file âm thanh và chỉ cắt ở đó."
+   },
+   "source_url": "https://github.com/nocodehack/film-director/blob/ef8364e01cb448a350696b84680f7a5efb64c2da/references/prompts.md#voice",
+   "license": "Apache-2.0",
+   "license_evidence": "LICENSE and NOTICE at commit ef8364e01cb448a350696b84680f7a5efb64c2da",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "workflow",
+    "film",
+    "voice",
+    "sync"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.6",
+    "stack": "Film drawn by code (Claude Code)",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "fd-storyboard",
+   "title": {
+    "en": "Storyboard before animating",
+    "vi": "Phân cảnh trước khi dựng"
+   },
+   "summary": {
+    "en": "One small picture per moment on a single page, checked and fixed before any animation starts.",
+    "vi": "Mỗi khoảnh khắc một hình nhỏ trên cùng một trang, xem và sửa xong rồi mới làm chuyển động."
+   },
+   "prompt": {
+    "orig": "Don't animate anything yet. Make one small picture for each moment of the voice, all on one page. Look at every picture, list what is wrong, fix it, and show me the page again. Then add small details, like rust, rain on the glass and foam around the rock. Wait for my OK before you animate.",
+    "lang": "en",
+    "vi": "Chưa làm chuyển động gì cả. Vẽ một hình nhỏ cho mỗi khoảnh khắc của giọng đọc, tất cả trên một trang. Xem từng hình, liệt kê chỗ sai, sửa, rồi cho tôi xem lại trang đó. Sau đó thêm chi tiết nhỏ, như vết gỉ, mưa trên kính và bọt nước quanh tảng đá. Chờ tôi đồng ý rồi mới làm chuyển động."
+   },
+   "source_url": "https://github.com/nocodehack/film-director/blob/ef8364e01cb448a350696b84680f7a5efb64c2da/references/prompts.md#storyboard",
+   "license": "Apache-2.0",
+   "license_evidence": "LICENSE and NOTICE at commit ef8364e01cb448a350696b84680f7a5efb64c2da",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "workflow",
+    "film",
+    "storyboard",
+    "planning"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.6",
+    "stack": "Film drawn by code (Claude Code)",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "fd-character",
+   "title": {
+    "en": "Test the character first",
+    "vi": "Thử vai cho nhân vật"
+   },
+   "summary": {
+    "en": "Shows your character from every side and in several moods on one page, so mistakes are fixed before filming.",
+    "vi": "Cho xem nhân vật từ mọi phía và nhiều tâm trạng trên một trang, sửa lỗi trước khi vào phim."
+   },
+   "prompt": {
+    "orig": "Put the character alone on an empty background. Show me the front, the side and the back. Then make him look up, look down, be sad, be happy, turn around, and hold something. Put all the poses on one page. List everything that looks wrong and fix it before we start the film.",
+    "lang": "en",
+    "vi": "Đặt nhân vật một mình trên nền trống. Cho tôi xem mặt trước, bên hông và phía sau. Rồi cho nhân vật nhìn lên, nhìn xuống, buồn, vui, quay người và cầm một vật. Đặt mọi tư thế trên một trang. Liệt kê mọi thứ trông chưa đúng và sửa trước khi bắt đầu làm phim."
+   },
+   "source_url": "https://github.com/nocodehack/film-director/blob/ef8364e01cb448a350696b84680f7a5efb64c2da/references/prompts.md#character-audition",
+   "license": "Apache-2.0",
+   "license_evidence": "LICENSE and NOTICE at commit ef8364e01cb448a350696b84680f7a5efb64c2da",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "workflow",
+    "film",
+    "character",
+    "planning"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.6",
+    "stack": "Film drawn by code (Claude Code)",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "fd-light",
+   "title": {
+    "en": "One main light",
+    "vi": "Một nguồn sáng chính"
+   },
+   "summary": {
+    "en": "Makes a single light shape the scene, and compares the same picture with it on and off.",
+    "vi": "Để một nguồn sáng dẫn dắt cả cảnh, rồi so cùng một hình khi bật và khi tắt."
+   },
+   "prompt": {
+    "orig": "The main light is [his lamp]. It must touch [the water, the rock and his arm]. Everything else stays cold and blue. Show me the same picture with that light on and off.",
+    "lang": "en",
+    "vi": "Ánh sáng chính là [ngọn đèn của nhân vật]. Nó phải chạm tới [mặt nước, tảng đá và cánh tay]. Mọi thứ khác giữ lạnh và xanh. Cho tôi xem cùng một hình với ánh sáng đó khi bật và khi tắt."
+   },
+   "source_url": "https://github.com/nocodehack/film-director/blob/ef8364e01cb448a350696b84680f7a5efb64c2da/references/prompts.md#light",
+   "license": "Apache-2.0",
+   "license_evidence": "LICENSE and NOTICE at commit ef8364e01cb448a350696b84680f7a5efb64c2da",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "workflow",
+    "film",
+    "light"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.6",
+    "stack": "Film drawn by code (Claude Code)",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "fd-walk",
+   "title": {
+    "en": "Fix a stiff walk",
+    "vi": "Sửa dáng đi cứng"
+   },
+   "summary": {
+    "en": "Rebuilds a puppet-like walk from the feet up, with no sliding and with numbers to prove it.",
+    "vi": "Dựng lại dáng đi như con rối từ bàn chân trở lên, chân không trượt, có số đo chứng minh."
+   },
+   "prompt": {
+    "orig": "My character walks like a puppet: everything moves at the same time and his feet slide on the ground. Rebuild the walk from the feet up, in this order.\n\n1. FEET FIRST. Before you move the body, write a list of footsteps: which foot, when it lifts, when it lands, and where. Read the real height of the ground at every spot. No two steps are the same length or the same time.\n\n2. LOCK THE FOOT. While a foot is on the ground, one point of it never moves: first the heel, while the foot comes down, then the ball of the foot, while the heel lifts. Slide allowed: 0.\n\n3. HIPS FOLLOW THE FEET. The hips are lowest about 0.1 seconds after a foot lands (drop 5 to 8 cm for an adult) and highest when the other foot passes. They move sideways over the standing foot. Work out the knees from the hips and the feet, and never stretch a leg.\n\n4. THE REST ARRIVES LATE. The hips turn first, the chest about 0.06 seconds later, the free hand about 0.15 seconds later, swinging against the leg on its side. Anything that hangs (coat, scarf, lantern) swings with its own weight and stops last.\n\n5. GIVE HIM A PROBLEM. He leans into the wind. Halfway, a gust stops him: he shuts his eyes, covers his face with his arm, takes one short step, waits, then pushes on with a long one. He looks at the ground before a hard step, and his face relaxes when he arrives.\n\n6. PROVE IT BEFORE YOU SHOW ME. Measure the foot slide on every frame, how far the body drops on each landing, and whether a leg stretches or a foot goes into the ground. Then look at one full step, every second frame, and fix what looks wrong. Show me the numbers with the video.\n\nAlso keep the stiff version with the same camera, so I can compare them side by side.",
+    "lang": "en",
+    "vi": "Nhân vật của tôi đi như con rối: mọi thứ cử động cùng lúc và bàn chân trượt trên mặt đất. Dựng lại dáng đi từ bàn chân trở lên, theo thứ tự này.\n\n1. BÀN CHÂN TRƯỚC. Trước khi cho thân mình cử động, viết danh sách bước chân: chân nào, lúc nào nhấc, lúc nào đặt xuống, và ở đâu. Đọc độ cao thật của mặt đất ở từng chỗ. Không có hai bước nào dài bằng nhau hay lâu bằng nhau.\n\n2. KHOÁ BÀN CHÂN. Khi một chân đang ở trên mặt đất, có một điểm của nó không bao giờ xê dịch: đầu tiên là gót, khi bàn chân hạ xuống, rồi đến ức bàn chân, khi gót nhấc lên. Độ trượt cho phép: 0.\n\n3. HÔNG THEO CHÂN. Hông thấp nhất khoảng 0,1 giây sau khi một chân đặt xuống (người lớn hạ 5 đến 8 cm) và cao nhất khi chân kia đi ngang qua. Hông đưa sang bên, nằm trên chân trụ. Tính đầu gối từ hông và bàn chân, và không bao giờ kéo dãn chân.\n\n4. PHẦN CÒN LẠI ĐẾN SAU. Hông xoay trước, ngực sau khoảng 0,06 giây, bàn tay rảnh sau khoảng 0,15 giây, vung ngược với chân cùng bên. Thứ gì treo lủng lẳng (áo khoác, khăn, đèn lồng) thì đung đưa theo sức nặng của nó và dừng sau cùng.\n\n5. CHO NHÂN VẬT MỘT TRỞ NGẠI. Nhân vật nghiêng người vào gió. Giữa đường, một cơn gió giật chặn lại: nhắm mắt, lấy tay che mặt, bước một bước ngắn, chờ, rồi tiến tiếp bằng một bước dài. Nhân vật nhìn xuống đất trước một bước khó, và gương mặt giãn ra khi tới nơi.\n\n6. CHỨNG MINH TRƯỚC KHI CHO TÔI XEM. Đo độ trượt của bàn chân ở từng khung hình, thân mình hạ bao nhiêu mỗi lần đặt chân, và có chân nào bị kéo dãn hay lún xuống đất không. Rồi xem một bước trọn vẹn, cách một khung lấy một khung, và sửa chỗ trông chưa đúng. Cho tôi xem các con số cùng video.\n\nGiữ cả bản cứng cũ với cùng góc máy, để tôi so hai bản cạnh nhau."
+   },
+   "source_url": "https://github.com/nocodehack/film-director/blob/ef8364e01cb448a350696b84680f7a5efb64c2da/references/prompts.md#walk",
+   "license": "Apache-2.0",
+   "license_evidence": "LICENSE and NOTICE at commit ef8364e01cb448a350696b84680f7a5efb64c2da",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "workflow",
+    "film",
+    "character",
+    "walk"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.6",
+    "stack": "Film drawn by code (Claude Code)",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "fd-camera",
+   "title": {
+    "en": "One camera move, no cuts",
+    "vi": "Một cú máy không cắt"
+   },
+   "summary": {
+    "en": "Plans a whole film as one smooth camera path, then measures every frame for jolts.",
+    "vi": "Lên kế hoạch cả phim thành một đường máy quay mượt, rồi đo từng khung hình để tìm chỗ giật."
+   },
+   "prompt": {
+    "orig": "Build the whole film as one unbroken camera move, with no cuts.\n\n1. PLAN THE PATH. Write the camera as a table first: time, angle around the character, distance, height, what it looks at, and the lens. Show me the table and one still for every row before you animate.\n\n2. FOLLOW SOMETHING. Every move follows something in the story: a boat, a wave, a look, a tear. If nothing pulls the camera, it slows down.\n\n3. MOVE SMOOTHLY. One smooth curve goes through all the points. No sudden start, no sudden stop, no change of direction in one frame. Move the camera and the point it looks at separately, and let the look arrive a little first. Add a very small hand movement, never a shake.\n\n4. DON'T HIT ANYTHING. Stay above the waves and at least half a character away from every rock and wall, unless the story goes through them.\n\n5. KEEP THE FACE. The face is large and clear on every emotional line. Go wide only when he is alone, or when we follow something that leaves.\n\n6. HIDE THE TIME JUMPS. Put them inside a circle, behind an object or in the dark.\n\n7. MEASURE IT. Write a script that checks every frame: speed, how fast the view turns in degrees per second, and sudden jolts. Normal moves turn less than 10 degrees per second, a planned circle less than 30. Show me the three worst moments with their times, fix them, and measure again until they pass. Then look at one picture for every second yourself, and tell me where the viewer could get lost.",
+    "lang": "en",
+    "vi": "Dựng cả phim thành một chuyển động máy quay liền mạch, không cắt.\n\n1. LÊN ĐƯỜNG MÁY. Trước hết viết máy quay thành một bảng: thời gian, góc quanh nhân vật, khoảng cách, độ cao, nhìn vào đâu, và ống kính. Cho tôi xem bảng và một ảnh tĩnh cho mỗi dòng trước khi làm chuyển động.\n\n2. BÁM THEO MỘT THỨ. Mỗi chuyển động đều bám theo một thứ trong câu chuyện: con thuyền, con sóng, ánh nhìn, giọt nước mắt. Không có gì kéo máy quay thì nó chậm lại.\n\n3. ĐI CHO MƯỢT. Một đường cong mượt đi qua mọi điểm. Không bắt đầu đột ngột, không dừng đột ngột, không đổi hướng trong một khung hình. Di chuyển máy quay và điểm nó nhìn riêng nhau, và để ánh nhìn tới trước một chút. Thêm chuyển động cầm tay rất nhỏ, không bao giờ rung.\n\n4. KHÔNG VA VÀO THỨ GÌ. Ở trên mặt sóng và cách mọi tảng đá, bức tường ít nhất nửa thân nhân vật, trừ khi câu chuyện đi xuyên qua chúng.\n\n5. GIỮ GƯƠNG MẶT. Gương mặt lớn và rõ ở mọi câu có cảm xúc. Chỉ lấy toàn cảnh khi nhân vật một mình, hoặc khi ta dõi theo thứ gì đang rời đi.\n\n6. GIẤU CHỖ NHẢY THỜI GIAN. Đặt chúng trong một vòng quay, sau một vật thể hoặc trong bóng tối.\n\n7. ĐO LẠI. Viết một đoạn mã kiểm từng khung hình: tốc độ, góc nhìn xoay nhanh cỡ nào tính bằng độ mỗi giây, và những cú giật bất ngờ. Chuyển động thường xoay dưới 10 độ mỗi giây, vòng quay có chủ ý dưới 30. Cho tôi xem ba chỗ tệ nhất kèm thời điểm, sửa, rồi đo lại đến khi đạt. Sau đó tự xem một hình cho mỗi giây, và nói cho tôi biết người xem có thể bị lạc ở đâu."
+   },
+   "source_url": "https://github.com/nocodehack/film-director/blob/ef8364e01cb448a350696b84680f7a5efb64c2da/references/prompts.md#camera",
+   "license": "Apache-2.0",
+   "license_evidence": "LICENSE and NOTICE at commit ef8364e01cb448a350696b84680f7a5efb64c2da",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "workflow",
+    "film",
+    "camera",
+    "one-shot"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.6",
+    "stack": "Film drawn by code (Claude Code)",
+    "aspect": null,
+    "duration_s": null
+   }
+  },
+  {
+   "id": "fd-sound",
+   "title": {
+    "en": "Free sounds that make room for the voice",
+    "vi": "Tiếng động miễn phí, nhường lời đọc"
+   },
+   "summary": {
+    "en": "Finds sounds you may use in a paid video, saves their credits, and lowers them under the voice.",
+    "vi": "Tìm tiếng động được dùng trong video kiếm tiền, lưu nguồn, và tự hạ nhỏ khi có lời đọc."
+   },
+   "prompt": {
+    "orig": "Find me [heavy rain] on Openverse. Keep only the sounds I can use in a monetized video, download them, and save the credits in a file. Then turn the sea and the music down every time the narrator speaks, and bring them back when he stops.",
+    "lang": "en",
+    "vi": "Tìm cho tôi [tiếng mưa lớn] trên Openverse. Chỉ giữ những âm thanh tôi được dùng trong video có kiếm tiền, tải về, và lưu phần ghi nguồn vào một file. Rồi hạ nhỏ tiếng biển và nhạc mỗi khi người kể chuyện nói, và tăng lại khi họ dừng."
+   },
+   "source_url": "https://github.com/nocodehack/film-director/blob/ef8364e01cb448a350696b84680f7a5efb64c2da/references/prompts.md#sound",
+   "license": "Apache-2.0",
+   "license_evidence": "LICENSE and NOTICE at commit ef8364e01cb448a350696b84680f7a5efb64c2da",
+   "engines": [
+    "other"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "workflow",
+    "film",
+    "sound",
+    "voice"
+   ],
+   "meta": {
+    "model": "Claude Opus 5.6",
+    "stack": "Film drawn by code (Claude Code)",
+    "aspect": null,
+    "duration_s": null
+   }
+  }
+ ]
+}

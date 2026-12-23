@@ -12,9 +12,12 @@ A preview is only made when it shows the source's own work, not our guess at it:
 | Vincentwei1021/mg-styles-15 (MIT, films included) | The author's own films, scaled to 960x540 (vertical 540x960), audio dropped because the soundtracks use samples under their own licences. | `mg-styles-15-films.mjs` |
 | Seokwoooo/lucian-uxui-prompt (MIT) | The repository's own gallery is built from a checkout (`src/build.mjs`); each element runs its own `@demo` steps (a scripted cursor) full screen in headless Chrome, dark theme, English copy; one run is recorded with the DevTools screencast and cropped to the element. | `record-lucian.mjs <checkout>` |
 | apenasdouglas/ai-motion-library (MIT) | The author's four demo GIFs are 2x3 grids, one cell per effect; each of the 24 effects gets its own cell, scaled 2x. The scene recipes have no demo and keep the generated cover. | `ai-motion-library-gifs.mjs` |
+| anstapnever/snow-globe, ezjones/cab-9-chase, millZach/agent-demos (MIT) | The authors' own films made with Claude Opus 5.6, whole length, audio dropped: `ffmpeg -an -vf "scale=960:540,fps=24" -crf 30 -maxrate 1100k` (854x480, `-crf 32 -maxrate 800k` for the two fast films), poster = one frame at 640 px wide. | by hand, 2026-12-23 |
+| lumtekvn/lumreels (MIT) | The project's own sample videos from reels.lumtek.net, scaled to 432x768, audio dropped: `ffmpeg -an -vf "scale=432:768,fps=30" -crf 30 -maxrate 700k`; poster at 5.5 s. | by hand, 2026-12-23 |
+| heygen-com/hyperframes registry blocks (Apache-2.0) | We render every template ourselves from its source at the pinned commit. Name tags and four small graphics are then cropped to a 960x540 part of the frame so they can be read. | `hyperframes-templates.mjs` |
 
 Not done: AI CSS Animations (the site's videos are not covered by its CC0 statement for prompts, so they
-are linked, not copied), youtube-ai-motion-graphics and athemeroy (pipeline and research prompts, no
+are linked, not copied), youtube-ai-motion-graphics, film-director and athemeroy (pipeline and research prompts, no
 per-prompt demo of their own).
 
 `previews.json` fields: `video`, `poster` (paths under `prompt-library/`), `width`, `height`,
