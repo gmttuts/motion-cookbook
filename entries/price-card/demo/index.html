@@ -144,21 +144,25 @@
       const tl = gsap.timeline({ paused: true });
       // String targets such as "#glow" resolve inside this composition only, not the host page.
       gsap.context(() => {
-      tl.fromTo("#glow", { opacity: 0.25 }, { opacity: 1, duration: 1.4, ease: "sine.out" }, 0)
-        .fromTo("#card", { y: 70, opacity: 0.35 }, { y: 0, opacity: 1, duration: 1.0, ease: "expo.out" }, 0.1)
-        .fromTo("#plan", { yPercent: 120 }, { yPercent: 0, duration: 0.8, ease: "expo.out" }, 0.35)
-        .fromTo("#desc", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.5)
-        .fromTo("#price", { yPercent: 105 }, { yPercent: 0, duration: 0.9, ease: "expo.out" }, 0.7)
-        .fromTo("#per", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 1.05)
-        .fromTo("#rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power4.out" }, 1.25);
+      tl.fromTo("#glow", { opacity: 0.6 }, { opacity: 1, duration: 1.4, ease: "sine.out" }, 0)
+        // The card and the plan name are there from the first frame, so the video never opens on an empty screen.
+        .fromTo("#card", { y: 46 }, { y: 0, duration: 0.9, ease: "expo.out" }, 0)
+        .fromTo("#price", { yPercent: 125 }, { yPercent: 0, duration: 0.9, ease: "expo.out" }, 0.2)
+        .fromTo("#per", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.55)
+        .fromTo("#rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power4.out" }, 0.7);
       ROOT.querySelectorAll(".perk").forEach((row, i) => {
-        const t = 1.45 + i * 0.22;
+        const t = 0.9 + i * 0.22;
         tl.fromTo(row.querySelector(".ic"), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "expo.out" }, t)
           .fromTo(row.querySelector(".ic path"), { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.38, ease: "power2.out" }, t + 0.12)
-          .fromTo(row.querySelector(".perk-text"), { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, t + 0.06);
+          .fromTo(row.querySelector(".perk-text"), { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, t + 0.06)
+          // Second beat, so the hold does not freeze: the check marks nod one after another, then the button.
+          .to(row.querySelector(".ic"), { scale: 1.16, duration: 0.18, ease: "power2.out" }, 3.3 + i * 0.22)
+          .to(row.querySelector(".ic"), { scale: 1, duration: 0.32, ease: "power2.inOut" }, 3.48 + i * 0.22);
       });
-      tl.fromTo("#cta", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 2.35)
-        .fromTo("#note", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 2.6)
+      tl.fromTo("#cta", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 1.8)
+        .fromTo("#note", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 2.05)
+        .to("#cta", { scale: 1.035, duration: 0.25, ease: "power2.out" }, 4.1)
+        .to("#cta", { scale: 1, duration: 0.4, ease: "power2.inOut" }, 4.35)
         .to("#card", { y: -40, opacity: 0, duration: 0.4, ease: "power3.in" }, 5.45)
         .to(["#glow", "#note"], { opacity: 0, duration: 0.4, ease: "power2.in" }, 5.45);
       }, ROOT);

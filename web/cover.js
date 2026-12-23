@@ -3,7 +3,7 @@
 // gets the same cover, no file is fetched, nobody else's image is shown. tools/web.mjs puts this
 // file at the top of every page's script; the templates call window.MC_COVER when it is there.
 (() => {
-  const HUE = { remotion: 215, hyperframes: 150, "html-css": 24, canvas: 278, three: 248, svg: 190, gsap: 88, lottie: 168, rive: 330, manim: 44, blender: 32, "after-effects": 262, "motion-canvas": 300, "motion-dev": 320, openmotion: 200, ffmpeg: 2, capcut: 180, davinci: 12, premiere: 268, unity: 225 };
+  const HUE = { remotion: 215, hyperframes: 150, "html-css": 24, canvas: 278, three: 248, svg: 190, gsap: 88, lottie: 168, rive: 330, manim: 44, blender: 32, "after-effects": 262, "motion-canvas": 300, "motion-dev": 320, openmotion: 200, ffmpeg: 2, capcut: 180, davinci: 12, premiere: 268, unity: 225, cpp: 205, webgl: 340 };
   const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   const rnd = (seed) => () => { seed = (seed + 0x6d2b79f5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

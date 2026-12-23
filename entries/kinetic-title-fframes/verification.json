@@ -1,7 +1,7 @@
 {
   "engine": "fframes",
   "engine_version": "1.5.0",
-  "checked_at": "2026-12-18",
+  "checked_at": "2026-12-23",
   "status": "ok",
   "check": {
     "ok": true,
@@ -11,14 +11,14 @@
   "render": {
     "vi": {
       "ok": true,
-      "seconds": 0.9
+      "seconds": 1.1
     },
     "en": {
       "ok": true,
-      "seconds": 0.84
+      "seconds": 1.31
     }
   },
-  "baseline_min_ssim": 1,
+  "baseline_min_ssim": null,
   "clip_probe_strong_pixels": null,
   "mount_probe_strong_pixels": null,
   "check_tool": "fframes inspect",

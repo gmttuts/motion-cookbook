@@ -35,7 +35,7 @@
    "license": "CC-BY-4.0",
    "license_evidence": "README: original models, renders, film, score and mix are CC BY 4.0, commercial use allowed; code and documentation text are MIT.",
    "engines": [
-    "other"
+    "blender"
    ],
    "focus": [
     "3d",

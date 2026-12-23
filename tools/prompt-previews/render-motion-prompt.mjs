@@ -4,7 +4,8 @@
 // Every Motion Prompt element ships a Canvas 2D reference implementation (MIT, © 2026 Shohei Ohtaki):
 // api/v1/en/e/<NNN>.txt plus the kit of its pack, api/v1/kit/<pack>.js. Each cell is a pure function of
 // time u in [0, cycle), so frame f of the video is the cell drawn at u = f / fps. Nothing is recorded
-// from a live page and nothing is invented: the pictures are the author's code, run as written.
+// from a live page and nothing is invented: the pictures are the author's code. Its Japanese sample copy is
+// shown in English (motion-prompt-text.mjs); nothing else is changed.
 //
 // Local only (CI does not render): needs Chrome headless shell, ffmpeg with libx264, cwebp and
 // puppeteer-core (npm i --no-save puppeteer-core, or PUPPETEER_CORE=/path/to/puppeteer-core).
@@ -18,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { spawn, execFileSync } from "node:child_process";
 import { homedir } from "node:os";
 import { readdirSync } from "node:fs";
+import { english, FIT } from "./motion-prompt-text.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const args = process.argv.slice(2);
@@ -46,6 +48,7 @@ const { default: puppeteer } = await import(process.env.PUPPETEER_CORE || "puppe
 // colour of the cell's own background so the frame reads as one picture.
 const page = (kit, el, w, h) => `<!doctype html><html><body style="margin:0;background:#000">
 <canvas id="c" width="${OW}" height="${OH}"></canvas>
+<script>${FIT}</script>
 <script>${kit}</script>
 <script>${el}</script>
 <script>
@@ -85,11 +88,12 @@ const browser = await puppeteer.launch({ executablePath: chrome(), headless: "sh
 let n = 0;
 async function one(it) {
   const num = it.id.match(/^mp-(\d{3})-/)[1];
-  const el = readFileSync(join(SRC, "api", "v1", "en", "e", `${num}.txt`), "utf8");
+  const raw = readFileSync(join(SRC, "api", "v1", "en", "e", `${num}.txt`), "utf8"), el = english(raw, num);
   const pack = el.match(/^\/\/ Needs: kit (\S+)/m)[1];
   const [, w, h] = el.match(/^\/\/ Size: (\d+)x(\d+) px/m).map(Number);
   const cyc = Number(el.match(/Cycle: ([\d.]+) s/)[1]);
-  const kit = readFileSync(join(SRC, "api", "v1", "kit", `${pack}.js`), "utf8");
+  const kitRaw = readFileSync(join(SRC, "api", "v1", "kit", `${pack}.js`), "utf8"), kit = english(kitRaw, pack);
+  const changed = el !== raw || kit !== kitRaw;
   const p = await browser.newPage();
   const errors = [];
   p.on("pageerror", (e) => errors.push(String(e)));
@@ -116,7 +120,7 @@ async function one(it) {
   await p.close();
   meta[it.id] = {
     video: `media/motion-prompt/${it.id}.mp4`, poster: `media/motion-prompt/${it.id}.webp`, width: OW, height: OH, duration_s: cyc, loop: true,
-    how: "rendered", from: `api/v1/en/e/${num}.txt + api/v1/kit/${pack}.js at ${commit}`,
+    how: "rendered", from: `api/v1/en/e/${num}.txt + api/v1/kit/${pack}.js at ${commit}${changed ? ", sample copy in English" : ""}`,
     credit: "Reference implementation by Shohei Ohtaki (MIT); rendered by Motion Cookbook",
   };
   console.log(`${++n}/${items.length} ${it.id} ${cyc}s`);

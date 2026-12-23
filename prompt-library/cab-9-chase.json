@@ -35,7 +35,7 @@
    "license": "MIT",
    "license_evidence": "LICENSE at commit 212e82f7d5e977be9d5f8e63448a9afc8f091fcf",
    "engines": [
-    "other"
+    "cpp"
    ],
    "focus": [
     "3d",

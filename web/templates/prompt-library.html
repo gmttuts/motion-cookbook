@@ -852,7 +852,7 @@ const L = {
     vi: { "ui-animation": "Hoạt ảnh giao diện", "kinetic-type": "Chữ động", general: "Đa dụng", explainer: "Video giải thích", saas: "Video phần mềm (SaaS)", "3d": "3D", "ui-demo": "Demo giao diện", charts: "Biểu đồ", "launch-video": "Video ra mắt", transition: "Chuyển cảnh", logo: "Logo", background: "Nền động", captions: "Phụ đề", showreel: "Showreel", "social-vertical": "Video dọc", editing: "Dựng video", principles: "Nguyên lý motion" },
     en: { "ui-animation": "UI animation", "kinetic-type": "Kinetic type", general: "General", explainer: "Explainer", saas: "Software (SaaS) video", "3d": "3D", "ui-demo": "UI demo", charts: "Charts", "launch-video": "Launch video", transition: "Transition", logo: "Logo", background: "Background", captions: "Captions", showreel: "Showreel", "social-vertical": "Vertical social", editing: "Editing", principles: "Motion principles" },
   },
-  engine: { canvas: "Canvas 2D", "html-css": "HTML/CSS", three: "Three.js", svg: "SVG", gsap: "GSAP", other: { vi: "Khác", en: "Other" }, remotion: "Remotion", manim: "Manim", hyperframes: "HyperFrames", ffmpeg: "FFmpeg", "motion-dev": "Motion", blender: "Blender", lottie: "Lottie", rive: "Rive", "after-effects": "After Effects", davinci: "DaVinci Resolve", capcut: "CapCut", premiere: "Premiere Pro", openmotion: "OpenMotion", "motion-canvas": "Motion Canvas", unity: "Unity", mixed: { vi: "Nhiều engine", en: "Mixed" }, fframes: "fframes" },
+  engine: { canvas: "Canvas 2D", "html-css": "HTML/CSS", three: "Three.js", svg: "SVG", gsap: "GSAP", other: { vi: "Khác", en: "Other" }, remotion: "Remotion", manim: "Manim", cpp: "C++", webgl: "WebGL", hyperframes: "HyperFrames", ffmpeg: "FFmpeg", "motion-dev": "Motion", blender: "Blender", lottie: "Lottie", rive: "Rive", "after-effects": "After Effects", davinci: "DaVinci Resolve", capcut: "CapCut", premiere: "Premiere Pro", openmotion: "OpenMotion", "motion-canvas": "Motion Canvas", unity: "Unity", mixed: { vi: "Nhiều engine", en: "Mixed" }, fframes: "fframes" },
   agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Grok Build (Cursor)", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
   kind: {
     vi: { skill: "skill", "skill-pack": "bộ skill", plugin: "plugin", toolkit: "bộ công cụ", mcp: "MCP", gallery: "thư viện video", "prompt-repo": "kho GitHub", "awesome-list": "danh sách awesome", "template-pack": "bộ template", marketplace: "chợ prompt", newsletter: "bản tin", showcase: "trưng bày" },
@@ -866,8 +866,8 @@ const L = {
     en: { account: "needs an account", cloud: "runs on the vendor's servers", credits: "uses credits", "paid-app": "needs paid software", "writes-app": "edits live projects in the app", "runs-code": "can run arbitrary code", telemetry: "sends telemetry, can opt out", "edits-config": "edits the agent's MCP config", "curl-sh": "installs with curl | sh", "name-clash": "name clashes with another server", "bundles-others": "bundles copies of others' skills", copyleft: "copyleft licence" },
   },
   made: {
-    vi: { rendered: "Video do Motion Cookbook render từ mã tham chiếu của chính tác giả (MIT), chạy đúng như viết.", "author-film": "Phim gốc của tác giả (MIT), thu nhỏ và tắt tiếng vì nhạc nền có giấy phép riêng.", "recorded-demo": "Bản demo tự chạy của chính tác giả (MIT); Motion Cookbook chỉ quay lại một lượt.", "author-gif": "Ô tương ứng cắt từ ảnh GIF demo của chính tác giả (MIT)." },
-    en: { rendered: "Rendered by Motion Cookbook from the author's own reference code (MIT), run exactly as written.", "author-film": "The author's own film (MIT), scaled down and muted because its soundtrack has its own licences.", "recorded-demo": "The author's own self-running demo (MIT); Motion Cookbook only recorded one run.", "author-gif": "This effect's cell, cut from the author's own demo GIF (MIT)." },
+    vi: { rendered: "Video do Motion Cookbook render từ mã tham chiếu của chính tác giả (MIT); chữ Nhật trong vài mẫu được đổi sang tiếng Anh.", "author-film": "Phim gốc của tác giả (MIT), thu nhỏ và tắt tiếng vì nhạc nền có giấy phép riêng.", "recorded-demo": "Bản demo tự chạy của chính tác giả (MIT); Motion Cookbook chỉ quay lại một lượt.", "author-gif": "Ô tương ứng cắt từ ảnh GIF demo của chính tác giả (MIT)." },
+    en: { rendered: "Rendered by Motion Cookbook from the author's own reference code (MIT); Japanese sample text is shown in English.", "author-film": "The author's own film (MIT), scaled down and muted because its soundtrack has its own licences.", "recorded-demo": "The author's own self-running demo (MIT); Motion Cookbook only recorded one run.", "author-gif": "This effect's cell, cut from the author's own demo GIF (MIT)." },
   },
   madeShort: { vi: { rendered: "render từ mã MIT của tác giả", "author-film": "phim của tác giả", "recorded-demo": "demo do tác giả ghi", "author-gif": "cắt từ GIF của tác giả" }, en: { rendered: "rendered from author's MIT code", "author-film": "author's film", "recorded-demo": "author's recorded demo", "author-gif": "cut from author's GIF" } },
   langName: { vi: { en: "tiếng Anh", pt: "tiếng Bồ Đào Nha", zh: "tiếng Trung", vi: "tiếng Việt", ja: "tiếng Nhật" }, en: { en: "English", pt: "Portuguese", zh: "Chinese", vi: "Vietnamese", ja: "Japanese" } },
@@ -1292,7 +1292,7 @@ window.MC = { THUMBS, $, $$, esc, fold, fixUrl, t, lab, L, S, get lang() { retur
 const { $, $$, esc, t, lab, L, pick, withLang } = MC;
 Object.assign(MC.S.vi, {
   "pl.title": "Mẫu", "pl.lead": "Xem trước, thích mẫu nào thì mở mẫu đó, điền nội dung của bạn rồi dán vào trợ lý AI. Tất cả miễn phí và có ghi nguồn.",
-  "pl.kinds": "Bạn cần loại nào? Bấm để đổi nhóm.", kOn: (n) => `Đang xem ${n} mẫu`, kGo: (n) => `Xem ${n} mẫu`, kGoS: (n) => `${n} mẫu`, "k.video": "Video", "k.web": "Hiệu ứng web", "k.fx": "Chuyển động lẻ",
+  "pl.kinds": "Bạn cần loại nào? Bấm để đổi nhóm.", kOn: (n) => `Đang xem ${n} mẫu`, kNone: "Không có mẫu khớp", kGo: (n) => `Xem ${n} mẫu`, kGoS: (n) => `${n} mẫu`, "k.video": "Video", "k.web": "Hiệu ứng web", "k.fx": "Chuyển động lẻ",
   "k.videoP": "File MP4 để đăng, trình chiếu hoặc dựng phim.", "k.webP": "Nút, menu, nền động chạy trong trình duyệt.", "k.fxP": "Một chuyển động để ghép vào video hay trang web.",
   "pl.searchLabel": "Tìm trong các mẫu", "pl.ph": "Tìm: nút bấm, biểu đồ, phụ đề…", phM: "Nút bấm, biểu đồ…", "pl.filters": "Bộ lọc", "pl.sort": "Sắp xếp", "pl.view": "Kiểu xem", "pl.list": "Danh sách", "pl.grid": "Lưới", "pl.preview": "Xem trước", "pl.topics": "Nhóm",
   "pl.detail": "Chi tiết kỹ thuật", "pl.detailM": "Hiện chi tiết kỹ thuật trên thẻ", "pl.srcs": "Nguồn và giấy phép", "pl.method": "Cách chúng tôi chọn và kiểm tra nguồn", "pl.clear": "Xoá bộ lọc",
@@ -1311,7 +1311,7 @@ Object.assign(MC.S.vi, {
 });
 Object.assign(MC.S.en, {
   "pl.title": "Templates", "pl.lead": "Watch the previews, open the one you like, fill in your own content and paste it into your AI assistant. Everything is free and credited.",
-  "pl.kinds": "Which kind do you need? Click to switch.", kOn: (n) => `Showing ${n}`, kGo: (n) => `See ${n} templates`, kGoS: (n) => `${n} templates`, "k.video": "Video", "k.web": "Web effects", "k.fx": "Single movements",
+  "pl.kinds": "Which kind do you need? Click to switch.", kOn: (n) => `Showing ${n}`, kNone: "No match", kGo: (n) => `See ${n} templates`, kGoS: (n) => `${n} templates`, "k.video": "Video", "k.web": "Web effects", "k.fx": "Single movements",
   "k.videoP": "An MP4 file to post, present or edit.", "k.webP": "Buttons, menus and backgrounds that run in a browser.", "k.fxP": "One movement to add to a video or web page.",
   "pl.searchLabel": "Search the templates", "pl.ph": "Try: button, chart, captions…", phM: "Button, chart…", "pl.filters": "Filters", "pl.sort": "Sort", "pl.view": "View", "pl.list": "List", "pl.grid": "Grid", "pl.preview": "Preview", "pl.topics": "Topics",
   "pl.detail": "Technical details", "pl.detailM": "Show technical details on cards", "pl.srcs": "Sources and licences", "pl.method": "How we choose and check sources", "pl.clear": "Clear filters",
@@ -1337,12 +1337,18 @@ const VT = { chart: ["charts"], stat: ["charts"], feature: ["launch-video"], "ap
 // The picture on each of the three kind cards.
 const KPIC = { video: "mg15-bauhaus", web: "lux-465-pull-cord-light", fx: "mp-229-gauge-chart" };
 // Newcomer picks: they have a preview, need no extra files, and open the shelf in this order.
-const START = ["price-card", "bar-chart-reveal", "saas-057-isometric-world", "app-ui-phone", "kinetic-title", "saas-021-clay-studio", "blender-star-kitten", "saas-002-cmd-k-keyboard-symphony", "testimonial-card", "mg15-bauhaus", "clay-robot", "ca-woodblock", "om-countdown-new-year", "as-stained-glass", "om-coffee-pour-cup", "stat-count-up", "how-it-works-steps", "map-vietnam-pins", "logo-sting",
+const START = ["saas-057-isometric-world", "blender-star-kitten", "mg15-bauhaus", "bar-chart-reveal", "saas-002-cmd-k-keyboard-symphony", "clay-robot", "ca-woodblock", "app-ui-phone", "saas-021-clay-studio", "as-stained-glass", "price-card", "om-coffee-pour-cup", "kinetic-title", "om-countdown-new-year", "testimonial-card", "stat-count-up", "how-it-works-steps", "map-vietnam-pins", "logo-sting",
   "lux-006-ink-ripple-subscribe-button", "lux-002-magnetic-arrow-button", "lux-022-heart-burst-like", "insta-hello-world-water", "ko-page-flip", "dg-liquid-dock", "ko-balloon-text", "lux-447-day-night-dark-mode-toggle", "lux-246-rank-swapping-bar-race", "lux-465-pull-cord-light",
   "mp-229-gauge-chart", "aml-20-mask-reveal", "mp-013-liquid-motion", "mp-008-kinetic-typography"];
+// Shown when a visitor has no idea where to start: easy ones that need only a few words of their own.
+const EASY = ["price-card", "bar-chart-reveal", "app-ui-phone", "kinetic-title"];
+// The author's own brand is on screen for the whole film (the advert at the end is already cut): shown last.
+const BRANDED = /^lum-(001|005|007|009|01[4-9]|021|024|028|030|042|048|050|054|058|06[01345789]|07[2369]|087|09[0145]|10[236-9]|1[123]\d|14[0-4])-/;
+// Built as a real 3D scene, not a flat drawing that looks 3D.
+const real3d = (i) => i.engines.some((e) => ["three", "blender", "cpp"].includes(e)) || i.source === "astra-ghost-corridor";
 const has = (...w) => (i) => w.some((x) => i.tags.includes(x) || i.focus.includes(x)), vt = (...w) => (i) => (i.video_type || []).some((x) => w.includes(x)), tall = (i) => !!i.preview && i.preview.height > i.preview.width;
 const TOPICS = {
-  video: [["saas", { vi: "Giải thích phần mềm (SaaS)", en: "Software (SaaS) explainers" }, (i) => i.source === "saas-motion-kit" || vt("app-ui", "steps", "feature")(i) || (has("ui-demo")(i) && ["launch-video-skills", "hyperframes-templates", "opus-motion-library"].includes(i.source))], ["product", { vi: "Giới thiệu sản phẩm", en: "Product" }, (i) => vt("feature", "app-ui", "price", "testimonial", "end-card", "steps")(i) || i.focus.includes("launch-video")], ["data", { vi: "Số liệu", en: "Data" }, has("charts")], ["text", { vi: "Chữ và tiêu đề", en: "Text and titles" }, has("kinetic-type")], ["logo", { vi: "Logo", en: "Logo" }, has("logo")], ["captions", { vi: "Phụ đề", en: "Captions" }, has("captions")], ["names", { vi: "Bảng tên người nói", en: "Name tags" }, (i) => /lower-third/.test(i.id) || i.tags?.includes("lower-third")], ["maps", { vi: "Bản đồ", en: "Maps" }, (i) => i.tags?.includes("map") || /^map-/.test(i.id)], ["story", { vi: "Kể chuyện, giải thích", en: "Stories, explainers" }, has("explainer")], ["vn", { vi: "Chất Việt Nam", en: "Vietnamese style" }, (i) => i.tags?.includes("vietnam") || i.id === "map-vietnam-pins"], ["3d", { vi: "3D", en: "3D" }, has("3d")], ["vertical", { vi: "Khung dọc", en: "Vertical" }, (i) => tall(i) || i.focus.includes("social-vertical")], ["style", { vi: "Phim theo phong cách", en: "Style films" }, (i) => ["mg-styles-15", "cpp-3d-styles", "animation-styles", "astra-animation-styles", "claymation", "code-animation-skill", "blender-film-making"].includes(i.source)]],
+  video: [["saas", { vi: "Giải thích phần mềm (SaaS)", en: "Software (SaaS) explainers" }, (i) => i.source === "saas-motion-kit" || vt("app-ui", "steps", "feature")(i) || (has("ui-demo")(i) && ["launch-video-skills", "hyperframes-templates", "opus-motion-library"].includes(i.source))], ["product", { vi: "Giới thiệu sản phẩm", en: "Product" }, (i) => vt("feature", "app-ui", "price", "testimonial", "end-card", "steps")(i) || i.focus.includes("launch-video")], ["data", { vi: "Số liệu", en: "Data" }, has("charts")], ["text", { vi: "Chữ và tiêu đề", en: "Text and titles" }, has("kinetic-type")], ["logo", { vi: "Logo", en: "Logo" }, has("logo")], ["captions", { vi: "Phụ đề", en: "Captions" }, has("captions")], ["names", { vi: "Bảng tên người nói", en: "Name tags" }, (i) => /lower-third/.test(i.id) || i.tags?.includes("lower-third")], ["maps", { vi: "Bản đồ", en: "Maps" }, (i) => i.tags?.includes("map") || /^map-/.test(i.id)], ["story", { vi: "Kể chuyện, giải thích", en: "Stories, explainers" }, has("explainer")], ["vn", { vi: "Chất Việt Nam", en: "Vietnamese style" }, (i) => i.tags?.includes("vietnam") || i.id === "map-vietnam-pins"], ["3d", { vi: "3D thật", en: "Real 3D" }, (i) => has("3d")(i) && real3d(i)], ["3d-look", { vi: "Vẽ giả 3D", en: "3D look, drawn flat" }, (i) => has("3d")(i) && !real3d(i)], ["vertical", { vi: "Khung dọc 9:16", en: "Vertical 9:16" }, (i) => (i.preview ? i.preview.height / i.preview.width > 1.7 : i.focus.includes("social-vertical"))], ["style", { vi: "Phim theo phong cách", en: "Style films" }, (i) => ["mg-styles-15", "cpp-3d-styles", "animation-styles", "astra-animation-styles", "claymation", "code-animation-skill", "blender-film-making"].includes(i.source)]],
   web: [["buttons", { vi: "Nút bấm", en: "Buttons" }, has("buttons", "button")], ["text", { vi: "Chữ", en: "Text" }, has("text-motion", "kinetic-type")], ["data", { vi: "Số liệu", en: "Data" }, has("data-motion", "charts", "widgets-charts")], ["background", { vi: "Nền động", en: "Backgrounds" }, has("hero-backgrounds", "background")], ["scroll", { vi: "Cuộn trang", en: "Scrolling" }, has("scroll-motion", "scroll")], ["menu", { vi: "Menu", en: "Menus" }, has("navigation", "menus-tabs")], ["shop", { vi: "Bán hàng", en: "Shop" }, has("commerce-pricing", "promos-rewards")], ["loading", { vi: "Đang tải", en: "Loading" }, has("loading-progress")], ["form", { vi: "Biểu mẫu", en: "Forms" }, has("sign-in-sign-up", "forms-input", "inputs-search")], ["toggle", { vi: "Công tắc", en: "Switches" }, has("toggles-pickers")], ["3d", { vi: "3D", en: "3D" }, has("3d")]],
   fx: [["text", { vi: "Chữ", en: "Text" }, has("kinetic-type")], ["data", { vi: "Số liệu", en: "Data" }, has("charts")], ["transition", { vi: "Chuyển cảnh", en: "Transitions" }, has("transition")], ["camera", { vi: "Máy quay", en: "Camera" }, has("camera", "camera2")], ["ui", { vi: "Nút và giao diện", en: "Buttons and UI" }, has("ui-animation")], ["workflow", { vi: "Quy trình làm video", en: "Video workflow" }, MC_STEP]],
 };
@@ -1380,10 +1386,8 @@ function writeURL() {
 }
 
 /* ---------- search ---------- */
-const wordsOf = (s) => String(s).toLowerCase().normalize("NFC").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-const bare = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
 const titleOf = (it) => it.title.vi + " " + it.title.en;
-const bodyOf = (it) => [it.summary.vi, it.summary.en, it.tags.join(" "), it.focus.map((f) => L.focus.vi[f] + " " + L.focus.en[f]).join(" . "), it.engines.map((e) => e + " " + lab("engine", e)).join(" "), L.srcShort[it.source], it._m ? it._m.name : "", WORDS.filter(([fn]) => fn(it)).map((x) => x[1]).join(" . "), it.id].join(" . ");
+const bodyOf = (it) => [it.summary.vi, it.summary.en, it.tags.join(" "), it.focus.map((f) => L.focus.vi[f] + " " + L.focus.en[f]).join(" . "), it.engines.map((e) => e + " " + lab("engine", e)).join(" "), L.srcShort[it.source], it._m ? it._m.name : "", WORDS.filter(([fn]) => fn(it)).map((x) => x[1]).join(" . "), window.MC_ALSO(it), it.id].join(" . ");
 let S = { q: "", score: null, loose: false };
 function runSearch() {
   if (S.q === st.q) return; S = { q: st.q, score: null, loose: false }; if (!st.q) return;
@@ -1391,12 +1395,8 @@ function runSearch() {
   let m = run(false);
   // Vietnamese syllables are short: "giá" also starts "giác", and "phụ" and "đề" can sit far apart. When some
   // templates have the words exactly as typed, side by side, only those (or a title with all of them) stay.
-  const toks = wordsOf(st.q), marked = toks.some((w) => bare(w) !== w);
-  if (m.size && (marked || (toks.length > 1 && toks.some((w) => w.length < 4)))) {
-    const f = (s) => " " + wordsOf(s).map(marked ? (x) => x : bare).join(" ") + " ", want = " " + toks.join(" ") + " ";
-    const exact = [...m].filter(([it]) => (it[marked ? "_w" : "_b"] ||= f(titleOf(it) + " . " + bodyOf(it))).includes(want));
-    if (exact.length) m = new Map(exact);
-  }
+  const phrase = m.size && MC_PHRASE(st.q);
+  if (phrase) { const exact = [...m].filter(([it]) => phrase(titleOf(it) + " . " + bodyOf(it))); if (exact.length) m = new Map(exact); }
   if (!m.size) { m = run(true); S.loose = m.size > 0; }
   S.score = m;
 }
@@ -1418,7 +1418,7 @@ function order(list) {
   if (st.sort === "az") return list.sort((a, b) => a._t[MC.lang].localeCompare(b._t[MC.lang], MC.lang));
   if (st.sort === "src") return list.sort((a, b) => MC.srcRank[a.source] - MC.srcRank[b.source] || a._r - b._r || a._i - b._i);
   if (S.score) return list.sort((a, b) => S.score.get(b) - S.score.get(a) || a._r - b._r || MC.recScore(a, b));
-  return [...list.filter((x) => x._r < 99).sort((a, b) => a._r - b._r), ...MC.recOrder(list.filter((x) => x._r === 99))];
+  return [...list.filter((x) => x._r < 99).sort((a, b) => a._r - b._r), ...MC.recOrder(list.filter((x) => x._r === 99)), ...MC.recOrder(list.filter((x) => x._r > 99))];
 }
 function compute() {
   runSearch(); note = S.loose ? t("near", st.q) : ""; mixed = st.get === "all";
@@ -1447,7 +1447,7 @@ function render() {
   const kc = {}; for (const k of KINDS) kc[k] = nCards(items.filter((it) => it._k === k && pass(it, "get")));
   $$("#kinds [data-get]").forEach((b) => {
     const k = b.dataset.get, on = !mixed && st.get === k, n = MC.fmtInt(kc[k]), m = $(".media", b), it = byId[KPIC[k]], p = it?.preview, small = matchMedia("(max-width:760px)").matches; b.setAttribute("aria-pressed", String(on));
-    $(".k-go", b).innerHTML = on ? `<svg class="ic"><use href="#i-check"/></svg>${esc(t("kOn", n))}` : `${esc(t(small ? "kGoS" : "kGo", n))}<svg class="ic ic-r"><use href="#i-right"/></svg>`;
+    $(".k-go", b).innerHTML = on && (kc[k] || !st.q) ? `<svg class="ic"><use href="#i-check"/></svg>${esc(t("kOn", n))}` : !kc[k] && st.q ? esc(t("kNone")) : `${esc(t(small ? "kGoS" : "kGo", n))}<svg class="ic ic-r"><use href="#i-right"/></svg>`;
     if (p && !m.firstChild) { m.dataset.video = p.video; m.innerHTML = `<img src="${esc(p.poster)}" alt="" width="${p.width}" height="${p.height}" decoding="async">`; }
   });
   $("#k-now").textContent = mixed ? "" : t(`k.${st.get}P`); $("#k-now").hidden = mixed;
@@ -1483,7 +1483,7 @@ function emptyHTML(ac, other, kc, none) {
   const sg = `<p class="sg">${esc(t("sugg"))} <a class="linkb" href="https://github.com/gmttuts/motioncookbook/issues/new" rel="noopener">${esc(t("suggA"))}</a></p>`;
   const groups = [["web", "buttons", "gButton"], ["fx", "text", "gType"], ["video", "data", "gChart"], ["video", "captions", "gCap"], ["video", "logo", "gLogo"]];
   if (!ac.length && !st.topic && st.q) return `<div class="empty-st"><h2>${esc(t("e0q", st.q))}</h2><p>${esc(t("e0qP"))}</p><div class="chips">${groups.map(([g, tp, l]) => `<button class="chip" type="button" data-go="${g}/${tp}">${esc(t(l))}</button>`).join("")}</div>${sg}</div>
-    <section class="try4" aria-labelledby="try4-h"><h2 id="try4-h">${esc(t("try4"))}</h2><div class="tgrid">${START.slice(0, 4).map((id) => byId[id]).filter(Boolean).map(card).join("")}</div></section>`;
+    <section class="try4" aria-labelledby="try4-h"><h2 id="try4-h">${esc(t("try4"))}</h2><div class="tgrid">${EASY.map((id) => byId[id]).filter(Boolean).map(card).join("")}</div></section>`;
   const rm = ac.map(([k, v, l]) => `<button class="chip" type="button" data-rm="${k}" data-v="${esc(v)}" aria-label="${esc(t("rmF"))} ${esc(l)}">${esc(l)}<svg class="ic x"><use href="#i-x"/></svg></button>`).join("");
   const see = [...other.map((k) => `<button class="btn" type="button" data-get="${k}">${esc(t("seeN", kc[k], noun(k, kc[k])))}</button>`), ...(none && st.media === "" ? [`<button class="btn" type="button" data-allmedia>${esc(t("addNone", none))}</button>`] : [])].join("");
   return `<div class="empty-st"><h2>${esc(st.q ? t("e0qf", st.q) : t("e0f"))}</h2>${see ? `<p>${esc(t("eOther"))}</p><div class="chips">${see}</div>` : ""}${rm ? `<p${see ? ' style="margin-top:22px"' : ""}>${esc(t("e0fP"))}</p><div class="chips">${rm}</div>` : ""}${sg}</div>`;
@@ -1642,7 +1642,7 @@ function prepare(pl, ca) {
   const l = MC.lang, suffix = /\s*\((Remotion|fframes)\)$/i;
   const rs = ca.items.map((r) => ({ ...r, r: 1, source: MINE, engines: [r.engine], has_vi: true, lang: "en", focus: [...new Set([...r.video_type.flatMap((v) => VT[v] || []), ...(r.format.height > r.format.width ? ["social-vertical"] : [])])], preview: { video: `${MC.SITE}/media/${r.id}/${r.id}-${l}.mp4`, poster: `${MC.SITE}/media/${r.id}/poster-${l}.jpg`, width: r.format.width, height: r.format.height, duration_s: r.format.duration_s }, _g: "r:" + [r.id, ...(r.same_brief || [])].sort()[0], _e: Math.max(0, ENGINES.indexOf(r.engine)), _t: { vi: r.title.vi.replace(suffix, ""), en: r.title.en.replace(suffix, "") } }));
   items = [...rs, ...pl.items.map((p) => Object.assign(p, { _g: p.id, _e: 0, _t: p.title }))];
-  items.forEach((it, i) => { it._i = i; it._k = MC_KIND(it); it._m = MC_MODEL(it); it._r = START.indexOf(it.id) < 0 ? 99 : START.indexOf(it.id); byId[it.id] = it; });
+  items.forEach((it, i) => { it._i = i; it._k = MC_KIND(it); it._m = MC_MODEL(it); it._r = START.indexOf(it.id) >= 0 ? START.indexOf(it.id) : BRANDED.test(it.id) ? 100 : 99; byId[it.id] = it; });
 }
 async function init() {
   const was = kept(); if (was) history.scrollRestoration = "manual";

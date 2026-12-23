@@ -297,7 +297,7 @@
    "license": "MIT",
    "license_evidence": "LICENSE at commit d3b1e16f0a450c3d265ff8d583aabbeff8cc3908",
    "engines": [
-    "other"
+    "webgl"
    ],
    "focus": [
     "logo",

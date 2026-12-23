@@ -131,31 +131,12 @@
     }
   ],
   "beats": [
-    {
-      "at": 0.25,
-      "vi": "Dòng nhỏ \"Ra mắt\" trượt lên",
-      "en": "The small \"Introducing\" line slides up"
-    },
-    {
-      "at": 0.45,
-      "vi": "[Tên sản phẩm] trồi lên từng chữ, cách nhau 0,045 giây",
-      "en": "[Product name] rises letter by letter, 0.045 s apart"
-    },
-    {
-      "at": 1.25,
-      "vi": "Gạch màu nhấn quét từ trái sang",
-      "en": "The accent bar sweeps in from the left"
-    },
-    {
-      "at": 1.55,
-      "vi": "[Câu giới thiệu] hiện theo từng từ",
-      "en": "[Tagline] appears word by word"
-    },
-    {
-      "at": 5.3,
-      "vi": "Cả khối trượt lên và mờ đi",
-      "en": "The block lifts and fades out"
-    }
+    { "at": 0, "vi": "Dòng nhỏ \"Ra mắt\" có sẵn từ khung hình đầu", "en": "The small \"Introducing\" line is there from the first frame" },
+    { "at": 0.05, "vi": "[Tên sản phẩm] trồi lên từng chữ, cách nhau 0,045 giây", "en": "[Product name] rises letter by letter, 0.045 s apart" },
+    { "at": 0.85, "vi": "Gạch màu nhấn quét từ trái sang", "en": "The accent bar sweeps in from the left" },
+    { "at": 1.15, "vi": "[Câu giới thiệu] hiện theo từng từ", "en": "[Tagline] appears word by word" },
+    { "at": 3.3, "vi": "Gạch chạy ra bên phải rồi quét vào lại", "en": "The bar leaves to the right and sweeps in again" },
+    { "at": 5.3, "vi": "Cả khối trượt lên và mờ đi", "en": "The block lifts and fades out" }
   ],
   "swaps": {
     "vi": [

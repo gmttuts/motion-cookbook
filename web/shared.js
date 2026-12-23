@@ -50,15 +50,15 @@
     return { id: short.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name, short };
   };
   const RES = {
-    vi: { video: "Video MP4", web: "Hiệu ứng web", fx: "Chuyển động để ghép", step: "Một bước khi làm video", sec: (n) => `${String(n).replace(".", ",")} giây` },
-    en: { video: "MP4 video", web: "Web effect", fx: "Movement to add", step: "One step of making a video", sec: (n) => `${n} seconds` },
+    vi: { video: "Video MP4", web: "Hiệu ứng web", fx: "Chuyển động để ghép", step: "Một bước khi làm video", sec: (n) => `${String(n).replace(".", ",")} giây`, keys: (n) => `, xem trước ${n} khung chính` },
+    en: { video: "MP4 video", web: "Web effect", fx: "Movement to add", step: "One step of making a video", sec: (n) => `${n} seconds`, keys: (n) => `, preview shows ${n} key frames` },
   };
   /** One plain line under a title: "Video MP4 · 6 giây", "Hiệu ứng web". */
   window.MC_RESULT = (it, lang) => {
     const L = RES[lang === "en" ? "en" : "vi"], k = window.MC_KIND(it);
     if (window.MC_STEP(it)) return L.step;
-    const d = it.format?.duration_s ?? it.preview?.duration_s;
-    return k === "video" && d ? `${L.video} · ${L.sec(Math.round(d * 10) / 10)}` : L[k];
+    const p = it.preview, d = it.format?.duration_s ?? p?.film_s ?? p?.duration_s;
+    return k === "video" && d ? `${L.video} · ${L.sec(Math.round(d * 10) / 10)}${p?.key_frames ? L.keys(p.key_frames) : ""}` : L[k];
   };
   /* Marks of the AI products a template names. Paths: @lobehub/icons-static-svg (MIT); the marks belong to their owners. */
   const LOGO = {
@@ -91,6 +91,18 @@
     return `<span class="mk" title="${full}">${window.MC_KICON(k)}<span>${at > 0 ? `<span class="mk-sr">${full.slice(0, at)}, </span>` : ""}${short}</span></span>${m ? `<span class="mk">${window.MC_LOGO(m.name)}<span>${m.short}</span></span>` : ""}`;
   };
 
+  // What people call a template when its own text does not use the word. Used by the library and by the ⌘K box.
+  const ALSO = [
+    [/^om-(event-ticket|rsvp-invite|sale-countdown|coupon-scratch|flash-deal|price-tag)|^(price-card|kinetic-title)/, "khai trương mở cửa hàng tiệm mới. grand opening"],
+    [/^om-appointment-booking/, "đặt lịch phòng khám. đặt lịch khám bệnh. nha khoa. bác sĩ. spa. salon tóc. đặt hẹn. clinic dentist"],
+    [/^aicss-calendar-booking|^lux-431-/, "đặt lịch. đặt hẹn. phòng khám. nha khoa. spa. salon"],
+    [/^om-(coffee-pour|menu-board)/, "trà sữa. trà đào. đồ uống. quán nước. quán cà phê. thực đơn. bubble tea drinks"],
+    [/^lum-(155|156|161)-|^om-(countdown-new-year|holiday-greeting)/, "tết. hoa mai. hoa đào. năm mới. chúc tết. lunar new year"],
+    [/^hf-lt-|lower-third/, "bảng tên. thanh tên người nói. tên khách mời. lowerthird. lower thirds. name tag"],
+    [/^om-(budget-envelope|receipt-print|waterfall|sankey)|^aicss-invoice|^saas-012-|^lux-204-/, "kế toán. tài chính. thu chi. hoá đơn. accounting finance"],
+  ];
+  window.MC_ALSO = (it) => ALSO.filter(([rx]) => rx.test(it.id)).map((x) => x[1]).join(" . ");
+
   // Search that respects Vietnamese marks: "giá" finds "giá", not "giải"; "gia" finds both. Words match from their start.
   const words = (s) => String(s ?? "").toLowerCase().normalize("NFC").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   const bare = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
@@ -101,20 +113,31 @@
     let j = 0; while (j < Math.min(a.length, b.length) - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++;
     return Math.max(a.length, b.length) - i - j <= 1;
   };
+  // Names of tools that are also the start of an everyday word ("rive" is not "river"): the whole word or nothing.
+  const WHOLE = new Set(["rive"]);
   const hit = (tok, f, loose) => {
     const plain = bare(tok) === tok, list = plain ? f.b : f.w;
     if (list.includes(tok)) return 3;
+    if (WHOLE.has(tok)) return 0;
     if (tok.length > 1 && list.some((x) => x.startsWith(tok))) return 2;
     if (loose && (f.b.includes(bare(tok)) || f.b.some((x) => near(bare(tok), x)))) return 1;
     return 0;
   };
   // Words that say little next to another word: "nút bấm" is "nút", "video logo" is "logo". They help the score, they do not filter.
   const SOFT = new Set(["bấm", "bam", "video", "mẫu", "mau", "prompt", "motion", "hiệu", "hieu", "ứng", "ung", "cho", "và", "va", "có", "co", "for", "a", "the", "with", "effect", "animation", "template"]);
+  /** The words exactly as typed, side by side, inside one sentence: "… bảng. Tên …" is not "bảng tên". null when the query does not call for it. */
+  window.MC_PHRASE = (q) => {
+    const toks = words(q), marked = toks.some((w) => bare(w) !== w); if (!marked && !(toks.length > 1 && toks.some((w) => w.length < 4))) return null;
+    const want = " " + toks.join(" ") + " ";
+    return (text) => (" " + String(text).split(/[.,;:!?()|\n]+/).map((x) => words(x).map(marked ? (y) => y : bare).join(" ")).join(" | ") + " ").includes(want);
+  };
   /** 0 = no match. title and body are strings; results are cached on the object given as key. */
   const cache = new WeakMap();
   window.MC_MATCH = (q, key, title, body, loose = false) => {
     const all = words(q), firm = all.filter((x) => !SOFT.has(x)), toks = firm.length ? firm : all; if (!toks.length) return 0;
     let c = cache.get(key); if (!c) cache.set(key, (c = { t: prep(title()), b: prep(body()) }));
+    // Forgiving marks one word at a time turns "khai trương" into "khai" here and "trường" there: the words must stand side by side.
+    if (loose && all.length > 1 && all.some((w) => bare(w) !== w)) { const want = " " + all.map(bare).join(" ") + " "; if (![c.t, c.b].some((f) => (" " + f.b.join(" ") + " ").includes(want))) return 0; }
     let score = 0;
     for (const tok of toks) { const a = hit(tok, c.t, loose), b = a ? 0 : hit(tok, c.b, loose); if (!a && !b) return 0; score += a * 10 + b; }
     if (firm.length) for (const tok of all) if (SOFT.has(tok)) score += hit(tok, c.t, false) + hit(tok, c.b, false) / 3;

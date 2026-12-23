@@ -12,7 +12,7 @@
    "date": "2026-12-19",
    "commit": "f415cbf71105ff001a133294e4c69c3cd5fe16b1"
   },
-  "notes": "Prompts are the Portuguese \"Exemplo de pedido\" requests from README.md: 24 effects, 10 scene recipes and the Ken Burns tip. They are short requests; the default parameters (durations, eases) live in the skill versoes/documental/biblioteca-de-motion-documental/SKILL.md and were not merged into the prompt text. README.en.md has the author's own English versions of the 24 effect prompts (useful as a translation reference). GIF demos not imported.",
+  "notes": "24 effects, 10 scene recipes and the Ken Burns tip. The author's requests are one line each; Motion Cookbook wrote them out in English and Vietnamese with the default durations, eases and rules of the author's own skill (versoes/documental/biblioteca-de-motion-documental/SKILL.md, same commit), plus layout and hold times. README.en.md has the author's own English versions of the 24 effect prompts (useful as a translation reference). GIF demos not imported.",
   "rank": 7
  },
  "items": [
@@ -27,9 +27,9 @@
     "vi": "Chữ hoặc ảnh hiện ra nhẹ nhàng bằng cách tăng opacity; kiểu xuất hiện mặc định, tinh tế."
    },
    "prompt": {
-    "orig": "faz o título surgir com fade in em 0,4 s",
-    "lang": "pt",
-    "vi": "cho tiêu đề hiện ra bằng fade in trong 0,4 s"
+    "orig": "Fade the title in softly, with no movement.\n\n## Motion\n- 0 to 0.4 s: opacity 0 → 1, ease-out (GSAP power2.out).\n- Position and size stay fixed; only opacity changes.\n- With a second line, start it 0.15 s after the first.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho tiêu đề hiện ra nhẹ nhàng, không dịch chuyển.\n\n## Chuyển động\n- 0 đến 0,4 giây: opacity 0 → 1, chậm dần về cuối (GSAP power2.out).\n- Vị trí và cỡ chữ giữ nguyên, chỉ opacity thay đổi.\n- Nếu có dòng thứ hai, cho hiện sau dòng đầu 0,15 giây.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -67,9 +67,9 @@
     "vi": "Thẻ, chú thích hoặc ảnh lướt vào từ một bên trong khi mờ dần hiện lên."
    },
    "prompt": {
-    "orig": "faz o card deslizar da direita (slide in) em 0,5 s",
-    "lang": "pt",
-    "vi": "cho thẻ trượt vào từ bên phải (slide in) trong 0,5 s"
+    "orig": "Slide the card in from the right while it fades in.\n\n## Motion\n- 0 to 0.5 s: x from +60 px to 0 (anything from 40 to 80 px works), ease power3.out.\n- Opacity 0 → 1 over the same 0.5 s.\n- Short distance, not from outside the frame, so the eye does not have to chase it.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho thẻ trượt vào từ bên phải, vừa trượt vừa rõ dần.\n\n## Chuyển động\n- 0 đến 0,5 giây: x từ +60 px về 0 (từ 40 đến 80 px đều được), ease power3.out.\n- Opacity 0 → 1 trong cùng 0,5 giây.\n- Quãng đường ngắn, không bay từ ngoài khung vào, để mắt không phải đuổi theo.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -107,9 +107,9 @@
     "vi": "Huy hiệu, icon hoặc con số bật lên đủ kích thước với chút vượt quá để thu hút sự chú ý."
    },
    "prompt": {
-    "orig": "faz o botão de inscrever aparecer com pop in no fim do vídeo",
-    "lang": "pt",
-    "vi": "cho nút đăng ký xuất hiện bằng pop in ở cuối video"
+    "orig": "Pop the button in: it grows past its size, then settles.\n\n## Motion\n- 0 to 0.35 s: scale 0 → 1 with ease back.out(1.7), so it peaks near 1.1 before it settles.\n- Transform origin at the centre of the button.\n- Place it in the last 2 to 3 s of the video, after the text has been read.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho nút bật ra: to hơn cỡ thật một chút rồi về đúng cỡ.\n\n## Chuyển động\n- 0 đến 0,35 giây: scale 0 → 1 với ease back.out(1.7), lên khoảng 1,1 rồi về 1.\n- Tâm phóng to đặt giữa nút.\n- Đặt ở 2 đến 3 giây cuối video, sau khi người xem đã đọc xong chữ.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -148,9 +148,9 @@
     "vi": "Một thứ ở trung tâm, như bản đồ, phóng to nhẹ vào vị trí để tạo sức nặng."
    },
    "prompt": {
-    "orig": "faz o mapa crescer com scale up de 80% para 100%",
-    "lang": "pt",
-    "vi": "cho bản đồ lớn dần bằng scale up từ 80% lên 100%"
+    "orig": "Grow the map gently from 80% to full size.\n\n## Motion\n- 0 to 0.6 s: scale 0.8 → 1, ease power2.out.\n- Opacity 0 → 1 over the same time.\n- No overshoot: it stops exactly at 100%.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho bản đồ lớn dần từ 80% lên đúng cỡ.\n\n## Chuyển động\n- 0 đến 0,6 giây: scale 0,8 → 1, ease power2.out.\n- Opacity 0 → 1 trong cùng thời gian.\n- Không vọt quá: dừng đúng ở 100%.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -188,9 +188,9 @@
     "vi": "Một dòng chữ chuyển từ mờ nét sang sắc nét khi xuất hiện, cho kiểu xuất hiện tinh tế."
    },
    "prompt": {
-    "orig": "faz a frase entrar com blur in, do desfocado ao nítido",
-    "lang": "pt",
-    "vi": "cho câu chữ vào bằng blur in, từ mờ sang nét"
+    "orig": "Bring the sentence from out of focus to sharp.\n\n## Motion\n- 0 to 0.6 s: blur 12 px → 0, ease power2.out.\n- Opacity 0 → 1 over the same time.\n- The text must be perfectly sharp at 0.6 s and stay sharp.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Đưa câu chữ từ nhoè sang rõ nét.\n\n## Chuyển động\n- 0 đến 0,6 giây: blur 12 px → 0, ease power2.out.\n- Opacity 0 → 1 trong cùng thời gian.\n- Đến 0,6 giây chữ phải nét hoàn toàn và giữ nét.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -229,9 +229,9 @@
     "vi": "Các mục trong danh sách hoặc lưới lần lượt xuất hiện cách nhau một khoảng ngắn cố định."
    },
    "prompt": {
-    "orig": "faz os 5 tópicos do vídeo entrarem em cascata (stagger), 0,08 s entre cada um",
-    "lang": "pt",
-    "vi": "cho 5 chủ đề của video vào theo kiểu so le (stagger), mỗi cái cách nhau 0,08 s"
+    "orig": "Bring in the five items one after another.\n\n## Motion\n- Each item: opacity 0 → 1 and y +24 px → 0 in 0.5 s, ease power3.out.\n- 0.08 s between items, so five items finish at 0.82 s.\n- Always in reading order: top to bottom, or left to right.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho năm mục lần lượt xuất hiện.\n\n## Chuyển động\n- Mỗi mục: opacity 0 → 1 và y +24 px → 0 trong 0,5 giây, ease power3.out.\n- Cách nhau 0,08 giây, nên năm mục xong ở 0,82 giây.\n- Luôn theo thứ tự đọc: trên xuống dưới, hoặc trái sang phải.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -270,9 +270,9 @@
     "vi": "Một khối di chuyển vượt qua đích rồi dội về ổn định, tăng năng lượng cho mũi tên hoặc nút."
    },
    "prompt": {
-    "orig": "move o bloco até a marca com overshoot",
-    "lang": "pt",
-    "vi": "di chuyển khối tới vạch mốc với overshoot"
+    "orig": "Move the block to its mark, past it, and back.\n\n## Motion\n- 0 to 0.5 s: from the start to the mark with ease back.out(2).\n- It passes the mark once and comes back once; no wobble after that.\n- Show a thin line at the mark so the overshoot can be read.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Đẩy khối tới vạch đích, đi quá một chút rồi lùi về.\n\n## Chuyển động\n- 0 đến 0,5 giây: từ điểm đầu tới vạch với ease back.out(2).\n- Chỉ đi quá một lần và lùi về một lần, sau đó không rung.\n- Vẽ một vạch mảnh ở đích để người xem thấy rõ đoạn đi quá.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -310,9 +310,9 @@
     "vi": "Một vật rơi chạm sàn và nảy đến khi dừng hẳn, cho cảm giác nhẹ nhàng vui tươi."
    },
    "prompt": {
-    "orig": "faz a bola cair e quicar (bounce) até parar",
-    "lang": "pt",
-    "vi": "cho quả bóng rơi xuống và nảy (bounce) đến khi dừng"
+    "orig": "Drop the ball and let it bounce until it stops.\n\n## Motion\n- 0 to 0.9 s: fall from the top to the floor line with ease bounce.out (0.8 to 1 s works).\n- Each bounce is lower and shorter than the one before.\n- The ball ends resting on the floor line, not through it.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Thả quả bóng rơi và nảy cho đến khi dừng.\n\n## Chuyển động\n- 0 đến 0,9 giây: rơi từ trên xuống vạch sàn với ease bounce.out (0,8 đến 1 giây đều được).\n- Lần nảy sau luôn thấp và ngắn hơn lần trước.\n- Cuối cùng bóng nằm yên trên vạch sàn, không lún qua.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -350,9 +350,9 @@
     "vi": "Chuyển động theo vật lý spring, co giãn rồi ổn định, hợp với các phần tử giao diện."
    },
    "prompt": {
-    "orig": "anima com spring, rigidez média e pouco amortecimento",
-    "lang": "pt",
-    "vi": "tạo hoạt ảnh bằng spring, độ cứng trung bình và giảm chấn ít"
+    "orig": "Move the element as if it hung on a spring.\n\n## Motion\n- Spring: stiffness 170, damping 12, mass 1.\n- In GSAP use elastic.out(1, 0.6) over about 1 s instead.\n- The swing gets smaller each time and is still after about 1 s.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho phần tử chuyển động như treo trên lò xo.\n\n## Chuyển động\n- Lò xo: stiffness 170, damping 12, mass 1.\n- Trong GSAP, thay bằng elastic.out(1, 0.6) trong khoảng 1 giây.\n- Biên độ nhỏ dần sau mỗi nhịp và đứng yên sau khoảng 1 giây.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -390,9 +390,9 @@
     "vi": "Di chuyển giữa hai điểm, tăng tốc rồi giảm tốc thay vì chạy tuyến tính."
    },
    "prompt": {
-    "orig": "move de A para B com ease in-out em 0,8 s",
-    "lang": "pt",
-    "vi": "di chuyển từ A đến B với ease in-out trong 0,8 s"
+    "orig": "Move from A to B: start gently, end gently.\n\n## Motion\n- 0 to 0.8 s: A → B with power2.inOut, or cubic-bezier(.65, 0, .35, 1) in CSS.\n- Fastest at the halfway point, at 0.4 s.\n- No overshoot and no linear movement.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Di chuyển từ A đến B: bắt đầu êm, kết thúc êm.\n\n## Chuyển động\n- 0 đến 0,8 giây: A → B với power2.inOut, hoặc cubic-bezier(.65, 0, .35, 1) trong CSS.\n- Nhanh nhất ở giữa đường, tại 0,4 giây.\n- Không vọt quá đích, không chạy đều đều.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -430,9 +430,9 @@
     "vi": "Một con số bật vào và rung lắc trước khi dừng, để nhấn mạnh kiểu hoạt hình."
    },
    "prompt": {
-    "orig": "faz o número entrar com elastic, vibrando antes de parar",
-    "lang": "pt",
-    "vi": "cho con số vào bằng elastic, rung lên trước khi dừng"
+    "orig": "Bring the number in like a rubber band that shakes until it stops.\n\n## Motion\n- 0 to 1 s: scale 0 → 1 with ease elastic.out(1, 0.3) (0.8 to 1.2 s works).\n- Three or four quick shakes, each smaller than the last.\n- Use it on one element only; two at once look messy.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho con số vào như dây chun, rung rồi mới đứng yên.\n\n## Chuyển động\n- 0 đến 1 giây: scale 0 → 1 với ease elastic.out(1, 0.3) (0,8 đến 1,2 giây đều được).\n- Ba đến bốn nhịp rung nhanh, nhịp sau nhỏ hơn nhịp trước.\n- Chỉ dùng cho một phần tử; hai thứ cùng rung sẽ rối mắt.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -470,9 +470,9 @@
     "vi": "Nhịp scale nhẹ lặp lại, giữ sự chú ý vào một điểm đánh dấu đã có trên màn hình."
    },
    "prompt": {
-    "orig": "faz o marcador da cidade pulsar (pulse) no mapa",
-    "lang": "pt",
-    "vi": "cho điểm đánh dấu thành phố nhấp nháy theo nhịp (pulse) trên bản đồ"
+    "orig": "Make the city marker on the map breathe.\n\n## Motion\n- One beat is 1.2 s: scale 1 → 1.08 → 1, ease sine.inOut.\n- Repeat without a pause; the last frame of a beat equals the first.\n- The map stays still. Scale from the tip of the pin, and let a thin ring spread from it and fade on every beat.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho dấu vị trí trên bản đồ đập nhẹ như nhịp thở.\n\n## Chuyển động\n- Mỗi nhịp 1,2 giây: scale 1 → 1,08 → 1, ease sine.inOut.\n- Lặp liên tục, khung cuối của nhịp trùng khung đầu.\n- Bản đồ đứng yên. Phóng to từ đầu nhọn của ghim, mỗi nhịp có một vòng mảnh lan ra rồi mờ đi.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -511,9 +511,9 @@
     "vi": "Các ký tự hiện ra từng cái một như đang gõ, dùng cho trích dẫn, code hoặc kịch bản."
    },
    "prompt": {
-    "orig": "escreve a citação letra por letra (typewriter), como num documento antigo",
-    "lang": "pt",
-    "vi": "viết câu trích dẫn từng chữ cái một (typewriter), như trong tài liệu cổ"
+    "orig": "Type the quote letter by letter, like an old document.\n\n## Motion\n- 30 characters per second at a steady pace (25 to 40 works).\n- A thin cursor follows the last letter and blinks every 0.5 s when typing stops.\n- Line breaks are fixed from the start, so words never jump to the next line.\n- Accented letters appear whole, never letter first and accent later.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Gõ câu trích dẫn từng chữ cái, như một văn bản cũ.\n\n## Chuyển động\n- 30 ký tự mỗi giây, nhịp đều (25 đến 40 đều được).\n- Con trỏ mảnh đi theo chữ cuối, gõ xong thì nháy mỗi 0,5 giây.\n- Chỗ xuống dòng cố định từ đầu, để chữ không nhảy dòng khi đang gõ.\n- Chữ có dấu hiện trọn cả dấu, không hiện chữ trước dấu sau.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -551,9 +551,9 @@
     "vi": "Một con số thống kê chạy từ số không lên giá trị của nó trong một hai giây."
    },
    "prompt": {
-    "orig": "faz o número contar de 0 até 1.500 anos (count-up) em 1,5 s",
-    "lang": "pt",
-    "vi": "cho con số đếm từ 0 lên 1.500 năm (count-up) trong 1,5 s"
+    "orig": "Count from 0 to 1,500.\n\n## Motion\n- 0 to 1.5 s: 0 → 1,500 with ease power1.out (1 to 2 s works).\n- Whole numbers only, with the thousands separator from the start.\n- font-variant-numeric: tabular-nums, so the digits do not shake.\n- The unit stands still next to the number.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho số đếm từ 0 lên 1.500.\n\n## Chuyển động\n- 0 đến 1,5 giây: 0 → 1.500 với ease power1.out (1 đến 2 giây đều được).\n- Chỉ hiện số nguyên, có dấu phân cách hàng nghìn ngay từ đầu.\n- font-variant-numeric: tabular-nums để các chữ số không rung.\n- Đơn vị đứng yên bên cạnh con số.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -593,9 +593,9 @@
     "vi": "Một câu hiện ra từng từ, tốt nhất là canh theo lời dẫn."
    },
    "prompt": {
-    "orig": "revela a frase palavra por palavra (word reveal), junto com a fala",
-    "lang": "pt",
-    "vi": "hé lộ câu từng từ một (word reveal), khớp với lời nói"
+    "orig": "Reveal the sentence word by word.\n\n## Motion\n- 0.12 s per word (0.08 to 0.15 s works), or one word on each spoken word.\n- Each word: rises 100% out of a mask in 0.4 s, ease power3.out.\n- The full sentence is laid out first, so finished words never move.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho câu hiện ra từng từ một.\n\n## Chuyển động\n- Mỗi từ cách nhau 0,12 giây (0,08 đến 0,15 đều được), hoặc đúng lúc từ đó được đọc.\n- Mỗi từ: trồi lên 100% từ mặt nạ trong 0,4 giây, ease power3.out.\n- Dàn sẵn cả câu từ đầu, để từ đã hiện không bị xê dịch.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -635,9 +635,9 @@
     "vi": "Một dải chữ kiểu bản tin chạy liên tục dọc mép dưới khung hình."
    },
    "prompt": {
-    "orig": "coloca um ticker rolando na base com os temas do canal",
-    "lang": "pt",
-    "vi": "đặt một dải ticker chạy ở mép dưới với các chủ đề của kênh"
+    "orig": "Run a news ticker along the bottom.\n\n## Motion\n- Constant speed of 120 px per second, linear, right to left.\n- Write the content twice in a row and move by exactly one copy, so the loop has no seam.\n- Strip about 8% of the frame height, topics split by a dot.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho dải chữ chạy ngang ở mép dưới.\n\n## Chuyển động\n- Tốc độ đều 120 px mỗi giây, linear, từ phải sang trái.\n- Viết nội dung hai lần liền nhau và dịch đúng một bản, để vòng lặp không lộ mối nối.\n- Dải cao khoảng 8% khung hình, các chủ đề cách nhau bằng dấu chấm giữa.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -676,9 +676,9 @@
     "vi": "Một dải bút dạ quét qua từ khoá từ trái sang phải."
    },
    "prompt": {
-    "orig": "grifa a palavra 'abandonada' com highlight da esquerda para a direita",
-    "lang": "pt",
-    "vi": "tô sáng từ 'bị bỏ hoang' bằng highlight từ trái sang phải"
+    "orig": "Mark one word with a highlighter, left to right.\n\n## Motion\n- 0 to 0.4 s: a coloured block behind the word, scaleX 0 → 1 from its left edge, ease power2.out.\n- Start 0.3 s after the sentence is readable.\n- The word switches to a colour with contrast of at least 4.5:1 on the block.\n- One word or phrase per sentence.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Tô bút dạ lên một từ, từ trái sang phải.\n\n## Chuyển động\n- 0 đến 0,4 giây: khối màu sau từ, scaleX 0 → 1 từ mép trái, ease power2.out.\n- Bắt đầu sau khi câu đã đọc được 0,3 giây.\n- Chữ đổi sang màu có tương phản ít nhất 4,5:1 với khối.\n- Mỗi câu chỉ tô một từ hoặc một cụm.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -717,9 +717,9 @@
     "vi": "Từ cuối của dòng chữ lần lượt đổi qua các lựa chọn, trượt ra và vào sau một mặt nạ (mask)."
    },
    "prompt": {
-    "orig": "troca a palavra a cada 1 s (text swap) entre mistério, história e ciência",
-    "lang": "pt",
-    "vi": "đổi từ mỗi 1 s (text swap) giữa bí ẩn, lịch sử và khoa học"
+    "orig": "Swap one word in a fixed sentence: mystery, history, science.\n\n## Motion\n- Every 1.2 s (1 to 1.5 s works): the old word leaves upwards while the new one enters from below, 0.3 s, ease power2.inOut.\n- Both move behind a mask exactly one line high.\n- Keep the slot as wide as the longest word, so the sentence does not jump.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Đổi một từ trong câu cố định: bí ẩn, lịch sử, khoa học.\n\n## Chuyển động\n- Cứ 1,2 giây (1 đến 1,5 đều được): từ cũ đi lên, từ mới vào từ dưới, 0,3 giây, ease power2.inOut.\n- Cả hai chạy sau mặt nạ cao đúng một dòng.\n- Ô chữ rộng bằng từ dài nhất, để câu không giật.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -758,9 +758,9 @@
     "vi": "Một lộ trình, biểu đồ đường hoặc chữ ký tự vẽ mình dọc theo đường path."
    },
    "prompt": {
-    "orig": "desenha a rota da expedição no mapa com draw-on em 2 s",
-    "lang": "pt",
-    "vi": "vẽ lộ trình của cuộc thám hiểm trên bản đồ bằng draw-on trong 2 s"
+    "orig": "Draw the route on the map.\n\n## Motion\n- 0 to 2 s: SVG stroke-dashoffset from the full path length to 0, ease power1.inOut (1.5 to 2 s works).\n- A small dot leads the line; the destination marker pops in when it arrives (0.35 s, back.out(1.7)).\n- For a dashed route, reveal the dashes with a mask that is drawn the same way.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Vẽ tuyến đường trên bản đồ.\n\n## Chuyển động\n- 0 đến 2 giây: stroke-dashoffset của SVG từ hết chiều dài về 0, ease power1.inOut (1,5 đến 2 giây đều được).\n- Một chấm nhỏ dẫn đầu nét; tới nơi thì dấu điểm đến bật ra (0,35 giây, back.out(1.7)).\n- Nếu tuyến là nét đứt, dùng mặt nạ vẽ dần cùng cách để lộ nét đứt.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -800,9 +800,9 @@
     "vi": "Một năm hoặc một hình ảnh được hé lộ gọn gàng qua mặt nạ (mask) di chuyển."
    },
    "prompt": {
-    "orig": "revela o ano 1969 por máscara (mask reveal) de baixo para cima",
-    "lang": "pt",
-    "vi": "hé lộ năm 1969 bằng mặt nạ (mask reveal) từ dưới lên"
+    "orig": "Reveal the year 1969 from behind a mask, bottom to top.\n\n## Motion\n- 0 to 0.6 s: clip-path inset(100% 0 0 0) → inset(0), ease power3.out.\n- The digits do not fade and do not move; only the mask opens.\n- Leave room above the digits so tall letters and accents are not cut.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho năm 1969 lộ ra sau mặt nạ, từ dưới lên.\n\n## Chuyển động\n- 0 đến 0,6 giây: clip-path inset(100% 0 0 0) → inset(0), ease power3.out.\n- Chữ số không mờ dần, không dịch chuyển, chỉ mặt nạ mở ra.\n- Chừa khoảng phía trên để chữ cao và dấu không bị cắt.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -841,9 +841,9 @@
     "vi": "Một khối hoặc cạnh clip quét ngang khung hình để chuyển cảnh hoặc cho thấy trước và sau."
    },
    "prompt": {
-    "orig": "mostra o antes e o depois da cidade com wipe da esquerda para a direita",
-    "lang": "pt",
-    "vi": "cho thấy thành phố trước và sau bằng wipe từ trái sang phải"
+    "orig": "Wipe from the old view of the city to the new one, left to right.\n\n## Motion\n- 0.6 s with ease power4.inOut (0.5 to 0.7 s works).\n- clip-path on the new picture, with a 4 px line on the moving edge.\n- Both pictures have the same crop and size, so only the city changes.\n- Hold the first picture 1.5 s before the wipe.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Gạt từ ảnh thành phố xưa sang ảnh nay, từ trái sang phải.\n\n## Chuyển động\n- 0,6 giây với ease power4.inOut (0,5 đến 0,7 giây đều được).\n- Dùng clip-path trên ảnh mới, thêm vạch 4 px ở mép đang chạy.\n- Hai ảnh cắt cùng khung và cùng cỡ, để chỉ thành phố thay đổi.\n- Giữ ảnh đầu 1,5 giây trước khi gạt.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -882,9 +882,9 @@
     "vi": "Một cú zoom giật nhanh vào con số hoặc cụm từ chính, rơi đúng nhịp hoặc đúng chữ."
    },
    "prompt": {
-    "orig": "dá um punch zoom no '8 milhões' quando o narrador falar o número",
-    "lang": "pt",
-    "vi": "đánh punch zoom vào '8 triệu' khi người dẫn chuyện nói đến con số đó"
+    "orig": "Punch in on “8 million” when the number is said.\n\n## Motion\n- Scale 100% → 115% in 0.15 s, ease power4.out, then settle to 110% in 0.3 s, ease power2.inOut.\n- Start on the beat or on the stressed word, never before it.\n- Zoom the whole frame around the number and keep it inside the safe area.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Phóng mạnh vào “8 triệu” đúng lúc con số được đọc.\n\n## Chuyển động\n- Scale 100% → 115% trong 0,15 giây, ease power4.out, rồi về 110% trong 0,3 giây, ease power2.inOut.\n- Bắt đầu đúng phách nhạc hoặc đúng từ được nhấn, không sớm hơn.\n- Phóng cả khung quanh con số và giữ số trong vùng an toàn.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -924,9 +924,9 @@
     "vi": "Các cột biểu đồ lần lượt mọc lên từ đường gốc để so sánh theo thời gian."
    },
    "prompt": {
-    "orig": "faz as barras da população por década crescerem (bar grow) em cascata",
-    "lang": "pt",
-    "vi": "cho các cột dân số theo từng thập kỷ mọc lên (bar grow) theo kiểu so le"
+    "orig": "Grow the bars of population per decade.\n\n## Motion\n- Each bar: scaleY 0 → 1 from the bottom in 0.6 s, ease power3.out.\n- 0.08 s between bars, left to right.\n- Axis starts at 0. Bar heights follow the real numbers.\n- The value above a bar appears when that bar stops. The bar that matters gets the accent colour.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho các cột dân số theo thập kỷ mọc lên.\n\n## Chuyển động\n- Mỗi cột: scaleY 0 → 1 từ chân cột trong 0,6 giây, ease power3.out.\n- Cách nhau 0,08 giây, từ trái sang phải.\n- Trục bắt đầu từ 0. Chiều cao cột theo đúng số liệu.\n- Con số trên cột hiện khi cột đó dừng. Cột quan trọng dùng màu nhấn.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -965,9 +965,9 @@
     "vi": "Một hình biến mượt thành hình khác, cho các phép biến đổi hoặc icon thay đổi."
    },
    "prompt": {
-    "orig": "faz o quadrado virar círculo com morph",
-    "lang": "pt",
-    "vi": "biến hình vuông thành hình tròn bằng morph"
+    "orig": "Turn the square into a circle.\n\n## Motion\n- 0 to 0.6 s: morph one SVG path into the other, ease power2.inOut.\n- Both paths have the same number of points in the same order, so nothing twists.\n- Centre, area and colour stay about the same during the change.\n- Hold each shape for 0.8 s before the next change.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Biến hình vuông thành hình tròn.\n\n## Chuyển động\n- 0 đến 0,6 giây: biến path SVG này thành path kia, ease power2.inOut.\n- Hai path có cùng số điểm và cùng thứ tự, để hình không bị xoắn.\n- Tâm, diện tích và màu gần như giữ nguyên khi biến hình.\n- Giữ mỗi hình 0,8 giây trước lần biến tiếp theo.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#os-24-efeitos",
@@ -1006,9 +1006,9 @@
     "vi": "Công thức: hé lộ câu móc từng từ một và đánh punch zoom vào từ khoá."
    },
    "prompt": {
-    "orig": "revela a frase do gancho palavra por palavra e dá um punch zoom em 'sumiu'",
-    "lang": "pt",
-    "vi": "hé lộ câu móc từng từ một và đánh punch zoom vào 'biến mất'"
+    "orig": "Opening hook: reveal the sentence word by word, then punch in on “vanished”.\n\n## Motion\n- Words: 0.12 s apart, each rising out of a mask in 0.4 s, ease power3.out.\n- When the last word lands: scale 100% → 115% in 0.15 s, then 110% in 0.3 s, centred on the strongest word.\n- The strongest word turns to the accent colour on the punch.\n- Everything is readable within the first 2 s.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Câu mở đầu: hiện từng từ, rồi phóng mạnh vào từ “biến mất”.\n\n## Chuyển động\n- Các từ cách nhau 0,12 giây, mỗi từ trồi lên từ mặt nạ trong 0,4 giây, ease power3.out.\n- Khi từ cuối vừa đứng yên: scale 100% → 115% trong 0,15 giây, rồi 110% trong 0,3 giây, tâm ở từ mạnh nhất.\n- Từ mạnh nhất đổi sang màu nhấn đúng lúc phóng.\n- Trong 2 giây đầu phải đọc được cả câu.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
@@ -1049,9 +1049,9 @@
     "vi": "Công thức: hé lộ năm qua mặt nạ (mask) và đưa phụ đề vào từ trạng thái mờ (blur)."
    },
    "prompt": {
-    "orig": "revela 1969 por máscara e faz o subtítulo entrar com blur in",
-    "lang": "pt",
-    "vi": "hé lộ 1969 bằng mặt nạ và cho phụ đề vào bằng blur in"
+    "orig": "Show a date: the year 1969, then its subtitle.\n\n## Motion\n- 0 to 0.6 s: the year opens from bottom to top, clip-path inset(100% 0 0 0) → inset(0), ease power3.out.\n- 0.4 to 1 s: the subtitle goes from blur 12 px to sharp while it fades in, ease power2.out.\n- Year at least four times larger than the subtitle.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Hiện mốc thời gian: năm 1969, rồi dòng phụ.\n\n## Chuyển động\n- 0 đến 0,6 giây: năm mở ra từ dưới lên, clip-path inset(100% 0 0 0) → inset(0), ease power3.out.\n- 0,4 đến 1 giây: dòng phụ từ blur 12 px sang nét, vừa rõ dần, ease power2.out.\n- Cỡ chữ của năm lớn hơn dòng phụ ít nhất bốn lần.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
@@ -1092,9 +1092,9 @@
     "vi": "Công thức: đếm một con số lớn tăng dần và punch zoom khi nó dừng."
    },
    "prompt": {
-    "orig": "conta até 8 milhões e dá um punch zoom quando parar",
-    "lang": "pt",
-    "vi": "đếm đến 8 triệu và đánh punch zoom khi dừng"
+    "orig": "Count up to 8 million, then punch in when the number stops.\n\n## Motion\n- 0 to 1.5 s: count from 0 with ease power1.out, tabular figures.\n- 1.5 to 1.95 s: scale 100% → 115% in 0.15 s, then 110% in 0.3 s.\n- The unit fades in with the punch (0.3 s).\n- Hold the final number for at least 1.2 s.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Đếm lên 8 triệu, số dừng thì phóng mạnh vào.\n\n## Chuyển động\n- 0 đến 1,5 giây: đếm từ 0 với ease power1.out, chữ số rộng bằng nhau.\n- 1,5 đến 1,95 giây: scale 100% → 115% trong 0,15 giây, rồi 110% trong 0,3 giây.\n- Đơn vị rõ dần cùng lúc phóng (0,3 giây).\n- Giữ con số cuối ít nhất 1,2 giây.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
@@ -1134,9 +1134,9 @@
     "vi": "Công thức: vẽ lộ trình trên bản đồ, rồi cho điểm đến nhấp nháy theo nhịp."
    },
    "prompt": {
-    "orig": "desenha a rota no mapa e faz o ponto de chegada pulsar",
-    "lang": "pt",
-    "vi": "vẽ lộ trình trên bản đồ và cho điểm đến nhấp nháy theo nhịp"
+    "orig": "Draw a route on the map, then make the arrival point pulse.\n\n## Motion\n- 0 to 2 s: the route draws itself with stroke-dashoffset, ease power1.inOut.\n- At 2 s the arrival marker pops in: 0.35 s, back.out(1.7).\n- Then it pulses: scale 1 → 1.08 → 1, 1.2 s per beat, sine.inOut.\n- Place names appear when the line reaches them.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Vẽ tuyến đường trên bản đồ, rồi cho điểm đến đập nhẹ.\n\n## Chuyển động\n- 0 đến 2 giây: tuyến đường tự vẽ bằng stroke-dashoffset, ease power1.inOut.\n- Ở giây thứ 2, dấu điểm đến bật ra: 0,35 giây, back.out(1.7).\n- Sau đó đập nhẹ: scale 1 → 1,08 → 1, mỗi nhịp 1,2 giây, sine.inOut.\n- Tên địa danh hiện khi nét vẽ chạy tới.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
@@ -1176,9 +1176,9 @@
     "vi": "Công thức: so sánh ảnh cũ và ảnh hiện tại bằng một cú wipe."
    },
    "prompt": {
-    "orig": "mostra a foto antiga e a atual com wipe",
-    "lang": "pt",
-    "vi": "cho thấy ảnh cũ và ảnh hiện tại bằng wipe"
+    "orig": "Show the old photo and the current one with a wipe.\n\n## Motion\n- Hold the old photo for 1.5 s with its year in a corner.\n- Wipe left to right in 0.6 s, ease power4.inOut, with a 4 px line on the edge.\n- The year changes at the halfway point of the wipe.\n- Same crop in both photos; hold the new one for 2 s.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho xem ảnh cũ và ảnh hiện nay bằng một cú gạt.\n\n## Chuyển động\n- Giữ ảnh cũ 1,5 giây, có ghi năm ở góc.\n- Gạt từ trái sang phải trong 0,6 giây, ease power4.inOut, có vạch 4 px ở mép.\n- Năm đổi khi cú gạt đi được nửa đường.\n- Hai ảnh cắt cùng khung; giữ ảnh mới 2 giây.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
@@ -1218,9 +1218,9 @@
     "vi": "Công thức: các cột theo từng thập kỷ mọc lên so le (stagger)."
    },
    "prompt": {
-    "orig": "barras por década crescendo em cascata",
-    "lang": "pt",
-    "vi": "các cột theo từng thập kỷ mọc lên theo kiểu so le"
+    "orig": "Show data by decade as bars that grow in sequence.\n\n## Motion\n- Each bar: scaleY 0 → 1 from the bottom, 0.6 s, power3.out; 0.08 s between bars.\n- Decade labels are there from the start; values appear when a bar stops.\n- Axis from 0. Only the bar you talk about has the accent colour, the others are grey.\n- Hold the finished chart for 2 s.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Hiện số liệu theo thập kỷ bằng các cột mọc lần lượt.\n\n## Chuyển động\n- Mỗi cột: scaleY 0 → 1 từ chân cột, 0,6 giây, power3.out; cách nhau 0,08 giây.\n- Nhãn thập kỷ có sẵn từ đầu; con số hiện khi cột dừng.\n- Trục từ 0. Chỉ cột đang nói tới dùng màu nhấn, các cột khác màu xám.\n- Giữ biểu đồ hoàn chỉnh 2 giây.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
@@ -1260,9 +1260,9 @@
     "vi": "Công thức: gõ ra một câu trích dẫn từng chữ cái, rồi tô sáng đoạn quan trọng."
    },
    "prompt": {
-    "orig": "escreve a citação letra por letra e grifa o trecho principal",
-    "lang": "pt",
-    "vi": "viết câu trích dẫn từng chữ cái một và tô sáng đoạn chính"
+    "orig": "Type a quote, then highlight its key phrase.\n\n## Motion\n- Type at 30 characters per second with a thin cursor.\n- 0.3 s after the last letter: a block grows behind the key phrase, scaleX 0 → 1 from the left, 0.4 s, power2.out.\n- The source of the quote fades in below in 0.4 s.\n- Fixed line breaks, and accents appear together with their letters.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Gõ câu trích dẫn, rồi tô nổi cụm từ chính.\n\n## Chuyển động\n- Gõ 30 ký tự mỗi giây với con trỏ mảnh.\n- Sau chữ cuối 0,3 giây: khối màu lớn dần sau cụm chính, scaleX 0 → 1 từ trái, 0,4 giây, power2.out.\n- Nguồn trích dẫn rõ dần bên dưới trong 0,4 giây.\n- Chỗ xuống dòng cố định, dấu hiện cùng lúc với chữ.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
@@ -1303,9 +1303,9 @@
     "vi": "Công thức: các chủ đề của video trượt vào từ bên trái theo kiểu so le (stagger)."
    },
    "prompt": {
-    "orig": "os 5 tópicos entram em cascata deslizando da esquerda",
-    "lang": "pt",
-    "vi": "5 chủ đề vào theo kiểu so le, trượt từ bên trái"
+    "orig": "List the five topics of the video, sliding in from the left.\n\n## Motion\n- Each line: x −60 px → 0 and opacity 0 → 1 in 0.5 s, power3.out.\n- 0.08 s between lines, top to bottom; all five are in at 0.82 s.\n- When a topic is spoken, it gets the accent colour and the others drop to 40% opacity (0.25 s).\n- At most six words per line.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Liệt kê năm chủ đề của video, trượt vào từ bên trái.\n\n## Chuyển động\n- Mỗi dòng: x −60 px → 0 và opacity 0 → 1 trong 0,5 giây, power3.out.\n- Cách nhau 0,08 giây, từ trên xuống; cả năm xong ở 0,82 giây.\n- Chủ đề nào được nhắc thì đổi sang màu nhấn, các dòng khác còn 40% opacity (0,25 giây).\n- Mỗi dòng nhiều nhất sáu từ.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
@@ -1345,9 +1345,9 @@
     "vi": "Công thức: chuyển chương bằng wipe và hé lộ tên chương qua mặt nạ (mask)."
    },
    "prompt": {
-    "orig": "troca de capítulo com wipe e revela o título por máscara",
-    "lang": "pt",
-    "vi": "chuyển chương bằng wipe và hé lộ tiêu đề bằng mặt nạ"
+    "orig": "Change chapter: wipe the screen, then reveal the title.\n\n## Motion\n- 0 to 0.6 s: a block in the accent colour crosses the frame, ease power4.inOut. The scene changes while the block covers it.\n- 0.5 to 1.1 s: the title opens from bottom to top with clip-path, ease power3.out.\n- Chapter number small above the title, same reveal 0.1 s earlier.\n- Hold the title for 1.5 s.\n- Then hold the finished state for at least 1.2 s so it can be read.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Sang chương mới: gạt màn hình, rồi hiện tiêu đề.\n\n## Chuyển động\n- 0 đến 0,6 giây: khối màu nhấn quét ngang khung, ease power4.inOut. Đổi cảnh khi khối che kín.\n- 0,5 đến 1,1 giây: tiêu đề mở từ dưới lên bằng clip-path, ease power3.out.\n- Số chương nhỏ phía trên tiêu đề, hiện cùng kiểu, sớm hơn 0,1 giây.\n- Giữ tiêu đề 1,5 giây.\n- Sau đó giữ nguyên ít nhất 1,2 giây để kịp đọc.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
@@ -1388,9 +1388,9 @@
     "vi": "Công thức: nút đăng ký bật ra rồi tiếp tục nhấp nháy theo nhịp."
    },
    "prompt": {
-    "orig": "o botão de inscrever aparece com pop in e fica pulsando",
-    "lang": "pt",
-    "vi": "nút đăng ký xuất hiện bằng pop in và tiếp tục nhấp nháy theo nhịp"
+    "orig": "End of the video: the subscribe button pops in and keeps pulsing.\n\n## Motion\n- 0 to 0.35 s: scale 0 → 1, ease back.out(1.7).\n- 0.3 s of rest, then a pulse: scale 1 → 1.08 → 1, 1.2 s per beat, sine.inOut, until the end.\n- Button in the centre or lower third, with nothing else moving.\n- The scene lasts 4 to 5 s.\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cuối video: nút đăng ký bật ra rồi đập nhẹ.\n\n## Chuyển động\n- 0 đến 0,35 giây: scale 0 → 1, ease back.out(1.7).\n- Nghỉ 0,3 giây, rồi đập nhẹ: scale 1 → 1,08 → 1, mỗi nhịp 1,2 giây, sine.inOut, cho đến hết.\n- Nút ở giữa hoặc một phần ba dưới, không có thứ gì khác chuyển động.\n- Cảnh dài 4 đến 5 giây.\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",
@@ -1430,9 +1430,9 @@
     "vi": "Đẩy vào chậm khoảng năm phần trăm trong vài giây trên một ảnh tĩnh, rất phổ biến trong phim tài liệu."
    },
    "prompt": {
-    "orig": "faz um Ken Burns lento na foto, aproximando uns 5% em 6 s",
-    "lang": "pt",
-    "vi": "làm Ken Burns chậm trên ảnh, phóng gần khoảng 5% trong 6 s"
+    "orig": "Bring a still photo to life with a slow zoom.\n\n## Motion\n- 0 to 6 s: scale 1 → 1.05, ease sine.inOut, towards the subject of the photo.\n- The photo fills the frame at all times; no empty edges.\n- Use a photo at least 1.2 times larger than the frame so it stays sharp.\n- On the next photo, zoom the other way (1.05 → 1).\n\n## Rules\n- At most two effects on one element.\n- If it has to leave: the same move backwards, in 70% of the entrance time.\n- With a voice-over, start on the word the effect illustrates, not before it.\n- Colours, unless I give mine: accent #E5352A on #0E1110, white text. Keep the accent in one variable.\n- Position, size and opacity depend only on time, so a video render gives the same frames every time.",
+    "lang": "en",
+    "vi": "Cho ảnh tĩnh sống động bằng cú phóng chậm.\n\n## Chuyển động\n- 0 đến 6 giây: scale 1 → 1,05, ease sine.inOut, hướng về chủ thể của ảnh.\n- Ảnh luôn phủ kín khung, không hở mép.\n- Dùng ảnh lớn hơn khung ít nhất 1,2 lần để vẫn nét.\n- Sang ảnh kế tiếp thì phóng ngược lại (1,05 → 1).\n\n## Quy tắc\n- Mỗi phần tử nhiều nhất hai hiệu ứng.\n- Nếu cần cho biến mất: làm ngược chuyển động lúc vào, bằng 70% thời gian lúc vào.\n- Nếu có lời đọc, bắt đầu đúng từ mà hiệu ứng minh hoạ, không sớm hơn.\n- Màu, nếu tôi không đưa màu riêng: màu nhấn #E5352A trên nền #0E1110, chữ trắng. Đặt màu nhấn trong một biến.\n- Vị trí, kích thước và opacity chỉ phụ thuộc thời gian, để xuất video lần nào cũng ra đúng các khung đó."
    },
    "code": null,
    "source_url": "https://github.com/apenasdouglas/ai-motion-library/blob/f415cbf71105ff001a133294e4c69c3cd5fe16b1/README.md#receitas-pra-canal-dark",

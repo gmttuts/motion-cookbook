@@ -248,3 +248,4 @@ details[open]>summary>.ic{transform:rotate(90deg)}
 .k-manual p{font-size:14px;line-height:1.5;color:var(--warn)}
 .k-manual textarea{font:13px/1.5 var(--mono);height:auto;resize:vertical}
 @media (max-width:350px){.nav-pn{gap:4px}.nav-pn .pos{padding:0 2px}.nav-pn .btn{padding-inline:8px}}
+.k-f small.k-odd{color:var(--warn);font-weight:600}

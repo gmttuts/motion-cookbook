@@ -92,12 +92,15 @@
       const tl = gsap.timeline({ paused: true });
       // String targets such as "#glow" resolve inside this composition only, not the host page.
       gsap.context(() => {
-      tl.fromTo("#glow", { opacity: 0.35 }, { opacity: 1, duration: 1.2, ease: "sine.out" }, 0)
+      tl.fromTo("#glow", { opacity: 0.7 }, { opacity: 1, duration: 1.2, ease: "sine.out" }, 0)
         .to("#glow", { x: -120, y: 60, duration: 6, ease: "sine.inOut" }, 0)
-        .from("#eyebrow", { yPercent: 120, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.25)
-        .from("#title .ch", { yPercent: 155, duration: 0.9, ease: "expo.out", stagger: 0.045 }, 0.45)
-        .fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power4.out" }, 1.25)
-        .from("#tagline .w", { y: 28, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.035 }, 1.55)
+        // The small line is there from the first frame, so the video never opens on an empty screen.
+        .from("#title .ch", { yPercent: 155, duration: 0.9, ease: "expo.out", stagger: 0.045 }, 0.05)
+        .fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power4.out" }, 0.85)
+        .from("#tagline .w", { y: 28, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.035 }, 1.15)
+        // Second beat, so the hold does not freeze: the bar leaves to the right and sweeps in again.
+        .to("#bar", { scaleX: 0, x: 520, duration: 0.5, ease: "power2.in" }, 3.3)
+        .fromTo("#bar", { scaleX: 0, x: 0 }, { scaleX: 1, x: 0, duration: 0.8, ease: "power4.out", immediateRender: false }, 3.85)
         .to("#stage", { y: -60, opacity: 0, duration: 0.6, ease: "power2.in" }, 5.3)
         .to("#glow", { opacity: 0, duration: 0.6, ease: "power2.in" }, 5.3);
       }, ROOT);

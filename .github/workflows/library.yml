@@ -60,8 +60,10 @@ jobs:
             ~/Library/Caches/ffmpeg-sys-fframes
             engines/fframes/target
             !engines/fframes/target/**/incremental
-          key: fframes-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('entries/*/demo/Cargo.lock') }}
-          restore-keys: fframes-${{ runner.os }}-${{ runner.arch }}-
+          # Cargo keeps absolute paths (the fframes dylib among them), so a cache only fits the same checkout
+          # path: the repository name is part of the key.
+          key: fframes-${{ github.event.repository.name || 'motioncookbook' }}-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('entries/*/demo/Cargo.lock') }}
+          restore-keys: fframes-${{ github.event.repository.name || 'motioncookbook' }}-${{ runner.os }}-${{ runner.arch }}-
       - run: node tools/build.mjs
       - run: node tools/catalog.mjs
         if: always()

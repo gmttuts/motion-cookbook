@@ -35,7 +35,7 @@
    "license": "MIT",
    "license_evidence": "LICENSE: MIT; README: \"Released as open source under the MIT License\"; the film is a file of release v1.0.0.",
    "engines": [
-    "other"
+    "blender"
    ],
    "focus": [
     "3d",

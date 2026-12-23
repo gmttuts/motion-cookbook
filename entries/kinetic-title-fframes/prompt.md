@@ -12,10 +12,11 @@ Dùng fframes 1.5.0 (Rust, skill fframes-video). Làm một thẻ tiêu đề 6 
 **Hướng:** tối giản, tự tin; nền gần đen (#0d0f14), chữ trắng ngà (#f6f2ea), một màu nhấn duy nhất. Font Be Vietnam Pro 400/600/800, file TTF đầy đủ đặt trong `media/`.
 
 **Cấu trúc:**
-- 0,25 s: dòng nhỏ viết hoa "Ra mắt", 34 px, giãn chữ 0,18 em, màu nhấn, trượt lên và hiện dần trong 0,7 s (power3.out).
-- 0,45 s: tên sản phẩm cỡ 220 px, đậm 800, trồi lên từ mặt nạ từng chữ, mỗi chữ 0,9 s (expo.out), cách nhau 0,045 s.
-- 1,25 s: gạch màu nhấn 520×14 px, bo góc 7 px, quét từ trái sang trong 0,8 s (power4.out).
-- 1,55 s: câu giới thiệu 54 px hiện theo từng từ, mỗi từ trồi 28 px trong 0,6 s, cách nhau 0,035 s.
+- 0 s: dòng nhỏ viết hoa "Ra mắt", 34 px, giãn chữ 0,18 em, màu nhấn, đã có sẵn từ khung hình đầu, để video không mở bằng màn trống.
+- 0,05 s: tên sản phẩm cỡ 220 px, đậm 800, trồi lên từ mặt nạ từng chữ, mỗi chữ 0,9 s (expo.out), cách nhau 0,045 s.
+- 0,85 s: gạch màu nhấn 520×14 px, bo góc 7 px, quét từ trái sang trong 0,8 s (power4.out).
+- 1,15 s: câu giới thiệu 54 px hiện theo từng từ, mỗi từ trồi 28 px trong 0,6 s, cách nhau 0,035 s.
+- 3,3 s: gạch chạy ra bên phải (0,5 s, power2.in) rồi quét vào lại từ trái (0,8 s, power4.out), để đoạn giữ không đứng im.
 - 5,3 s: cả khối trượt lên 60 px và mờ đi trong 0,6 s (power2.in).
 - Suốt video: một quầng sáng màu nhấn (radialGradient) trôi chậm sau chữ.
 
@@ -45,10 +46,11 @@ Use fframes 1.5.0 (Rust, the fframes-video skill). Make a 6-second title card, 1
 **Direction:** minimal and confident; near-black ground (#0d0f14), off-white type (#f6f2ea), a single accent colour. Be Vietnam Pro 400/600/800 as full TTF files in `media/`.
 
 **Structure:**
-- 0.25 s: a small uppercase "Introducing" line, 34 px, tracked 0.18 em, in the accent colour, slides up and fades in over 0.7 s (power3.out).
-- 0.45 s: the product name, 220 px, weight 800, rises out of a mask letter by letter, 0.9 s each (expo.out), 0.045 s apart.
-- 1.25 s: a 520×14 px accent bar with 7 px corners sweeps in from the left over 0.8 s (power4.out).
-- 1.55 s: the 54 px tagline appears word by word, each word rising 28 px over 0.6 s, 0.035 s apart.
+- 0 s: a small uppercase "Introducing" line, 34 px, tracked 0.18 em, in the accent colour is already there in the first frame, so the video never opens on an empty screen.
+- 0.05 s: the product name, 220 px, weight 800, rises out of a mask letter by letter, 0.9 s each (expo.out), 0.045 s apart.
+- 0.85 s: a 520×14 px accent bar with 7 px corners sweeps in from the left over 0.8 s (power4.out).
+- 1.15 s: the 54 px tagline appears word by word, each word rising 28 px over 0.6 s, 0.035 s apart.
+- 3.3 s: the bar leaves to the right (0.5 s, power2.in) and sweeps in from the left again (0.8 s, power4.out), so the hold does not freeze.
 - 5.3 s: the whole block lifts 60 px and fades out over 0.6 s (power2.in).
 - Throughout: a soft accent glow (radialGradient) drifts slowly behind the type.
 

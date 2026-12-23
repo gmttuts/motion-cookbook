@@ -36,6 +36,7 @@ type Ease = (t: number) => number;
 const power1Out: Ease = (t) => 1 - (1 - t) ** 2;
 const power2In: Ease = (t) => t ** 3;
 const power2Out: Ease = (t) => 1 - (1 - t) ** 3;
+const power2InOut: Ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 const power3In: Ease = (t) => t ** 4;
 const power3Out: Ease = (t) => 1 - (1 - t) ** 4;
 const power4Out: Ease = (t) => 1 - (1 - t) ** 5;
@@ -47,11 +48,15 @@ export const PriceCard = ({ lang = "vi", plan = "Nhịp Pro", price_vnd = 199000
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = frame / fps;
+  // The card and the plan name are there from the first frame, so the video never opens on an empty screen.
   // Exit counts back from the end, so a longer Sequence holds the card longer.
   const exitAt = durationInFrames / fps - 0.55;
   /** Value of a tween that runs from `start` for `dur` seconds. */
   const tw = (start: number, dur: number, from: number, to: number, ease: Ease) =>
     from + (to - from) * ease(interpolate(t, [start, start + dur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+
+  // Second beat, so the hold does not freeze: the check marks nod one after another, then the button.
+  const nod = (start: number, up: number, down: number, by: number) => (t < start + up ? tw(start, up, 0, by, power2Out) : tw(start + up, down, by, 0, power2InOut));
 
   const l = lang === "en" ? "en" : "vi";
   const copy = COPY[l];
@@ -67,7 +72,7 @@ export const PriceCard = ({ lang = "vi", plan = "Nhịp Pro", price_vnd = 199000
 
   const exitCard = tw(exitAt, 0.4, 0, 1, power3In);
   const exitFade = tw(exitAt, 0.4, 0, 1, power2In);
-  const noteIn = tw(2.6, 0.5, 0, 1, power1Out);
+  const noteIn = tw(2.05, 0.5, 0, 1, power1Out);
 
   return (
     <AbsoluteFill lang={l} style={{ background: GROUND, color: INK, fontFamily, overflow: "hidden" }}>
@@ -75,33 +80,30 @@ export const PriceCard = ({ lang = "vi", plan = "Nhịp Pro", price_vnd = 199000
         style={{
           position: "absolute", width: 1600, height: 1100, left: 160, top: -380, borderRadius: "50%",
           background: `radial-gradient(closest-side, color-mix(in srgb, ${accent} 22%, transparent) 0%, transparent 100%)`,
-          opacity: t < exitAt ? tw(0, 1.4, 0.25, 1, sineOut) : 1 - exitFade,
+          opacity: t < exitAt ? tw(0, 1.4, 0.6, 1, sineOut) : 1 - exitFade,
         }}
       />
       <div
         style={{
           position: "absolute", left: 520, top: 112, width: 880, padding: "64px 72px 68px", borderRadius: 40, boxSizing: "border-box",
           background: CARD, border: "1px solid rgba(246, 242, 234, 0.09)", boxShadow: "0 40px 120px rgba(0, 0, 0, 0.45)",
-          transform: `translateY(${t < exitAt ? tw(0.1, 1.0, 70, 0, expoOut) : -40 * exitCard}px)`,
-          opacity: t < exitAt ? tw(0.1, 1.0, 0.35, 1, expoOut) : 1 - exitCard,
+          transform: `translateY(${t < exitAt ? tw(0, 0.9, 46, 0, expoOut) : -40 * exitCard}px)`,
+          opacity: 1 - exitCard,
         }}
       >
         {/* Masks leave 0.32em above the caps (stacked marks, the bar of ₫) and 0.18em below the baseline (dot below, descenders). */}
         <div style={{ overflow: "hidden", padding: "0.32em 0 0.18em", margin: "-0.32em 0 -0.18em", fontSize: 60 }}>
-          <div style={{ fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.02em", whiteSpace: "nowrap", transform: `translateY(${tw(0.35, 0.8, 120, 0, expoOut)}%)` }}>
+          <div style={{ fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.02em", whiteSpace: "nowrap" }}>
             {nfc(plan || "Nhịp Pro")}
           </div>
         </div>
         <div
-          style={{
-            marginTop: 10, fontSize: 32, fontWeight: 400, lineHeight: 1.35, color: MUTED,
-            transform: `translateY(${tw(0.5, 0.6, 12, 0, power3Out)}px)`, opacity: tw(0.5, 0.6, 0, 1, power3Out),
-          }}
+          style={{ marginTop: 10, fontSize: 32, fontWeight: 400, lineHeight: 1.35, color: MUTED }}
         >
           {nfc(copy.desc)}
         </div>
         <div style={{ overflow: "hidden", padding: "0.32em 0 0.18em", margin: "calc(36px - 0.32em) 0 -0.18em", fontSize: 120 }}>
-          <div style={{ display: "flex", alignItems: "baseline", whiteSpace: "nowrap", lineHeight: 1, transform: `translateY(${tw(0.7, 0.9, 105, 0, expoOut)}%)` }}>
+          <div style={{ display: "flex", alignItems: "baseline", whiteSpace: "nowrap", lineHeight: 1, transform: `translateY(${tw(0.2, 0.9, 125, 0, expoOut)}%)` }}>
             <span aria-label={nfc(fmt.format(price))} style={{ fontWeight: 800, letterSpacing: "-0.035em", fontVariantNumeric: "tabular-nums" }}>
               {parts.map((p, i) => {
                 // Currency sign set smaller, placed by locale: a raised "$" before the amount (US), "₫" after it on the baseline (vi).
@@ -121,22 +123,22 @@ export const PriceCard = ({ lang = "vi", plan = "Nhịp Pro", price_vnd = 199000
             <span
               style={{
                 marginLeft: signAfter ? 2 : 12, fontSize: 38, fontWeight: 600, color: MUTED,
-                transform: `translateX(${tw(1.05, 0.5, -12, 0, power3Out)}px)`, opacity: tw(1.05, 0.5, 0, 1, power3Out),
+                transform: `translateX(${tw(0.55, 0.5, -12, 0, power3Out)}px)`, opacity: tw(0.55, 0.5, 0, 1, power3Out),
               }}
             >
               {nfc(copy.per)}
             </span>
           </div>
         </div>
-        <div style={{ height: 2, margin: "40px 0 38px", background: "rgba(246, 242, 234, 0.1)", transformOrigin: "0 50%", transform: `scaleX(${tw(1.25, 0.8, 0, 1, power4Out)})` }} />
+        <div style={{ height: 2, margin: "40px 0 38px", background: "rgba(246, 242, 234, 0.1)", transformOrigin: "0 50%", transform: `scaleX(${tw(0.7, 0.8, 0, 1, power4Out)})` }} />
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           {copy.perks.map((perk, i) => {
-            const at = 1.45 + i * 0.22;
+            const at = 0.9 + i * 0.22;
             return (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 22, fontSize: 36, fontWeight: 400, lineHeight: 1.3 }}>
                 <svg
                   viewBox="0 0 46 46" aria-hidden="true"
-                  style={{ flex: "none", width: 46, height: 46, transform: `scale(${tw(at, 0.45, 0.5, 1, expoOut)})`, opacity: tw(at, 0.45, 0, 1, expoOut) }}
+                  style={{ flex: "none", width: 46, height: 46, transform: `scale(${tw(at, 0.45, 0.5, 1, expoOut) + nod(3.3 + i * 0.22, 0.18, 0.32, 0.16)})`, opacity: tw(at, 0.45, 0, 1, expoOut) }}
                 >
                   <circle cx={23} cy={23} r={23} fill={`color-mix(in srgb, ${accent} 18%, transparent)`} />
                   <path
@@ -154,7 +156,7 @@ export const PriceCard = ({ lang = "vi", plan = "Nhịp Pro", price_vnd = 199000
         <div
           style={{
             marginTop: 48, height: 92, borderRadius: 46, background: accent, color: GROUND, display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: 34, fontWeight: 600, lineHeight: 1.3, transform: `translateY(${tw(2.35, 0.7, 24, 0, expoOut)}px)`, opacity: tw(2.35, 0.7, 0, 1, expoOut),
+            fontSize: 34, fontWeight: 600, lineHeight: 1.3, transform: `translateY(${tw(1.8, 0.7, 24, 0, expoOut)}px) scale(${1 + nod(4.1, 0.25, 0.4, 0.035)})`, opacity: tw(1.8, 0.7, 0, 1, expoOut),
           }}
         >
           <span>{nfc(copy.cta)}</span>

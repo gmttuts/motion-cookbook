@@ -68,7 +68,7 @@
 
     "bar-chart-reveal": { fields: [
       f("title", ["Tiêu đề", "Title"], ["Đơn hàng theo tháng", "Orders per month"], { ph: ["title"], box: [82, 70, 230, 32] }),
-      f("data", ["Số liệu, mỗi dòng một cột", "Figures, one bar per line"], ["Tháng 1: 120\nTháng 2: 180\nTháng 3: 260", "January: 120\nFebruary: 180\nMarch: 260"], { ph: ["data"], area: 4, box: [92, 138, 468, 144] }),
+      f("data", ["Số liệu, mỗi dòng một cột", "Figures, one bar per line"], ["Tháng 1: 120\nTháng 2: 180\nTháng 3: 260", "January: 120\nFebruary: 180\nMarch: 260"], { ph: ["data"], num: "pos", n: [1, 8], area: 4, box: [92, 138, 468, 144] }),
       f("unit", ["Đơn vị", "Unit"], ["đơn hàng", "orders"], { ph: ["unit"], half: 1, box: [415, 100, 142, 16] }),
       f("highlight", ["Cột cần làm nổi", "Bar to highlight"], ["Tháng 3", "March"], { ph: ["highlight"], half: 1, box: [113, 144, 60, 140] }),
       source(["Báo cáo bán hàng quý 1", "Q1 sales report"], [82, 298, 216, 14]),
@@ -78,7 +78,7 @@
 
     "line-chart-data-remotion": { fields: [
       f("title", ["Tiêu đề", "Title"], ["Khách quay lại mỗi tháng", "Returning customers per month"], { ph: ["title"], box: [50, 24, 356, 32] }),
-      f("data", ["Số liệu, mỗi dòng một điểm (3 đến 12 dòng)", "Figures, one point per line (3 to 12)"], ["Tháng 1: 12\nTháng 2: 18\nTháng 3: 15\nTháng 4: 24", "Jan: 12\nFeb: 18\nMar: 15\nApr: 24"], { ph: ["values", "labels"], m: ["Số liệu", "Figures"], area: 5, n: [3, 12], box: [50, 98, 530, 216] }),
+      f("data", ["Số liệu, mỗi dòng một điểm (3 đến 12 dòng)", "Figures, one point per line (3 to 12)"], ["Tháng 1: 12\nTháng 2: 18\nTháng 3: 15\nTháng 4: 24", "Jan: 12\nFeb: 18\nMar: 15\nApr: 24"], { ph: ["values", "labels"], m: ["Số liệu", "Figures"], num: 1, area: 5, n: [3, 12], box: [50, 98, 530, 216] }),
       f("unit", ["Đơn vị", "Unit"], ["khách", "customers"], { ph: ["unit"], half: 1, box: [50, 52, 84, 20] }),
       f("highlight", ["Điểm làm nổi", "Point to highlight"], null, { ph: ["highlight"], half: 1, sel: [["max", "Điểm cao nhất", "The highest point"], ["last", "Điểm cuối", "The last point"], ["none", "Không làm nổi", "None"]], box: [478, 96, 102, 52] }),
       source(["Sổ khách hàng năm 2026", "2026 customer records"])],
@@ -242,7 +242,7 @@
       f("title", ["Tiêu đề", "Title"], ["Món bán chạy theo năm", "Best sellers by year"], { half: 1 }),
       f("unit", ["Đơn vị", "Unit"], ["phần", "servings"], { half: 1 }),
       f("years", ["Các mốc thời gian", "Points in time"], ["2023, 2024, 2025, 2026", "2023, 2024, 2025, 2026"]),
-      f("data", ["Số liệu, mỗi dòng: tên, dấu hai chấm, số của từng mốc", "Figures, one per line: name, colon, one number per point in time"], ["Bún bò: 900, 1200, 1500, 2100\nPhở gà: 1100, 1150, 1300, 1400\nCơm tấm: 400, 900, 1700, 2300", "Noodle soup: 900, 1200, 1500, 2100\nChicken pho: 1100, 1150, 1300, 1400\nBroken rice: 400, 900, 1700, 2300"], { m: ["Số liệu", "Figures"], area: 4 }),
+      f("data", ["Số liệu, mỗi dòng: tên, dấu hai chấm, số của từng mốc", "Figures, one per line: name, colon, one number per point in time"], ["Bún bò: 900, 1200, 1500, 2100\nPhở gà: 1100, 1150, 1300, 1400\nCơm tấm: 400, 900, 1700, 2300", "Noodle soup: 900, 1200, 1500, 2100\nChicken pho: 1100, 1150, 1300, 1400\nBroken rice: 400, 900, 1700, 2300"], { m: ["Số liệu", "Figures"], num: "pos", n: [1, 12], area: 4 }),
       f("source", ["Nguồn số liệu", "Where the figures come from"], ["Sổ bán hàng của quán", "Our own sales records"], { opt: 1, quiet: 1 })],
       rules: (c) => [c._("Dùng đúng số hàng và số mốc thời gian của tôi, bỏ hết tên đồ uống và số của mẫu. Ít hơn 6 hàng thì hiện đủ các hàng tôi có.", "Use exactly my rows and points in time, and none of the template's drinks or figures. With fewer than 6 rows, show all of mine."), c.v("source") ? c._("Ghi nguồn bằng chữ nhỏ dưới biểu đồ.", "Show the source in small text under the chart.") : c._("Không có nguồn thì ghi nhỏ “số liệu minh hoạ”.", "With no source, add a small “illustrative figures” note.")] },
     "lux-447": { noColor: 1, note: ["Công tắc chỉ đổi giao diện của trang có gắn nó.", "The switch only changes the page it is placed on."], fields: [
@@ -282,7 +282,7 @@
     "acv-3d-scene": brief([topic("Một tách cà phê bốc khói trên bàn gỗ lúc sáng sớm", "A steaming cup of coffee on a wooden table at dawn"), len("15 giây", "15 seconds"), mats()]),
     "acv-director-plus-video-model": brief([topic("Một ngày của tiệm hoa, từ lúc mở cửa đến lúc giao hoa", "A day at a flower shop, from opening to the last delivery"), f("model", ["Dịch vụ tạo video bạn có tài khoản", "Video service you have an account with"], ["Veo", "Veo"], { noex: 1, half: 1, m: ["Dịch vụ tạo video", "Video service"], ask: ["tôi có tài khoản dịch vụ tạo video nào", "which video service I have an account with"] }), len("30 giây", "30 seconds"), mats(0)], { needs: ["Thêm tài khoản một dịch vụ tạo video bằng AI, có thể mất phí.", "Also an account with an AI video service, which may cost money."] }),
     "acv-education-explainer": brief([topic("Vì sao bánh mì nở", "Why bread rises"), aud, len("3 phút", "3 minutes"), f("goals", ["Xem xong, người xem hiểu được gì? Mỗi dòng một ý", "What should viewers understand afterwards? One per line"], ["Men làm gì trong bột\nVì sao phải ủ\nVì sao nướng lửa lớn", "What yeast does\nWhy dough rests\nWhy the oven is so hot"], { m: ["Mục tiêu", "Goals"], area: 3 }), f("refs", ["Tài liệu đáng tin để dựa vào", "Reliable material to rely on"], ["link bài viết hoặc sach-lam-banh.pdf", "a link or baking-book.pdf"], { noex: 1, m: ["Tài liệu", "Material"], ask: ["tài liệu nào để dựa vào", "which material to rely on"] })]),
-    "acv-product-promo-from-repo": brief([f("repo", ["Thư mục mã của sản phẩm", "Your product's code folder"], ["ung-dung-dat-lich", "booking-app"], { noex: 1, m: ["Thư mục sản phẩm", "Product folder"], hint: ["Mở đúng thư mục này trong trợ lý AI.", "Open this folder in your AI assistant."] }), aud, len("20 giây", "20 seconds"), mats()], { needs: ["Thêm thư mục mã nguồn của sản phẩm.", "Also your product's code folder."] }),
+    "acv-product-promo-from-repo": brief([f("repo", ["Thư mục mã của sản phẩm", "Your product's code folder"], ["ung-dung-dat-lich", "booking-app"], { noex: 1, m: ["Thư mục sản phẩm", "Product folder"], hint: ["Mở đúng thư mục này trong trợ lý AI.", "Open this folder in your AI assistant."] }), aud, len("20 giây", "20 seconds"), mats()], { repo: 1, needs: ["Thêm thư mục mã nguồn của sản phẩm.", "Also your product's code folder."] }),
     "acv-production-brief": brief([topic("Giới thiệu tiệm hoa trước ngày khai trương", "Introduce a flower shop before it opens"), aud, len("30 giây", "30 seconds"), f("where", ["Đăng ở đâu", "Where you will post it"], ["Facebook và màn hình trong tiệm", "Facebook and a screen in the shop"], { half: 1 }), f("must", ["Điều phải giữ đúng: tên, giá, câu chữ", "What must stay exact: names, prices, wording"], ["Tên: Mây Hồng. Khai trương 1/3.", "Name: Pink Cloud. Opens 1 March."], { half: 1, m: ["Phải giữ đúng", "Must stay exact"] }), mats()], { rules: (c) => [c._("Điền bản kế hoạch này trước bằng nội dung của tôi, gửi tôi xem, rồi mới làm video.", "Fill in this plan with my content first, show it to me, then make the video.")] }),
     "acv-restyle-existing-video": brief([f("clip", ["Tên file video gốc", "Name of the original video file"], ["video-goc.mp4", "original.mp4"], { file: 1, m: ["Video gốc", "Original video"], hint: FILE_HINT }), f("style", ["Muốn đổi sang phong cách nào", "Style you want"], ["Tranh cắt giấy, màu ấm", "Paper cut-outs in warm colours"], { m: ["Phong cách", "Style"] }), f("keep", ["Phải giữ nguyên những gì", "What must stay the same"], ["Tiếng gốc, độ dài, thứ tự các cảnh", "Original sound, length, order of scenes"])], { needs: ["Thêm file video gốc mà bạn có quyền dùng.", "Also the original video, which you have the right to use."], len: () => ["dài bằng video gốc", "as long as the original"] }),
     "acv-trigger-existing-skill": brief([f("skill", ["Tên skill làm video bạn đã cài", "Name of the video skill you have installed"], ["hyperframes", "hyperframes"], { noex: 1, half: 1, m: ["Skill đã cài", "Installed skill"], ask: ["tôi đã cài skill làm video nào", "which video skill I have installed"] }), len("20 giây", "20 seconds"), topic("Tiệm hoa Mây Hồng khai trương 1/3", "Pink Cloud, a flower shop, opens on 1 March"), mats()], { needs: ["Thêm một skill làm video đã cài sẵn.", "Also a video skill that is already installed."] }),
@@ -291,6 +291,8 @@
 
   /* ---------- short 3D films made with Claude Opus 5.6 ---------- */
   const HEAVY = (vi, en) => [`Thêm ${vi}. Dựng và xuất phim có thể mất nhiều giờ.`, `Also ${en}. Building and rendering the film can take many hours.`];
+  const TALL45 = ["Dọc 4:5", "Tall 4:5", "1080×1350", "dọc 4:5", "4:5 portrait"];
+  const SOUND = ["có nhạc và tiếng động như mẫu gợi ý, chỉ dùng loại miễn phí hoặc tự tạo", "with the music and sound effects the template suggests, free or self-made only"];
   const film = (fields, o = {}) => ({ fields, noColor: 1, sound: () => ["có nhạc và tiếng động như mẫu yêu cầu, chỉ dùng loại miễn phí hoặc tự tạo", "with music and sound effects as the template asks, free or self-made only"],
     rules: (c) => [c._("Câu chuyện, nhân vật và bối cảnh trong mẫu chỉ là ví dụ: thay bằng của tôi, giữ lại cách kể, ánh sáng, máy quay và các phép kiểm.", "The story, character and setting in the template are only examples: use mine, and keep the storytelling, light, camera and checks."), c._("Làm một bản nháp ngắn, độ phân giải thấp và cho tôi xem trước. Chỉ xuất bản đầy đủ khi tôi đồng ý.", "Make a short, low-resolution draft and show it to me first. Render the full film only after my OK."), ...(o.extra ? [o.extra(c)] : [])], ...o });
   const story = (vi, en) => f("topic", ["Câu chuyện của phim", "The story"], [vi, en], { area: 3, m: ["Câu chuyện", "Story"] });
@@ -312,7 +314,7 @@
   Object.assign(P, {
     "astra-launch-studio": site, "astra-launch-paper": site,
     "astra-three-words": { fields: [f("steps", ["Ba bước, mỗi dòng một từ và một hình", "Three steps, one word and one picture per line"], ["Chọn: bàn tay cầm chậu cây\nTrồng: chậu cây lớn dần\nTặng: hộp quà bật nắp", "Pick: a hand holding a plant\nGrow: the plant gets bigger\nGive: a gift box pops open"], { area: 3, m: ["Ba bước", "Three steps"] }), f("label", ["Nhãn nhỏ ở góc", "Small label in the corner"], ["Tiệm Nhà Lá", "Leaf House"], { half: 1, opt: 1, m: ["Nhãn ở góc", "Corner label"] }), len("10 giây", "10 seconds")] },
-    "astra-ghost-corridor": film([story("Một bóng áo mưa đỏ đứng cuối nhà xe, đèn tắt dần từng cái", "A figure in a red raincoat at the end of a garage as the lights go out one by one"), len("10 giây", "10 seconds")], { needs: HEAVY("một công cụ dựng 3D miễn phí như Blender; mẫu viết cho phần mềm Vork", "a free 3D tool such as Blender; the template was written for Vork"), extra: (c) => c._("Nếu máy tôi không có Vork, làm bằng Blender và bỏ các bước chỉ dành cho Vork.", "If I do not have Vork, use Blender and skip the steps that only concern Vork.") }),
+    "astra-ghost-corridor": film([story("Một bóng áo mưa đỏ đứng cuối nhà xe, đèn tắt dần từng cái", "A figure in a red raincoat at the end of a garage as the lights go out one by one"), len("10 giây", "10 seconds")], { needs: HEAVY("một công cụ dựng 3D miễn phí như Blender; mẫu viết cho phần mềm Vork", "a free 3D tool such as Blender; the template was written for Vork"), sound: ["không có tiếng, như mẫu; thêm sau nếu cần", "silent, as in the template; add sound later if needed"], extra: (c) => c._("Nếu máy tôi không có Vork, làm bằng Blender và bỏ các bước chỉ dành cho Vork.", "If I do not have Vork, use Blender and skip the steps that only concern Vork.") }),
     "astra-unbuilt-empires": film([f("topic", ["Ba công trình của bạn, mỗi dòng một cái", "Your three monuments, one per line"], ["Cây cầu bằng rễ đa khổng lồ\nNgọn hải đăng giữa ruộng lúa\nChiếc trống đồng to bằng quả đồi", "A bridge made of giant banyan roots\nA lighthouse in the rice fields\nA bronze drum as big as a hill"], { area: 3, m: ["Ba công trình", "Three monuments"] }), len("30 giây", "30 seconds")], { needs: HEAVY(PC, PCE) }),
     "astra-edinburgh": film([f("place", ["Khu phố muốn dựng lại", "The place to rebuild"], ["Phố cổ Hội An, đoạn gần chùa Cầu", "Hoi An old town, near the Japanese Bridge"], { m: ["Nơi cần dựng", "The place"] }), f("mood", ["Thời tiết và giờ trong ngày", "Weather and time of day"], ["Sáng sớm sau mưa", "Early morning after rain"], { half: 1, m: ["Thời tiết, giờ", "Weather, time"] }), len("40 giây", "40 seconds")], { needs: HEAVY(PC, PCE), extra: (c) => c._("Dùng bản đồ mở và ảnh được phép dùng. Ghi lại mọi nguồn dữ liệu và chất liệu.", "Use open maps and pictures you may use. Write down every source of data and materials.") }),
     "astra-city-through-time": film([f("place", ["Khu phố hoặc nơi muốn kể", "The place to tell about"], ["Bến Bạch Đằng, TP. Hồ Chí Minh", "The harbour front of my town"], { m: ["Nơi cần kể", "The place"] }), f("years", ["Các mốc thời gian, mỗi dòng một mốc", "Dates, one per line"], ["1900: bến thuyền\n1970: phố chợ\n2020: công viên ven sông", "1900: boats\n1970: a market street\n2020: a riverside park"], { area: 3, m: ["Mốc thời gian", "Dates"] }), len("2 phút", "2 minutes")], { needs: ["Thêm một máy tính có card đồ hoạ khá. Dựng phim có thể mất nhiều giờ.", "Also a computer with decent graphics. Building the film can take many hours."] }),
@@ -338,7 +340,7 @@
       f("words", ["Chữ cần hiện ra, mỗi dòng một câu", "Text to show, one per line"], ["Nhẹ như mây.\nDưỡng ẩm cả ngày.", "Light as a cloud.\nSoft all day."], { m: ["Chữ hiện ra", "Text to show"], area: 3 })],
       rules: (c) => [c._("Nếu sản phẩm của tôi khác loại với mẫu, vẽ đúng sản phẩm của tôi và giữ nhịp chuyển động.", "If my product is a different kind of thing from the template's, draw mine and keep the motion."),
         c._("Tên, câu chữ và số liệu mặc định trong mẫu đều là hư cấu: đừng dùng.", "The default names, lines and figures in the template are made up: do not use them.")] },
-    "motion-prompt": { fields: [
+    "motion-prompt": { sound: (c) => (/-[jl]-cut$/.test(c.id) ? ["có tiếng, vì mẫu nói về cách nối tiếng; tự tạo hoặc dùng loại miễn phí", "with sound, because the template is about joining sound; self-made or free only"] : undefined), fields: [
       f("words", ["Thứ cần chuyển động", "What should move"], ["Con số 1.200 khách hàng, bên dưới là tên quán", "The number 1,200 customers with our name below"], { area: 3 })] },
     "ai-motion-library": { fields: [
       f("words", ["Thứ cần chuyển động", "What should move"], ["Dòng chữ “Khai trương 1/3”, bên dưới là tên quán", "The words “Open from 1 March” with our name below"], { area: 3 })] },
@@ -347,12 +349,12 @@
       f("brand", ["Tên hoặc sản phẩm cần xuất hiện", "Name or product to include"], ["Tiệm Nhà Lá", "Leaf House"], { half: 1, opt: 1, m: ["Tên hoặc sản phẩm", "Name or product"] }), len("6 giây", "6 seconds")],
       needs: ["Thêm bộ biên dịch C++, Python và FFmpeg, đều miễn phí; trợ lý sẽ chỉ cách cài. Không cần card đồ hoạ.", "Also a C++ compiler, Python and FFmpeg, all free; the assistant will show you how to install them. No graphics card needed."],
       rules: (c) => [c._("Cảnh trong mẫu chỉ là ví dụ: giữ chất liệu, ánh sáng và nhịp, thay bằng cảnh của tôi.", "The scene in the template is only an example: keep the material, light and timing, and use my scene."), c._("Gửi tôi ba ảnh tĩnh trước, tôi đồng ý rồi mới xuất cả đoạn.", "Send me three stills first and render the whole shot only after my OK.")] },
-    "animation-styles": { fields: [
+    "animation-styles": { native: TALL45, fields: [
       f("scene", ["Cảnh của bạn: ai, làm gì, ở đâu", "Your scene: who, does what, where"], ["Cô chủ tiệm tưới chậu trầu bà bên cửa sổ", "A shop owner waters a plant by the window"], { area: 2, m: ["Cảnh", "Scene"] }),
       f("brand", ["Tên hoặc sản phẩm cần xuất hiện", "Name or product to include"], ["Tiệm Nhà Lá", "Leaf House"], { half: 1, opt: 1, m: ["Tên hoặc sản phẩm", "Name or product"] }), len("5 giây", "5 seconds")],
       needs: ["Thêm Node.js, miễn phí; trợ lý sẽ chỉ cách cài.", "Also Node.js, which is free; the assistant will show you how to install it."],
       rules: (c) => [c._("Ấm trà và chiếc cốc trong mẫu chỉ là ví dụ: giữ nét vẽ, màu và nhịp, thay bằng cảnh của tôi.", "The kettle and cup in the template are only an example: keep the drawing, colours and timing, and use my scene.")] },
-    "astra-animation-styles": { fields: [
+    "astra-animation-styles": { native: TALL45, fields: [
       f("scene", ["Ý tưởng của bạn: ai, làm gì, ở đâu", "Your idea: who, does what, where"], ["Chú mèo cam đạp xe giao hoa qua cầu", "An orange cat delivers flowers by bike over a bridge"], { area: 2, m: ["Ý tưởng của tôi", "My idea"] }), len("6 giây, lặp lại", "6 seconds, looping")],
       rules: (c) => [c._("Đặt ý tưởng trên vào ô “Ý TƯỞNG CỦA TÔI” trong mẫu, thay cho phi hành gia.", "Put the idea above in the template's “MY IDEA” slot, instead of the astronaut.")] },
     "claymation": { fields: [
@@ -372,7 +374,7 @@
       f("words", ["Chữ hiện ra, mỗi dòng một câu", "Text to show, one per line"], ["XIN CHÀO\nMÙA HÈ", "HELLO\nSUMMER"], { area: 2, opt: 1, m: ["Chữ hiện ra", "Text to show"] }),
       f("scene", ["Muốn đổi hình ảnh gì", "What to change in the picture"], ["Đổi lá vàng thành hoa giấy hồng", "Pink petals instead of autumn leaves"], { area: 2, opt: 1, m: ["Đổi hình ảnh", "Change the picture"] })],
       rules: (c) => [c._("Giữ cách chuyển động và cách người xem điều khiển của mẫu, chỉ đổi những gì tôi ghi ở trên.", "Keep how the template moves and how visitors control it; change only what I wrote above.")] },
-    "saas-motion-kit": { fields: [
+    "saas-motion-kit": { sound: ["có nhạc 120 nhịp mỗi phút để cảnh chuyển đúng nhịp, chỉ dùng loại miễn phí hoặc tự tạo", "with music at 120 beats per minute so the cuts land on the beat, free or self-made only"], fields: [
       f("brand", ["Tên sản phẩm", "Product name"], ["Nhịp", "Beat"], { half: 1, m: ["Sản phẩm", "Product"] }), len("45 giây", "45 seconds"),
       f("what", ["Sản phẩm làm gì, cho ai", "What it does and for whom"], ["App ghi chú bằng giọng nói cho người bán hàng online", "A voice notes app for online sellers"], { area: 2, m: ["Sản phẩm làm gì, cho ai", "What it does and for whom"] }),
       f("pain", ["Vấn đề khách đang gặp", "The problem customers have"], ["Khách nhắn đơn liên tục, ghi tay nên sót đơn", "Orders arrive all day and notes on paper get lost"], { area: 2, m: ["Vấn đề của khách", "The customer's problem"] }),
@@ -386,7 +388,7 @@
         c._("Cảnh nào trong mẫu cần một tính năng tôi không nêu, như chuyển việc cho người duyệt, thì bỏ và dành thời gian đó cho tính năng của tôi.", "If a scene in the template needs a feature I did not mention, such as handing work to a person, leave it out and give that time to my feature."),
         c._("Các mốc theo nhạc trong mẫu tính ra giây: một nhịp là 0,5 giây, một ô nhịp là 2 giây, nhạc bung ở giây thứ 8. Đoạn 0:32–0:36 để chuyển sang câu kết. Video dài khác 45 giây thì co giãn các mốc theo tỉ lệ.", "Musical cues in the template, in seconds: one beat is 0.5 seconds, one bar is 2 seconds, the drop is at second 8. Use 0:32–0:36 to move to the closing line. If the video is not 45 seconds long, scale the cues."),
         c._("Gửi bốn dòng câu chuyện và bốn khung hình tĩnh cùng một lần. Tôi đồng ý rồi mới dựng chuyển động.", "Send me the four story lines and the four stills together. Animate only after my OK.")] },
-    "blender-film-making": { fields: [
+    "blender-film-making": { sound: null, native: ["Rộng 2,39:1", "Wide 2.39:1", "1920×804", "siêu rộng 2,39:1", "wide 2.39:1"], fields: [
       f("scene", ["Câu chuyện nhỏ của bạn: ai, muốn gì, kết thế nào", "Your tiny story: who, wants what, how it ends"], ["Chú trâu con lạc trong sương, nghe tiếng sáo diều rồi tìm được đường về", "A lost calf hears a kite's whistle in the fog and finds its way home"], { area: 3, m: ["Câu chuyện", "Story"] }), len("10 giây", "10 seconds")],
       needs: ["Thêm Blender và FFmpeg, đều miễn phí; trợ lý sẽ chỉ cách cài. Máy có card đồ hoạ tốt sẽ nhanh hơn nhiều.", "Also Blender and FFmpeg, both free; the assistant will show you how to install them. A good graphics card makes it much faster."],
       rules: (c) => [c._("Câu chuyện trong mẫu chỉ là ví dụ: giữ cách kể, ánh sáng và nhịp, thay bằng câu chuyện của tôi.", "The story in the template is only an example: keep the way it is told, the light and the timing, and use my story."), c._("Gửi tôi mỗi cảnh một ảnh tĩnh, tôi đồng ý rồi mới xuất cả phim.", "Send me one still per shot and render the whole film only after my OK.")] },
@@ -406,7 +408,7 @@
     "html-ppt-skill": { samples: 1, fields: [
       f("words", ["Tiêu đề hoặc chữ trên slide", "Title or words on the slide"], ["Kết quả năm 2026\nCảm ơn cả đội", "Results for 2026\nThank you, team"], { area: 2, opt: 1, m: ["Chữ trên slide", "Text on the slide"] })],
       rules: (c) => [c._("Hiệu ứng nằm phía sau, chữ của tôi luôn đọc rõ.", "Keep the effect behind my text, and the text easy to read.")] },
-    "lumreels": { fields: [
+    "lumreels": { sound: SOUND, fields: [
       f("topic", ["Video nói về gì", "What the video is about"], ["3 mẹo để dành tiền cho người mới đi làm: chuyển 10% ngay ngày lương, ghi chi tiêu mỗi tối, chờ 24 giờ trước khi mua", "3 saving tips for a first job: move 10% on payday, note what you spend each evening, wait 24 hours before buying"], { area: 3, m: ["Video nói về", "What the video is about"] }),
       f("brand", ["Tên kênh hoặc thương hiệu", "Channel or brand"], ["Tiệm Nhà Lá", "Leaf House"], { half: 1, opt: 1, m: ["Kênh hoặc thương hiệu", "Channel or brand"] }),
       f("cta", ["Câu kết", "Closing line"], ["Lưu lại để dùng", "Save this for later"], { half: 1, opt: 1, m: ["Câu kết", "Closing line"] }), len("8 giây", "8 seconds")],
@@ -433,11 +435,86 @@
     chat: ["Hỏi: Quán cà phê yên tĩnh ở quận 3?\nĐáp: Tiệm Nhà Lá, mở tới 22 giờ, có góc làm việc", "Question: A quiet café nearby?\nAnswer: Leaf House, open until 10 pm, with desks"],
     code: ["function tong(a, b) { return a + b }", "function sum(a, b) { return a + b }"], other: ["Tín hiệu ổn định", "Signal is stable"],
   };
-  const hf = (it) => { const g = Object.keys(HF).find((k) => it.tags?.includes(k)) || "title", code = g === "code"; return { noFirst: 1,
+  const hf = (it) => { const g = Object.keys(HF).find((k) => it.tags?.includes(k)) || "title", code = g === "code", r = it.preview ? it.preview.width / it.preview.height : 0; return { noFirst: 1, ...(r > 0.75 && r < 0.9 ? { native: TALL45 } : {}),
     fields: [f("content", code ? ["Đoạn mã muốn hiện", "The code to show"] : ["Chữ và số muốn hiện", "Words and numbers to show"], HF[g], { area: 4, m: code ? ["Đoạn mã", "The code"] : ["Chữ và số", "Words and numbers"], hint: ["Mỗi dòng một ý.", "One item per line."] }), len(...(it.preview ? [`${String(Math.round(it.preview.duration_s)).replace(".", ",")} giây`, `${Math.round(it.preview.duration_s)} seconds`] : ["6 giây", "6 seconds"]))],
-    rules: (c) => [c._("Mẫu có sẵn trong kho HyperFrames: cài về rồi thay nội dung, đừng dựng lại từ đầu.", "The template already exists in the HyperFrames catalog: install it and replace the content, do not rebuild it."), g === "map" && c._("Nếu nội dung của tôi thuộc nước khác với bản đồ mẫu, thay bằng bản đồ của nước đó và ghi nguồn dữ liệu bản đồ.", "If my content is about another country than the sample map, use a map of that country and name the map data source.")].filter(Boolean),
+    rules: (c) => [c._("Mẫu có sẵn trong kho HyperFrames: cài về rồi thay nội dung, đừng dựng lại từ đầu.", "The template already exists in the HyperFrames catalog: install it and replace the content, do not rebuild it."), it.id === "hf-bar-chart-race" && c._("Mẫu gắn sẵn ký hiệu $ và chữ M vào mọi con số: đổi theo đơn vị của tôi, hoặc bỏ đi.", "The template puts a $ and an M on every figure: change them to my unit, or remove them."), g === "map" && c._("Nếu nội dung của tôi thuộc nước khác với bản đồ mẫu, thay bằng bản đồ của nước đó và ghi nguồn dữ liệu bản đồ.", "If my content is about another country than the sample map, use a map of that country and name the map data source.")].filter(Boolean),
     ...(g === "name" ? { note: ["Bảng tên thường đặt chồng lên cảnh quay. Có sẵn video thì đưa vào thư mục và nói với trợ lý.", "Name tags usually sit on top of footage. If you have a video, put it in the folder and tell the assistant."] } : {}) }; };
+  // Opus Motion Library: an example that fits each template, so a birthday cake is not offered a shop opening. [ids, vi, en, brand]
+  const OMB = {"1": ["Phở Nhà Mây", "Cloud Kitchen"], "2": ["Tiệm Nhà Lá", "Leaf House"], "3": ["Tiệm Trà Mây", "Cloud Tea"], "4": ["Nha khoa Nụ Cười", "Smile Dental"]};
+  const OM = [
+    ["bar-race", "Số khách theo năm\n2024: Phở 900, Bún bò 700, Cơm tấm 500\n2025: Phở 1.100, Bún bò 1.300, Cơm tấm 900\n2026: Phở 1.200, Bún bò 1.500, Cơm tấm 1.800", "Guests per year\n2024: Pho 900, Noodle soup 700, Rice 500\n2025: Pho 1,100, Noodle soup 1,300, Rice 900\n2026: Pho 1,200, Noodle soup 1,500, Rice 1,800", "1"],
+    ["bubble-scatter-grow", "Giá và lượt mua của 3 món\nTrà đào: 35 nghìn, 420 ly\nCà phê sữa: 29 nghìn, 610 ly\nNước ép: 45 nghìn, 180 ly", "Price and sales of 3 drinks\nPeach tea: $4, 420 cups\nMilk coffee: $3, 610 cups\nJuice: $5, 180 cups", "1"],
+    ["donut-breakdown treemap-split stacked-area-flow funnel-conversion poll-results-bars", "Khách biết tới quán từ đâu\nFacebook: 45\nBạn bè giới thiệu: 30\nĐi ngang qua: 25", "How guests found us\nFacebook: 45\nFriends: 30\nWalking past: 25", "1"],
+    ["budget-envelope-split sankey-flow waterfall-bridge", "Lương tháng 12: 15 triệu\nTiền nhà: 4 triệu\nĂn uống: 5 triệu\nĐi lại: 1 triệu\nĐể dành: 5 triệu", "December pay: $3,000\nRent: $900\nFood: $700\nTravel: $200\nSavings: $1,200"],
+    ["clock-time-teach", "Tập xem giờ\n7 giờ: ăn sáng\n11 giờ 30: ăn trưa\n21 giờ: đi ngủ", "Learn to tell the time\n7:00: breakfast\n11:30: lunch\n21:00: bedtime"],
+    ["dna-helix-unzip", "ADN tách đôi thế nào\nA luôn đi với T\nG luôn đi với C", "How DNA unzips\nA always pairs with T\nG always pairs with C"],
+    ["floorplan-draw", "Căn hộ 62 m²\nPhòng khách: 5 × 4 m\nPhòng ngủ: 4 × 3,5 m\nBếp: 3 × 3 m", "A 62 m² flat\nLiving room: 5 × 4 m\nBedroom: 4 × 3.5 m\nKitchen: 3 × 3 m"],
+    ["gantt-timeline roadmap-swimlanes", "Kế hoạch mở tiệm\nSửa mặt bằng: 1/3 đến 20/3\nTuyển người: 10/3 đến 31/3\nBán thử: 1/4 đến 7/4", "Plan for the new shop\nRefit: March 1 to 20\nHiring: March 10 to 31\nTrial week: April 1 to 7"],
+    ["gauge-kpi-dial savings-goal-jar progress-rings-stats big-stat-slide", "Quỹ mua xe đạp cho lớp\nĐã có: 6,5 triệu\nMục tiêu: 10 triệu", "Class bike fund\nSaved so far: $650\nGoal: $1,000"],
+    ["heart-rate-monitor", "Nhịp tim khi chạy bộ\nBắt đầu: 72\nCao nhất: 158\nKết thúc: 95", "Heart rate on a run\nStart: 72\nPeak: 158\nEnd: 95"],
+    ["heatmap-calendar star-chart-reward", "Số ngày bé tự đọc sách trong tuần\nThứ hai, thứ ba, thứ năm, chủ nhật\nĐủ 4 ngôi sao: đi công viên", "Reading days this week\nMonday, Tuesday, Thursday, Sunday\n4 stars: a trip to the park"],
+    ["math-equation-solve", "2x + 6 = 14\n2x = 8 (bớt 6 ở hai vế)\nx = 4 (chia hai vế cho 2)", "2x + 6 = 14\n2x = 8 (take 6 from both sides)\nx = 4 (divide both sides by 2)"],
+    ["pythagoras-rearrange", "Định lý Pythagoras\nHai cạnh góc vuông: 3 và 4\nCạnh huyền: 5", "Pythagoras' theorem\nShort sides: 3 and 4\nLong side: 5"],
+    ["network-graph org-chart-tree team-grid-photos", "Đội của chúng tôi\nNguyễn Minh Anh: chủ tiệm\nTrần Quốc Bảo: bếp trưởng\nLê Thu Hà: chăm sóc khách", "Meet the team\nMaya Chen: owner\nBen Carter: head chef\nLucy Tran: customer care", "1"],
+    ["pros-cons-columns spec-compare-table radar-compare", "Thuê hay mua máy pha cà phê?\nThuê: vốn ít, được bảo trì, trả tiền hằng tháng\nMua: vốn lớn, tự sửa, dùng lâu rẻ hơn", "Rent or buy a coffee machine?\nRent: low cost, serviced, monthly fee\nBuy: high cost, own repairs, cheaper over time"],
+    ["venn-diagram-overlap", "Việc nên làm\nĐiều bạn thích\nĐiều bạn giỏi\nPhần chung: nghề hợp với bạn", "Work worth doing\nWhat you love\nWhat you are good at\nOverlap: the job that suits you"],
+    ["step-process-numbered agenda-list-slide", "Đặt hàng trong 3 bước\n1. Chọn món\n2. Xác nhận trong 5 phút\n3. Giao trong 30 phút", "Order in 3 steps\n1. Pick a dish\n2. We confirm in 5 minutes\n3. Delivered in 30 minutes", "1"],
+    ["weather-forecast-strip", "Thời tiết Đà Lạt\nThứ sáu: nắng, 15 đến 24 độ\nThứ bảy: mưa nhẹ, 14 đến 21 độ\nChủ nhật: có mây, 14 đến 22 độ", "Weekend weather\nFriday: sunny, 15 to 24°\nSaturday: light rain, 14 to 21°\nSunday: cloudy, 14 to 22°"],
+    ["certificate-seal", "Giấy khen\nTrao cho: Trần Gia Hân\nHoàn thành khoá vẽ mùa hè\nNgày 20/8/2026", "Certificate of completion\nAwarded to: Lucy Tran\nSummer drawing course\nAugust 20, 2026"],
+    ["passport-stamps itinerary-route-stops flight-arcs pin-drop-cluster", "Chuyến đi miền Trung\nNgày 1: Huế\nNgày 2: Đà Nẵng\nNgày 3: Hội An", "A trip through central Vietnam\nDay 1: Hue\nDay 2: Da Nang\nDay 3: Hoi An"],
+    ["elevation-profile", "Đường chạy Bà Nà\nDài 12 km\nĐiểm cao nhất: 1.480 m", "Hill trail\n12 km long\nHighest point: 1,480 m"],
+    ["choropleth-fill", "Số cửa hàng theo tỉnh thành\nHà Nội: 12\nĐà Nẵng: 5\nTP. Hồ Chí Minh: 18", "Shops by region\nNorth: 12\nCentre: 5\nSouth: 18", "1"],
+    ["receipt-print order-confirmation checkout-steps", "2 phở bò: 110.000 ₫\n1 trà đá: 5.000 ₫\nTổng: 115.000 ₫\nCảm ơn, hẹn gặp lại!", "2 beef pho: $18\n1 iced tea: $2\nTotal: $20\nThank you, see you again!", "1"],
+    ["city-rooftops-rain-window forest-parallax-mist lava-lamp-blobs ocean-waves-layers starfield-warp hero-gradient-orbs", "Một buổi tối thật chậm\nNhạc nhẹ để đọc sách", "A slow evening\nSoft music for reading"],
+    ["level-up-burst", "Lên cấp!\nCấp 12\n+250 điểm", "Level up!\nLevel 12\n+250 points"],
+    ["medal-podium race-leaderboard-live", "Giải chạy phường 5 km\n1. Quốc Bảo: 19 phút 42\n2. Thu Hà: 20 phút 15\n3. Minh Anh: 21 phút 03", "Town 5K\n1. Ben: 19:42\n2. Lucy: 20:15\n3. Maya: 21:03"],
+    ["match-scoreboard countdown-to-kickoff bracket-advance", "Chung kết giải bóng đá khối 11\nLớp 11A2 gặp 11A5\nTỉ số: 3 : 2", "School football final\nYear 11A against 11B\nScore: 3 : 2"],
+    ["team-lineup-pitch", "Đội hình lớp 11A2, sơ đồ 2-3-1\nThủ môn: Bảo, số 1\nTiền đạo: Khánh, số 9", "Class 11A line-up, 2-3-1\nGoalkeeper: Ben, 1\nStriker: Kai, 9"],
+    ["stopwatch-split-times", "Bơi 100 m\nVòng 1: 38 giây\nVòng 2: 41 giây", "100 m swim\nLap 1: 38 seconds\nLap 2: 41 seconds"],
+    ["stream-starting-soon end-screen-cards subscribe-like-bell channel-intro-sting", "Kênh Bếp Của Mây\nMỗi thứ bảy một món mới\nBấm theo dõi để không bỏ lỡ", "Cloud Kitchen channel\nA new dish every Saturday\nFollow so you do not miss one"],
+    ["mascot-thinking mascot-thumbs-up mascot-wave-hello", "Chào bạn!\nMình là Bông", "Hello!\nI'm Pip"],
+    ["equalizer-bars-loop now-playing-card vinyl-spin-label mixer-faders", "Mưa trên mái hiên\nThu Hà\nRa mắt 20/10", "Rain on the porch\nLucy Tran\nOut October 20"],
+    ["podcast-audiogram", "Chuyện Làm Nghề, tập 12\nKhách mời: Trần Quốc Bảo\n“Tôi học nghề từ những lần làm hỏng.”", "Shop Talk, episode 12\nGuest: Ben Carter\n“I learned the most from the ones I ruined.”"],
+    ["add-to-cart-fly colorway-swap size-color-picker product-grid-filter", "Áo thun cotton\n189.000 ₫\nMàu: trắng, đen, xanh rêu\nCỡ: S, M, L", "Cotton T-shirt\n$19\nColours: white, black, moss\nSizes: S, M, L", "2"],
+    ["coffee-pour-cup menu-board-items", "Trà sữa trân châu: 35.000 ₫\nTrà đào cam sả: 39.000 ₫\nCà phê sữa đá: 29.000 ₫", "Bubble milk tea: $5\nPeach tea: $5\nIced milk coffee: $4", "3"],
+    ["delivery-tracker", "Đơn số 1024\nĐã nhận đơn: 10:05\nĐang giao: 10:20\nĐã tới: 10:35", "Order 1024\nReceived: 10:05\nOn its way: 10:20\nDelivered: 10:35", "1"],
+    ["feature-callout-orbit unbox-lid-lift logo-reveal-liquid", "Bình giữ nhiệt Lá\nGiữ nóng 12 giờ\nNặng 280 g\nRửa được bằng máy", "Leaf flask\nHot for 12 hours\nWeighs 280 g\nDishwasher safe", "2"],
+    ["anniversary-years-badge", "5 năm\nTừ 2021 đến 2026\nCảm ơn khách quen của tiệm", "5 years\n2021 to 2026\nThank you to our regulars", "1"],
+    ["alphabet-letter-trace", "Chữ B\nB trong từ “bò”", "The letter B\nB is for bear"],
+    ["counting-objects", "Đếm cùng bé\n5 quả táo", "Count with me\n5 apples"],
+    ["birthday-cake-candles", "Chúc mừng sinh nhật Bảo An\nTròn 6 tuổi\nChúc con luôn vui và khoẻ", "Happy birthday, Lucy\nSix today\nHave a wonderful year"],
+    ["cinematic-title-card rolling-credits chapter-countdown", "Con Đường Về Làng\nMột phim ngắn của Lê Thu Hà\nQuay phim: Trần Quốc Bảo", "The Road Home\nA short film by Lucy Tran\nCamera: Ben Carter"],
+    ["countdown-new-year", "Chào năm mới 2027\nChúc cả nhà bình an", "Happy New Year 2027\nPeace and good health to all"],
+    ["event-ticket-reveal", "Đêm nhạc Mưa Đầu Mùa\n19 giờ 30, thứ bảy 24/10\nNhà văn hoá Thanh Niên\nGhế B12", "First Rain, live\n7:30 pm, Saturday October 24\nTown Hall\nSeat B12"],
+    ["fill-in-the-blank quiz-question-reveal", "Thủ đô của Việt Nam là ___\nA. Hà Nội (đúng)\nB. Huế\nC. Đà Nẵng", "The capital of Vietnam is ___\nA. Hanoi (right)\nB. Hue\nC. Da Nang"],
+    ["flashcard-flip-deck word-translation-pair", "apple: quả táo\nbook: quyển sách\nrain: mưa", "xin chào: hello\ncảm ơn: thank you\nmưa: rain"],
+    ["follower-milestone", "10.000 người theo dõi\nCảm ơn cả nhà!", "10,000 followers\nThank you all!"],
+    ["graduation-cap-toss", "Chúc mừng tốt nghiệp\nLê Thu Hà\nKhoá 2022–2026", "Congratulations, graduate\nLucy Tran\nClass of 2026"],
+    ["holiday-greeting-card", "Chúc mừng năm mới\nAn khang, thịnh vượng\nGia đình Minh Anh", "Season's greetings\nWarm wishes to you all\nThe Chen family"],
+    ["key-takeaway-highlight", "Ngủ đủ 7 tiếng giúp nhớ lâu hơn học thêm một giờ\nÝ chính: ngủ đủ trước ngày thi", "Seven hours of sleep helps memory more than an extra hour of study\nTakeaway: sleep well before the exam"],
+    ["myth-vs-fact", "Lầm tưởng: để điện thoại sạc qua đêm sẽ nổ pin\nSự thật: máy tự ngắt khi pin đầy", "Myth: charging overnight blows up the battery\nFact: the phone stops when it is full"],
+    ["per-letter-wave stacked-repeat-echo text-on-circle-spin text-scramble-decode word-carousel-rotator outline-to-fill-text split-flap-board", "Làm ít lại. Sống nhiều hơn.", "Do less. Live more."],
+    ["rsvp-invite-card", "Tiệc tân gia\nChủ nhà: Minh Anh\n18 giờ, chủ nhật 25/10\nTrả lời trước 20/10", "Housewarming party\nHosted by Maya\n6 pm, Sunday October 25\nReply by October 20"],
+    ["wedding-save-the-date", "Thu Hà và Quốc Bảo\n11 giờ, 12/12/2026\nNhà hàng Hoa Sen, Huế", "Lucy and Ben\n11 am, December 12, 2026\nThe Lotus House"],
+    ["sale-countdown-banner coupon-scratch-reveal flash-deal-timer-card price-tag-drop", "Khai trương 20/10\nGiảm 20% tuần đầu\nMã: KHAITRUONG", "Opening October 20\n20% off the first week\nCode: OPENING", "1"],
+    ["appointment-booking-calendar", "Đặt lịch khám răng\nThứ tư 21/10\nGiờ trống: 9:00, 10:30, 14:00\nĐã giữ chỗ cho bạn", "Book a dental check-up\nWednesday October 21\nFree: 9:00, 10:30, 14:00\nYour place is saved", "4"],
+    ["boarding-pass-print", "SGN đi DAD\n8:15, ngày 24/10\nCửa 12, ghế 14A\nHành khách: Lê Thu Hà", "SGN to DAD\n8:15, October 24\nGate 12, seat 14A\nPassenger: Lucy Tran"],
+    ["comment-bubble-stream testimonial-card-carousel review-stars-rating", "Chị Lan: Phở ngon, nước trong\nAnh Nam: Giao nhanh, còn nóng\nBé Na: Sẽ quay lại!", "Lan: Great pho, clear broth\nNam: Fast and still hot\nMia: We will be back!", "1"],
+    ["hotel-rating-card", "Nhà nghỉ Đồi Thông, Đà Lạt\n650.000 ₫ một đêm\nCó bữa sáng, nhìn ra đồi", "Pine Hill Lodge\n$45 a night\nBreakfast included, hill view"],
+    ["property-listing-card", "Căn hộ 2 phòng ngủ, quận 7\n68 m²\n3,2 tỷ\nGần công viên", "Two-bedroom flat\n68 m²\n$240,000\nNext to the park"],
+    ["recipe-ingredients-steps", "Trứng hấp cho 2 người\n3 quả trứng, 150 ml nước, hành lá\n1. Đánh trứng với nước\n2. Hấp lửa nhỏ 10 phút", "Steamed eggs for 2\n3 eggs, 150 ml water, spring onion\n1. Beat the eggs with the water\n2. Steam gently for 10 minutes"],
+    ["success-check-burst", "Đã nhận đơn\nTiệm sẽ gọi bạn trong 5 phút", "Order received\nWe will call you within 5 minutes", "1"],
+    ["story-progress-frames", "Sáng ở chợ hoa\nTrưa bên bờ sông\nTối trên cầu", "Morning at the flower market\nNoon by the river\nNight on the bridge"],
+    ["upload-progress", "album-dam-cuoi.zip\n1,2 GB\nĐã tải lên xong", "wedding-album.zip\n1.2 GB\nUpload complete"],
+    ["typing-indicator-chat ai-chat-streaming", "Hỏi: Quán mở cửa tới mấy giờ?\nĐáp: Tới 22 giờ, kể cả chủ nhật", "Question: How late are you open?\nAnswer: Until 10 pm, Sundays too", "1"],
+    ["toast-stack-loop", "Có đơn mới: bàn số 4\nKhách vừa thanh toán\nSắp hết trà đào", "New order: table 4\nPayment received\nPeach tea is running low", "1"],
+    ["code-diff-highlight", "tinh-tien.js\nBỏ: tong = gia * 2\nThêm: tong = gia * soLuong", "total.js\nRemoved: total = price * 2\nAdded: total = price * quantity"],
+    ["terminal-install-progress", "npm install lich-hen\nĐang tải 24 gói\nXong sau 8 giây", "npm install booking-kit\nFetching 24 packages\nDone in 8 seconds"],
+  ];
+  const om = (it) => { const s = S["opus-motion-library"], x = OM.find((r) => (" " + r[0] + " ").includes(" " + it.id.slice(3) + " ")); if (!x) return s;
+    return { ...s, fields: s.fields.flatMap((q) => (q.k === "words" ? [{ ...q, ex: [x[1], x[2]], area: Math.max(3, x[1].split("\n").length) }] : q.k === "brand" ? (x[3] ? [{ ...q, ex: OMB[x[3]] }] : []) : it.preview && q.k === "dur" ? [{ ...q, ex: [`${String(Math.round(it.preview.duration_s))} giây`, `${Math.round(it.preview.duration_s)} seconds`] }] : [q])) }; };
   function get(it) {
+    if (it.source === "opus-motion-library") return { key: it.id, own: false, ...om(it) };
     if (it.source === "hyperframes-templates") return { key: it.id, own: true, ...hf(it) };
     if (it.format) { const b = base(it.id); return { key: b, own: !!R[b], ...(R[b] || S["motion-prompt"]) }; }
     const own = P[it.id] || P[it.id.replace(/^(lux-\d+).*/, "$1")] || (it.id.startsWith("mg15-") ? P["mg15-"] : null);

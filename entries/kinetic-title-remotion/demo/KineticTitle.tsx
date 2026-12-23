@@ -42,7 +42,9 @@ export const KineticTitle = ({ lang = "vi", product = "Nhịp", accent = "#ff8a3
   const words = nfc(copy.tagline).split(/(\s+)/);
 
   const exit = tw(exitAt, 0.6, 0, 1, power2In);
-  const glowOpacity = t < exitAt ? tw(0, 1.2, 0.35, 1, sineOut) : 1 - exit;
+  const glowOpacity = t < exitAt ? tw(0, 1.2, 0.7, 1, sineOut) : 1 - exit;
+  // Second beat, so the hold does not freeze: the bar leaves to the right and sweeps in again.
+  const barOut = tw(3.3, 0.5, 0, 1, power2In), barAgain = t >= 3.85;
   const drift = tw(0, durationInFrames / fps, 0, 1, sineInOut);
 
   return (
@@ -58,7 +60,6 @@ export const KineticTitle = ({ lang = "vi", product = "Nhịp", accent = "#ff8a3
         <div
           style={{
             fontSize: 34, fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase", color: accent,
-            transform: `translateY(${tw(0.25, 0.7, 120, 0, power3Out)}%)`, opacity: tw(0.25, 0.7, 0, 1, power3Out),
           }}
         >
           {nfc(copy.eyebrow)}
@@ -67,7 +68,7 @@ export const KineticTitle = ({ lang = "vi", product = "Nhịp", accent = "#ff8a3
         <div style={{ overflow: "hidden", padding: "0.32em 0 0.18em", margin: "-0.12em 0 -0.18em", fontSize: 220, lineHeight: 1.05 }}>
           <div style={{ fontWeight: 800, letterSpacing: "-0.035em", whiteSpace: "nowrap" }}>
             {letters.map((ch, i) => (
-              <span key={i} style={{ display: "inline-block", whiteSpace: "pre", transform: `translateY(${tw(0.45 + i * 0.045, 0.9, 155, 0, expoOut)}%)` }}>
+              <span key={i} style={{ display: "inline-block", whiteSpace: "pre", transform: `translateY(${tw(0.05 + i * 0.045, 0.9, 155, 0, expoOut)}%)` }}>
                 {ch}
               </span>
             ))}
@@ -76,7 +77,7 @@ export const KineticTitle = ({ lang = "vi", product = "Nhịp", accent = "#ff8a3
         <div
           style={{
             height: 14, width: 520, marginTop: 46, background: accent, borderRadius: 7, transformOrigin: "0 50%",
-            transform: `scaleX(${tw(1.25, 0.8, 0, 1, power4Out)})`,
+            transform: `translateX(${barAgain ? 0 : 520 * barOut}px) scaleX(${barAgain ? tw(3.85, 0.8, 0, 1, power4Out) : tw(0.85, 0.8, 0, 1, power4Out) * (1 - barOut)})`,
           }}
         />
         <div style={{ marginTop: 44, fontSize: 54, fontWeight: 400, lineHeight: 1.35, maxWidth: 1400 }}>
@@ -85,7 +86,7 @@ export const KineticTitle = ({ lang = "vi", product = "Nhịp", accent = "#ff8a3
               key={i}
               style={{
                 display: "inline-block", whiteSpace: "pre",
-                transform: `translateY(${tw(1.55 + i * 0.035, 0.6, 28, 0, power3Out)}px)`, opacity: tw(1.55 + i * 0.035, 0.6, 0, 1, power3Out),
+                transform: `translateY(${tw(1.15 + i * 0.035, 0.6, 28, 0, power3Out)}px)`, opacity: tw(1.15 + i * 0.035, 0.6, 0, 1, power3Out),
               }}
             >
               {w}

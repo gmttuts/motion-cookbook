@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 export const OPEN_LICENSES = ["CC0-1.0", "CC-BY-4.0", "MIT", "Apache-2.0"];
 // Licences whose notice must travel with copies: a licences/<source>.txt file is required.
 const NEEDS_TEXT = ["MIT", "Apache-2.0", "CC-BY-4.0"];
-const ENGINES = ["html-css", "gsap", "three", "canvas", "svg", "remotion", "hyperframes", "motion-dev", "lottie", "manim", "blender", "other"];
+const ENGINES = ["html-css", "gsap", "three", "canvas", "svg", "remotion", "hyperframes", "motion-dev", "lottie", "manim", "blender", "cpp", "webgl", "other"];
 const FOCUS = ["launch-video", "explainer", "kinetic-type", "charts", "captions", "ui-demo", "ui-animation", "3d", "logo", "social-vertical", "showreel", "background", "transition", "general"];
 
 const nfcOk = (s) => typeof s === "string" && s === s.normalize("NFC");

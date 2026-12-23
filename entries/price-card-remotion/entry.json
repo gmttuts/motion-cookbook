@@ -150,41 +150,13 @@
     }
   ],
   "beats": [
-    {
-      "at": 0.1,
-      "vi": "Thẻ trượt lên 70 px và rõ dần (expo.out)",
-      "en": "The card slides up 70 px and fades in (expo.out)"
-    },
-    {
-      "at": 0.35,
-      "vi": "[Tên gói] trồi lên từ mặt nạ, mô tả hiện theo",
-      "en": "[Plan name] rises out of its mask, the description follows"
-    },
-    {
-      "at": 0.7,
-      "vi": "[Giá] trồi lên, đơn vị \"/tháng\" hiện sau",
-      "en": "[Price] rises, then \"/month\" fades in"
-    },
-    {
-      "at": 1.25,
-      "vi": "Đường kẻ quét từ trái sang",
-      "en": "The rule sweeps in from the left"
-    },
-    {
-      "at": 1.45,
-      "vi": "Ba [quyền lợi] hiện cách nhau 0,22 giây, dấu tích tự vẽ",
-      "en": "Three [benefits] arrive 0.22 s apart, each check mark drawing itself"
-    },
-    {
-      "at": 2.35,
-      "vi": "Nút [kêu gọi] trượt lên",
-      "en": "The [call to action] pill slides up"
-    },
-    {
-      "at": 5.45,
-      "vi": "Thẻ trượt lên và mờ đi",
-      "en": "The card lifts and fades out"
-    }
+    { "at": 0, "vi": "Thẻ, [tên gói] và mô tả có sẵn từ khung hình đầu, trượt lên 46 px", "en": "The card, [plan name] and description are there from the first frame and slide up 46 px" },
+    { "at": 0.2, "vi": "[Giá] trồi lên, đơn vị \"/tháng\" hiện sau", "en": "[Price] rises, then \"/month\" fades in" },
+    { "at": 0.7, "vi": "Đường kẻ quét từ trái sang", "en": "The rule sweeps in from the left" },
+    { "at": 0.9, "vi": "Ba [quyền lợi] hiện cách nhau 0,22 giây, dấu tích tự vẽ", "en": "Three [benefits] arrive 0.22 s apart, each check mark drawing itself" },
+    { "at": 1.8, "vi": "Nút [kêu gọi] trượt lên", "en": "The [call to action] pill slides up" },
+    { "at": 3.3, "vi": "Ba dấu tích lần lượt nhún nhẹ, rồi đến nút", "en": "The check marks nod in turn, then the button" },
+    { "at": 5.45, "vi": "Thẻ trượt lên và mờ đi", "en": "The card lifts and fades out" }
   ],
   "swaps": {
     "vi": [
@@ -209,10 +181,10 @@
     "remix_prompt": "prompt.md"
   },
   "demo": {
-    "poster_at": 4.2,
+    "poster_at": 3.1,
     "baseline_at": [
-      3.4,
-      4.8
+      3,
+      5
     ],
     "brand": "fictional"
   },

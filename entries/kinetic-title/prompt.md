@@ -12,10 +12,11 @@ Dùng skill HyperFrames. Làm một thẻ tiêu đề 6 giây, 1920×1080, 30 fp
 **Hướng:** tối giản, tự tin; nền gần đen (#0d0f14), chữ trắng ngà, một màu nhấn duy nhất. Font Be Vietnam Pro đi kèm file (có bộ chữ tiếng Việt).
 
 **Cấu trúc:**
-- 0,25 s: dòng nhỏ viết hoa "Ra mắt", màu nhấn, trượt lên 0,7 s (power3.out).
-- 0,45 s: tên sản phẩm cỡ 220 px, đậm 800, trồi lên từ mặt nạ từng chữ, mỗi chữ 0,9 s (expo.out), cách nhau 0,045 s.
-- 1,25 s: gạch màu nhấn 520×14 px quét từ trái sang (power4.out).
-- 1,55 s: câu giới thiệu 54 px hiện theo từng từ.
+- 0 s: dòng nhỏ viết hoa "Ra mắt", màu nhấn, đã có sẵn từ khung hình đầu, để video không mở bằng màn trống.
+- 0,05 s: tên sản phẩm cỡ 220 px, đậm 800, trồi lên từ mặt nạ từng chữ, mỗi chữ 0,9 s (expo.out), cách nhau 0,045 s.
+- 0,85 s: gạch màu nhấn 520×14 px quét từ trái sang (power4.out).
+- 1,15 s: câu giới thiệu 54 px hiện theo từng từ.
+- 3,3 s: gạch chạy ra bên phải (0,5 s, power2.in) rồi quét vào lại từ trái (0,8 s, power4.out), để đoạn giữ không đứng im.
 - 5,3 s: cả khối trượt lên 60 px và mờ đi.
 - Suốt video: một quầng sáng màu nhấn trôi chậm sau chữ.
 
@@ -40,10 +41,11 @@ Use the HyperFrames skill. Make a 6-second title card, 1920×1080, 30 fps, for t
 **Direction:** minimal and confident; near-black ground (#0d0f14), off-white type, a single accent colour. Ship Be Vietnam Pro as font files (it covers Vietnamese).
 
 **Structure:**
-- 0.25 s: a small uppercase "Introducing" line in the accent colour slides up over 0.7 s (power3.out).
-- 0.45 s: the product name, 220 px, weight 800, rises out of a mask letter by letter, 0.9 s each (expo.out), 0.045 s apart.
-- 1.25 s: a 520×14 px accent bar sweeps in from the left (power4.out).
-- 1.55 s: the 54 px tagline appears word by word.
+- 0 s: a small uppercase "Introducing" line in the accent colour is already there in the first frame, so the video never opens on an empty screen.
+- 0.05 s: the product name, 220 px, weight 800, rises out of a mask letter by letter, 0.9 s each (expo.out), 0.045 s apart.
+- 0.85 s: a 520×14 px accent bar sweeps in from the left (power4.out).
+- 1.15 s: the 54 px tagline appears word by word.
+- 3.3 s: the bar leaves to the right (0.5 s, power2.in) and sweeps in from the left again (0.8 s, power4.out), so the hold does not freeze.
 - 5.3 s: the whole block lifts 60 px and fades out.
 - Throughout: a soft accent glow drifts slowly behind the type.
 

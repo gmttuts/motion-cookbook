@@ -158,14 +158,20 @@ function patchJs(js, name, ctx) {
   // Palette rows: only a real command is offered as "Copy install".
   must("h += it.install ? `<pre>", "h += it.install && MC_INSTALL.isCmd(it) ? `<pre>", "palette install");
   must('d.type === "skill" && d.it.install) copyInstall(d.it.install)', 'd.type === "skill" && MC_INSTALL.isCmd(d.it)) copyInstall(d.it.install)', "palette mod+enter");
+  // Esc closes the palette from its buttons too, not only from the search field.
+  must('document.addEventListener("focusin", (e) => { if (palette.isOpen', 'document.addEventListener("keydown", (e) => { if (e.key === "Escape" && palette.isOpen) { e.preventDefault(); palette.close(); } });\n  document.addEventListener("focusin", (e) => { if (palette.isOpen', "palette esc");
+  // Shift+Tab leaves the field for the panel's buttons; it no longer changes the scope at the same time, which redrew the button it had just reached.
+  must('else if (e.key === "Tab") { e.preventDefault(); const ks = palette.scopes()', 'else if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); const ks = palette.scopes()', "palette shift tab");
   // Palette search: Vietnamese marks count, the title weighs most, one typing slip is forgiven when nothing else matches.
   must(/function search\(q, type\) \{[\s\S]*?\n\}/, () => `function search(q, type) {
   if (!index || !q.trim()) return [];
   const T = (d) => (d.it.title ? d.it.title.vi + " " + d.it.title.en : d.it.name);
-  const B = (d) => [d.it.summary?.vi, d.it.summary?.en, d.it.author, d.it.engine, ...(d.it.engines || []), ...(d.it.tags || []), ...(d.it.focus || []).flatMap((f) => [L.focus.vi[f], L.focus.en[f]])].filter(Boolean).join(" ");
+  const B = (d) => [d.it.summary?.vi, d.it.summary?.en, d.it.author, d.it.engine, ...(d.it.engines || []), ...(d.it.tags || []), ...(d.it.focus || []).flatMap((f) => [L.focus.vi[f], L.focus.en[f]]), d.it.id && MC_ALSO(d.it)].filter(Boolean).join(" . ");
   for (const loose of [false, true]) {
     const out = [];
     for (const d of index.docs) { if (type && d.type !== type) continue; const s = MC_MATCH(q, d, () => T(d), () => B(d), loose); if (s) out.push([s + (d.it.preview || d.type === "recipe" ? 2 : 0), d]); }
+    const phrase = !loose && out.length && MC_PHRASE(q), exact = phrase ? out.filter(([, d]) => phrase(T(d) + " . " + B(d))) : [];
+    if (exact.length) return exact.sort((a, b) => b[0] - a[0]).map((x) => x[1]);
     if (out.length) return out.sort((a, b) => b[0] - a[0]).map((x) => x[1]);
   }
   return [];
@@ -267,10 +273,12 @@ export function buildWeb(ctx) {
     body = rewriteLinks(body, lang, href, defaults);
     if (pre) for (const [elId, inner] of Object.entries(pre)) body = replaceInner(body, elId, inner);
     const theme = `(()=>{let t;try{t=localStorage.getItem("mc-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()`;
+    // One 404 page serves both languages: the address says which one was asked for.
+    const lang404 = name === "404" ? `<script>if(location.pathname.startsWith(${json(href("/en/"))}))document.documentElement.lang="en"</script>\n` : "";
     return `<!doctype html>
 <html lang="${lang}">
 <head>
-<meta charset="utf-8">
+${lang404}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>${esc(title)}</title>

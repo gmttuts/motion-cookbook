@@ -32,7 +32,7 @@ const COLUMN: f32 = 1536.0;
 const EYEBROW_SIZE: f32 = 34.0;
 const EYEBROW_TRACKING: f32 = 0.18 * EYEBROW_SIZE;
 const EYEBROW_BASELINE: f32 = 300.0 + 34.0; // line-height normal: 34 + 9 px, baseline 34 px down
-const EYEBROW_HEIGHT: f32 = 43.0; // yPercent 120 moves it 1.2 of this
+const EYEBROW_HEIGHT: f32 = 43.0;
 const TITLE_SIZE: f32 = 220.0;
 const TITLE_TRACKING: f32 = -0.035 * TITLE_SIZE;
 const TITLE_LINE: f32 = 1.05 * TITLE_SIZE; // 231 px: each letter's box, yPercent 155 moves it 1.55 of this
@@ -200,18 +200,17 @@ impl Video for KineticTitleVideo {
         let accent: &'a str = self.accent.as_str();
 
         // Glow: fades up, drifts for the whole video, fades with the exit.
-        let glow_opacity = if t < EXIT_AT { tween(t, 0.0, 1.2, 0.35, 1.0, sine_out) } else { tween(t, EXIT_AT, 0.6, 1.0, 0.0, power2_in) };
+        let glow_opacity = if t < EXIT_AT { tween(t, 0.0, 1.2, 0.7, 1.0, sine_out) } else { tween(t, EXIT_AT, 0.6, 1.0, 0.0, power2_in) };
         let drift = tween(t, 0.0, SECONDS, 0.0, 1.0, sine_in_out);
         // The whole block lifts and fades out.
         let exit = tween(t, EXIT_AT, 0.6, 0.0, 1.0, power2_in);
 
-        let eyebrow_k = tween(t, 0.25, 0.7, 0.0, 1.0, power3_out);
-        let eyebrow_y = 1.2 * EYEBROW_HEIGHT * (1.0 - eyebrow_k);
+        // The small line is there from the first frame, so the video never opens on an empty screen.
         let eyebrow: Vec<Svgr<'a>> = self
             .eyebrow
             .iter()
             .map(|p| {
-                fframes::svgr!(<text x={p.x} y={EYEBROW_BASELINE + eyebrow_y} font-family={FAMILY} font-size="34" font-weight="600" fill={accent}>{p.text.as_str()}</text>)
+                fframes::svgr!(<text x={p.x} y={EYEBROW_BASELINE} font-family={FAMILY} font-size="34" font-weight="600" fill={accent}>{p.text.as_str()}</text>)
             })
             .collect();
 
@@ -220,15 +219,21 @@ impl Video for KineticTitleVideo {
             .iter()
             .enumerate()
             .map(|(i, p)| {
-                let y = tween(t, 0.45 + i as f32 * 0.045, 0.9, 1.55 * TITLE_LINE, 0.0, expo_out);
+                let y = tween(t, 0.05 + i as f32 * 0.045, 0.9, 1.55 * TITLE_LINE, 0.0, expo_out);
                 fframes::svgr!(<text x={p.x} y={TITLE_BASELINE + y} font-family={FAMILY} font-size="220" font-weight="800" fill={INK}>{p.text.as_str()}</text>)
             })
             .collect();
 
-        let bar_scale = tween(t, 1.25, 0.8, 0.0, 1.0, power4_out);
+        // Second beat at 3.3 s, so the hold does not freeze: the bar leaves to the right and sweeps in again.
+        let bar_out = tween(t, 3.3, 0.5, 0.0, 1.0, power2_in);
+        let (bar_scale, bar_x) = if t < 3.85 {
+            (tween(t, 0.85, 0.8, 0.0, 1.0, power4_out) * (1.0 - bar_out), BAR_WIDTH * bar_out)
+        } else {
+            (tween(t, 3.85, 0.8, 0.0, 1.0, power4_out), 0.0)
+        };
         // scaleX from the left edge, as CSS scales the rounded box: the corners narrow with it.
         let bar = if bar_scale > 0.0005 {
-            fframes::svgr!(<rect x={LEFT} y={BAR_TOP} width={BAR_WIDTH * bar_scale} height={BAR_HEIGHT} rx={7.0 * bar_scale} ry="7" fill={accent} />)
+            fframes::svgr!(<rect x={LEFT + bar_x} y={BAR_TOP} width={BAR_WIDTH * bar_scale} height={BAR_HEIGHT} rx={7.0 * bar_scale} ry="7" fill={accent} />)
         } else {
             Svgr::empty()
         };
@@ -239,7 +244,7 @@ impl Video for KineticTitleVideo {
             .enumerate()
             .filter(|(_, p)| !p.text.trim().is_empty())
             .map(|(i, p)| {
-                let k = tween(t, 1.55 + i as f32 * 0.035, 0.6, 0.0, 1.0, power3_out);
+                let k = tween(t, 1.15 + i as f32 * 0.035, 0.6, 0.0, 1.0, power3_out);
                 fframes::svgr!(<text x={p.x} y={TAGLINE_BASELINE + 28.0 * (1.0 - k)} opacity={k} font-family={FAMILY} font-size="54" font-weight="400" fill={INK}>{p.text.as_str()}</text>)
             })
             .collect();
@@ -262,7 +267,7 @@ impl Video for KineticTitleVideo {
                     <circle cx={GLOW_CX} cy={GLOW_CY} r="700" fill="url(#glow)" />
                 </g>
                 <g opacity={1.0 - exit} transform={Transform::translate(0.0, -60.0 * exit)}>
-                    <g opacity={eyebrow_k}>{eyebrow}</g>
+                    {eyebrow}
                     <g clip-path="url(#title-mask)">{letters}</g>
                     {bar}
                     {words}

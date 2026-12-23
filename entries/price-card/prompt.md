@@ -12,13 +12,13 @@ Dùng skill HyperFrames. Làm một thẻ bảng giá 6 giây, 1920×1080, 30 fp
 **Hướng:** gọn gàng, đáng tin; nền gần đen (#0d0f14), một thẻ tối (#151922) bo góc 40 px ở giữa khung, chữ trắng ngà, một màu nhấn duy nhất cho dấu tích và nút. Giá là thứ lớn nhất trong thẻ. Font Be Vietnam Pro đi kèm file (có bộ chữ tiếng Việt).
 
 **Cấu trúc:**
-- 0,1 s: thẻ trượt lên 70 px và rõ dần (expo.out, 1 s).
-- 0,35 s: tên gói 60 px, đậm 800, trồi lên từ mặt nạ; mô tả 32 px màu xám hiện theo.
-- 0,7 s: giá 120 px trồi lên từ mặt nạ; 1,05 s: "/tháng" hiện sau.
-- 1,25 s: đường kẻ mảnh quét từ trái sang.
-- 1,45 s: ba quyền lợi 36 px, cách nhau 0,22 s; vòng tròn bật ra, dấu tích tự vẽ bằng nét SVG, chữ trượt vào 16 px.
-- 2,35 s: nút bo tròn màu nhấn, chữ tối, trượt lên.
-- 2,6 s: dòng "Giá minh hoạ" dưới thẻ (bỏ đi nếu là giá thật).
+- 0 s: thẻ, tên gói (60 px, đậm 800) và mô tả (32 px, màu xám) đã có sẵn từ khung hình đầu; cả thẻ trượt lên 46 px (expo.out, 0,9 s).
+- 0,2 s: giá 120 px trồi lên từ mặt nạ; 0,55 s: "/tháng" hiện sau.
+- 0,7 s: đường kẻ mảnh quét từ trái sang.
+- 0,9 s: ba quyền lợi 36 px, cách nhau 0,22 s; vòng tròn bật ra, dấu tích tự vẽ bằng nét SVG, chữ trượt vào 16 px.
+- 1,8 s: nút bo tròn màu nhấn, chữ tối, trượt lên.
+- 2,05 s: dòng "Giá minh hoạ" dưới thẻ (bỏ đi nếu là giá thật).
+- 3,3 s: ba dấu tích lần lượt nhún nhẹ (scale 1 → 1,16 → 1); 4,1 s: nút nhún theo (1 → 1,035 → 1), để đoạn giữ không đứng im.
 - 5,45 s: thẻ trượt lên và mờ đi.
 
 **Dựng:**
@@ -45,13 +45,13 @@ Use the HyperFrames skill. Make a 6-second pricing card, 1920×1080, 30 fps, for
 **Direction:** clean and trustworthy; near-black ground (#0d0f14), one dark card (#151922) with 40 px corners in the middle of the frame, off-white type, a single accent colour for the check marks and the button. The price is the biggest thing on the card. Ship Be Vietnam Pro as font files (it covers Vietnamese).
 
 **Structure:**
-- 0.1 s: the card slides up 70 px and fades in (expo.out, 1 s).
-- 0.35 s: the 60 px, weight 800 plan name rises out of a mask; a 32 px grey description follows.
-- 0.7 s: the 120 px price rises out of a mask; 1.05 s: "/month" fades in after it.
-- 1.25 s: a thin rule sweeps in from the left.
-- 1.45 s: three 36 px benefits, 0.22 s apart; the circle pops in, the check mark draws itself as an SVG stroke, the text slides in 16 px.
-- 2.35 s: a rounded accent button with dark text slides up.
-- 2.6 s: a "Sample pricing" line under the card (drop it for real prices).
+- 0 s: the card, the plan name (60 px, weight 800) and the description (32 px, grey) are already there in the first frame; the whole card slides up 46 px (expo.out, 0.9 s).
+- 0.2 s: the 120 px price rises out of a mask; 0.55 s: "/month" fades in after it.
+- 0.7 s: a thin rule sweeps in from the left.
+- 0.9 s: three 36 px benefits, 0.22 s apart; the circle pops in, the check mark draws itself as an SVG stroke, the text slides in 16 px.
+- 1.8 s: a rounded accent button with dark text slides up.
+- 2.05 s: a "Sample pricing" line under the card (drop it for real prices).
+- 3.3 s: the three check marks nod in turn (scale 1 → 1.16 → 1); 4.1 s: the button follows (1 → 1.035 → 1), so the hold does not freeze.
 - 5.45 s: the card lifts and fades out.
 
 **Build:**

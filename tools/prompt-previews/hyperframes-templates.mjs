@@ -9,8 +9,8 @@ async function one(n){try{await one_(n)}catch(e){console.log('FAIL',n,String(e.m
 async function one_(n){const d=join(process.cwd(),"src/registry/blocks",n),j=JSON.parse(readFileSync(join(d,"registry-item.json"))),{width:w,height:h}=j.dimensions,P=join(W,n);mkdirSync(P,{recursive:true});
  for(const f of j.files){const t=join(P,f.target);mkdirSync(dirname(t),{recursive:true});cpSync(join(d,f.path),t)}
  const comp=j.files.find(f=>f.type==="hyperframes:composition").target;
- // These two samples show their own file name as the title: give them real words.
- const T={"yt-logo-intro":['title: "yt-logo-intro"','title: "Weekend Build"'],"yt-prism-title":['title: "yt-prism"','title: "New Episode"']}[n];
+ // These two samples show their own file name as the title: give them real words. The race counts subscribers, so no dollar sign.
+ const T={"yt-logo-intro":['title: "yt-logo-intro"','title: "Weekend Build"'],"yt-prism-title":['title: "yt-prism"','title: "New Episode"'],"bar-chart-race":['"label":"Value prefix","default":"$"','"label":"Value prefix","default":""']}[n];
  if(T){const f=join(P,comp),h0=readFileSync(f,"utf8");if(!h0.includes(T[0]))throw new Error("title not found");writeFileSync(f,h0.replace(T[0],T[1]))}
  const bg=/^mk-(progress|specs)/.test(n)?"#f3f1ea":/^lt-|lower-third|yt-(prism|comment)/.test(n)?"linear-gradient(135deg,#3b4252,#1f2430)":"#0b0d10";
  writeFileSync(join(P,"hyperframes.json"),JSON.stringify({$schema:"https://hyperframes.heygen.com/schema/hyperframes.json",paths:{blocks:"compositions",components:"compositions/components",assets:"assets"}}));

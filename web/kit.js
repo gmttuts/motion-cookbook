@@ -25,7 +25,10 @@
 
   /* ---------- state ---------- */
   const kindOf = (it) => (window.MC_STEP(it) ? "step" : window.MC_KIND(it));
-  const aspectOf = (it) => { const f = it.format || it.preview; if (!f) return "16:9"; const r = f.width / f.height; return r < 0.9 ? "9:16" : it.format && r < 1.1 ? "1:1" : "16:9"; };
+  const aspectOf = (it) => { const f = it.format || it.preview; if (!f) return "16:9"; const r = f.width / f.height; return r < 0.9 ? "9:16" : (it.format || it.source !== "saas-motion-kit") && r < 1.1 ? "1:1" : "16:9"; };
+  // A template drawn for another frame (2.39:1, 4:5) keeps it unless the visitor picks one of the three: form.native = [vi, en, size, vi shape, en shape].
+  const ratioOf = (form, k) => (k === "tpl" && form.native ? form.native : RATIO[k] || RATIO["16:9"]);
+  const shapeOf = (form, k) => (k === "tpl" && form.native ? form.native.slice(3) : SHAPE[k] || SHAPE["16:9"]);
   const onLang = (st) => st.set.lang || st.lang;
   const isVideoState = (st) => st.kind === "video" || (st.kind === "fx" && st.set.use === "video");
   const placeOf = (st) => (st.kind === "fx" ? st.set.use : st.set.place);
@@ -33,13 +36,19 @@
   const shown = (st, q) => !q.when || val(st, st.form.fields.find((x) => x.k === q.when[0])) === q.when[1];
   const isEx = (st, q) => { const v = val(st, q); return !!v && !!st.exs?.[q.k] && !q.sel && !q.file && !q.noex && (v === q.ex[0] || v === q.ex[1]); };
   const linesOf = (st, q) => val(st, q).split("\n").filter((x) => x.trim()).length;
+  /** Lines of a figures field without a number (none) or, where the chart cannot draw them, with a negative one (neg). */
+  function oddLines(q, v) {
+    const lines = v.split("\n").map((s) => s.trim()).filter(Boolean), none = [], neg = [];
+    for (const s of lines) { const x = /[:：=\t]/.test(s) ? s.replace(/^[^:：=\t]*[:：=\t]/, "") : s.replace(/^.*\p{L}\D*?(?=[-−–]?\d)/u, ""); if (!/\d/.test(x) || (!/[:：=\t]/.test(s) && /\p{L}[^\d]*\d+$/u.test(s) && /^\S+ \d{1,2}$/.test(s))) none.push(s); else if (q.num === "pos" && /(^|[\s,;])[-−–]\s*\d/.test(x)) neg.push(s); }
+    return { none, neg };
+  }
   const fieldsOf = (st) => st.form.fields.filter((q) => shown(st, q));
   /** What the visitor has filled in: nothing yet ("none"), at least one example ("trial"), or only their own ("own"). */
   function read(st) {
     const all = fieldsOf(st), asks = all.filter((q) => !q.sel || q.pick), filled = asks.filter((q) => val(st, q));
     const examples = all.filter((q) => isEx(st, q)), miss = asks.filter((q) => !val(st, q) && !q.opt), skip = asks.filter((q) => !val(st, q) && q.opt);
     const typed = asks.some((q) => !q.opt || !q.sel) && !asks.some((q) => !q.sel && val(st, q)) && !filled.length;
-    return { all, asks, filled, examples, miss, skip, mode: typed && miss.length ? "none" : examples.length ? "trial" : "own", few: all.filter((q) => q.n && val(st, q) && linesOf(st, q) < q.n[0]), many: all.filter((q) => q.n && linesOf(st, q) > q.n[1]) };
+    return { all, asks, filled, examples, miss, skip, mode: typed && miss.length ? "none" : examples.length ? "trial" : "own", few: all.filter((q) => q.n && val(st, q) && linesOf(st, q) < q.n[0]), many: all.filter((q) => q.n && linesOf(st, q) > q.n[1]), odd: all.filter((q) => q.num && val(st, q)).map((q) => ({ q, ...oddLines(q, val(st, q)) })).filter((x) => x.none.length || x.neg.length) };
   }
 
   /* ---------- the message ---------- */
@@ -52,9 +61,9 @@
     const vi = st.lang !== "en", _ = (a, b) => (vi ? a : b), P = (x) => (x ? x[vi ? 0 : 1] : ""), { form, set, item } = st, k = st.kind;
     const out = [], add = (...a) => out.push(...a), li = (...a) => out.push("- ", ...a, "\n"), H = (a, b) => out.push({ h: _(a, b) }, "\n");
     const R = read(st), video = isVideoState(st), web = st.ai === "web", osl = onLang(st), tongue = osl === "vi" ? _("tiếng Việt", "Vietnamese") : _("tiếng Anh", "English");
-    const raw = rawBody(st.prompt, st.plang), title = item.title ? (vi ? item.title.vi : item.title.en) : "", code = !!st.prompt.code, aspect = aspectOf(item);
+    const raw = rawBody(st.prompt, st.plang), title = item.title ? (vi ? item.title.vi : item.title.en) : "", code = !!st.prompt.code, aspect = form.native ? "tpl" : aspectOf(item);
     const lab = (q) => P(q.m) || P(q.label).replace(/[,:] .*$/, ""), askOf = (q) => P(q.ask) || lc(lab(q));
-    const c = { _, set, osl, web, video, trial: R.mode === "trial", v: (key) => { const q = R.all.find((x) => x.k === key); return q ? val(st, q) : ""; }, s: (key) => { const q = R.all.find((x) => x.k === key); return q ? val(st, q) : ""; }, ex: (key) => { const q = R.all.find((x) => x.k === key); return !!q && isEx(st, q); }, real: (key) => c.v(key) && !c.ex(key) };
+    const c = { _, set, osl, web, video, id: item.id, trial: R.mode === "trial", v: (key) => { const q = R.all.find((x) => x.k === key); return q ? val(st, q) : ""; }, s: (key) => { const q = R.all.find((x) => x.k === key); return q ? val(st, q) : ""; }, ex: (key) => { const q = R.all.find((x) => x.k === key); return !!q && isEx(st, q); }, real: (key) => c.v(key) && !c.ex(key) };
     const F = (fn, d) => { const x = typeof fn === "function" ? fn(c) : fn; return x === undefined ? d : x; };
 
     const accent = item.variables?.find((x) => x.id === "accent")?.default;
@@ -100,21 +109,25 @@
     };
     const reshape = () => {
       if (set.ratio === aspect || k === "fx") { if (set.ratio === "9:16" && k === "fx") li(_(SAFE[0], SAFE[1])); return; }
-      const px = RATIO[set.ratio][2], to = P(SHAPE[set.ratio]), from = P(SHAPE[aspect]);
+      const px = ratioOf(form, set.ratio)[2], to = P(shapeOf(form, set.ratio)), from = P(shapeOf(form, aspect));
       li(_(`Mẫu viết cho khung ${from}: hãy xếp lại cho khung ${to} ${px}, chữ đủ to để đọc trên điện thoại.`, `The template is written for a ${from} frame: rearrange it for a ${to} frame of ${px}, with text big enough to read on a phone.`)
         + (set.ratio === "9:16" ? " " + _(SAFE[0], SAFE[1]) : aspect === "9:16" ? _(" Toạ độ và vùng an toàn của khung dọc trong mẫu không còn áp dụng.", " The template's portrait coordinates and safe area no longer apply.") : ""));
     };
     const counts = () => {
+      R.odd.forEach(({ q, none, neg }) => {
+        if (none.length) li(_(`${lab(q)}: dòng “${none.slice(0, 3).join("”, “")}” chưa có số. Hỏi tôi, đừng tự điền số.`, `${lab(q)}: “${none.slice(0, 3).join("”, “")}” has no number yet. Ask me; do not fill one in.`));
+        if (neg.length) li(_(`${lab(q)}: có số âm (“${neg.slice(0, 3).join("”, “")}”), mẫu chưa vẽ được. Hỏi tôi có đúng là số âm không, rồi thêm trục 0 ở giữa.`, `${lab(q)}: there are negative figures (“${neg.slice(0, 3).join("”, “")}”), which the template cannot draw. Ask me whether they are right, then add a zero line in the middle.`));
+      });
       R.few.forEach((q) => li(_(`${lab(q)}: tôi đưa ${linesOf(st, q)}, mẫu dựng cho ${q.n[0]}. Chỉ dùng đúng phần tôi đưa, xếp lại bố cục cho cân, đừng tự nghĩ thêm.`, `${lab(q)}: I gave ${linesOf(st, q)}, the template is built for ${q.n[0]}. Use only what I gave, rebalance the layout, and do not invent more.`)));
-      R.many.forEach((q) => li(_(`${lab(q)}: tôi đưa ${linesOf(st, q)}, mẫu dựng cho ${q.n[1]}. Xếp lại cho đủ chỗ, đừng bỏ dòng nào.`, `${lab(q)}: I gave ${linesOf(st, q)}, the template is built for ${q.n[1]}. Make room for all of them; do not drop any.`)));
+      R.many.forEach((q) => li(_(`${lab(q)}: tôi đưa ${linesOf(st, q)}, mẫu hợp nhất với tối đa ${q.n[1]}. Xếp lại cho đủ chỗ, đừng bỏ dòng nào.`, `${lab(q)}: I gave ${linesOf(st, q)}, the template works best with up to ${q.n[1]}. Make room for all of them; do not drop any.`)));
     };
     const translate = () => { counts(); if (osl !== st.lang) li(_(`Nội dung tôi viết bằng ngôn ngữ khác thì dịch sang ${tongue} cho tự nhiên, giữ nguyên tên riêng.`, `If my content is in another language, translate it into natural ${tongue} and keep the names as they are.`)); };
     const fontLine = () => { if (osl === "vi") li(_("Chọn font miễn phí có đủ dấu tiếng Việt.", "Pick a free font that has every Vietnamese accent mark.")); };
     const mine = _("Chữ, tên và số liệu trong mẫu chỉ là ví dụ: thay bằng nội dung của tôi.", "The text, names and figures in the template are only examples: replace them with my content.");
     const plain = _("Hãy nói với tôi bằng tiếng Việt, từ thường ngày.", "Talk to me in plain, everyday English.");
-    const lenText = (() => { let own = F(form.len); if (own === undefined && R.all.some((q) => q.k === "dur")) own = null; /* the visitor sets the length: never the preview's own */ if (own !== undefined) return own ? P(own) : c.v("dur") ? _("dài ", "") + lc(c.v("dur")) + _("", " long") : ""; const d = item.format?.duration_s ?? item.preview?.duration_s; return d ? _(`khoảng ${String(Math.round(d * 10) / 10).replace(".", ",")} giây`, `about ${Math.round(d * 10) / 10} seconds`) : ""; })();
+    const lenText = (() => { let own = F(form.len); if (own === undefined && R.all.some((q) => q.k === "dur")) own = null; /* the visitor sets the length: never the preview's own */ if (own !== undefined) return own ? P(own) : c.v("dur") ? _("dài ", "") + lc(c.v("dur")) + _("", " long") : ""; const d = item.format?.duration_s ?? item.preview?.film_s ?? item.preview?.duration_s; return d ? _(`khoảng ${String(Math.round(d * 10) / 10).replace(".", ",")} giây`, `about ${Math.round(d * 10) / 10} seconds`) : ""; })();
     const soundText = (() => { const own = F(form.sound); return own === null ? "" : own ? P(own) : _("không cần nhạc", "no music needed"); })();
-    const frame = () => li({ v: `${RATIO[set.ratio][vi ? 0 : 1]} (${RATIO[set.ratio][2]})` }, ...[lenText, _(`chữ ${tongue}`, `on-screen text in ${tongue}`), soundText].filter(Boolean).map((x) => ", " + x));
+    const frame = () => li({ v: `${ratioOf(form, set.ratio)[vi ? 0 : 1]} (${ratioOf(form, set.ratio)[2]})` }, ...[lenText, _(`chữ ${tongue}`, `on-screen text in ${tongue}`), soundText].filter(Boolean).map((x) => ", " + x));
     const rule = () => H("NẾU MẪU NÓI KHÁC PHẦN TRÊN, LÀM THEO PHẦN TRÊN", "IF THE TEMPLATE SAYS OTHERWISE, FOLLOW WHAT I WROTE ABOVE");
 
     if (k === "step") {
@@ -187,7 +200,7 @@
     const sep = _("--- MẪU ---", "--- TEMPLATE ---"), head = out.map((x) => (typeof x === "string" ? x : x.h ?? x.v)).join("");
     return {
       text: `${head}\n${sep}\n\n${raw}`, head, raw, isVideo: video, empty: R.mode === "none", mode: R.mode,
-      missing: R.miss.map((q) => P(q.label).replace(/[,:] .*$/, "")), skipped: R.skip.map((q) => P(q.label).replace(/[,:] .*$/, "")), examples: R.examples.map((q) => P(q.label).replace(/[,:] .*$/, "")), few: R.few.map((q) => [lab(q), linesOf(st, q), q.n[0]]),
+      missing: R.miss.map((q) => P(q.label).replace(/[,:] .*$/, "")), skipped: R.skip.map((q) => P(q.label).replace(/[,:] .*$/, "")), examples: R.examples.map((q) => P(q.label).replace(/[,:] .*$/, "")), few: R.few.map((q) => [lab(q), linesOf(st, q), q.n[0]]), many: R.many.map((q) => [lab(q), linesOf(st, q), q.n[1], q.k]), odd: R.odd,
       html: out.map((x) => (typeof x === "string" ? esc(x) : x.h ? `<b>${esc(x.h)}</b>` : `<mark>${esc(x.v)}</mark>`)).join("").trimEnd(),
     };
   }
@@ -221,16 +234,18 @@
     return `<figure class="k-win"><div class="k-win-w" aria-hidden="true">${body}</div><figcaption>${L.cap}</figcaption></figure>`;
   }
   /** Three steps and a small drawn window. first: the opening words of the message, shown in the drawing. */
-  function pasteHTML(id, lang, first) {
+  function pasteHTML(id, lang, first, open) {
     const l = lang === "en" ? "en" : "vi", a = assistants(l).find((x) => x.id === id); if (!a) return "";
-    return `<div class="k-paste3"><ol class="k-ol">${a.steps.map((s) => `<li>${s}</li>`).join("")}</ol>${winHTML(a, l, first)}</div>`;
+    const to = !open ? "" : open === "site" ? { vi: "thư mục chứa mã trang web của bạn", en: "the folder with your website's code" }[l] : open === "repo" ? { vi: "thư mục mã của sản phẩm", en: "your product's code folder" }[l] : { vi: `thư mục đang chứa ${esc(open)}`, en: `the folder that holds ${esc(open)}` }[l];
+    const steps = a.steps.map((s) => (to ? s.replace(l === "vi" ? /(một )?thư mục trống( để trợ lý lưu file)?/ : /an empty folder( for the files)?/, to) : s));
+    return `<div class="k-paste3"><ol class="k-ol">${steps.map((s) => `<li>${s}</li>`).join("")}</ol>${winHTML(a, l, first)}</div>`;
   }
 
   /* ---------- facts ---------- */
   function facts(st) {
     const vi = st.lang !== "en", _ = (a, b) => (vi ? a : b), P = (x) => (x ? x[vi ? 0 : 1] : ""), { item, form, set, kind: k } = st, video = isVideoState(st), web = st.ai === "web";
     const R = read(st), c = { _, set, web, video, v: (key) => { const q = R.all.find((x) => x.k === key); return q ? val(st, q) : ""; } }; c.s = c.v; c.ex = () => false; c.real = (x) => !!c.v(x);
-    const d = item.format?.duration_s ?? (k === "video" ? item.preview?.duration_s : null), len = form.len?.(c), shape = P(SHAPE[set.ratio]);
+    const d = item.format?.duration_s ?? (k === "video" ? item.preview?.film_s ?? item.preview?.duration_s : null), len = form.len?.(c), shape = P(shapeOf(form, set.ratio));
     const mac = _("Máy tính có trợ lý AI. Lần đầu có thể phải cài thêm công cụ.", "A computer with an AI assistant. It may install tools the first time.");
     const html = _("Một trợ lý AI, chat trên web cũng được.", "An AI assistant; a web chat works too.");
     let get, need;
@@ -241,7 +256,7 @@
     else if (placeOf(st) === "site") { get = _("Hiệu ứng nằm trong trang web của bạn. Không phải video.", "The effect on your own website. Not a video."); need = _("Máy tính có thư mục mã của trang web, và một trợ lý AI chạy được lệnh.", "A computer with your website's code folder, and an AI assistant that can run commands."); }
     else { get = ""; need = html + (/three\.js|three@|import map|cdn\./i.test(st.prompt.orig || "") ? _(" Cần có mạng khi mở file.", " You need the internet when you open the file.") : ""); }
     if (item.engine === "fframes" && !web) need = _("Máy tính cài được Rust và FFmpeg, và một trợ lý AI chạy được lệnh. Bản này hợp với lập trình viên hơn.", "A computer that can install Rust and FFmpeg, and an AI assistant that can run commands. This version suits developers better.");
-    if (form.needs) need += " " + P(form.needs);
+    if (form.needs && !(web && (k === "video" || video) && /Node|FFmpeg|Blender|C\+\+|card đồ hoạ|compiler/.test(form.needs.join()))) need += " " + P(form.needs);
     const L = item.license || st.prompt.license, credit = _("Được, giữ dòng ghi công nếu dùng lại prompt hoặc mã.", "Yes. Keep the credit line if you reuse the prompt or code.");
     let biz = L === "CC0-1.0" ? _("Được, không cần ghi công.", "Yes, no credit needed.") : /^CC-BY/.test(L) ? _("Được, có ghi công.", "Yes, with credit.") : credit;
     if (item.engine === "remotion" || (!item.format && item.engines?.[0] === "remotion")) biz += _(` Công ty từ 4 người trở lên có thể cần <a href="${REMOTION_LIC}" target="_blank" rel="noopener">giấy phép Remotion</a>.`, ` Companies of 4 or more people may need a <a href="${REMOTION_LIC}" target="_blank" rel="noopener">Remotion licence</a>.`);
@@ -257,7 +272,7 @@
   function clean(d, form) {
     const obj = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {}), v = obj(obj(d).vals), s = obj(obj(d).set), e = obj(obj(d).exs), vals = {}, exs = {}, set = {};
     for (const q of form.fields) { const x = v[q.k]; if (typeof x === "string" && (!q.sel || q.sel.some((y) => y[0] === x))) { vals[q.k] = x; if (e[q.k] === 1) exs[q.k] = 1; } }
-    const one = { lang: ["vi", "en"], ratio: Object.keys(RATIO), place: ["own", "site"], use: ["video", "file", "site"] };
+    const one = { lang: ["vi", "en"], ratio: [...(form.native ? ["tpl"] : []), ...Object.keys(RATIO)], place: ["own", "site"], use: ["video", "file", "site"] };
     for (const k of Object.keys(one)) if (one[k].includes(s[k])) set[k] = s[k];
     if (/^#[0-9a-f]{6}$/i.test(s.color)) set.color = s.color;
     if (typeof s.where === "string") set.where = s.where;
@@ -272,7 +287,7 @@
     vi: {
       fill: "Điền nội dung của bạn", ex: "Điền ví dụ", clear: "Xoá hết", opt: "không bắt buộc", eg: "Ví dụ: ", choose: "Chọn một mục", colour: "Màu chính", asT: "Như mẫu", colourX: "Dùng lại màu của mẫu", lang: "Chữ hiện ra", langs: { vi: "Tiếng Việt", en: "Tiếng Anh" }, ratio: "Khung hình", place: "Đặt ở đâu", places: { own: "File riêng", site: "Web của tôi" }, use: "Dùng làm gì", uses: { video: "Đoạn video", file: "File web riêng", site: "Web của tôi" }, where: "Đặt vào chỗ nào trên trang", whereEx: "đầu trang chủ, dưới tiêu đề",
       get: "Bạn nhận được", need: "Cần có", biz: "Dùng cho kinh doanh", note: "Lưu ý", go: "Chép lời nhắn", expert: "Biết code?", raw: "Chép prompt gốc", rawCode: "Chép prompt gốc (kèm mã)", inst: "Chép lệnh cài", zip: "Tải .zip", code: "Xem mã",
-      zhVi: "Bản gốc tiếng Anh đòi chữ tiếng Trung trên hình; lời nhắn ở trên đã đổi yêu cầu đó.", zhEn: "", sNone: "Để trống cũng được, trợ lý sẽ hỏi bạn.", sTrial: (x) => `Còn là ví dụ: ${x}. Lời nhắn sẽ ghi rõ đây là bản làm thử.`, sMiss: (x, v) => (v ? `Còn trống: ${x}. Trợ lý sẽ hỏi bạn trước khi làm.` : `Còn trống: ${x}. Chỗ đó sẽ là chữ tạm để bạn thay sau.`), sFull: "Đủ rồi. Nội dung chỉ lưu trong trình duyệt của bạn.",
+      zhVi: "Bản gốc tiếng Anh đòi chữ tiếng Trung trên hình; lời nhắn ở trên đã đổi yêu cầu đó.", zhEn: "", sNone: "Để trống cũng được, trợ lý sẽ hỏi bạn.", sTrial: (x) => `Còn là ví dụ: ${x}. Lời nhắn sẽ ghi rõ đây là bản làm thử.`, sMiss: (x, v) => (v ? `Còn trống: ${x}. Trợ lý sẽ hỏi bạn trước khi làm.` : `Còn trống: ${x}. Chỗ đó sẽ là chữ tạm để bạn thay sau.`), sMany: (x, n, m) => `${x}: bạn đưa ${n} dòng. Quá ${m} dòng vẫn làm được, nhưng chữ sẽ nhỏ và chật.`, sOdd: (o) => (o.none.length ? `Dòng “${o.none[0]}” chưa có số. Viết theo dạng “Tháng 1: 120”.` : `Dòng “${o.neg[0]}” có số âm. Mẫu này chưa vẽ được số âm.`), sFull: "Đủ rồi. Nội dung chỉ lưu trong trình duyệt của bạn.",
       webMode: "Lời nhắn đang viết cho chat trên web: xin một file HTML, không xin video.", webOff: "Đổi sang bản xin MP4",
       done: "Đã chép lời nhắn", doneRaw: "Đã chép prompt gốc", noOwn: "Chưa có nội dung của bạn", asks: "Trợ lý sẽ hỏi bạn nội dung", trial: "Bản làm thử, còn nội dung ví dụ", edit: "Sửa", fillIn: "Điền nội dung",
       phoneP: (v) => `Việc làm ${v ? "video" : "hiệu ứng"} dễ nhất là trên máy tính. Gửi lời nhắn này cho chính bạn, rồi mở trên máy tính.`, sendMsg: "Gửi lời nhắn sang máy tính", sendRaw: "Gửi prompt sang máy tính", sendLink: "Chỉ gửi link trang này", sentMsg: "Đã chép lời nhắn. Dán vào tin nhắn hoặc email gửi cho chính bạn.", sentLink: "Đã chép link. Nội dung bạn đã điền không đi theo link.", linkNote: "Lời nhắn dài, nên gửi qua email hoặc ghi chú để không bị cắt. Link chỉ mở lại mẫu, không kèm nội dung bạn đã điền.",
@@ -285,7 +300,7 @@
     en: {
       fill: "Add your content", ex: "Use an example", clear: "Clear all", opt: "optional", eg: "For example: ", choose: "Choose one", colour: "Main colour", asT: "As shown", colourX: "Use the template's colour again", lang: "On-screen text", langs: { en: "English", vi: "Vietnamese" }, ratio: "Frame", place: "Where it goes", places: { own: "A file", site: "My website" }, use: "Use it as", uses: { video: "A video clip", file: "Its own web file", site: "Part of my site" }, where: "Where on the page", whereEx: "top of the home page, under the headline",
       get: "You get", need: "You need", biz: "Business use", note: "Note", go: "Copy the message", expert: "Write code?", raw: "Copy the original prompt", rawCode: "Copy the original prompt (with code)", inst: "Copy install command", zip: "Download .zip", code: "See the code",
-      zhVi: "", zhEn: "The original asks for Chinese text on screen. The message above changes that to your language.", sNone: "You can leave it empty: the assistant will ask you.", sTrial: (x) => `Still an example: ${x}. The message will say that this is a trial.`, sMiss: (x, v) => (v ? `Still empty: ${x}. The assistant will ask you before it starts.` : `Still empty: ${x}. You will get placeholder text there to replace later.`), sFull: "All set. What you type stays in your browser.",
+      zhVi: "", zhEn: "The original asks for Chinese text on screen. The message above changes that to your language.", sNone: "You can leave it empty: the assistant will ask you.", sTrial: (x) => `Still an example: ${x}. The message will say that this is a trial.`, sMiss: (x, v) => (v ? `Still empty: ${x}. The assistant will ask you before it starts.` : `Still empty: ${x}. You will get placeholder text there to replace later.`), sMany: (x, n, m) => `${x}: you gave ${n} lines. More than ${m} still works, but the text will be small and tight.`, sOdd: (o) => (o.none.length ? `“${o.none[0]}” has no number. Write it like “January: 120”.` : `“${o.neg[0]}” is negative. This template cannot draw negative figures.`), sFull: "All set. What you type stays in your browser.",
       webMode: "This message is written for a web chat: it asks for one HTML file, not a video.", webOff: "Switch to the MP4 version",
       done: "Message copied", doneRaw: "Original prompt copied", noOwn: "Without your content", asks: "The assistant will ask for your content", trial: "A trial, still with example content", edit: "Edit", fillIn: "Add my content",
       phoneP: (v) => `Making the ${v ? "video" : "effect"} is easiest on a computer. Send this message to yourself, then open it there.`, sendMsg: "Send the message to my computer", sendRaw: "Send the prompt to my computer", sendLink: "Send only the link to this page", sentMsg: "Message copied. Paste it into a chat or email to yourself.", sentLink: "Link copied. What you filled in does not travel with the link.", linkNote: "The message is long, so email or notes work best. The link only reopens this template, without what you filled in.",
@@ -301,7 +316,7 @@
   function mount(o) {
     const lang = MC.lang === "en" ? "en" : "vi", T = U[lang], i = lang === "vi" ? 0 : 1, P = (x) => x[i], $ = (s, r = document) => r.querySelector(s);
     const phone = matchMedia("(max-width:760px)"), still = matchMedia("(prefers-reduced-motion: reduce)"), form = MC_FORMS.get(o.item), kind = kindOf(o.item), key = "mc-draft:" + form.key, saved = clean(store.get(key, {}), form);
-    const st = { item: o.item, lang, kind, form, prompt: o.prompt, plang: o.plang || (lang === "vi" && o.prompt.vi ? "vi" : "orig"), ai: store.get("mc-ai", null), vals: saved.vals, exs: saved.exs, set: { lang: "", ratio: aspectOf(o.item), place: "own", use: "video", color: "", where: "", ...saved.set } };
+    const st = { item: o.item, lang, kind, form, prompt: o.prompt, plang: o.plang || (lang === "vi" && o.prompt.vi ? "vi" : "orig"), ai: store.get("mc-ai", null), vals: saved.vals, exs: saved.exs, set: { lang: "", ratio: form.native ? "tpl" : aspectOf(o.item), place: "own", use: "video", color: "", where: "", ...saved.set } };
     if (!assistants(lang).some((a) => a.id === st.ai)) st.ai = null;
     let step = "fill", copied = false, rawMode = false, view = st.plang, samples = [];
     const save = () => store.set(key, { vals: st.vals, exs: st.exs, set: st.set });
@@ -324,11 +339,11 @@
       const d = [hints.length && id + "-h", sam && id + "-s"].filter(Boolean).join(" "), a = `class="k-in" id="${id}" data-f="${q.k}"${d ? ` aria-describedby="${d}"` : ""}`;
       const c = q.sel ? `<select ${a}>${q.pick ? `<option value="">${T.choose}</option>` : ""}${q.sel.map((x) => `<option value="${x[0]}"${x[0] === val(st, q) ? " selected" : ""}>${x[i + 1]}</option>`).join("")}</select>`
         : q.area ? `<textarea ${a} rows="${q.area}" placeholder="${esc(T.eg + P(q.ex))}">${esc(v)}</textarea>` : `<input ${a} autocomplete="off" placeholder="${esc(T.eg + P(q.ex))}" value="${esc(v)}">`;
-      return `<div class="k-f${q.half ? " half" : ""}"><label for="${id}">${P(q.label)}${q.opt ? ` <i>(${T.opt})</i>` : ""}</label>${c}${hints.length ? `<small id="${id}-h">${hints.join(" ")}</small>` : ""}${sam}</div>`;
+      return `<div class="k-f${q.half ? " half" : ""}"><label for="${id}">${P(q.label)}${q.opt ? ` <i>(${T.opt})</i>` : ""}</label>${c}${hints.length ? `<small id="${id}-h">${hints.join(" ")}</small>` : ""}${sam}${q.n || q.num ? `<small class="k-odd" data-w="${q.k}" role="status" hidden></small>` : ""}</div>`;
     }
     function fillSide() {
       const S = st.set, sets = [];
-      if (kind === "video" || (kind === "fx" && S.use === "video")) sets.push(ctl("set-ratio", T.ratio, "ratio", Object.entries(RATIO).map(([a, b]) => [a, b[i]]), S.ratio));
+      if (kind === "video" || (kind === "fx" && S.use === "video")) sets.push(ctl("set-ratio", T.ratio, "ratio", [...(form.native ? [["tpl", form.native[i]]] : []), ...Object.entries(RATIO).map(([a, b]) => [a, b[i]])], S.ratio));
       if (kind === "web") sets.push(ctl("set-place", T.place, "place", Object.entries(T.places), S.place));
       if (kind === "fx") sets.unshift(ctl("set-use", T.use, "use", Object.entries(T.uses), S.use));
       sets.push(ctl("set-lang", form.langLabel ? P(form.langLabel) : T.lang, "lang", Object.entries(T.langs), onLang(st)));
@@ -353,7 +368,7 @@
         ${ph ? `<div class="k-phone"><p>${T.phoneP(video)}${files.length ? ` <b>${T.fileToo(files.map((x) => esc(x)).join(", "))}</b>` : ""}</p><button class="btn primary k-go" type="button" data-share="msg">${ic("send")}${rawMode ? T.sendRaw : T.sendMsg}</button><button class="btn k-go" type="button" data-share="link">${ic("link")}${T.sendLink}</button><p class="k-state" id="k-share" role="status">${T.linkNote}</p></div>` : ""}
         <fieldset class="k-ai"><legend>${ph ? T.whereQPh : T.whereQ}</legend>${assistants(lang).map((x) => `<label><input type="radio" name="k-ai" value="${x.id}"${x.id === st.ai ? " checked" : ""}><span><b>${window.MC_LOGO(x.name)}${x.name}</b><small>${x.sub}</small></span></label>`).join("")}</fieldset>
         <p class="k-again" id="k-again" role="status"></p>
-        ${a ? `${warn.map((w) => `<p class="k-warn">${w}</p>`).join("")}${act}<div class="k-steps"><h3>${act && !web ? T.byHand : T.how}</h3>${a.link && !url && !ph ? `<p>${T.long(a.name)}</p>` : ""}${pasteHTML(a.id, lang, text.split("\n\n")[0].slice(0, 150).replace(/[.\s]*$/, "…"))}<p>${[a.note, a.doc && `${T.noApp} <a class="k-lk" href="${a.doc}" target="_blank" rel="noopener">${T.install(a.name)}</a>${T.inEn ? " " + T.inEn : ""}.`].filter(Boolean).join(" ")}</p></div>
+        ${a ? `${warn.map((w) => `<p class="k-warn">${w}</p>`).join("")}${act}<div class="k-steps"><h3>${act && !web ? T.byHand : T.how}</h3>${a.link && !url && !ph ? `<p>${T.long(a.name)}</p>` : ""}${pasteHTML(a.id, lang, text.split("\n\n")[0].slice(0, 150).replace(/[.\s]*$/, "…"), (kind === "web" || kind === "fx") && placeOf(st) === "site" ? "site" : form.repo ? "repo" : files.join(", "))}<p>${[a.note, a.doc && `${T.noApp} <a class="k-lk" href="${a.doc}" target="_blank" rel="noopener">${T.install(a.name)}</a>${T.inEn ? " " + T.inEn : ""}.`].filter(Boolean).join(" ")}</p></div>
         <p class="k-after"><b>${T.after}</b> ${web ? T.afterWebP : T.afterP}${video && !web ? " " + T.afterMp4 : ""}</p>` : `<p class="k-after">${T.noneYet}</p>`}
         <div class="k-pfoot"><button type="button" class="btn sm" data-again>${ic("copy")}${cl(rawMode ? T.againFull : T.again)}</button><a class="k-lk" href="${esc(o.guide)}">${T.guide}</a></div></div>`;
     }
@@ -384,7 +399,9 @@
       const m = compose(st), s = $("#k-state"), f = $("#k-facts");
       $("#k-msg-t").innerHTML = m.html; $("#k-msg-n").textContent = step === "fill" ? T.live : rawMode ? T.justRaw : T.just;
       if (f) { const h = factsHTML(); if (f._h !== h) { f._h = h; f.innerHTML = h; } }
-      if (s) { const list = (x) => x.map(lc).join(", "), h = (m.mode === "none" ? T.sNone : m.examples.length ? esc(T.sTrial(list(m.examples))) : m.missing.length ? esc(T.sMiss(list(m.missing), m.isVideo || kind === "fx" || kind === "step")) : m.few.length ? esc(T.sFew(...m.few[0])) : T.sFull) + (st.ai === "web" && m.isVideo ? `<br>${T.webMode} <button type="button" class="k-lk" data-web-off>${T.webOff}</button>` : ""); if (s._h !== h) { s._h = h; s.innerHTML = h; } }
+      if (s) { const list = (x) => x.map(lc).join(", "), h = (m.mode === "none" ? T.sNone : m.examples.length ? esc(T.sTrial(list(m.examples))) : m.missing.length ? esc(T.sMiss(list(m.missing), m.isVideo || kind === "fx" || kind === "step")) : m.few.length ? esc(T.sFew(...m.few[0])) : m.many.length || m.odd.length ? "" : T.sFull) + (st.ai === "web" && m.isVideo ? `<br>${T.webMode} <button type="button" class="k-lk" data-web-off>${T.webOff}</button>` : ""); if (s._h !== h) { s._h = h; s.innerHTML = h; } }
+      // What is odd about the figures stands right under their field.
+      o.side.querySelectorAll("[data-w]").forEach((w) => { const k = w.dataset.w, x = [...m.odd.filter((y) => y.q.k === k).map(T.sOdd), ...m.many.filter((y) => y[3] === k).map((y) => T.sMany(...y))].join(" "); if (w.textContent !== x) { w.textContent = x; w.hidden = !x; fit(); } });
       const e = $("[data-ex]", o.side); if (e) e.innerHTML = exL();
     }
     const all = () => { side(); refresh(); };
