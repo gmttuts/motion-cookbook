@@ -1,6 +1,6 @@
 # Prompt library: AI CSS Animations — Motion Prompts (import notes)
 
-Snapshot date: 2026-12-19. Output: `ai-css-animations.json` (370 items). Prompt text is in English only; `vi` fields are `null` and will be filled by the translation step.
+Snapshot date: 2026-12-19. Output: `ai-css-animations.json` (370 items). The original prompt text is in English. On 2026-12-23 the `vi` text of all 419 prompts was added: translated line by line with Claude Sonnet 5.6, then checked by script (numbers, code, colours, tags and line count match the original). On-screen text stays in English.
 
 ## Method
 

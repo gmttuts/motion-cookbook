@@ -7,7 +7,7 @@
   "license": "CC-BY-4.0",
   "license_url": "https://github.com/w1379/Edinburgh-Through-the-Lens/blob/1bc516634d71f6487d7174be3d831fadf5babc07/LICENSE",
   "license_evidence": "README: original models, renders, film, score and mix are CC BY 4.0, commercial use allowed; code and documentation text are MIT.",
-  "attribution": "From w1379/Edinburgh-Through-the-Lens, CC-BY-4.0, © 2026 w1379",
+  "attribution": "From w1379/Edinburgh-Through-the-Lens, CC-BY-4.0, © 2026 w1379. Vietnamese translation by Motion Cookbook",
   "snapshot": {
    "date": "2026-12-23",
    "commit": "1bc516634d71f6487d7174be3d831fadf5babc07"
