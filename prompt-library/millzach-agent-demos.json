@@ -35,7 +35,7 @@
    "license": "MIT",
    "license_evidence": "LICENSE at commit 024bbbf6b99159c294304563473d6f21853ec23b",
    "engines": [
-    "other"
+    "blender"
    ],
    "focus": [
     "3d",
@@ -75,7 +75,7 @@
    "license": "MIT",
    "license_evidence": "LICENSE at commit 024bbbf6b99159c294304563473d6f21853ec23b",
    "engines": [
-    "other"
+    "blender"
    ],
    "focus": [
     "3d",

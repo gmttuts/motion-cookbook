@@ -562,7 +562,7 @@ a.link:hover{text-decoration:underline}
 .sk1-v video{width:100%;height:100%;object-fit:cover}
 .sk1-v button{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(10,10,12,.62);color:#fff;display:grid;place-items:center}
 .sk1-v button:focus-visible{outline-color:#fff}
-.sk2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 32px;min-height:196px}
+.sk2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 32px;min-height:196px}
 .sk2 li{display:grid;grid-template-rows:subgrid;grid-row:span 5;justify-items:start;align-content:start;row-gap:5px;padding-top:15px;border-top:1px solid var(--ink-3);font-size:14.5px;line-height:1.5;color:var(--ink-2)}
 .sk2 h3{font-size:17px;line-height:1.3;font-weight:700;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
 .sk2 .by{font-size:14px;color:var(--ink-3)}
@@ -575,6 +575,7 @@ a.link:hover{text-decoration:underline}
 .dp details summary{font-size:13px;color:var(--ink-3);cursor:pointer;width:max-content;max-width:100%}
 .dp details p{margin-top:6px;font-size:13px;color:var(--ink-2)}
 .empty-st .go{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+@media (min-width:1021px){.sk2 li:nth-child(n+4){margin-top:22px}}
 @media (max-width:1020px){.sk1{grid-template-columns:minmax(0,1fr);gap:26px}.sk1 figure{max-width:640px}.sk2{grid-template-columns:1fr 1fr}.sk2 li:nth-child(n+3){margin-top:18px}}
 @media (max-width:640px){
   .sk-top{padding-bottom:20px}
@@ -871,10 +872,10 @@ const S = {
 };
 const L = {
   focus: {
-    vi: { "ui-animation": "Hoạt ảnh giao diện", "kinetic-type": "Chữ động", general: "Đa dụng", explainer: "Video giải thích", "3d": "3D", "ui-demo": "Demo giao diện", charts: "Biểu đồ", "launch-video": "Video ra mắt", transition: "Chuyển cảnh", logo: "Logo", background: "Nền động", captions: "Phụ đề", showreel: "Showreel", "social-vertical": "Video dọc", editing: "Dựng video", principles: "Nguyên lý motion" },
-    en: { "ui-animation": "UI animation", "kinetic-type": "Kinetic type", general: "General", explainer: "Explainer", "3d": "3D", "ui-demo": "UI demo", charts: "Charts", "launch-video": "Launch video", transition: "Transition", logo: "Logo", background: "Background", captions: "Captions", showreel: "Showreel", "social-vertical": "Vertical social", editing: "Editing", principles: "Motion principles" },
+    vi: { "ui-animation": "Hoạt ảnh giao diện", "kinetic-type": "Chữ động", general: "Đa dụng", explainer: "Video giải thích", saas: "Video phần mềm (SaaS)", "3d": "3D", "ui-demo": "Demo giao diện", charts: "Biểu đồ", "launch-video": "Video ra mắt", transition: "Chuyển cảnh", logo: "Logo", background: "Nền động", captions: "Phụ đề", showreel: "Showreel", "social-vertical": "Video dọc", editing: "Dựng video", principles: "Nguyên lý motion" },
+    en: { "ui-animation": "UI animation", "kinetic-type": "Kinetic type", general: "General", explainer: "Explainer", saas: "Software (SaaS) video", "3d": "3D", "ui-demo": "UI demo", charts: "Charts", "launch-video": "Launch video", transition: "Transition", logo: "Logo", background: "Background", captions: "Captions", showreel: "Showreel", "social-vertical": "Vertical social", editing: "Editing", principles: "Motion principles" },
   },
-  engine: { canvas: "Canvas 2D", "html-css": "HTML/CSS", three: "Three.js", svg: "SVG", gsap: "GSAP", other: { vi: "Khác", en: "Other" }, remotion: "Remotion", manim: "Manim", hyperframes: "HyperFrames", ffmpeg: "FFmpeg", "motion-dev": "Motion", blender: "Blender", lottie: "Lottie", rive: "Rive", "after-effects": "After Effects", davinci: "DaVinci Resolve", capcut: "CapCut", premiere: "Premiere Pro", openmotion: "OpenMotion", "motion-canvas": "Motion Canvas", mixed: { vi: "Nhiều engine", en: "Mixed" }, fframes: "fframes" },
+  engine: { canvas: "Canvas 2D", "html-css": "HTML/CSS", three: "Three.js", svg: "SVG", gsap: "GSAP", other: { vi: "Khác", en: "Other" }, remotion: "Remotion", manim: "Manim", hyperframes: "HyperFrames", ffmpeg: "FFmpeg", "motion-dev": "Motion", blender: "Blender", lottie: "Lottie", rive: "Rive", "after-effects": "After Effects", davinci: "DaVinci Resolve", capcut: "CapCut", premiere: "Premiere Pro", openmotion: "OpenMotion", "motion-canvas": "Motion Canvas", unity: "Unity", mixed: { vi: "Nhiều engine", en: "Mixed" }, fframes: "fframes" },
   agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Grok Build (Cursor)", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
   kind: {
     vi: { skill: "skill", "skill-pack": "bộ skill", plugin: "plugin", toolkit: "bộ công cụ", mcp: "MCP", gallery: "thư viện video", "prompt-repo": "kho GitHub", "awesome-list": "danh sách awesome", "template-pack": "bộ template", marketplace: "chợ prompt", newsletter: "bản tin", showcase: "trưng bày" },
@@ -893,7 +894,7 @@ const L = {
   },
   madeShort: { vi: { rendered: "render từ mã MIT của tác giả", "author-film": "phim của tác giả", "recorded-demo": "demo do tác giả ghi", "author-gif": "cắt từ GIF của tác giả" }, en: { rendered: "rendered from author's MIT code", "author-film": "author's film", "recorded-demo": "author's recorded demo", "author-gif": "cut from author's GIF" } },
   langName: { vi: { en: "tiếng Anh", pt: "tiếng Bồ Đào Nha", zh: "tiếng Trung", vi: "tiếng Việt", ja: "tiếng Nhật" }, en: { en: "English", pt: "Portuguese", zh: "Chinese", vi: "Vietnamese", ja: "Japanese" } },
-  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library", "snow-globe": "Snow Globe", "cab-9-chase": "Cab 9 Chase", "millzach-agent-demos": "Agent demos", "film-director": "film-director", "lumreels": "LumReels", "hyperframes-templates": "HyperFrames", "chatgpt-launch-video": "chatgpt-launch-video", "video-gen": "Video-Gen", "astra-ghost-corridor": "Ghost corridor", "unbuilt-empires": "Unbuilt Empires", "edinburgh-lens": "Edinburgh Through the Lens", "kowloon-1989": "Kowloon 1989", "openengineering": "OpenEngineering", "astra-studies": "Astra Studies", "cpp-3d-styles": "C++ 3D Styles", "animation-styles": "Animation Styles", "launch-video-skills": "Launch Video Skills", "astra-animation-styles": "Astra Animation Styles", "dinggao-ui": "Dinggao UI", instalanding: "InstaLanding", claymation: "Claymation", "opus-motion-library": "Opus Motion Library", kokonutui: "Kokonut UI", "html-ppt-skill": "HTML PPT", "code-animation-skill": "Code Animation" },
+  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library", "snow-globe": "Snow Globe", "cab-9-chase": "Cab 9 Chase", "millzach-agent-demos": "Agent demos", "film-director": "film-director", "lumreels": "LumReels", "hyperframes-templates": "HyperFrames", "chatgpt-launch-video": "chatgpt-launch-video", "video-gen": "Video-Gen", "astra-ghost-corridor": "Ghost corridor", "unbuilt-empires": "Unbuilt Empires", "edinburgh-lens": "Edinburgh Through the Lens", "kowloon-1989": "Kowloon 1989", "openengineering": "OpenEngineering", "astra-studies": "Astra Studies", "cpp-3d-styles": "C++ 3D Styles", "animation-styles": "Animation Styles", "launch-video-skills": "Launch Video Skills", "astra-animation-styles": "Astra Animation Styles", "dinggao-ui": "Dinggao UI", instalanding: "InstaLanding", claymation: "Claymation", "opus-motion-library": "Opus Motion Library", kokonutui: "Kokonut UI", "html-ppt-skill": "HTML PPT", "code-animation-skill": "Code Animation", "saas-motion-kit": "SaaS Motion Kit", "blender-film-making": "Blender Film Making" },
   lic: { "CC0-1.0": "CC0 1.0", "CC-BY-4.0": "CC BY 4.0" },
 };
 let lang = params().get("lang") === "en" ? "en" : "vi";
@@ -1332,7 +1333,7 @@ Object.assign(MC.S.vi, {
   "sk.searchLabel": "Tìm skill", "sk.ph": "Tìm tên, tác giả, công nghệ…", "sk.filters": "Bộ lọc", "sk.sort": "Sắp xếp", "sk.view": "Kiểu xem", "sk.list": "Danh sách", "sk.grid": "Lưới", "sk.clear": "Xoá tất cả",
   "sk.note": "Motion Cookbook chỉ liên kết tới các mục này và tự viết phần mô tả; nội dung thuộc về tác giả. Số sao, lượt cài và ngày cập nhật lấy từ GitHub và skills.sh vào ngày kiểm tra.", "sk.method": "Phương pháp →",
   cnt: (n, o, i, d) => [`<b>${o}</b> chính hãng`, `<b>${i}</b> cài bằng một dòng`, `kiểm tra <b>${d}</b>`],
-  allAg: "Tất cả", moreAg: "Trợ lý khác", fKind: "Loại", fEngine: "Công nghệ", fLic: "Giấy phép", fPrice: "Giá", fOfficial: "Chỉ chính hãng", fInstall: "Có lệnh cài",
+  allAg: "Tất cả", moreAg: "Trợ lý khác", fUse: "Dùng cho", fKind: "Loại", fEngine: "Công nghệ", fLic: "Giấy phép", fPrice: "Giá", fOfficial: "Chỉ chính hãng", fInstall: "Có lệnh cài",
   sRec: "Đề xuất", sStars: "Nhiều sao nhất", sInst: "Nhiều lượt cài nhất", sUpd: "Cập nhật gần đây",
   cName: "Tên", cAgents: "Chạy trên", cStars: "Sao", cInst: "Lượt cài", cUpd: "Cập nhật", cLic: "Giấy phép",
   res: (n) => `${n} mục`, showing: (a, b, n) => `${a}–${b} trên ${n}`, loadMore: (k) => `Tải thêm ${k}`, showN: (n) => `Xem ${n} mục`,
@@ -1361,7 +1362,7 @@ Object.assign(MC.S.en, {
   "sk.searchLabel": "Search skills", "sk.ph": "Search name, author, technology…", "sk.filters": "Filters", "sk.sort": "Sort", "sk.view": "View", "sk.list": "List", "sk.grid": "Grid", "sk.clear": "Clear all",
   "sk.note": "Motion Cookbook only links to these items and writes its own descriptions; their content belongs to their authors. Stars, installs and update dates come from GitHub and skills.sh on the check date.", "sk.method": "Method →",
   cnt: (n, o, i, d) => [`<b>${o}</b> official`, `<b>${i}</b> one-line installs`, `checked <b>${d}</b>`],
-  allAg: "All", moreAg: "Other assistants", fKind: "Kind", fEngine: "Technology", fLic: "Licence", fPrice: "Price", fOfficial: "Official only", fInstall: "Has install command",
+  allAg: "All", moreAg: "Other assistants", fUse: "Good for", fKind: "Kind", fEngine: "Technology", fLic: "Licence", fPrice: "Price", fOfficial: "Official only", fInstall: "Has install command",
   sRec: "Recommended", sStars: "Most stars", sInst: "Most installs", sUpd: "Recently updated",
   cName: "Name", cAgents: "Runs in", cStars: "Stars", cInst: "Installs", cUpd: "Updated", cLic: "Licence",
   res: (n) => `${n} items`, showing: (a, b, n) => `${a}–${b} of ${n}`, loadMore: (k) => `Load ${k} more`, showN: (n) => `Show ${n} items`,
@@ -1376,8 +1377,8 @@ Object.assign(L.caution.en, { telemetry: "sends usage statistics, can opt out" }
 Object.assign(L.agent, { "any-agent-skills": { vi: "Mọi trợ lý có skill", en: "Any with skills" }, "any-mcp-client": { vi: "Mọi app có MCP", en: "Any app with MCP" } });
 const MAIN_AG = ["claude-code", "codex", "cursor", "gemini-cli"];
 const PAGE = 40;
-const FAC = { kind: (s) => [s.kind], engine: (s) => s.engines, lic: (s) => [s.license_group], price: (s) => [s.price] };
-const st = { q: "", agent: "", kind: [], engine: [], lic: [], price: [], official: false, install: false, sort: "rec", view: "list", id: null, shown: PAGE };
+const FAC = { use: (s) => s.focus, kind: (s) => [s.kind], engine: (s) => s.engines, lic: (s) => [s.license_group], price: (s) => [s.price] };
+const st = { q: "", agent: "", use: [], kind: [], engine: [], lic: [], price: [], official: false, install: false, sort: "rec", view: "list", id: null, shown: PAGE };
 let items = [], filtered = [], docs;
 
 function readURL() { const p = MC.params(); st.q = p.get("q") || ""; st.agent = p.get("agent") || ""; for (const k of Object.keys(FAC)) st[k] = (p.get(k) || "").split(",").filter(Boolean); st.official = p.get("official") === "1"; st.install = p.get("install") === "1"; st.sort = p.get("sort") || "rec"; st.view = p.get("view") || "list"; st.id = p.get("id"); }
@@ -1392,7 +1393,7 @@ function pass(s, skip) {
 }
 function counts(f) { const c = {}; for (const s of items) { if (!matchQ(s) || !pass(s, f)) continue; const vals = f === "agent" ? s.agents : FAC[f](s); for (const v of vals) c[v] = (c[v] || 0) + 1; } return c; }
 const sorters = { rec: (a, b) => a._i - b._i, stars: (a, b) => (b.stars ?? -1) - (a.stars ?? -1), inst: (a, b) => (b.installs ?? -1) - (a.installs ?? -1), upd: (a, b) => (b.last_update || "").localeCompare(a.last_update || "") || a._i - b._i };
-const activeN = () => st.kind.length + st.engine.length + st.lic.length + st.price.length + (st.official ? 1 : 0) + (st.install ? 1 : 0);
+const activeN = () => st.use.length + st.kind.length + st.engine.length + st.lic.length + st.price.length + (st.official ? 1 : 0) + (st.install ? 1 : 0);
 
 function render() {
   filtered = items.filter((s) => matchQ(s) && pass(s)).sort(sorters[st.sort]); writeURL();
@@ -1408,14 +1409,15 @@ function render() {
     <div class="dd"><button class="btn ddbtn${otherOn ? " tog" : ""}" ${otherOn ? 'aria-pressed="true"' : ""} type="button" data-menu="ag" aria-haspopup="menu" aria-expanded="false">${esc(otherOn ? lab("agent", st.agent) : t("moreAg"))}<svg class="ic chev"><use href="#i-chev"/></svg></button>
     <div class="menu" role="menu" id="menu-ag">${others.map((a) => `<button class="mi" role="menuitemradio" type="button" data-agent="${a}" aria-checked="${st.agent === a}"><span class="box"><svg class="ic"><use href="#i-check"/></svg></span>${esc(lab("agent", a))}<span class="n">${ac[a] || 0}</span></button>`).join("")}</div></div>`;
   // dropdown filters (desktop)
+  const uses = ["saas", ...["explainer", "launch-video", "ui-demo", "social-vertical", "3d", "ui-animation", "charts", "captions", "kinetic-type", "editing", "logo", "principles", "showreel", "genai-video", "general"].filter((u) => items.some((s) => s.focus.includes(u)))];
   const engs = [...new Set(items.flatMap((s) => s.engines))].sort((a, b) => items.filter((s) => s.engines.includes(b)).length - items.filter((s) => s.engines.includes(a)).length);
   const dd = (k, title, vals, label) => { const c = counts(k); const on = st[k].length; return `<div class="dd"><button class="btn ddbtn" type="button" data-menu="${k}" aria-haspopup="menu" aria-expanded="false">${esc(title)}${on ? `<span class="n">${on}</span>` : ""}<svg class="ic chev"><use href="#i-chev"/></svg></button><div class="menu" role="menu" id="menu-${k}" style="${k === "engine" ? "max-height:360px;overflow-y:auto" : ""}">${vals.map((v) => `<button class="mi" role="menuitemcheckbox" type="button" data-f="${k}" data-v="${v}" aria-checked="${st[k].includes(v)}"${!c[v] && !st[k].includes(v) ? ' aria-disabled="true"' : ""}><span class="box"><svg class="ic"><use href="#i-check"/></svg></span>${k === "engine" ? MC_TOOL(v, true) : ""}${esc(label(v))}<span class="n">${c[v] || 0}</span></button>`).join("")}</div></div>`; };
   const kinds = ["plugin", "skill", "mcp", "skill-pack", "toolkit"];
-  $("#dds").innerHTML = dd("kind", t("fKind"), kinds, (v) => lab("kind", v)) + dd("engine", t("fEngine"), engs, (v) => lab("engine", v)) + dd("lic", t("fLic"), ["permissive", "copyleft", "other", "none"], (v) => lab("licGroupLong", v)) + dd("price", t("fPrice"), ["free", "freemium", "paid"], (v) => lab("price", v)) +
+  $("#dds").innerHTML = dd("use", t("fUse"), uses, (v) => lab("focus", v)) + dd("kind", t("fKind"), kinds, (v) => lab("kind", v)) + dd("engine", t("fEngine"), engs, (v) => lab("engine", v)) + dd("lic", t("fLic"), ["permissive", "copyleft", "other", "none"], (v) => lab("licGroupLong", v)) + dd("price", t("fPrice"), ["free", "freemium", "paid"], (v) => lab("price", v)) +
     `<button class="btn tog" type="button" data-tog="official" aria-pressed="${st.official}"><svg class="ic"><use href="#i-shield"/></svg>${esc(t("fOfficial"))}</button><button class="btn tog" type="button" data-tog="install" aria-pressed="${st.install}"><svg class="ic"><use href="#i-term"/></svg>${esc(t("fInstall"))}</button>`;
   // mobile filter sheet
   const sec = (k, title, vals, label) => { const c = counts(k); return `<h3>${esc(title)}</h3><div class="opts">${vals.map((v) => `<button class="chip" type="button" data-f="${k}" data-v="${v}" aria-pressed="${st[k].includes(v)}">${k === "engine" ? MC_TOOL(v) : ""}${esc(label(v))}<span class="n">${c[v] || 0}</span></button>`).join("")}</div>`; };
-  $("#fs-body").innerHTML = `<h3>${esc(t("cAgents"))}</h3><div class="opts"><button class="chip" type="button" data-agent="" aria-pressed="${!st.agent}">${esc(t("allAg"))}<span class="n">${allN}</span></button>${[...MAIN_AG, ...others].map((a) => `<button class="chip" type="button" data-agent="${a}" aria-pressed="${st.agent === a}">${MC_AGENT(a)}${esc(lab("agent", a))}<span class="n">${ac[a] || 0}</span></button>`).join("")}</div><h3>${esc(t("sk.sort"))}</h3><div class="opts">${Object.keys(sorters).map((k) => `<button class="chip" type="button" data-sort="${k}" aria-pressed="${st.sort === k}">${esc(t({ rec: "sRec", stars: "sStars", inst: "sInst", upd: "sUpd" }[k]))}</button>`).join("")}</div><div class="opts" style="margin-top:14px"><button class="chip" type="button" data-tog="official" aria-pressed="${st.official}">${esc(t("fOfficial"))}</button><button class="chip" type="button" data-tog="install" aria-pressed="${st.install}">${esc(t("fInstall"))}</button></div>` + sec("kind", t("fKind"), kinds, (v) => lab("kind", v)) + sec("lic", t("fLic"), ["permissive", "copyleft", "other", "none"], (v) => lab("licGroupLong", v)) + sec("price", t("fPrice"), ["free", "freemium", "paid"], (v) => lab("price", v)) + sec("engine", t("fEngine"), engs, (v) => lab("engine", v));
+  $("#fs-body").innerHTML = `<h3>${esc(t("cAgents"))}</h3><div class="opts"><button class="chip" type="button" data-agent="" aria-pressed="${!st.agent}">${esc(t("allAg"))}<span class="n">${allN}</span></button>${[...MAIN_AG, ...others].map((a) => `<button class="chip" type="button" data-agent="${a}" aria-pressed="${st.agent === a}">${MC_AGENT(a)}${esc(lab("agent", a))}<span class="n">${ac[a] || 0}</span></button>`).join("")}</div><h3>${esc(t("sk.sort"))}</h3><div class="opts">${Object.keys(sorters).map((k) => `<button class="chip" type="button" data-sort="${k}" aria-pressed="${st.sort === k}">${esc(t({ rec: "sRec", stars: "sStars", inst: "sInst", upd: "sUpd" }[k]))}</button>`).join("")}</div><div class="opts" style="margin-top:14px"><button class="chip" type="button" data-tog="official" aria-pressed="${st.official}">${esc(t("fOfficial"))}</button><button class="chip" type="button" data-tog="install" aria-pressed="${st.install}">${esc(t("fInstall"))}</button></div>` + sec("use", t("fUse"), uses, (v) => lab("focus", v)) + sec("kind", t("fKind"), kinds, (v) => lab("kind", v)) + sec("lic", t("fLic"), ["permissive", "copyleft", "other", "none"], (v) => lab("licGroupLong", v)) + sec("price", t("fPrice"), ["free", "freemium", "paid"], (v) => lab("price", v)) + sec("engine", t("fEngine"), engs, (v) => lab("engine", v));
   $("#fs-done").textContent = t("showN", n);
   $("#fbtn-n").textContent = activeN() ? `(${activeN()})` : "";
   $("#sort").innerHTML = Object.keys(sorters).map((k) => `<option value="${k}"${st.sort === k ? " selected" : ""}>${esc(t({ rec: "sRec", stars: "sStars", inst: "sInst", upd: "sUpd" }[k]))}</option>`).join("");
@@ -1424,7 +1426,7 @@ function render() {
   const chips = [];
   if (st.q) chips.push(["q", st.q, `“${st.q}”`]);
   if (st.agent) chips.push(["agent", st.agent, lab("agent", st.agent)]);
-  st.kind.forEach((v) => chips.push(["kind", v, lab("kind", v)])); st.engine.forEach((v) => chips.push(["engine", v, lab("engine", v)])); st.lic.forEach((v) => chips.push(["lic", v, lab("licGroup", v)])); st.price.forEach((v) => chips.push(["price", v, lab("price", v)]));
+  st.use.forEach((v) => chips.push(["use", v, lab("focus", v)])); st.kind.forEach((v) => chips.push(["kind", v, lab("kind", v)])); st.engine.forEach((v) => chips.push(["engine", v, lab("engine", v)])); st.lic.forEach((v) => chips.push(["lic", v, lab("licGroup", v)])); st.price.forEach((v) => chips.push(["price", v, lab("price", v)]));
   if (st.official) chips.push(["official", "1", t("fOfficial")]); if (st.install) chips.push(["install", "1", t("fInstall")]);
   $("#act").innerHTML = `<span class="count"><b>${n}</b> ${MC.lang === "vi" ? "mục" : "items"}</span>` + chips.map(([k, v, l]) => `<button class="chip" type="button" data-rm="${k}" data-v="${esc(v)}" aria-label="${MC.lang === "vi" ? "Bỏ bộ lọc" : "Remove filter"} ${esc(l)}">${esc(l)}<svg class="ic x"><use href="#i-x"/></svg></button>`).join("") + (chips.length ? `<button class="clear" type="button" data-clear>${esc(t("sk.clear"))}</button>` : "");
   // results
@@ -1483,6 +1485,8 @@ const AI_STEPS = {
 const AI_KEY = window.MC_KIT?.AI_KEY || "mc-ai";
 let ai = ""; try { ai = (localStorage.getItem(AI_KEY) || "").replace(/"/g, ""); } catch {} if (!AI[ai]) ai = "";
 const PICKS = [
+  ["saas-motion-kit", { vi: ["Video giải thích phần mềm (SaaS)", "110 phong cách kể chuyện sản phẩm, duyệt từng bước từ kịch bản tới phim."], en: ["Software (SaaS) explainers", "110 ways to tell a product's story, with your approval at each step from script to film."] }],
+  ["blender-film-making", { vi: ["Phim hoạt hình 3D bằng Blender", "Kể một câu chuyện nhỏ, nhận phim 10 đến 20 giây. Cần cài Blender, miễn phí."], en: ["3D animated films in Blender", "Tell a tiny story and get a 10 to 20-second film. Needs Blender, which is free."] }],
   ["charlie947-motion-graphics-skills", { vi: ["Video ra mắt và biểu đồ động", "15 skill: hỏi về thương hiệu, viết đề bài, dựng phim ra mắt, làm biểu đồ động."], en: ["Launch videos and moving charts", "15 skills: ask about your brand, write the brief, build launch films and animated charts."] }],
   ["emilkowalski-skills", { vi: ["Nút, menu và hiệu ứng web", "Tạo, rà soát và gỡ bớt hoạt ảnh trên giao diện web."], en: ["Buttons, menus and web effects", "Create, review and trim the animation in a web interface."] }],
   ["lottiefiles-motion-design-skill", { vi: ["Chuyển động nhìn tự nhiên hơn", "Nguyên lý về thời lượng, độ nảy và dàn nhịp, của chính hãng LottieFiles."], en: ["Movement that feels natural", "Principles of timing, easing and choreography, from LottieFiles itself."] }],

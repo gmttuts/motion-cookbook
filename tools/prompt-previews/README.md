@@ -21,6 +21,8 @@ A preview is only made when it shows the source's own work, not our guess at it:
 | GovinduSasanka/opus-motion-library (MIT) | We render each motion from the author's Remotion code with its default settings, 854x480, 30 fps, at most 10 seconds. | `render-opus-motions.mjs <checkout>` |
 | kokonut-labs/kokonutui (MIT, free components) | The demo on each component's docs page, on a virtual clock in headless Chrome with a scripted pointer; small parts are shown larger. | `kokonut-harness.py`, then `record-kokonut.mjs <address>` |
 | lewislulu/html-ppt-skill, krisuuu2/code-animation-skill (MIT) | Each slide effect alone on a dark page with its default colours; the four films are drawn one exact frame after another. | `record-canvas.mjs <folder with both checkouts>` |
+| tugrawork-creator/saas-motion-kit (MIT) | Seven are the author's finished films, muted, from the repository's releases. For the other 103 we photograph the four key frames on the author's theme page and show them one after another. | `saas-key-frames.mjs <checkout>` |
+| manfye/blender-film-making (films CC BY 4.0) | The author's three films, muted, 960 px wide. | ffmpeg |
 
 Not done: AI CSS Animations (the site's videos are not covered by its CC0 statement for prompts, so they
 are linked, not copied), youtube-ai-motion-graphics, film-director and athemeroy (pipeline and research prompts, no

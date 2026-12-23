@@ -138,6 +138,8 @@ The exact commit of each is in `source.snapshot.commit` of its JSON file; licenc
 | kokonutui | kokonut-labs/kokonutui | MIT, the free components only | 53 components; the prompts are ours, the code is linked. Demos with stock photos, avatars, brand logos or a real film title are left out |
 | html-ppt-skill | lewislulu/html-ppt-skill | MIT | 17 of 20 canvas effects; the prompts are ours, the code is linked |
 | code-animation-skill | krisuuu2/code-animation-skill | MIT | its four finished films; the prompts are ours, written from the code |
+| saas-motion-kit | tugrawork-creator/saas-motion-kit | MIT (fonts OFL, not copied) | all 110 themes; the prompts join the author's theme data, page texts and our frame for a 45-second explainer |
+| blender-film-making | manfye/blender-film-making | code MIT, films CC BY 4.0 | its three finished films; the prompts are ours, written from the films and their code |
 
 LumReels sample videos are not in its repository. We take them as MIT because the page that shows them says "© 2026 Lumtek · Giấy phép MIT" and THIRD_PARTY_NOTICES.md says the demo media are renders made by LumReels itself. If Lumtek disagrees, remove `media/lumreels/` and its entries in `previews.json`.
 

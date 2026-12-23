@@ -164,7 +164,7 @@
    "license_evidence": "LICENSE at commit cf970396622ebe3e0338f5db5678c0614fc99a76",
    "engines": [
     "three",
-    "other"
+    "blender"
    ],
    "focus": [
     "3d"

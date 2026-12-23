@@ -128,7 +128,8 @@
    "launch-video",
    "explainer",
    "captions",
-   "editing"
+   "editing",
+   "saas"
   ],
   "install": "claude plugin marketplace add heygen-com/hyperframes && claude plugin install hyperframes@hyperframes",
   "install_by": {
@@ -743,7 +744,8 @@
    "ffmpeg"
   ],
   "focus": [
-   "launch-video"
+   "launch-video",
+   "saas"
   ],
   "install": "/plugin marketplace add Leonxlnx/cinetic && /plugin install cinetic@cinetic",
   "install_by": {
@@ -1089,7 +1091,8 @@
   "focus": [
    "general",
    "explainer",
-   "ui-demo"
+   "ui-demo",
+   "saas"
   ],
   "install": "git clone https://github.com/digitalsamba/agent-video-toolkit.git",
   "license": "MIT",
@@ -1185,7 +1188,8 @@
    "launch-video",
    "charts",
    "explainer",
-   "kinetic-type"
+   "kinetic-type",
+   "saas"
   ],
   "install": "npx skills add charlie947/motion-graphics-skills",
   "license": "MIT",
@@ -1990,7 +1994,8 @@
   ],
   "focus": [
    "launch-video",
-   "principles"
+   "principles",
+   "saas"
   ],
   "install": "cp -r motion-video-kit/business-motion-film ~/.claude/skills/",
   "license": "MIT",
@@ -2073,7 +2078,8 @@
   "focus": [
    "explainer",
    "ui-demo",
-   "captions"
+   "captions",
+   "saas"
   ],
   "install": "/plugin marketplace add vincentsch/explainroo && /plugin install explainroo@explainroo",
   "install_by": {
@@ -2327,7 +2333,8 @@
   ],
   "focus": [
    "launch-video",
-   "ui-demo"
+   "ui-demo",
+   "saas"
   ],
   "install": "npx skills add https://github.com/op7418/guizang-product-video-skill --skill guizang-product-video-skill",
   "license": "AGPL-3.0",
@@ -5418,5 +5425,1661 @@
    "https://github.com/linyi-ui/ui-motion-skill"
   ],
   "checked": "2026-12-24"
+ },
+ {
+  "id": "saas-motion-kit",
+  "kind": "plugin",
+  "name": "SaaS Motion Kit",
+  "url": "https://github.com/tugrawork-creator/saas-motion-kit",
+  "repo": "tugrawork-creator/saas-motion-kit",
+  "author": "tugrawork-creator",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "hyperframes",
+   "gsap",
+   "html-css"
+  ],
+  "focus": [
+   "saas",
+   "explainer",
+   "launch-video",
+   "ui-demo"
+  ],
+  "install": "/plugin marketplace add tugrawork-creator/saas-motion-kit && /plugin install saas-motion-kit@saas-motion-kit",
+  "license": "MIT",
+  "price": "free",
+  "stars": 361,
+  "installs": null,
+  "last_update": "2026-12-13",
+  "archived": false,
+  "size": "2 skills, 110 themes, 24 transitions",
+  "notability": "Made only for software products; each film must differ from the last.",
+  "summary": {
+   "vi": "Chuyên làm video cho sản phẩm phần mềm: 7 bước có duyệt, 110 phong cách, 24 kiểu chuyển cảnh. Cần cài thêm HyperFrames. Cả 110 phong cách đã có prompt trong kho.",
+   "en": "Made for software product videos: 7 steps with approvals, 110 styles, 24 transitions. Also needs HyperFrames. All 110 styles have a prompt in our library."
+  },
+  "evidence": [
+   "https://github.com/tugrawork-creator/saas-motion-kit"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "bb-video",
+  "kind": "skill",
+  "name": "BB-Video",
+  "url": "https://github.com/BubbleBrainBB/BB-Video",
+  "repo": "BubbleBrainBB/BB-Video",
+  "author": "Dylan Deng",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css",
+   "canvas",
+   "three",
+   "ffmpeg"
+  ],
+  "focus": [
+   "saas",
+   "explainer",
+   "launch-video"
+  ],
+  "install": "npx skills add BubbleBrainBB/BB-Video",
+  "license": "MIT",
+  "price": "free",
+  "stars": 322,
+  "installs": null,
+  "last_update": "2026-12-22",
+  "archived": false,
+  "size": "1 skill, 47 styles",
+  "notability": "Narrated explainers and product promos in one skill; no accounts or keys.",
+  "summary": {
+   "vi": "Làm video giải thích có giọng đọc và video giới thiệu sản phẩm theo 47 phong cách. Không cần tài khoản hay khoá API.",
+   "en": "Makes narrated explainers and product promos in 47 styles. No account or API key needed."
+  },
+  "evidence": [
+   "https://github.com/BubbleBrainBB/BB-Video"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "remotion-cinematic",
+  "kind": "toolkit",
+  "name": "Remotion Cinematic",
+  "url": "https://github.com/codeverbojan/remotion-cinematic",
+  "repo": "codeverbojan/remotion-cinematic",
+  "author": "codeverbojan",
+  "official": false,
+  "agents": [
+   "any"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "saas",
+   "ui-demo",
+   "launch-video"
+  ],
+  "install": "git clone https://github.com/codeverbojan/remotion-cinematic.git my-video",
+  "license": "MIT",
+  "price": "free",
+  "stars": 29,
+  "installs": null,
+  "last_update": "2026-11-04",
+  "archived": false,
+  "size": "3 presets: feature, walkthrough, before/after",
+  "notability": "Turns screenshots or recordings of an app into a demo video.",
+  "summary": {
+   "vi": "Đưa ảnh chụp hoặc bản quay màn hình ứng dụng vào, nhận video demo 15, 20 hoặc 30 giây. Không cần khoá API.",
+   "en": "Give it screenshots or recordings of your app and get a 15, 20 or 30-second demo video. No API key needed."
+  },
+  "evidence": [
+   "https://github.com/codeverbojan/remotion-cinematic"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "iart-explainer-video-skills",
+  "kind": "skill-pack",
+  "name": "iart.ai Explainer Video Skills",
+  "url": "https://github.com/iart-ai/explainer-video-skills",
+  "repo": "iart-ai/explainer-video-skills",
+  "author": "iart.ai",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion",
+   "html-css"
+  ],
+  "focus": [
+   "saas",
+   "explainer"
+  ],
+  "install": "npx skills add iart-ai/explainer-video-skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 293,
+  "installs": null,
+  "last_update": "2026-12-08",
+  "archived": false,
+  "size": "6 skills",
+  "notability": "One of the iart.ai packs, only for explainers.",
+  "summary": {
+   "vi": "6 skill viết kịch bản, vẽ phân cảnh và dựng video giải thích có lời, sơ đồ động, hình khối isometric, video ra mắt kho mã.",
+   "en": "6 skills to script, storyboard and build narrated explainers, moving diagrams, isometric scenes and repo launch videos."
+  },
+  "evidence": [
+   "https://github.com/iart-ai/explainer-video-skills"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "clueso-skills",
+  "kind": "skill-pack",
+  "name": "Clueso Skills",
+  "url": "https://github.com/clueso-ai/skills",
+  "repo": "clueso-ai/skills",
+  "author": "Clueso",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "other"
+  ],
+  "focus": [
+   "saas",
+   "ui-demo",
+   "editing",
+   "captions"
+  ],
+  "install": "npx skills add clueso-ai/skills",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 32,
+  "installs": null,
+  "last_update": "2026-10-07",
+  "archived": false,
+  "size": "90 skills",
+  "notability": "From a company that makes software walkthrough videos.",
+  "summary": {
+   "vi": "90 skill dựng video hướng dẫn và giới thiệu phần mềm từ bản quay màn hình. Chỉ chạy khi nối với dịch vụ Clueso.",
+   "en": "90 skills that make software tutorials and promos from screen recordings. They only work with the Clueso service connected."
+  },
+  "evidence": [
+   "https://github.com/clueso-ai/skills"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "account",
+   "cloud"
+  ]
+ },
+ {
+  "id": "product-demo-playbook",
+  "kind": "skill",
+  "name": "Showreel: Product Demo Playbook",
+  "url": "https://github.com/Anshgrover23/product-demo-playbook",
+  "repo": "Anshgrover23/product-demo-playbook",
+  "author": "Ansh Grover",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css",
+   "ffmpeg"
+  ],
+  "focus": [
+   "saas",
+   "ui-demo",
+   "launch-video"
+  ],
+  "install": "npx skills add Anshgrover23/product-demo-playbook",
+  "license": "none",
+  "price": "free",
+  "stars": 8,
+  "installs": null,
+  "last_update": "2026-10-08",
+  "archived": false,
+  "size": "1 skill, templates, a manual",
+  "notability": "Builds the demo from your app's real components.",
+  "summary": {
+   "vi": "Làm video demo 60 giây từ chính mã của ứng dụng: kịch bản, quay màn hình, phụ đề, âm thanh. Tác giả chưa ghi giấy phép.",
+   "en": "Makes a 60-second demo from your app's own code: script, recording, captions, sound. The author states no licence."
+  },
+  "evidence": [
+   "https://github.com/Anshgrover23/product-demo-playbook"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "make-demo-video",
+  "kind": "plugin",
+  "name": "make-demo-video",
+  "url": "https://github.com/muchuanhung/make-demo-video",
+  "repo": "muchuanhung/make-demo-video",
+  "author": "muchuanhung",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "html-css",
+   "ffmpeg"
+  ],
+  "focus": [
+   "saas",
+   "ui-demo"
+  ],
+  "install": "/plugin marketplace add muchuanhung/make-demo-video && /plugin install make-demo-video@make-demo-video",
+  "license": "MIT",
+  "price": "free",
+  "stars": 83,
+  "installs": null,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "1 skill, 4 cuts, 6 styles",
+  "notability": "Has a pane beside the chat to reorder scenes.",
+  "summary": {
+   "vi": "Biến README, trang web hoặc ứng dụng thành video demo ngắn kèm ảnh động GIF. Khung bên cạnh chat để xếp lại cảnh, giao diện tiếng Trung.",
+   "en": "Turns a README, website or app into a short demo video and GIF. A pane beside the chat lets you reorder scenes; its text is in Chinese."
+  },
+  "evidence": [
+   "https://github.com/muchuanhung/make-demo-video"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "name-clash"
+  ]
+ },
+ {
+  "id": "givemotion",
+  "kind": "toolkit",
+  "name": "givemotion",
+  "url": "https://github.com/givemotion/givemotion",
+  "repo": "givemotion/givemotion",
+  "author": "Leonardo Grigorio",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills",
+   "cursor"
+  ],
+  "engines": [
+   "html-css",
+   "other"
+  ],
+  "focus": [
+   "saas",
+   "launch-video",
+   "explainer",
+   "charts",
+   "social-vertical"
+  ],
+  "install": "npx skills add givemotion/givemotion",
+  "license": "MIT",
+  "price": "free",
+  "stars": 606,
+  "installs": null,
+  "last_update": "2026-12-17",
+  "archived": false,
+  "size": "1 skill, a video engine, 22 building blocks",
+  "notability": "A free engine of its own, tested in the open against Remotion and HyperFrames.",
+  "summary": {
+   "vi": "Công cụ dựng video mã nguồn mở, miễn phí, viết riêng cho trợ lý AI: video ra mắt, giải thích, biểu đồ, video dọc.",
+   "en": "A free, open video engine written for AI agents: launch films, explainers, charts and vertical shorts."
+  },
+  "evidence": [
+   "https://github.com/givemotion/givemotion"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "orkas-videostudio",
+  "kind": "toolkit",
+  "name": "OrkasVideoStudio",
+  "url": "https://github.com/Orkas-AI/Orkas-VideoStudio",
+  "repo": "Orkas-AI/Orkas-VideoStudio",
+  "author": "Orkas",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills",
+   "cursor",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "hyperframes",
+   "ffmpeg",
+   "genai-video"
+  ],
+  "focus": [
+   "editing",
+   "launch-video",
+   "captions"
+  ],
+  "install": "npx skills add orkas-ai/orkas-videostudio",
+  "license": "MIT",
+  "price": "free",
+  "stars": 756,
+  "installs": null,
+  "last_update": "2026-12-13",
+  "archived": false,
+  "size": "15 skills, a command-line tool and an MCP server",
+  "notability": "Edits real footage as well as making motion graphics.",
+  "summary": {
+   "vi": "Dựng phim từ bản quay có sẵn, thêm đồ hoạ động, giọng đọc, phụ đề. Phần tạo hình bằng AI cần khoá trả phí riêng.",
+   "en": "Edits your footage and adds motion graphics, narration and captions. AI-generated shots need your own paid keys."
+  },
+  "evidence": [
+   "https://github.com/Orkas-AI/Orkas-VideoStudio"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "runs-code"
+  ]
+ },
+ {
+  "id": "showtime",
+  "kind": "plugin",
+  "name": "showtime",
+  "url": "https://github.com/FavioVazquez/showtime",
+  "repo": "FavioVazquez/showtime",
+  "author": "Favio Vázquez",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills",
+   "cursor"
+  ],
+  "engines": [
+   "html-css",
+   "ffmpeg"
+  ],
+  "focus": [
+   "saas",
+   "launch-video",
+   "explainer",
+   "editing"
+  ],
+  "install": "/plugin marketplace add FavioVazquez/showtime && /plugin install showtime@showtime",
+  "license": "MIT",
+  "price": "free",
+  "stars": 361,
+  "installs": null,
+  "last_update": "2026-10-17",
+  "archived": false,
+  "size": "1 skill, a local video studio",
+  "notability": "Runs without cloud services, keys or uploads.",
+  "install_by": {
+   "any-agent-skills": "npx skills add FavioVazquez/showtime"
+  },
+  "summary": {
+   "vi": "Tả video trong một câu, trợ lý đạo diễn và máy bạn tự xuất: đồ hoạ động, giọng đọc, nhạc, phụ đề. Không gửi gì lên mạng.",
+   "en": "Describe a video in one sentence; the agent directs and your computer renders motion graphics, voice, music and captions. Nothing is uploaded."
+  },
+  "evidence": [
+   "https://github.com/FavioVazquez/showtime"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "animate-cth9191",
+  "kind": "plugin",
+  "name": "animate",
+  "url": "https://github.com/cth9191/animate",
+  "repo": "cth9191/animate",
+  "author": "cth9191",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "canvas",
+   "ffmpeg"
+  ],
+  "focus": [
+   "explainer",
+   "showreel"
+  ],
+  "install": "/plugin marketplace add cth9191/animate && /plugin install animate@animate",
+  "license": "MIT",
+  "price": "free",
+  "stars": 3102,
+  "installs": null,
+  "last_update": "2026-10-05",
+  "archived": false,
+  "size": "1 skill, 7 styles",
+  "notability": "Three cheap approvals before any animation starts.",
+  "summary": {
+   "vi": "Phim ngắn vẽ bằng code theo 7 phong cách như cắt giấy, pixel, sổ tay. Duyệt câu chuyện, hình mẫu và phân cảnh trước khi dựng.",
+   "en": "Short films drawn in code in 7 styles such as cut paper, pixel and sketchbook. You approve story, look and storyboard first."
+  },
+  "evidence": [
+   "https://github.com/cth9191/animate"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "inkworks-skill",
+  "kind": "skill",
+  "name": "Inkworks",
+  "url": "https://github.com/Moh4696/inkworks-skill",
+  "repo": "Moh4696/inkworks-skill",
+  "author": "exploraX",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "three"
+  ],
+  "focus": [
+   "explainer",
+   "3d"
+  ],
+  "install": "npx skills add Moh4696/inkworks-skill",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1159,
+  "installs": null,
+  "last_update": "2026-11-25",
+  "archived": false,
+  "size": "1 skill, 2 layouts",
+  "notability": "Every part moves from one angle, so steps stay exact.",
+  "summary": {
+   "vi": "Trang web 3D giải thích máy móc hoạt động ra sao, vẽ như bản thiết kế có chú thích. Người xem dừng, tua và xoay được.",
+   "en": "3D web pages that show how a machine works, drawn like a labelled technical sheet. Viewers can pause, step and turn it."
+  },
+  "evidence": [
+   "https://github.com/Moh4696/inkworks-skill"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "blueprint-intincrab",
+  "kind": "skill",
+  "name": "Blueprint",
+  "url": "https://github.com/intincrab/blueprint",
+  "repo": "intincrab/blueprint",
+  "author": "intincrab",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "svg",
+   "html-css"
+  ],
+  "focus": [
+   "explainer",
+   "saas"
+  ],
+  "install": "npx skills add intincrab/blueprint",
+  "license": "MIT",
+  "price": "free",
+  "stars": 158,
+  "installs": null,
+  "last_update": "2026-12-15",
+  "archived": false,
+  "size": "1 skill, 21 examples",
+  "notability": "The finished sheet still explains the idea as a still picture.",
+  "summary": {
+   "vi": "Hỏi một thứ hoạt động thế nào, nhận bản vẽ kỹ thuật tự vẽ từng bước. Xuất trang HTML hoặc MP4, không cần khoá API.",
+   "en": "Ask how something works and get a patent-style sheet that draws itself step by step. Saves as HTML or MP4, no API key."
+  },
+  "evidence": [
+   "https://github.com/intincrab/blueprint"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "wrap-anything",
+  "kind": "skill",
+  "name": "Wrap Anything",
+  "url": "https://github.com/Butter-Creatives/wrap-anything",
+  "repo": "Butter-Creatives/wrap-anything",
+  "author": "Butter",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "canvas"
+  ],
+  "focus": [
+   "social-vertical",
+   "charts"
+  ],
+  "install": "npx skills add Butter-Creatives/wrap-anything",
+  "license": "MIT",
+  "price": "free",
+  "stars": 412,
+  "installs": null,
+  "last_update": "2026-12-09",
+  "archived": false,
+  "size": "1 skill, reference sketches from 3 years",
+  "notability": "Year-in-review videos from your own data.",
+  "summary": {
+   "vi": "Biến dữ liệu của bạn thành video dọc tổng kết năm kiểu Spotify Wrapped, xuất 1080x1920. Không liên quan tới Spotify.",
+   "en": "Turns your data into a vertical year-in-review video in the style of Spotify Wrapped, 1080x1920. Not connected to Spotify."
+  },
+  "evidence": [
+   "https://github.com/Butter-Creatives/wrap-anything"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "nocodehack-animation-engine",
+  "kind": "skill",
+  "name": "NoCodeHack Animation Engine",
+  "url": "https://github.com/nocodehack/animation-engine",
+  "repo": "nocodehack/animation-engine",
+  "author": "NoCodeHack",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex"
+  ],
+  "engines": [
+   "other",
+   "ffmpeg"
+  ],
+  "focus": [
+   "social-vertical",
+   "explainer"
+  ],
+  "install": "git clone https://github.com/nocodehack/animation-engine",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 228,
+  "installs": null,
+  "last_update": "2026-12-17",
+  "archived": false,
+  "size": "1 skill, a Python engine",
+  "notability": "Words in the voice-over drive the pictures.",
+  "summary": {
+   "vi": "Kể một câu chuyện, nhận video dọc hoạt hình có giọng đọc và phụ đề khớp từng chữ. Giọng đọc cần tài khoản ElevenLabs.",
+   "en": "Give it a story and get a vertical cartoon with voice and word-timed captions. The voice needs an ElevenLabs account."
+  },
+  "evidence": [
+   "https://github.com/nocodehack/animation-engine"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "account",
+   "runs-code"
+  ]
+ },
+ {
+  "id": "cartoon-shorts-kit",
+  "kind": "skill",
+  "name": "Cartoon Shorts Kit",
+  "url": "https://github.com/WinkLore/cartoon-shorts-kit",
+  "repo": "WinkLore/cartoon-shorts-kit",
+  "author": "WinkLore",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "three",
+   "remotion"
+  ],
+  "focus": [
+   "social-vertical",
+   "3d"
+  ],
+  "install": "git clone https://github.com/WinkLore/cartoon-shorts-kit ~/.claude/skills/cartoon-shorts-kit",
+  "license": "MIT",
+  "price": "free",
+  "stars": 190,
+  "installs": null,
+  "last_update": "2026-12-13",
+  "archived": false,
+  "size": "1 skill, a character system, checkers",
+  "notability": "Scripts measure the camera and every foot contact.",
+  "summary": {
+   "vi": "Phim hoạt hình dọc: nhân vật vẽ phẳng đi lại trong cảnh 3D, có công cụ tự kiểm tra máy quay và bước chân.",
+   "en": "Vertical cartoons with flat drawn characters in a 3D set, plus tools that check the camera and the footsteps."
+  },
+  "evidence": [
+   "https://github.com/WinkLore/cartoon-shorts-kit"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "splat-walkthrough",
+  "kind": "skill",
+  "name": "Splat Walkthrough",
+  "url": "https://github.com/michaelrubloff/splat-walkthrough",
+  "repo": "michaelrubloff/splat-walkthrough",
+  "author": "Michael Rubloff",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion",
+   "hyperframes",
+   "three"
+  ],
+  "focus": [
+   "3d",
+   "general"
+  ],
+  "install": "git clone https://github.com/michaelrubloff/splat-walkthrough ~/.claude/skills/splat-walkthrough",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 183,
+  "installs": null,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "1 skill, 3 engines, 66 patterns",
+  "notability": "Turns a 3D scan of a real place into a walk-through film.",
+  "summary": {
+   "vi": "Biến bản quét 3D một nơi có thật thành video như có người cầm điện thoại đi qua. Tải nặng, cần máy có card đồ hoạ tốt.",
+   "en": "Turns a 3D scan of a real place into a video that looks filmed by someone walking with a phone. Large downloads and a good graphics card needed."
+  },
+  "evidence": [
+   "https://github.com/michaelrubloff/splat-walkthrough"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "runs-code"
+  ]
+ },
+ {
+  "id": "cinematic-deck",
+  "kind": "plugin",
+  "name": "Cinematic Deck",
+  "url": "https://github.com/romanticamaj/cinematic-deck",
+  "repo": "romanticamaj/cinematic-deck",
+  "author": "Gary Hsieh",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex"
+  ],
+  "engines": [
+   "three"
+  ],
+  "focus": [
+   "explainer",
+   "3d"
+  ],
+  "install": "/plugin marketplace add romanticamaj/cinematic-deck && /plugin install cinematic-deck@cinematic-deck",
+  "license": "MIT",
+  "price": "free",
+  "stars": 124,
+  "installs": null,
+  "last_update": "2026-12-10",
+  "archived": false,
+  "size": "1 skill, a ready engine",
+  "notability": "A talk that plays as a film or slide by slide.",
+  "summary": {
+   "vi": "Biến bài nói hoặc bài giảng thành bộ slide như phim 3D, trình bày từng nhịp hoặc cho tự chạy. Ra một file HTML dùng không cần mạng.",
+   "en": "Turns a talk or lesson into a 3D film deck you present beat by beat or let play. One HTML file that works offline."
+  },
+  "evidence": [
+   "https://github.com/romanticamaj/cinematic-deck"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "unparalleled-motion-design",
+  "kind": "skill",
+  "name": "Unparalleled Motion Design",
+  "url": "https://github.com/Phantom-Con-Artist/unparalleled-motion-design",
+  "repo": "Phantom-Con-Artist/unparalleled-motion-design",
+  "author": "Phantom-Con-Artist",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion",
+   "ffmpeg"
+  ],
+  "focus": [
+   "launch-video",
+   "principles"
+  ],
+  "install": "npx github:Phantom-Con-Artist/unparalleled-motion-design",
+  "license": "MIT",
+  "price": "free",
+  "stars": 117,
+  "installs": null,
+  "last_update": "2026-12-20",
+  "archived": false,
+  "size": "1 skill, tested moves, a style library",
+  "notability": "Plans every shot and join, then checks the finished file.",
+  "summary": {
+   "vi": "Tìm hiểu sản phẩm, lên từng cảnh và chỗ nối, dựng từ chuyển động đã thử rồi tự soát file cuối. Có cảnh báo về ánh sáng nhấp nháy.",
+   "en": "Researches the product, plans each shot and join, builds from tested moves and checks the final file. Comes with warnings about flashing light."
+  },
+  "evidence": [
+   "https://github.com/Phantom-Con-Artist/unparalleled-motion-design"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "kinetic-skill",
+  "kind": "plugin",
+  "name": "Kinetic",
+  "url": "https://github.com/kineticvideo/kinetic-skill",
+  "repo": "kineticvideo/kinetic-skill",
+  "author": "Kinetic",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "canvas",
+   "ffmpeg"
+  ],
+  "focus": [
+   "explainer",
+   "captions"
+  ],
+  "install": "/plugin marketplace add kineticvideo/kinetic-skill && /plugin install kinetic@kinetic",
+  "license": "MIT",
+  "price": "free",
+  "stars": 89,
+  "installs": null,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "1 skill, 160+ sound effects",
+  "notability": "The author's own workflow for a video essay channel.",
+  "summary": {
+   "vi": "Từ chủ đề tới video luận giải có lời: tìm nguồn, viết kịch bản, dựng hình khớp từng chữ. Giọng đọc cần khoá ElevenLabs riêng.",
+   "en": "From a topic to a narrated video essay: sources, script, graphics timed to each word. The voice needs your own ElevenLabs key."
+  },
+  "evidence": [
+   "https://github.com/kineticvideo/kinetic-skill"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "account"
+  ]
+ },
+ {
+  "id": "open-mograph",
+  "kind": "skill-pack",
+  "name": "Open Mograph",
+  "url": "https://github.com/Chrixtia/open-mograph",
+  "repo": "Chrixtia/open-mograph",
+  "author": "Chrixtia",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills",
+   "cursor"
+  ],
+  "engines": [
+   "remotion",
+   "three",
+   "canvas",
+   "after-effects"
+  ],
+  "focus": [
+   "general",
+   "launch-video"
+  ],
+  "install": "npx skills add Chrixtia/open-mograph",
+  "license": "MIT",
+  "price": "free",
+  "stars": 93,
+  "installs": null,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "6 skills",
+  "notability": "Can hand over editable After Effects layers.",
+  "summary": {
+   "vi": "6 skill làm đồ hoạ động bằng Remotion, Three.js và Canvas; xuất được lớp chữ và hình sang After Effects để sửa tiếp.",
+   "en": "6 skills for motion graphics in Remotion, Three.js and Canvas; text and shapes can go to After Effects for more editing."
+  },
+  "evidence": [
+   "https://github.com/Chrixtia/open-mograph"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "video-director-win4r",
+  "kind": "skill",
+  "name": "video-director",
+  "url": "https://github.com/win4r/video-director",
+  "repo": "win4r/video-director",
+  "author": "win4r",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "html-css",
+   "canvas",
+   "three",
+   "remotion"
+  ],
+  "focus": [
+   "launch-video",
+   "explainer",
+   "social-vertical"
+  ],
+  "install": "git clone https://github.com/win4r/video-director.git && cp -R video-director/video-director ~/.claude/skills/",
+  "license": "MIT",
+  "price": "free",
+  "stars": 624,
+  "installs": null,
+  "last_update": "2026-12-01",
+  "archived": false,
+  "size": "1 skill, 2 checking scripts",
+  "notability": "Written for one model and tested in rounds.",
+  "summary": {
+   "vi": "Dạy trợ lý lên kế hoạch phim bằng con số, dựng rồi đo lại chỗ nó không tự xem được. Viết chủ yếu cho Claude Opus 5.5.",
+   "en": "Teaches the agent to plan a film in numbers, build it and measure what it cannot watch. Written mainly for Claude Opus 5.5."
+  },
+  "evidence": [
+   "https://github.com/win4r/video-director"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "kelvinkn17-skills",
+  "kind": "skill-pack",
+  "name": "Cool Particles and Fun Isometric",
+  "url": "https://github.com/kelvinkn17/skills",
+  "repo": "kelvinkn17/skills",
+  "author": "kelvinkn17",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "three",
+   "svg"
+  ],
+  "focus": [
+   "ui-animation",
+   "3d",
+   "logo"
+  ],
+  "install": "npx skills add kelvinkn17/skills@cool-particles",
+  "license": "MIT",
+  "price": "free",
+  "stars": 139,
+  "installs": null,
+  "last_update": "2026-12-01",
+  "archived": false,
+  "size": "2 skills",
+  "notability": "Each has a free generator to try in the browser.",
+  "summary": {
+   "vi": "Hai skill: hạt sáng 3D cho trang chủ và logo, và biểu tượng động kiểu isometric. Xuất mã hoặc video nền trong.",
+   "en": "Two skills: glowing 3D particles for heroes and logos, and animated isometric icons. Gives you code or transparent video."
+  },
+  "evidence": [
+   "https://github.com/kelvinkn17/skills"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "remotion-cuongit-template",
+  "kind": "skill-pack",
+  "name": "Remotion Short Video Skills (Cường IT)",
+  "url": "https://github.com/Cuongyd196/remotion-cuongit-template",
+  "repo": "Cuongyd196/remotion-cuongit-template",
+  "author": "Cường IT",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "antigravity"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "social-vertical",
+   "explainer"
+  ],
+  "install": "git clone https://github.com/Cuongyd196/remotion-cuongit-template.git",
+  "license": "MIT",
+  "price": "free",
+  "stars": 279,
+  "installs": null,
+  "last_update": "2026-12-10",
+  "archived": false,
+  "size": "5 skills",
+  "notability": "Made in Vietnam, documented in Vietnamese, with a Vietnamese offline voice.",
+  "summary": {
+   "vi": "Của người Việt, hướng dẫn tiếng Việt: 5 skill làm video dọc về công nghệ, có giọng đọc tiếng Việt chạy ngay trên máy.",
+   "en": "From Vietnam, with Vietnamese docs: 5 skills for vertical tech videos, with a Vietnamese voice that runs on your computer."
+  },
+  "evidence": [
+   "https://github.com/Cuongyd196/remotion-cuongit-template"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "shorts-kit",
+  "kind": "skill-pack",
+  "name": "shorts-kit",
+  "url": "https://github.com/howznguyen/shorts-kit",
+  "repo": "howznguyen/shorts-kit",
+  "author": "howznguyen",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills",
+   "opencode"
+  ],
+  "engines": [
+   "remotion",
+   "gsap",
+   "three",
+   "blender"
+  ],
+  "focus": [
+   "social-vertical",
+   "launch-video",
+   "explainer"
+  ],
+  "install": "git clone https://github.com/howznguyen/shorts-kit.git",
+  "license": "MIT",
+  "price": "free",
+  "stars": 249,
+  "installs": null,
+  "last_update": "2026-11-26",
+  "archived": false,
+  "size": "10 skills, 160+ shot recipes",
+  "notability": "Supports the Vietnamese VieNeu-TTS voices, free and offline.",
+  "summary": {
+   "vi": "10 skill làm video dọc có lời và video giới thiệu sản phẩm, hơn 160 công thức cảnh. Có giọng Việt VieNeu-TTS miễn phí.",
+   "en": "10 skills for narrated vertical shorts and product promos, with 160+ shot recipes. Includes the free Vietnamese VieNeu-TTS voices."
+  },
+  "evidence": [
+   "https://github.com/howznguyen/shorts-kit"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "threejs-cinematic-skill",
+  "kind": "skill",
+  "name": "Three.js Cinematic Skill",
+  "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents",
+  "repo": "michaelheina/threejs-cinematic-skill-for-agents",
+  "author": "Michael Heina",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills",
+   "cursor"
+  ],
+  "engines": [
+   "three",
+   "ffmpeg"
+  ],
+  "focus": [
+   "3d",
+   "showreel"
+  ],
+  "install": "git clone https://github.com/michaelheina/threejs-cinematic-skill-for-agents && cp -r threejs-cinematic-skill-for-agents/skills/threejs-cinematic-scenes ~/.claude/skills/",
+  "license": "MIT",
+  "price": "free",
+  "stars": 412,
+  "installs": null,
+  "last_update": "2026-12-10",
+  "archived": false,
+  "size": "1 skill, 2 finished trailers",
+  "notability": "Starts from one picture; both demo trailers run live in the browser.",
+  "summary": {
+   "vi": "Đưa một tấm ảnh, nhận cảnh Three.js như quay bằng ống kính phim: mây, nắng xiên, góc máy, nhạc. Xuất được 4K.",
+   "en": "Give it a picture and get a Three.js scene that looks shot on a cine lens: clouds, light rays, camera, music. Can export 4K."
+  },
+  "evidence": [
+   "https://github.com/michaelheina/threejs-cinematic-skill-for-agents"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "shader-skills-gokayfem",
+  "kind": "plugin",
+  "name": "Shader Skills",
+  "url": "https://github.com/gokayfem/shader-skills",
+  "repo": "gokayfem/shader-skills",
+  "author": "gokayfem",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills",
+   "cursor"
+  ],
+  "engines": [
+   "three",
+   "other"
+  ],
+  "focus": [
+   "3d",
+   "ui-animation"
+  ],
+  "install": "npx skills add gokayfem/shader-skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1518,
+  "installs": null,
+  "last_update": "2026-12-14",
+  "archived": false,
+  "size": "1 skill, 275 functions, 43 studies",
+  "notability": "Bundles and checks the shader before handing it over.",
+  "summary": {
+   "vi": "Viết và sửa shader GLSL cho Shadertoy và web: núi, biển, mây, lửa. Kèm 275 hàm sẵn và 43 mẫu mở xem được.",
+   "en": "Writes and fixes GLSL shaders for Shadertoy and the web: mountains, sea, clouds. Comes with 275 functions and 43 studies you can open."
+  },
+  "evidence": [
+   "https://github.com/gokayfem/shader-skills"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "threejs-awesome-graphics",
+  "kind": "skill-pack",
+  "name": "Three.js Awesome Graphics",
+  "url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+  "repo": "scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+  "author": "scottstts",
+  "official": false,
+  "agents": [
+   "codex",
+   "claude-code",
+   "cursor",
+   "antigravity",
+   "copilot"
+  ],
+  "engines": [
+   "three"
+  ],
+  "focus": [
+   "3d"
+  ],
+  "install": "npx threejs-awesome-graphics-agent-skills@latest install --agent claude-code",
+  "license": "MIT",
+  "price": "free",
+  "stars": 1153,
+  "installs": null,
+  "last_update": "2026-12-04",
+  "archived": false,
+  "size": "28 skills, an example gallery",
+  "notability": "Teaches by worked examples, not by API notes.",
+  "install_by": {
+   "claude-code": "npx threejs-awesome-graphics-agent-skills@latest install --agent claude-code",
+   "codex": "npx threejs-awesome-graphics-agent-skills@latest install --agent codex",
+   "cursor": "npx threejs-awesome-graphics-agent-skills@latest install --agent cursor"
+  },
+  "summary": {
+   "vi": "28 skill về hình ảnh đẹp trong Three.js: ánh sáng, vật liệu, bóng đổ, mặt biển, hạt. Mỗi phần có mã mẫu chạy được.",
+   "en": "28 skills about good-looking Three.js: light, materials, shadows, oceans, particles. Each comes with working example code."
+  },
+  "evidence": [
+   "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "vitrine-felixpy",
+  "kind": "skill-pack",
+  "name": "Vitrine",
+  "url": "https://github.com/felixpy/vitrine",
+  "repo": "felixpy/vitrine",
+  "author": "Felix Yang",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "three"
+  ],
+  "focus": [
+   "3d",
+   "showreel"
+  ],
+  "install": "npx skills add felixpy/vitrine",
+  "license": "MIT",
+  "price": "free",
+  "stars": 63,
+  "installs": null,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "5 skills, a live gallery",
+  "notability": "The scenes the skills came from can be opened and walked through.",
+  "summary": {
+   "vi": "5 skill rút ra từ phòng trưng bày cảnh 3D chạy ngay trên trình duyệt: mây, mặt nước, hạt. Cần trình duyệt có WebGPU.",
+   "en": "5 skills drawn from a gallery of live 3D scenes: clouds, water, particles. Needs a browser with WebGPU."
+  },
+  "evidence": [
+   "https://github.com/felixpy/vitrine"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "pixel-worlds",
+  "kind": "plugin",
+  "name": "Pixel Worlds",
+  "url": "https://github.com/aimrdy/pixel-worlds",
+  "repo": "aimrdy/pixel-worlds",
+  "author": "aimrdy",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "three"
+  ],
+  "focus": [
+   "3d",
+   "showreel"
+  ],
+  "install": "/plugin marketplace add aimrdy/pixel-worlds && /plugin install pixel-worlds@aimrdy",
+  "license": "MIT",
+  "price": "free",
+  "stars": 46,
+  "installs": null,
+  "last_update": "2026-12-22",
+  "archived": false,
+  "size": "1 skill, 2 looks",
+  "notability": "Looks at the world from every side and fixes it.",
+  "summary": {
+   "vi": "Dựng thế giới 3D tí hon lơ lửng, kiểu pixel hoặc nét vẽ, xoay xem được bằng chuột. Trợ lý tự nhìn từ mọi phía rồi sửa.",
+   "en": "Builds tiny floating 3D worlds, in pixel art or drawn style, that you turn with the mouse. The agent checks every side."
+  },
+  "evidence": [
+   "https://github.com/aimrdy/pixel-worlds"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "scrolltide-shaders",
+  "kind": "plugin",
+  "name": "Scrolltide Shaders",
+  "url": "https://github.com/scrolltide/shaders-skill",
+  "repo": "scrolltide/shaders-skill",
+  "author": "Scrolltide",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "canvas",
+   "other"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "install": "/plugin marketplace add scrolltide/shaders-skill && /plugin install shaders@scrolltide",
+  "license": "MIT",
+  "price": "free",
+  "stars": 12,
+  "installs": null,
+  "last_update": "2026-12-03",
+  "archived": false,
+  "size": "1 skill, 6 recipes",
+  "notability": "A script checks that the loop has no visible seam.",
+  "summary": {
+   "vi": "Nền động cho trang web lặp không thấy điểm nối: lụa, quầng sáng, đường mức, hạt in. Có script tự kiểm tra chỗ nối.",
+   "en": "Animated web backgrounds that loop without a visible seam: silk, soft light, contour lines, print dots. A script checks the seam."
+  },
+  "evidence": [
+   "https://github.com/scrolltide/shaders-skill"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "img2threejs",
+  "kind": "skill",
+  "name": "img2threejs",
+  "url": "https://github.com/img2threejs/img2threejs",
+  "repo": "img2threejs/img2threejs",
+  "author": "img2threejs",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "opencode"
+  ],
+  "engines": [
+   "three"
+  ],
+  "focus": [
+   "3d"
+  ],
+  "install": "npx --yes img2threejs@latest install",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 23607,
+  "installs": null,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "Among the most-starred Three.js skills.",
+  "summary": {
+   "vi": "Đưa ảnh một đồ vật, trợ lý dựng lại thành mô hình Three.js viết hoàn toàn bằng code, sửa và làm chuyển động được.",
+   "en": "Give it a photo of an object and it rebuilds it as a Three.js model made only of code, ready to edit and animate."
+  },
+  "evidence": [
+   "https://github.com/img2threejs/img2threejs"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "runs-code"
+  ]
+ },
+ {
+  "id": "cesartevisual-threejs-skills",
+  "kind": "skill-pack",
+  "name": "Three.js Skills (cesartevisual)",
+  "url": "https://github.com/cesartevisual/threejs-skills",
+  "repo": "cesartevisual/threejs-skills",
+  "author": "cesartevisual",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills",
+   "cursor"
+  ],
+  "engines": [
+   "three"
+  ],
+  "focus": [
+   "3d",
+   "ui-animation"
+  ],
+  "install": "npx skills add cesartevisual/threejs-skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 35,
+  "installs": null,
+  "last_update": "2026-12-15",
+  "archived": false,
+  "size": "26 skills",
+  "notability": "Covers React Three Fiber, upgrades and accessibility too.",
+  "summary": {
+   "vi": "26 skill Three.js cho trang web và game: mô hình, shader, React Three Fiber, tốc độ. Cài lẻ từng skill được.",
+   "en": "26 Three.js skills for websites and games: models, shaders, React Three Fiber, speed. Each can be installed alone."
+  },
+  "evidence": [
+   "https://github.com/cesartevisual/threejs-skills"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "name-clash"
+  ]
+ },
+ {
+  "id": "mint-threejs-skills",
+  "kind": "skill-pack",
+  "name": "Mint Three.js Skills",
+  "url": "https://github.com/mintdotgg/mint-threejs-skills",
+  "repo": "mintdotgg/mint-threejs-skills",
+  "author": "Mint",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills",
+   "cursor"
+  ],
+  "engines": [
+   "three"
+  ],
+  "focus": [
+   "3d"
+  ],
+  "install": "npx skills add mintdotgg/mint-threejs-skills",
+  "license": "MIT",
+  "price": "free",
+  "stars": 128,
+  "installs": null,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "9 skills, 9,251 free models",
+  "notability": "Comes with a large CC0 model library.",
+  "summary": {
+   "vi": "9 skill dựng ứng dụng và game 3D, kèm hơn 9.000 mô hình CC0 miễn phí. Tạo mô hình mới bằng AI thì tốn credit của Mint.",
+   "en": "9 skills for 3D apps and games, with over 9,000 free CC0 models. Generating new models with AI uses paid Mint credits."
+  },
+  "evidence": [
+   "https://github.com/mintdotgg/mint-threejs-skills"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "account",
+   "credits"
+  ]
+ },
+ {
+  "id": "blender-film-making",
+  "kind": "skill-pack",
+  "name": "Blender Film Making",
+  "url": "https://github.com/manfye/blender-film-making",
+  "repo": "manfye/blender-film-making",
+  "author": "manfye",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "blender",
+   "ffmpeg"
+  ],
+  "focus": [
+   "3d",
+   "showreel"
+  ],
+  "install": "git clone https://github.com/manfye/blender-film-making.git",
+  "license": "MIT",
+  "price": "free",
+  "stars": 35,
+  "installs": null,
+  "last_update": "2026-12-05",
+  "archived": false,
+  "size": "3 skills, 3 finished films",
+  "notability": "No downloaded models, textures or sounds.",
+  "summary": {
+   "vi": "Kể một câu chuyện nhỏ, nhận phim hoạt hình 10 đến 20 giây dựng bằng Blender. 3 phim mẫu đã có prompt trong kho.",
+   "en": "Tell a tiny story and get a 10 to 20-second animated film made in Blender. Its 3 films have a prompt in our library."
+  },
+  "evidence": [
+   "https://github.com/manfye/blender-film-making"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "runs-code"
+  ]
+ },
+ {
+  "id": "blender-agent-skills",
+  "kind": "skill-pack",
+  "name": "Blender Agent Skills",
+  "url": "https://github.com/digitalkeed/blender-agent-skills",
+  "repo": "digitalkeed/blender-agent-skills",
+  "author": "Leart Raka",
+  "official": false,
+  "agents": [
+   "codex",
+   "claude-code"
+  ],
+  "engines": [
+   "blender"
+  ],
+  "focus": [
+   "3d"
+  ],
+  "install": "git clone https://github.com/digitalkeed/blender-agent-skills.git",
+  "license": "MIT",
+  "price": "free",
+  "stars": 80,
+  "installs": null,
+  "last_update": "2026-12-15",
+  "archived": false,
+  "size": "8 skills",
+  "notability": "Written by a 3D artist; fully tested in Codex.",
+  "summary": {
+   "vi": "8 skill cho từng khâu 3D: ý tưởng, dựng hình, vật liệu, ánh sáng, bố cục, render, xuất file. Thử trọn vẹn trên Codex.",
+   "en": "8 skills, one per 3D step: direction, modeling, materials, lighting, composition, rendering, export. Fully tested in Codex."
+  },
+  "evidence": [
+   "https://github.com/digitalkeed/blender-agent-skills"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "runs-code"
+  ]
+ },
+ {
+  "id": "rust-blender-mcp",
+  "kind": "mcp",
+  "name": "rust-blender-mcp",
+  "url": "https://github.com/EL4CTEO/rust-blender-mcp",
+  "repo": "EL4CTEO/rust-blender-mcp",
+  "author": "EL4CTEO",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "blender"
+  ],
+  "focus": [
+   "3d"
+  ],
+  "install": "npm install -g @el4cteo/rust-blender-mcp",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 1722,
+  "installs": null,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "21 tools",
+  "notability": "Every change is one undo step, rolled back if it fails.",
+  "summary": {
+   "vi": "MCP nối trợ lý với Blender, chạy nhanh. Mỗi thay đổi là một bước hoàn tác được, trợ lý tự xem ảnh render để sửa.",
+   "en": "A fast MCP server that connects your assistant to Blender. Each change is one undo step, and the agent looks at renders to fix them."
+  },
+  "evidence": [
+   "https://github.com/EL4CTEO/rust-blender-mcp"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "writes-app",
+   "runs-code"
+  ]
+ },
+ {
+  "id": "coplay-unity-mcp",
+  "kind": "mcp",
+  "name": "MCP for Unity",
+  "url": "https://github.com/CoplayDev/unity-mcp",
+  "repo": "CoplayDev/unity-mcp",
+  "author": "Coplay",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "any-mcp-client"
+  ],
+  "engines": [
+   "unity"
+  ],
+  "focus": [
+   "3d",
+   "general"
+  ],
+  "install": null,
+  "license": "MIT",
+  "price": "free",
+  "stars": 16930,
+  "installs": null,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "MCP server and 2 skills",
+  "notability": "The most-starred Unity MCP server.",
+  "summary": {
+   "vi": "MCP nối Claude, Codex, Cursor với Unity: tạo cảnh, vật liệu, viết script, chạy thử. Cài qua Package Manager của Unity.",
+   "en": "Connects Claude, Codex or Cursor to Unity: build scenes, materials and scripts, run tests. Installed from Unity's Package Manager."
+  },
+  "evidence": [
+   "https://github.com/CoplayDev/unity-mcp"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "writes-app",
+   "runs-code"
+  ]
+ },
+ {
+  "id": "ivanmurzak-unity-mcp",
+  "kind": "mcp",
+  "name": "AI Game Developer (Unity-MCP)",
+  "url": "https://github.com/IvanMurzak/Unity-MCP",
+  "repo": "IvanMurzak/Unity-MCP",
+  "author": "Ivan Murzak",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "any-mcp-client",
+   "copilot",
+   "gemini-cli"
+  ],
+  "engines": [
+   "unity"
+  ],
+  "focus": [
+   "3d",
+   "general"
+  ],
+  "install": "openupm add com.ivanmurzak.unity.mcp",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 4887,
+  "installs": null,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "MCP server, skills and a command-line tool",
+  "notability": "Can run fully on your computer.",
+  "summary": {
+   "vi": "MCP và skill cho Unity: dựng màn chơi, vật liệu, hiệu ứng hạt bằng lời nói. Mặc định dùng máy chủ của họ; chọn Custom để chạy tại máy.",
+   "en": "MCP and skills for Unity: build levels, materials and particles by asking. It uses their cloud by default; pick Custom to stay local."
+  },
+  "evidence": [
+   "https://github.com/IvanMurzak/Unity-MCP"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "account",
+   "cloud",
+   "writes-app",
+   "runs-code"
+  ]
+ },
+ {
+  "id": "awesome-gamedev-agent-skills",
+  "kind": "skill-pack",
+  "name": "Awesome GameDev Agent Skills",
+  "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+  "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+  "author": "gamedev-skills",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills",
+   "cursor",
+   "copilot",
+   "gemini-cli"
+  ],
+  "engines": [
+   "unity",
+   "three",
+   "other"
+  ],
+  "focus": [
+   "3d",
+   "general"
+  ],
+  "install": "npx skills add gamedev-skills/awesome-gamedev-agent-skills",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 17613,
+  "installs": null,
+  "last_update": "2026-12-20",
+  "archived": false,
+  "size": "82 skills, 12 engines",
+  "notability": "Picks the skills your project needs by itself.",
+  "summary": {
+   "vi": "82 skill làm game cho Unity, Godot, Unreal, Three.js và 8 công cụ khác: máy quay, chuyển động nhân vật, cảm giác game.",
+   "en": "82 game skills for Unity, Godot, Unreal, Three.js and 8 more: cameras, character movement, game feel."
+  },
+  "evidence": [
+   "https://github.com/gamedev-skills/awesome-gamedev-agent-skills"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "unity-codex-astra-games",
+  "kind": "skill-pack",
+  "name": "Unity with Codex and GPT-6.3 Astra",
+  "url": "https://github.com/akhilm2223/unity-codex-astra-games",
+  "repo": "akhilm2223/unity-codex-astra-games",
+  "author": "Akhil Mattaparthi",
+  "official": false,
+  "agents": [
+   "codex"
+  ],
+  "engines": [
+   "unity"
+  ],
+  "focus": [
+   "3d"
+  ],
+  "install": "codex plugin marketplace add akhilm2223/unity-codex-astra-games && codex plugin add unity-gamedev@unity-codex-astra-games",
+  "license": "MIT",
+  "price": "free",
+  "stars": 32,
+  "installs": null,
+  "last_update": "2026-12-19",
+  "archived": false,
+  "size": "12 skills, 4 tools",
+  "notability": "For people who know no game jargon.",
+  "summary": {
+   "vi": "12 skill cho Codex làm game Unity 6: tả bằng lời thường, trợ lý dịch sang thuật ngữ, làm từng phần rồi tự chạy thử.",
+   "en": "12 Codex skills for Unity 6 games: describe it in plain words, the agent translates, builds one part at a time and tests it."
+  },
+  "evidence": [
+   "https://github.com/akhilm2223/unity-codex-astra-games"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "runs-code"
+  ]
  }
 ]

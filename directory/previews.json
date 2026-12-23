@@ -1361,5 +1361,381 @@
   },
   "credit": "github.com/kokonut-labs/kokonutui",
   "fetched": "2026-12-24"
+ },
+ "saas-motion-kit": {
+  "file": "saas-motion-kit.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/tugrawork-creator/saas-motion-kit/blob/5b7a382d2742087b39c923c5a362341fdce0a8ae/docs/themes/057-isometric-world.html",
+  "pick": {
+   "path": "docs/themes/057-isometric-world.html, docs/themes/021-clay-studio.html"
+  },
+  "credit": "github.com/tugrawork-creator/saas-motion-kit",
+  "fetched": "2026-12-24"
+ },
+ "bb-video": {
+  "file": "bb-video.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/examples/arc-match/poster.jpg",
+  "pick": {
+   "path": "examples/arc-match/poster.jpg"
+  },
+  "credit": "github.com/BubbleBrainBB/BB-Video",
+  "fetched": "2026-12-24"
+ },
+ "remotion-cinematic": {
+  "file": "remotion-cinematic.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/codeverbojan/remotion-cinematic/blob/b86df2d8e8e3aee7dc942b7db46ce04ab64766cd/docs/assets/feature-landscape.png",
+  "pick": {
+   "path": "docs/assets/feature-landscape.png"
+  },
+  "credit": "github.com/codeverbojan/remotion-cinematic",
+  "fetched": "2026-12-24"
+ },
+ "iart-explainer-video-skills": {
+  "file": "iart-explainer-video-skills.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/iart-ai/explainer-video-skills/blob/9daaea4699611882d85b250ac75a9ae28ffc399e/showcase.gif",
+  "pick": {
+   "path": "showcase.gif"
+  },
+  "credit": "github.com/iart-ai/explainer-video-skills",
+  "fetched": "2026-12-24"
+ },
+ "clueso-skills": {
+  "file": "clueso-skills.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/84061563?v=4",
+  "credit": "github.com/clueso-ai",
+  "fetched": "2026-12-24"
+ },
+ "product-demo-playbook": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-24"
+ },
+ "make-demo-video": {
+  "file": "make-demo-video.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/muchuanhung/make-demo-video/blob/3bf5ea71dddea588f051838d503a8de18e060e76/examples/weather-board/shot-1.png",
+  "pick": {
+   "path": "examples/weather-board/shot-1.png"
+  },
+  "credit": "github.com/muchuanhung/make-demo-video",
+  "fetched": "2026-12-24"
+ },
+ "givemotion": {
+  "file": "givemotion.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/givemotion/givemotion/blob/d7847c8b1e27486c06dbb05d97bb3646f4c12eb9/docs/media/styles/paper-cut.gif",
+  "pick": {
+   "path": "docs/media/styles/paper-cut.gif"
+  },
+  "credit": "github.com/givemotion/givemotion",
+  "fetched": "2026-12-24"
+ },
+ "orkas-videostudio": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-24"
+ },
+ "showtime": {
+  "file": "showtime.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/FavioVazquez/showtime/blob/2efdb115bec3c8024b766dd93044619cd7ee00f7/assets/readme/gallery/01-launch-tidepool.webp",
+  "pick": {
+   "path": "assets/readme/gallery/01-launch-tidepool.webp"
+  },
+  "credit": "github.com/FavioVazquez/showtime",
+  "fetched": "2026-12-24"
+ },
+ "animate-cth9191": {
+  "file": "animate-cth9191.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/cth9191/animate/blob/7e5eb56feb2dd573f890e1b7b34748af43d58263/docs/styles.png",
+  "pick": {
+   "path": "docs/styles.png"
+  },
+  "credit": "github.com/cth9191/animate",
+  "fetched": "2026-12-24"
+ },
+ "inkworks-skill": {
+  "file": "inkworks-skill.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/Moh4696/inkworks-skill/blob/8769b7d4191088a94448294d7bd28ae84d34906c/examples/engine-figure.webp",
+  "pick": {
+   "path": "examples/engine-figure.webp"
+  },
+  "credit": "github.com/Moh4696/inkworks-skill",
+  "fetched": "2026-12-24"
+ },
+ "blueprint-intincrab": {
+  "file": "blueprint-intincrab.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/intincrab/blueprint/blob/5407a98cc2e9985ccc7a949bda57a71442dc46dc/assets/llm.png",
+  "pick": {
+   "path": "assets/llm.png"
+  },
+  "credit": "github.com/intincrab/blueprint",
+  "fetched": "2026-12-24"
+ },
+ "wrap-anything": {
+  "file": "wrap-anything.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/Butter-Creatives/wrap-anything/blob/27480153e841393d169950477009d77a64a96970/examples/hero.gif",
+  "pick": {
+   "path": "examples/hero.gif"
+  },
+  "credit": "github.com/Butter-Creatives/wrap-anything",
+  "fetched": "2026-12-24"
+ },
+ "nocodehack-animation-engine": {
+  "file": "nocodehack-animation-engine.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/nocodehack/animation-engine/blob/6f317821e63c1afcaac873d3973aebe5cab3b87d/docs/img/flight.gif",
+  "pick": {
+   "path": "docs/img/flight.gif"
+  },
+  "credit": "github.com/nocodehack/animation-engine",
+  "fetched": "2026-12-24"
+ },
+ "cartoon-shorts-kit": {
+  "file": "cartoon-shorts-kit.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/WinkLore/cartoon-shorts-kit/blob/168c53569d7c27954de164ecb1cb3d7e1672560f/docs/example_still.jpg",
+  "pick": {
+   "path": "docs/example_still.jpg"
+  },
+  "credit": "github.com/WinkLore/cartoon-shorts-kit",
+  "fetched": "2026-12-24"
+ },
+ "splat-walkthrough": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-24"
+ },
+ "cinematic-deck": {
+  "file": "cinematic-deck.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/romanticamaj/cinematic-deck/blob/5d65edc07b3a1e2ea449d02d4630d390892fc738/docs/media/scene-lanterns.jpg",
+  "pick": {
+   "path": "docs/media/scene-lanterns.jpg"
+  },
+  "credit": "github.com/romanticamaj/cinematic-deck",
+  "fetched": "2026-12-24"
+ },
+ "unparalleled-motion-design": {
+  "file": "unparalleled-motion-design.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/Phantom-Con-Artist/unparalleled-motion-design/blob/180c1ff01fe61a95466b5a5c8305eec2894061ce/library/lights-sheet.jpg",
+  "pick": {
+   "path": "library/lights-sheet.jpg"
+  },
+  "credit": "github.com/Phantom-Con-Artist/unparalleled-motion-design",
+  "fetched": "2026-12-24"
+ },
+ "kinetic-skill": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-24"
+ },
+ "open-mograph": {
+  "file": "open-mograph.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/Chrixtia/open-mograph/blob/a242da809f20e5d6d2f3d76a2a57c3c2abc4a42c/assets/vfx/three-studies.jpg",
+  "pick": {
+   "path": "assets/vfx/three-studies.jpg"
+  },
+  "credit": "github.com/Chrixtia/open-mograph",
+  "fetched": "2026-12-24"
+ },
+ "video-director-win4r": {
+  "file": "video-director-win4r.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/win4r/video-director/blob/4ea7a14f5ef164587c39447387d270cd56a5c88b/assets/demo.gif",
+  "pick": {
+   "path": "assets/demo.gif"
+  },
+  "credit": "github.com/win4r/video-director",
+  "fetched": "2026-12-24"
+ },
+ "kelvinkn17-skills": {
+  "file": "kelvinkn17-skills.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/kelvinkn17/skills/blob/a8f100ace5aa55cde6bbb8ac3cc9625de5e8a11a/skills/cool-particles/public/og.png",
+  "pick": {
+   "path": "skills/cool-particles/public/og.png"
+  },
+  "credit": "github.com/kelvinkn17/skills",
+  "fetched": "2026-12-24"
+ },
+ "remotion-cuongit-template": {
+  "file": "remotion-cuongit-template.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/Cuongyd196/remotion-cuongit-template/blob/07a9e3eca96c61483be967e6395b44c97fbae125/assets/skill-papercraft-video.jpg",
+  "pick": {
+   "path": "assets/skill-papercraft-video.jpg"
+  },
+  "credit": "github.com/Cuongyd196/remotion-cuongit-template",
+  "fetched": "2026-12-24"
+ },
+ "shorts-kit": {
+  "file": "shorts-kit.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/howznguyen/shorts-kit/blob/289ca7d49321adc48f1ac32eda4f141e4ac0820a/docs/assets/shots.webp",
+  "pick": {
+   "path": "docs/assets/shots.webp"
+  },
+  "credit": "github.com/howznguyen/shorts-kit",
+  "fetched": "2026-12-24"
+ },
+ "threejs-cinematic-skill": {
+  "file": "threejs-cinematic-skill.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents/blob/97cabb3a2703d4793ac7ae94aba950fd8318267a/docs/images/hero.jpg",
+  "pick": {
+   "path": "docs/images/hero.jpg"
+  },
+  "credit": "github.com/michaelheina/threejs-cinematic-skill-for-agents",
+  "fetched": "2026-12-24"
+ },
+ "shader-skills-gokayfem": {
+  "file": "shader-skills-gokayfem.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/gokayfem/shader-skills/blob/6b5b79a60355a65126fede68501b22306bfc43be/gallery/comb-jelly.png",
+  "pick": {
+   "path": "gallery/comb-jelly.png"
+  },
+  "credit": "github.com/gokayfem/shader-skills",
+  "fetched": "2026-12-24"
+ },
+ "threejs-awesome-graphics": {
+  "file": "threejs-awesome-graphics.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/9384ecd3073733427b21748eb07d10b288142392/assets/photoreal_ocean.jpeg",
+  "pick": {
+   "path": "assets/photoreal_ocean.jpeg"
+  },
+  "credit": "github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+  "fetched": "2026-12-24"
+ },
+ "vitrine-felixpy": {
+  "file": "vitrine-felixpy.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/felixpy/vitrine/blob/b4275dbf083d09f5ef69ba8dae4ea31a2de9ea87/docs/previews/three-jade-capital.webp",
+  "pick": {
+   "path": "docs/previews/three-jade-capital.webp"
+  },
+  "credit": "github.com/felixpy/vitrine",
+  "fetched": "2026-12-24"
+ },
+ "pixel-worlds": {
+  "file": "pixel-worlds.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/aimrdy/pixel-worlds/blob/6a45cad2c6d171f6ebcdc3279285c9bfb8f9ff08/skills/pixel-worlds/assets/example/covers/lighthouse-l.webp",
+  "pick": {
+   "path": "skills/pixel-worlds/assets/example/covers/lighthouse-l.webp"
+  },
+  "credit": "github.com/aimrdy/pixel-worlds",
+  "fetched": "2026-12-24"
+ },
+ "scrolltide-shaders": {
+  "file": "scrolltide-shaders.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/scrolltide/shaders-skill/blob/280da4d1104a91252ff415392dee71a803902a9b/docs/demo.png",
+  "pick": {
+   "path": "docs/demo.png"
+  },
+  "credit": "github.com/scrolltide/shaders-skill",
+  "fetched": "2026-12-24"
+ },
+ "img2threejs": {
+  "file": "img2threejs.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/309001690?v=4",
+  "credit": "github.com/img2threejs",
+  "fetched": "2026-12-24"
+ },
+ "cesartevisual-threejs-skills": {
+  "file": "cesartevisual-threejs-skills.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/cesartevisual/threejs-skills/blob/b7d31cb4a05806ace4143fb33f840e51fc871827/docs/assets/social-preview.jpg",
+  "pick": {
+   "path": "docs/assets/social-preview.jpg"
+  },
+  "credit": "github.com/cesartevisual/threejs-skills",
+  "fetched": "2026-12-24"
+ },
+ "mint-threejs-skills": {
+  "file": "mint-threejs-skills.webp",
+  "source": "org-logo",
+  "from": "https://avatars.githubusercontent.com/u/214175596?v=4",
+  "credit": "github.com/mintdotgg",
+  "fetched": "2026-12-24"
+ },
+ "blender-film-making": {
+  "file": "blender-film-making.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/manfye/blender-film-making/blob/ab6335b5e6d7f5a86ab44d0e3ff544884200cf17/examples/little_light/poster.jpg",
+  "pick": {
+   "path": "examples/little_light/poster.jpg"
+  },
+  "credit": "github.com/manfye/blender-film-making",
+  "fetched": "2026-12-24"
+ },
+ "blender-agent-skills": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-24"
+ },
+ "rust-blender-mcp": {
+  "file": "rust-blender-mcp.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/EL4CTEO/rust-blender-mcp/blob/531d46893ca0fafb81dd072b60ead4795e48c072/docs/social.png",
+  "pick": {
+   "path": "docs/social.png"
+  },
+  "credit": "github.com/EL4CTEO/rust-blender-mcp",
+  "fetched": "2026-12-24"
+ },
+ "coplay-unity-mcp": {
+  "file": "coplay-unity-mcp.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/CoplayDev/unity-mcp/blob/5008c10ece0a68a77e6f7bb662cb90b94b34d170/docs/images/building_scene.gif",
+  "pick": {
+   "path": "docs/images/building_scene.gif"
+  },
+  "credit": "github.com/CoplayDev/unity-mcp",
+  "fetched": "2026-12-24"
+ },
+ "ivanmurzak-unity-mcp": {
+  "file": "ivanmurzak-unity-mcp.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/IvanMurzak/Unity-MCP/blob/bf9d0cba2ae747ae294051152a938659fb4293cd/docs/img/flying-orbs.gif",
+  "pick": {
+   "path": "docs/img/flying-orbs.gif"
+  },
+  "credit": "github.com/IvanMurzak/Unity-MCP",
+  "fetched": "2026-12-24"
+ },
+ "awesome-gamedev-agent-skills": {
+  "file": "awesome-gamedev-agent-skills.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/2edd54a2af7234030770e862b155057df79988be/docs/assets/awesome-gamedev.jpg",
+  "pick": {
+   "path": "docs/assets/awesome-gamedev.jpg"
+  },
+  "credit": "github.com/gamedev-skills/awesome-gamedev-agent-skills",
+  "fetched": "2026-12-24"
+ },
+ "unity-codex-astra-games": {
+  "file": "unity-codex-astra-games.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/akhilm2223/unity-codex-astra-games/blob/d72e5d21433dff34999c459a5c587ad999ce5364/docs/media/demo.gif",
+  "pick": {
+   "path": "docs/media/demo.gif"
+  },
+  "credit": "github.com/akhilm2223/unity-codex-astra-games",
+  "fetched": "2026-12-24"
  }
 }

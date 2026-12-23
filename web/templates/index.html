@@ -339,7 +339,10 @@ a.link:hover{text-decoration:underline}
 .sec-h h2,.k-h2{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.025em}
 .media.tall{background:#0d0f14}.media.tall img,.media.tall video{object-fit:contain}
 .media.tall::before{content:"";position:absolute;inset:-14%;background:var(--p) center/cover;filter:blur(16px) brightness(.72) saturate(1.15)}
-.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
+/* a square clip shows whole, on a soft copy of itself */
+.media.sq img,.media.sq video{object-fit:contain}
+.media.sq::before{content:"";position:absolute;inset:-14%;background:var(--p) center/cover;filter:blur(22px)}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}
 .goal{display:block;border-radius:10px}
 .goal .media{display:block;aspect-ratio:16/10;border-radius:10px;transition:box-shadow .2s ease}
 .goal .media::after,.k-grid .media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent);pointer-events:none}
@@ -763,9 +766,11 @@ a.link:hover{text-decoration:underline}
     <div class="wrap">
       <div class="sec-h"><h2 id="s-goal" data-i18n="g.h">Bạn muốn làm gì?</h2></div>
       <div class="goals">
+        <a class="goal" href="prompt-library.html?get=video&amp;topic=saas" data-keep-lang data-hover-host><span class="media" data-goal="saas-motion-kit/saas-021-clay-studio"></span><span class="t"><span class="x" data-i18n="g.saas">Video giải thích phần mềm (SaaS)</span><svg class="ic"><use href="#i-right"/></svg></span><small class="s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><span data-i18n="g.saasP">Kể vấn đề, tính năng và lợi ích của app</span></small></a>
         <a class="goal" href="prompt-library.html?get=video&amp;topic=product" data-keep-lang data-hover-host><span class="media" data-goal="price-card"></span><span class="t"><span class="x" data-i18n="g.product">Giới thiệu sản phẩm</span><svg class="ic"><use href="#i-right"/></svg></span><small class="s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><span data-i18n="g.productP">Tên, giá, app, lời khách khen</span></small></a>
         <a class="goal" href="prompt-library.html?get=video&amp;topic=data" data-keep-lang data-hover-host><span class="media" data-goal="bar-chart-reveal"></span><span class="t"><span class="x" data-i18n="g.data">Giải thích bằng số liệu</span><svg class="ic"><use href="#i-right"/></svg></span><small class="s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><span data-i18n="g.dataP">Biểu đồ, con số, bản đồ</span></small></a>
         <a class="goal" href="prompt-library.html?get=web" data-keep-lang data-hover-host><span class="media" data-goal="lucian-uxui-prompt/lux-006-ink-ripple-subscribe-button"></span><span class="t"><span class="x" data-i18n="g.web">Hiệu ứng cho trang web</span><svg class="ic"><use href="#i-right"/></svg></span><small class="s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6.5 6.8h.01"/></svg><span data-i18n="g.webP">Nút bấm, công tắc, nút thích</span></small></a>
+        <a class="goal" href="prompt-library.html?get=video&amp;topic=3d" data-keep-lang data-hover-host><span class="media" data-goal="blender-film-making/blender-star-kitten"></span><span class="t"><span class="x" data-i18n="g.d3">Cảnh và phim 3D</span><svg class="ic"><use href="#i-right"/></svg></span><small class="s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><span data-i18n="g.d3P">Dựng bằng Blender, Three.js, xoay và bay trong cảnh</span></small></a>
         <a class="goal" href="prompt-library.html?get=video&amp;topic=style" data-keep-lang data-hover-host><span class="media" data-goal="mg-styles-15/mg15-bauhaus"></span><span class="t"><span class="x" data-i18n="g.style">Phim ngắn theo phong cách</span><svg class="ic"><use href="#i-right"/></svg></span><small class="s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><span data-i18n="g.styleP">Bauhaus, hoài cổ, nét vẽ, pixel</span></small></a>
       </div>
       <p class="line1"><span class="x" data-i18n="g.how">Chọn mẫu, điền nội dung, dán vào trợ lý AI.</span> <a href="agents.html#begin" data-keep-lang data-i18n="g.howA">Xem cách dùng</a></p>
@@ -925,10 +930,10 @@ const S = {
 };
 const L = {
   focus: {
-    vi: { "ui-animation": "Hoạt ảnh giao diện", "kinetic-type": "Chữ động", general: "Đa dụng", explainer: "Video giải thích", "3d": "3D", "ui-demo": "Demo giao diện", charts: "Biểu đồ", "launch-video": "Video ra mắt", transition: "Chuyển cảnh", logo: "Logo", background: "Nền động", captions: "Phụ đề", showreel: "Showreel", "social-vertical": "Video dọc", editing: "Dựng video", principles: "Nguyên lý motion" },
-    en: { "ui-animation": "UI animation", "kinetic-type": "Kinetic type", general: "General", explainer: "Explainer", "3d": "3D", "ui-demo": "UI demo", charts: "Charts", "launch-video": "Launch video", transition: "Transition", logo: "Logo", background: "Background", captions: "Captions", showreel: "Showreel", "social-vertical": "Vertical social", editing: "Editing", principles: "Motion principles" },
+    vi: { "ui-animation": "Hoạt ảnh giao diện", "kinetic-type": "Chữ động", general: "Đa dụng", explainer: "Video giải thích", saas: "Video phần mềm (SaaS)", "3d": "3D", "ui-demo": "Demo giao diện", charts: "Biểu đồ", "launch-video": "Video ra mắt", transition: "Chuyển cảnh", logo: "Logo", background: "Nền động", captions: "Phụ đề", showreel: "Showreel", "social-vertical": "Video dọc", editing: "Dựng video", principles: "Nguyên lý motion" },
+    en: { "ui-animation": "UI animation", "kinetic-type": "Kinetic type", general: "General", explainer: "Explainer", saas: "Software (SaaS) video", "3d": "3D", "ui-demo": "UI demo", charts: "Charts", "launch-video": "Launch video", transition: "Transition", logo: "Logo", background: "Background", captions: "Captions", showreel: "Showreel", "social-vertical": "Vertical social", editing: "Editing", principles: "Motion principles" },
   },
-  engine: { canvas: "Canvas 2D", "html-css": "HTML/CSS", three: "Three.js", svg: "SVG", gsap: "GSAP", other: { vi: "Khác", en: "Other" }, remotion: "Remotion", manim: "Manim", hyperframes: "HyperFrames", ffmpeg: "FFmpeg", "motion-dev": "Motion", blender: "Blender", lottie: "Lottie", rive: "Rive", "after-effects": "After Effects", davinci: "DaVinci Resolve", capcut: "CapCut", premiere: "Premiere Pro", openmotion: "OpenMotion", "motion-canvas": "Motion Canvas", mixed: { vi: "Nhiều engine", en: "Mixed" }, fframes: "fframes" },
+  engine: { canvas: "Canvas 2D", "html-css": "HTML/CSS", three: "Three.js", svg: "SVG", gsap: "GSAP", other: { vi: "Khác", en: "Other" }, remotion: "Remotion", manim: "Manim", hyperframes: "HyperFrames", ffmpeg: "FFmpeg", "motion-dev": "Motion", blender: "Blender", lottie: "Lottie", rive: "Rive", "after-effects": "After Effects", davinci: "DaVinci Resolve", capcut: "CapCut", premiere: "Premiere Pro", openmotion: "OpenMotion", "motion-canvas": "Motion Canvas", unity: "Unity", mixed: { vi: "Nhiều engine", en: "Mixed" }, fframes: "fframes" },
   agent: { "claude-code": "Claude Code", codex: "Codex", cursor: "Grok Build (Cursor)", "gemini-cli": "Gemini CLI", opencode: "OpenCode", "any-agent-skills": { vi: "Agent bất kỳ có skill", en: "Any skills agent" }, "any-mcp-client": { vi: "MCP client bất kỳ", en: "Any MCP client" }, "claude-ai": "Claude.ai", copilot: "Copilot", antigravity: "Antigravity", chatgpt: "ChatGPT", windsurf: "Windsurf", claude: "Claude", gemini: "Gemini" },
   kind: {
     vi: { skill: "skill", "skill-pack": "bộ skill", plugin: "plugin", toolkit: "bộ công cụ", mcp: "MCP", gallery: "thư viện video", "prompt-repo": "kho GitHub", "awesome-list": "danh sách awesome", "template-pack": "bộ template", marketplace: "chợ prompt", newsletter: "bản tin", showcase: "trưng bày" },
@@ -947,7 +952,7 @@ const L = {
   },
   madeShort: { vi: { rendered: "render từ mã MIT của tác giả", "author-film": "phim của tác giả", "recorded-demo": "demo do tác giả ghi", "author-gif": "cắt từ GIF của tác giả" }, en: { rendered: "rendered from author's MIT code", "author-film": "author's film", "recorded-demo": "author's recorded demo", "author-gif": "cut from author's GIF" } },
   langName: { vi: { en: "tiếng Anh", pt: "tiếng Bồ Đào Nha", zh: "tiếng Trung", vi: "tiếng Việt", ja: "tiếng Nhật" }, en: { en: "English", pt: "Portuguese", zh: "Chinese", vi: "Vietnamese", ja: "Japanese" } },
-  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library", "snow-globe": "Snow Globe", "cab-9-chase": "Cab 9 Chase", "millzach-agent-demos": "Agent demos", "film-director": "film-director", "lumreels": "LumReels", "hyperframes-templates": "HyperFrames", "chatgpt-launch-video": "chatgpt-launch-video", "video-gen": "Video-Gen", "astra-ghost-corridor": "Ghost corridor", "unbuilt-empires": "Unbuilt Empires", "edinburgh-lens": "Edinburgh Through the Lens", "kowloon-1989": "Kowloon 1989", "openengineering": "OpenEngineering", "astra-studies": "Astra Studies", "cpp-3d-styles": "C++ 3D Styles", "animation-styles": "Animation Styles", "launch-video-skills": "Launch Video Skills", "astra-animation-styles": "Astra Animation Styles", "dinggao-ui": "Dinggao UI", instalanding: "InstaLanding", claymation: "Claymation", "opus-motion-library": "Opus Motion Library", kokonutui: "Kokonut UI", "html-ppt-skill": "HTML PPT", "code-animation-skill": "Code Animation" },
+  srcShort: { "ai-css-animations": "AI CSS Animations", "motion-prompt": "Motion Prompt", "mg-styles-15": "mg-styles-15", "lucian-uxui-prompt": "Lucian UX/UI", "youtube-ai-motion-graphics": "TEIN AI", athemeroy: "athemeroy", "ai-motion-library": "AI Motion Library", "snow-globe": "Snow Globe", "cab-9-chase": "Cab 9 Chase", "millzach-agent-demos": "Agent demos", "film-director": "film-director", "lumreels": "LumReels", "hyperframes-templates": "HyperFrames", "chatgpt-launch-video": "chatgpt-launch-video", "video-gen": "Video-Gen", "astra-ghost-corridor": "Ghost corridor", "unbuilt-empires": "Unbuilt Empires", "edinburgh-lens": "Edinburgh Through the Lens", "kowloon-1989": "Kowloon 1989", "openengineering": "OpenEngineering", "astra-studies": "Astra Studies", "cpp-3d-styles": "C++ 3D Styles", "animation-styles": "Animation Styles", "launch-video-skills": "Launch Video Skills", "astra-animation-styles": "Astra Animation Styles", "dinggao-ui": "Dinggao UI", instalanding: "InstaLanding", claymation: "Claymation", "opus-motion-library": "Opus Motion Library", kokonutui: "Kokonut UI", "html-ppt-skill": "HTML PPT", "code-animation-skill": "Code Animation", "saas-motion-kit": "SaaS Motion Kit", "blender-film-making": "Blender Film Making" },
   lic: { "CC0-1.0": "CC0 1.0", "CC-BY-4.0": "CC BY 4.0" },
 };
 let lang = params().get("lang") === "en" ? "en" : "vi";
@@ -1367,7 +1372,7 @@ window.MC = { THUMBS, $, $$, esc, fold, fixUrl, t, lab, L, S, get lang() { retur
 (() => {
 const { $, $$, esc, t, pick, withLang, fixUrl } = MC;
 Object.assign(MC.S.vi, {
-  "g.h": "Bạn muốn làm gì?", "g.product": "Giới thiệu sản phẩm", "g.productP": "Tên, giá, app, lời khách khen", "g.data": "Giải thích bằng số liệu", "g.dataP": "Biểu đồ, con số, bản đồ", "g.web": "Hiệu ứng cho trang web", "g.webP": "Nút bấm, công tắc, nút thích", "g.style": "Phim ngắn theo phong cách", "g.styleP": "Bauhaus, hoài cổ, nét vẽ, pixel",
+  "g.h": "Bạn muốn làm gì?", "g.saas": "Video giải thích phần mềm (SaaS)", "g.saasP": "Kể vấn đề, tính năng và lợi ích của app", "g.d3": "Cảnh và phim 3D", "g.d3P": "Dựng bằng Blender, Three.js, xoay và bay trong cảnh", "g.product": "Giới thiệu sản phẩm", "g.productP": "Tên, giá, app, lời khách khen", "g.data": "Giải thích bằng số liệu", "g.dataP": "Biểu đồ, con số, bản đồ", "g.web": "Hiệu ứng cho trang web", "g.webP": "Nút bấm, công tắc, nút thích", "g.style": "Phim ngắn theo phong cách", "g.styleP": "Bauhaus, hoài cổ, nét vẽ, pixel",
   "g.mp4": "File video MP4", "g.webR": "Hiệu ứng web, không phải video",
   "g.how": "Chọn mẫu, điền nội dung, dán vào trợ lý AI.", "g.howA": "Xem cách dùng",
   "r.h": "Mẫu nên thử trước", rowAll: "Xem tất cả", playT: "Phát xem trước", toastRaw: "Đã chép prompt gốc.", toastFill: "Điền nội dung của bạn", toastNo: "Trình duyệt chặn chép.", toastPrompt: "Đã chép prompt. Giờ dán vào trợ lý AI của bạn.",
@@ -1377,7 +1382,7 @@ Object.assign(MC.S.vi, {
   "m.src": "Nguồn và giấy phép", "m.srcP": "Mẫu lấy từ đâu, của ai, và bạn được dùng lại thế nào.", "m.cmd": "Cài plugin cho Claude Code:",
 });
 Object.assign(MC.S.en, {
-  "g.h": "What do you want to make?", "g.product": "Show a product", "g.productP": "Name, price, app, customer quotes", "g.data": "Explain with numbers", "g.dataP": "Charts, big numbers, maps", "g.web": "Effects for a website", "g.webP": "Buttons, switches, like buttons", "g.style": "A short film in a style", "g.styleP": "Bauhaus, retro, line art, pixel",
+  "g.h": "What do you want to make?", "g.saas": "Software (SaaS) explainers", "g.saasP": "Show the problem, the feature and the benefit", "g.d3": "3D scenes and films", "g.d3P": "Made with Blender or Three.js; fly through the scene", "g.product": "Show a product", "g.productP": "Name, price, app, customer quotes", "g.data": "Explain with numbers", "g.dataP": "Charts, big numbers, maps", "g.web": "Effects for a website", "g.webP": "Buttons, switches, like buttons", "g.style": "A short film in a style", "g.styleP": "Bauhaus, retro, line art, pixel",
   "g.mp4": "MP4 video file", "g.webR": "Web effect, not a video",
   "g.how": "Pick a template, add your content, paste it into your AI assistant.", "g.howA": "See how it works",
   "r.h": "Good ones to try first", rowAll: "See all", playT: "Play preview", toastRaw: "Original prompt copied.", toastFill: "Add your content", toastNo: "Your browser blocked copying.", toastPrompt: "Prompt copied. Now paste it into your AI assistant.",
@@ -1671,12 +1676,14 @@ const H5 = (() => {
 /* ---------- below the hero ---------- */
 // Rows of real templates by goal, video recipes first. "e:" = recipe, "p:" = prompt.
 const ROWS = [
+  { vi: "Video giải thích phần mềm (SaaS)", en: "Software (SaaS) explainers", to: "get=video&topic=saas", ids: ["p:saas-002-cmd-k-keyboard-symphony", "p:saas-057-isometric-world", "p:saas-075-8-bit-sidekick", "p:saas-102-exploded-view"] },
   { vi: "Mới: làm bằng Opus 5.6", en: "New: made with Opus 5.6", to: "get=all&model=opus-5-6&media=all", ids: ["p:snow-globe", "p:floating-japanese-city", "p:down-the-rabbit-hole", "p:cab-9-chase"] },
   { vi: "Làm bằng GPT-6.3 Astra", en: "Made with GPT-6.3 Astra", to: "get=all&model=gpt-6-3-astra&media=all", ids: ["p:astra-launch-studio", "p:astra-unbuilt-empires", "p:astra-edinburgh", "p:astra-scroll"] },
   { vi: "Giới thiệu sản phẩm", en: "Show a product", to: "get=video&topic=product", ids: ["e:kinetic-title", "e:app-ui-phone", "p:om-unbox-lid-lift", "e:testimonial-card"] },
   { vi: "Biểu đồ và con số", en: "Charts and numbers", to: "get=video&topic=data", ids: ["e:stat-count-up", "e:map-vietnam-pins", "p:om-bar-race", "p:om-donut-breakdown"] },
   { vi: "Chất Việt Nam", en: "Vietnamese style", to: "get=video&topic=vn", ids: ["p:lum-155-five-fruit-tet-tray-stacking", "p:lum-127-dong-ho-prints-with-a-health-bar", "p:lum-160-banh-mi-cart-pit-stop", "p:lum-129-spinning-shadow-lantern"] },
   { vi: "Video dọc cho TikTok, Reels", en: "Vertical, for TikTok and Reels", to: "get=video&topic=vertical", ids: ["p:lum-007-text-message-story", "p:lum-011-paper-cutout-explainer", "p:lum-016-glossy-3d-color-swap-toy", "p:lum-010-pixel-8-bit-crt-platformer"] },
+  { vi: "Phim 3D bằng Blender", en: "3D films made in Blender", to: "get=video&topic=3d&engine=blender", ids: ["p:blender-star-kitten", "p:blender-little-light", "p:blender-ember-ring-sun", "p:snow-globe"] },
   { vi: "Phim ngắn theo phong cách", en: "Short films in a style", to: "get=video&topic=style", ids: ["p:clay-ramen", "p:ca-woodblock", "p:cpp-5-soot-in-the-sun", "p:ca-folk-art"] },
   { vi: "Nút và hiệu ứng web", en: "Buttons and web effects", to: "get=web", ids: ["p:ko-page-flip", "p:insta-hello-world-water", "p:lux-447-day-night-dark-mode-toggle", "p:dg-liquid-dock"] },
 ];
@@ -1690,7 +1697,7 @@ async function item(key) {
 }
 function card(it, same) { // same: the row's heading already names the model
   const p = it.preview, title = pick(it.title).replace(/\s*\((Remotion|fframes)\)$/i, "");
-  return `<article class="pcard" data-hover-host><div class="media${p.height > p.width ? " tall" : ""}"${p.height > p.width ? ` style="--p:url('${esc(p.poster)}')"` : ""} data-video="${esc(p.video)}"><img src="${esc(p.poster)}" alt="" loading="lazy" decoding="async" width="${p.width}" height="${p.height}"><button class="play" type="button" aria-label="${esc(t("playT"))}: ${esc(title)}"><svg class="ic"><use href="#i-play"/></svg></button></div><h3><a href="${withLang(`${it.r ? "recipe" : "prompt"}.html?id=${encodeURIComponent(it.id)}`)}">${esc(title)}</a></h3><p class="c-res mks">${MC_META(it, MC.lang, { model: !same })}</p></article>`;
+  return `<article class="pcard" data-hover-host><div class="media${p.height > p.width ? " tall" : p.height === p.width ? " sq" : ""}"${p.height >= p.width ? ` style="--p:url('${esc(p.poster)}')"` : ""} data-video="${esc(p.video)}"><img src="${esc(p.poster)}" alt="" loading="lazy" decoding="async" width="${p.width}" height="${p.height}"><button class="play" type="button" aria-label="${esc(t("playT"))}: ${esc(title)}"><svg class="ic"><use href="#i-play"/></svg></button></div><h3><a href="${withLang(`${it.r ? "recipe" : "prompt"}.html?id=${encodeURIComponent(it.id)}`)}">${esc(title)}</a></h3><p class="c-res mks">${MC_META(it, MC.lang, { model: !same })}</p></article>`;
 }
 function rows() {
   $("#rows").innerHTML = ROWS.map((r, i) => { const h = r[MC.lang], to = withLang("prompt-library.html?" + r.to); return `<div class="k-goal"><div class="k-t"><h3>${/model=/.test(r.to) ? MC_LOGO(h) : ""}${esc(h)}</h3><a class="more" href="${to}" aria-label="${esc(t("rowAll"))}: ${esc(h)}"><span>${esc(t("rowAll"))}</span><svg class="ic"><use href="#i-right"/></svg></a></div><div class="k-grid" data-row="${i}">${`<div class="k-ph" aria-hidden="true"><div class="pic"></div></div>`.repeat(4)}</div></div>`; }).join("");
@@ -1699,11 +1706,12 @@ function rows() {
   $$("[data-row]").forEach((el) => near.observe(el));
 }
 /* The four goals: posters first; each clip loads and loops only while it is on screen and the showreel is not.
-   Reduced motion, data saver or a paused showreel keep them still. Never more than four clips at once. */
+   Reduced motion, data saver or a paused showreel keep them still. Never more than six clips at once. */
 function goals() {
   const els = $$("[data-goal]"), seen = new Set(), saver = navigator.connection?.saveData; let hero = true;
   els.forEach((m) => {
     const k = m.dataset.goal, g = k.includes("/") ? { video: `${MC.SITE}/prompt-library/media/${k}.mp4`, poster: `${MC.SITE}/prompt-library/media/${k}.webp` } : recMedia(k);
+    if (k.startsWith("saas-motion-kit/")) { m.classList.add("sq"); m.style.setProperty("--p", `url("${g.poster}")`); } // the one square clip here
     m.dataset.src = g.video; m.innerHTML = `<img src="${g.poster}" alt="" loading="lazy" decoding="async" width="960" height="600">`;
   });
   const play = (m) => { let v = $("video", m); if (!v) { v = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.preload = "none"; v.setAttribute("aria-hidden", "true"); v.src = m.dataset.src; m.append(v); } if (v.paused || !m.classList.contains("playing")) v.play()?.then(() => m.classList.add("playing")).catch(() => {}); };
@@ -1716,7 +1724,7 @@ function goals() {
   // While the showreel is on screen a goal plays under the pointer only.
   els.forEach((m) => { const a = m.closest("a"); a.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && !MC.reduced.matches) play(m); }); a.addEventListener("pointerleave", sync); });
   // A card in the rows started by the pointer makes room: the first goal clip stops.
-  document.addEventListener("play", (e) => { const on = $$("video").filter((v) => !v.paused); const g = on.length > 4 && on.find((v) => v !== e.target && v.closest("[data-goal]")); if (g) still(g.closest("[data-goal]")); }, true);
+  document.addEventListener("play", (e) => { const on = $$("video").filter((v) => !v.paused); const g = on.length > 6 && on.find((v) => v !== e.target && v.closest("[data-goal]")); if (g) still(g.closest("[data-goal]")); }, true);
 }
 async function init() {
   goals(); rows();

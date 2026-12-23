@@ -1,0 +1,134 @@
+{
+ "source": {
+  "id": "blender-film-making",
+  "name": "Blender Film Making",
+  "url": "https://github.com/manfye/blender-film-making",
+  "author": "manfye",
+  "license": "MIT",
+  "license_url": "https://github.com/manfye/blender-film-making/blob/ab6335b5e6d7f5a86ab44d0e3ff544884200cf17/LICENSE",
+  "license_evidence": "LICENSE: MIT for the code; examples/LICENSE: CC BY 4.0 for the films.",
+  "attribution": "From manfye/blender-film-making, code MIT, films CC BY 4.0",
+  "snapshot": {
+   "date": "2026-12-24",
+   "commit": "ab6335b5e6d7f5a86ab44d0e3ff544884200cf17"
+  },
+  "notes": "The three example films of the skill. The prompts are ours, written from each film's code and description. The films are the author's, CC BY 4.0, shown smaller and without sound.",
+  "rank": 2.6
+ },
+ "items": [
+  {
+   "id": "blender-ember-ring-sun",
+   "title": {
+    "en": "Baby dragon on a neon rooftop",
+    "vi": "Rồng con trên mái nhà neon"
+   },
+   "summary": {
+    "en": "A small dragon is scared of a cyber city, then its first flame lights the sky gold. Ten seconds.",
+    "vi": "Rồng con sợ thành phố neon, rồi ngọn lửa đầu tiên nhuộm vàng bầu trời. Phim 10 giây."
+   },
+   "prompt": {
+    "orig": "# Baby dragon on a neon rooftop\n\nA small dragon is scared of a cyber city, then its first flame lights the sky gold. Ten seconds.\n\nMake this short animated film in Blender, with Python only: no downloaded models, textures or sounds.\n\n## Look\n\n- Hero: a chubby baby dragon with teal scales, a cream belly, big amber eyes, small orange horns and red wings.\n- Place: a rooftop edge at night. Pink and cyan windows blur behind it, and a huge sphere of glowing triangles hangs in the sky with one dark panel.\n- Light: cold pink and cyan at first; warm gold on the whole city at the end.\n- Picture: wide 2.39:1, 24 frames per second, soft depth of field, light haze, rendered with Cycles.\n\n## Shots\n\n1. 0–2.7 s: wide shot. The dragon sits small on the ledge and looks nervously at the flying traffic.\n2. 2.7–4 s: over its shoulder, up at the sphere. One panel goes dark.\n3. 4–7 s: close-up. It stands tall, breathes in and lets out a first small flame.\n4. 7–8.5 s: the panel lights up again and gold light floods the sky.\n5. 8.5–10 s: close on its face, now smiling in warm light. Hold the last pose.\n\n## Movement\n\n- Every action has a small wind-up, the action, then a reaction. Give the eyes time: a blink, a look, a widening pupil.\n- Ears, tail, cap or wings follow the body a little late.\n- The change from cold to warm light tells the story, with no text on screen.\n\n## Steps\n\n1. You need Blender 4.2 or newer and ffmpeg. If you can run commands, clone https://github.com/manfye/blender-film-making and follow its skill `blender-film-making`; the sample's code is in `examples/ember_ring_sun`.\n2. Tell me the story back in five lines and wait for my OK.\n3. Render one small still per shot, look at it, and fix faces, contact with the ground and framing before the full render.\n4. The author's full render took from 47 minutes to over 2 hours. Tell me your estimate first.\n5. If you cannot run Blender, write the script and tell me how to run it.",
+    "lang": "en",
+    "vi": "# Rồng con trên mái nhà neon\n\nRồng con sợ thành phố neon, rồi ngọn lửa đầu tiên nhuộm vàng bầu trời. Phim 10 giây.\n\nLàm phim hoạt hình ngắn này trong Blender, chỉ bằng Python: không tải mô hình, texture hay âm thanh có sẵn.\n\n## Phong cách\n\n- Nhân vật: chú rồng con mũm mĩm, vảy xanh mòng két, bụng màu kem, mắt hổ phách to, sừng nhỏ màu cam và cánh đỏ.\n- Bối cảnh: mép mái nhà ban đêm. Phía sau là các ô cửa sổ hồng và xanh cyan nhoè mờ, trên trời treo một quả cầu khổng lồ ghép từ các tam giác phát sáng, có một ô bị tối.\n- Ánh sáng: đầu phim lạnh, hồng và cyan; cuối phim cả thành phố ngả vàng ấm.\n- Hình ảnh: khung rộng 2.39:1, 24 khung hình mỗi giây, xoá phông nhẹ, có sương mỏng, render bằng Cycles.\n\n## Các cảnh\n\n1. 0–2.7 s: toàn cảnh. Rồng con ngồi nhỏ xíu trên mép mái, lo lắng nhìn dòng xe bay.\n2. 2.7–4 s: nhìn qua vai rồng lên quả cầu. Một ô vụt tắt.\n3. 4–7 s: cận cảnh. Rồng đứng thẳng, hít sâu rồi phun ngọn lửa nhỏ đầu tiên.\n4. 7–8.5 s: ô tối sáng trở lại, ánh vàng tràn khắp bầu trời.\n5. 8.5–10 s: cận mặt rồng, giờ đang cười trong ánh sáng ấm. Giữ yên tư thế cuối.\n\n## Chuyển động\n\n- Hành động nào cũng có lấy đà, hành động, rồi phản ứng. Cho đôi mắt thời gian: chớp mắt, liếc nhìn, đồng tử giãn ra.\n- Tai, đuôi, mũ hoặc cánh chuyển động trễ hơn thân một chút.\n- Ánh sáng chuyển từ lạnh sang ấm để kể chuyện, không có chữ trên màn hình.\n\n## Các bước\n\n1. Cần Blender 4.2 trở lên và ffmpeg. Chạy được lệnh thì tải https://github.com/manfye/blender-film-making và làm theo skill `blender-film-making`; mã của phim mẫu nằm ở `examples/ember_ring_sun`.\n2. Kể lại câu chuyện cho tôi trong năm dòng và chờ tôi đồng ý.\n3. Render mỗi cảnh một ảnh tĩnh nhỏ, xem lại, sửa gương mặt, chỗ chạm đất và bố cục trước khi render cả phim.\n4. Bản render đầy đủ của tác giả mất từ 47 phút tới hơn 2 giờ. Báo tôi thời gian ước tính trước.\n5. Không chạy được Blender thì viết sẵn script và chỉ tôi cách chạy."
+   },
+   "source_url": "https://github.com/manfye/blender-film-making/tree/ab6335b5e6d7f5a86ab44d0e3ff544884200cf17/examples/ember_ring_sun",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT for the code. examples/LICENSE: the films are CC BY 4.0, credit github.com/manfye/blender-film-making.",
+   "engines": [
+    "blender"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "blender",
+    "3d",
+    "short-film",
+    "character",
+    "dragon",
+    "cyberpunk"
+   ],
+   "meta": {
+    "aspect": "2.39:1",
+    "stack": "Blender, Python"
+   }
+  },
+  {
+   "id": "blender-star-kitten",
+   "title": {
+    "en": "Kitten and the Christmas star",
+    "vi": "Mèo con và ngôi sao Giáng sinh"
+   },
+   "summary": {
+    "en": "A kitten climbs a stack of presents to put a fallen star back on the tree. Twenty seconds.",
+    "vi": "Mèo con leo chồng quà để gắn lại ngôi sao rơi lên cây thông. Phim 20 giây."
+   },
+   "prompt": {
+    "orig": "# Kitten and the Christmas star\n\nA kitten climbs a stack of presents to put a fallen star back on the tree. Twenty seconds.\n\nMake this short animated film in Blender, with Python only: no downloaded models, textures or sounds.\n\n## Look\n\n- Hero: a round ginger kitten with a white chest and real-looking fur made from many thin strands.\n- Place: a dark living room on Christmas Eve. A frosted window lets in blue moonlight; wrapped presents stand like stairs beside an unlit tree.\n- Light: blue and cold until the star is in place, then warm bulbs fill the room.\n- Picture: wide 2.39:1, 24 frames per second, soft depth of field, light haze, rendered with Cycles.\n\n## Shots\n\n1. 0–3.5 s: wide shot. The kitten sits in the dark room by the bare tree.\n2. 3.5–7.5 s: it finds a small gold star on the rug and looks down at it.\n3. 7.5–12 s: it jumps up the presents, one by one, with the star in its mouth.\n4. 12–15.5 s: close-up from behind. It stretches and sets the star on top.\n5. 15.5–20 s: the tree lights up, the room turns warm, and the camera pulls back while the kitten sits proudly on the top present.\n\n## Movement\n\n- Every action has a small wind-up, the action, then a reaction. Give the eyes time: a blink, a look, a widening pupil.\n- Ears, tail, cap or wings follow the body a little late.\n- The change from cold to warm light tells the story, with no text on screen.\n\n## Steps\n\n1. You need Blender 4.2 or newer and ffmpeg. If you can run commands, clone https://github.com/manfye/blender-film-making and follow its skill `blender-film-making`; the sample's code is in `examples/star_kitten`.\n2. Tell me the story back in five lines and wait for my OK.\n3. Render one small still per shot, look at it, and fix faces, contact with the ground and framing before the full render.\n4. The author's full render took from 47 minutes to over 2 hours. Tell me your estimate first.\n5. If you cannot run Blender, write the script and tell me how to run it.",
+    "lang": "en",
+    "vi": "# Mèo con và ngôi sao Giáng sinh\n\nMèo con leo chồng quà để gắn lại ngôi sao rơi lên cây thông. Phim 20 giây.\n\nLàm phim hoạt hình ngắn này trong Blender, chỉ bằng Python: không tải mô hình, texture hay âm thanh có sẵn.\n\n## Phong cách\n\n- Nhân vật: mèo con lông vàng cam tròn trịa, ngực trắng, bộ lông trông như thật nhờ rất nhiều sợi mảnh.\n- Bối cảnh: phòng khách tối đêm Giáng sinh. Cửa sổ phủ sương để lọt ánh trăng xanh; các hộp quà xếp như bậc thang cạnh cây thông chưa lên đèn.\n- Ánh sáng: xanh và lạnh cho tới khi ngôi sao vào chỗ, rồi ánh đèn ấm ngập căn phòng.\n- Hình ảnh: khung rộng 2.39:1, 24 khung hình mỗi giây, xoá phông nhẹ, có sương mỏng, render bằng Cycles.\n\n## Các cảnh\n\n1. 0–3.5 s: toàn cảnh. Mèo con ngồi trong phòng tối bên cây thông trơ trọi.\n2. 3.5–7.5 s: mèo thấy một ngôi sao vàng nhỏ trên thảm và cúi xuống nhìn.\n3. 7.5–12 s: mèo ngậm ngôi sao, nhảy lên từng hộp quà.\n4. 12–15.5 s: cận cảnh từ phía sau. Mèo vươn người, đặt ngôi sao lên đỉnh.\n5. 15.5–20 s: cây thông bừng sáng, căn phòng ấm lên, máy quay lùi ra khi mèo ngồi tự hào trên hộp quà cao nhất.\n\n## Chuyển động\n\n- Hành động nào cũng có lấy đà, hành động, rồi phản ứng. Cho đôi mắt thời gian: chớp mắt, liếc nhìn, đồng tử giãn ra.\n- Tai, đuôi, mũ hoặc cánh chuyển động trễ hơn thân một chút.\n- Ánh sáng chuyển từ lạnh sang ấm để kể chuyện, không có chữ trên màn hình.\n\n## Các bước\n\n1. Cần Blender 4.2 trở lên và ffmpeg. Chạy được lệnh thì tải https://github.com/manfye/blender-film-making và làm theo skill `blender-film-making`; mã của phim mẫu nằm ở `examples/star_kitten`.\n2. Kể lại câu chuyện cho tôi trong năm dòng và chờ tôi đồng ý.\n3. Render mỗi cảnh một ảnh tĩnh nhỏ, xem lại, sửa gương mặt, chỗ chạm đất và bố cục trước khi render cả phim.\n4. Bản render đầy đủ của tác giả mất từ 47 phút tới hơn 2 giờ. Báo tôi thời gian ước tính trước.\n5. Không chạy được Blender thì viết sẵn script và chỉ tôi cách chạy."
+   },
+   "source_url": "https://github.com/manfye/blender-film-making/tree/ab6335b5e6d7f5a86ab44d0e3ff544884200cf17/examples/star_kitten",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT for the code. examples/LICENSE: the films are CC BY 4.0, credit github.com/manfye/blender-film-making.",
+   "engines": [
+    "blender"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "blender",
+    "3d",
+    "short-film",
+    "character",
+    "kitten",
+    "christmas"
+   ],
+   "meta": {
+    "aspect": "2.39:1",
+    "stack": "Blender, Python"
+   }
+  },
+  {
+   "id": "blender-little-light",
+   "title": {
+    "en": "Mushroom kid and the firefly",
+    "vi": "Bé nấm và chú đom đóm"
+   },
+   "summary": {
+    "en": "A lonely mushroom kid saves a fading firefly, and the whole forest lights up. Twenty seconds.",
+    "vi": "Bé nấm lẻ loi cứu một chú đom đóm sắp tắt, rồi cả khu rừng bừng sáng. Phim 20 giây."
+   },
+   "prompt": {
+    "orig": "# Mushroom kid and the firefly\n\nA lonely mushroom kid saves a fading firefly, and the whole forest lights up. Twenty seconds.\n\nMake this short animated film in Blender, with Python only: no downloaded models, textures or sounds.\n\n## Look\n\n- Hero: a small round mushroom kid with a red-orange spotted cap, soft pale skin, pink cheeks and big brown eyes.\n- Place: a misty forest floor at night with grass, stones, fallen leaves and tall mushrooms.\n- Light: one cold moon shaft at first; hundreds of warm fireflies at the end.\n- Picture: wide 2.39:1, 24 frames per second, soft depth of field, light haze, rendered with Cycles.\n\n## Shots\n\n1. 0–3.5 s: wide shot. The mushroom kid stands alone in the cold moonlight.\n2. 3.5–7.5 s: a weak firefly falls at its feet, and it bends down to look.\n3. 7.5–12 s: it shelters the firefly in its hands, and the glow slowly returns.\n4. 12–15.5 s: close-up. The warm light shines on its smiling face.\n5. 15.5–20 s: pull back. Fireflies rise everywhere and the whole forest turns gold.\n\n## Movement\n\n- Every action has a small wind-up, the action, then a reaction. Give the eyes time: a blink, a look, a widening pupil.\n- Ears, tail, cap or wings follow the body a little late.\n- The change from cold to warm light tells the story, with no text on screen.\n\n## Steps\n\n1. You need Blender 4.2 or newer and ffmpeg. If you can run commands, clone https://github.com/manfye/blender-film-making and follow its skill `blender-film-making`; the sample's code is in `examples/little_light`.\n2. Tell me the story back in five lines and wait for my OK.\n3. Render one small still per shot, look at it, and fix faces, contact with the ground and framing before the full render.\n4. The author's full render took from 47 minutes to over 2 hours. Tell me your estimate first.\n5. If you cannot run Blender, write the script and tell me how to run it.",
+    "lang": "en",
+    "vi": "# Bé nấm và chú đom đóm\n\nBé nấm lẻ loi cứu một chú đom đóm sắp tắt, rồi cả khu rừng bừng sáng. Phim 20 giây.\n\nLàm phim hoạt hình ngắn này trong Blender, chỉ bằng Python: không tải mô hình, texture hay âm thanh có sẵn.\n\n## Phong cách\n\n- Nhân vật: bé nấm nhỏ tròn, mũ đỏ cam đốm trắng, da nhạt mềm mại, má hồng và đôi mắt nâu to.\n- Bối cảnh: mặt đất trong rừng đêm có sương, với cỏ, đá, lá rụng và những cây nấm cao.\n- Ánh sáng: đầu phim chỉ có một luồng trăng lạnh; cuối phim là hàng trăm đom đóm ấm áp.\n- Hình ảnh: khung rộng 2.39:1, 24 khung hình mỗi giây, xoá phông nhẹ, có sương mỏng, render bằng Cycles.\n\n## Các cảnh\n\n1. 0–3.5 s: toàn cảnh. Bé nấm đứng một mình dưới ánh trăng lạnh.\n2. 3.5–7.5 s: một chú đom đóm yếu ớt rơi xuống chân, bé cúi xuống nhìn.\n3. 7.5–12 s: bé khum tay che cho đom đóm, ánh sáng dần trở lại.\n4. 12–15.5 s: cận cảnh. Ánh sáng ấm hắt lên gương mặt đang cười.\n5. 15.5–20 s: máy quay lùi ra. Đom đóm bay lên khắp nơi, cả khu rừng ngả vàng.\n\n## Chuyển động\n\n- Hành động nào cũng có lấy đà, hành động, rồi phản ứng. Cho đôi mắt thời gian: chớp mắt, liếc nhìn, đồng tử giãn ra.\n- Tai, đuôi, mũ hoặc cánh chuyển động trễ hơn thân một chút.\n- Ánh sáng chuyển từ lạnh sang ấm để kể chuyện, không có chữ trên màn hình.\n\n## Các bước\n\n1. Cần Blender 4.2 trở lên và ffmpeg. Chạy được lệnh thì tải https://github.com/manfye/blender-film-making và làm theo skill `blender-film-making`; mã của phim mẫu nằm ở `examples/little_light`.\n2. Kể lại câu chuyện cho tôi trong năm dòng và chờ tôi đồng ý.\n3. Render mỗi cảnh một ảnh tĩnh nhỏ, xem lại, sửa gương mặt, chỗ chạm đất và bố cục trước khi render cả phim.\n4. Bản render đầy đủ của tác giả mất từ 47 phút tới hơn 2 giờ. Báo tôi thời gian ước tính trước.\n5. Không chạy được Blender thì viết sẵn script và chỉ tôi cách chạy."
+   },
+   "source_url": "https://github.com/manfye/blender-film-making/tree/ab6335b5e6d7f5a86ab44d0e3ff544884200cf17/examples/little_light",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT for the code. examples/LICENSE: the films are CC BY 4.0, credit github.com/manfye/blender-film-making.",
+   "engines": [
+    "blender"
+   ],
+   "focus": [
+    "3d",
+    "showreel"
+   ],
+   "tags": [
+    "blender",
+    "3d",
+    "short-film",
+    "character",
+    "forest",
+    "story"
+   ],
+   "meta": {
+    "aspect": "2.39:1",
+    "stack": "Blender, Python"
+   }
+  }
+ ]
+}
