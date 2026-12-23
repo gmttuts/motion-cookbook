@@ -1,0 +1,62 @@
+{
+ "source": "demo/index.html",
+ "sha1": "85d9ccf7f96f471acfdba1083981b0ec2432b056",
+ "rows": [
+  {
+   "what": "plate",
+   "prop": "x, y",
+   "at": 0,
+   "dur": 4.8,
+   "ease": "none"
+  },
+  {
+   "what": "sweep",
+   "prop": "opacity",
+   "at": 0.1,
+   "dur": 0.12,
+   "ease": "none"
+  },
+  {
+   "what": "track",
+   "prop": "xPercent",
+   "at": 0.12,
+   "dur": 0.55,
+   "ease": "power2.inOut"
+  },
+  {
+   "what": "name",
+   "prop": "clipPath",
+   "at": 0.16,
+   "dur": 0.5,
+   "ease": "power2.inOut"
+  },
+  {
+   "what": "role",
+   "prop": "y, opacity",
+   "at": 0.55,
+   "dur": 0.5,
+   "ease": "power3.out"
+  },
+  {
+   "what": "sweep",
+   "prop": "opacity",
+   "at": 0.6,
+   "dur": 0.15,
+   "ease": "none"
+  },
+  {
+   "what": "role",
+   "prop": "opacity",
+   "at": 4.25,
+   "dur": 0.3,
+   "ease": "power2.in"
+  },
+  {
+   "what": "name",
+   "prop": "clipPath",
+   "at": 4.3,
+   "dur": 0.4,
+   "ease": "power2.in"
+  }
+ ]
+}

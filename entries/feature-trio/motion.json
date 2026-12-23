@@ -1,0 +1,93 @@
+{
+ "source": "demo/index.html",
+ "sha1": "d720235812edde7e0d4bff6f92a0343a38d6fedd",
+ "rows": [
+  {
+   "what": "glow",
+   "prop": "x, y, opacity",
+   "at": 0,
+   "dur": 7,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "w",
+   "prop": "yPercent",
+   "at": 0.12,
+   "dur": 1.6,
+   "ease": "expo.out",
+   "n": 15
+  },
+  {
+   "what": "card",
+   "prop": "y, opacity",
+   "at": 0.9,
+   "dur": 0.9,
+   "ease": "expo.out",
+   "stagger": 1,
+   "n": 3
+  },
+  {
+   "what": "card-1 svg",
+   "prop": "opacity",
+   "at": 1.05,
+   "dur": 0.1,
+   "ease": "none"
+  },
+  {
+   "what": "card-1 rect",
+   "prop": "strokeDashoffset",
+   "at": 1.05,
+   "dur": 1.26,
+   "ease": "power2.inOut",
+   "n": 4
+  },
+  {
+   "what": "t",
+   "prop": "yPercent",
+   "at": 1.2,
+   "dur": 0.85,
+   "ease": "expo.out",
+   "stagger": 1,
+   "n": 3
+  },
+  {
+   "what": "d",
+   "prop": "y, opacity",
+   "at": 1.38,
+   "dur": 0.7,
+   "ease": "power3.out",
+   "stagger": 1,
+   "n": 3
+  },
+  {
+   "what": "card-2 svg",
+   "prop": "opacity",
+   "at": 2.05,
+   "dur": 0.1,
+   "ease": "none"
+  },
+  {
+   "what": "card-2 path",
+   "prop": "strokeDashoffset",
+   "at": 2.05,
+   "dur": 1.26,
+   "ease": "power2.inOut",
+   "n": 4
+  },
+  {
+   "what": "card-3 svg",
+   "prop": "opacity",
+   "at": 3.05,
+   "dur": 0.1,
+   "ease": "none"
+  },
+  {
+   "what": "card-3 path",
+   "prop": "strokeDashoffset",
+   "at": 3.05,
+   "dur": 1.14,
+   "ease": "power2.inOut",
+   "n": 3
+  }
+ ]
+}

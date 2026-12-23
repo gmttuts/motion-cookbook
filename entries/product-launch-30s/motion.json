@@ -1,0 +1,493 @@
+{
+ "source": "demo/index.html",
+ "sha1": "e93ddf9679a81e341728f62f00eaf51882cbade6",
+ "rows": [
+  {
+   "what": "scrap",
+   "prop": "y, rotation, opacity",
+   "at": 0,
+   "dur": 0.9,
+   "ease": "expo.out",
+   "stagger": 0,
+   "n": 3
+  },
+  {
+   "what": "i",
+   "prop": "yPercent",
+   "at": 0.15,
+   "dur": 1.11,
+   "ease": "expo.out",
+   "n": 4
+  },
+  {
+   "what": "i",
+   "prop": "yPercent",
+   "at": 1.05,
+   "dur": 1.26,
+   "ease": "expo.out",
+   "n": 7
+  },
+  {
+   "what": "scrap-4",
+   "prop": "y, rotation, opacity",
+   "at": 1.2,
+   "dur": 0.7,
+   "ease": "power4.out"
+  },
+  {
+   "what": "scrap-5",
+   "prop": "y, rotation, opacity",
+   "at": 1.65,
+   "dur": 0.7,
+   "ease": "power4.out"
+  },
+  {
+   "what": "scrap-6",
+   "prop": "y, rotation, opacity",
+   "at": 2.1,
+   "dur": 0.7,
+   "ease": "power4.out"
+  },
+  {
+   "what": "scrap-7",
+   "prop": "y, rotation, opacity",
+   "at": 2.5,
+   "dur": 0.7,
+   "ease": "power4.out"
+  },
+  {
+   "what": "scrap-8",
+   "prop": "y, rotation, opacity",
+   "at": 2.85,
+   "dur": 0.7,
+   "ease": "power4.out"
+  },
+  {
+   "what": "scrap-9",
+   "prop": "y, rotation, opacity",
+   "at": 3.2,
+   "dur": 0.7,
+   "ease": "power4.out"
+  },
+  {
+   "what": "i",
+   "prop": "opacity, filter",
+   "at": 4.25,
+   "dur": 0.47,
+   "ease": "power2.in",
+   "n": 11
+  },
+  {
+   "what": "scrap",
+   "prop": "x, scale, rotation",
+   "at": 4.3,
+   "dur": 0.5,
+   "ease": "power3.in",
+   "stagger": 0.03,
+   "n": 9
+  },
+  {
+   "what": "scrap",
+   "prop": "y",
+   "at": 4.3,
+   "dur": 0.5,
+   "ease": "power3.in",
+   "stagger": 0.03,
+   "n": 9
+  },
+  {
+   "what": "scrap",
+   "prop": "opacity",
+   "at": 4.7,
+   "dur": 0.12,
+   "ease": "none",
+   "stagger": 0.03,
+   "n": 9
+  },
+  {
+   "what": "s2-glow",
+   "prop": "opacity",
+   "at": 4.72,
+   "dur": 1.2,
+   "ease": "sine.out"
+  },
+  {
+   "what": "s2-mark",
+   "prop": "scale, rotation",
+   "at": 4.72,
+   "dur": 0.7,
+   "ease": "back.out(1.5)"
+  },
+  {
+   "what": "s2-mark",
+   "prop": "y",
+   "at": 5.3,
+   "dur": 0.75,
+   "ease": "power3.inOut"
+  },
+  {
+   "what": "i",
+   "prop": "yPercent",
+   "at": 5.55,
+   "dur": 1.08,
+   "ease": "expo.out",
+   "n": 4
+  },
+  {
+   "what": "w",
+   "prop": "opacity, filter",
+   "at": 6.15,
+   "dur": 0.44,
+   "ease": "power2.out",
+   "n": 4
+  },
+  {
+   "what": "i",
+   "prop": "opacity, filter",
+   "at": 8,
+   "dur": 0.34,
+   "ease": "power2.in",
+   "n": 8
+  },
+  {
+   "what": "s2-glow",
+   "prop": "opacity",
+   "at": 8,
+   "dur": 0.5,
+   "ease": "power2.in"
+  },
+  {
+   "what": "s2-mark",
+   "prop": "x, y, scale",
+   "at": 8.05,
+   "dur": 0.55,
+   "ease": "power3.inOut"
+  },
+  {
+   "what": "s2-mark",
+   "prop": "opacity",
+   "at": 8.6,
+   "dur": 0.06,
+   "ease": "none"
+  },
+  {
+   "what": "s3-world",
+   "prop": "clipPath",
+   "at": 8.6,
+   "dur": 0.42,
+   "ease": "power2.in"
+  },
+  {
+   "what": "eyebrow",
+   "prop": "opacity",
+   "at": 8.95,
+   "dur": 0.3,
+   "ease": "none"
+  },
+  {
+   "what": "w",
+   "prop": "opacity, filter",
+   "at": 9.05,
+   "dur": 0.55,
+   "ease": "power2.out",
+   "n": 6
+  },
+  {
+   "what": "rec-btn",
+   "prop": "scale",
+   "at": 9.5,
+   "dur": 0.1,
+   "ease": "power2.out"
+  },
+  {
+   "what": "btn-rec",
+   "prop": "scale, opacity",
+   "at": 9.6,
+   "dur": 0.25,
+   "ease": "power3.out"
+  },
+  {
+   "what": "st-idle",
+   "prop": "opacity",
+   "at": 9.6,
+   "dur": 0.2,
+   "ease": "none"
+  },
+  {
+   "what": "btn-stop",
+   "prop": "scale, opacity",
+   "at": 9.65,
+   "dur": 0.3,
+   "ease": "power3.out"
+  },
+  {
+   "what": "st-rec",
+   "prop": "opacity",
+   "at": 9.65,
+   "dur": 0.2,
+   "ease": "none"
+  },
+  {
+   "what": "value",
+   "prop": "p",
+   "at": 9.7,
+   "dur": 3.2,
+   "ease": "none"
+  },
+  {
+   "what": "rec-btn",
+   "prop": "scale",
+   "at": 12.85,
+   "dur": 0.1,
+   "ease": "power2.out"
+  },
+  {
+   "what": "btn-stop",
+   "prop": "scale, opacity",
+   "at": 12.9,
+   "dur": 0.25,
+   "ease": "power3.out"
+  },
+  {
+   "what": "btn-rec",
+   "prop": "scale, opacity",
+   "at": 12.95,
+   "dur": 0.3,
+   "ease": "power3.out"
+  },
+  {
+   "what": "wave",
+   "prop": "color",
+   "at": 12.95,
+   "dur": 0.4,
+   "ease": "power2.out"
+  },
+  {
+   "what": "eyebrow",
+   "prop": "opacity, filter",
+   "at": 13.05,
+   "dur": 0.32,
+   "ease": "power2.in",
+   "n": 7
+  },
+  {
+   "what": "rec",
+   "prop": "scale, y, opacity",
+   "at": 13.1,
+   "dur": 0.45,
+   "ease": "power3.inOut"
+  },
+  {
+   "what": "eyebrow",
+   "prop": "opacity",
+   "at": 13.3,
+   "dur": 0.3,
+   "ease": "none"
+  },
+  {
+   "what": "chip",
+   "prop": "scaleX, scaleY, opacity",
+   "at": 13.35,
+   "dur": 0.5,
+   "ease": "expo.out"
+  },
+  {
+   "what": "f2-head",
+   "prop": "opacity, filter",
+   "at": 13.4,
+   "dur": 0.2,
+   "ease": "power2.out"
+  },
+  {
+   "what": "tr",
+   "prop": "y, opacity",
+   "at": 13.5,
+   "dur": 0.7,
+   "ease": "expo.out"
+  },
+  {
+   "what": "value",
+   "prop": "t",
+   "at": 13.75,
+   "dur": 3.6,
+   "ease": "none"
+  },
+  {
+   "what": "tl-busy",
+   "prop": "opacity",
+   "at": 16.45,
+   "dur": 0.25,
+   "ease": "none"
+  },
+  {
+   "what": "tl-done",
+   "prop": "opacity",
+   "at": 16.5,
+   "dur": 0.25,
+   "ease": "none"
+  },
+  {
+   "what": "eyebrow",
+   "prop": "opacity, filter",
+   "at": 17.25,
+   "dur": 0.23,
+   "ease": "power2.in",
+   "n": 2
+  },
+  {
+   "what": "chip",
+   "prop": "y, opacity",
+   "at": 17.3,
+   "dur": 0.35,
+   "ease": "power2.in"
+  },
+  {
+   "what": "tr",
+   "prop": "y",
+   "at": 17.4,
+   "dur": 0.7,
+   "ease": "power3.inOut"
+  },
+  {
+   "what": "eyebrow",
+   "prop": "opacity",
+   "at": 17.5,
+   "dur": 0.3,
+   "ease": "none"
+  },
+  {
+   "what": "i",
+   "prop": "yPercent",
+   "at": 17.55,
+   "dur": 1.15,
+   "ease": "expo.out",
+   "n": 6
+  },
+  {
+   "what": "todo",
+   "prop": "y, opacity",
+   "at": 17.75,
+   "dur": 0.8,
+   "ease": "expo.out"
+  },
+  {
+   "what": "ph",
+   "prop": "--hl",
+   "at": 18.35,
+   "dur": 0.35,
+   "ease": "power2.out",
+   "stagger": 0.65,
+   "n": 2
+  },
+  {
+   "what": "row",
+   "prop": "y, opacity, filter",
+   "at": 18.55,
+   "dur": 0.6,
+   "ease": "expo.out",
+   "stagger": 0.65,
+   "n": 2
+  },
+  {
+   "what": "todo-count",
+   "prop": "scale, opacity",
+   "at": 19.45,
+   "dur": 0.5,
+   "ease": "back.out(1.6)"
+  },
+  {
+   "what": "s3-world",
+   "prop": "x, filter",
+   "at": 22.25,
+   "dur": 0.4,
+   "ease": "power3.in"
+  },
+  {
+   "what": "s4-group",
+   "prop": "x, filter",
+   "at": 22.5,
+   "dur": 0.6,
+   "ease": "expo.out"
+  },
+  {
+   "what": "value",
+   "prop": "v",
+   "at": 22.75,
+   "dur": 1.2,
+   "ease": "power2.out"
+  },
+  {
+   "what": "w",
+   "prop": "opacity, filter",
+   "at": 23.1,
+   "dur": 0.62,
+   "ease": "power2.out",
+   "n": 8
+  },
+  {
+   "what": "s4-note",
+   "prop": "opacity",
+   "at": 23.5,
+   "dur": 0.4,
+   "ease": "none"
+  },
+  {
+   "what": "s4-num",
+   "prop": "opacity, filter",
+   "at": 26.15,
+   "dur": 0.3,
+   "ease": "power2.in",
+   "n": 3
+  },
+  {
+   "what": "s5-glow",
+   "prop": "opacity",
+   "at": 26.3,
+   "dur": 1.4,
+   "ease": "sine.out"
+  },
+  {
+   "what": "s5-glow",
+   "prop": "y",
+   "at": 26.3,
+   "dur": 3.7,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "s5-mark",
+   "prop": "scale, opacity",
+   "at": 26.3,
+   "dur": 0.6,
+   "ease": "expo.out"
+  },
+  {
+   "what": "s5-rise",
+   "prop": "attr",
+   "at": 26.45,
+   "dur": 0.6,
+   "ease": "power2.inOut"
+  },
+  {
+   "what": "s5-word",
+   "prop": "opacity, x",
+   "at": 26.6,
+   "dur": 0.6,
+   "ease": "expo.out"
+  },
+  {
+   "what": "i",
+   "prop": "yPercent",
+   "at": 26.85,
+   "dur": 1.27,
+   "ease": "expo.out",
+   "n": 5
+  },
+  {
+   "what": "s5-url",
+   "prop": "y, opacity",
+   "at": 27.35,
+   "dur": 0.8,
+   "ease": "expo.out"
+  }
+ ]
+}

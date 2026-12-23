@@ -49,6 +49,16 @@
     const name = /^claude-[a-z]+-\d+(-\d+)?$/.test(m) ? m.replace(/^claude-([a-z])([a-z]+)-(\d+)(?:-(\d+))?$/, (_, a, b, x, y) => `Claude ${a.toUpperCase()}${b} ${x}${y ? "." + y : ""}`) : m, short = name.replace(/^Claude /, "");
     return { id: short.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name, short };
   };
+  // Can it be asked for on a transparent background, to lay over footage? Titles, name tags, logos, captions, figures and single
+  // movements can; whole scenes, transitions and camera moves fill the frame.
+  const OVER = new Set(["title", "lower-third", "logo", "captions", "stat", "chart", "price", "testimonial"]), OVER_TAG = new Set(["kinetic-type", "lower-third", "logo", "captions", "charts", "overlay", "callout", "social"]), FULL = new Set(["transition", "camera", "camera2", "hero-backgrounds", "background"]);
+  window.MC_ALPHA = (it) => {
+    if (it.engine === "fframes") return false; // no transparent export tried there
+    if (it.video_type) return it.video_type.length === 1 && OVER.has(it.video_type[0]);
+    if (window.MC_STEP(it)) return false; const w = [...(it.focus || []), ...(it.tags || [])];
+    if (window.MC_KIND(it) === "fx") return !w.some((x) => FULL.has(x));
+    return ["hyperframes-templates", "opus-motion-library"].includes(it.source) && w.some((x) => OVER_TAG.has(x)) && !w.some((x) => FULL.has(x));
+  };
   const RES = {
     vi: { video: "Video MP4", web: "Hiệu ứng web", fx: "Chuyển động để ghép", step: "Một bước khi làm video", sec: (n) => `${String(n).replace(".", ",")} giây`, keys: (n) => `, xem trước ${n} khung chính` },
     en: { video: "MP4 video", web: "Web effect", fx: "Movement to add", step: "One step of making a video", sec: (n) => `${n} seconds`, keys: (n) => `, preview shows ${n} key frames` },
@@ -93,6 +103,7 @@
 
   // What people call a template when its own text does not use the word. Used by the library and by the ⌘K box.
   const ALSO = [
+    [/^lyric-video/, "lời bài hát. video lời bài hát. video nhạc. mv. karaoke. ca khúc. lyrics. lyric video. music video. song"],
     [/^om-(event-ticket|rsvp-invite|sale-countdown|coupon-scratch|flash-deal|price-tag)|^(price-card|kinetic-title)/, "khai trương mở cửa hàng tiệm mới. grand opening"],
     [/^om-appointment-booking/, "đặt lịch phòng khám. đặt lịch khám bệnh. nha khoa. bác sĩ. spa. salon tóc. đặt hẹn. clinic dentist"],
     [/^aicss-calendar-booking|^lux-431-/, "đặt lịch. đặt hẹn. phòng khám. nha khoa. spa. salon"],
@@ -101,7 +112,7 @@
     [/^hf-lt-|lower-third/, "bảng tên. thanh tên người nói. tên khách mời. lowerthird. lower thirds. name tag"],
     [/^om-(budget-envelope|receipt-print|waterfall|sankey)|^aicss-invoice|^saas-012-|^lux-204-/, "kế toán. tài chính. thu chi. hoá đơn. accounting finance"],
   ];
-  window.MC_ALSO = (it) => ALSO.filter(([rx]) => rx.test(it.id)).map((x) => x[1]).join(" . ");
+  window.MC_ALSO = (it) => [...ALSO.filter(([rx]) => rx.test(it.id)).map((x) => x[1]), ...(it.title && window.MC_ALPHA(it) ? ["nền trong suốt. nền trong. alpha. prores 4444. transparent background. overlay"] : [])].join(" . ");
 
   // Search that respects Vietnamese marks: "giá" finds "giá", not "giải"; "gia" finds both. Words match from their start.
   const words = (s) => String(s ?? "").toLowerCase().normalize("NFC").split(/[^\p{L}\p{N}]+/u).filter(Boolean);

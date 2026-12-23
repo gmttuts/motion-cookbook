@@ -1,0 +1,101 @@
+{
+ "source": "demo/index.html",
+ "sha1": "ce99db954b281d805e240cd437fa2d1aeb0d82e1",
+ "rows": [
+  {
+   "what": "track",
+   "prop": "opacity",
+   "at": 0,
+   "dur": 1,
+   "ease": "power2.out"
+  },
+  {
+   "what": "w",
+   "prop": "yPercent",
+   "at": 0.12,
+   "dur": 1.26,
+   "ease": "expo.out",
+   "n": 7
+  },
+  {
+   "what": "badge-1",
+   "prop": "scale",
+   "at": 0.9,
+   "dur": 0.55,
+   "ease": "back.out(1.7)"
+  },
+  {
+   "what": "g",
+   "prop": "yPercent",
+   "at": 1.07,
+   "dur": 0.95,
+   "ease": "expo.out",
+   "n": 9
+  },
+  {
+   "what": "sd-1",
+   "prop": "y, opacity",
+   "at": 1.32,
+   "dur": 0.7,
+   "ease": "power3.out"
+  },
+  {
+   "what": "seg-1",
+   "prop": "scaleX",
+   "at": 1.5,
+   "dur": 0.65,
+   "ease": "power2.inOut"
+  },
+  {
+   "what": "badge-2",
+   "prop": "scale",
+   "at": 2.03,
+   "dur": 0.55,
+   "ease": "back.out(1.7)"
+  },
+  {
+   "what": "g",
+   "prop": "yPercent",
+   "at": 2.2,
+   "dur": 1.05,
+   "ease": "expo.out",
+   "n": 13
+  },
+  {
+   "what": "sd-2",
+   "prop": "y, opacity",
+   "at": 2.45,
+   "dur": 0.7,
+   "ease": "power3.out"
+  },
+  {
+   "what": "seg-2",
+   "prop": "scaleX",
+   "at": 2.7,
+   "dur": 0.65,
+   "ease": "power2.inOut"
+  },
+  {
+   "what": "badge-3",
+   "prop": "scale",
+   "at": 3.23,
+   "dur": 0.55,
+   "ease": "back.out(1.7)"
+  },
+  {
+   "what": "g",
+   "prop": "yPercent",
+   "at": 3.4,
+   "dur": 1.1,
+   "ease": "expo.out",
+   "n": 15
+  },
+  {
+   "what": "sd-3",
+   "prop": "y, opacity",
+   "at": 3.65,
+   "dur": 0.7,
+   "ease": "power3.out"
+  }
+ ]
+}

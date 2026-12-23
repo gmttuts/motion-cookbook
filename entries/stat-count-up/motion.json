@@ -1,0 +1,92 @@
+{
+ "source": "demo/index.html",
+ "sha1": "95cb162ec072ea3fc7b834b584085a3e8abc0ec0",
+ "rows": [
+  {
+   "what": "glow",
+   "prop": "opacity",
+   "at": 0,
+   "dur": 1.4,
+   "ease": "sine.out"
+  },
+  {
+   "what": "glow",
+   "prop": "x, y",
+   "at": 0,
+   "dur": 5.5,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "eyebrow",
+   "prop": "yPercent",
+   "at": 0.15,
+   "dur": 0.8,
+   "ease": "expo.out"
+  },
+  {
+   "what": "num",
+   "prop": "yPercent",
+   "at": 0.3,
+   "dur": 0.9,
+   "ease": "expo.out"
+  },
+  {
+   "what": "value",
+   "prop": "v",
+   "at": 0.45,
+   "dur": 1.55,
+   "ease": "power3.out"
+  },
+  {
+   "what": "fill",
+   "prop": "scaleX",
+   "at": 0.45,
+   "dur": 1.55,
+   "ease": "power3.out"
+  },
+  {
+   "what": "num",
+   "prop": "scale",
+   "at": 1.8,
+   "dur": 0.2,
+   "ease": "power2.in"
+  },
+  {
+   "what": "w",
+   "prop": "opacity, filter",
+   "at": 1.9,
+   "dur": 1.55,
+   "ease": "power2.out",
+   "n": 21
+  },
+  {
+   "what": "num",
+   "prop": "scale",
+   "at": 2,
+   "dur": 0.75,
+   "ease": "elastic.out(1, 0.55)"
+  },
+  {
+   "what": "note",
+   "prop": "opacity",
+   "at": 2.35,
+   "dur": 0.5,
+   "ease": "power1.out"
+  },
+  {
+   "what": "stage",
+   "prop": "y, opacity",
+   "at": 5.05,
+   "dur": 0.4,
+   "ease": "power3.in"
+  },
+  {
+   "what": "glow",
+   "prop": "opacity",
+   "at": 5.05,
+   "dur": 0.4,
+   "ease": "power2.in",
+   "n": 2
+  }
+ ]
+}

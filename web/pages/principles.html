@@ -1,0 +1,122 @@
+<!-- Styles and drawings of /principles/. The words are in tools/principles.mjs; header, footer and shared code come from web/templates/404.html. -->
+<style>
+.pagehead{padding:36px 0 0}
+.pagehead h1{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1.12}
+.pagehead .lead{font-size:16px;line-height:1.55;max-width:68ch;margin-top:8px}
+.pr-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pr-nav .chip{height:36px;border-radius:18px;padding:0 14px;font-size:14.5px;border-color:var(--line-2);display:inline-flex;align-items:center}
+.pr{padding:44px 0 12px;scroll-margin-top:var(--head)}
+.pr+.pr{margin-top:32px;border-top:1px solid var(--line)}
+.pr-h h2{font-size:27px;font-weight:700;letter-spacing:-.028em;line-height:1.2}
+.pr-h p{margin-top:6px;font-size:16.5px;line-height:1.55;color:var(--ink-2);max-width:66ch}
+.pr-d{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;margin-top:18px;padding:0;border:0;background:none;text-align:left;color:inherit;cursor:pointer;border-radius:14px}
+.pr-f{display:block;min-width:0}
+.pr-f canvas{display:block;width:100%;aspect-ratio:480/210;border-radius:12px;background:var(--sunken);box-shadow:inset 0 0 0 1px var(--line)}
+.pr-f.on canvas{box-shadow:inset 0 0 0 1px var(--accent-line)}
+.pr-cp{display:block;margin-top:8px;font-size:14.5px;color:var(--ink-3)}
+.pr-f.on .pr-cp{color:var(--ink);font-weight:500}
+.pr-t{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:24px 36px;margin-top:24px}
+.pr h3{font-size:14.5px;font-weight:600}
+.pr-t p{margin-top:5px;font-size:15px;line-height:1.6;color:var(--ink-2);overflow-wrap:anywhere}
+.pr-t .say p{color:var(--ink)}
+.pr-t .say .btn{margin-top:10px}
+.pr-see{margin-top:22px}
+.pr-see>div{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.pr-see a{display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);font-size:14px;font-weight:500;max-width:100%}
+.pr-see a:hover{border-color:var(--ink-3)}
+.pr-see img{width:74px;height:46px;object-fit:cover;border-radius:6px;background:var(--sunken);flex:none}
+.pr-try{margin-top:26px;padding:20px 22px;border:1px solid var(--line-2);border-radius:14px}
+.pr-tg{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;margin-top:12px}
+.pr-tg canvas{display:block;width:100%;height:200px;border-radius:10px;background:var(--sunken)}
+.pr-tc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:14px}
+.pr-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pr-chips .sp-e[aria-pressed=true]{border-color:var(--accent);background:var(--sel);box-shadow:inset 0 0 0 1px var(--accent)}
+.pr-tc label{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500}
+.pr-tc input{accent-color:var(--accent);width:180px;min-height:36px}
+.pr-tc output{min-width:4em;font-weight:400;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.pr-out{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px;font-size:14px;color:var(--ink-3)}
+.pr-out code{font:500 14px var(--mono);color:var(--ink)}
+.pr-note{margin:44px 0 0;font-size:15px;color:var(--ink-3)}
+.pr-note a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:960px){.pr-t{grid-template-columns:1fr 1fr}.pr-t .say{grid-column:1/-1}}
+@media (max-width:760px){.pagehead{padding-top:22px}.pagehead h1{font-size:28px}.pr{padding-top:32px}.pr-h h2{font-size:23px}.pr-d{gap:10px}.pr-f canvas{aspect-ratio:300/210}.pr-t{grid-template-columns:1fr}.pr-try{padding:16px}.pr-tg{grid-template-columns:1fr}.pr-tg canvas{height:170px}.pr-nav .chip,.pr-see a{min-height:44px}.pr-nav .chip{border-radius:22px}.pr-tc label{width:100%}.pr-tc input{flex:1;width:0;min-height:44px}}
+</style>
+<main id="main"><div class="wrap"><div id="pr-body"></div></div></main>
+<script>
+(() => {
+const { $, $$, esc, t } = MC;
+Object.assign(MC.S.vi, { sec: (x) => `${String(x).replace(".", ",")} giây`, fr: (n) => `${n} khung`, ae: (o, i) => `After Effects: ra ${o}, vào ${i}`, aeNo: "", copied: "Đã chép cubic-bezier", words: ["Đặt lịch", "Giao đồ", "Nhận lại"] });
+Object.assign(MC.S.en, { sec: (x) => `${x} seconds`, fr: (n) => `${n} frames`, ae: (o, i) => `After Effects: outgoing ${o}, incoming ${i}`, aeNo: "", copied: "cubic-bezier copied", words: ["Book", "Hand over", "Get it back"] });
+const FPS = 30, clamp = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, p) => a + (b - a) * p;
+const bz = (a, b, s) => 3 * (1 - s) ** 2 * s * a + 3 * (1 - s) * s * s * b + s ** 3;
+/** cubic-bezier as a function of time, 0..1 */
+const ease = (p) => (x) => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (bz(p[0], p[2], m) < x) lo = m; else hi = m; } return bz(p[1], p[3], (lo + hi) / 2); };
+const E = { linear: (x) => clamp(x), out: ease([.16, 1, .31, 1]), out3: ease([.26, 1, .49, 1]), in2: ease([1 / 3, 0, 2 / 3, 0]), inOut: ease([.77, 0, .23, 1]), back: ease([1 / 3, 1 + 2.2 / 3, 2 / 3, 1]), sine: ease([.37, 0, .63, 1]) };
+const seg = (T, at, dur, e) => (e || E.out)((T - at) / dur);
+
+/* ---------- drawing ---------- */
+let C = {};
+function colours() { const s = getComputedStyle(document.documentElement), v = (n) => s.getPropertyValue(n).trim(); C = { ink: v("--ink"), mid: v("--ink-3"), line: v("--line-2"), accent: v("--accent"), bg: v("--bg"), surface: v("--surface") }; }
+function fit(cv) { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } const g = cv.getContext("2d"), k = h / 210; g.setTransform(k, 0, 0, k, 0, 0); return [g, w / k]; }
+const box = (g, x, y, w, h, r, c, a = 1) => { g.globalAlpha = a; g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); g.globalAlpha = 1; };
+const dot = (g, x, y, r, c, a = 1) => { g.globalAlpha = a; g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.globalAlpha = 1; };
+/** Where the thing was, every second frame: the spacing is the principle. */
+const trail = (g, fn, from, to, T, c) => { for (let s = from; s <= Math.min(to, T) + 1e-6; s += 2 / FPS) { const [x, y] = fn(s); dot(g, x, y, 2.2, c, .45); } };
+/** A strip of frames with the keyframes and the playhead, as in a timeline. */
+function strip(g, W, dur, T, keys, c) {
+  const x0 = 20, x1 = W - 20, y = 192, X = (s) => mix(x0, x1, s / dur); g.strokeStyle = C.line; g.lineWidth = 1; g.beginPath();
+  for (let f = 0; f <= dur * FPS; f += 2) { const x = Math.round(X(f / FPS)) + .5; g.moveTo(x, y - (f % 10 ? 3 : 6)); g.lineTo(x, y); } g.stroke();
+  for (const k of keys) { const x = X(k); g.fillStyle = c; g.beginPath(); g.moveTo(x, y - 5); g.lineTo(x + 5, y); g.lineTo(x, y + 5); g.lineTo(x - 5, y); g.fill(); }
+  g.fillStyle = C.ink; g.fillRect(X(T) - .75, 178, 1.5, 22);
+}
+// Each demo: dur (seconds of one loop), still (the moment shown when nothing moves), draw(g, W, T, on, colour) → keyframe times.
+const DEMO = {
+  easing: { dur: 2.2, still: 1.3, draw(g, W, T, on, c) { const a = 44, b = W - 44, f = (s) => [mix(a, b, (on ? E.inOut : E.linear)((s - .3) / 1.1)), 90]; trail(g, (s) => [f(s)[0], 128], .3, 1.4, T, c); box(g, f(T)[0] - 22, 68, 44, 44, 10, c); return [.3, 1.4]; } },
+  timing: { dur: 2.2, still: .55, draw(g, W, T, on, c) { const d = on ? .4 : 1.2, p = seg(T, .2, d, E.out3), y = mix(200, 34, p); g.save(); g.beginPath(); g.rect(0, 0, W, 170); g.clip(); box(g, W / 2 - 78, y, 156, 104, 12, c); box(g, W / 2 - 60, y + 20, 86, 12, 6, C.bg, .92); box(g, W / 2 - 60, y + 44, 118, 7, 3.5, C.bg, .55); box(g, W / 2 - 60, y + 60, 98, 7, 3.5, C.bg, .55); g.restore(); return [.2, .2 + d]; } },
+  anticipation: { dur: 2, still: .48, draw(g, W, T, on, c) { const a = 90, b = W - 60, go = .55, x = (s) => (on ? (s < go ? a - 30 * E.sine((s - .3) / .25) : mix(a - 30, b, E.out((s - go) / .55))) : mix(a, b, E.out((s - go) / .55))); const q = on ? clamp((T - .3) / .25) * (1 - clamp((T - go) / .1)) : 0; trail(g, (s) => [x(s), 134], on ? .3 : go, 1.1, T, c); g.save(); g.translate(x(T), 112); g.scale(1 - .14 * q, 1 + .1 * q); box(g, -22, -44, 44, 44, 10, c); g.restore(); return on ? [.3, .55, 1.1] : [.55, 1.1]; } },
+  overshoot: { dur: 1.9, still: .5, draw(g, W, T, on, c) { const s = Math.max(0, (on ? E.back : E.out)((T - .3) / .5)); g.strokeStyle = C.mid; g.setLineDash([3, 4]); g.lineWidth = 1; g.beginPath(); g.arc(W / 2, 88, 50, 0, 7); g.stroke(); g.setLineDash([]); dot(g, W / 2, 88, 50 * s, c); if (s > .3) { g.fillStyle = C.bg; g.font = `700 ${26 * s}px "Be Vietnam Pro",sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("-20%", W / 2, 90); } return on ? [.3, .56, .8] : [.3, .8]; } },
+  squash: { dur: 1.2, still: .6, draw(g, W, T, on, c) { const p = T / 1.2, h = 1 - (2 * p - 1) ** 2, up = 1 - h, v = Math.abs(2 * p - 1), hit = Math.max(0, 1 - Math.min(p, 1 - p) / .055); const y = mix(158, 50, h), sx = on ? 1 + .26 * hit - .13 * v * (1 - hit) * (h > .02 ? 1 : 0) : 1; g.fillStyle = C.line; g.fillRect(W / 2 - 80, 159, 160, 1.5); g.globalAlpha = .16; g.fillStyle = C.ink; g.beginPath(); g.ellipse(W / 2, 162, mix(12, 30, up) * sx, 3, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.save(); g.translate(W / 2, y); g.scale(sx, 1 / sx); dot(g, 0, -24, 24, c); g.restore(); return [0, .6, 1.2]; } },
+  stagger: { dur: 2.2, still: .62, draw(g, W, T, on, c) { const w = Math.min(280, W - 60), x0 = (W - w) / 2; for (let i = 0; i < 4; i++) { const p = seg(T, .3 + (on ? i * .08 : 0), .5, E.out3); box(g, x0, 24 + i * 36 + (1 - p) * 34, w, 27, 7, c, p); if (p > .5) box(g, x0 + 12, 34 + i * 36 + (1 - p) * 34, w * [.5, .36, .44, .3][i], 7, 3.5, C.bg, .85); } return on ? [.3, .38, .46, .54, 1.04] : [.3, .8]; } },
+  follow: { dur: 2.2, still: .86, draw(g, W, T, on, c) { const a = 100, b = W - 90, X = (s) => mix(a, b, E.inOut((s - .3) / .7)); const n = 6, pt = (i) => { if (!on) return [X(T) - 24 - i * 11, 92]; const s = T - .035 * i, base = X(s) - 24 - i * 11, over = T > .95 ? Math.sin((T - .95 - i * .03) * 13) * Math.exp(-(T - .95) * 3.6) * i * 2.4 : 0; return [base + Math.max(0, over) * .7, 92 - over]; }; g.strokeStyle = c; g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(X(T) - 18, 92); for (let i = 0; i < n; i++) g.lineTo(...pt(i)); g.stroke(); box(g, X(T) - 24, 66, 50, 50, 12, c); trail(g, (s) => [X(s), 138], .3, 1, T, c); return on ? [.3, 1, 1.45] : [.3, 1]; } },
+  arcs: { dur: 2, still: .8, draw(g, W, T, on, c) { const a = 50, b = W - 60, f = (s) => { const p = E.sine((s - .3) / .9); return [mix(a, b, p), on ? 132 - Math.sin(p * Math.PI) * 88 : 118]; }; trail(g, f, .3, 1.2, T, c); const [x, y] = f(T), p = E.sine((T - .3) / .9); g.save(); g.translate(x, y); g.rotate(on ? mix(-.42, .42, p) * Math.min(1, Math.sin(Math.PI * clamp((T - .3) / .9)) * 3) : 0); box(g, -20, -15, 40, 30, 7, c); g.restore(); return on ? [.3, .75, 1.2] : [.3, 1.2]; } },
+  hold: { dur: 4.2, still: .9, draw(g, W, T, on, c) { const ws = t("words"), D = 1.4, i = Math.min(2, Math.floor(T / D)), s = T - i * D; g.save(); g.beginPath(); g.rect(0, 0, W, 170); g.clip(); g.fillStyle = c; g.font = '700 40px "Be Vietnam Pro",sans-serif'; g.textAlign = "center"; g.textBaseline = "middle"; let x, al = 1; if (on) { const a = E.out(s / .35), z = E.in2((s - 1.18) / .22); x = W / 2 + (1 - a) * 120 - z * 120; al = clamp(a * 1.4) * (1 - z); } else x = mix(W + 60, -60, s / D); g.globalAlpha = al; g.fillText(ws[i], x, 90); g.restore(); g.globalAlpha = 1; return on ? [0, .35, 1.18, 1.4, 1.75, 2.58, 2.8, 3.15, 3.98] : [0, 1.4, 2.8, 4.2]; } },
+};
+const calm = MC.reduced, state = {}, seen = new Set();
+function paint(cv, T) { const d = DEMO[cv.dataset.demo], on = cv.dataset.k === "on", c = on ? C.accent : C.mid, [g, W] = fit(cv); g.clearRect(0, 0, W, 210); const keys = d.draw(g, W, T, on, c); strip(g, W, d.dur, T, keys, c); }
+const S = (id) => (state[id] ||= { play: !calm.matches, T: DEMO[id].still, last: 0 });
+function frame(now) {
+  for (const id of seen) { const s = S(id); if (!s.play) { s.last = 0; continue; } if (s.last) s.T = (s.T + Math.min(.1, (now - s.last) / 1000)) % DEMO[id].dur; s.last = now; $$(`canvas[data-demo="${id}"]`).forEach((c) => paint(c, s.T)); }
+  tryFrame(now); requestAnimationFrame(frame);
+}
+const still = () => { colours(); $$("canvas[data-demo]").forEach((c) => paint(c, S(c.dataset.demo).T)); tryDraw(); };
+
+/* ---------- try a curve ---------- */
+const CURVES = [["linear", [0, 0, 1, 1]], ["ease-in", [.42, 0, 1, 1]], ["ease-out", [0, 0, .58, 1]], ["ease-in-out", [.42, 0, .58, 1]], ["expo.out", [.16, 1, .31, 1]], ["back.out", [.333, 1.567, .667, 1]]];
+let cur = 4, dur = .6, tT = 99, tLast = 0;
+function tryUI() {
+  $("#try-c").innerHTML = CURVES.map(([n, p], i) => `<button type="button" class="sp-e" data-c="${i}" aria-pressed="${i === cur}">${MC_SPEC.curve(p)}<span>${n}</span></button>`).join("");
+  const p = CURVES[cur][1], num = (x) => (MC.lang === "en" ? String(x) : String(x).replace(".", ",")), g = (inf, sp) => `${num(Math.max(.1, +(inf * 100).toFixed(1)))}% · ${num(+sp.toFixed(2))}×`;
+  $("#try-css").textContent = `cubic-bezier(${p.join(", ")})`; $("#try-o").textContent = `${t("sec", +dur.toFixed(2))} · ${t("fr", Math.round(dur * FPS))}`;
+  $("#try-ae").textContent = cur ? t("ae", g(p[0], p[0] ? p[1] / p[0] : 0), g(1 - p[2], p[2] < 1 ? (1 - p[3]) / (1 - p[2]) : 0)) : "";
+}
+function tryDraw() {
+  const p = CURVES[cur][1], f = cur ? ease(p) : E.linear, pr = clamp(tT / dur), v = f(pr);
+  { const cv = $("#try-g"), r = cv.getBoundingClientRect(), [g, W] = fit(cv), s = Math.min(W, 210) - 90, x = (W - s) / 2, y = 158; g.clearRect(0, 0, W, 210); g.strokeStyle = C.line; g.lineWidth = 1; g.strokeRect(x, y - s, s, s); g.strokeStyle = C.mid; g.beginPath(); g.moveTo(x, y); g.lineTo(x + p[0] * s, y - p[1] * s); g.moveTo(x + s, y - s); g.lineTo(x + p[2] * s, y - p[3] * s); g.stroke(); dot(g, x + p[0] * s, y - p[1] * s, 3.5, C.mid); dot(g, x + p[2] * s, y - p[3] * s, 3.5, C.mid); g.strokeStyle = C.accent; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + p[0] * s, y - p[1] * s, x + p[2] * s, y - p[3] * s, x + s, y - s); g.stroke(); dot(g, x + pr * s, y - v * s, 6, C.ink); }
+  { const cv = $("#try-m"), [g, W] = fit(cv), a = 50, b = W - 90; g.clearRect(0, 0, W, 210); for (let s = 0; s <= dur * FPS; s++) dot(g, mix(a, b, f(s / (dur * FPS))), 146, 2.2, C.accent, s / FPS <= tT ? .7 : .22); box(g, mix(a, b, v) - 24, 72, 48, 48, 11, C.accent); }
+}
+function tryFrame(now) { if (!tryIn || calm.matches && tT >= dur) { tLast = 0; return; } if (tLast) tT += Math.min(.1, (now - tLast) / 1000); tLast = now; if (!calm.matches && tT > dur + .9) tT = 0; tryDraw(); }
+let tryIn = false;
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-toggle]"), c = e.target.closest("[data-c]");
+  if (b) { const s = S(b.dataset.toggle); s.play = !s.play; s.last = 0; }
+  if (c) { cur = +c.dataset.c; tT = 0; tryUI(); tryDraw(); $(`[data-c="${cur}"]`).focus({ preventScroll: true }); }
+  if (e.target.closest("#try-copy") && await MC.copyText($("#try-css").textContent)) MC.toast(t("copied"));
+});
+$("#try-d").addEventListener("input", (e) => { dur = +e.target.value; tT = 0; const p = CURVES[cur]; tryUI(); tryDraw(); });
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.target.id === "try") { tryIn = e.isIntersecting; return; } const id = e.target.dataset.toggle; e.isIntersecting ? seen.add(id) : (seen.delete(id), S(id).last = 0); }));
+$$("[data-toggle]").forEach((x) => io.observe(x)); io.observe($("#try"));
+new MutationObserver(still).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+addEventListener("resize", still); document.fonts?.ready.then(still);
+MC.boot("principles"); tryUI(); still(); requestAnimationFrame(frame);
+})();
+</script>

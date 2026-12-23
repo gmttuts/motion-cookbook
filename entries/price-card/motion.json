@@ -1,0 +1,129 @@
+{
+ "source": "demo/index.html",
+ "sha1": "83c3deda2fda437a34eff22acb80524ea05aa1f1",
+ "rows": [
+  {
+   "what": "glow",
+   "prop": "opacity",
+   "at": 0,
+   "dur": 1.4,
+   "ease": "sine.out"
+  },
+  {
+   "what": "card",
+   "prop": "y",
+   "at": 0,
+   "dur": 0.9,
+   "ease": "expo.out"
+  },
+  {
+   "what": "price",
+   "prop": "yPercent",
+   "at": 0.2,
+   "dur": 0.9,
+   "ease": "expo.out"
+  },
+  {
+   "what": "per",
+   "prop": "opacity, x",
+   "at": 0.55,
+   "dur": 0.5,
+   "ease": "power3.out"
+  },
+  {
+   "what": "rule",
+   "prop": "scaleX",
+   "at": 0.7,
+   "dur": 0.8,
+   "ease": "power4.out"
+  },
+  {
+   "what": "ic",
+   "prop": "scale, opacity",
+   "at": 0.9,
+   "dur": 0.45,
+   "ease": "expo.out",
+   "stagger": 0.22,
+   "n": 3
+  },
+  {
+   "what": "perk-text",
+   "prop": "opacity, x",
+   "at": 0.96,
+   "dur": 0.55,
+   "ease": "power3.out",
+   "stagger": 0.22,
+   "n": 3
+  },
+  {
+   "what": "perks path",
+   "prop": "attr",
+   "at": 1.02,
+   "dur": 0.38,
+   "ease": "power2.out",
+   "stagger": 0.22,
+   "n": 3
+  },
+  {
+   "what": "cta",
+   "prop": "opacity, y",
+   "at": 1.8,
+   "dur": 0.7,
+   "ease": "expo.out"
+  },
+  {
+   "what": "note",
+   "prop": "opacity",
+   "at": 2.05,
+   "dur": 0.5,
+   "ease": "power1.out"
+  },
+  {
+   "what": "ic",
+   "prop": "scale",
+   "at": 3.3,
+   "dur": 0.18,
+   "ease": "power2.out",
+   "stagger": 0.22,
+   "n": 3
+  },
+  {
+   "what": "ic",
+   "prop": "scale",
+   "at": 3.48,
+   "dur": 0.32,
+   "ease": "power2.inOut",
+   "stagger": 0.22,
+   "n": 3
+  },
+  {
+   "what": "cta",
+   "prop": "scale",
+   "at": 4.1,
+   "dur": 0.25,
+   "ease": "power2.out"
+  },
+  {
+   "what": "cta",
+   "prop": "scale",
+   "at": 4.35,
+   "dur": 0.4,
+   "ease": "power2.inOut"
+  },
+  {
+   "what": "card",
+   "prop": "y, opacity",
+   "at": 5.45,
+   "dur": 0.4,
+   "ease": "power3.in"
+  },
+  {
+   "what": "glow",
+   "prop": "opacity",
+   "at": 5.45,
+   "dur": 0.4,
+   "ease": "power2.in",
+   "n": 2
+  }
+ ]
+}

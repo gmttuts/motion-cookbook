@@ -1,0 +1,126 @@
+<!-- Main part, styles and script of /saved/. Header, footer, search and shared code come from web/templates/404.html (tools/web.mjs). -->
+<style>
+.sv-wrap{padding-top:36px;padding-bottom:8px}
+.sv-sets:empty,.sv-acts:empty{display:none}
+.sv-grid .dur{display:none}
+.sv-wrap h1{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1.12;overflow-wrap:anywhere}
+.sv-wrap .lead{font-size:16px;line-height:1.55;color:var(--ink-2);max-width:68ch;margin-top:8px}
+.sv-sets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px}
+.sv-sets .chip{height:36px;border-radius:18px;padding:0 14px;font-size:14.5px;border-color:var(--line-2);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.sv-sets .chip .ic{width:15px;height:15px}
+.sv-form{display:inline-flex;gap:8px;flex-wrap:wrap}
+.sv-form input{height:36px;width:240px;max-width:100%;padding:0 12px;border:1px solid var(--ink-3);border-radius:9px;background:var(--surface);color:var(--ink);font:400 15px var(--font)}
+.sv-form input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 24%,transparent)}
+.sv-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 18px}
+.sv-acts p{font-size:15px;color:var(--ink-2);margin-right:8px;font-variant-numeric:tabular-nums}
+.sv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
+.sv-grid .pcard h3{font-size:16px}
+.sv-row{display:flex;align-items:center;gap:6px;margin-top:8px;position:relative;z-index:2}
+.sv-m{position:relative}
+.sv-m summary{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);font-size:13.5px;font-weight:500;cursor:pointer;list-style:none}
+.sv-m summary::-webkit-details-marker{display:none}
+.sv-m summary:hover{border-color:var(--ink-3)}
+.sv-m summary .ic{width:14px;height:14px}
+.sv-m>div{position:absolute;left:0;top:40px;z-index:10;width:256px;max-width:78vw;padding:8px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);box-shadow:0 12px 32px -10px rgba(0,0,0,.35)}
+.sv-m label{display:flex;align-items:center;gap:9px;min-height:38px;padding:4px 8px;border-radius:7px;font-size:14.5px;cursor:pointer;overflow-wrap:anywhere}
+.sv-m label:hover{background:var(--bg-hover)}
+.sv-m input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);flex:none}
+.sv-m .sv-form{display:flex;flex-wrap:nowrap;margin-top:4px;padding:4px}
+.sv-m .sv-form input{flex:1;width:0}
+.sv-empty{padding:44px 0 20px;max-width:56ch}
+.sv-empty h2{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.sv-empty p{margin:8px 0 18px;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.sv-empty .ic.in{width:18px;height:18px;vertical-align:-3px}
+@media (max-width:1100px){.sv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.sv-wrap{padding-top:22px}.sv-wrap h1{font-size:28px}.sv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.sv-grid .pcard h3{font-size:15px}.sv-sets .chip,.sv-form input,.sv-m summary{height:44px}.sv-sets .chip{border-radius:22px}.sv-grid>:nth-child(2n) .sv-m>div{left:auto;right:0}}
+</style>
+<main id="main">
+  <div class="wrap sv-wrap">
+    <h1 id="sv-h" data-i18n="sv.title">Mẫu đã lưu</h1>
+    <p class="lead" id="sv-lead" data-i18n="sv.lead">Lưu ngay trong trình duyệt này, không cần tài khoản.</p>
+    <div class="sv-sets" id="sv-sets" role="group" aria-label="Bộ sưu tập" data-i18n-attr="aria-label:sv.sets"></div>
+    <div class="sv-acts" id="sv-acts" role="status"></div>
+    <div id="sv-grid"></div>
+  </div>
+</main>
+<script>
+(() => {
+const { $, $$, esc, t, pick, withLang } = MC, S = MC_SAVED;
+Object.assign(MC.S.vi, {
+  "sv.title": "Mẫu đã lưu", "sv.lead": "Lưu ngay trong trình duyệt này, không cần tài khoản.", "sv.sets": "Bộ sưu tập",
+  all: "Tất cả", add: "Tạo bộ mới", ph: "Tên bộ, ví dụ: Logo cho khách A", save: "Tạo", ren: "Lưu tên", cancel: "Huỷ", n: (n) => `${n} mẫu`,
+  share: "Chép link chia sẻ", shared: "Đã chép link. Ai có link đều xem được danh sách này.", rename: "Đổi tên", del: "Xoá bộ", deleted: (x) => `Đã xoá bộ “${x}”. Các mẫu vẫn còn trong Đã lưu.`, undo: "Hoàn tác",
+  into: "Bộ sưu tập", e0: "Chưa lưu mẫu nào", e0p: (i) => `Bấm dấu ${i} ở mẫu bạn thích, mẫu sẽ nằm ở đây.`, eS: "Bộ này chưa có mẫu", eSp: "Vào Tất cả, bấm “Bộ sưu tập” dưới một mẫu rồi chọn bộ này.", go: "Xem các mẫu", goAll: "Xem tất cả mẫu đã lưu",
+  inT: "Bộ mẫu được chia sẻ", inP: (n) => `Có người gửi bạn ${n} mẫu. Mở mẫu nào cũng được, hoặc lưu cả bộ vào trình duyệt này.`, inSave: "Lưu cả bộ", inDone: "Đã lưu cả bộ.", mine: "Mẫu đã lưu của tôi", gone: (n) => `${n} mẫu trong link không còn trong thư viện.`, err: "Không tải được danh sách mẫu. Thử tải lại trang.",
+});
+Object.assign(MC.S.en, {
+  "sv.title": "Saved templates", "sv.lead": "Kept in this browser, no account needed.", "sv.sets": "Collections",
+  all: "All", add: "New collection", ph: "Name, for example: Logos for client A", save: "Create", ren: "Save name", cancel: "Cancel", n: (n) => `${n} ${n === 1 ? "template" : "templates"}`,
+  share: "Copy share link", shared: "Link copied. Anyone with the link can see this list.", rename: "Rename", del: "Delete collection", deleted: (x) => `Deleted “${x}”. Its templates are still in your saved list.`, undo: "Undo",
+  into: "Collections", e0: "Nothing saved yet", e0p: (i) => `Press ${i} on a template you like and it will be here.`, eS: "This collection is empty", eSp: "Go to All, press “Collections” under a template and pick this one.", go: "Browse templates", goAll: "See everything saved",
+  inT: "A shared collection", inP: (n) => `Someone sent you ${n} ${n === 1 ? "template" : "templates"}. Open any of them, or save the whole collection in this browser.`, inSave: "Save the collection", inDone: "Collection saved.", mine: "My saved templates", gone: (n) => `${n} in the link ${n === 1 ? "is" : "are"} no longer in the library.`, err: "Couldn't load the templates. Try reloading the page.",
+});
+let by = null, cur = "", form = "", undo = null;
+const ic = (n) => `<svg class="ic"><use href="#i-${n}"/></svg>`;
+const formHTML = (kind, v = "") => `<form class="sv-form" data-form="${kind}"><input maxlength="60" required aria-label="${esc(t("ph"))}" placeholder="${esc(t("ph"))}" value="${esc(v)}"><button class="btn primary" type="submit">${esc(t(kind === "ren" ? "ren" : "save"))}</button><button class="btn ghost" type="button" data-x>${esc(t("cancel"))}</button></form>`;
+function card(k, sets) {
+  const it = by[k]; if (!it) return "";
+  const html = MC_KIT.card(it, withLang(`${k[0] === "e" ? "recipe" : "prompt"}.html?id=${encodeURIComponent(it.id)}`)); if (!sets) return html;
+  const inN = sets.filter((s) => s.items.includes(k)).length;
+  return html.replace("</article>", `<div class="sv-row"><details class="sv-m" data-k="${esc(k)}"><summary>${ic("grid")}${esc(t("into"))}${inN ? ` (${inN})` : ""}</summary><div>${sets.map((s) => `<label><input type="checkbox" data-in="${esc(s.id)}"${s.items.includes(k) ? " checked" : ""}><span>${esc(s.name)}</span></label>`).join("")}<form class="sv-form" data-form="with"><input maxlength="60" required aria-label="${esc(t("add"))}" placeholder="${esc(t("add"))}"><button class="btn" type="submit">${esc(t("save"))}</button></form></div></details></div></article>`);
+}
+const grid = (keys, sets) => { const h = keys.map((k) => card(k, sets)).join(""); $("#sv-grid").innerHTML = h ? `<div class="sv-grid">${h}</div>` : ""; MC.bindMedia($("#sv-grid")); };
+function render() {
+  if (!by) return;
+  const inc = S.shared();
+  if (inc) {
+    const keys = inc.items.filter((k) => by[k]), gone = inc.items.length - keys.length;
+    $("#sv-h").textContent = inc.name || t("inT"); $("#sv-lead").textContent = t("inP", keys.length) + (gone ? " " + t("gone", gone) : ""); $("#sv-sets").innerHTML = "";
+    $("#sv-acts").innerHTML = `${keys.length ? `<button class="btn primary" type="button" data-take>${S.icon}${esc(t("inSave"))}</button>` : ""}<a class="btn" href="${esc(S.url())}" data-mine>${esc(t("mine"))}</a>`;
+    grid(keys); return;
+  }
+  const d = S.read(), all = d.items.filter((k) => by[k]), set = d.sets.find((s) => s.id === cur); if (!set) cur = "";
+  const keys = set ? set.items.filter((k) => by[k]) : all;
+  $("#sv-h").textContent = t("sv.title"); $("#sv-lead").textContent = t("sv.lead");
+  $("#sv-sets").innerHTML = !all.length && !d.sets.length ? "" : `<button class="chip" type="button" data-set="" aria-pressed="${!set}">${esc(t("all"))}<span class="n">${all.length}</span></button>${d.sets.map((s) => `<button class="chip" type="button" data-set="${esc(s.id)}" aria-pressed="${s === set}">${esc(s.name)}<span class="n">${s.items.filter((k) => by[k]).length}</span></button>`).join("")}${form === "new" ? formHTML("new") : `<button class="chip" type="button" data-new>+ ${esc(t("add"))}</button>`}`;
+  $("#sv-acts").innerHTML = !keys.length && !set ? "" : form === "ren" && set ? formHTML("ren", set.name) : `<p>${esc(t("n", keys.length))}</p>${keys.length ? `<button class="btn" type="button" data-share>${ic("link")}${esc(t("share"))}</button>` : ""}${set ? `<button class="btn ghost" type="button" data-ren>${esc(t("rename"))}</button><button class="btn ghost" type="button" data-del>${ic("x")}${esc(t("del"))}</button>` : ""}`;
+  if (keys.length) grid(keys, d.sets);
+  else $("#sv-grid").innerHTML = `<div class="sv-empty"><h2>${esc(t(set ? "eS" : "e0"))}</h2><p>${set ? esc(t("eSp")) : t("e0p", S.icon.replace('class="ic"', 'class="ic in"'))}</p>${set ? `<button class="btn primary" type="button" data-set="">${esc(t("goAll"))}</button>` : `<a class="btn primary" href="${withLang("prompt-library.html")}">${esc(t("go"))}</a>`}</div>`;
+}
+document.addEventListener("click", async (e) => {
+  const at = (s) => e.target.closest(s); let b;
+  document.querySelectorAll(".sv-m[open]").forEach((m) => { if (!m.contains(e.target)) m.open = false; });
+  if ((b = at("[data-set]"))) { cur = b.dataset.set; form = ""; render(); $(`[data-set="${CSS.escape(cur)}"]`)?.focus({ preventScroll: true }); }
+  else if (at("[data-new]")) { form = "new"; render(); $("#sv-sets input")?.focus(); }
+  else if (at("[data-ren]")) { form = "ren"; render(); $("#sv-acts input")?.select(); }
+  else if (at("[data-x]")) { form = ""; render(); ($("[data-new]") || $("#sv-h")).focus?.({ preventScroll: true }); }
+  else if (at("[data-share]")) { const d = S.read(), s = d.sets.find((x) => x.id === cur), keys = (s || d).items.filter((k) => by[k]), u = S.link(s?.name, keys); if (await MC.copyText(u)) MC.toast(t("shared")); }
+  else if (at("[data-del]")) { const s = S.read().sets.find((x) => x.id === cur); S.removeSet(cur); undo = s; cur = ""; render(); MC.toast(t("deleted", s.name), { href: "#undo", text: t("undo") }); }
+  else if (at('a[href="#undo"]')) { e.preventDefault(); if (undo) { cur = S.newSet(undo.name, undo.items) || ""; undo = null; at(".toast")?.remove(); render(); } }
+  else if (at("[data-take]")) { const x = S.shared(), id = S.newSet(x.name || t("inT"), x.items.filter((k) => by[k])); if (id) { history.replaceState(null, "", S.url()); cur = id; render(); MC.toast(t("inDone")); } }
+  else if (at("[data-mine]")) { e.preventDefault(); history.pushState(null, "", S.url()); render(); }
+});
+document.addEventListener("change", (e) => { const id = e.target.dataset?.in; if (!id) return; const m = e.target.closest(".sv-m"); hold = true; S.put(id, m.dataset.k, e.target.checked); hold = false; late = true; });
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("[data-form]"); if (!f) return; e.preventDefault(); const v = $("input", f).value, k = f.dataset.form; if (!S.nameOf(v)) return;
+  if (k === "ren") S.rename(cur, v); else { const id = S.newSet(v, k === "with" ? [f.closest(".sv-m").dataset.k] : []); if (id && k === "new") cur = id; }
+  form = ""; render(); $(k === "with" ? "#sv-sets [data-set]" : `[data-set="${CSS.escape(cur)}"]`)?.focus({ preventScroll: true });
+});
+document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; const m = document.activeElement?.closest?.(".sv-m[open]"); if (m) { m.open = false; $("summary", m).focus(); } else if (form && document.activeElement?.closest?.(".sv-form")) { form = ""; render(); } });
+// Ticking a box keeps its little menu open; the page catches up when the menu closes.
+let hold = false, late = false;
+document.addEventListener("mc-saved", () => { if (!hold) render(); });
+document.addEventListener("toggle", (e) => { if (e.target.matches?.(".sv-m") && !e.target.open && late) { late = false; render(); } }, true);
+addEventListener("hashchange", render); addEventListener("popstate", render);
+async function init() {
+  try {
+    const [pl, ca] = await Promise.all([MC.prompts(), MC.load("catalog")]), l = MC.lang; by = {};
+    for (const p of pl.items) by["p/" + p.id] = p;
+    for (const r of ca.items) by["e/" + r.id] = { ...r, source: "motion-cookbook", preview: { video: `${MC.SITE}/media/${r.id}/${r.id}-${l}.mp4`, poster: `${MC.SITE}/media/${r.id}/poster-${l}.jpg`, width: r.format.width, height: r.format.height, duration_s: r.format.duration_s } };
+    render();
+  } catch (e) { console.warn(e); $("#sv-grid").innerHTML = `<div class="notice" role="status">${ic("warn")}${esc(t("err"))}</div>`; }
+}
+MC.boot("saved");
+init();
+})();
+</script>

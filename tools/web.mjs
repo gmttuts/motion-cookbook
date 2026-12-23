@@ -11,12 +11,14 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import vm from "node:vm";
 
-export const TEMPLATES = ["index", "prompt-library", "prompt", "skills", "collections", "recipes", "recipe", "compare", "agents", "about", "404"];
+export const TEMPLATES = ["index", "prompt-library", "prompt", "skills", "collections", "recipes", "recipe", "compare", "agents", "about", "404", "saved", "principles"];
+// These two keep only their own main part, styles and script in web/pages/; the rest is the 404 template.
+const PARTIAL = new Set(["saved", "principles"]);
 
 // Template file → route. "{id}" is filled from ?id=.
 export const ROUTES = {
   index: "/", "prompt-library": "/prompt-library/", prompt: "/p/{id}/", skills: "/skills/", collections: "/prompts/",
-  recipes: "/recipes/", recipe: "/e/{id}/", compare: "/compare/", agents: "/agents/", about: "/about/", 404: "/404.html",
+  recipes: "/recipes/", recipe: "/e/{id}/", compare: "/compare/", agents: "/agents/", about: "/about/", saved: "/saved/", principles: "/principles/", 404: "/404.html",
 };
 export const routeOf = (name, lang, id) => {
   const p = ROUTES[name].replace("{id}", id ?? "");
@@ -90,7 +92,7 @@ const WITHLANG = `function withLang(href) {
     route = SITE + route;
   } else if (p.startsWith(SITE + "/") || p === SITE) {
     const rest = p.slice(SITE.length).replace(/^\\/en(\\/|$)/, "/") || "/";
-    const localised = rest === "/" || rest === "/prompt-library/" || /^\\/(p|e|skills|prompts|recipes|compare|elements|agents|about)\\//.test(rest);
+    const localised = rest === "/" || rest === "/prompt-library/" || /^\\/(p|e|skills|prompts|recipes|compare|elements|agents|about|saved|principles)\\//.test(rest);
     route = SITE + (lang === "en" && localised ? "/en" + rest : rest);
   } else route = p;
   const qs = sp.toString();
@@ -116,10 +118,10 @@ const LINKFIX = `
 `;
 
 const COVER_JS = readFileSync(new URL("../web/cover.js", import.meta.url), "utf8");
-const SHARED_JS = readFileSync(new URL("../web/shared.js", import.meta.url), "utf8");
+const SHARED_JS = ["shared.js", "saved.js"].map((f) => readFileSync(new URL(`../web/${f}`, import.meta.url), "utf8")).join("\n");
 // The message builder ("fill in, copy, paste where?"), on the pages that need it.
-const KIT_PAGES = new Set(["prompt", "recipe", "agents"]);
-const KIT_JS = ["forms.js", "kit.js"].map((f) => readFileSync(new URL(`../web/${f}`, import.meta.url), "utf8")).join("\n");
+const KIT_PAGES = new Set(["prompt", "recipe", "agents", "saved", "principles"]);
+const KIT_JS = ["forms.js", "kit.js", "spec.js"].map((f) => readFileSync(new URL(`../web/${f}`, import.meta.url), "utf8")).join("\n");
 const KIT_CSS = readFileSync(new URL("../web/kit.css", import.meta.url), "utf8");
 // The home page hero: films packed by tools/hero.mjs, copied to assets/hero/ by tools/site.mjs.
 const HERO = new URL("../web/hero/", import.meta.url);
@@ -190,8 +192,12 @@ function patchJs(js, name, ctx) {
 }
 
 /* ---------- template parsing ---------- */
-function parseTemplate(file) {
-  const html = readFileSync(file, "utf8");
+function parseTemplate(root, name) {
+  let html = readFileSync(`${root}/web/templates/${PARTIAL.has(name) ? "404" : name}.html`, "utf8");
+  if (PARTIAL.has(name)) {
+    const own = readFileSync(`${root}/web/pages/${name}.html`, "utf8"), cut = (s, a, b, from = s.indexOf(a)) => s.slice(from, s.indexOf(b, from) + b.length);
+    for (const [a, b] of [["<style>", "</style>"], ["<main", "</main>"], ["<script>", "</script>"]]) html = html.replace(cut(html, a, b, html.lastIndexOf(a)), () => cut(own, a, b));
+  }
   const css = [], js = [];
   let body = html.slice(html.indexOf("<body"), html.lastIndexOf("</body>") + 7);
   body = body.replace(/^<body[^>]*>/, "").replace(/<\/body>$/, "");
@@ -254,7 +260,7 @@ export function buildWeb(ctx) {
   const defaults = { prompt: ctx.defaultPromptId, recipe: ctx.defaultRecipeId };
   const T = {};
   for (const name of TEMPLATES) {
-    const { css, js, body } = parseTemplate(`${root}/web/templates/${name}.html`);
+    const { css, js, body } = parseTemplate(root, name);
     const dict = strings(js);
     const outJs = patchJs(js, name, ctx);
     const allCss = css + "\n" + COVER_CSS + (KIT_PAGES.has(name) ? "\n" + KIT_CSS : "") + (name === "index" ? "\n" + HERO_CSS : "");

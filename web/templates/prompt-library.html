@@ -613,6 +613,7 @@ a.link:hover{text-decoration:underline}
     <nav class="nav" aria-label="Chính" data-i18n-attr="aria-label:nav.label">
       <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a>
       <a data-nav="skills" href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a>
+      <a data-nav="principles" href="principles.html" data-keep-lang data-i18n="nav.principles">Nguyên lý</a>
       <a data-nav="agents" href="agents.html" data-keep-lang data-i18n="nav.agents">Cách dùng</a>
     </nav>
     <span class="spacer"></span>
@@ -642,6 +643,7 @@ a.link:hover{text-decoration:underline}
     <nav aria-label="Chính" data-i18n-attr="aria-label:nav.label">
       <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Mẫu</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="principles" href="principles.html" data-keep-lang><span data-i18n="nav.principles">Nguyên lý</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a href="https://github.com/gmttuts/motioncookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
@@ -687,7 +689,7 @@ a.link:hover{text-decoration:underline}
       <label class="ck" id="nopv" hidden><input type="checkbox" data-nopv><span></span></label>
       <span class="grow"></span>
       <div class="r">
-        <label><span class="sr" data-i18n="pl.sort">Sắp xếp</span><select class="select" id="sort"><option value="rec" data-i18n="sortRec">Đề xuất</option><option value="az" data-i18n="sortAz">Tên A–Z</option><option value="src" data-i18n="sortSrc">Theo nguồn</option></select></label>
+        <label><span class="sr" data-i18n="pl.sort">Sắp xếp</span><select class="select" id="sort"><option value="rec" data-i18n="sortRec">Đề xuất</option><option value="az" data-i18n="sortAz">Tên A–Z</option><option value="short" data-i18n="sortShort">Ngắn trước</option><option value="long" data-i18n="sortLong">Dài trước</option><option value="src" data-i18n="sortSrc">Theo nguồn</option></select></label>
         <span class="seg desk-only" role="group" aria-label="Kiểu xem" data-i18n-attr="aria-label:pl.view"><button type="button" data-view="grid" aria-pressed="true" aria-label="Lưới" data-i18n-attr="aria-label:pl.grid"><svg class="ic"><use href="#i-grid"/></svg></button><button type="button" data-view="list" aria-pressed="false" aria-label="Danh sách" data-i18n-attr="aria-label:pl.list"><svg class="ic"><use href="#i-list"/></svg></button></span>
       </div>
     </div>
@@ -731,6 +733,7 @@ a.link:hover{text-decoration:underline}
         <li><a href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a></li>
         <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Nơi tìm thêm</a></li>
         <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức video</a></li>
+        <li><a href="principles.html" data-keep-lang data-i18n="foot.principles">Nguyên lý chuyển động</a></li>
       </ul>
     </div>
     <div>
@@ -801,7 +804,7 @@ const params = () => new URLSearchParams(location.search);
 /* ---------- strings ---------- */
 const S = {
   vi: {
-    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.agents": "Cách dùng",
+    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.principles": "Nguyên lý", "foot.principles": "Nguyên lý chuyển động", "nav.agents": "Cách dùng",
     "search.btn": "Tìm mẫu, thử “bảng giá”, “nút bấm”", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
     "lang.label": "Ngôn ngữ", "theme.toggle": "Đổi giao diện sáng/tối", "theme.label": "Giao diện", "theme.light": "Sáng", "theme.dark": "Tối", "menu.open": "Mở menu", close: "Đóng",
     "k.move": "chọn", "k.open": "mở", "k.copy": "chép prompt / lệnh cài", "k.scope": "đổi phạm vi", "k.btns": "tới các nút",
@@ -824,7 +827,7 @@ const S = {
     noInstall: "Không có lệnh cài một dòng",
   },
   en: {
-    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.agents": "How to use",
+    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.principles": "Principles", "foot.principles": "Motion principles", "nav.agents": "How to use",
     "search.btn": "Search, try “pricing”, “button”", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
     "lang.label": "Language", "theme.toggle": "Toggle light/dark theme", "theme.label": "Theme", "theme.light": "Light", "theme.dark": "Dark", "menu.open": "Open menu", close: "Close",
     "k.move": "select", "k.open": "open", "k.copy": "copy prompt / install", "k.scope": "change scope", "k.btns": "to the buttons",
@@ -1296,7 +1299,7 @@ Object.assign(MC.S.vi, {
   "k.videoP": "File MP4 để đăng, trình chiếu hoặc dựng phim.", "k.webP": "Nút, menu, nền động chạy trong trình duyệt.", "k.fxP": "Một chuyển động để ghép vào video hay trang web.",
   "pl.searchLabel": "Tìm trong các mẫu", "pl.ph": "Tìm: nút bấm, biểu đồ, phụ đề…", phM: "Nút bấm, biểu đồ…", "pl.filters": "Bộ lọc", "pl.sort": "Sắp xếp", "pl.view": "Kiểu xem", "pl.list": "Danh sách", "pl.grid": "Lưới", "pl.preview": "Xem trước", "pl.topics": "Nhóm",
   "pl.detail": "Chi tiết kỹ thuật", "pl.detailM": "Hiện chi tiết kỹ thuật trên thẻ", "pl.srcs": "Nguồn và giấy phép", "pl.method": "Cách chúng tôi chọn và kiểm tra nguồn", "pl.clear": "Xoá bộ lọc",
-  sortRec: "Đề xuất", sortAz: "Tên A–Z", sortSrc: "Theo nguồn", all: "Tất cả",
+  sortRec: "Đề xuất", sortAz: "Tên A–Z", sortSrc: "Theo nguồn", sortShort: "Ngắn trước", sortLong: "Dài trước", fLen: "Độ dài video", len5: "Tới 5 giây", len10: "5–10 giây", len20: "10–20 giây", len60: "Trên 20 giây", fEdit: "Để dựng phim", fEditS: "chọn file xuất ở trang mẫu", alpha: "Xuất được nền trong suốt", all: "Tất cả",
   nVideo: (n) => "mẫu video", nWeb: (n) => "hiệu ứng web", nFx: (n) => "chuyển động lẻ", nAll: (n, q) => (q ? "mẫu" : "mẫu, gồm cả ba loại"),
   cntQ: (q) => ` khớp “${q}”`, addNone: (n) => `Kèm ${n} mẫu chưa có video xem trước`, moreN: (n) => `Xem thêm ${n} mẫu`, showN: (n) => `Xem ${n} mẫu`,
   also: "Cũng khớp:", seeAll3: "xem cả ba loại", elsewhere: (q) => `Không có mẫu nào khớp “${q}” trong phần bạn đang chọn. Dưới đây là các mẫu khớp ở phần khác.`, better: (q) => `Mẫu khớp nhất với “${q}” nằm ở loại khác, nên đang hiện cả ba loại.`, near: (q) => `Không thấy “${q}”. Dưới đây là các mẫu có tên gần giống.`,
@@ -1315,7 +1318,7 @@ Object.assign(MC.S.en, {
   "k.videoP": "An MP4 file to post, present or edit.", "k.webP": "Buttons, menus and backgrounds that run in a browser.", "k.fxP": "One movement to add to a video or web page.",
   "pl.searchLabel": "Search the templates", "pl.ph": "Try: button, chart, captions…", phM: "Button, chart…", "pl.filters": "Filters", "pl.sort": "Sort", "pl.view": "View", "pl.list": "List", "pl.grid": "Grid", "pl.preview": "Preview", "pl.topics": "Topics",
   "pl.detail": "Technical details", "pl.detailM": "Show technical details on cards", "pl.srcs": "Sources and licences", "pl.method": "How we choose and check sources", "pl.clear": "Clear filters",
-  sortRec: "Recommended", sortAz: "Name A–Z", sortSrc: "By source", all: "All",
+  sortRec: "Recommended", sortAz: "Name A–Z", sortSrc: "By source", sortShort: "Shortest first", sortLong: "Longest first", fLen: "Video length", len5: "Up to 5 seconds", len10: "5–10 seconds", len20: "10–20 seconds", len60: "Over 20 seconds", fEdit: "For editing", fEditS: "choose the file on the template page", alpha: "Can export a transparent background", all: "All",
   nVideo: (n) => (n === 1 ? "video template" : "video templates"), nWeb: (n) => (n === 1 ? "web effect" : "web effects"), nFx: (n) => (n === 1 ? "single movement" : "single movements"), nAll: (n, q) => (n === 1 ? "template" : q ? "templates" : "templates of all three kinds"),
   cntQ: (q) => ` for “${q}”`, addNone: (n) => `Include ${n} without a preview video`, moreN: (n) => `Show ${n} more`, showN: (n) => `Show ${n} ${n === 1 ? "template" : "templates"}`,
   also: "Also matching:", seeAll3: "see all three kinds", elsewhere: (q) => `Nothing matches “${q}” in the part you picked. These match elsewhere on the shelf.`, better: (q) => `The best matches for “${q}” are of another kind, so all three are shown.`, near: (q) => `No exact match for “${q}”. These have similar names.`,
@@ -1355,9 +1358,11 @@ const TOPICS = {
 // Words people type that the items themselves do not use.
 const WORDS = [[(i) => i.tags?.includes("saas"), "phần mềm ứng dụng app web app công ty phần mềm startup giải thích sản phẩm giới thiệu tính năng software product demo feature tour onboarding b2b"], [(i) => i.engines?.includes("blender"), "blender 3d hoạt hình"], [(it) => it.r && /^(bar-chart-reveal|line-chart-data|stat-count-up)/.test(it.id), "doanh thu doanh số bán hàng báo cáo kinh doanh revenue sales report"], [(it) => it.r && /^price-card/.test(it.id), "giảm giá khuyến mãi ưu đãi sale discount offer"], [(it) => it.r && /^(product-|kinetic-title)/.test(it.id), "bán hàng sản phẩm quảng cáo giới thiệu ad promo"], [has("buttons", "button"), "nút bấm nút nhấn button"], [has("kinetic-type"), "chữ chạy chữ động tiêu đề kinetic text"], [has("captions"), "phụ đề caption captions subtitle subtitles"], [has("charts"), "biểu đồ số liệu thống kê thuyết trình powerpoint slide chart charts"], [tall, "video dọc khung dọc tiktok reels shorts vertical"], [(i) => vt("price")(i) || has("commerce-pricing")(i), "giá bảng giá bán hàng price pricing"], [vt("testimonial"), "khách hàng khen review"], [has("launch-video"), "quảng cáo giới thiệu sản phẩm ra mắt ad promo"], [vt("lower-third"), "thanh tên người nói"], [has("loading-progress"), "đang tải loading"]];
 
-const FACETS = { use: (it) => it.focus, engine: (it) => it.engines, src: (it) => [it.source], lic: (it) => [it.license], vi: (it) => (it.has_vi ? ["1"] : []), model: (it) => (it._m ? [it._m.id] : []) };
+const FACETS = { use: (it) => it.focus, engine: (it) => it.engines, src: (it) => [it.source], lic: (it) => [it.license], vi: (it) => (it.has_vi ? ["1"] : []), model: (it) => (it._m ? [it._m.id] : []), len: (it) => (it._d ? [LEN.find((x) => it._d <= x[1])[0]] : []), alpha: (it) => (it._a ? ["1"] : []) };
+// Length of the finished film, in seconds: up to 5, 10, 20, longer. Only videos have one.
+const LEN = [["5", 5], ["10", 10], ["20", 20], ["60", Infinity]];
 // media: "" = only templates with a preview (the default), "none" = only those without, "all" = both.
-const st = { get: "video", topic: "", q: "", use: [], engine: [], src: [], lic: [], vi: [], model: [], media: "", sort: "rec", view: "grid", sel: null, shown: PAGE };
+const st = { get: "video", topic: "", q: "", use: [], engine: [], src: [], lic: [], vi: [], model: [], len: [], alpha: [], media: "", sort: "rec", view: "grid", sel: null, shown: PAGE };
 let D = null, items = [], filtered = [], byId = {}, note = "", oldLink = false, picked = false, mixed = false, upright = false;
 let detail = false; try { detail = localStorage.getItem("mc-detail") === "1"; } catch {}
 
@@ -1365,7 +1370,7 @@ let detail = false; try { detail = localStorage.getItem("mc-detail") === "1"; } 
 function readURL() {
   const p = MC.params(), g = p.get("get");
   st.q = p.get("q") || ""; for (const k of Object.keys(FACETS)) st[k] = (p.get(k) || "").split(",").filter(Boolean);
-  st.sort = ["az", "src"].includes(p.get("sort")) ? p.get("sort") : "rec"; st.view = p.get("view") === "list" ? "list" : "grid"; st.sel = p.get("sel");
+  st.sort = ["az", "src", "short", "long"].includes(p.get("sort")) ? p.get("sort") : "rec"; st.view = p.get("view") === "list" ? "list" : "grid"; st.sel = p.get("sel");
   // Links made before the three kinds have no get=: they keep showing everything they used to show (see settleOldLink).
   oldLink = ![...KINDS, "all"].includes(g) && ["q", "sort", "view", "sel", "media", ...Object.keys(FACETS)].some((k) => p.has(k));
   st.get = oldLink ? "all" : [...KINDS, "all"].includes(g) ? g : "video";
@@ -1380,7 +1385,7 @@ function settleOldLink() {
   if (st.media === "all" && hit.length && hit.every((it) => it.preview)) st.media = "";
 }
 function writeURL() {
-  const o = { topic: st.topic || null, q: st.q || null, use: st.use, engine: st.engine, src: st.src, lic: st.lic, vi: st.vi, model: st.model, media: st.media || null, sort: st.sort === "rec" ? null : st.sort, view: st.view === "grid" ? null : "list", sel: st.view === "list" ? st.sel : null };
+  const o = { topic: st.topic || null, q: st.q || null, use: st.use, engine: st.engine, src: st.src, lic: st.lic, vi: st.vi, model: st.model, len: st.len, alpha: st.alpha, media: st.media || null, sort: st.sort === "rec" ? null : st.sort, view: st.view === "grid" ? null : "list", sel: st.view === "list" ? st.sel : null };
   const plain = st.get === "video" && Object.values(o).every((v) => !v || (Array.isArray(v) && !v.length));
   MC.setParams({ get: plain ? null : st.get, ...o });
 }
@@ -1416,6 +1421,7 @@ const variants = (it) => (it.r ? items.filter((x) => x._g === it._g).sort((a, b)
 function counts(k) { const c = {}; for (const it of items) if (pass(it, k)) for (const v of FACETS[k](it)) (c[v] ||= new Set()).add(it._g); for (const v in c) c[v] = c[v].size; return c; }
 function order(list) {
   if (st.sort === "az") return list.sort((a, b) => a._t[MC.lang].localeCompare(b._t[MC.lang], MC.lang));
+  if (st.sort === "short" || st.sort === "long") { const k = st.sort === "short" ? 1 : -1; return list.sort((a, b) => !a._d - !b._d || (a._d - b._d) * k || a._r - b._r || a._i - b._i); }
   if (st.sort === "src") return list.sort((a, b) => MC.srcRank[a.source] - MC.srcRank[b.source] || a._r - b._r || a._i - b._i);
   if (S.score) return list.sort((a, b) => S.score.get(b) - S.score.get(a) || a._r - b._r || MC.recScore(a, b));
   return [...list.filter((x) => x._r < 99).sort((a, b) => a._r - b._r), ...MC.recOrder(list.filter((x) => x._r === 99)), ...MC.recOrder(list.filter((x) => x._r > 99))];
@@ -1440,7 +1446,7 @@ const href = (it) => withLang(`${it.r ? "recipe" : "prompt"}.html?id=${encodeURI
 const noun = (k, n) => t(NOUN[k], n, st.q);
 const chip = (attr, label, n, on, extra = "") => `<button class="chip" type="button" ${attr} aria-pressed="${on}"${n === 0 && !on ? " data-zero" : ""}>${esc(label)}${n == null ? "" : `<span class="n">${n}</span>`}${extra}</button>`;
 const modelName = (v) => items.find((x) => x._m?.id === v)?._m.name || v;
-const activeFilters = () => [...st.use.map((v) => ["use", v, lab("focus", v)]), ...st.engine.map((v) => ["engine", v, lab("engine", v)]), ...st.src.map((v) => ["src", v, L.srcShort[v] || v]), ...st.lic.map((v) => ["lic", v, L.lic[v] || v]), ...st.vi.map((v) => ["vi", v, t("viFull")]), ...st.model.map((v) => ["model", v, modelName(v)]), ...(st.media === "none" ? [["media", "", t("mNone")]] : [])];
+const activeFilters = () => [...st.use.map((v) => ["use", v, lab("focus", v)]), ...st.engine.map((v) => ["engine", v, lab("engine", v)]), ...st.src.map((v) => ["src", v, L.srcShort[v] || v]), ...st.lic.map((v) => ["lic", v, L.lic[v] || v]), ...st.vi.map((v) => ["vi", v, t("viFull")]), ...st.model.map((v) => ["model", v, modelName(v)]), ...st.len.map((v) => ["len", v, t("len" + v)]), ...st.alpha.map((v) => ["alpha", v, t("alpha")]), ...(st.media === "none" ? [["media", "", t("mNone")]] : [])];
 function render() {
   runSearch(); writeURL(); compute();
   // three kinds
@@ -1496,10 +1502,10 @@ const engineLinks = (it) => { const vs = variants(it); return vs.length > 1 ? vs
 const srcLic = (it) => { const who = it.r ? "" : MC.srcAuthor[it.source]; const s = L.srcShort[it.source]; return `${s}${who && who !== s ? ` (${who})` : ""} · ${L.lic[it.license] || it.license}`; };
 function card(it) {
   const title = pick(it._t);
-  const quick = detail ? "" : `<button class="c-cp" type="button" data-raw="${esc(it.id)}" title="${esc(t("rawCopy"))}" aria-label="${esc(t("rawCopy"))}: ${esc(title)}"><svg class="ic"><use href="#i-copy"/></svg><svg class="ic ok"><use href="#i-check"/></svg></button>`;
+  const quick = detail ? "" : `<button class="c-cp" type="button" data-raw="${esc(it.id)}" title="${esc(t("rawCopy"))}" aria-label="${esc(t("rawCopy"))}: ${esc(title)}"><svg class="ic"><use href="#i-copy"/></svg><svg class="ic ok"><use href="#i-check"/></svg></button>`, save = MC_SAVED.btn((it.r ? "e/" : "p/") + it.id, title);
   const tech = !detail ? "" : `<div class="c-tech"><span>${engineLinks(it)}</span><span>${esc(srcLic(it))}</span></div><div class="c-acts"><button class="btn sm" type="button" data-raw="${esc(it.id)}" aria-label="${esc(t("rawCopy"))}: ${esc(title)}">${MC.copyLabel(t("rawCopy"))}</button>${it.r ? `<button class="btn sm" type="button" data-inst="${esc(it.id)}" aria-label="${esc(t("instCopy"))}: ${esc(title)}">${MC.copyLabel(t("instCopy"), "i-term")}</button>` : ""}</div>`;
   return `<article class="pcard" data-hover-host data-id="${esc(it.id)}">${it.preview ? mediaOf(it) : `<div class="nopv"><p>${esc(pick(it.summary))}</p></div>`}
-    <h3><a href="${href(it)}">${esc(title)}</a></h3><div class="c-l"><p class="c-res mks">${resLine(it)}</p>${quick}</div>${tech}</article>`;
+    <h3><a href="${href(it)}">${esc(title)}</a></h3><div class="c-l"><p class="c-res mks">${resLine(it)}</p>${quick}${save}</div>${tech}</article>`;
 }
 function rowHTML(it) {
   const title = pick(it._t);
@@ -1563,6 +1569,8 @@ function renderFP() {
   $("#fp-body").innerHTML = `<div class="fp-g">` +
     sec(t("fGet"), KINDS.map((k, i) => chip(`data-get="${k}"${i ? "" : " data-autofocus"}`, t("k." + k), nCards(g.filter((it) => it._k === k)), st.get === k)).join("") + chip('data-get="all"', t("getAll"), nCards(g), st.get === "all")) +
     sec(t("fMedia"), [["", "mVideo", (it) => it.preview], ["none", "mNone", (it) => !it.preview], ["all", "mAll", () => true]].map(([v, l, fn]) => chip(`data-m="${v}"`, t(l), nCards(m.filter(fn)), st.media === v)).join("")) +
+    sec(t("fLen"), facet("len", LEN.map((x) => x[0]), (v) => t("len" + v))) +
+    sec(t("fEdit"), facet("alpha", ["1"], () => t("alpha")), t("fEditS")) +
     sec(t("fUse"), facet("use", by("use"), (v) => lab("focus", v))) +
     sec(t("fEngine"), facet("engine", by("engine"), (v) => lab("engine", v)), t("fEngineS")) +
     sec(t("fModel"), facet("model", by("model"), modelName), t("fModelS")) +
@@ -1642,7 +1650,7 @@ function prepare(pl, ca) {
   const l = MC.lang, suffix = /\s*\((Remotion|fframes)\)$/i;
   const rs = ca.items.map((r) => ({ ...r, r: 1, source: MINE, engines: [r.engine], has_vi: true, lang: "en", focus: [...new Set([...r.video_type.flatMap((v) => VT[v] || []), ...(r.format.height > r.format.width ? ["social-vertical"] : [])])], preview: { video: `${MC.SITE}/media/${r.id}/${r.id}-${l}.mp4`, poster: `${MC.SITE}/media/${r.id}/poster-${l}.jpg`, width: r.format.width, height: r.format.height, duration_s: r.format.duration_s }, _g: "r:" + [r.id, ...(r.same_brief || [])].sort()[0], _e: Math.max(0, ENGINES.indexOf(r.engine)), _t: { vi: r.title.vi.replace(suffix, ""), en: r.title.en.replace(suffix, "") } }));
   items = [...rs, ...pl.items.map((p) => Object.assign(p, { _g: p.id, _e: 0, _t: p.title }))];
-  items.forEach((it, i) => { it._i = i; it._k = MC_KIND(it); it._m = MC_MODEL(it); it._r = START.indexOf(it.id) >= 0 ? START.indexOf(it.id) : BRANDED.test(it.id) ? 100 : 99; byId[it.id] = it; });
+  items.forEach((it, i) => { it._i = i; it._k = MC_KIND(it); it._m = MC_MODEL(it); it._a = MC_ALPHA(it); it._d = it._k === "video" ? it.format?.duration_s ?? it.preview?.film_s ?? it.preview?.duration_s ?? 0 : 0; it._r = START.indexOf(it.id) >= 0 ? START.indexOf(it.id) : BRANDED.test(it.id) ? 100 : 99; byId[it.id] = it; });
 }
 async function init() {
   const was = kept(); if (was) history.scrollRestoration = "manual";

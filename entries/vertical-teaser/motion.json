@@ -1,0 +1,157 @@
+{
+ "source": "demo/index.html",
+ "sha1": "0e50146052e8b70254dfe8dea4d0485f1a820553",
+ "rows": [
+  {
+   "what": "hook",
+   "prop": "scale",
+   "at": 0,
+   "dur": 0.7,
+   "ease": "expo.out"
+  },
+  {
+   "what": "glow",
+   "prop": "opacity",
+   "at": 0,
+   "dur": 1.2,
+   "ease": "sine.out"
+  },
+  {
+   "what": "glow",
+   "prop": "y",
+   "at": 0,
+   "dur": 9.5,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "value",
+   "prop": "t",
+   "at": 0,
+   "dur": 2.45,
+   "ease": "none"
+  },
+  {
+   "what": "bar",
+   "prop": "scaleX",
+   "at": 0.3,
+   "dur": 0.6,
+   "ease": "power4.out"
+  },
+  {
+   "what": "phone",
+   "prop": "y",
+   "at": 0.55,
+   "dur": 1.1,
+   "ease": "expo.out"
+  },
+  {
+   "what": "btn",
+   "prop": "scale",
+   "at": 2.35,
+   "dur": 0.1,
+   "ease": "power2.out"
+  },
+  {
+   "what": "btn-stop",
+   "prop": "scale, opacity",
+   "at": 2.45,
+   "dur": 0.25,
+   "ease": "power3.out"
+  },
+  {
+   "what": "st-rec",
+   "prop": "opacity",
+   "at": 2.45,
+   "dur": 0.15,
+   "ease": "none"
+  },
+  {
+   "what": "wave",
+   "prop": "color",
+   "at": 2.45,
+   "dur": 0.3,
+   "ease": "power2.out"
+  },
+  {
+   "what": "btn-rec",
+   "prop": "scale, opacity",
+   "at": 2.5,
+   "dur": 0.35,
+   "ease": "power3.out"
+  },
+  {
+   "what": "st-busy",
+   "prop": "opacity",
+   "at": 2.5,
+   "dur": 0.15,
+   "ease": "none"
+  },
+  {
+   "what": "w",
+   "prop": "y, opacity",
+   "at": 2.8,
+   "dur": 0.4,
+   "ease": "power2.in",
+   "n": 7
+  },
+  {
+   "what": "i",
+   "prop": "yPercent",
+   "at": 3.25,
+   "dur": 1.21,
+   "ease": "expo.out",
+   "n": 7
+  },
+  {
+   "what": "rec",
+   "prop": "y, opacity",
+   "at": 3.55,
+   "dur": 0.3,
+   "ease": "power2.in"
+  },
+  {
+   "what": "sum-label",
+   "prop": "y, opacity",
+   "at": 3.9,
+   "dur": 0.5,
+   "ease": "expo.out"
+  },
+  {
+   "what": "item",
+   "prop": "y, opacity",
+   "at": 4.05,
+   "dur": 0.96,
+   "ease": "expo.out",
+   "n": 3
+  },
+  {
+   "what": "i",
+   "prop": "yPercent",
+   "at": 5.95,
+   "dur": 0.37,
+   "ease": "power3.in",
+   "n": 7
+  },
+  {
+   "what": "cta-eyebrow",
+   "prop": "y, opacity",
+   "at": 6.4,
+   "dur": 0.6,
+   "ease": "power3.out"
+  },
+  {
+   "what": "cta-line",
+   "prop": "y, opacity",
+   "at": 6.5,
+   "dur": 0.8,
+   "ease": "expo.out"
+  },
+  {
+   "what": "pill",
+   "prop": "y, opacity",
+   "at": 6.7,
+   "dur": 0.8,
+   "ease": "expo.out"
+  }
+ ]
+}

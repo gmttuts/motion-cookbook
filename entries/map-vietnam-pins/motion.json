@@ -1,0 +1,223 @@
+{
+ "source": "demo/index.html",
+ "sha1": "f5139f2b1042aed7a10c8e25b4f9adbee1112d67",
+ "rows": [
+  {
+   "what": "graticule",
+   "prop": "opacity",
+   "at": 0,
+   "dur": 1.2,
+   "ease": "sine.out"
+  },
+  {
+   "what": "value",
+   "prop": "t",
+   "at": 0,
+   "dur": 8.5,
+   "ease": "none"
+  },
+  {
+   "what": "eyebrow",
+   "prop": "yPercent",
+   "at": 0.15,
+   "dur": 0.8,
+   "ease": "expo.out"
+  },
+  {
+   "what": "lead",
+   "prop": "yPercent",
+   "at": 0.28,
+   "dur": 0.9,
+   "ease": "expo.out"
+  },
+  {
+   "what": "coast",
+   "prop": "attr",
+   "at": 0.35,
+   "dur": 2,
+   "ease": "power2.inOut",
+   "n": 2
+  },
+  {
+   "what": "count-row",
+   "prop": "yPercent",
+   "at": 0.42,
+   "dur": 1,
+   "ease": "expo.out"
+  },
+  {
+   "what": "coastal",
+   "prop": "opacity",
+   "at": 1.85,
+   "dur": 0.5,
+   "ease": "power1.out"
+  },
+  {
+   "what": "land",
+   "prop": "opacity",
+   "at": 1.9,
+   "dur": 0.6,
+   "ease": "power1.out"
+  },
+  {
+   "what": "hs circle",
+   "prop": "scale",
+   "at": 2.15,
+   "dur": 0.66,
+   "ease": "back.out(2)",
+   "n": 8
+  },
+  {
+   "what": "ts circle",
+   "prop": "scale",
+   "at": 2.2,
+   "dur": 0.71,
+   "ease": "back.out(2)",
+   "n": 14
+  },
+  {
+   "what": "hs-label",
+   "prop": "y, opacity",
+   "at": 2.3,
+   "dur": 0.58,
+   "ease": "power3.out",
+   "n": 2
+  },
+  {
+   "what": "sea",
+   "prop": "opacity",
+   "at": 2.35,
+   "dur": 0.5,
+   "ease": "sine.out"
+  },
+  {
+   "what": "note",
+   "prop": "opacity",
+   "at": 2.4,
+   "dur": 0.45,
+   "ease": "power1.out"
+  },
+  {
+   "what": "pin",
+   "prop": "y",
+   "at": 3.05,
+   "dur": 0.3,
+   "ease": "power2.in",
+   "stagger": 0.55,
+   "n": 3
+  },
+  {
+   "what": "pin",
+   "prop": "opacity",
+   "at": 3.05,
+   "dur": 0.12,
+   "ease": "none",
+   "stagger": 0.55,
+   "n": 3
+  },
+  {
+   "what": "base",
+   "prop": "scale",
+   "at": 3.3,
+   "dur": 0.3,
+   "ease": "power2.out",
+   "stagger": 0.55,
+   "n": 3
+  },
+  {
+   "what": "pin",
+   "prop": "y",
+   "at": 3.35,
+   "dur": 0.13,
+   "ease": "power2.out",
+   "stagger": 0.55,
+   "n": 3
+  },
+  {
+   "what": "pulse",
+   "prop": "scale",
+   "at": 3.35,
+   "dur": 0.9,
+   "ease": "power2.out",
+   "stagger": 0.55,
+   "n": 3
+  },
+  {
+   "what": "pulse",
+   "prop": "opacity",
+   "at": 3.35,
+   "dur": 0.9,
+   "ease": "power1.in",
+   "stagger": 0.55,
+   "n": 3
+  },
+  {
+   "what": "num",
+   "prop": "scale",
+   "at": 3.35,
+   "dur": 0.12,
+   "ease": "power2.out",
+   "stagger": 0.55,
+   "n": 3
+  },
+  {
+   "what": "leader",
+   "prop": "attr",
+   "at": 3.4,
+   "dur": 0.35,
+   "ease": "power2.out",
+   "stagger": 0.55,
+   "n": 3
+  },
+  {
+   "what": "num",
+   "prop": "scale",
+   "at": 3.47,
+   "dur": 0.3,
+   "ease": "power2.inOut",
+   "stagger": 0.55,
+   "n": 3
+  },
+  {
+   "what": "pin",
+   "prop": "y",
+   "at": 3.48,
+   "dur": 0.17,
+   "ease": "power2.in",
+   "stagger": 0.55,
+   "n": 3
+  },
+  {
+   "what": "city",
+   "prop": "x, opacity",
+   "at": 3.55,
+   "dur": 0.5,
+   "ease": "power3.out",
+   "stagger": 0.55,
+   "n": 3
+  },
+  {
+   "what": "w",
+   "prop": "opacity, filter",
+   "at": 4.75,
+   "dur": 0.83,
+   "ease": "power2.out",
+   "n": 9
+  },
+  {
+   "what": "stage",
+   "prop": "y, opacity",
+   "at": 8,
+   "dur": 0.45,
+   "ease": "power3.in"
+  },
+  {
+   "what": "map",
+   "prop": "opacity",
+   "at": 8.05,
+   "dur": 0.45,
+   "ease": "power2.in",
+   "n": 3
+  }
+ ]
+}

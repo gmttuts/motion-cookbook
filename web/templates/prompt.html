@@ -412,6 +412,7 @@ a.link:hover{text-decoration:underline}
     <nav class="nav" aria-label="Chính" data-i18n-attr="aria-label:nav.label">
       <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a>
       <a data-nav="skills" href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a>
+      <a data-nav="principles" href="principles.html" data-keep-lang data-i18n="nav.principles">Nguyên lý</a>
       <a data-nav="agents" href="agents.html" data-keep-lang data-i18n="nav.agents">Cách dùng</a>
     </nav>
     <span class="spacer"></span>
@@ -441,6 +442,7 @@ a.link:hover{text-decoration:underline}
     <nav aria-label="Chính" data-i18n-attr="aria-label:nav.label">
       <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Mẫu</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="principles" href="principles.html" data-keep-lang><span data-i18n="nav.principles">Nguyên lý</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a href="https://github.com/gmttuts/motioncookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
@@ -479,6 +481,7 @@ a.link:hover{text-decoration:underline}
         <li><a href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a></li>
         <li><a href="collections.html" data-keep-lang data-i18n="nav.collections">Nơi tìm thêm</a></li>
         <li><a href="recipes.html" data-keep-lang data-i18n="nav.recipes">Công thức video</a></li>
+        <li><a href="principles.html" data-keep-lang data-i18n="foot.principles">Nguyên lý chuyển động</a></li>
       </ul>
     </div>
     <div>
@@ -549,7 +552,7 @@ const params = () => new URLSearchParams(location.search);
 /* ---------- strings ---------- */
 const S = {
   vi: {
-    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.agents": "Cách dùng",
+    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.principles": "Nguyên lý", "foot.principles": "Nguyên lý chuyển động", "nav.agents": "Cách dùng",
     "search.btn": "Tìm mẫu, thử “bảng giá”, “nút bấm”", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
     "lang.label": "Ngôn ngữ", "theme.toggle": "Đổi giao diện sáng/tối", "theme.label": "Giao diện", "theme.light": "Sáng", "theme.dark": "Tối", "menu.open": "Mở menu", close: "Đóng",
     "k.move": "chọn", "k.open": "mở", "k.copy": "chép prompt / lệnh cài", "k.scope": "đổi phạm vi", "k.btns": "tới các nút",
@@ -572,7 +575,7 @@ const S = {
     noInstall: "Không có lệnh cài một dòng",
   },
   en: {
-    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.agents": "How to use",
+    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.principles": "Principles", "foot.principles": "Motion principles", "nav.agents": "How to use",
     "search.btn": "Search, try “pricing”, “button”", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
     "lang.label": "Language", "theme.toggle": "Toggle light/dark theme", "theme.label": "Theme", "theme.light": "Light", "theme.dark": "Dark", "menu.open": "Open menu", close: "Close",
     "k.move": "select", "k.open": "open", "k.copy": "copy prompt / install", "k.scope": "change scope", "k.btns": "to the buttons",
@@ -1074,10 +1077,10 @@ function render() {
   const chips = (xs, key, dim) => xs.map((x) => `<a href="${withLang(`prompt-library.html?${key}=${x}`)}">${dim === "engine" ? MC_TOOL(x) + " " : ""}${esc(lab(dim, x))}</a>`).join(", ");
   const tags = [...new Set(IT.tags)].filter((x) => !IT.focus.includes(x) && !IT.engines.includes(x));
   $("#detail").innerHTML = `<div class="k-item">
-    <div class="k-main"><h1>${esc(title)}</h1><p class="k-res">${MC_KIT.resHTML(IT)}<span>${esc(t("by", src.author))}</span></p>
+    <div class="k-main"><h1>${esc(title)}</h1><div class="k-rh"><p class="k-res">${MC_KIT.resHTML(IT)}<span>${esc(t("by", src.author))}</span></p>${MC_SAVED.btn("p/" + id, title, 1)}</div>
       ${p ? MC_KIT.videoHTML({ poster: p.poster, video: p.video, w: p.width, h: p.height, title }) : `<div class="k-none">${MC_COVER.fill(IT)}</div>`}
       ${p ? "" : `<p class="k-cap">${esc(t("noVid"))}</p>`}
-      <p class="k-sum">${esc(pick(IT.summary))}</p></div>
+      <p class="k-sum">${esc(pick(IT.summary))}</p>${MC_SPEC.html(P.motion)}</div>
     <aside class="k-side" id="k-side" aria-labelledby="side-h"></aside>
     <div class="k-more"><section class="k-msg" id="k-msg" aria-labelledby="msg-h"></section>
       <div class="k-det">
@@ -1085,6 +1088,7 @@ function render() {
           <div class="k-acts"><a class="btn sm" href="${esc(P.source_url)}" rel="noopener">${esc(t("seeOrig"))}${ico("ext")}</a><button class="btn sm ghost" type="button" data-copy-text="${esc(location.href.split("#")[0])}" data-toast="${esc(t("toastLink"))}">${MC.copyLabel(t("copyLink"), "i-link")}</button></div></details>
         <details id="dev"><summary>${MC_KIT.ic("chevr")}${esc(t("dev"))}</summary>${dl([["fUse", chips(IT.focus, "use", "focus")], ["fEngine", chips(IT.engines, "engine", "engine")], P.meta?.stack && ["fStack", esc(P.meta.stack)], tags.length && ["fTags", esc(tags.join(", "))], ["id", `<code>${esc(id)}</code>`], ["keys", esc(t("keysP"))]])}</details>
       </div></div></div>`;
+  if (P.motion) MC_SPEC.bind($(".k-spec"), P.motion, { title: `${title} · Motion Cookbook`, url: location.href.split("#")[0] });
   kit = MC_KIT.mount({ item: IT, prompt: { ...P.prompt, code: P.code || "", license: P.license, attribution: P.attribution }, side: $("#k-side"), msg: $("#k-msg"), bar: $("#mbar"), vid: $("#k-vid"), guide: withLang("agents.html") + "#begin", origLabel: t("tabOrig", P.prompt?.lang || IT.lang) });
   // similar: same use and source first, then the same use, then the same source
   const rel = [], seen = new Set([id]), add = (arr) => { for (const x of arr) { if (rel.length >= 6) break; if (!seen.has(x.id)) { seen.add(x.id); rel.push(x); } } };

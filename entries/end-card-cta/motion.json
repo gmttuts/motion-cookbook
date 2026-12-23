@@ -1,0 +1,57 @@
+{
+ "source": "demo/index.html",
+ "sha1": "1a869c9b7a9ec0e2266c692698654029f71f2a8d",
+ "rows": [
+  {
+   "what": "glow",
+   "prop": "opacity",
+   "at": 0,
+   "dur": 1.6,
+   "ease": "sine.out"
+  },
+  {
+   "what": "glow",
+   "prop": "y",
+   "at": 0,
+   "dur": 6,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "brand",
+   "prop": "y, opacity",
+   "at": 0,
+   "dur": 0.8,
+   "ease": "expo.out"
+  },
+  {
+   "what": "i",
+   "prop": "yPercent",
+   "at": 0.45,
+   "dur": 1.35,
+   "ease": "expo.out",
+   "n": 6
+  },
+  {
+   "what": "url-text",
+   "prop": "y, opacity",
+   "at": 1.15,
+   "dur": 0.7,
+   "ease": "power3.out"
+  },
+  {
+   "what": "url-line",
+   "prop": "scaleX",
+   "at": 1.35,
+   "dur": 0.8,
+   "ease": "power4.out"
+  },
+  {
+   "what": "pill-a",
+   "prop": "y, opacity",
+   "at": 1.5,
+   "dur": 1.02,
+   "ease": "expo.out",
+   "n": 2
+  }
+ ]
+}

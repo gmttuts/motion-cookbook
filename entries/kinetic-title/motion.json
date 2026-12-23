@@ -1,0 +1,71 @@
+{
+ "source": "demo/index.html",
+ "sha1": "d10fd6488d640125e4fc91628a74013c415808a4",
+ "rows": [
+  {
+   "what": "glow",
+   "prop": "opacity",
+   "at": 0,
+   "dur": 1.2,
+   "ease": "sine.out"
+  },
+  {
+   "what": "glow",
+   "prop": "x, y",
+   "at": 0,
+   "dur": 6,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "ch",
+   "prop": "yPercent",
+   "at": 0.05,
+   "dur": 1.035,
+   "ease": "expo.out",
+   "n": 4
+  },
+  {
+   "what": "bar",
+   "prop": "scaleX",
+   "at": 0.85,
+   "dur": 0.8,
+   "ease": "power4.out"
+  },
+  {
+   "what": "w",
+   "prop": "y, opacity",
+   "at": 1.15,
+   "dur": 1.3,
+   "ease": "power3.out",
+   "n": 21
+  },
+  {
+   "what": "bar",
+   "prop": "scaleX, x",
+   "at": 3.3,
+   "dur": 0.5,
+   "ease": "power2.in"
+  },
+  {
+   "what": "bar",
+   "prop": "scaleX, x",
+   "at": 3.85,
+   "dur": 0.8,
+   "ease": "power4.out"
+  },
+  {
+   "what": "stage",
+   "prop": "y, opacity",
+   "at": 5.3,
+   "dur": 0.6,
+   "ease": "power2.in"
+  },
+  {
+   "what": "glow",
+   "prop": "opacity",
+   "at": 5.3,
+   "dur": 0.6,
+   "ease": "power2.in"
+  }
+ ]
+}

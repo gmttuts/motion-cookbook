@@ -1,0 +1,1058 @@
+{
+ "source": "demo/index.html",
+ "sha1": "9084a91b11788efc3c7c13e9359e532dc63165ad",
+ "rows": [
+  {
+   "what": "far",
+   "prop": "x",
+   "at": 0,
+   "dur": 16.5,
+   "ease": "none"
+  },
+  {
+   "what": "near",
+   "prop": "x",
+   "at": 0,
+   "dur": 16.5,
+   "ease": "none"
+  },
+  {
+   "what": "glow",
+   "prop": "opacity, scale",
+   "at": 0,
+   "dur": 0.01,
+   "ease": "custom",
+   "stagger": 0,
+   "n": 4
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 0.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 0.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 0.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 0.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "title b",
+   "prop": "opacity, y",
+   "at": 0.1,
+   "dur": 0.7,
+   "ease": "expo.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 0.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 0.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 0.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 0.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "title span",
+   "prop": "opacity, y",
+   "at": 0.45,
+   "dur": 0.6,
+   "ease": "expo.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 1.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 1.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 1.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 1.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 1.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 1.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 1.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 1.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "title",
+   "prop": "opacity, y",
+   "at": 2.68,
+   "dur": 0.22,
+   "ease": "power2.in"
+  },
+  {
+   "what": "w0-0",
+   "prop": "opacity, y",
+   "at": 2.94,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "win2",
+   "prop": "opacity",
+   "at": 3,
+   "dur": 0.25,
+   "ease": "power1.out"
+  },
+  {
+   "what": "win5",
+   "prop": "opacity",
+   "at": 3,
+   "dur": 0.25,
+   "ease": "power1.out"
+  },
+  {
+   "what": "win9",
+   "prop": "opacity",
+   "at": 3,
+   "dur": 0.25,
+   "ease": "power1.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 3.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 3.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 3.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 3.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 3.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 3.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 3.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 3.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "w0-1",
+   "prop": "opacity, y",
+   "at": 3.315,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w0-0",
+   "prop": "color",
+   "at": 3.375,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "w0-3",
+   "prop": "opacity, y",
+   "at": 3.69,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "win0",
+   "prop": "opacity",
+   "at": 3.75,
+   "dur": 0.25,
+   "ease": "power1.out"
+  },
+  {
+   "what": "win4",
+   "prop": "opacity",
+   "at": 3.75,
+   "dur": 0.25,
+   "ease": "power1.out"
+  },
+  {
+   "what": "win7",
+   "prop": "opacity",
+   "at": 3.75,
+   "dur": 0.25,
+   "ease": "power1.out"
+  },
+  {
+   "what": "win11",
+   "prop": "opacity",
+   "at": 3.75,
+   "dur": 0.25,
+   "ease": "power1.out"
+  },
+  {
+   "what": "w0-1",
+   "prop": "color",
+   "at": 3.75,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "w0-4",
+   "prop": "opacity, y",
+   "at": 4.44,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "win1",
+   "prop": "opacity",
+   "at": 4.5,
+   "dur": 0.25,
+   "ease": "power1.out"
+  },
+  {
+   "what": "win6",
+   "prop": "opacity",
+   "at": 4.5,
+   "dur": 0.25,
+   "ease": "power1.out"
+  },
+  {
+   "what": "win10",
+   "prop": "opacity",
+   "at": 4.5,
+   "dur": 0.25,
+   "ease": "power1.out"
+  },
+  {
+   "what": "w0-3",
+   "prop": "color",
+   "at": 4.5,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 4.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 4.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 4.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 4.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 4.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 4.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 4.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 4.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "w0-5",
+   "prop": "opacity, y",
+   "at": 5.19,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "win3",
+   "prop": "opacity",
+   "at": 5.25,
+   "dur": 0.25,
+   "ease": "power1.out"
+  },
+  {
+   "what": "win8",
+   "prop": "opacity",
+   "at": 5.25,
+   "dur": 0.25,
+   "ease": "power1.out"
+  },
+  {
+   "what": "win12",
+   "prop": "opacity",
+   "at": 5.25,
+   "dur": 0.25,
+   "ease": "power1.out"
+  },
+  {
+   "what": "w0-4",
+   "prop": "color",
+   "at": 5.25,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "line",
+   "prop": "opacity, y",
+   "at": 5.74,
+   "dur": 0.18,
+   "ease": "power2.in"
+  },
+  {
+   "what": "w1-0",
+   "prop": "opacity, y",
+   "at": 5.94,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w0-5",
+   "prop": "color",
+   "at": 6,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 6.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 6.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 6.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 6.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 6.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 6.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 6.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 6.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "w1-1",
+   "prop": "opacity, y",
+   "at": 6.315,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w1-0",
+   "prop": "color",
+   "at": 6.375,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "w1-3",
+   "prop": "opacity, y",
+   "at": 6.69,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w1-1",
+   "prop": "color",
+   "at": 6.75,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "w1-4",
+   "prop": "opacity, y",
+   "at": 7.44,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w1-3",
+   "prop": "color",
+   "at": 7.5,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 7.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 7.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 7.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 7.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 7.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 7.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 7.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 7.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "w1-5",
+   "prop": "opacity, y",
+   "at": 8.19,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w1-4",
+   "prop": "color",
+   "at": 8.25,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "line",
+   "prop": "opacity, y",
+   "at": 8.74,
+   "dur": 0.18,
+   "ease": "power2.in"
+  },
+  {
+   "what": "w2-0",
+   "prop": "opacity, y",
+   "at": 8.94,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w1-5",
+   "prop": "color",
+   "at": 9,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 9.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 9.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 9.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 9.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 9.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 9.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 9.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 9.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "w2-1",
+   "prop": "opacity, y",
+   "at": 9.315,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w2-0",
+   "prop": "color",
+   "at": 9.375,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "w2-2",
+   "prop": "opacity, y",
+   "at": 9.69,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w2-1",
+   "prop": "color",
+   "at": 9.75,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "w2-4",
+   "prop": "opacity, y",
+   "at": 10.44,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w2-2",
+   "prop": "color",
+   "at": 10.5,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 10.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 10.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 10.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 10.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 10.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 10.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 10.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 10.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "w2-5",
+   "prop": "opacity, y",
+   "at": 11.19,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w2-4",
+   "prop": "color",
+   "at": 11.25,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "line",
+   "prop": "opacity, y",
+   "at": 11.74,
+   "dur": 0.18,
+   "ease": "power2.in"
+  },
+  {
+   "what": "w3-0",
+   "prop": "opacity, y",
+   "at": 11.94,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w2-5",
+   "prop": "color",
+   "at": 12,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 12.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 12.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 12.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 12.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 12.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 12.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 12.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 12.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "w3-1",
+   "prop": "opacity, y",
+   "at": 12.315,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w3-0",
+   "prop": "color",
+   "at": 12.375,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "w3-3",
+   "prop": "opacity, y",
+   "at": 12.69,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w3-1",
+   "prop": "color",
+   "at": 12.75,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "w3-4",
+   "prop": "opacity, y",
+   "at": 13.44,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w3-3",
+   "prop": "color",
+   "at": 13.5,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 13.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 13.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 13.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 13.52,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 13.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 13.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 13.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 13.8,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "w3-5",
+   "prop": "opacity, y",
+   "at": 14.19,
+   "dur": 0.42,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w3-4",
+   "prop": "color",
+   "at": 14.25,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "w3-5",
+   "prop": "color",
+   "at": 15,
+   "dur": 0.3,
+   "ease": "power1.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 15.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 15.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 15.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 15.02,
+   "dur": 0.18,
+   "ease": "power2.out"
+  },
+  {
+   "what": "glow0",
+   "prop": "opacity, scale",
+   "at": 15.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow1",
+   "prop": "opacity, scale",
+   "at": 15.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow2",
+   "prop": "opacity, scale",
+   "at": 15.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "glow3",
+   "prop": "opacity, scale",
+   "at": 15.3,
+   "dur": 1.1,
+   "ease": "sine.inOut"
+  }
+ ]
+}

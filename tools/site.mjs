@@ -23,12 +23,15 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, cpSync, rea
 import { join, dirname, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { listEntries } from "./validate.mjs";
 import { blockHtml, assetFiles, declaredVariables, mountSnippet } from "./blockify.mjs";
 import * as remotion from "./remotion.mjs";
 import * as fframes from "./fframes.mjs";
 import { loadDirectory, licenseGroup } from "./directory.mjs";
 import { loadPromptLibrary } from "./prompt-library.mjs";
+import { principlesHTML } from "./principles.mjs";
+import { specOfPrompt, specOfTimeline } from "./motion-spec.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -316,7 +319,14 @@ function sameBrief(id) {
   const root = me?.same_brief_as ?? id;
   return entries.filter((x) => x.e.id !== id && (x.e.id === root || x.e.same_brief_as === root)).map((x) => x.e.id);
 }
-const api = entries.map(apiEntry);
+// Timing read out of the HyperFrames timeline by tools/motion-tweens.mjs; the ports of a recipe share it.
+function motionOf(id) {
+  const base = id.replace(/-(remotion|fframes)$/, ""), f = join(ROOT, "entries", base, "motion.json"); if (!existsSync(f)) return null;
+  const m = JSON.parse(readFileSync(f, "utf8")), now = createHash("sha1").update(readFileSync(join(ROOT, "entries", base, "demo", "index.html"))).digest("hex");
+  if (m.sha1 !== now) throw new Error(`entries/${base}/motion.json is older than its demo: run tools/motion-tweens.mjs ${base}`);
+  const s = specOfTimeline(m.rows); return { ...s, rows: s.rows.slice(0, 40), ...(s.rows.length > 40 ? { more: s.rows.length - 40 } : {}), ...(id !== base ? { port: true } : {}) };
+}
+const api = entries.map(apiEntry).map((a) => ({ ...a, motion: motionOf(a.id) }));
 for (const a of api) write(`api/entries/${a.id}.json`, JSON.stringify(a, null, 2) + "\n");
 const byId = Object.fromEntries(entries.map((x) => [x.e.id, x]));
 const compareUrl = (lang) => (lang === "vi" ? "/compare/" : "/en/compare/");
@@ -365,7 +375,7 @@ const plPreview = (id) => { const v = PLPREV[id]; return v ? { video: abs(`/prom
 const plIndex = (it) => ({ id: it.id, title: it.title, summary: it.summary, source: it.source, license: it.license || plSource[it.source].license, lang: it.prompt.lang, has_vi: Boolean(it.prompt.vi), engines: it.engines, focus: it.focus, tags: it.tags || [], model: it.meta?.model ?? null, url: abs(pUrl("en", it.id)), json: abs(`/api/prompt-library/${it.id}.json`), source_url: it.source_url, preview: plPreview(it.id) });
 if (PL.items.length) {
   write("api/prompt-library.json", JSON.stringify({ name: `${config.name.en}: motion prompt library`, url: abs(plUrl("en")), note: "Openly licensed prompts imported from other collections, each with its source link and licence; Vietnamese translations by Motion Cookbook under the same licence as the original.", sources: PL.sources.map(({ notes, ...x }) => x), count: PL.items.length, items: PL.items.map(plIndex) }, null, 2) + "\n");
-  for (const it of PL.items) write(`api/prompt-library/${it.id}.json`, JSON.stringify({ ...it, license: it.license || plSource[it.source].license, attribution: plSource[it.source].attribution, source_info: { name: plSource[it.source].name, url: plSource[it.source].url, license_url: plSource[it.source].license_url }, preview: plPreview(it.id) }, null, 2) + "\n");
+  for (const it of PL.items) write(`api/prompt-library/${it.id}.json`, JSON.stringify({ ...it, license: it.license || plSource[it.source].license, attribution: plSource[it.source].attribution, source_info: { name: plSource[it.source].name, url: plSource[it.source].url, license_url: plSource[it.source].license_url }, motion: specOfPrompt(it), preview: plPreview(it.id) }, null, 2) + "\n");
   if (existsSync(join(ROOT, "prompt-library", "licenses"))) cpSync(join(ROOT, "prompt-library", "licenses"), join(OUT, "prompt-library", "licenses"), { recursive: true });
 }
 const dirApi = (d) => ({ ...d, license_group: licenseGroup(d.license) });
@@ -577,7 +587,7 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${LANGS.map((l) => `  <url><loc>${abs(pageUrl(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(pageUrl(o))}"/>`).join("")}</url>`).join("\n")}
 ${PL.items.length ? [plUrl, ...PL.items.map((it) => (l) => pUrl(l, it.id))].flatMap((u) => LANGS.map((l) => `  <url><loc>${abs(u(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(u(o))}"/>`).join("")}</url>`)).join("\n") : ""}
 ${KINDS.filter((k) => DIR[k].length).flatMap((k) => LANGS.map((l) => `  <url><loc>${abs(dirUrl(l, k))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(dirUrl(o, k))}"/>`).join("")}</url>`)).join("\n")}
-${["recipes", "agents", "about"].flatMap((k) => LANGS.map((l) => `  <url><loc>${abs(routeOf(k, l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(routeOf(k, o))}"/>`).join("")}</url>`)).join("\n")}
+${["recipes", "principles", "agents", "about"].flatMap((k) => LANGS.map((l) => `  <url><loc>${abs(routeOf(k, l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(routeOf(k, o))}"/>`).join("")}</url>`)).join("\n")}
 ${pairs.length ? LANGS.map((l) => `  <url><loc>${abs(compareUrl(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(compareUrl(o))}"/>`).join("")}</url>`).join("\n") : ""}
 ${api.flatMap((a) => LANGS.map((l) => `  <url><loc>${abs(pageUrl(l, a.id))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(pageUrl(o, a.id))}"/>`).join("")}
     <video:video><video:thumbnail_loc>${a.preview[l].poster}</video:thumbnail_loc><video:title>${esc(a.title[l])}</video:title><video:description>${esc(a.summary[l])}</video:description><video:content_loc>${a.preview[l].video}</video:content_loc><video:duration>${Math.round(a.format.duration_s)}</video:duration></video:video>
@@ -661,6 +671,8 @@ const cmpData = (lang) => `<template id="cmp-data">${pairs.map((ids) => `<sectio
     recipes: { vi: [`Công thức video · ${name.vi}`, `${api.length} công thức video do Motion Cookbook viết và render, có demo tiếng Việt và tiếng Anh, cài bằng một lệnh.`], en: [`Video recipes · ${name.en}`, `${api.length} video recipes written and rendered by Motion Cookbook, with Vietnamese and English demos, installable with one command.`] },
     compare: { vi: [`So sánh công cụ dựng video · ${name.vi}`, "Cùng một brief dựng trên HyperFrames, Remotion và fframes, render từ mã trong thư viện."], en: [`Compare video tools · ${name.en}`, "The same brief built on HyperFrames, Remotion and fframes, rendered from the code in this library."] },
     agents: { vi: [`Cách dùng · ${name.vi}`, "Ba bước cho người mới: chọn mẫu, điền nội dung, dán vào trợ lý AI. Cài plugin Claude Code, MCP server, llms.txt và JSON API để agent tìm prompt, skill và công thức motion."], en: [`How to use · ${name.en}`, "Three steps for newcomers: pick a template, fill in your content, paste it into an AI assistant. The Claude Code plugin, MCP server, llms.txt and JSON API that let agents find motion prompts, skills and recipes."] },
+    principles: { vi: [`Nguyên lý chuyển động · ${name.vi}`, "Easing, lấy đà, vượt đà, co giãn, so le, dư âm, nhịp nghỉ: mỗi nguyên lý có hình so sánh chạy được, con số để bắt đầu và cách làm trong After Effects."], en: [`Motion principles · ${name.en}`, "Easing, anticipation, overshoot, squash and stretch, stagger, follow-through, holds: each with a live comparison, numbers to start from and how to do it in After Effects."] },
+    saved: { vi: [`Mẫu đã lưu · ${name.vi}`, "Các mẫu bạn đã lưu trong trình duyệt này, gom thành bộ và chia sẻ bằng một đường link."], en: [`Saved templates · ${name.en}`, "Templates saved in this browser, grouped into collections you can share with one link."] },
     about: { vi: [`Giới thiệu, phương pháp, nguồn và giấy phép · ${name.vi}`, "Motion Cookbook thu thập prompt thế nào, làm video xem trước ra sao, và mỗi phần thuộc giấy phép nào."], en: [`About, method, sources and licences · ${name.en}`, "How Motion Cookbook gathers prompts, how the preview videos are made, and which licence covers each part."] },
   };
   const site = { "@type": "WebSite", name: name.en, url: abs("/") };
@@ -668,7 +680,7 @@ const cmpData = (lang) => `<template id="cmp-data">${pairs.map((ids) => `<sectio
     for (const k of Object.keys(H)) {
       if (k === "compare" && !pairs.length) continue;
       const [title, description] = H[k][lang];
-      W(k, lang, { title, description, extra: k === "compare" ? cmpData(lang) : "", jsonld: { "@context": "https://schema.org", ...(k === "index" ? site : { "@type": "CollectionPage", name: title, description, isPartOf: site }) } });
+      W(k, lang, { title, description, noindex: k === "saved", ...(k === "principles" ? { pre: { "pr-body": principlesHTML(lang, (key) => { const id = key.slice(2); if (key[0] === "e") { const a = api.find((x) => x.id === id); return a && { title: a.title[lang], poster: a.preview[lang].poster, href: href(routeOf("recipe", lang, id)) }; } const it = PL.items.find((x) => x.id === id), pv = plPreview(id); return it && pv && { title: pick(it.title, lang), poster: pv.poster, href: href(routeOf("prompt", lang, id)) }; }, href(routeOf("prompt-library", lang)) + "?get=fx") } } : {}), extra: k === "compare" ? cmpData(lang) : "", jsonld: { "@context": "https://schema.org", ...(k === "index" ? site : { "@type": "CollectionPage", name: title, description, isPartOf: site }) } });
     }
     for (const it of PL.items) {
       const src = plSource[it.source], lic = it.license || src.license, pv = plPreview(it.id);

@@ -1,0 +1,230 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "lyric-video",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Video lời bài hát",
+    "en": "Lyric video"
+  },
+  "summary": {
+    "vi": "Từng từ của lời bài hát bật lên đúng nốt nhạc, trên một con phố đêm trôi chậm. Bạn đưa file nhạc và lời; mốc thời gian nằm gọn một chỗ, sửa tay được.",
+    "en": "Each word of the lyrics lands on its note, over a night street drifting past. You bring the song and the words; the timings sit in one place you can edit by hand."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Khung ngang 1920×1080. Mở đầu là tên bài và tên nghệ sĩ trên một dãy phố đêm có đèn đường. Vào câu hát, từng từ hiện lên màu vàng đúng lúc được hát, rồi đổi sang trắng ngà khi từ kế tiếp tới. Các ô cửa sổ tắt dần theo câu đầu, đèn đường sáng lên ở câu \"ánh đèn vàng\", cả con phố trôi chậm như nhìn từ xe đạp.",
+      "en": "A 1920×1080 frame. It opens with the song title and artist over a row of night houses and street lamps. Once the singing starts, each word appears in yellow as it is sung and turns off-white when the next one comes. Windows go dark during the first line, the lamps swell on \"one lamp is still on\", and the whole street drifts by as if seen from a bicycle."
+    },
+    "what_to_change": {
+      "vi": "Tên nghệ sĩ, màu nhấn và ngôn ngữ là biến. Lời và mốc thời gian nằm trong bảng SONG ở đầu phần script: mỗi từ kèm giây nó được hát, dấu \"/\" để xuống dòng. Đổi thêm file nhạc, độ dài video, và data-start, data-duration của #l1…#l4 theo câu hát của bạn.",
+      "en": "Artist, accent colour and language are variables. The words and timings are in the SONG table at the top of the script: each word with the second it is sung, \"/\" to start a new row. Also change the music file, the video length, and the data-start and data-duration of #l1…#l4 to match your lines."
+    },
+    "how_built": {
+      "vi": "Bài hát trong demo được viết riêng và tổng hợp bằng mã (tools/lyric-demo-audio.py), nhịp 80 BPM, không dùng mẫu âm thanh có sẵn; một tiếng đàn đi thay giọng hát. Mốc từng từ lấy thẳng từ các nốt. Từ bắt đầu nhích lên sớm 0,06 giây để tới nơi đúng nốt. Phố vẽ bằng SVG, hai lớp trôi khác tốc độ.",
+      "en": "The song in the demo was written for it and synthesised in code (tools/lyric-demo-audio.py) at 80 BPM, with no samples; a lead tone stands in for the singer. Word times come straight from the notes. A word starts moving 0.06 seconds early so it lands on the note. The street is drawn in SVG, two layers drifting at different speeds."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Video lời cho bài hát của bạn, đăng YouTube hoặc Facebook",
+      "Đoạn điệp khúc 15–30 giây để giới thiệu bài mới",
+      "Bài hát cho lớp học, nhóm nhạc, đám cưới"
+    ],
+    "en": [
+      "Lyric video for your own song, for YouTube or Facebook",
+      "A 15–30 second chorus to announce a new release",
+      "Songs for a class, a band or a wedding"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Bài hát bạn không có quyền dùng: nền tảng có thể chặn hoặc gỡ video",
+      "Phụ đề cho giọng nói (dùng mẫu Phụ đề karaoke khung dọc)",
+      "Rap rất nhanh: nên hiện theo cụm từ thay vì từng từ"
+    ],
+    "en": [
+      "Songs you have no right to use: the platform may block or remove the video",
+      "Captions for speech (use the vertical karaoke captions template)",
+      "Very fast rap: show phrases instead of single words"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "File nhạc bạn có quyền dùng",
+      "Lời bài hát đúng chính tả, mỗi câu một dòng",
+      "Tên bài và tên nghệ sĩ",
+      "File LRC, nếu có sẵn mốc thời gian"
+    ],
+    "en": [
+      "A music file you have the right to use",
+      "The lyrics, spelled correctly, one line per sung line",
+      "Song title and artist",
+      "An LRC file, if you already have the timings"
+    ]
+  },
+  "tags": [
+    "lyrics",
+    "music",
+    "captions",
+    "kinetic-type",
+    "word-timing",
+    "parallax",
+    "night"
+  ],
+  "video_type": [
+    "captions"
+  ],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Lời là chữ HTML chạy theo mốc giây, ghép với một file nhạc: HyperFrames giữ tiếng và hình khớp nhau ở từng khung hình, và sửa mốc chỉ là sửa một con số.",
+    "en": "The lyrics are HTML text on a timeline over one music file: HyperFrames keeps sound and picture together on every frame, and fixing a timing means changing one number."
+  },
+  "engine_version": "0.10.49",
+  "libraries": [
+    "gsap@3.15.0"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 16.5,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "artist",
+      "type": "string",
+      "default": "Nhịp",
+      "label": {
+        "vi": "Nghệ sĩ",
+        "en": "Artist"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ffcb57",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "Tên bài và nghệ sĩ hiện lên trên con phố còn sáng đèn",
+      "en": "Title and artist rise over a street with its lights on"
+    },
+    {
+      "at": 3,
+      "vi": "Câu một: từng từ rơi đúng nốt, các cửa sổ tắt dần",
+      "en": "Line one: each word lands on its note while windows go dark"
+    },
+    {
+      "at": 6,
+      "vi": "Câu hai: đèn đường sáng bừng lên",
+      "en": "Line two: the street lamps swell"
+    },
+    {
+      "at": 9,
+      "vi": "Câu ba: phố tiếp tục trôi",
+      "en": "Line three: the street keeps drifting"
+    },
+    {
+      "at": 12,
+      "vi": "Câu cuối, giữ yên tới khi nhạc tắt",
+      "en": "The last line, held until the music fades"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "File nhạc",
+      "Lời và mốc từng từ (SONG)",
+      "Tên bài, nghệ sĩ, màu nhấn",
+      "Cảnh nền: thay con phố bằng cảnh hợp với bài, hoặc video của bạn"
+    ],
+    "en": [
+      "Music file",
+      "Words and word timings (SONG)",
+      "Title, artist, accent colour",
+      "Background: replace the street with a scene that suits the song, or your own footage"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 8.7,
+    "baseline_at": [
+      2,
+      5.8,
+      11.8,
+      15.5
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-6",
+    "iterations": 2,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "Apache-2.0",
+    "footage": "none"
+  },
+  "known_issues": {
+    "vi": [
+      "Demo không có giọng hát thật: một tiếng đàn đi thay giọng, nên hãy nghe lại kỹ khi ghép với bài của bạn.",
+      "Máy nghe lời bài hát kém hơn nghe giọng nói. Luôn soát lại mốc từng câu."
+    ],
+    "en": [
+      "The demo has no real singer: a lead tone stands in, so listen closely once your own song is in.",
+      "Speech recognisers do worse on singing than on speech. Always check the timing of every line."
+    ]
+  },
+  "accepted_warnings": [
+    {
+      "code": "timeline_track_too_dense",
+      "why": {
+        "vi": "Thư viện giữ mỗi demo là một file composition duy nhất. Bốn câu hát là một rãnh lời, tách ra file con không giúp đọc dễ hơn.",
+        "en": "The library keeps each demo as a single composition file. The four sung lines are one lyric track; splitting them into sub-files would not make it easier to read."
+      }
+    },
+    {
+      "code": "nested_structure_needs_subcomposition",
+      "why": {
+        "vi": "Thư viện giữ mỗi demo là một file composition duy nhất. Bốn câu hát là một rãnh lời, tách ra file con không giúp đọc dễ hơn.",
+        "en": "The library keeps each demo as a single composition file. The four sung lines are one lyric track; splitting them into sub-files would not make it easier to read."
+      }
+    }
+  ]
+}

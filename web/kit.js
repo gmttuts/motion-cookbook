@@ -30,6 +30,8 @@
   const ratioOf = (form, k) => (k === "tpl" && form.native ? form.native : RATIO[k] || RATIO["16:9"]);
   const shapeOf = (form, k) => (k === "tpl" && form.native ? form.native.slice(3) : SHAPE[k] || SHAPE["16:9"]);
   const onLang = (st) => st.set.lang || st.lang;
+  /** Asked for on a transparent background: chosen by the visitor, or the only way a name tag makes sense (form.alpha). */
+  const alphaOf = (st, c) => isVideoState(st) && st.ai !== "web" && (st.form.alpha ? !!st.form.alpha(c) : st.set.out === "alpha" && window.MC_ALPHA(st.item));
   const isVideoState = (st) => st.kind === "video" || (st.kind === "fx" && st.set.use === "video");
   const placeOf = (st) => (st.kind === "fx" ? st.set.use : st.set.place);
   const val = (st, q) => (q.sel ? st.vals[q.k] || (q.pick ? "" : q.sel[0][0]) : (st.vals[q.k] || "").trim());
@@ -66,6 +68,7 @@
     const c = { _, set, osl, web, video, id: item.id, trial: R.mode === "trial", v: (key) => { const q = R.all.find((x) => x.k === key); return q ? val(st, q) : ""; }, s: (key) => { const q = R.all.find((x) => x.k === key); return q ? val(st, q) : ""; }, ex: (key) => { const q = R.all.find((x) => x.k === key); return !!q && isEx(st, q); }, real: (key) => c.v(key) && !c.ex(key) };
     const F = (fn, d) => { const x = typeof fn === "function" ? fn(c) : fn; return x === undefined ? d : x; };
 
+    const alpha = alphaOf(st, c), fps = video && !web ? set.fps : "";
     const accent = item.variables?.find((x) => x.id === "accent")?.default;
     const content = () => {
       const item1 = (q) => {
@@ -127,7 +130,7 @@
     const plain = _("Hãy nói với tôi bằng tiếng Việt, từ thường ngày.", "Talk to me in plain, everyday English.");
     const lenText = (() => { let own = F(form.len); if (own === undefined && R.all.some((q) => q.k === "dur")) own = null; /* the visitor sets the length: never the preview's own */ if (own !== undefined) return own ? P(own) : c.v("dur") ? _("dài ", "") + lc(c.v("dur")) + _("", " long") : ""; const d = item.format?.duration_s ?? item.preview?.film_s ?? item.preview?.duration_s; return d ? _(`khoảng ${String(Math.round(d * 10) / 10).replace(".", ",")} giây`, `about ${Math.round(d * 10) / 10} seconds`) : ""; })();
     const soundText = (() => { const own = F(form.sound); return own === null ? "" : own ? P(own) : _("không cần nhạc", "no music needed"); })();
-    const frame = () => li({ v: `${ratioOf(form, set.ratio)[vi ? 0 : 1]} (${ratioOf(form, set.ratio)[2]})` }, ...[lenText, _(`chữ ${tongue}`, `on-screen text in ${tongue}`), soundText].filter(Boolean).map((x) => ", " + x));
+    const frame = () => li({ v: `${ratioOf(form, set.ratio)[vi ? 0 : 1]} (${ratioOf(form, set.ratio)[2]})` }, ...[lenText, _(`chữ ${tongue}`, `on-screen text in ${tongue}`), soundText].filter(Boolean).map((x) => ", " + x), ...(alpha ? [", ", { v: _("nền trong suốt", "transparent background") }] : []), ...(fps ? [", ", { v: _(`${fps} khung hình/giây`, `${fps} frames per second`) }] : []));
     const rule = () => H("NẾU MẪU NÓI KHÁC PHẦN TRÊN, LÀM THEO PHẦN TRÊN", "IF THE TEMPLATE SAYS OTHERWISE, FOLLOW WHAT I WROTE ABOVE");
 
     if (k === "step") {
@@ -144,11 +147,13 @@
       add(_("Tôi không biết code. Hãy tự lo phần kỹ thuật và nói với tôi bằng tiếng Việt, từ thường ngày. Làm trong thư mục đang mở. Kiểm tra máy trước. Nếu thiếu công cụ, gom vào một danh sách: tên, dùng để làm gì, nặng bao nhiêu, tôi phải tự bấm gì. Hỏi tôi một lần rồi mới cài.\n\n",
         "I do not write code. Please handle the technical side and talk to me in plain, everyday English. Work in the folder that is open. Check my computer first. If tools are missing, put them in one list: name, what it is for, how big it is, and what I have to click myself. Ask me once before you install anything.\n\n"));
       content(); add("\n"); H("VIDEO TÔI CẦN", "THE VIDEO I NEED"); frame();
-      if (!form.noFirst) li(_("Khung hình đầu tiên đã có tiêu đề hoặc hình chính, không để trống", "The very first frame already shows the title or the main picture, never an empty screen"));
+      if (!form.noFirst && !alpha) li(_("Khung hình đầu tiên đã có tiêu đề hoặc hình chính, không để trống", "The very first frame already shows the title or the main picture, never an empty screen"));
       add("\n"); rule(); reshape(); blanks();
       if (form.sq) li(_("Chữ trong [ngoặc vuông] là chỗ trống, lấy từ nội dung ở trên. Chỗ nào tôi không nhắc tới thì chọn cách đơn giản, không tốn tiền, và nói cho tôi biết.", "Words in [square brackets] are blanks, filled from my content above. Where I say nothing, pick something simple and free, and tell me."));
       else if (k === "fx") li(_("Giữ kiểu chuyển động, nhịp và độ nảy của mẫu; thay hình và chữ mẫu bằng nội dung của tôi. Tự chọn công cụ miễn phí dựng được video bằng code.", "Keep the template's movement, rhythm and bounce; replace its sample shapes and text with my content. Pick any free tool that can build a video from code."));
       else li(mine);
+      if (alpha) li(_("Nền trong suốt thật: bỏ nền, quầng sáng phủ khung và cảnh giả của mẫu, kể cả màu nền của trang và của khung hình. Chỉ còn chữ, hình và bóng đổ của chúng. Đầu và cuối video để trống hẳn để dễ ghép.", "A truly transparent background: remove the template's background, full-frame glow and stand-in scene, and the background colour of the page and the frame too. Only the text, the shapes and their shadows stay. The start and the end are fully empty, so it cuts in cleanly."));
+      if (fps && item.format && +fps !== item.format.fps) li(_(`Mẫu chạy ${item.format.fps} khung hình/giây: giữ nguyên mốc giây, chỉ đổi số khung.`, `The template runs at ${item.format.fps} frames per second: keep the times in seconds, only the number of frames changes.`));
       fixes(); translate();
       if (item.format) {
         li(_(`Chỉ làm và kiểm tra bản ${tongue}. Bỏ qua phép kiểm nào so hai ngôn ngữ hay so hai bản font.`, `Make and check the ${tongue} version only. Skip any check that compares two languages or two font files.`));
@@ -160,7 +165,9 @@
       add("\n"); H("CÁCH GIAO", "HOW TO DELIVER");
       const dong = R.all.some((q) => /₫/.test(val(st, q))), outText = F(form.out);
       add(_("1. Tự kiểm tra, rồi gửi tôi 3 ảnh chụp: đầu, giữa, cuối video. Chờ tôi đồng ý.\n", "1. Check it yourself, then send me 3 screenshots: the start, the middle and the end. Wait for my OK.\n"));
-      add("2. ", outText ? P(outText) : osl === "vi" ? _(`Xuất file MP4, xem lại dấu tiếng Việt${dong ? " và ký hiệu ₫" : ""}, rồi cho tôi biết file nằm ở thư mục nào.`, `Export an MP4, check the Vietnamese accent marks${dong ? " and the ₫ sign" : ""}, then tell me which folder it is in.`) : _("Xuất file MP4, xem lại chính tả, rồi cho tôi biết file nằm ở thư mục nào.", "Export an MP4, check the spelling, then tell me which folder it is in."), "\n");
+      const how = { hyperframes: _(" Với HyperFrames: render --format mov.", " With HyperFrames: render --format mov."), remotion: _(" Với Remotion: --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png.", " With Remotion: --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png.") };
+      if (alpha) add(_(`2. Xuất MOV ProRes 4444 có kênh alpha, ${ratioOf(form, set.ratio)[2]}${fps ? `, ${fps} khung hình/giây` : ""}.${how[item.engine] || how.hyperframes + how.remotion} Đặt thử file lên một nền màu để chắc là nền trong thật, không có viền đen quanh chữ. Công cụ không xuất được alpha thì nói cho tôi biết, đừng thay bằng nền xanh. Xem lại ${osl === "vi" ? "dấu tiếng Việt" : "chính tả"}, rồi cho tôi biết file nằm ở thư mục nào.`, `2. Export a ProRes 4444 MOV with an alpha channel, ${ratioOf(form, set.ratio)[2]}${fps ? `, ${fps} frames per second` : ""}.${how[item.engine] || how.hyperframes + how.remotion} Lay the file over a coloured background to make sure it is really transparent, with no dark edge around the text. If the tool cannot export alpha, tell me; do not swap in a green background. Check the ${osl === "vi" ? "Vietnamese accent marks" : "spelling"}, then tell me which folder it is in.`), "\n");
+      else add("2. ", outText ? P(outText) : osl === "vi" ? _(`Xuất file MP4, xem lại dấu tiếng Việt${dong ? " và ký hiệu ₫" : ""}, rồi cho tôi biết file nằm ở thư mục nào.`, `Export an MP4, check the Vietnamese accent marks${dong ? " and the ₫ sign" : ""}, then tell me which folder it is in.`) : _("Xuất file MP4, xem lại chính tả, rồi cho tôi biết file nằm ở thư mục nào.", "Export an MP4, check the spelling, then tell me which folder it is in."), "\n");
       if (item.source === "mg-styles-15") add(_("3. Báo cáo và phần tự chấm điểm mà mẫu yêu cầu: tóm lại trong vài câu dễ hiểu.\n", "3. The report and self-scoring the template asks for: sum them up in a few plain sentences.\n"));
     } else if (video) {
       add(_(`Làm giúp tôi mẫu chuyển động ở cuối tin nhắn này. Tôi không biết code. ${plain}\n\nĐây là khung chat trên web, nên tôi không xin file video. Hãy viết thành một file HTML duy nhất.\n\n`, `Please make the animation described at the end of this message. I do not write code. ${plain}\n\nThis is a web chat, so I am not asking for a video file. Write it as one single HTML file.\n\n`));
@@ -199,7 +206,7 @@
     }
     const sep = _("--- MẪU ---", "--- TEMPLATE ---"), head = out.map((x) => (typeof x === "string" ? x : x.h ?? x.v)).join("");
     return {
-      text: `${head}\n${sep}\n\n${raw}`, head, raw, isVideo: video, empty: R.mode === "none", mode: R.mode,
+      text: `${head}\n${sep}\n\n${raw}`, head, raw, isVideo: video, alpha, empty: R.mode === "none", mode: R.mode,
       missing: R.miss.map((q) => P(q.label).replace(/[,:] .*$/, "")), skipped: R.skip.map((q) => P(q.label).replace(/[,:] .*$/, "")), examples: R.examples.map((q) => P(q.label).replace(/[,:] .*$/, "")), few: R.few.map((q) => [lab(q), linesOf(st, q), q.n[0]]), many: R.many.map((q) => [lab(q), linesOf(st, q), q.n[1], q.k]), odd: R.odd,
       html: out.map((x) => (typeof x === "string" ? esc(x) : x.h ? `<b>${esc(x.h)}</b>` : `<mark>${esc(x.v)}</mark>`)).join("").trimEnd(),
     };
@@ -251,8 +258,8 @@
     let get, need;
     if (k === "step") { get = _("Một bước trong quy trình làm video, chưa phải video hoàn chỉnh.", "One step of making a video, not a finished video."); need = mac; }
     else if (video && web) { get = _("Một file web, mở bằng trình duyệt. Chat trên web thường không làm ra file video.", "A web file that opens in a browser. Web chats usually cannot make a video file."); need = html; }
-    else if (k === "video") { const r = form.result?.(c); get = r ? P(r) : ""; /* length, format and frame already show on this page */ need = mac; }
-    else if (video) { get = _(`Một đoạn video MP4 ngắn có chuyển động này, khung ${shape}.`, `A short MP4 clip with this movement, ${shape}.`); need = mac; }
+    else if (k === "video") { const r = form.result?.(c); get = r ? P(r) : alphaOf(st, c) ? _("Một file MOV ProRes 4444 nền trong suốt, để đặt lên video của bạn trong Premiere, After Effects, Final Cut.", "A ProRes 4444 MOV with a transparent background, to lay over your own video in Premiere, After Effects or Final Cut.") : ""; /* length, format and frame already show on this page */ need = mac; }
+    else if (video) { get = alphaOf(st, c) ? _("Một file MOV ProRes 4444 nền trong suốt có chuyển động này, để đặt lên video của bạn.", "A ProRes 4444 MOV of this movement on a transparent background, to lay over your own video.") : _(`Một đoạn video MP4 ngắn có chuyển động này, khung ${shape}.`, `A short MP4 clip with this movement, ${shape}.`); need = mac; }
     else if (placeOf(st) === "site") { get = _("Hiệu ứng nằm trong trang web của bạn. Không phải video.", "The effect on your own website. Not a video."); need = _("Máy tính có thư mục mã của trang web, và một trợ lý AI chạy được lệnh.", "A computer with your website's code folder, and an AI assistant that can run commands."); }
     else { get = ""; need = html + (/three\.js|three@|import map|cdn\./i.test(st.prompt.orig || "") ? _(" Cần có mạng khi mở file.", " You need the internet when you open the file.") : ""); }
     if (item.engine === "fframes" && !web) need = _("Máy tính cài được Rust và FFmpeg, và một trợ lý AI chạy được lệnh. Bản này hợp với lập trình viên hơn.", "A computer that can install Rust and FFmpeg, and an AI assistant that can run commands. This version suits developers better.");
@@ -272,7 +279,7 @@
   function clean(d, form) {
     const obj = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {}), v = obj(obj(d).vals), s = obj(obj(d).set), e = obj(obj(d).exs), vals = {}, exs = {}, set = {};
     for (const q of form.fields) { const x = v[q.k]; if (typeof x === "string" && (!q.sel || q.sel.some((y) => y[0] === x))) { vals[q.k] = x; if (e[q.k] === 1) exs[q.k] = 1; } }
-    const one = { lang: ["vi", "en"], ratio: [...(form.native ? ["tpl"] : []), ...Object.keys(RATIO)], place: ["own", "site"], use: ["video", "file", "site"] };
+    const one = { lang: ["vi", "en"], out: ["alpha"], fps: ["24", "25", "30", "50", "60"], ratio: [...(form.native ? ["tpl"] : []), ...Object.keys(RATIO)], place: ["own", "site"], use: ["video", "file", "site"] };
     for (const k of Object.keys(one)) if (one[k].includes(s[k])) set[k] = s[k];
     if (/^#[0-9a-f]{6}$/i.test(s.color)) set.color = s.color;
     if (typeof s.where === "string") set.where = s.where;
@@ -285,7 +292,7 @@
   }
   const U = {
     vi: {
-      fill: "Điền nội dung của bạn", ex: "Điền ví dụ", clear: "Xoá hết", opt: "không bắt buộc", eg: "Ví dụ: ", choose: "Chọn một mục", colour: "Màu chính", asT: "Như mẫu", colourX: "Dùng lại màu của mẫu", lang: "Chữ hiện ra", langs: { vi: "Tiếng Việt", en: "Tiếng Anh" }, ratio: "Khung hình", place: "Đặt ở đâu", places: { own: "File riêng", site: "Web của tôi" }, use: "Dùng làm gì", uses: { video: "Đoạn video", file: "File web riêng", site: "Web của tôi" }, where: "Đặt vào chỗ nào trên trang", whereEx: "đầu trang chủ, dưới tiêu đề",
+      fill: "Điền nội dung của bạn", ex: "Điền ví dụ", clear: "Xoá hết", opt: "không bắt buộc", eg: "Ví dụ: ", choose: "Chọn một mục", colour: "Màu chính", asT: "Như mẫu", colourX: "Dùng lại màu của mẫu", cut: "Đem vào Premiere, After Effects?", out: "File xuất ra", outs: ["MP4", "MOV nền trong suốt"], fps: "Khung hình/giây", afterA: "File MOV này đặt thẳng lên track phía trên trong Premiere, After Effects, DaVinci Resolve. File nặng, chỉ để dựng, không để đăng.", lang: "Chữ hiện ra", langs: { vi: "Tiếng Việt", en: "Tiếng Anh" }, ratio: "Khung hình", place: "Đặt ở đâu", places: { own: "File riêng", site: "Web của tôi" }, use: "Dùng làm gì", uses: { video: "Đoạn video", file: "File web riêng", site: "Web của tôi" }, where: "Đặt vào chỗ nào trên trang", whereEx: "đầu trang chủ, dưới tiêu đề",
       get: "Bạn nhận được", need: "Cần có", biz: "Dùng cho kinh doanh", note: "Lưu ý", go: "Chép lời nhắn", expert: "Biết code?", raw: "Chép prompt gốc", rawCode: "Chép prompt gốc (kèm mã)", inst: "Chép lệnh cài", zip: "Tải .zip", code: "Xem mã",
       zhVi: "Bản gốc tiếng Anh đòi chữ tiếng Trung trên hình; lời nhắn ở trên đã đổi yêu cầu đó.", zhEn: "", sNone: "Để trống cũng được, trợ lý sẽ hỏi bạn.", sTrial: (x) => `Còn là ví dụ: ${x}. Lời nhắn sẽ ghi rõ đây là bản làm thử.`, sMiss: (x, v) => (v ? `Còn trống: ${x}. Trợ lý sẽ hỏi bạn trước khi làm.` : `Còn trống: ${x}. Chỗ đó sẽ là chữ tạm để bạn thay sau.`), sMany: (x, n, m) => `${x}: bạn đưa ${n} dòng. Quá ${m} dòng vẫn làm được, nhưng chữ sẽ nhỏ và chật.`, sOdd: (o) => (o.none.length ? `Dòng “${o.none[0]}” chưa có số. Viết theo dạng “Tháng 1: 120”.` : `Dòng “${o.neg[0]}” có số âm. Mẫu này chưa vẽ được số âm.`), sFull: "Đủ rồi. Nội dung chỉ lưu trong trình duyệt của bạn.",
       webMode: "Lời nhắn đang viết cho chat trên web: xin một file HTML, không xin video.", webOff: "Đổi sang bản xin MP4",
@@ -298,7 +305,7 @@
       msg: "Lời nhắn của bạn", live: "Đổi theo khi bạn gõ", just: "Bản bạn vừa chép", justRaw: "Bạn vừa chép prompt gốc, không phải lời nhắn này", orig: "Prompt gốc đi kèm", all: "Xem cả lời nhắn", less: "Thu gọn lời nhắn", chars: (n) => `${n.toLocaleString("vi-VN")} ký tự`, tabs: { vi: "Tiếng Việt", code: "Mã đi kèm" }, tabL: "Bản của prompt", copyTab: "Chép", expand: "Mở rộng", collapse: "Thu gọn", onlyEn: "Prompt này viết bằng tiếng Anh, bạn cứ dán nguyên. Lời nhắn đã dặn trợ lý nói với bạn bằng tiếng Việt.", tr: "Bản dịch tiếng Việt do Motion Cookbook thực hiện, cùng giấy phép với bản gốc. Khi có chỗ khác nhau, bản gốc là chuẩn.", codeNote: "Mã của tác giả, giữ nguyên dòng ghi công ở đầu tệp.", withCode: "Khi chép, mã đi kèm được thêm vào cuối prompt.", ccby: "Giấy phép CC BY 4.0: khi chép, dòng ghi công được thêm vào cuối.", has: "Chữ đang có trong mẫu: ", side: "Lấy mẫu này", vid: "Video mẫu: ", loadErr: "Chưa tải được prompt. Tải lại trang để thử lần nữa.",
     },
     en: {
-      fill: "Add your content", ex: "Use an example", clear: "Clear all", opt: "optional", eg: "For example: ", choose: "Choose one", colour: "Main colour", asT: "As shown", colourX: "Use the template's colour again", lang: "On-screen text", langs: { en: "English", vi: "Vietnamese" }, ratio: "Frame", place: "Where it goes", places: { own: "A file", site: "My website" }, use: "Use it as", uses: { video: "A video clip", file: "Its own web file", site: "Part of my site" }, where: "Where on the page", whereEx: "top of the home page, under the headline",
+      fill: "Add your content", ex: "Use an example", clear: "Clear all", opt: "optional", eg: "For example: ", choose: "Choose one", colour: "Main colour", asT: "As shown", colourX: "Use the template's colour again", cut: "Taking it into Premiere or After Effects?", out: "File", outs: ["MP4", "Transparent MOV"], fps: "Frames per second", afterA: "Drop this MOV on a track above your footage in Premiere, After Effects or DaVinci Resolve. It is a large file for editing, not for posting.", lang: "On-screen text", langs: { en: "English", vi: "Vietnamese" }, ratio: "Frame", place: "Where it goes", places: { own: "A file", site: "My website" }, use: "Use it as", uses: { video: "A video clip", file: "Its own web file", site: "Part of my site" }, where: "Where on the page", whereEx: "top of the home page, under the headline",
       get: "You get", need: "You need", biz: "Business use", note: "Note", go: "Copy the message", expert: "Write code?", raw: "Copy the original prompt", rawCode: "Copy the original prompt (with code)", inst: "Copy install command", zip: "Download .zip", code: "See the code",
       zhVi: "", zhEn: "The original asks for Chinese text on screen. The message above changes that to your language.", sNone: "You can leave it empty: the assistant will ask you.", sTrial: (x) => `Still an example: ${x}. The message will say that this is a trial.`, sMiss: (x, v) => (v ? `Still empty: ${x}. The assistant will ask you before it starts.` : `Still empty: ${x}. You will get placeholder text there to replace later.`), sMany: (x, n, m) => `${x}: you gave ${n} lines. More than ${m} still works, but the text will be small and tight.`, sOdd: (o) => (o.none.length ? `“${o.none[0]}” has no number. Write it like “January: 120”.` : `“${o.neg[0]}” is negative. This template cannot draw negative figures.`), sFull: "All set. What you type stays in your browser.",
       webMode: "This message is written for a web chat: it asks for one HTML file, not a video.", webOff: "Switch to the MP4 version",
@@ -316,7 +323,7 @@
   function mount(o) {
     const lang = MC.lang === "en" ? "en" : "vi", T = U[lang], i = lang === "vi" ? 0 : 1, P = (x) => x[i], $ = (s, r = document) => r.querySelector(s);
     const phone = matchMedia("(max-width:760px)"), still = matchMedia("(prefers-reduced-motion: reduce)"), form = MC_FORMS.get(o.item), kind = kindOf(o.item), key = "mc-draft:" + form.key, saved = clean(store.get(key, {}), form);
-    const st = { item: o.item, lang, kind, form, prompt: o.prompt, plang: o.plang || (lang === "vi" && o.prompt.vi ? "vi" : "orig"), ai: store.get("mc-ai", null), vals: saved.vals, exs: saved.exs, set: { lang: "", ratio: form.native ? "tpl" : aspectOf(o.item), place: "own", use: "video", color: "", where: "", ...saved.set } };
+    const st = { item: o.item, lang, kind, form, prompt: o.prompt, plang: o.plang || (lang === "vi" && o.prompt.vi ? "vi" : "orig"), ai: store.get("mc-ai", null), vals: saved.vals, exs: saved.exs, set: { lang: "", ratio: form.native ? "tpl" : aspectOf(o.item), place: "own", use: "video", color: "", where: "", out: "", fps: "", ...saved.set } };
     if (!assistants(lang).some((a) => a.id === st.ai)) st.ai = null;
     let step = "fill", copied = false, rawMode = false, view = st.plang, samples = [];
     const save = () => store.set(key, { vals: st.vals, exs: st.exs, set: st.set });
@@ -348,10 +355,12 @@
       if (kind === "fx") sets.unshift(ctl("set-use", T.use, "use", Object.entries(T.uses), S.use));
       sets.push(ctl("set-lang", form.langLabel ? P(form.langLabel) : T.lang, "lang", Object.entries(T.langs), onLang(st)));
       if (!form.noColor && kind !== "step") sets.push(`<div class="k-f k-set"><label for="set-color">${T.colour}</label><div class="k-color k-in"><input type="color" id="set-color" value="${S.color || "#c2410c"}"><i class="${S.color ? "" : "none"}"${S.color ? ` style="background:${S.color}"` : ""}></i><span>${S.color ? S.color.toUpperCase() : T.asT}</span><button type="button" data-color-x aria-label="${T.colourX}"${S.color ? "" : " hidden"}>${ic("x")}</button></div></div>`);
+      const cut = st.ai !== "web" && isVideoState(st), canA = !form.alpha && window.MC_ALPHA(o.item);
+      const edit = !cut ? "" : `<details class="k-cut"${S.fps || (canA && S.out) ? " open" : ""}><summary>${ic("chevr")}${T.cut}</summary><div class="k-sets n${canA ? 2 : 1}">${canA ? ctl("set-out", T.out, "out", [["", T.outs[0]], ["alpha", T.outs[1]]], S.out) : ""}${ctl("set-fps", T.fps, "fps", [["", T.asT], ...["24", "25", "30", "50", "60"].map((x) => [x, x])], S.fps)}</div></details>`;
       const zh = o.item.source === "mg-styles-15" ? T[lang === "vi" ? "zhVi" : "zhEn"] : "";
       return `<div class="k-panel"><div class="k-ph"><h2 id="side-h" tabindex="-1">${T.fill}</h2><button type="button" class="k-lk" data-ex>${exL()}</button></div>
         <form class="k-form" id="k-form" autocomplete="off">${fieldsOf(st).map(fieldHTML).join("")}<div class="k-sets n${sets.length}">${sets.join("")}</div>
-        ${(kind === "web" || kind === "fx") && placeOf(st) === "site" ? `<div class="k-f"><label for="set-where">${T.where}</label><input class="k-in" id="set-where" data-set="where" autocomplete="off" placeholder="${esc(T.eg + T.whereEx)}" value="${esc(S.where)}"></div>` : ""}</form>
+        ${(kind === "web" || kind === "fx") && placeOf(st) === "site" ? `<div class="k-f"><label for="set-where">${T.where}</label><input class="k-in" id="set-where" data-set="where" autocomplete="off" placeholder="${esc(T.eg + T.whereEx)}" value="${esc(S.where)}"></div>` : ""}${edit}</form>
         <dl class="k-facts" id="k-facts"></dl>
         <div class="k-foot"><button class="btn primary k-go" type="button" data-go aria-keyshortcuts="Meta+Enter Control+Enter">${ic("copy")}<span>${T.go}</span></button><p class="k-state" id="k-state" role="status"></p></div>
         <div class="k-exp"><span>${T.expert}</span><button type="button" class="k-lk" data-raw>${ic("copy")}${o.prompt.code ? T.rawCode : T.raw}</button>${o.install ? `<button type="button" class="k-lk" data-inst>${ic("term")}${T.inst}</button>` : ""}${o.zip ? `<a class="k-lk" href="${esc(o.zip)}" download>${ic("down")}${T.zip}</a>` : ""}${o.codeLink ? `<a class="k-lk" href="${esc(o.codeLink)}">${ic("code")}${T.code}</a>` : ""}${zh ? `<p>${zh}</p>` : ""}<p id="k-raw-s" role="status"></p></div></div>`;
@@ -369,7 +378,7 @@
         <fieldset class="k-ai"><legend>${ph ? T.whereQPh : T.whereQ}</legend>${assistants(lang).map((x) => `<label><input type="radio" name="k-ai" value="${x.id}"${x.id === st.ai ? " checked" : ""}><span><b>${window.MC_LOGO(x.name)}${x.name}</b><small>${x.sub}</small></span></label>`).join("")}</fieldset>
         <p class="k-again" id="k-again" role="status"></p>
         ${a ? `${warn.map((w) => `<p class="k-warn">${w}</p>`).join("")}${act}<div class="k-steps"><h3>${act && !web ? T.byHand : T.how}</h3>${a.link && !url && !ph ? `<p>${T.long(a.name)}</p>` : ""}${pasteHTML(a.id, lang, text.split("\n\n")[0].slice(0, 150).replace(/[.\s]*$/, "…"), (kind === "web" || kind === "fx") && placeOf(st) === "site" ? "site" : form.repo ? "repo" : files.join(", "))}<p>${[a.note, a.doc && `${T.noApp} <a class="k-lk" href="${a.doc}" target="_blank" rel="noopener">${T.install(a.name)}</a>${T.inEn ? " " + T.inEn : ""}.`].filter(Boolean).join(" ")}</p></div>
-        <p class="k-after"><b>${T.after}</b> ${web ? T.afterWebP : T.afterP}${video && !web ? " " + T.afterMp4 : ""}</p>` : `<p class="k-after">${T.noneYet}</p>`}
+        <p class="k-after"><b>${T.after}</b> ${web ? T.afterWebP : T.afterP}${video && !web ? " " + (m.alpha ? T.afterA : T.afterMp4) : ""}</p>` : `<p class="k-after">${T.noneYet}</p>`}
         <div class="k-pfoot"><button type="button" class="btn sm" data-again>${ic("copy")}${cl(rawMode ? T.againFull : T.again)}</button><a class="k-lk" href="${esc(o.guide)}">${T.guide}</a></div></div>`;
     }
     function side() { o.side.innerHTML = step === "fill" ? fillSide() : pasteSide(); document.body.dataset.step = step; bar(); fit(); }
@@ -482,7 +491,7 @@
       else if (e.key === "Escape" && step === "paste") back();
     });
     phone.addEventListener("change", all);
-    side(); showTab(view); refresh(); addEventListener("load", fit);
+    side(); showTab(view); refresh(); addEventListener("load", fit); o.side.addEventListener("toggle", fit, true);
     return { state: st, copyRaw, openRaw: () => { const d = $("#raw"); d.open = true; d.scrollIntoView({ block: "start" }); } };
   }
 
@@ -498,7 +507,7 @@
   /** One card for the "similar templates" rows: picture, title, what you get. */
   function card(it, href, media) {
     const title = esc(MC.pick(it.title));
-    return `<article class="pcard k-card" data-hover-host>${media || (it.preview ? MC.mediaHTML(it) : `<div class="k-cov">${window.MC_COVER.fill(it)}</div>`)}<h3><a href="${esc(href)}">${title}</a></h3><p class="k-r mks">${window.MC_META(it, MC.lang)}</p></article>`;
+    return `<article class="pcard k-card" data-hover-host>${media || (it.preview ? MC.mediaHTML(it) : `<div class="k-cov">${window.MC_COVER.fill(it)}</div>`)}<h3><a href="${esc(href)}">${title}</a></h3><div class="c-l"><p class="k-r mks">${window.MC_META(it, MC.lang)}</p>${window.MC_SAVED.btn((it.format ? "e/" : "p/") + it.id, title)}</div></article>`;
   }
   Object.assign(window.MC_KIT, { mount, videoHTML, resHTML, card, copyText });
 })();

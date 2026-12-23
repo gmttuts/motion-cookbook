@@ -1,0 +1,184 @@
+<!doctype html>
+<html
+  lang="vi"
+  data-composition-variables='[
+    {"id":"lang","type":"enum","label":"Ngôn ngữ / Language","default":"vi","options":[{"value":"vi","label":"Tiếng Việt"},{"value":"en","label":"English"}]},
+    {"id":"artist","type":"string","label":"Nghệ sĩ / Artist","default":"Nhịp"},
+    {"id":"accent","type":"color","label":"Màu nhấn / Accent","default":"#ffcb57"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Be Vietnam Pro, OFL-1.1 (assets/fonts/BeVietnamPro-OFL.txt). Latin + Vietnamese subsets of each weight. */
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+      [data-composition-id="main"] { --night: #0d1a20; --ink: #f3f0e6; --muted: #a9b7b8; --accent: #ffcb57; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; }
+      [data-composition-id="main"] { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--night); color: var(--ink); font-family: "Be Vietnam Pro", sans-serif; }
+
+      /* The street: two strips that slide left at different speeds, as seen from a slow bicycle. */
+      .strip { position: absolute; left: 0; top: 0; height: 1080px; }
+      .strip svg { display: block; overflow: visible; }
+      #road { position: absolute; left: 0; right: 0; top: 968px; bottom: 0; background: #081116; }
+      .glow { position: absolute; width: 900px; height: 900px; top: 180px; border-radius: 50%;
+        background: radial-gradient(circle, color-mix(in srgb, var(--accent) 34%, transparent) 0%, color-mix(in srgb, var(--accent) 10%, transparent) 32%, transparent 66%); }
+
+      /* Lyrics stay above the roofs. No clipping around them, so stacked marks are never cut. */
+      .line { position: absolute; left: 140px; top: 118px; width: 1640px; }
+      .row { display: block; white-space: nowrap; font-size: 178px; font-weight: 800; line-height: 1.24; letter-spacing: -0.025em; word-spacing: 0.06em; }
+      .w { display: inline-block; }
+      #title { position: absolute; left: 140px; top: 118px; width: 1640px; }
+      #title b { display: block; font-size: 178px; font-weight: 800; line-height: 1.24; letter-spacing: -0.025em; word-spacing: 0.06em; }
+      #title span { display: block; margin-top: 14px; font-size: 44px; font-weight: 600; line-height: 1.4; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16.5" data-width="1920" data-height="1080">
+      <div id="far" class="strip" data-layout-allow-overflow></div>
+      <div id="near" class="strip" data-layout-allow-overflow></div>
+      <div id="road"></div>
+
+      <div id="t0" class="clip" data-start="0" data-duration="3" data-track-index="1" data-track-kind="graphics"><div id="title"><b></b><span></span></div></div>
+      <div id="l1" class="clip" data-start="2.94" data-duration="3" data-track-index="2" data-track-kind="captions"><div class="line"></div></div>
+      <div id="l2" class="clip" data-start="5.94" data-duration="3" data-track-index="2" data-track-kind="captions"><div class="line"></div></div>
+      <div id="l3" class="clip" data-start="8.94" data-duration="3" data-track-index="2" data-track-kind="captions"><div class="line"></div></div>
+      <div id="l4" class="clip" data-start="11.94" data-duration="4.56" data-track-index="2" data-track-kind="captions"><div class="line"></div></div>
+
+      <!-- The song: written and synthesised for this demo (tools/lyric-demo-audio.py). A lead tone stands in for the singer. -->
+      <audio id="song" class="clip" data-start="0" data-duration="16.5" data-track-index="10" src="assets/audio/lyric-video-song.mp3"></audio>
+    </div>
+    <script>
+      // ---- Edit here -------------------------------------------------------------------------------------------
+      // One entry per sung line. Each word: [text, second it is sung]. "/" starts a new row on screen.
+      // The times come from the song: 80 beats per minute, one beat every 0.75 s, the first line on beat 5.
+      const BEAT = 0.75;
+      const SONG = {
+        vi: {
+          title: "Phố ngủ rồi",
+          by: "Nhạc và lời",
+          lines: [
+            [["Đêm", 3], ["nay", 3.375], "/", ["phố", 3.75], ["ngủ", 4.5], ["rồi", 5.25]],
+            [["Còn", 6], ["mỗi", 6.375], "/", ["ánh", 6.75], ["đèn", 7.5], ["vàng", 8.25]],
+            [["Mình", 9], ["đạp", 9.375], ["xe", 9.75], "/", ["thật", 10.5], ["chậm", 11.25]],
+            [["Chở", 12], ["cả", 12.375], "/", ["mùa", 12.75], ["đông", 13.5], ["sang", 14.25]],
+          ],
+        },
+        en: {
+          title: "Sleeping street",
+          by: "Words and music",
+          lines: [
+            [["The", 3], ["street", 3.375], "/", ["fell", 3.75], ["asleep", 4.5]],
+            [["One", 6], ["lamp", 6.375], "/", ["is", 6.75], ["still", 7.5], ["on", 8.25]],
+            [["I", 9], ["ride", 9.375], ["slow", 9.75], "/", ["tonight", 10.5]],
+            [["And", 12], ["bring", 12.375], "/", ["winter", 12.75], ["home", 14.25]],
+          ],
+        },
+      };
+      // -----------------------------------------------------------------------------------------------------------
+      const DURATION = 16.5;
+      const LEAD = 0.06; // a word starts to move just before it is sung, so it lands on the note
+
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const lang = vars.lang === "en" ? "en" : "vi";
+      const song = SONG[lang];
+      const nfc = (s) => String(s).normalize("NFC");
+      const ACCENT = vars.accent || "#ffcb57";
+      const INK = "#f3f0e6";
+      const ROOT = document.querySelector('[data-composition-id="main"]');
+      const $ = (sel) => ROOT.querySelector(sel);
+      for (const el of [ROOT, ...ROOT.querySelectorAll(":scope > [data-hf-inner-root]")]) { el.style.setProperty("--accent", ACCENT); el.lang = lang; }
+
+      $("#title b").textContent = nfc(song.title);
+      $("#title span").textContent = nfc(`${song.by}: ${vars.artist || "Nhịp"}`);
+
+      // ---- The street, drawn from short lists: [x, width, height, roof] for each narrow house ----
+      const GROUND = 970;
+      const house = ([x, w, h, roof], fill) => {
+        const y = GROUND - h;
+        const top = roof === 1 ? `<path d="M${x} ${y}L${x + w / 2} ${y - 46}L${x + w} ${y}Z"/>` : roof === 2 ? `<path d="M${x + 14} ${y}v-34h${w - 60}v34Z"/><path d="M${x + w - 34} ${y}v-58h10v58Z"/>` : `<path d="M${x - 5} ${y}h${w + 10}v10h-${w + 10}Z"/>`;
+        return `<g fill="${fill}"><path d="M${x} ${y}h${w}v${h}h-${w}Z"/>${top}</g>`;
+      };
+      const FAR = [[0, 150, 190, 0], [150, 110, 250, 2], [260, 170, 160, 1], [430, 120, 280, 0], [550, 150, 210, 2], [700, 110, 170, 1], [810, 160, 260, 0], [970, 120, 200, 2], [1090, 150, 300, 0], [1240, 130, 180, 1], [1370, 160, 240, 2], [1530, 120, 290, 0], [1650, 150, 200, 1], [1800, 130, 260, 2], [1930, 160, 180, 0], [2090, 120, 250, 1]];
+      const NEAR = [[-40, 210, 210, 1], [170, 160, 300, 0], [330, 230, 180, 2], [640, 170, 260, 0], [810, 210, 200, 1], [1020, 160, 320, 2], [1270, 220, 220, 0], [1490, 170, 290, 1], [1660, 200, 190, 2], [1950, 170, 310, 0], [2120, 220, 230, 1], [2340, 160, 280, 2], [2590, 210, 200, 0], [2800, 180, 300, 1]];
+      // Windows [x, y above ground, second it goes dark]: the street falls asleep on the beats of the first line.
+      const WINDOWS = [[222, 230, 3.75], [222, 140, 4.5], [286, 230, 3], [690, 190, 5.25], [744, 190, 3.75], [876, 130, 3], [1070, 240, 4.5], [1070, 150, 3.75], [1330, 150, 5.25], [1408, 150, 3], [1540, 210, 4.5], [1596, 210, 3.75], [1730, 110, 5.25]];
+      const LAMPS = [590, 1220, 1890, 2560];
+      const ARM = 96;
+      $("#far").innerHTML = `<svg width="2300" height="1080">${FAR.map((h) => house(h, "#13262d")).join("")}</svg>`;
+      const wires = LAMPS.slice(1).map((x, i) => { const a = LAMPS[i]; return [0, 14, 30].map((d) => `<path d="M${a} ${640 + d}Q${(a + x) / 2} ${716 + d * 1.6} ${x} ${640 + d}"/>`).join(""); }).join("");
+      $("#near").innerHTML =
+        `<svg width="3000" height="1080">${NEAR.map((h) => house(h, "#1a333b")).join("")}
+        ${WINDOWS.map(([x, y], i) => `<rect class="win" id="win${i}" x="${x}" y="${GROUND - y}" width="34" height="46" rx="3" fill="#f2b65a"/>`).join("")}
+        <g fill="none" stroke="#0a1418" stroke-width="3">${wires}</g>
+        ${LAMPS.map((x) => `<g fill="none" stroke="#0a1418" stroke-width="11" stroke-linecap="round"><path d="M${x} ${GROUND}V620"/><path d="M${x} 640q8 -34 ${ARM} -30" stroke-width="7"/></g>`).join("")}</svg>` +
+        LAMPS.map((x, i) => `<div class="glow" id="glow${i}" style="left:${x + ARM - 450}px"></div>`).join("") +
+        `<svg width="3000" height="1080" style="position:absolute;left:0;top:0">${LAMPS.map((x) => `<g style="fill:var(--accent)"><path d="M${x + ARM - 26} 612h52l-12 22h-28Z"/></g>`).join("")}</svg>`;
+
+      // ---- Lyrics: one span per word, rows as written above ----
+      song.lines.forEach((line, li) => {
+        const box = $(`#l${li + 1} .line`);
+        let row = null;
+        const newRow = () => { row = document.createElement("span"); row.className = "row"; box.appendChild(row); };
+        newRow();
+        line.forEach((word, wi) => {
+          if (word === "/") return newRow();
+          if (row.childNodes.length) row.appendChild(document.createTextNode(" "));
+          const s = document.createElement("span");
+          s.className = "w"; s.id = `w${li}-${wi}`; s.textContent = nfc(word[0]);
+          row.appendChild(s);
+        });
+      });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // The ride: one steady move for the whole song, the near side of the street faster than the far side.
+      tl.fromTo($("#far"), { x: 0 }, { x: -300, duration: DURATION, ease: "none" }, 0);
+      tl.fromTo($("#near"), { x: 0 }, { x: -840, duration: DURATION, ease: "none" }, 0);
+      WINDOWS.forEach(([, , at], i) => tl.fromTo($(`#win${i}`), { opacity: 1 }, { opacity: 0.1, duration: 0.25, ease: "power1.out" }, at));
+      // The lamps breathe with the bar, and swell on "ánh đèn vàng" / "one lamp is still on".
+      LAMPS.forEach((_, i) => {
+        const g = $(`#glow${i}`);
+        tl.fromTo(g, { opacity: 0.62, scale: 0.94 }, { opacity: 0.62, scale: 0.94, duration: 0.01 }, 0);
+        for (let b = 0; b < 22; b += 2) {
+          const big = b >= 8 && b < 12;
+          tl.to(g, { opacity: big ? 1 : 0.8, scale: big ? 1.12 : 1, duration: 0.18, ease: "power2.out" }, b * BEAT + 0.02);
+          tl.to(g, { opacity: 0.62, scale: 0.94, duration: 1.1, ease: "sine.inOut" }, b * BEAT + 0.3);
+        }
+      });
+
+      // Title card: up to the first sung line.
+      tl.fromTo($("#title b"), { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.1);
+      tl.fromTo($("#title span"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.45);
+      tl.to($("#title"), { opacity: 0, y: -26, duration: 0.22, ease: "power2.in" }, 2.68);
+      tl.set($("#title"), { opacity: 0 }, 2.96);
+
+      // Each word lands on its note in the accent colour, then settles to ink when the next one starts.
+      song.lines.forEach((line, li) => {
+        const words = line.map((w, i) => [w, i]).filter(([w]) => w !== "/");
+        words.forEach(([w, i], k) => {
+          const el = $(`#w${li}-${i}`);
+          const next = words[k + 1] ? words[k + 1][0][1] : w[1] + BEAT;
+          tl.fromTo(el, { opacity: 0, y: 52, color: ACCENT }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, w[1] - LEAD);
+          tl.to(el, { color: INK, duration: 0.3, ease: "power1.out" }, next);
+        });
+        if (li < song.lines.length - 1) {
+          const box = $(`#l${li + 1} .line`);
+          const end = 2.94 + (li + 1) * 3;
+          tl.to(box, { opacity: 0, y: -26, duration: 0.18, ease: "power2.in" }, end - 0.2);
+          tl.set(box, { opacity: 0 }, end - 0.02); // hard kill: opacity only, see AUTHORING.md
+        }
+      });
+      tl.set({}, {}, DURATION);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

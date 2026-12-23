@@ -1,0 +1,112 @@
+{
+ "source": "demo/index.html",
+ "sha1": "19c3a4d7c7262afcb03a36e1f446cc8c4c4d3f37",
+ "rows": [
+  {
+   "what": "card",
+   "prop": "y",
+   "at": 0,
+   "dur": 1.1,
+   "ease": "expo.out"
+  },
+  {
+   "what": "eyebrow",
+   "prop": "y, opacity",
+   "at": 0.2,
+   "dur": 0.96,
+   "ease": "power3.out",
+   "n": 3
+  },
+  {
+   "what": "grid",
+   "prop": "scaleX",
+   "at": 0.55,
+   "dur": 1.02,
+   "ease": "power3.out",
+   "n": 4
+  },
+  {
+   "what": "axis span",
+   "prop": "opacity",
+   "at": 0.7,
+   "dur": 0.52,
+   "ease": "none",
+   "n": 4
+  },
+  {
+   "what": "lab-0",
+   "prop": "y, opacity",
+   "at": 0.85,
+   "dur": 1.08,
+   "ease": "power3.out",
+   "n": 7
+  },
+  {
+   "what": "kpi",
+   "prop": "y, opacity",
+   "at": 0.9,
+   "dur": 0.8,
+   "ease": "power3.out"
+  },
+  {
+   "what": "bar",
+   "prop": "scaleY",
+   "at": 1,
+   "dur": 1.2,
+   "ease": "power3.out",
+   "stagger": 0.08,
+   "n": 7
+  },
+  {
+   "what": "val",
+   "prop": "y",
+   "at": 1,
+   "dur": 1.2,
+   "ease": "power3.out",
+   "stagger": 0.08,
+   "n": 7
+  },
+  {
+   "what": "value",
+   "prop": "v",
+   "at": 1,
+   "dur": 1.2,
+   "ease": "power3.out",
+   "stagger": 0.08,
+   "n": 7
+  },
+  {
+   "what": "value",
+   "prop": "v",
+   "at": 1,
+   "dur": 1.5,
+   "ease": "power3.out"
+  },
+  {
+   "what": "val",
+   "prop": "opacity",
+   "at": 1.05,
+   "dur": 0.3,
+   "ease": "none",
+   "stagger": 0.08,
+   "n": 7
+  },
+  {
+   "what": "bar",
+   "prop": "backgroundColor",
+   "at": 3,
+   "dur": 0.6,
+   "ease": "power2.inOut",
+   "stagger": 0,
+   "n": 7
+  },
+  {
+   "what": "val-1",
+   "prop": "color",
+   "at": 3,
+   "dur": 0.6,
+   "ease": "power2.inOut",
+   "n": 12
+  }
+ ]
+}

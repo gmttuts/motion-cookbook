@@ -249,3 +249,48 @@ details[open]>summary>.ic{transform:rotate(90deg)}
 .k-manual textarea{font:13px/1.5 var(--mono);height:auto;resize:vertical}
 @media (max-width:350px){.nav-pn{gap:4px}.nav-pn .pos{padding:0 2px}.nav-pn .btn{padding-inline:8px}}
 .k-f small.k-odd{color:var(--warn);font-weight:600}
+
+/* motion numbers (web/spec.js) */
+.k-spec{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.sp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.sp-h h2{font-size:16px;font-weight:650;letter-spacing:-.01em}
+.sp-h span{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.sp-es{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sp-e{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px 4px 6px;border:1px solid var(--line-2);border-radius:9px;background:var(--surface);color:var(--ink);font:500 13.5px var(--font);font-variant-numeric:tabular-nums;cursor:pointer}
+.sp-e:hover{border-color:var(--ink-3)}
+.sp-c{flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+.sp-c .g{stroke:var(--line-2);stroke-width:1}
+.k-spec details{margin-top:10px}
+.k-spec summary{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:14.5px;font-weight:500;cursor:pointer;list-style:none}
+.k-spec summary::-webkit-details-marker{display:none}
+.k-spec summary .ic{width:15px;height:15px;transition:transform .15s ease}
+.k-spec details[open] summary .ic{transform:rotate(90deg)}
+.sp-b{display:grid;gap:12px;justify-items:start;padding-top:6px;min-width:0}
+.sp-b h3{margin-top:6px;font-size:14.5px;font-weight:600}
+.sp-b p{font-size:13.5px;line-height:1.5;color:var(--ink-3);max-width:68ch}
+.sp-w{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.sp-w table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.45}
+.sp-w th,.sp-w td{padding:7px 12px;text-align:left;vertical-align:top}
+.sp-w th{font-weight:500;color:var(--ink-3);white-space:nowrap;background:var(--bg-sub)}
+.sp-w tbody tr{border-top:1px solid var(--line)}
+.sp-w .n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sp-w td .n{margin-left:4px}
+.sp-w td i:empty{display:none}
+.sp-w i{font-style:normal;color:var(--ink-3)}
+.sp-w td button{padding:0;border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;text-decoration-color:var(--accent-line);text-underline-offset:3px;cursor:pointer}
+.sp-l{margin:0;padding:0 0 0 18px;display:grid;gap:6px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.sp-f a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent-line)}
+
+.k-rh{display:flex;align-items:flex-start;gap:12px;margin:8px 0 14px}
+.k-rh .k-res{flex:1;margin:4px 0 0}
+.sv-t{flex:none}
+.sv-t .ic{width:16px;height:16px}
+
+/* output for editors */
+.k-cut{grid-column:1/-1}
+.k-cut summary{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:14px;color:var(--ink-2);cursor:pointer;list-style:none}
+.k-cut summary::-webkit-details-marker{display:none}
+.k-cut summary:hover{color:var(--ink)}
+.k-cut summary .ic{width:14px;height:14px;transition:transform .15s ease}
+.k-cut[open] summary .ic{transform:rotate(90deg)}
+.k-cut .k-sets{padding-top:6px}

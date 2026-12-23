@@ -31,3 +31,21 @@ img.mlogo{object-fit:contain}
 .mk .mlogo{width:14px;height:14px}
 .mk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .mks{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+
+/* saved templates (web/saved.js) */
+.c-l{display:flex;align-items:flex-start;gap:8px;margin-top:3px;min-height:28px}
+.c-l>.mks{flex:1;margin-top:0}
+.sv{position:relative;z-index:2;flex:none;display:grid;place-items:center;width:28px;height:28px;margin:-3px -4px 0 0;padding:0;border:0;border-radius:6px;background:none;color:var(--ink-3);cursor:pointer;transition:opacity .15s ease}
+.sv .ic{width:17px;height:17px}
+.sv:hover{background:var(--bg-hover);color:var(--ink)}
+.sv::after{content:"";position:absolute;inset:-8px -6px}
+[data-save][aria-pressed=true]{color:var(--accent)}
+[data-save][aria-pressed=true] .ic{fill:currentColor}
+@media (hover:hover){.sv{opacity:0}.pcard:hover .sv,.pcard:focus-within .sv,.sv[aria-pressed=true]{opacity:1}}
+.sv-link{position:relative}
+.sv-n:empty{display:none}
+.sv-link .sv-n{position:absolute;top:3px;right:1px;min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:var(--accent);color:var(--bg);font:600 10.5px/15px var(--font);text-align:center}
+#menu-sheet .sv-n{color:var(--ink-3)}
+.sv-link[aria-current]{color:var(--accent)}
+@media (max-width:640px){.top .sv-link{display:none}}
+.toast a{pointer-events:auto;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}

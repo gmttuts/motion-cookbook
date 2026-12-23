@@ -1,0 +1,71 @@
+{
+ "source": "demo/index.html",
+ "sha1": "33bf031433cd70c0d531ecb8fb8eb0ca197013b0",
+ "rows": [
+  {
+   "what": "glow",
+   "prop": "opacity",
+   "at": 0,
+   "dur": 2.2,
+   "ease": "sine.out"
+  },
+  {
+   "what": "glow",
+   "prop": "x",
+   "at": 0,
+   "dur": 4,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "mark-line",
+   "prop": "opacity",
+   "at": 0.1,
+   "dur": 0.08,
+   "ease": "none"
+  },
+  {
+   "what": "mark-line",
+   "prop": "attr",
+   "at": 0.1,
+   "dur": 0.72,
+   "ease": "power3.inOut"
+  },
+  {
+   "what": "mark-fill",
+   "prop": "scale",
+   "at": 0.66,
+   "dur": 0.55,
+   "ease": "expo.out"
+  },
+  {
+   "what": "bar",
+   "prop": "scaleY",
+   "at": 0.84,
+   "dur": 0.84,
+   "ease": "expo.out",
+   "n": 5
+  },
+  {
+   "what": "shift",
+   "prop": "xPercent",
+   "at": 1.3,
+   "dur": 0.95,
+   "ease": "expo.inOut"
+  },
+  {
+   "what": "word",
+   "prop": "xPercent",
+   "at": 1.78,
+   "dur": 1,
+   "ease": "expo.out"
+  },
+  {
+   "what": "w",
+   "prop": "y, opacity",
+   "at": 1.88,
+   "dur": 1.12,
+   "ease": "power3.out",
+   "n": 7
+  }
+ ]
+}
