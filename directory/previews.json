@@ -1321,5 +1321,45 @@
   },
   "credit": "github.com/RayVelez27/instalanding.ai",
   "fetched": "2026-12-24"
+ },
+ "code-animation-skill": {
+  "file": "code-animation-skill.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/krisuuu2/code-animation-skill/blob/d597c25f92335f6279645ee58562a5cc60dd5c97/kit/scenes/folk_art/index.html",
+  "pick": {
+   "path": "kit/scenes/folk_art/index.html, kit/scenes/light_painting/index.html, kit/scenes/oil_paint/index.html, kit/scenes/woodblock/index.html"
+  },
+  "credit": "github.com/krisuuu2/code-animation-skill",
+  "fetched": "2026-12-24"
+ },
+ "html-ppt-skill": {
+  "file": "html-ppt-skill.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/firework.js",
+  "pick": {
+   "path": "assets/animations/fx/firework.js, assets/animations/fx/shockwave.js"
+  },
+  "credit": "github.com/lewislulu/html-ppt-skill",
+  "fetched": "2026-12-24"
+ },
+ "opus-motion-library": {
+  "file": "opus-motion-library.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/GovinduSasanka/opus-motion-library/blob/7bde15aa904671fb0a1a06c2d88e7012dbab2069/src/motions/text/birthday-cake-candles.tsx",
+  "pick": {
+   "path": "src/motions/text/birthday-cake-candles.tsx, src/motions/product/unbox-lid-lift.tsx"
+  },
+  "credit": "github.com/GovinduSasanka/opus-motion-library",
+  "fetched": "2026-12-24"
+ },
+ "kokonutui": {
+  "file": "kokonutui.webp",
+  "source": "repo-demo",
+  "from": "https://github.com/kokonut-labs/kokonutui/blob/00962cf1e456f5867f96debfc62e9758ab75cda0/components/kokonutui/balloon-text.tsx",
+  "pick": {
+   "path": "components/kokonutui/balloon-text.tsx, components/kokonutui/page-flip.tsx"
+  },
+  "credit": "github.com/kokonut-labs/kokonutui",
+  "fetched": "2026-12-24"
  }
 }

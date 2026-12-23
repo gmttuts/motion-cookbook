@@ -134,9 +134,15 @@ The exact commit of each is in `source.snapshot.commit` of its JSON file; licenc
 | dinggao-ui | VaneAi888/dinggao-ui | MIT, the 12 free components only | the prompts are ours, around the author's porting instruction; the code is linked |
 | instalanding | RayVelez27/instalanding.ai | MIT | 7 of 18 motion studies, prompts verbatim; the rest build on other people's works or on files with no stated origin |
 | claymation | fournarin/claymation | MIT | 11 showcase clips; the first sentence of each prompt is the author's |
+| opus-motion-library | GovinduSasanka/opus-motion-library | MIT | 127 of 616 motions, only those marked as original; the prompts are ours, written from the code |
+| kokonutui | kokonut-labs/kokonutui | MIT, the free components only | 53 components; the prompts are ours, the code is linked. Demos with stock photos, avatars, brand logos or a real film title are left out |
+| html-ppt-skill | lewislulu/html-ppt-skill | MIT | 17 of 20 canvas effects; the prompts are ours, the code is linked |
+| code-animation-skill | krisuuu2/code-animation-skill | MIT | its four finished films; the prompts are ours, written from the code |
 
 LumReels sample videos are not in its repository. We take them as MIT because the page that shows them says "© 2026 Lumtek · Giấy phép MIT" and THIRD_PARTY_NOTICES.md says the demo media are renders made by LumReels itself. If Lumtek disagrees, remove `media/lumreels/` and its entries in `previews.json`.
 
 The model named on the site is always the one the author states. A source that names none shows none.
+
+Looked at on 2026-12-24 and not imported: nexu-io/motion-anything, mostly ports from other libraries (its slide effects are the html-ppt-skill files), and linyi-ui/ui-motion-skill, whose 313 effects have no picture or film to show (listed in the skill directory instead).
 
 Looked at and only linked in `directory/prompts.json`: lists whose works belong to other creators. Left out: lists run by API resellers, non-commercial or missing licences, works showing a real person's likeness, and films with distressing content.

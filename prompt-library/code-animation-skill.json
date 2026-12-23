@@ -1,0 +1,175 @@
+{
+ "source": {
+  "id": "code-animation-skill",
+  "name": "Code Animation",
+  "url": "https://github.com/krisuuu2/code-animation-skill",
+  "author": "krisuuu2",
+  "license": "MIT",
+  "license_url": "https://github.com/krisuuu2/code-animation-skill/blob/d597c25f92335f6279645ee58562a5cc60dd5c97/LICENSE",
+  "license_evidence": "LICENSE: MIT, © 2026 krisuuu2.",
+  "attribution": "From krisuuu2/code-animation-skill, MIT, © 2026 krisuuu2",
+  "snapshot": {
+   "date": "2026-12-24",
+   "commit": "d597c25f92335f6279645ee58562a5cc60dd5c97"
+  },
+  "notes": "The four finished films that come with the skill. The prompts are ours, written from each film's code and the skill's style notes. We rendered the films from that code. The repository does not say which model wrote them.",
+  "rank": 3.6
+ },
+ "items": [
+  {
+   "id": "ca-folk-art",
+   "title": {
+    "en": "Painted folk art",
+    "vi": "Hoa văn dân gian"
+   },
+   "summary": {
+    "en": "Brush-painted ornament grows from a seed, blooms around a hero, then the whole palette flips.",
+    "vi": "Hoa văn vẽ cọ mọc từ một hạt, nở quanh nhân vật chính, rồi cả bảng màu lật sang gam khác."
+   },
+   "prompt": {
+    "orig": "# Painted folk art\n\nBrush-painted ornament grows from a seed, blooms around a hero, then the whole palette flips.\n\nMake a five-second, silent, vertical film in this look with a subject of my own. Every frame is drawn by code, with no image or video model.\n\n- Look: flat, strong hand-painted ornament in the spirit of Slavic and Nordic folk painting, on a dark ground; the sample grows a firebird.\n- Surface: build every petal, leaf and feather with one brush mark: wide belly, pointed tip, second colour on top, bristle streaks, a lifted highlight.\n- Palette: night is ink #0c0a12, red #e5391c, crimson #b01230, marigold #f8a41c, leaf #4ba23c, turquoise #1fb0a6 and cream #fcecca.\n- Finish: add paper grain, uneven gouache drying, pigment pooled at edges, a raised paint lip lit from top left, a vignette, outlines redrawn 10 times a second.\n- Layout: a nearly mirrored vertical 9:16 composition with the hero on top of a central stem; give each side its own timing and small faults.\n- Order: a seed squashes and shoots a stem at 0.2 s, vines curl out tier by tier, leaves pop just after the stem passes, then the hero unfolds from 1.46 s.\n- Movement: at 3.4 s one hard beat; from 3.47 s cut-paper rings race out from the centre at 1900 px/s, flipping each petal into a warm red and gold palette.\n- Camera: start tight on the seed, follow the growing tip upwards while zooming out to the full picture by about 2.4 s, with a small punch on the beat.\n\n## Steps\n\n1. If you can run commands, install the free skill and follow it: `git clone https://github.com/krisuuu2/code-animation-skill ~/.claude/skills/code-animation`.\n2. The finished sample is in `kit/scenes/folk_art`. Use it to learn the technique, then draw my subject and my story instead of its own.\n3. Render a few frames early, look at them, write down the three weakest things and fix them. Do this at least twice.\n4. Size: 1080×1920, 30 frames per second, 5 seconds. Show me three stills before the full film, then render the MP4.\n\nIf you cannot run commands, build the film in one HTML file that plays by itself. This look takes several rounds; the first try will be rougher than the sample.",
+    "lang": "en",
+    "vi": "# Hoa văn dân gian\n\nHoa văn vẽ cọ mọc từ một hạt, nở quanh nhân vật chính, rồi cả bảng màu lật sang gam khác.\n\nLàm một phim dọc 5 giây, không tiếng, theo phong cách này với nhân vật của tôi. Mọi khung hình đều vẽ bằng code, không dùng AI tạo ảnh hay video.\n\n- Phong cách: hoa văn vẽ tay phẳng, màu mạnh, theo tinh thần tranh trang trí dân gian Slav và Bắc Âu, trên nền tối; bản mẫu mọc ra một chim lửa.\n- Bề mặt: mọi cánh hoa, lá và lông đều dựng từ một nét cọ: bụng rộng, ngọn nhọn, màu thứ hai chồng lên, vệt lông cọ, một điểm bắt sáng.\n- Bảng màu: ban đêm gồm mực #0c0a12, đỏ #e5391c, đỏ thẫm #b01230, vàng cúc #f8a41c, xanh lá #4ba23c, ngọc lam #1fb0a6 và kem #fcecca.\n- Hoàn thiện: thêm hạt giấy, bột màu khô không đều, sắc tố đọng ở mép, gờ sơn nổi bắt sáng từ trên trái, vignette, viền nét vẽ lại 10 lần mỗi giây.\n- Bố cục: khung dọc 9:16 gần đối xứng gương, nhân vật chính ở đỉnh thân giữa; mỗi bên có nhịp riêng và vài chỗ lệch nhỏ.\n- Trình tự: hạt nén lại rồi phóng thân lúc 0.2 s, dây leo cuộn ra từng tầng, lá bật ngay sau khi thân đi qua, rồi nhân vật chính mở ra từ 1.46 s.\n- Chuyển động: lúc 3.4 s một nhịp đập mạnh; từ 3.47 s các vòng giấy cắt lao từ tâm ra với 1900 px/s, lật từng cánh hoa sang gam đỏ ấm và vàng.\n- Máy quay: bắt đầu cận hạt giống, bám ngọn đang mọc đi lên và lùi dần ra toàn cảnh vào khoảng 2.4 s, giật nhẹ một cái đúng nhịp đập.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill miễn phí này rồi làm theo: `git clone https://github.com/krisuuu2/code-animation-skill ~/.claude/skills/code-animation`.\n2. Phim mẫu hoàn chỉnh nằm ở `kit/scenes/folk_art`. Xem để học kỹ thuật, rồi vẽ nhân vật và câu chuyện của tôi thay cho mẫu.\n3. Xuất vài khung hình từ sớm, tự xem lại, ghi ra ba chỗ yếu nhất rồi sửa. Làm vậy ít nhất hai lần.\n4. Kích thước: 1080×1920, 30 khung hình mỗi giây, 5 giây. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng phim trong một file HTML tự chạy. Phong cách này cần sửa vài vòng, bản đầu sẽ thô hơn phim mẫu."
+   },
+   "source_url": "https://github.com/krisuuu2/code-animation-skill/blob/d597c25f92335f6279645ee58562a5cc60dd5c97/kit/scenes/folk_art/scene.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 krisuuu2.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "showreel"
+   ],
+   "tags": [
+    "social-vertical",
+    "showreel",
+    "style",
+    "art"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D",
+    "aspect": "9:16",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "ca-oil-paint",
+   "title": {
+    "en": "Living oil paint",
+    "vi": "Tranh sơn dầu sống"
+   },
+   "summary": {
+    "en": "A thick-brushstroke painting moves: swirling sunset sky, swaying field, and a hero in motion.",
+    "vi": "Tranh sơn dầu nét cọ dày biết chuyển động: trời hoàng hôn xoáy, đồng lúa đung đưa, nhân vật đang chạy."
+   },
+   "prompt": {
+    "orig": "# Living oil paint\n\nA thick-brushstroke painting moves: swirling sunset sky, swaying field, and a hero in motion.\n\nMake a five-second, silent, vertical film in this look with a subject of my own. Every frame is drawn by code, with no image or video model.\n\n- Look: every mark is a thick, visible brushstroke over a toned sienna canvas with weave; the sample hero is a galloping chestnut horse.\n- Palette: two families fighting: sun #ffe27a, orange #e76a30 and red #c23a38 against plum #581d50, night #1f1240 and a few teal #1f7a6c strokes.\n- Surface: each stroke is a curved ribbon carrying colour and paint height, with bristle breakup at edges and a dry ragged tail; layer thousands.\n- Light: rake a low light from the upper left across the paint height so ridges catch highlights and cast soft shade.\n- Line: direction tells the form: sky strokes ride a whirl around the sun and smaller eddies, field strokes lean with the wind, body strokes follow muscle.\n- Movement: strokes belong to their objects and travel with them, never repainted at random; poses come from real gait keyframes in the right order.\n- Timing: loose sketch strokes first, the painting fills outward by 1.3 s, full action follows, and from 3.5 s time slows to 0.17 speed for the big moment.\n- Camera: a gentle drift at first, then it pushes in to 1.36 times and follows the hero up to hold it against the sun; keep its silhouette crisp.\n\n## Steps\n\n1. If you can run commands, install the free skill and follow it: `git clone https://github.com/krisuuu2/code-animation-skill ~/.claude/skills/code-animation`.\n2. The finished sample is in `kit/scenes/oil_paint`. Use it to learn the technique, then draw my subject and my story instead of its own.\n3. Render a few frames early, look at them, write down the three weakest things and fix them. Do this at least twice.\n4. Size: 1080×1920, 30 frames per second, 5 seconds. Show me three stills before the full film, then render the MP4.\n\nIf you cannot run commands, build the film in one HTML file that plays by itself. This look takes several rounds; the first try will be rougher than the sample.",
+    "lang": "en",
+    "vi": "# Tranh sơn dầu sống\n\nTranh sơn dầu nét cọ dày biết chuyển động: trời hoàng hôn xoáy, đồng lúa đung đưa, nhân vật đang chạy.\n\nLàm một phim dọc 5 giây, không tiếng, theo phong cách này với nhân vật của tôi. Mọi khung hình đều vẽ bằng code, không dùng AI tạo ảnh hay video.\n\n- Phong cách: mọi thứ là nét cọ dày, thấy rõ, trên toan lót nâu đỏ sienna còn vân vải; nhân vật mẫu là ngựa hạt dẻ đang phi.\n- Bảng màu: hai họ màu chọi nhau: nắng #ffe27a, cam #e76a30, đỏ #c23a38 đối với mận #581d50, đêm #1f1240 và vài nét mòng két #1f7a6c.\n- Bề mặt: mỗi nét là một dải cong mang cả màu lẫn độ dày sơn, mép tơi theo lông cọ, đuôi khô xơ; chồng hàng nghìn nét lên nhau.\n- Ánh sáng: chiếu đèn thấp xiên từ trên trái qua độ dày sơn để gờ sơn bắt sáng và đổ bóng mềm.\n- Nét vẽ: hướng cọ tả khối: nét trời xoáy quanh mặt trời và các xoáy nhỏ, nét đồng nghiêng theo gió, nét trên thân chạy theo cơ.\n- Chuyển động: nét cọ gắn với vật và đi theo vật, không vẽ lại ngẫu nhiên; tư thế lấy từ keyframe dáng chạy thật, đúng thứ tự.\n- Nhịp: đầu tiên là vài nét phác, tranh lấp dần ra ngoài đến 1.3 s, rồi chạy hết ga, từ 3.5 s thời gian chậm còn 0.17 cho khoảnh khắc lớn.\n- Máy quay: lúc đầu trôi nhẹ, sau đẩy vào đến 1.36 lần và dõi theo nhân vật lên cao, giữ nó trên nền mặt trời; đường bao phải thật rõ.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill miễn phí này rồi làm theo: `git clone https://github.com/krisuuu2/code-animation-skill ~/.claude/skills/code-animation`.\n2. Phim mẫu hoàn chỉnh nằm ở `kit/scenes/oil_paint`. Xem để học kỹ thuật, rồi vẽ nhân vật và câu chuyện của tôi thay cho mẫu.\n3. Xuất vài khung hình từ sớm, tự xem lại, ghi ra ba chỗ yếu nhất rồi sửa. Làm vậy ít nhất hai lần.\n4. Kích thước: 1080×1920, 30 khung hình mỗi giây, 5 giây. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng phim trong một file HTML tự chạy. Phong cách này cần sửa vài vòng, bản đầu sẽ thô hơn phim mẫu."
+   },
+   "source_url": "https://github.com/krisuuu2/code-animation-skill/blob/d597c25f92335f6279645ee58562a5cc60dd5c97/kit/scenes/oil_paint/scene.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 krisuuu2.",
+   "engines": [
+    "canvas",
+    "other"
+   ],
+   "focus": [
+    "social-vertical",
+    "showreel"
+   ],
+   "tags": [
+    "social-vertical",
+    "showreel",
+    "style",
+    "art"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "WebGL",
+    "aspect": "9:16",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "ca-light-painting",
+   "title": {
+    "en": "Light painting",
+    "vi": "Vẽ bằng ánh sáng"
+   },
+   "summary": {
+    "en": "A creature drawn only with threads of light surges out of a dark woven sea and crashes back.",
+    "vi": "Sinh vật vẽ toàn bằng sợi sáng trồi khỏi biển đêm dệt bằng ánh sáng rồi đổ ập xuống."
+   },
+   "prompt": {
+    "orig": "# Light painting\n\nA creature drawn only with threads of light surges out of a dark woven sea and crashes back.\n\nMake a five-second, silent, vertical film in this look with a subject of my own. Every frame is drawn by code, with no image or video model.\n\n- Look: no solid surfaces, only fine threads and points of light on near-black, in a 9:16 frame; the sample hero is a leaping whale.\n- Palette: warm gold, cream and rose for the hero; cool teal and mint for the water and sky; the black between threads does half the work.\n- Surface: lay thousands of soft line segments along the body so they follow its form, denser at detail, and hide the far side so it does not show through.\n- Light: add the lines together in linear light, giving longer or faster ones less energy so nothing burns white; warm lights glow in the air and the water.\n- Movement: drive the body with a few curves, tips lagging behind the root like drag in water; light drips off it and splashes follow gravity and drag.\n- Order: a swell lifts and glows, the hero breaks through at 0.5 s, climbs and hangs at the top, slams down at 3.05 s in a crown of light and spreading rings.\n- Camera: low and slowly circling, pulling far back for the leap then easing in again, with a brief shake on impact and shallow depth of field.\n- Finish: add real motion blur, a light bloom, a vignette and fine grain; end quietly on one last shape standing against the warm afterglow.\n\n## Steps\n\n1. If you can run commands, install the free skill and follow it: `git clone https://github.com/krisuuu2/code-animation-skill ~/.claude/skills/code-animation`.\n2. The finished sample is in `kit/scenes/light_painting`. Use it to learn the technique, then draw my subject and my story instead of its own.\n3. Render a few frames early, look at them, write down the three weakest things and fix them. Do this at least twice.\n4. Size: 1080×1920, 30 frames per second, 5 seconds. Show me three stills before the full film, then render the MP4.\n\nIf you cannot run commands, build the film in one HTML file that plays by itself. This look takes several rounds; the first try will be rougher than the sample.",
+    "lang": "en",
+    "vi": "# Vẽ bằng ánh sáng\n\nSinh vật vẽ toàn bằng sợi sáng trồi khỏi biển đêm dệt bằng ánh sáng rồi đổ ập xuống.\n\nLàm một phim dọc 5 giây, không tiếng, theo phong cách này với nhân vật của tôi. Mọi khung hình đều vẽ bằng code, không dùng AI tạo ảnh hay video.\n\n- Phong cách: không có mặt đặc nào, chỉ sợi và điểm sáng mảnh trên nền gần đen, khung 9:16; nhân vật mẫu là cá voi nhảy khỏi mặt nước.\n- Bảng màu: vàng ấm, kem và hồng cho nhân vật chính; xanh mòng két và bạc hà lạnh cho nước và trời; khoảng đen giữa các sợi làm một nửa công việc.\n- Bề mặt: đặt hàng nghìn đoạn nét mềm dọc thân, chạy theo khối, dày hơn ở chỗ nhiều chi tiết, và che mặt khuất để nó không lộ xuyên qua.\n- Ánh sáng: cộng các nét trong không gian linear, nét dài hơn hoặc nhanh hơn thì yếu đi để không cháy trắng; đèn ấm toả quầng trong không khí và mặt nước.\n- Chuyển động: điều khiển thân bằng vài đường cong, đầu mút trễ hơn gốc như bị nước cản; ánh sáng nhỏ giọt khỏi thân, nước bắn theo trọng lực và lực cản.\n- Trình tự: mặt nước phồng lên và rực sáng, nhân vật chính phá nước lúc 0.5 s, bay lên, khựng ở đỉnh, đổ xuống lúc 3.05 s thành vương miện sáng và vòng sóng loang.\n- Máy quay: đặt thấp, lượn vòng chậm, lùi xa lúc nhảy rồi tiến vào lại, rung ngắn khi va chạm, depth of field nông.\n- Hoàn thiện: thêm motion blur thật, bloom nhẹ, vignette và hạt mịn; kết lặng với một hình dáng cuối đứng trên ánh ấm còn sót lại.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill miễn phí này rồi làm theo: `git clone https://github.com/krisuuu2/code-animation-skill ~/.claude/skills/code-animation`.\n2. Phim mẫu hoàn chỉnh nằm ở `kit/scenes/light_painting`. Xem để học kỹ thuật, rồi vẽ nhân vật và câu chuyện của tôi thay cho mẫu.\n3. Xuất vài khung hình từ sớm, tự xem lại, ghi ra ba chỗ yếu nhất rồi sửa. Làm vậy ít nhất hai lần.\n4. Kích thước: 1080×1920, 30 khung hình mỗi giây, 5 giây. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng phim trong một file HTML tự chạy. Phong cách này cần sửa vài vòng, bản đầu sẽ thô hơn phim mẫu."
+   },
+   "source_url": "https://github.com/krisuuu2/code-animation-skill/blob/d597c25f92335f6279645ee58562a5cc60dd5c97/kit/scenes/light_painting/scene.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 krisuuu2.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "social-vertical",
+    "showreel",
+    "3d"
+   ],
+   "tags": [
+    "social-vertical",
+    "showreel",
+    "style",
+    "art"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js",
+    "aspect": "9:16",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "ca-woodblock",
+   "title": {
+    "en": "Living woodblock print",
+    "vi": "Tranh khắc gỗ sống"
+   },
+   "summary": {
+    "en": "A flat woodblock-style print opens into depth: carved outlines, few inks, washi paper, motion.",
+    "vi": "Bản in khắc gỗ phẳng mở ra thành không gian sâu: nét khắc đậm, ít màu mực, giấy washi, chuyển động."
+   },
+   "prompt": {
+    "orig": "# Living woodblock print\n\nA flat woodblock-style print opens into depth: carved outlines, few inks, washi paper, motion.\n\nMake a five-second, silent, vertical film in this look with a subject of my own. Every frame is drawn by code, with no image or video model.\n\n- Look: a Japanese-style woodblock print in a 9:16 frame: flat colour, carved dark outlines, no 3D shading; the sample is a great wave with a boat and cranes.\n- Palette: paper #f0e4cb; three blues #a3bec2, #3e6e94, #142e58; vermilion #d63e24, ochre #dbb062, grey-pink #d0b0a4; outline ink #111c36.\n- Surface: washi paper with long fibres, faint wood grain, uneven hand pressure, tiny unprinted specks and each colour plate slightly off register.\n- Line: find borders between shapes and carve them there; outlines wander about one pixel and are redrawn 10 times a second, like a hand-cut block.\n- Layout: keep a plain paper margin with a printed block edge, and let a few lively elements break out over it; wipe soft colour gradients into the sky.\n- Camera: open like a flat print through a long lens, then over about 3 s widen the field of view from 26 to 60 degrees and drop and swing round the hero shape.\n- Movement: the main shape curls, rises and leans over time, with hooked fingers in a big-small-middle-small rhythm that snap off and turn into flying things.\n- Timing: still print until 0.8 s, depth unfolds to 3.0 s, the flying pieces cross towards the sun, and the last 0.4 s hold while everything keeps breathing.\n\n## Steps\n\n1. If you can run commands, install the free skill and follow it: `git clone https://github.com/krisuuu2/code-animation-skill ~/.claude/skills/code-animation`.\n2. The finished sample is in `kit/scenes/woodblock`. Use it to learn the technique, then draw my subject and my story instead of its own.\n3. Render a few frames early, look at them, write down the three weakest things and fix them. Do this at least twice.\n4. Size: 1080×1920, 30 frames per second, 5 seconds. Show me three stills before the full film, then render the MP4.\n\nIf you cannot run commands, build the film in one HTML file that plays by itself. This look takes several rounds; the first try will be rougher than the sample.",
+    "lang": "en",
+    "vi": "# Tranh khắc gỗ sống\n\nBản in khắc gỗ phẳng mở ra thành không gian sâu: nét khắc đậm, ít màu mực, giấy washi, chuyển động.\n\nLàm một phim dọc 5 giây, không tiếng, theo phong cách này với nhân vật của tôi. Mọi khung hình đều vẽ bằng code, không dùng AI tạo ảnh hay video.\n\n- Phong cách: tranh khắc gỗ kiểu Nhật khung 9:16: màu phẳng, viền khắc đậm, không đổ bóng 3D; bản mẫu là con sóng lớn với thuyền và hạc.\n- Bảng màu: giấy #f0e4cb; ba sắc xanh #a3bec2, #3e6e94, #142e58; đỏ son #d63e24, đất son #dbb062, hồng xám #d0b0a4; mực viền #111c36.\n- Bề mặt: giấy washi sợi dài, vân gỗ mờ, lực ấn tay không đều, lốm đốm chỗ chưa ăn mực, mỗi bản màu lệch khuôn một chút.\n- Nét vẽ: dò ranh giới giữa các hình rồi khắc viền ở đó; nét viền xê dịch khoảng một pixel và vẽ lại 10 lần mỗi giây, như ván khắc tay.\n- Bố cục: chừa lề giấy trơn có khung bản in, cho vài chi tiết sống động vượt ra ngoài lề; bầu trời chuyển màu mềm kiểu lau mực.\n- Máy quay: mở đầu phẳng như bản in qua ống dài, rồi trong khoảng 3 s mở góc nhìn từ 26 lên 60 độ, hạ thấp và lượn quanh hình khối chính.\n- Chuyển động: hình khối chính cuộn, dâng và đổ dần, mép có các ngón móc theo nhịp to-nhỏ-vừa-nhỏ, đứt ra rồi biến thành vật biết bay.\n- Nhịp: bản in gần như tĩnh đến 0.8 s, chiều sâu mở ra đến 3.0 s, các vật bay băng về phía mặt trời, 0.4 s cuối giữ yên nhưng mọi thứ vẫn thở.\n\n## Các bước\n\n1. Nếu chạy được lệnh, cài skill miễn phí này rồi làm theo: `git clone https://github.com/krisuuu2/code-animation-skill ~/.claude/skills/code-animation`.\n2. Phim mẫu hoàn chỉnh nằm ở `kit/scenes/woodblock`. Xem để học kỹ thuật, rồi vẽ nhân vật và câu chuyện của tôi thay cho mẫu.\n3. Xuất vài khung hình từ sớm, tự xem lại, ghi ra ba chỗ yếu nhất rồi sửa. Làm vậy ít nhất hai lần.\n4. Kích thước: 1080×1920, 30 khung hình mỗi giây, 5 giây. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim, rồi xuất MP4.\n\nNếu không chạy được lệnh, dựng phim trong một file HTML tự chạy. Phong cách này cần sửa vài vòng, bản đầu sẽ thô hơn phim mẫu."
+   },
+   "source_url": "https://github.com/krisuuu2/code-animation-skill/blob/d597c25f92335f6279645ee58562a5cc60dd5c97/kit/scenes/woodblock/scene.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 krisuuu2.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "social-vertical",
+    "showreel",
+    "3d"
+   ],
+   "tags": [
+    "social-vertical",
+    "showreel",
+    "style",
+    "art"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js",
+    "aspect": "9:16",
+    "duration_s": 5
+   }
+  }
+ ]
+}

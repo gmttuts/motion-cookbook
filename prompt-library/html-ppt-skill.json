@@ -1,0 +1,643 @@
+{
+ "source": {
+  "id": "html-ppt-skill",
+  "name": "HTML PPT",
+  "url": "https://github.com/lewislulu/html-ppt-skill",
+  "author": "lewis (@lewislulu)",
+  "license": "MIT",
+  "license_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/LICENSE",
+  "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+  "attribution": "From lewislulu/html-ppt-skill, MIT, © 2026 lewis",
+  "snapshot": {
+   "date": "2026-12-24",
+   "commit": "fd1629067909ff55b36b905476de4e5f26062a1f"
+  },
+  "notes": "17 of the skill's 20 canvas effects for slides. Left out: the confetti cannons, which fire out of the frame, and two backgrounds we already have in a better version. The prompts are ours, written from the code; the code is linked. Each effect was recorded alone on a dark slide with its default colours.",
+  "rank": 3.1
+ },
+ "items": [
+  {
+   "id": "fx-chain-react",
+   "title": {
+    "en": "Chain reaction",
+    "vi": "Phản ứng dây chuyền"
+   },
+   "summary": {
+    "en": "A pulse runs along a row of linked circles, lighting each in turn; suits process or step slides.",
+    "vi": "Một xung chạy dọc hàng vòng tròn nối nhau, thắp sáng lần lượt; hợp slide quy trình hay các bước."
+   },
+   "prompt": {
+    "orig": "# Chain reaction\n\nA pulse runs along a row of linked circles, lighting each in turn; suits process or step slides.\n\nAdd this effect to my slide or web page. It is the canvas effect `chain-react` of the open html-ppt skill.\n\n- Look: a horizontal chain of 8 evenly spaced circles joined by thin straight links, centred vertically on a transparent canvas with 60 px side margins.\n- Palette: resting circles #7c5cff, lit circles #22d3ee, a soft violet halo at 0.4 opacity, white outlines at 0.4; use the page theme colours if it has them.\n- Line: circle outlines and links are both 2 px; links stay faint grey-lavender at 0.3 opacity and run from edge to edge of neighbouring circles.\n- Movement: a single pulse travels left to right every 2.4 s; each circle swells from radius 18 px to 36 px as it passes, then shrinks back.\n- Timing: linear and endless; when the pulse reaches the last circle it starts again at the first with no pause.\n- Keep: only one hot spot moving at a time, so the eye reads cause and effect from one step to the next.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/chain-react.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Phản ứng dây chuyền\n\nMột xung chạy dọc hàng vòng tròn nối nhau, thắp sáng lần lượt; hợp slide quy trình hay các bước.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `chain-react` trong skill mở html-ppt.\n\n- Phong cách: chuỗi ngang 8 vòng tròn cách đều, nối bằng đoạn thẳng mảnh, nằm giữa theo chiều dọc trên canvas trong suốt, lề hai bên 60 px.\n- Bảng màu: vòng tròn lúc nghỉ #7c5cff, lúc sáng #22d3ee, quầng tím mềm opacity 0.4, viền trắng 0.4; trang có màu chủ đề thì dùng màu đó.\n- Nét vẽ: viền vòng tròn và đoạn nối đều 2 px; đoạn nối màu xám tím nhạt, opacity 0.3, chạy từ mép vòng này đến mép vòng kế.\n- Chuyển động: một xung duy nhất chạy từ trái sang phải mỗi 2.4 s; xung đi qua thì vòng tròn nở từ bán kính 18 px lên 36 px rồi co lại.\n- Nhịp: chạy đều và lặp mãi; xung đến vòng cuối thì bắt đầu lại ở vòng đầu, không nghỉ.\n- Thứ cần giữ: mỗi lúc chỉ một điểm nóng di chuyển, để mắt đọc ra bước này kéo theo bước kia.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/chain-react.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/chain-react.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "background"
+   ],
+   "tags": [
+    "background",
+    "hero-backgrounds",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "fx-constellation",
+   "title": {
+    "en": "Constellation network",
+    "vi": "Mạng chòm sao"
+   },
+   "summary": {
+    "en": "Drifting dots link up with thin lines when close; a calm background for covers and web pages.",
+    "vi": "Các chấm trôi chậm, lại gần thì nối nhau bằng nét mảnh; nền êm cho slide bìa và trang web."
+   },
+   "prompt": {
+    "orig": "# Constellation network\n\nDrifting dots link up with thin lines when close; a calm background for covers and web pages.\n\nAdd this effect to my slide or web page. It is the canvas effect `constellation` of the open html-ppt skill.\n\n- Look: 70 tiny dots of 1.8 px radius scattered over the whole area, with 1 px lines between near neighbours, on a transparent canvas over a dark page.\n- Palette: a single pale periwinkle #9fb4ff for dots and lines, or the page accent colour if it has one.\n- Line: a link appears when two dots are under 150 px apart and grows more opaque the closer they get, fading to nothing at 150 px.\n- Movement: every dot drifts in a straight line at its own slow speed, up to 0.3 px per frame on each axis at 60 fps, and bounces off the edges.\n- Keep: slow and quiet, with no glow and no pulses, so headline text placed on top stays easy to read.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/constellation.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Mạng chòm sao\n\nCác chấm trôi chậm, lại gần thì nối nhau bằng nét mảnh; nền êm cho slide bìa và trang web.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `constellation` trong skill mở html-ppt.\n\n- Phong cách: 70 chấm nhỏ bán kính 1.8 px rải khắp khung, chấm gần nhau nối bằng nét 1 px, trên canvas trong suốt đặt trên nền tối.\n- Bảng màu: chỉ một màu xanh tím nhạt #9fb4ff cho cả chấm và nét, hoặc màu nhấn của trang nếu có.\n- Nét vẽ: đường nối hiện khi hai chấm cách nhau dưới 150 px, càng gần càng đậm, và tắt hẳn ở mức 150 px.\n- Chuyển động: mỗi chấm trôi thẳng với tốc độ chậm riêng, tối đa 0.3 px mỗi khung trên mỗi trục ở 60 fps, chạm mép thì bật lại.\n- Thứ cần giữ: chậm và yên, không glow, không xung nhấp nháy, để tiêu đề đặt lên trên vẫn dễ đọc.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/constellation.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/constellation.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "background"
+   ],
+   "tags": [
+    "background",
+    "hero-backgrounds",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "fx-counter-explosion",
+   "title": {
+    "en": "Exploding counter",
+    "vi": "Con số bùng nổ"
+   },
+   "summary": {
+    "en": "A big number counts up and bursts into coloured dots when it lands; made for a headline figure.",
+    "vi": "Con số lớn đếm tăng dần, đến đích thì nổ tung chấm màu; dành cho slide khoe một số liệu chính."
+   },
+   "prompt": {
+    "orig": "# Exploding counter\n\nA big number counts up and bursts into coloured dots when it lands; made for a headline figure.\n\nAdd this effect to my slide or web page. It is the canvas effect `counter-explosion` of the open html-ppt skill.\n\n- Look: one huge heavy sans number, 120 px at weight 900, dead centre, with particles drawn on a transparent canvas underneath it.\n- Palette: white digits with a violet shadow (0 4px 40px, #7c5cff at 0.5); particles in #7c5cff, #22d3ee, #22c55e, #f59e0b, #ef4444.\n- Text: count from 0 to my number (default 2400) with thousands separators, over 2.2 s with a cubic ease-out so it slows into the final value.\n- Movement: on landing, 120 dots of 2–5 px radius fly out from the centre at 120–400 px/s, slowed by drag, sagging under gravity and fading in under 2 s.\n- Timing: after the burst starts wait 2.5 s, hold 1.5 s more, then reset to 0 and repeat.\n- Keep: the burst fires exactly when the number stops, never while it is still counting.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/counter-explosion.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Con số bùng nổ\n\nCon số lớn đếm tăng dần, đến đích thì nổ tung chấm màu; dành cho slide khoe một số liệu chính.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `counter-explosion` trong skill mở html-ppt.\n\n- Phong cách: một con số sans thật to và đậm, 120 px, weight 900, nằm chính giữa, hạt vẽ trên canvas trong suốt nằm dưới chữ.\n- Bảng màu: chữ số trắng có bóng tím (0 4px 40px, #7c5cff ở 0.5); hạt màu #7c5cff, #22d3ee, #22c55e, #f59e0b, #ef4444.\n- Chữ: đếm từ 0 đến số của tôi (mặc định 2400), có dấu phân cách hàng nghìn, trong 2.2 s với cubic ease-out để chậm dần khi tới đích.\n- Chuyển động: khi số dừng, 120 chấm bán kính 2–5 px văng từ tâm với 120–400 px/s, bị lực cản hãm lại, trĩu xuống theo trọng lực và tắt trong chưa đến 2 s.\n- Nhịp: từ lúc nổ đợi 2.5 s, giữ yên thêm 1.5 s, rồi đưa về 0 và lặp lại.\n- Thứ cần giữ: hạt nổ đúng lúc số dừng lại, không bao giờ nổ khi số còn đang chạy.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/counter-explosion.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/counter-explosion.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "charts"
+   ],
+   "tags": [
+    "charts",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "fx-data-stream",
+   "title": {
+    "en": "Data stream",
+    "vi": "Dòng dữ liệu"
+   },
+   "summary": {
+    "en": "Rows of binary and hex code slide left and right across a dark screen; a tech page background.",
+    "vi": "Các hàng mã nhị phân và hex trượt sang trái, sang phải trên nền tối; làm nền trang công nghệ."
+   },
+   "prompt": {
+    "orig": "# Data stream\n\nRows of binary and hex code slide left and right across a dark screen; a tech page background.\n\nAdd this effect to my slide or web page. It is the canvas effect `data-stream` of the open html-ppt skill.\n\n- Look: the whole area filled with rows of small monospace code, 13 px type on a 22 px row pitch, like a live feed.\n- Palette: near-black navy rgb(5,8,14) background; every third row cyan #22d3ee, the others violet #7c5cff, with opacity alternating 0.65 and 0.95.\n- Text: a random mix of single 0 and 1 digits, byte values written like 0x3f and short four-character hex groups, separated by spaces.\n- Movement: each row scrolls at its own constant 30–90 px/s, half of them leftwards and half rightwards at random, wrapping around endlessly.\n- Finish: instead of clearing, paint the background at 0.35 opacity every frame so moving text leaves a short soft smear.\n- Keep: rows at clearly different speeds and directions; in lockstep it looks like a single sliding picture.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/data-stream.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Dòng dữ liệu\n\nCác hàng mã nhị phân và hex trượt sang trái, sang phải trên nền tối; làm nền trang công nghệ.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `data-stream` trong skill mở html-ppt.\n\n- Phong cách: cả khung phủ kín các hàng mã monospace nhỏ, chữ 13 px, mỗi hàng cao 22 px, như một luồng dữ liệu đang chạy.\n- Bảng màu: nền xanh đen rgb(5,8,14); cứ mỗi hàng thứ ba màu cyan #22d3ee, còn lại tím #7c5cff, opacity xen kẽ 0.65 và 0.95.\n- Chữ: trộn ngẫu nhiên các số 0 và 1 đơn, giá trị byte viết kiểu 0x3f và nhóm hex ngắn bốn ký tự, cách nhau bằng dấu cách.\n- Chuyển động: mỗi hàng cuộn đều với tốc độ riêng 30–90 px/s, ngẫu nhiên hàng sang trái hàng sang phải, hết thì quay vòng mãi.\n- Hoàn thiện: không xoá khung mà mỗi khung phủ màu nền ở opacity 0.35, để chữ đang chạy để lại vệt nhoè ngắn.\n- Thứ cần giữ: tốc độ và hướng các hàng khác nhau rõ rệt; chạy đồng loạt thì trông như một tấm ảnh đang trượt.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/data-stream.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/data-stream.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "background"
+   ],
+   "tags": [
+    "background",
+    "hero-backgrounds",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "fx-firework",
+   "title": {
+    "en": "Fireworks",
+    "vi": "Pháo hoa"
+   },
+   "summary": {
+    "en": "Rockets climb and burst into round showers of sparks on a dark sky; suits a celebration slide.",
+    "vi": "Pháo bay lên rồi nổ thành chùm tia tròn trên trời tối; hợp slide ăn mừng, lễ hội."
+   },
+   "prompt": {
+    "orig": "# Fireworks\n\nRockets climb and burst into round showers of sparks on a dark sky; suits a celebration slide.\n\nAdd this effect to my slide or web page. It is the canvas effect `firework` of the open html-ppt skill.\n\n- Look: small round rocket heads of 2.5 px rising from below the bottom edge and breaking into rings of 2 px sparks against black.\n- Palette: each rocket takes one of #7c5cff, #22d3ee, #22c55e, #f59e0b, #ef4444 and its whole burst keeps that single colour.\n- Movement: a rocket launches every 0.7 s from the middle 60% of the width at 380–520 px/s and bursts at a random height 15–45% down from the top.\n- Movement: each burst is 70 sparks thrown in all directions at 60–240 px/s; drag brakes them, light gravity bends them down, and they fade in about 1.4 s.\n- Finish: fade the previous frame with black at 0.18 opacity instead of clearing, so every rocket and spark drags a glowing tail.\n- Keep: overlapping bursts at different heights, so the sky is never empty and never perfectly in time.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/firework.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Pháo hoa\n\nPháo bay lên rồi nổ thành chùm tia tròn trên trời tối; hợp slide ăn mừng, lễ hội.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `firework` trong skill mở html-ppt.\n\n- Phong cách: đầu pháo tròn nhỏ 2.5 px bay lên từ dưới mép đáy rồi vỡ thành vòng tia 2 px trên nền đen.\n- Bảng màu: mỗi quả lấy một trong #7c5cff, #22d3ee, #22c55e, #f59e0b, #ef4444, và cả chùm nổ giữ đúng một màu đó.\n- Chuyển động: cứ 0.7 s phóng một quả từ 60% bề ngang ở giữa với 380–520 px/s, nổ ở độ cao ngẫu nhiên cách mép trên 15–45%.\n- Chuyển động: mỗi chùm 70 tia văng mọi hướng với 60–240 px/s; lực cản hãm lại, trọng lực nhẹ kéo cong xuống, rồi tắt trong khoảng 1.4 s.\n- Hoàn thiện: không xoá khung mà phủ đen opacity 0.18 lên khung trước, để mỗi quả pháo và tia lửa kéo theo đuôi sáng.\n- Thứ cần giữ: các chùm nổ gối nhau ở độ cao khác nhau, để trời không lúc nào trống và không đều tăm tắp.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/firework.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/firework.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "background"
+   ],
+   "tags": [
+    "background",
+    "hero-backgrounds",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "fx-galaxy-swirl",
+   "title": {
+    "en": "Galaxy swirl",
+    "vi": "Xoáy thiên hà"
+   },
+   "summary": {
+    "en": "A tilted three-armed spiral of coloured dots turns slowly; a centrepiece for a cover slide.",
+    "vi": "Đĩa xoắn ốc ba nhánh bằng chấm màu nghiêng và quay chậm; làm điểm nhấn cho slide bìa."
+   },
+   "prompt": {
+    "orig": "# Galaxy swirl\n\nA tilted three-armed spiral of coloured dots turns slowly; a centrepiece for a cover slide.\n\nAdd this effect to my slide or web page. It is the canvas effect `galaxy-swirl` of the open html-ppt skill.\n\n- Look: 800 round dots of 0.8–2.2 px arranged in three spiral arms, radius 8 to 188 px, squashed vertically to 0.7 so the disc looks tilted.\n- Palette: one colour per arm, violet #7c5cff, cyan #22d3ee and green #22c55e, all at 0.7 opacity on black.\n- Layout: centred; the arms curve logarithmically with a little random angle scatter, so they have width and soft edges rather than a single thread.\n- Movement: the whole disc rotates as one rigid piece at 0.15 rad/s, about one turn in 42 s, endlessly.\n- Finish: cover each frame with black at 0.15 opacity instead of clearing, giving every dot a short comet tail along its path.\n- Keep: the tilt and the slowness; a flat or fast spiral reads as a loading spinner.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/galaxy-swirl.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Xoáy thiên hà\n\nĐĩa xoắn ốc ba nhánh bằng chấm màu nghiêng và quay chậm; làm điểm nhấn cho slide bìa.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `galaxy-swirl` trong skill mở html-ppt.\n\n- Phong cách: 800 chấm tròn 0.8–2.2 px xếp thành ba nhánh xoắn, bán kính 8 đến 188 px, ép dọc còn 0.7 để đĩa trông nghiêng.\n- Bảng màu: mỗi nhánh một màu, tím #7c5cff, cyan #22d3ee và xanh lá #22c55e, tất cả ở opacity 0.7 trên nền đen.\n- Bố cục: nằm giữa khung; nhánh cong theo logarit, góc lệch ngẫu nhiên chút ít, nên nhánh có bề dày và mép mềm chứ không mảnh như sợi chỉ.\n- Chuyển động: cả đĩa quay liền một khối ở 0.15 rad/s, khoảng 42 s một vòng, quay mãi.\n- Hoàn thiện: mỗi khung phủ đen opacity 0.15 thay vì xoá, để mỗi chấm có đuôi sao chổi ngắn dọc đường bay.\n- Thứ cần giữ: độ nghiêng và sự chậm rãi; xoắn ốc phẳng hoặc quay nhanh sẽ giống biểu tượng đang tải.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/galaxy-swirl.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/galaxy-swirl.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "background"
+   ],
+   "tags": [
+    "background",
+    "hero-backgrounds",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "fx-knowledge-graph",
+   "title": {
+    "en": "Knowledge graph",
+    "vi": "Đồ thị tri thức"
+   },
+   "summary": {
+    "en": "Labelled dots push and pull each other until they settle into a web; suits a topic-map slide.",
+    "vi": "Các nút có nhãn đẩy kéo nhau rồi ổn định thành mạng lưới; hợp slide sơ đồ chủ đề, ý tưởng."
+   },
+   "prompt": {
+    "orig": "# Knowledge graph\n\nLabelled dots push and pull each other until they settle into a web; suits a topic-map slide.\n\nAdd this effect to my slide or web page. It is the canvas effect `knowledge-graph` of the open html-ppt skill.\n\n- Look: 28 round nodes of 7 px radius, each with a short word 14 px above it, joined by 50 random thin links, on a transparent canvas.\n- Palette: nodes cycle through #7c5cff, #22d3ee, #22c55e, #f59e0b, #ef4444; labels off-white #e7e7ef; links 1 px lavender grey at 0.25 opacity.\n- Text: replace the labels with my own terms; keep each to one short word in a small 11 px system sans.\n- Movement: run a live force layout: nodes repel, links act as springs resting at 90 px, a weak pull holds them to the centre, velocity is damped to 0.85.\n- Order: start with all nodes bunched near the top left, then let them burst apart, slide to the middle and come to rest.\n- Keep: the untangling is the show; do not precompute the final layout and fade it in.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/knowledge-graph.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Đồ thị tri thức\n\nCác nút có nhãn đẩy kéo nhau rồi ổn định thành mạng lưới; hợp slide sơ đồ chủ đề, ý tưởng.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `knowledge-graph` trong skill mở html-ppt.\n\n- Phong cách: 28 nút tròn bán kính 7 px, mỗi nút có một từ ngắn phía trên 14 px, nối bằng 50 đường mảnh ngẫu nhiên, trên canvas trong suốt.\n- Bảng màu: nút lần lượt #7c5cff, #22d3ee, #22c55e, #f59e0b, #ef4444; nhãn trắng ngà #e7e7ef; đường nối 1 px xám tím, opacity 0.25.\n- Chữ: thay nhãn bằng các từ của tôi; mỗi nhãn chỉ một từ ngắn, font sans hệ thống cỡ nhỏ 11 px.\n- Chuyển động: chạy layout lực trực tiếp: nút đẩy nhau, đường nối là lò xo dài nghỉ 90 px, lực hút nhẹ giữ về tâm, vận tốc giảm còn 0.85 mỗi bước.\n- Trình tự: ban đầu các nút dồn gần góc trên trái, rồi bung ra, trượt về giữa và đứng yên.\n- Thứ cần giữ: cái hay nằm ở lúc mạng tự gỡ rối; đừng tính sẵn vị trí cuối rồi cho hiện mờ dần.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/knowledge-graph.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/knowledge-graph.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "charts"
+   ],
+   "tags": [
+    "charts",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "fx-letter-explode",
+   "title": {
+    "en": "Flying letters",
+    "vi": "Chữ bay ghép lại"
+   },
+   "summary": {
+    "en": "Letters fly in spinning from all sides and snap into a headline; suits a title or section slide.",
+    "vi": "Từng chữ cái xoay, bay từ khắp nơi vào ghép thành tiêu đề; hợp slide tựa đề hoặc mở phần."
+   },
+   "prompt": {
+    "orig": "# Flying letters\n\nLetters fly in spinning from all sides and snap into a headline; suits a title or section slide.\n\nAdd this effect to my slide or web page. It is the canvas effect `letter-explode` of the open html-ppt skill.\n\n- Look: one centred headline in a very heavy sans, 64 px at weight 900 with 0.02em letter spacing, white on the page's own background.\n- Text: use my headline on a single line; every letter is its own element and spaces are preserved.\n- Movement: each letter starts invisible, up to 400 px to either side and 300 px above or below its place, turned by up to 180 degrees either way.\n- Movement: it flies home while fading in over 900 ms with cubic-bezier(.2,.9,.3,1), a fast start and a long soft landing.\n- Timing: letters leave one after another, 35 ms apart from left to right; the whole thing scatters and reassembles every 4.5 s.\n- Keep: a clean, perfectly set final line that holds still long enough to be read.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/letter-explode.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Chữ bay ghép lại\n\nTừng chữ cái xoay, bay từ khắp nơi vào ghép thành tiêu đề; hợp slide tựa đề hoặc mở phần.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `letter-explode` trong skill mở html-ppt.\n\n- Phong cách: một tiêu đề ở giữa, font sans rất đậm, 64 px, weight 900, giãn chữ 0.02em, màu trắng trên nền sẵn có của trang.\n- Chữ: dùng tiêu đề của tôi trên một dòng; mỗi chữ cái là một phần tử riêng, giữ nguyên khoảng trắng.\n- Chuyển động: mỗi chữ bắt đầu vô hình, lệch tối đa 400 px sang hai bên và 300 px trên dưới so với vị trí đúng, xoay tối đa 180 độ theo cả hai chiều.\n- Chuyển động: chữ bay về chỗ và hiện dần trong 900 ms với cubic-bezier(.2,.9,.3,1), vào nhanh rồi hạ cánh chậm, êm.\n- Nhịp: các chữ lần lượt xuất phát cách nhau 35 ms từ trái sang phải; cứ 4.5 s lại văng ra và ghép lại từ đầu.\n- Thứ cần giữ: dòng chữ cuối cùng thẳng thớm, đứng yên đủ lâu để đọc.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/letter-explode.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/letter-explode.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "kinetic-type"
+   ],
+   "tags": [
+    "kinetic-type",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 2
+   }
+  },
+  {
+   "id": "fx-magnetic-field",
+   "title": {
+    "en": "Magnetic waves",
+    "vi": "Sóng từ trường"
+   },
+   "summary": {
+    "en": "Coloured dots sweep across on wavy paths, drawing curved trails; a flowing dark background.",
+    "vi": "Chấm màu lướt ngang theo đường lượn sóng, kéo vệt cong phía sau; làm nền tối nhiều chuyển động."
+   },
+   "prompt": {
+    "orig": "# Magnetic waves\n\nColoured dots sweep across on wavy paths, drawing curved trails; a flowing dark background.\n\nAdd this effect to my slide or web page. It is the canvas effect `magnetic-field` of the open html-ppt skill.\n\n- Look: 60 small dots of 2.5 px radius, each pulling a 2 px line behind it, weaving across a black field.\n- Palette: #7c5cff, #22d3ee, #22c55e, #f59e0b and #ef4444 shared out in turn; trails at 0.7 opacity, heads at full strength.\n- Line: each trail joins the last 18 positions of its dot, so it bends exactly along the wave just travelled.\n- Movement: all dots travel left to right at 80 px/s and re-enter from the left; each swings up and down 30–90 px around its own height.\n- Timing: give every dot its own phase and a wave rate of 0.4–1.2 rad/s; heights are spread between 15% and 85% of the frame.\n- Finish: instead of clearing, cover each frame with black at 0.08 opacity, so old paths linger and weave a fabric of light.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/magnetic-field.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Sóng từ trường\n\nChấm màu lướt ngang theo đường lượn sóng, kéo vệt cong phía sau; làm nền tối nhiều chuyển động.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `magnetic-field` trong skill mở html-ppt.\n\n- Phong cách: 60 chấm nhỏ bán kính 2.5 px, mỗi chấm kéo theo một nét 2 px, đan qua lại trên nền đen.\n- Bảng màu: #7c5cff, #22d3ee, #22c55e, #f59e0b và #ef4444 chia lần lượt; vệt opacity 0.7, đầu chấm đậm hết cỡ.\n- Nét vẽ: mỗi vệt nối 18 vị trí gần nhất của chấm, nên cong đúng theo đoạn sóng vừa đi qua.\n- Chuyển động: mọi chấm đi từ trái sang phải với 80 px/s, hết thì vào lại từ bên trái; mỗi chấm dao động lên xuống 30–90 px quanh độ cao riêng.\n- Nhịp: mỗi chấm một pha riêng và tần số sóng 0.4–1.2 rad/s; độ cao trải từ 15% đến 85% khung.\n- Hoàn thiện: không xoá mà phủ đen opacity 0.08 mỗi khung, để đường cũ còn lưu lại và dệt thành tấm vải ánh sáng.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/magnetic-field.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/magnetic-field.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "background"
+   ],
+   "tags": [
+    "background",
+    "hero-backgrounds",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "fx-matrix-rain",
+   "title": {
+    "en": "Code rain",
+    "vi": "Mưa ký tự"
+   },
+   "summary": {
+    "en": "Green characters pour down a black screen in columns with fading tails; a hacker-style backdrop.",
+    "vi": "Ký tự xanh lá đổ thành cột xuống màn đen, đuôi mờ dần; làm nền kiểu hacker cho trang hay slide."
+   },
+   "prompt": {
+    "orig": "# Code rain\n\nGreen characters pour down a black screen in columns with fading tails; a hacker-style backdrop.\n\nAdd this effect to my slide or web page. It is the canvas effect `matrix-rain` of the open html-ppt skill.\n\n- Look: the screen split into columns 16 px wide, each with one falling stream of 16 px monospace characters.\n- Palette: black background, the leading character pale mint #9fffc9 and the one just behind it bright green #00ff6a.\n- Text: draw a new random glyph at every step from Japanese katakana, the digits 0–9 and the letters A–F.\n- Movement: every stream drops one character per frame at 60 fps; once past the bottom it restarts at the top at a random moment.\n- Finish: never clear; paint black at 0.08 opacity each frame so the older characters sink slowly into darkness as the tail.\n- Keep: columns starting and restarting out of step; if they line up it turns into a curtain.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/matrix-rain.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Mưa ký tự\n\nKý tự xanh lá đổ thành cột xuống màn đen, đuôi mờ dần; làm nền kiểu hacker cho trang hay slide.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `matrix-rain` trong skill mở html-ppt.\n\n- Phong cách: màn hình chia thành các cột rộng 16 px, mỗi cột một dòng ký tự monospace cỡ 16 px đang rơi.\n- Bảng màu: nền đen, ký tự dẫn đầu xanh bạc hà nhạt #9fffc9, ký tự ngay sau xanh lá chói #00ff6a.\n- Chữ: mỗi bước vẽ một ký tự ngẫu nhiên mới lấy từ katakana tiếng Nhật, các số 0–9 và chữ A–F.\n- Chuyển động: mỗi dòng rơi một ký tự mỗi khung ở 60 fps; qua khỏi đáy thì đến một lúc ngẫu nhiên mới quay lại từ trên.\n- Hoàn thiện: không xoá khung; mỗi khung phủ đen opacity 0.08 để ký tự cũ chìm dần vào bóng tối, thành cái đuôi.\n- Thứ cần giữ: các cột bắt đầu và lặp lại lệch nhau; thẳng hàng hết thì thành một tấm rèm.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/matrix-rain.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/matrix-rain.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "background"
+   ],
+   "tags": [
+    "background",
+    "hero-backgrounds",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "fx-neural-net",
+   "title": {
+    "en": "Neural network",
+    "vi": "Mạng nơ-ron"
+   },
+   "summary": {
+    "en": "Dots of light hop from layer to layer through a neural network diagram; suits AI explainers.",
+    "vi": "Đốm sáng nhảy từ lớp này sang lớp khác qua sơ đồ mạng nơ-ron; hợp slide giải thích về AI."
+   },
+   "prompt": {
+    "orig": "# Neural network\n\nDots of light hop from layer to layer through a neural network diagram; suits AI explainers.\n\nAdd this effect to my slide or web page. It is the canvas effect `neural-net` of the open html-ppt skill.\n\n- Look: a clean diagram of four columns holding 4, 6, 6 and 3 nodes, every node linked to every node in the next column, 40 px margins.\n- Palette: node fill violet #7c5cff with a cyan #22d3ee ring; pulses cyan; links 1 px grey lavender at 0.22 opacity, on a transparent canvas.\n- Line: nodes are solid discs of 6 px radius circled by a 1.5 px ring at 8 px radius; travelling pulses are 4 px dots.\n- Movement: every 0.25 s a new pulse leaves a random input node, hops along a randomly chosen link in each gap and disappears at the output column.\n- Timing: each hop is linear and takes about a quarter of a second, so several pulses are always in flight.\n- Keep: a still, orderly network; only the pulses move, and always from input towards output.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/neural-net.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Mạng nơ-ron\n\nĐốm sáng nhảy từ lớp này sang lớp khác qua sơ đồ mạng nơ-ron; hợp slide giải thích về AI.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `neural-net` trong skill mở html-ppt.\n\n- Phong cách: sơ đồ gọn gàng bốn cột có 4, 6, 6 và 3 nút, mỗi nút nối với mọi nút ở cột kế, lề 40 px.\n- Bảng màu: nút tô tím #7c5cff viền cyan #22d3ee; xung màu cyan; đường nối 1 px xám tím opacity 0.22, trên canvas trong suốt.\n- Nét vẽ: nút là đĩa đặc bán kính 6 px, bao ngoài vòng 1.5 px bán kính 8 px; xung đang chạy là chấm 4 px.\n- Chuyển động: cứ 0.25 s một xung mới rời một nút đầu vào ngẫu nhiên, mỗi chặng nhảy theo một đường chọn ngẫu nhiên, đến cột đầu ra thì biến mất.\n- Nhịp: mỗi chặng chạy đều, mất khoảng một phần tư giây, nên lúc nào cũng có vài xung đang bay.\n- Thứ cần giữ: mạng đứng yên, ngay ngắn; chỉ xung chuyển động, và luôn đi từ đầu vào về đầu ra.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/neural-net.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/neural-net.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "charts"
+   ],
+   "tags": [
+    "charts",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "fx-orbit-ring",
+   "title": {
+    "en": "Orbit rings",
+    "vi": "Vành quỹ đạo"
+   },
+   "summary": {
+    "en": "Rings of coloured dots circle a white core at different speeds; suits an ecosystem diagram slide.",
+    "vi": "Các vòng chấm màu quay quanh lõi trắng với tốc độ khác nhau; hợp slide sơ đồ hệ sinh thái."
+   },
+   "prompt": {
+    "orig": "# Orbit rings\n\nRings of coloured dots circle a white core at different speeds; suits an ecosystem diagram slide.\n\nAdd this effect to my slide or web page. It is the canvas effect `orbit-ring` of the open html-ppt skill.\n\n- Look: five concentric circles of radius 40, 75, 110, 145 and 180 px around a small white dot of 5 px radius, centred.\n- Palette: from inside out #7c5cff, #22d3ee, #22c55e, #f59e0b, #ef4444; guide circles pale lavender grey at 0.2 opacity.\n- Light: a violet radial glow, 0.25 opacity at the centre, fades out by 210 px behind everything.\n- Layout: the rings carry 3, 5, 8, 12 and 16 equally spaced dots of 4 px radius, more the farther out.\n- Movement: inside out the rings turn at 1.2, 0.8, -0.6, 0.4 and -0.3 rad/s; negative means the opposite direction, and it loops forever.\n- Keep: outer rings slower than inner ones, with counter-rotating rings for depth.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/orbit-ring.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Vành quỹ đạo\n\nCác vòng chấm màu quay quanh lõi trắng với tốc độ khác nhau; hợp slide sơ đồ hệ sinh thái.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `orbit-ring` trong skill mở html-ppt.\n\n- Phong cách: năm vòng tròn đồng tâm bán kính 40, 75, 110, 145 và 180 px quanh một chấm trắng nhỏ bán kính 5 px, nằm giữa khung.\n- Bảng màu: từ trong ra #7c5cff, #22d3ee, #22c55e, #f59e0b, #ef4444; vòng dẫn màu xám tím nhạt, opacity 0.2.\n- Ánh sáng: phía sau có quầng tím toả tròn, opacity 0.25 ở tâm, tắt dần đến 210 px.\n- Bố cục: các vòng mang 3, 5, 8, 12 và 16 chấm bán kính 4 px cách đều, càng ra ngoài càng nhiều.\n- Chuyển động: từ trong ra các vòng quay 1.2, 0.8, -0.6, 0.4 và -0.3 rad/s; số âm là quay ngược chiều, lặp mãi.\n- Thứ cần giữ: vòng ngoài chậm hơn vòng trong, có vòng quay ngược để tạo chiều sâu.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/orbit-ring.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/orbit-ring.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "background"
+   ],
+   "tags": [
+    "background",
+    "hero-backgrounds",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "fx-particle-burst",
+   "title": {
+    "en": "Particle burst",
+    "vi": "Chùm hạt bung nổ"
+   },
+   "summary": {
+    "en": "A round burst of coloured dots pops from the centre and sags away; an accent behind a key line.",
+    "vi": "Chùm chấm màu bung tròn từ giữa khung rồi rủ xuống, tan dần; làm điểm nhấn sau một câu chính."
+   },
+   "prompt": {
+    "orig": "# Particle burst\n\nA round burst of coloured dots pops from the centre and sags away; an accent behind a key line.\n\nAdd this effect to my slide or web page. It is the canvas effect `particle-burst` of the open html-ppt skill.\n\n- Look: flat round dots of 2–5 px radius exploding from one point in the middle of a transparent canvas.\n- Palette: #7c5cff, #22d3ee, #22c55e, #f59e0b and #ef4444 mixed at random, or the page theme colours.\n- Movement: 90 dots per burst fly in every direction at 80–260 px/s, losing speed to drag while gravity of 220 px/s² pulls them into falling arcs.\n- Timing: the first burst fires immediately and repeats every 2.5 s; each dot fades out evenly over about 1.4 s, leaving a short quiet gap.\n- Finish: clear the canvas completely each frame, so dots stay crisp with no trails or glow.\n- Keep: the quiet gap between bursts; it gives each pop its punch.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/particle-burst.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Chùm hạt bung nổ\n\nChùm chấm màu bung tròn từ giữa khung rồi rủ xuống, tan dần; làm điểm nhấn sau một câu chính.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `particle-burst` trong skill mở html-ppt.\n\n- Phong cách: chấm tròn phẳng bán kính 2–5 px nổ ra từ một điểm ở giữa canvas trong suốt.\n- Bảng màu: #7c5cff, #22d3ee, #22c55e, #f59e0b và #ef4444 trộn ngẫu nhiên, hoặc màu chủ đề của trang.\n- Chuyển động: mỗi chùm 90 chấm bay mọi hướng với 80–260 px/s, bị lực cản hãm dần trong khi trọng lực 220 px/s² kéo thành đường cong rơi xuống.\n- Nhịp: chùm đầu nổ ngay và lặp lại mỗi 2.5 s; mỗi chấm mờ đều trong khoảng 1.4 s, chừa một khoảng lặng ngắn.\n- Hoàn thiện: mỗi khung xoá sạch canvas, chấm luôn sắc nét, không vệt đuôi, không glow.\n- Thứ cần giữ: khoảng lặng giữa hai chùm; nhờ nó mà mỗi cú nổ mới đã.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/particle-burst.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/particle-burst.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "background"
+   ],
+   "tags": [
+    "background",
+    "hero-backgrounds",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "fx-shockwave",
+   "title": {
+    "en": "Shockwave rings",
+    "vi": "Vòng sóng xung kích"
+   },
+   "summary": {
+    "en": "Glowing rings expand one after another from a bright core; suits a launch or big-news slide.",
+    "vi": "Vòng sáng liên tiếp loang ra từ một lõi chói; hợp slide ra mắt hoặc thông báo lớn."
+   },
+   "prompt": {
+    "orig": "# Shockwave rings\n\nGlowing rings expand one after another from a bright core; suits a launch or big-news slide.\n\nAdd this effect to my slide or web page. It is the canvas effect `shockwave` of the open html-ppt skill.\n\n- Look: thin circles radiating from the exact centre of a black frame, around a small soft white core of 40 px radius.\n- Palette: each ring is cyan #22d3ee for the first half of its life, then violet #7c5cff; the core goes from white at 0.9 to transparent violet.\n- Line: the main stroke thins from 6 px to 3 px as it grows; a 1 px white echo follows at 0.92 of its radius.\n- Movement: a new ring is born every 0.6 s and expands at a steady speed to half the frame diagonal in about 1.4 s, fading linearly to nothing.\n- Finish: fade old frames with black at 0.12 opacity instead of clearing, leaving a soft wake inside each ring.\n- Keep: the core stays still and bright while everything else moves outwards.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/shockwave.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Vòng sóng xung kích\n\nVòng sáng liên tiếp loang ra từ một lõi chói; hợp slide ra mắt hoặc thông báo lớn.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `shockwave` trong skill mở html-ppt.\n\n- Phong cách: các vòng tròn mảnh toả ra từ đúng tâm khung đen, quanh một lõi trắng mềm nhỏ bán kính 40 px.\n- Bảng màu: mỗi vòng màu cyan #22d3ee trong nửa đầu đời, sau đó tím #7c5cff; lõi chuyển từ trắng 0.9 sang tím trong suốt.\n- Nét vẽ: nét chính mảnh dần từ 6 px còn 3 px khi nở ra; theo sau là vòng vọng trắng 1 px ở 0.92 bán kính.\n- Chuyển động: cứ 0.6 s sinh một vòng mới, nở đều đến nửa đường chéo khung trong khoảng 1.4 s, mờ tuyến tính đến mất hẳn.\n- Hoàn thiện: không xoá khung mà phủ đen opacity 0.12, để bên trong mỗi vòng còn vệt loang mềm.\n- Thứ cần giữ: lõi đứng yên và luôn sáng, mọi thứ còn lại đều đi ra ngoài.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/shockwave.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/shockwave.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "background"
+   ],
+   "tags": [
+    "background",
+    "hero-backgrounds",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "fx-sparkle-trail",
+   "title": {
+    "en": "Sparkle trail",
+    "vi": "Vệt lấp lánh"
+   },
+   "summary": {
+    "en": "Sparks spill behind the mouse pointer, or along a looping path when idle; a playful web touch.",
+    "vi": "Tia lấp lánh rơi theo con trỏ chuột, không rê thì tự chạy vòng; thêm nét vui cho trang web."
+   },
+   "prompt": {
+    "orig": "# Sparkle trail\n\nSparks spill behind the mouse pointer, or along a looping path when idle; a playful web touch.\n\nAdd this effect to my slide or web page. It is the canvas effect `sparkle-trail` of the open html-ppt skill.\n\n- Look: a trickle of small round sparks, 1.5–3.5 px radius, pouring from a moving point on a dark surface, with a crosshair cursor.\n- Palette: #7c5cff, #22d3ee, #22c55e, #f59e0b and #ef4444 at random per spark.\n- Movement: 3 sparks are born at each pointer move, hop up and sideways at up to 80 px/s, then fall under 160 px/s² gravity and vanish in under 1 s.\n- Movement: until the pointer arrives, the source traces a looping curve on its own, swinging 30% of the width and height from the centre.\n- Finish: cover each frame with black at 0.15 opacity rather than clearing, so the path glows briefly behind the source.\n- Keep: the hand-over: once the visitor's pointer enters, the automatic path stops and the trail is theirs.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/sparkle-trail.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Vệt lấp lánh\n\nTia lấp lánh rơi theo con trỏ chuột, không rê thì tự chạy vòng; thêm nét vui cho trang web.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `sparkle-trail` trong skill mở html-ppt.\n\n- Phong cách: dòng tia tròn nhỏ bán kính 1.5–3.5 px tuôn ra từ một điểm đang di chuyển trên nền tối, con trỏ dạng chữ thập.\n- Bảng màu: #7c5cff, #22d3ee, #22c55e, #f59e0b và #ef4444, mỗi tia chọn ngẫu nhiên.\n- Chuyển động: mỗi lần con trỏ nhích sinh 3 tia, nảy lên và sang ngang tối đa 80 px/s, rồi rơi với trọng lực 160 px/s² và tắt trong chưa đến 1 s.\n- Chuyển động: khi chưa có con trỏ, nguồn phát tự vẽ một đường cong lặp, lệch khỏi tâm 30% bề ngang và bề cao.\n- Hoàn thiện: mỗi khung phủ đen opacity 0.15 thay vì xoá, để đường đi còn sáng một lúc phía sau nguồn.\n- Thứ cần giữ: đoạn chuyển giao: người xem đưa con trỏ vào thì đường tự chạy dừng, vệt sáng là của họ.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/sparkle-trail.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/sparkle-trail.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "background"
+   ],
+   "tags": [
+    "background",
+    "hero-backgrounds",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 5
+   }
+  },
+  {
+   "id": "fx-typewriter-multi",
+   "title": {
+    "en": "Three-line typewriter",
+    "vi": "Gõ ba dòng lệnh"
+   },
+   "summary": {
+    "en": "Three terminal lines type themselves at once with blinking block cursors; suits a tech intro.",
+    "vi": "Ba dòng kiểu terminal cùng tự gõ, con trỏ khối nhấp nháy; hợp mở đầu một bài về công nghệ."
+   },
+   "prompt": {
+    "orig": "# Three-line typewriter\n\nThree terminal lines type themselves at once with blinking block cursors; suits a tech intro.\n\nAdd this effect to my slide or web page. It is the canvas effect `typewriter-multi` of the open html-ppt skill.\n\n- Look: three left-aligned lines in 22 px semibold monospace, stacked with 14 px gaps, vertically centred with 32 px by 48 px padding.\n- Palette: off-white text #e7e7ef with a solid block cursor in cyan #22d3ee, on a dark page.\n- Text: write my three short status messages, each starting with a > prompt, like a program booting up.\n- Movement: one character at a time at 55, 70 and 45 ms per character for lines one, two and three; they start 0.4 s apart and type in parallel.\n- Timing: each cursor blinks hard on and off once a second; a finished line waits 2.2 s, clears and types again on its own cycle.\n- Keep: the uneven speeds, so the three lines never finish together.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/typewriter-multi.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Gõ ba dòng lệnh\n\nBa dòng kiểu terminal cùng tự gõ, con trỏ khối nhấp nháy; hợp mở đầu một bài về công nghệ.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `typewriter-multi` trong skill mở html-ppt.\n\n- Phong cách: ba dòng canh trái, font monospace semibold 22 px, cách nhau 14 px, canh giữa theo chiều dọc, padding 32 px và 48 px.\n- Bảng màu: chữ trắng ngà #e7e7ef, con trỏ khối đặc màu cyan #22d3ee, trên trang nền tối.\n- Chữ: viết ba thông báo trạng thái ngắn của tôi, mỗi dòng mở đầu bằng dấu nhắc >, như một chương trình đang khởi động.\n- Chuyển động: gõ từng ký tự, 55, 70 và 45 ms mỗi ký tự cho dòng một, hai, ba; các dòng bắt đầu lệch nhau 0.4 s và gõ song song.\n- Nhịp: mỗi con trỏ chớp tắt dứt khoát mỗi giây một lần; dòng gõ xong đợi 2.2 s, xoá đi và gõ lại theo chu kỳ riêng.\n- Thứ cần giữ: tốc độ không đều, để ba dòng không bao giờ xong cùng lúc.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/typewriter-multi.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/typewriter-multi.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "kinetic-type"
+   ],
+   "tags": [
+    "kinetic-type",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  },
+  {
+   "id": "fx-word-cascade",
+   "title": {
+    "en": "Falling words",
+    "vi": "Mưa từ khoá"
+   },
+   "summary": {
+    "en": "Coloured keywords drop from the top and pile up at the bottom; suits a slide about many topics.",
+    "vi": "Từ khoá nhiều màu rơi từ trên xuống rồi chất đống ở đáy; hợp slide về nhiều chủ đề."
+   },
+   "prompt": {
+    "orig": "# Falling words\n\nColoured keywords drop from the top and pile up at the bottom; suits a slide about many topics.\n\nAdd this effect to my slide or web page. It is the canvas effect `word-cascade` of the open html-ppt skill.\n\n- Look: single bold words in a system sans, 16–26 px at weight 700, falling upright into loose stacks on a transparent canvas.\n- Palette: #7c5cff, #22d3ee, #22c55e, #f59e0b and #ef4444, one at random per word.\n- Text: use my own list of short keywords, picked at random; mixing languages or scripts is fine.\n- Movement: a new word appears above the top every 0.18 s at a random x and accelerates downwards, then stops dead where it lands, with no bounce.\n- Order: words stack on whatever already landed in their 60 px wide column; a stack passing 80% of the height starts again from the floor.\n- Keep: old words are dropped from the pile as new ones arrive, so it runs forever without clogging.\n\n## Steps\n\n1. Read the source, one short file: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/word-cascade.js, with the helpers in `_util.js` beside it.\n2. Put it in one HTML file behind or around my text. Use my colours and keep my text easy to read.\n3. Stop the effect when the slide or section is out of view, and show a still frame if the visitor asks for less motion.\n\nIf you cannot open the source, build it from the description above.",
+    "lang": "en",
+    "vi": "# Mưa từ khoá\n\nTừ khoá nhiều màu rơi từ trên xuống rồi chất đống ở đáy; hợp slide về nhiều chủ đề.\n\nThêm hiệu ứng này vào slide hoặc trang web của tôi. Đây là hiệu ứng canvas `word-cascade` trong skill mở html-ppt.\n\n- Phong cách: từng từ đậm font sans hệ thống, 16–26 px, weight 700, rơi thẳng đứng thành các chồng lỏng trên canvas trong suốt.\n- Bảng màu: #7c5cff, #22d3ee, #22c55e, #f59e0b và #ef4444, mỗi từ một màu ngẫu nhiên.\n- Chữ: dùng danh sách từ khoá ngắn của tôi, chọn ngẫu nhiên; trộn nhiều ngôn ngữ hay hệ chữ cũng được.\n- Chuyển động: cứ 0.18 s một từ mới xuất hiện phía trên mép đỉnh ở vị trí x ngẫu nhiên, rơi nhanh dần rồi dừng khựng tại chỗ chạm, không nảy.\n- Trình tự: từ chồng lên những từ đã nằm trong cột rộng 60 px của nó; chồng vượt 80% chiều cao thì bắt đầu lại từ đáy.\n- Thứ cần giữ: bỏ bớt từ cũ khi từ mới đến, để chạy mãi mà không nghẽn.\n\n## Các bước\n\n1. Đọc mã nguồn, chỉ một file ngắn: https://github.com/lewislulu/html-ppt-skill/blob/main/assets/animations/fx/word-cascade.js, phần hàm phụ nằm trong `_util.js` cùng thư mục.\n2. Đặt vào một file HTML, phía sau hoặc xung quanh chữ của tôi. Dùng màu của tôi và giữ chữ dễ đọc.\n3. Dừng hiệu ứng khi slide hoặc phần đó ra khỏi màn hình; người xem bật giảm chuyển động thì hiện một khung tĩnh.\n\nNếu không mở được mã nguồn, dựng theo mô tả ở trên."
+   },
+   "source_url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/word-cascade.js",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 lewis.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "kinetic-type"
+   ],
+   "tags": [
+    "kinetic-type",
+    "slides",
+    "canvas"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas",
+    "aspect": "16:9",
+    "duration_s": 6
+   }
+  }
+ ]
+}

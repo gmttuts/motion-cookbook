@@ -18,6 +18,9 @@ A preview is only made when it shows the source's own work, not our guess at it:
 | deenukhan/animation-styles, acooldora/launch-video-skills, fournarin/claymation (MIT) | The authors' own films, whole length, no sound: `ffmpeg -an -vf "scale=540:676" -crf 27 -maxrate 1000k` (854x480 for wide films, 432x768 for vertical ones). | by hand, 2026-12-24 |
 | anstapnever/astra-animation-styles (MIT) | The author's animated WebP previews, decoded frame by frame in Chrome with their own timing and encoded at 24 fps. | by hand, 2026-12-24 |
 | VaneAi888/dinggao-ui (MIT, free components), RayVelez27/instalanding.ai (MIT) | The author's own page on a virtual clock in headless Chrome, 30 fps; pages that wait for a visitor get a few scripted clicks, drags or scrolls. Small controls are cropped to the middle of the page. | `record-pages.mjs <folder with both checkouts>` |
+| GovinduSasanka/opus-motion-library (MIT) | We render each motion from the author's Remotion code with its default settings, 854x480, 30 fps, at most 10 seconds. | `render-opus-motions.mjs <checkout>` |
+| kokonut-labs/kokonutui (MIT, free components) | The demo on each component's docs page, on a virtual clock in headless Chrome with a scripted pointer; small parts are shown larger. | `kokonut-harness.py`, then `record-kokonut.mjs <address>` |
+| lewislulu/html-ppt-skill, krisuuu2/code-animation-skill (MIT) | Each slide effect alone on a dark page with its default colours; the four films are drawn one exact frame after another. | `record-canvas.mjs <folder with both checkouts>` |
 
 Not done: AI CSS Animations (the site's videos are not covered by its CC0 statement for prompts, so they
 are linked, not copied), youtube-ai-motion-graphics, film-director and athemeroy (pipeline and research prompts, no

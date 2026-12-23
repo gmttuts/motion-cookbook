@@ -5305,5 +5305,118 @@
    "https://github.com/fournarin/claymation"
   ],
   "checked": "2026-12-24"
+ },
+ {
+  "id": "html-ppt-skill",
+  "kind": "skill",
+  "name": "HTML PPT",
+  "url": "https://github.com/lewislulu/html-ppt-skill",
+  "repo": "lewislulu/html-ppt-skill",
+  "author": "lewis",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css",
+   "canvas"
+  ],
+  "focus": [
+   "general"
+  ],
+  "install": "npx skills add https://github.com/lewislulu/html-ppt-skill",
+  "license": "MIT",
+  "price": "free",
+  "stars": 9518,
+  "installs": null,
+  "last_update": "2026-09-14",
+  "archived": false,
+  "size": "1 skill, 36 themes, 20 canvas effects",
+  "notability": "Animated slide decks in plain HTML, with a presenter mode.",
+  "summary": {
+   "vi": "Làm slide thuyết trình bằng HTML, có 36 giao diện, 20 hiệu ứng động và chế độ cho người trình bày. 17 hiệu ứng đã có prompt trong kho.",
+   "en": "Makes slide decks in HTML with 36 themes, 20 animated effects and a presenter mode. 17 effects have a prompt in our library."
+  },
+  "evidence": [
+   "https://github.com/lewislulu/html-ppt-skill"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "code-animation-skill",
+  "kind": "skill",
+  "name": "Code Animation",
+  "url": "https://github.com/krisuuu2/code-animation-skill",
+  "repo": "krisuuu2/code-animation-skill",
+  "author": "krisuuu2",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "canvas",
+   "three"
+  ],
+  "focus": [
+   "showreel",
+   "social-vertical",
+   "3d"
+  ],
+  "install": "git clone https://github.com/krisuuu2/code-animation-skill ~/.claude/skills/code-animation",
+  "license": "MIT",
+  "price": "free",
+  "stars": 26,
+  "installs": null,
+  "last_update": "2026-12-22",
+  "archived": false,
+  "size": "1 skill, 4 finished films",
+  "notability": "Makes the assistant look at its own frames and fix the weakest parts, round after round.",
+  "summary": {
+   "vi": "Làm phim ngắn vẽ hoàn toàn bằng code, trợ lý tự xem khung hình và sửa nhiều vòng. 4 phim mẫu đã có trong kho.",
+   "en": "Makes short films drawn entirely in code; the assistant checks its own frames and fixes them over several rounds. Its 4 films are in our library."
+  },
+  "evidence": [
+   "https://github.com/krisuuu2/code-animation-skill"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "ui-motion-skill",
+  "kind": "skill",
+  "name": "ui-motion",
+  "url": "https://github.com/linyi-ui/ui-motion-skill",
+  "repo": "linyi-ui/ui-motion-skill",
+  "author": "linyi-ui",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "install": "npx skills add https://github.com/linyi-ui/ui-motion-skill",
+  "license": "MIT",
+  "price": "free",
+  "stars": 69,
+  "installs": null,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "1 skill, 313 interaction effects",
+  "notability": "Picks the effect by situation; written in Chinese.",
+  "summary": {
+   "vi": "313 hiệu ứng cho nút, biểu mẫu, danh sách, giỏ hàng, chia theo tình huống. Nội dung viết bằng tiếng Trung.",
+   "en": "313 effects for buttons, forms, lists and carts, sorted by situation. Written in Chinese."
+  },
+  "evidence": [
+   "https://github.com/linyi-ui/ui-motion-skill"
+  ],
+  "checked": "2026-12-24"
  }
 ]

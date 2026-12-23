@@ -2922,5 +2922,86 @@
    "https://github.com/RayVelez27/instalanding.ai"
   ],
   "checked": "2026-12-24"
+ },
+ {
+  "id": "opus-motion-library",
+  "kind": "prompt-repo",
+  "name": "Opus Motion Library",
+  "url": "https://github.com/GovinduSasanka/opus-motion-library",
+  "repo": "GovinduSasanka/opus-motion-library",
+  "author": "Govindu Sasanka",
+  "official": false,
+  "agents": [
+   "claude",
+   "codex",
+   "cursor"
+  ],
+  "engines": [
+   "remotion"
+  ],
+  "focus": [
+   "launch-video",
+   "charts",
+   "kinetic-type"
+  ],
+  "size": "616 motions, 97 transitions, 148 styles",
+  "license": "MIT",
+  "reuse_terms": "MIT; some motions rebuild techniques from other MIT projects",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 94,
+  "last_update": "2026-11-19",
+  "language": [
+   "en"
+  ],
+  "notability": "Ready Remotion shots with settings an assistant can fill in.",
+  "summary": {
+   "vi": "616 cảnh Remotion dựng sẵn: biểu đồ, tiêu đề, bán hàng, bản đồ, thể thao. Kho của chúng tôi có prompt cho 127 cảnh.",
+   "en": "616 ready Remotion shots: charts, titles, shop, maps, sport. 127 of them have a prompt in our library."
+  },
+  "evidence": [
+   "https://github.com/GovinduSasanka/opus-motion-library"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "kokonutui",
+  "kind": "prompt-repo",
+  "name": "Kokonut UI",
+  "url": "https://github.com/kokonut-labs/kokonutui",
+  "repo": "kokonut-labs/kokonutui",
+  "author": "Kokonut Labs",
+  "official": false,
+  "agents": [
+   "claude",
+   "codex",
+   "cursor"
+  ],
+  "engines": [
+   "motion-dev",
+   "html-css"
+  ],
+  "focus": [
+   "ui-animation"
+  ],
+  "size": "Over 100 free components",
+  "license": "MIT",
+  "reuse_terms": "MIT for the free components; Kokonut UI Pro is commercial",
+  "can_adapt": true,
+  "price": "free",
+  "stars": 2523,
+  "last_update": "2026-12-23",
+  "language": [
+   "en"
+  ],
+  "notability": "Installed with one shadcn command.",
+  "summary": {
+   "vi": "Hơn 100 thành phần giao diện miễn phí có chuyển động tự nhiên. Kho của chúng tôi có prompt cho 53 cái.",
+   "en": "Over 100 free interface parts with natural movement. 53 of them have a prompt in our library."
+  },
+  "evidence": [
+   "https://github.com/kokonut-labs/kokonutui"
+  ],
+  "checked": "2026-12-24"
  }
 ]

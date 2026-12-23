@@ -372,6 +372,22 @@
       f("words", ["Chữ hiện ra, mỗi dòng một câu", "Text to show, one per line"], ["XIN CHÀO\nMÙA HÈ", "HELLO\nSUMMER"], { area: 2, opt: 1, m: ["Chữ hiện ra", "Text to show"] }),
       f("scene", ["Muốn đổi hình ảnh gì", "What to change in the picture"], ["Đổi lá vàng thành hoa giấy hồng", "Pink petals instead of autumn leaves"], { area: 2, opt: 1, m: ["Đổi hình ảnh", "Change the picture"] })],
       rules: (c) => [c._("Giữ cách chuyển động và cách người xem điều khiển của mẫu, chỉ đổi những gì tôi ghi ở trên.", "Keep how the template moves and how visitors control it; change only what I wrote above.")] },
+    "opus-motion-library": { fields: [
+      f("words", ["Chữ, tên và con số cần hiện ra, mỗi dòng một ý", "Words, names and numbers to show, one per line"], ["Quán Phở Nhà Mây\nKhai trương 20/10\nGiảm 20% tuần đầu", "Cloud Kitchen\nOpening October 20\n20% off the first week"], { area: 3, m: ["Chữ và số hiện ra", "Text and numbers to show"] }),
+      f("brand", ["Tên hoặc thương hiệu", "Name or brand"], ["Phở Nhà Mây", "Cloud Kitchen"], { half: 1, opt: 1 }), len("6 giây", "6 seconds")],
+      needs: ["Thêm Node.js, miễn phí; trợ lý sẽ chỉ cách cài.", "Also Node.js, which is free; the assistant will show you how to install it."],
+      rules: (c) => [c._("Chỗ nào mẫu cần chữ hoặc số mà tôi chưa đưa thì hỏi tôi, đừng tự bịa.", "If the template needs words or numbers I did not give, ask me. Do not make them up.")] },
+    "code-animation-skill": { fields: [
+      f("scene", ["Nhân vật và câu chuyện ngắn của bạn", "Your subject and short story"], ["Con trâu lội qua đồng lúa, đàn cò bay lên", "A water buffalo wades through rice fields and egrets take off"], { area: 2, m: ["Cảnh", "Scene"] }), len("5 giây", "5 seconds")],
+      needs: ["Thêm Node.js, miễn phí; trợ lý sẽ chỉ cách cài.", "Also Node.js, which is free; the assistant will show you how to install it."],
+      rules: (c) => [c._("Nhân vật trong mẫu chỉ là ví dụ: giữ chất liệu, màu và ánh sáng, thay bằng cảnh của tôi.", "The subject in the template is only an example: keep the material, colours and light, and use my scene.")] },
+    "kokonutui": { samples: 1, fields: [
+      f("words", ["Chữ hiện ra, mỗi dòng một câu", "Text to show, one per line"], ["Đặt bàn\nĐã nhận, hẹn gặp bạn!", "Book a table\nGot it, see you soon!"], { area: 3, opt: 1, m: ["Chữ hiện ra", "Text to show"] }),
+      f("brand", ["Tên thương hiệu", "Brand name"], ["Bếp Nhà Mây", "Cloud Kitchen"], { half: 1, opt: 1 })],
+      note: NOT_WIRED, rules: (c) => [c._("Không mở được mã nguồn theo đường link trong mẫu thì nói cho tôi biết, rồi dựng theo mô tả.", "If you cannot open the source link in the template, tell me, then build it from the description.")] },
+    "html-ppt-skill": { samples: 1, fields: [
+      f("words", ["Tiêu đề hoặc chữ trên slide", "Title or words on the slide"], ["Kết quả năm 2026\nCảm ơn cả đội", "Results for 2026\nThank you, team"], { area: 2, opt: 1, m: ["Chữ trên slide", "Text on the slide"] })],
+      rules: (c) => [c._("Hiệu ứng nằm phía sau, chữ của tôi luôn đọc rõ.", "Keep the effect behind my text, and the text easy to read.")] },
     "lumreels": { fields: [
       f("topic", ["Video nói về gì", "What the video is about"], ["3 mẹo để dành tiền cho người mới đi làm: chuyển 10% ngay ngày lương, ghi chi tiêu mỗi tối, chờ 24 giờ trước khi mua", "3 saving tips for a first job: move 10% on payday, note what you spend each evening, wait 24 hours before buying"], { area: 3, m: ["Video nói về", "What the video is about"] }),
       f("brand", ["Tên kênh hoặc thương hiệu", "Channel or brand"], ["Tiệm Nhà Lá", "Leaf House"], { half: 1, opt: 1, m: ["Kênh hoặc thương hiệu", "Channel or brand"] }),
