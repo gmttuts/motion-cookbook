@@ -119,7 +119,7 @@ const inM = (x, m) => m === "all" || mid(x.model) === m, inK = (x, k) => k === "
 const mk = (x) => `<span class="mk">${MC_LOGO(x.model)}<span>${esc(x.model)}</span></span>`;
 const cover = (x) => { const m = /gpt/i.test(x.model) ? "openai" : /opus|fable|sonnet/i.test(x.model) ? "claude" : ""; if (m) (window.MC_MARKS ||= {})[x.id] = [m]; return window.MC_COVER ? MC_COVER.fill(x) : ""; };
 const pic = (x) => (x.img ? `<img class="bg" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(x.img)}?name=small"><img class="fg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(x.img)}?name=small">` : cover(x));
-const card = (x) => `<article class="is-c" data-id="${x.id}"><div class="is-s${x.tall ? " tall" : ""}">${pic(x)}${x.img ? '<span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-play"/></svg></span>' : ""}</div><h2><a href="${link(x)}" rel="noopener" data-open="${x.id}" aria-haspopup="dialog" title="${esc(tr(x.title))}">${esc(tr(x.title))}</a></h2><div class="is-l">${mk(x)}<span class="is-by">@${esc(x.by)}</span>${x.prompt ? `<button class="btn ghost is-cp" type="button" data-cp="${x.id}" title="${esc(t("copyPrompt"))}" aria-label="${esc(t("copyPrompt"))}: ${esc(tr(x.title))}"><svg class="ic i"><use href="#i-copy"/></svg><svg class="ic d"><use href="#i-check"/></svg></button>` : ""}</div></article>`;
+const card = (x) => `<article class="is-c" data-id="${x.id}"><div class="is-s${x.tall ? " tall" : ""}">${pic(x)}${x.img ? '<span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-play"/></svg></span>' : ""}</div><h2><a href="${link(x)}" rel="noopener" data-open="${x.id}" aria-haspopup="dialog" title="${esc(tr(x.title))}">${esc(tr(x.title))}</a></h2><div class="is-l">${mk(x)}<span class="is-by">@${esc(x.by)}</span>${x.has ? `<button class="btn ghost is-cp" type="button" data-cp="${x.id}" title="${esc(t("copyPrompt"))}" aria-label="${esc(t("copyPrompt"))}: ${esc(tr(x.title))}"><svg class="ic i"><use href="#i-copy"/></svg><svg class="ic d"><use href="#i-check"/></svg></button>` : ""}</div></article>`;
 function chips(el, ids, on, label, n) { $(el).innerHTML = ids.filter((k) => k === "all" || n(k) || k === on).map((k) => `<button type="button" class="chip" data-v="${k}" aria-pressed="${k === on}">${label(k)} <span class="n">${n(k)}</span></button>`).join(""); }
 function render(keep) {
   const L = list();
@@ -155,11 +155,14 @@ ${x.prompt ? `<section class="is-p"><header><h3>${esc(t("isPrompt"))}</h3><butto
   D.scrollTop = 0;
 }
 function open(x, how) {
+  if (!x.why) return void notes().then(() => (x.why ? open(x, how) : (location.href = link(x))));
   fill(x);
   if (!D.open) { D.showModal(); document.documentElement.style.overflow = "hidden"; }
   if (how === "push") { history.pushState({ ...history.state, isPost: 1 }, "", url({ post: x.id })); pushed = true; } else if (how) history.replaceState(history.state, "", url({ post: x.id }));
   $("[data-x]", D).focus({ preventScroll: true });
 }
+// The notes and prompts are the heavy part: they arrive after the cards.
+let got; const notes = () => (got ||= MC.load("inspiration").then((d) => { const M = new Map(d.items.map((x) => [x.id, x])); for (const x of all) { const y = M.get(x.id); if (y) { x.why = y.why; x.prompt = y.prompt; } } }).catch(() => { got = null; }));
 function shut() { if (D.open) D.close(); }
 D.addEventListener("close", () => {
   const id = cur?.id; cur = null; D.innerHTML = ""; document.documentElement.style.overflow = "";
@@ -172,7 +175,7 @@ D.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(-1); else i
 addEventListener("popstate", () => { const x = all.find((p) => p.id === new URLSearchParams(location.search).get("post")); pushed = false; if (x) open(x); else shut(); });
 document.addEventListener("click", (e) => {
   const c = e.target.closest("[data-cp]");
-  if (c) { MC.copyText(tr(all.find((x) => x.id === c.dataset.cp).prompt)).then((ok) => { if (ok) { MC.flashBtn(c); if (!D.open) MC.toast(t("toastPrompt")); } }); return; }
+  if (c) { notes().then(() => MC.copyText(tr(all.find((x) => x.id === c.dataset.cp).prompt))).then((ok) => { if (ok) { MC.flashBtn(c); if (!D.open) MC.toast(t("toastPrompt")); } }); return; }
   const a = e.target.closest("[data-open]");
   if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); open(all.find((x) => x.id === a.dataset.open), "push"); }
 });
@@ -185,6 +188,6 @@ addEventListener("message", (e) => {
 if (window.MC_KEEP) MC_KEEP.shown = () => shown;
 MC.boot("inspiration");
 MC.onLang(() => { render(); if (cur) fill(cur); });
-MC.load("inspiration").then((d) => { all = d.items; if (!KINDS.includes(kind)) kind = "all"; if (!MIDS.includes(model)) model = "all"; render(); const x = all.find((p) => p.id === q.get("post")); if (x) open(x); });
+MC.load("inspiration-list").then((d) => { all = d.items; if (!KINDS.includes(kind)) kind = "all"; if (!MIDS.includes(model)) model = "all"; render(); notes(); const x = all.find((p) => p.id === q.get("post")); if (x) open(x); });
 })();
 </script>

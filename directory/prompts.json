@@ -2133,12 +2133,12 @@
    "3d",
    "showreel"
   ],
-  "size": "2,313 videos; most prompts are guessed from the frames and labelled so",
+  "size": "2,313 videos, 469 with the creator's own prompt; the rest are guessed from the frames and labelled so",
   "license": "MIT",
   "reuse_terms": "MIT covers the repository; the videos come from posts on X",
   "can_adapt": false,
   "price": "free",
-  "stars": 58,
+  "stars": 146,
   "last_update": "2026-12-23",
   "language": [
    "en",
@@ -2149,13 +2149,13 @@
    "Claude Opus 5.6"
   ],
   "summary": {
-   "vi": "Danh sách lớn nhất về Opus 5.6: 2.313 video từ X, video nào cũng có prompt. Phần lớn prompt do kho suy ra từ khung hình và có ghi rõ, không phải lời gốc của tác giả.",
-   "en": "The largest Opus 5.6 list: 2,313 videos from X, each with a prompt. Most prompts were guessed from the frames and are labelled as such, not the creators' words."
+   "vi": "Danh sách lớn nhất về Opus 5.6: 2.313 video từ X, video nào cũng có prompt. 469 prompt là của chính tác giả; số còn lại do kho suy ra từ khung hình và có ghi rõ.",
+   "en": "The largest Opus 5.6 list: 2,313 videos from X, each with a prompt. 469 prompts are the creators' own; the rest were guessed from the frames and are labelled as such."
   },
   "evidence": [
    "https://github.com/KinGao294/awesome-opus5-6-videos"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "yihui-awesome-opus5-6-videos",

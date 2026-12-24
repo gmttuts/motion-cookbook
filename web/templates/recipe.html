@@ -1378,7 +1378,7 @@ Object.assign(MC.S.vi, {
   vietAuto: "tự kiểm, đạt", vietFonts: "tự kiểm font, đạt",
   pSrc: "Nguồn", pUp: "Nguồn gốc", pAssets: "Mã / font / ảnh / âm thanh", pBy: "Làm bởi", pEngLic: "Giấy phép engine", pDemo: "Nội dung demo", pTake: "Gỡ nội dung",
   rounds: (n) => `${n} vòng`, ownPrompt: "prompt tự viết", aCode: "Mã", aFonts: "Font", aImages: "Ảnh", aAudio: "Âm thanh", aFootage: "Video nguồn", aData: "Dữ liệu", none: "không có",
-  ffLic: "fframes dùng giấy phép MIT.", takeTxt: "Mở issue trên GitHub kèm đường dẫn tới mục và lý do; mục sẽ được gỡ trong khi xem xét.",
+  ffLic: "Mã nguồn fframes trên GitHub", takeTxt: "Mở issue trên GitHub kèm đường dẫn tới mục và lý do; mục sẽ được gỡ trong khi xem xét.",
   agJson: "JSON của mục", agMd: "install.md", agReg: "registry-item.json", agEl: "Remotion Element JSON", agCargo: "Cargo.toml", agEntry: "entry.json", agPrompt: "prompt.md",
   agLede: "Agent đọc các tệp này thay cho trang. Plugin Motion Cookbook có công cụ MCP tìm công thức.", agMore: "Dùng với agent →",
   varsH: "Cùng brief trên engine khác", varsP: "Cùng chữ, bố cục và nhịp, dựng trên engine khác. Render trên cùng một máy.", cmpAll: "Xem bảng so sánh",
@@ -1418,7 +1418,7 @@ Object.assign(MC.S.en, {
   vietAuto: "automatic check, passed", vietFonts: "automatic font check, passed",
   pSrc: "Provenance", pUp: "Upstream", pAssets: "Code / fonts / images / audio", pBy: "Made by", pEngLic: "Engine licence", pDemo: "Demo content", pTake: "Takedown",
   rounds: (n) => `${n} iterations`, ownPrompt: "original prompt", aCode: "Code", aFonts: "Fonts", aImages: "Images", aAudio: "Audio", aFootage: "Footage", aData: "Data", none: "none",
-  ffLic: "fframes is MIT licensed.", takeTxt: "Open a GitHub issue with the link to the entry and the reason; it comes down while we review.",
+  ffLic: "fframes source on GitHub", takeTxt: "Open a GitHub issue with the link to the entry and the reason; it comes down while we review.",
   agJson: "Entry JSON", agMd: "install.md", agReg: "registry-item.json", agEl: "Remotion Element JSON", agCargo: "Cargo.toml", agEntry: "entry.json", agPrompt: "prompt.md",
   agLede: "Agents read these files instead of the page. The Motion Cookbook plugin has MCP tools that search the recipes.", agMore: "Use with agents →",
   varsH: "Same brief on other engines", varsP: "Same copy, layout and timing, built on another engine. Rendered on the same machine.", cmpAll: "Open the comparison",
@@ -1519,7 +1519,7 @@ function render() {
           ${up ? `<dt>${esc(t("pUp"))}</dt><dd><a href="${esc(up.url)}" rel="noopener" class="mono" style="font-size:12.5px">${esc(up.repo)}/${esc(up.path)} @ ${esc(up.commit.slice(0, 10))}</a><span class="badge">${esc(up.license)}</span><span>${esc(up.author)}</span>${e.relationship === "adapted" ? ` · <a href="${SITE}/src/${esc(e.id)}/NOTICE.md">NOTICE.md</a>` : ""}${e.attribution ? `<span class="attr" lang="en">${esc(e.attribution)}</span>` : ""}</dd>` : ""}
           <dt>${esc(t("pAssets"))}</dt><dd>${Object.entries(al).map(([k, x]) => `<span class="alic">${esc(alab[k] ? t(alab[k]) : k)} <span class="badge">${esc(x === "none" ? t("none") : x)}</span></span>`).join("")}</dd>
           <dt>${esc(t("pBy"))}</dt><dd class="mono" style="font-size:12.5px">${esc(e.made_by.agent)} · ${esc(e.made_by.model)} · ${esc(t("rounds", e.made_by.iterations))}${e.prompt.kind === "original" ? ` · ${esc(t("ownPrompt"))}` : ""}</dd>
-          ${engLic ? `<dt>${esc(t("pEngLic"))}</dt><dd><a href="${esc(engLic.url)}" rel="noopener">${esc(engLic.name)}</a>${e.engine === "fframes" ? `<span>${esc(t("ffLic"))}</span>` : ""}</dd>` : ""}
+          ${engLic ? `<dt>${esc(t("pEngLic"))}</dt><dd><a href="${esc(engLic.url)}" rel="noopener">${esc(engLic.name)}</a>${e.engine === "fframes" ? ` · <a href="https://github.com/dmtrKovalenko/fframes" rel="noopener">${esc(t("ffLic"))}</a>` : ""}</dd>` : ""}
           <dt>${esc(t("pDemo"))}</dt><dd>${esc(t("fiction"))}</dd>
           <dt>${esc(t("pTake"))}</dt><dd><span>${esc(t("takeTxt"))}</span> <a href="https://github.com/gmttuts/motioncookbook/issues" rel="noopener">github.com/gmttuts/motioncookbook/issues</a></dd>
         </dl>`)}

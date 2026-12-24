@@ -554,6 +554,52 @@
   ]
  },
  {
+  "id": "fframes",
+  "kind": "skill",
+  "name": "fframes",
+  "url": "https://github.com/dmtrKovalenko/fframes",
+  "repo": "dmtrKovalenko/fframes",
+  "author": "Dmitriy Kovalenko (dmtrKovalenko)",
+  "official": true,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "fframes",
+   "svg",
+   "ffmpeg"
+  ],
+  "focus": [
+   "launch-video",
+   "explainer",
+   "captions",
+   "3d"
+  ],
+  "install": "npx skills add https://fframes.studio",
+  "license": "MIT",
+  "price": "free",
+  "stars": 7650,
+  "installs": 4000,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~7,700 stars; ~4,000 installs on skills.sh",
+  "summary": {
+   "vi": "Skill chính thức của fframes, công cụ làm video bằng Rust: motion graphics, giải thích, quảng cáo, 3D, phụ đề và ghép âm thanh, có cửa sổ xem trước để góp ý. Xuất video rất nhanh, nhưng cần cài Rust và FFmpeg nên hợp với lập trình viên hơn.",
+   "en": "The official skill for fframes, a Rust tool for making video from code: motion graphics, explainers, promos, 3D, captions and sound, with a preview window for comments. Renders very fast, but needs Rust and FFmpeg, so it suits developers best."
+  },
+  "evidence": [
+   "https://github.com/dmtrKovalenko/fframes",
+   "https://api.github.com/repos/dmtrKovalenko/fframes",
+   "https://fframes.studio/",
+   "https://skills.sh/site/fframes.studio"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
   "id": "anthropic-slack-gif-creator",
   "kind": "skill",
   "name": "Slack GIF Creator (Anthropic example skills)",
@@ -1383,6 +1429,51 @@
   "checked": "2026-12-19"
  },
  {
+  "id": "huashu-design",
+  "kind": "skill",
+  "name": "Huashu Design",
+  "url": "https://github.com/alchaincyf/huashu-design",
+  "repo": "alchaincyf/huashu-design",
+  "author": "alchaincyf (Huasheng)",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "codex",
+   "cursor",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "hyperframes",
+   "gsap",
+   "html-css"
+  ],
+  "focus": [
+   "launch-video",
+   "explainer",
+   "ui-demo"
+  ],
+  "install": "npx skills add alchaincyf/huashu-design",
+  "license": "MIT",
+  "price": "free",
+  "stars": 32764,
+  "installs": 57900,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~32,800 stars; ~57,900 installs on skills.sh",
+  "summary": {
+   "vi": "Skill thiết kế mạnh về video: phim ra mắt, demo giao diện, video giải thích có lời đọc, kèm nhạc và âm thanh, xuất MP4 60 hình/giây. Làm được cả slide và mẫu app. Video tự gắn dòng tên skill, dặn bỏ là được. Hướng dẫn chủ yếu bằng tiếng Trung.",
+   "en": "A design skill that is strong on video: launch films, interface demos and narrated explainers with music and sound, exported as 60 fps MP4. Also makes slides and app prototypes. Videos carry a small credit unless you ask for none. Its guides are mostly in Chinese."
+  },
+  "evidence": [
+   "https://github.com/alchaincyf/huashu-design",
+   "https://api.github.com/repos/alchaincyf/huashu-design",
+   "https://skills.sh/alchaincyf/huashu-design",
+   "https://github.com/alchaincyf/huashu-design/blob/HEAD/references/modules/motion.md"
+  ],
+  "checked": "2026-12-24"
+ },
+ {
   "id": "huashu-motion",
   "kind": "skill",
   "name": "Huashu Motion",
@@ -2105,6 +2196,54 @@
    "https://www.explainroo.com"
   ],
   "checked": "2026-12-19"
+ },
+ {
+  "id": "motionclone",
+  "kind": "toolkit",
+  "name": "MotionClone",
+  "url": "https://github.com/blixvip/MotionClone",
+  "repo": "blixvip/MotionClone",
+  "author": "blix (blixvip)",
+  "official": false,
+  "agents": [
+   "codex",
+   "chatgpt"
+  ],
+  "engines": [
+   "hyperframes",
+   "gsap",
+   "ffmpeg"
+  ],
+  "focus": [
+   "kinetic-type",
+   "launch-video"
+  ],
+  "install": null,
+  "install_by": {
+   "codex": "git clone https://github.com/blixvip/MotionClone.git → cd MotionClone → codex login → .\\start.ps1"
+  },
+  "license": "MIT",
+  "price": "free",
+  "stars": 768,
+  "installs": null,
+  "last_update": "2026-12-22",
+  "archived": false,
+  "size": "1 app",
+  "notability": "~770 stars",
+  "summary": {
+   "vi": "Ứng dụng trên Windows dựng lại một video mẫu ngắn thành dự án HyperFrames sửa được, rồi phát hai bản cạnh nhau để so. Cần tài khoản ChatGPT có Codex. Kết quả chỉ gần giống; hãy dùng video bạn có quyền.",
+   "en": "A Windows app that rebuilds a short reference video as an editable HyperFrames project, then plays both side by side to compare. Needs a ChatGPT account with Codex. The match is approximate; use videos you have the rights to."
+  },
+  "evidence": [
+   "https://github.com/blixvip/MotionClone",
+   "https://api.github.com/repos/blixvip/MotionClone",
+   "https://github.com/blixvip/MotionClone/blob/main/docs/AGENT-WORKFLOW.md",
+   "https://motionclone.lol"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "account"
+  ]
  },
  {
   "id": "opus-video-skills",

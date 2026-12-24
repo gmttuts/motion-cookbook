@@ -535,6 +535,13 @@
   "credit": "github.com/kajisho5/ffmpeg-skill",
   "fetched": "2026-12-19"
  },
+ "fframes": {
+  "file": "fframes.webp",
+  "source": "readme",
+  "from": "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/fframes-native-player/screenshots/fframes-intro.webp",
+  "credit": "github.com/dmtrKovalenko/fframes",
+  "fetched": "2026-12-24"
+ },
  "figma-motion-skills": {
   "file": "figma-motion-skills.webp",
   "source": "org-logo",
@@ -658,6 +665,13 @@
   "from": "https://repository-images.githubusercontent.com/1406706284/9452a39e-6cc8-453b-99d2-2fc49fcf9e89",
   "credit": "github.com/alchaincyf/huashu-art-motion",
   "fetched": "2026-12-19"
+ },
+ "huashu-design": {
+  "file": "huashu-design.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1215145625/c52b1845-97b5-482e-80e0-649266a5053a",
+  "credit": "github.com/alchaincyf/huashu-design",
+  "fetched": "2026-12-24"
  },
  "huashu-motion": {
   "file": "huashu-motion.webp",
@@ -1074,6 +1088,13 @@
   "from": "https://raw.githubusercontent.com/lovisdotio/motion2code/main/gallery/think-big/poster.gif",
   "credit": "github.com/lovisdotio/motion2code",
   "fetched": "2026-12-19"
+ },
+ "motionclone": {
+  "file": "motionclone.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1363431253/94b86d40-c426-4664-985f-c2cc440b8978",
+  "credit": "github.com/blixvip/MotionClone",
+  "fetched": "2026-12-24"
  },
  "motionmaxxing": {
   "file": "motionmaxxing.webp",

@@ -400,6 +400,8 @@ const dirApi = (d) => ({ ...d, license_group: licenseGroup(d.license) });
 for (const k of KINDS) write(`api/${k}.json`, JSON.stringify({ name: `${config.name.en}: ${k === "skills" ? "motion skills" : "motion prompt collections"}`, url: abs(dirUrl("en", k)), note: "Third-party items. Motion Cookbook links to them and describes them in its own words; their content belongs to their authors.", count: DIR[k].length, items: DIR[k].map(dirApi) }, null, 2) + "\n");
 // Motion made from prompts, found on X: the link to each post, its maker, date and model, our own note and our own prompt. X shows the picture and plays the video.
 write("api/inspiration.json", JSON.stringify({ name: `${config.name.en}: inspiration`, url: abs(routeOf("inspiration", "en")), note: "Posts and videos belong to their makers and are shown by X; only links are kept here. The notes and prompts are written by Motion Cookbook and are not the makers' own prompts.", items: inspiration() }, null, 2) + "\n");
+// What the page needs to draw its cards. The notes and prompts (api/inspiration.json, five times as big) come after the first cards are on screen.
+write("api/inspiration-list.json", JSON.stringify({ items: inspiration().map(({ why, prompt, ...x }) => ({ ...x, has: !!prompt })) }) + "\n");
 // Remotion Element library: a gallery page without payloads (per Remotion's docs) and a Markdown index for agents.
 if (relements.length) write("elements/llms.txt", `# ${config.name.en}: Remotion Elements
 
