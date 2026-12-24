@@ -143,19 +143,21 @@ $("#is-more").addEventListener("click", () => { const n = shown; shown += MORE; 
 
 // The pop-up: X's own player on one side, who/when/which model and a prompt on the other. It has an address of its own (?post=…).
 const theme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+const ours = (x) => x.prompt ? `<section class="is-p"><header><h3>${esc(t("isPrompt"))}</h3><button class="btn primary" type="button" data-cp="${x.id}">${MC.copyLabel(t("copyPrompt"))}</button></header><p class="own">${esc(t("isOwn"))}</p><blockquote>${esc(tr(x.prompt))}</blockquote></section>` : "";
 function fill(x) {
   const L = list(), i = L.indexOf(x), row = (k, v) => `<div><dt>${esc(t(k))}</dt><dd>${v}</dd></div>`, nb = (d, ic, l) => `<button class="btn" type="button" data-go="${d}" title="${esc(t(l))}" aria-label="${esc(t(l))}"${L[i + d] && i >= 0 ? "" : " disabled"}><svg class="ic"><use href="#${ic}"/></svg></button>`;
   cur = x;
   D.innerHTML = `<div class="is-v"><div class="is-f"><a href="${link(x)}" rel="noopener" target="_blank">${esc(t("isOpen"))}</a><iframe title="${esc(t("isFrame", x.name))}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen src="https://platform.twitter.com/embed/Tweet.html?id=${x.id}&dnt=true&hideThread=true&theme=${theme()}&lang=${MC.lang}"></iframe></div></div>
 <div class="is-i"><div class="is-t"><button class="btn" type="button" data-x title="${esc(t("isClose"))}" aria-label="${esc(t("isClose"))}"><svg class="ic"><use href="#i-x"/></svg></button>${nb(-1, "i-left", "isPrev")}${nb(1, "i-right", "isNext")}</div>
-<h2 id="is-dh">${esc(tr(x.title))}</h2><p class="why">${esc(tr(x.why))}</p>
+<h2 id="is-dh">${esc(tr(x.title))}</h2><p class="why">${x.why ? esc(tr(x.why)) : ""}</p>
 <dl>${row("isBy", `${esc(x.name)} <a href="https://x.com/${esc(x.by)}" rel="noopener" target="_blank">@${esc(x.by)}</a>`)}${row("isModel", mk(x))}${row("isDate", date(x))}${row("isKind", esc(t("isK")[x.kind]))}${row("isWhere", x.at === "none" ? esc(t("isAt").none) : `<a href="${link(x)}" rel="noopener" target="_blank">${esc(t("isAt")[x.at])}</a>`)}</dl>
-<a class="btn${x.prompt ? "" : " primary"}" href="${link(x)}" rel="noopener" target="_blank"><svg class="ic"><use href="#i-ext"/></svg><span>${esc(t("isOpen"))}</span></a>
-${x.prompt ? `<section class="is-p"><header><h3>${esc(t("isPrompt"))}</h3><button class="btn primary" type="button" data-cp="${x.id}">${MC.copyLabel(t("copyPrompt"))}</button></header><p class="own">${esc(t("isOwn"))}</p><blockquote>${esc(tr(x.prompt))}</blockquote></section>` : ""}</div>`;
+<a class="btn${x.has ? "" : " primary"}" href="${link(x)}" rel="noopener" target="_blank"><svg class="ic"><use href="#i-ext"/></svg><span>${esc(t("isOpen"))}</span></a>
+${ours(x)}</div>`;
   D.scrollTop = 0;
+  // Opened before the notes came: the post shows at once, our words join it. The player is not touched.
+  if (!x.why) notes().then(() => { if (cur !== x || !x.why || $(".is-p", D)) return; $(".why", D).textContent = tr(x.why); $(".is-i", D).insertAdjacentHTML("beforeend", ours(x)); });
 }
 function open(x, how) {
-  if (!x.why) return void notes().then(() => (x.why ? open(x, how) : (location.href = link(x))));
   fill(x);
   if (!D.open) { D.showModal(); document.documentElement.style.overflow = "hidden"; }
   if (how === "push") { history.pushState({ ...history.state, isPost: 1 }, "", url({ post: x.id })); pushed = true; } else if (how) history.replaceState(history.state, "", url({ post: x.id }));
@@ -175,7 +177,7 @@ D.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(-1); else i
 addEventListener("popstate", () => { const x = all.find((p) => p.id === new URLSearchParams(location.search).get("post")); pushed = false; if (x) open(x); else shut(); });
 document.addEventListener("click", (e) => {
   const c = e.target.closest("[data-cp]");
-  if (c) { notes().then(() => MC.copyText(tr(all.find((x) => x.id === c.dataset.cp).prompt))).then((ok) => { if (ok) { MC.flashBtn(c); if (!D.open) MC.toast(t("toastPrompt")); } }); return; }
+  if (c) { notes().then(() => { const x = all.find((x) => x.id === c.dataset.cp); return x.prompt && MC.copyText(tr(x.prompt)); }).then((ok) => { if (ok) { MC.flashBtn(c); if (!D.open) MC.toast(t("toastPrompt")); } }); return; }
   const a = e.target.closest("[data-open]");
   if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); open(all.find((x) => x.id === a.dataset.open), "push"); }
 });
