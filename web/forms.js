@@ -406,6 +406,11 @@
       f("brand", ["Tên hoặc sản phẩm cần xuất hiện", "Name or product to include"], ["Tiệm Nhà Lá", "Leaf House"], { half: 1, opt: 1, m: ["Tên hoặc sản phẩm", "Name or product"] }), len("5 giây", "5 seconds")],
       needs: ["Thêm Node.js, miễn phí; trợ lý sẽ chỉ cách cài.", "Also Node.js, which is free; the assistant will show you how to install it."],
       rules: (c) => [c._("Ấm trà và chiếc cốc trong mẫu chỉ là ví dụ: giữ nét vẽ, màu và nhịp, thay bằng cảnh của tôi.", "The kettle and cup in the template are only an example: keep the drawing, colours and timing, and use my scene.")] },
+    "explainer-video": { fields: [
+      f("scene", ["Chủ đề video, nói bằng lời của bạn", "What your video is about, in your own words"], ["Vì sao cà phê pha phin nhỏ giọt chậm", "Why drip coffee takes its time"], { area: 2, m: ["Chủ đề của tôi", "My topic"] }),
+      f("words", ["Các ý hoặc số liệu cần có, mỗi dòng một ý", "Points or figures to include, one per line"], ["Hạt xay vừa\nNước 92 độ\nChờ 5 phút", "Medium grind\nWater at 92 °C\nWait 5 minutes"], { area: 3, opt: 1, m: ["Ý và số liệu", "Points and figures"] }), len("24 giây", "24 seconds")],
+      needs: ["Thêm Node.js, Python và FFmpeg, đều miễn phí; trợ lý sẽ chỉ cách cài.", "Also Node.js, Python and FFmpeg, all free; the assistant will show you how to install them."],
+      rules: (c) => [c._("Đặt chủ đề trên vào ô “CHỦ ĐỀ CỦA BẠN” trong mẫu. Câu chuyện của phim mẫu chỉ là ví dụ: giữ phong cách và nhịp.", "Put the topic above in the template's “YOUR TOPIC” slot. The story in the sample film is only an example: keep the look and timing."), c._("Số liệu nào tôi chưa đưa thì hỏi tôi hoặc ghi rõ nguồn, đừng tự bịa.", "If a figure is missing, ask me or name its source. Do not make it up.")] },
     "astra-animation-styles": { native: TALL45, fields: [
       f("scene", ["Ý tưởng của bạn: ai, làm gì, ở đâu", "Your idea: who, does what, where"], ["Chú mèo cam đạp xe giao hoa qua cầu", "An orange cat delivers flowers by bike over a bridge"], { area: 2, m: ["Ý tưởng của tôi", "My idea"] }), len("6 giây, lặp lại", "6 seconds, looping")],
       rules: (c) => [c._("Đặt ý tưởng trên vào ô “Ý TƯỞNG CỦA TÔI” trong mẫu, thay cho phi hành gia.", "Put the idea above in the template's “MY IDEA” slot, instead of the astronaut.")] },

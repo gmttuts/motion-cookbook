@@ -1,4 +1,4 @@
-# The study behind the six film skills
+# The study behind the eight film skills
 
 Made for Motion Cookbook in December 2026. It is a description of films that were published, with a rating by eye. It is not an experiment, and it does not say that a device causes success.
 
@@ -20,7 +20,7 @@ Other galleries were left out because their terms or robots file do not allow au
 - Craft was rated by looking at the same things that are compared below, so part of each difference is built in. Use the tables to decide what to check, not as proof.
 - A better rating did not mean more views: the median launch film rated 4 had about as many views as one rated 3 (75,000 and 77,000).
 - 72 files over 150 MB were skipped, so very long or very large films are slightly under-represented.
-- Strong explainers (32), weak showreels (10) and weak brand films (9) are few. Treat those columns as hints.
+- Strong explainers (32), weak titles (7), weak brand films (9) and weak reels of real work (4) are few. Treat those columns as hints.
 
 "Strong" is craft 4 or 5, "weak" is 1 or 2. Percentages are shares of films, other numbers are medians.
 
@@ -85,7 +85,9 @@ All 26 strong films have a sound track, and the study did not listen to it. The 
 
 ## Showreels: 134 (49 strong, 10 weak)
 
-Usual values: 15 to 46 s long, 28 cuts per minute, a typical shot of 1.8 s, four different grounds, very little stillness (8 %). Strong reels changed ground more and ended on a mark or name in two of three cases. With only 10 weak reels, the study cannot say what makes a reel good. Many short reels in the sample were made by AI from generated shapes and look alike; that is why the skill insists on real work.
+A closer look in December 2026 sorted them by what they are made of. **Only 65 show real work.** 46 are made of generated shapes and words, most of them exactly 15 seconds long; the rest introduce a person, state a point of view or are something else. Before that, all 134 were counted together, which made reels look shorter than they are.
+
+Usual values of the 60 films of real work rated 3 or better: 33 to 62 s long, 33 cuts per minute, a typical shot of 1.4 s, four different grounds, very little stillness (8 %). Six in ten of the strong ones ended on a mark or name, five in ten of the ordinary ones. Only four were rated weak, so the study cannot say what makes a reel good.
 
 ## Logo animations: 154 (34 strong, 36 weak)
 
@@ -121,6 +123,43 @@ What came back again and again: a part seen very large before a small, quiet loc
 
 They usually last 18 to 60 s, use three grounds and about 18 cuts per minute, and 55 % are carried by one shape or object.
 
+## Adverts: 470 (226 strong, 53 weak)
+
+| | Strong | Weak |
+|---|---|---|
+| Length | 30 s | 24 s |
+| Cuts per minute | 16 | 13 |
+| Different grounds | 3 | 2 |
+| One object or figure carries it | 69 % | 23 % |
+| Nothing carries it from start to end | 18 % | 45 % |
+| Ends on the brand, with or without a line or address | 73 % | 43 % |
+| Opens on a claim in words | 9 % | 19 % |
+
+In 229 of them the way of telling was noted too. Strong and weak: one thing that stands for another 15 and 0 of 20; an invented place 13 and 1 of 17; a small scene 20 and 2 of 36; the thing itself 21 and 4 of 38; words 15 and 4 of 39; quick pieces 9 and 3 of 24; several things in one frame 8 and 1 of 14; the product at work 3 and 7 of 21. Offers were the weakest purpose (1 strong and 4 weak of 8). Most come from large brands and studios. Nobody measured what they sold.
+
+## Titles and openers: 126 (69 strong, 7 weak)
+
+Usual values of the 119 films rated 3 or better: 13 to 43 s long, 12 cuts per minute, a typical shot of 3.2 s, three different grounds, almost no stillness (5 %). Strong ones lasted 30 s in the middle. Drawn or flat graphics made up 45 %, mixed material 37 %; one in four was a collage. Drawn scenes were rated strong in 17 of 20, one thing that changes in 11 of 15, a collage in 14 of 23, letters alone in 4 of 13, a single card in 1 of 11.
+
+## A third look: what the films are for
+
+In December 2026, 1,021 films were sorted again by what they do for the viewer: all brand, logo, knowledge, reel and title films that could be read, and 139 launch films and 229 adverts chosen at random. The lists of purposes were drawn from outside sources first (award rules, textbooks, research, makers' practice). Each film was seen as sixteen stills, without sound, by one AI reader; a second one sorted about half of them alone (63 of the adverts, 49 of the titles).
+
+| Group | Films | Same first answer | Same with second answers |
+|---|---|---|---|
+| Launch | 139 | 87 % | 100 % |
+| Knowledge | 85 | 82 % | 96 % |
+| Reels | 134 | 80 % | 93 % |
+| Logo, job | 153 | 91 % | |
+| Logo, family of movement | 153 | 78 % | 95 % |
+| Brand | 155 | 56 % | 94 % |
+| Adverts, purpose | 229 | 84 % | 97 % |
+| Adverts, way of telling | 229 | 76 % | 98 % |
+| Titles, purpose | 126 | 80 % | 94 % |
+| Titles, way of telling | 126 | 82 % | 100 % |
+
+What came out is in `references/directions.md` of each skill. The counts show which kinds exist in two galleries that lean towards graphics and software. They do not show how often clients ask for each, or which works better. Some films appear twice under other names.
+
 ## The ranges in `references/targets.json`
 
-`scripts/measure.mjs` compares a film with the middle half of the films rated 3 or better in its group: 2,521 launch films, 165 explainers, 124 reels, 118 logo animations, 146 brand films, and 47 knowledge films of 15 seconds or more. They say what is usual among decent films. A film may leave a range for a reason.
+`scripts/measure.mjs` compares a film with the middle half of the films rated 3 or better in its group: 2,521 launch films, 165 explainers, 60 films made of real work, 118 logo animations, 146 brand films, 417 adverts, 119 titles, and 47 knowledge films of 15 seconds or more. They say what is usual among decent films. A film may leave a range for a reason.

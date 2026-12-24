@@ -134,7 +134,7 @@
   "reuse_terms": "Videos and their prompts belong to their creators.",
   "can_adapt": false,
   "price": "free",
-  "stars": 1759,
+  "stars": 1763,
   "last_update": "2026-11-30",
   "language": [
    "en"
@@ -149,7 +149,7 @@
    "https://awesomeclaude.ai/opus-video-prompts",
    "https://github.com/webfuse-com/awesome-claude"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "beyond-media-motion-library",
@@ -276,8 +276,8 @@
   "reuse_terms": "Every video and prompt belongs to its creator",
   "can_adapt": false,
   "price": "free",
-  "stars": 17983,
-  "last_update": "2026-12-18",
+  "stars": 18141,
+  "last_update": "2026-12-22",
   "language": [
    "en"
   ],
@@ -292,7 +292,7 @@
    "https://github.com/yihui-dev/awesome-gemini4-argon-videos",
    "https://github.com/yihui-dev/awesome-gpt-astra-6-3"
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-24",
   "models": [
    "Claude Opus 5.5"
   ]
@@ -326,8 +326,8 @@
   "reuse_terms": "inclusion grants no license",
   "can_adapt": false,
   "price": "free",
-  "stars": 376,
-  "last_update": "2026-12-18",
+  "stars": 377,
+  "last_update": "2026-12-24",
   "language": [
    "en",
    "zh"
@@ -341,7 +341,7 @@
    "https://github.com/zhuyansen/awesome-opus-5.5-video",
    "https://jasonzhu.ai/en/prompts/claude-opus-5-5"
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-24",
   "models": [
    "Claude Opus 5.5"
   ]
@@ -373,7 +373,7 @@
   "reuse_terms": "All works and prompts belong to their linked creators.",
   "can_adapt": false,
   "price": "free",
-  "stars": 211,
+  "stars": 214,
   "last_update": "2026-11-13",
   "language": [
    "en",
@@ -387,7 +387,7 @@
   "evidence": [
    "https://github.com/LeaddeOpenLab/awesome-opus-5-5-video-prompts"
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-24",
   "models": [
    "Claude Opus 5.5"
   ]
@@ -420,7 +420,7 @@
   "reuse_terms": null,
   "can_adapt": false,
   "price": "free",
-  "stars": 1133,
+  "stars": 1143,
   "last_update": "2026-11-16",
   "language": [
    "en",
@@ -434,7 +434,7 @@
   "evidence": [
    "https://github.com/athemeroy/awesome-claude-5-5-videos"
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-24",
   "featured": 5,
   "models": [
    "Claude Opus 5.5",
@@ -444,9 +444,9 @@
  {
   "id": "li-evan-awesome-opus-5-5-video-prompts",
   "kind": "prompt-repo",
-  "name": "Awesome Opus 5.5 Video Prompts (Li-Evan)",
-  "url": "https://li-evan.github.io/awesome-opus-5.5-video-prompts/",
-  "repo": "Li-Evan/awesome-opus-5.5-video-prompts",
+  "name": "Awesome AI Video Prompts (Li-Evan)",
+  "url": "https://li-evan.github.io/awesome-ai-video-prompts/",
+  "repo": "Li-Evan/awesome-ai-video-prompts",
   "author": "Li-Evan",
   "official": false,
   "agents": [
@@ -461,29 +461,26 @@
    "explainer",
    "general"
   ],
-  "size": "334 verbatim prompts from 302 creators, each with zh/en translation",
+  "size": "5,509 cases across 70 video models; 870 copy-ready prompts",
   "license": "CC-BY-4.0",
   "reuse_terms": "Prompts, videos and thumbnails belong to their creators",
   "can_adapt": false,
   "price": "free",
-  "stars": 70,
-  "last_update": "2026-12-01",
+  "stars": 72,
+  "last_update": "2026-12-24",
   "language": [
    "en",
    "zh"
   ],
-  "notability": "Every prompt checked against the creator's own post; bilingual; CC BY covers only curation, translations and toolkit.",
+  "notability": "Renamed on 24 December from Awesome Opus 5.5 Video Prompts and widened to every video model; CC BY covers only curation, translations and toolkit.",
   "summary": {
-   "vi": "Prompt chép nguyên văn và đối chiếu với bài đăng gốc, có bản dịch Anh–Trung và bộ công cụ đạo diễn; prompt vẫn thuộc tác giả.",
-   "en": "Prompts copied word for word and checked against the original post, with English–Chinese translations and a director's toolkit; prompts stay the creators'."
+   "vi": "Hơn 5.500 video AI của 70 model, trong đó có video làm bằng code với Claude. 870 prompt chép được ngay, có bản Anh và Trung; mỗi mục dẫn về bài gốc.",
+   "en": "5,500+ AI videos across 70 models, including code-made films with Claude. 870 copy-ready prompts in English and Chinese; every case links to the original post."
   },
   "evidence": [
-   "https://github.com/Li-Evan/awesome-opus-5.5-video-prompts"
+   "https://github.com/Li-Evan/awesome-ai-video-prompts"
   ],
-  "checked": "2026-12-19",
-  "models": [
-   "Claude Opus 5.5"
-  ]
+  "checked": "2026-12-24"
  },
  {
   "id": "guanmo-awesome-ai-motion",
@@ -510,7 +507,7 @@
   "reuse_terms": null,
   "can_adapt": false,
   "price": "free",
-  "stars": 763,
+  "stars": 773,
   "last_update": "2026-11-15",
   "language": [
    "zh",
@@ -524,7 +521,7 @@
   "evidence": [
    "https://github.com/guanmo-ai/awesome-ai-motion"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "joeseesun-opus-video-prompts",
@@ -555,7 +552,7 @@
   "reuse_terms": "所有提示词和视频作品的版权归原作者所有",
   "can_adapt": false,
   "price": "free",
-  "stars": 1446,
+  "stars": 1467,
   "last_update": "2026-09-27",
   "language": [
    "zh",
@@ -569,7 +566,7 @@
   "evidence": [
    "https://github.com/joeseesun/opus-video-prompts"
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-24",
   "models": [
    "Claude Opus 5.5"
   ]
@@ -594,17 +591,17 @@
    "explainer"
   ],
   "size": "491 picks from 1,019 X posts, with prompts where found",
-  "license": "none",
-  "reuse_terms": null,
+  "license": "MIT",
+  "reuse_terms": "MIT covers the repository; prompts and videos belong to the creators of the posts",
   "can_adapt": false,
   "price": "free",
-  "stars": 145,
-  "last_update": "2026-10-26",
+  "stars": 148,
+  "last_update": "2026-12-24",
   "language": [
    "zh",
    "en"
   ],
-  "notability": "Chinese curated list feeding the Skilloop site; no licence; links rather than mirrors videos.",
+  "notability": "Chinese curated list feeding the Skilloop site, checked daily; links rather than mirrors videos.",
   "summary": {
    "vi": "Danh sách tiếng Trung chọn lọc 491 tác phẩm Opus 5.5 từ hơn 1.000 bài đăng X, kèm prompt nếu tìm được; có link sang trang Skilloop.",
    "en": "Chinese list of 491 Opus 5.5 works picked from 1,000+ X posts, with prompts where available; links to the Skilloop site."
@@ -612,7 +609,7 @@
   "evidence": [
    "https://github.com/xianyu110/awesome-claude-opus-5.5"
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-24",
   "models": [
    "Claude Opus 5.5"
   ]
@@ -641,7 +638,7 @@
   "reuse_terms": "All works belong to their original creators.",
   "can_adapt": false,
   "price": "free",
-  "stars": 261,
+  "stars": 262,
   "last_update": "2026-10-26",
   "language": [
    "en",
@@ -655,7 +652,7 @@
   "evidence": [
    "https://github.com/opusvideo/awesome-claude-video"
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-24",
   "models": [
    "Claude Opus 5.5"
   ]
@@ -684,7 +681,7 @@
   "reuse_terms": null,
   "can_adapt": false,
   "price": "free",
-  "stars": 122,
+  "stars": 125,
   "last_update": "2026-10-02",
   "language": [
    "en",
@@ -700,7 +697,7 @@
   "evidence": [
    "https://github.com/TripoGrowthLab/awesome-opus-5-5-prompts"
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-24",
   "models": [
    "Claude Opus 5.5"
   ]
@@ -731,7 +728,7 @@
   "reuse_terms": "The works, posts, covers and videos belong to their authors",
   "can_adapt": false,
   "price": "free",
-  "stars": 740,
+  "stars": 1022,
   "last_update": "2026-12-14",
   "language": [
    "en",
@@ -745,7 +742,7 @@
   "evidence": [
    "https://github.com/flowith-ai/awesome-gpt-6.3-astra"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "mg-styles-15",
@@ -775,8 +772,8 @@
   "reuse_terms": "prompts, docs and films made for this project are released under the MIT License",
   "can_adapt": true,
   "price": "free",
-  "stars": 4975,
-  "last_update": "2026-12-14",
+  "stars": 5072,
+  "last_update": "2026-12-23",
   "language": [
    "en",
    "zh"
@@ -789,7 +786,7 @@
   "evidence": [
    "https://github.com/Vincentwei1021/mg-styles-15"
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-24",
   "featured": 4,
   "models": [
    "Claude Opus 5.5"
@@ -824,7 +821,7 @@
   "reuse_terms": "Docs: CC BY-NC 4.0",
   "can_adapt": false,
   "price": "free",
-  "stars": 30907,
+  "stars": 32882,
   "last_update": "2026-11-26",
   "language": [
    "en",
@@ -839,7 +836,7 @@
    "https://github.com/lemomo-ai/lemo-opuscar",
    "https://lemomo-ai.github.io/lemo-opuscar/"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "godgod126-86-styles-in-motion",
@@ -879,7 +876,7 @@
   "evidence": [
    "https://github.com/GODGOD126/opus-5-5-86-styles-in-motion"
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-24",
   "models": [
    "Claude Opus 5.5"
   ]
@@ -908,7 +905,7 @@
   "reuse_terms": "MIT",
   "can_adapt": true,
   "price": "free",
-  "stars": 3005,
+  "stars": 3077,
   "last_update": "2026-11-25",
   "language": [
    "en",
@@ -925,7 +922,7 @@
    "https://github.com/showheyohtaki/motion-prompt",
    "https://github.com/showheyohtaki/motion-prompt/blob/main/FORMAT.md"
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-24",
   "featured": 3
  },
  {
@@ -952,7 +949,7 @@
   "reuse_terms": "MIT. Use it, change it, ship it.",
   "can_adapt": true,
   "price": "free",
-  "stars": 309,
+  "stars": 312,
   "last_update": "2026-10-27",
   "language": [
    "en"
@@ -965,7 +962,7 @@
   "evidence": [
    "https://github.com/sirioberati/YouTube-AI-Motion-Graphics"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "cindyxu-motion-graphics-prompt-bank",
@@ -1008,7 +1005,7 @@
   "evidence": [
    "https://github.com/cindyxu1030/motion-graphics-prompt-bank"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "apenasdouglas-ai-motion-library",
@@ -1033,7 +1030,7 @@
   "reuse_terms": "Pode usar, copiar, adaptar e redistribuir, inclusive em projeto comercial",
   "can_adapt": true,
   "price": "free",
-  "stars": 99,
+  "stars": 101,
   "last_update": "2026-10-14",
   "language": [
    "pt",
@@ -1047,7 +1044,7 @@
   "evidence": [
    "https://github.com/apenasdouglas/ai-motion-library"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "montaj-turkish",
@@ -1085,7 +1082,7 @@
   "evidence": [
    "https://github.com/muhammedsevimli/montaj"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "lucian-uxui-prompt",
@@ -1110,7 +1107,7 @@
   "reuse_terms": "You can use the elements in personal and commercial projects.",
   "can_adapt": true,
   "price": "free",
-  "stars": 565,
+  "stars": 602,
   "last_update": "2026-11-23",
   "language": [
    "en",
@@ -1124,7 +1121,7 @@
   "evidence": [
    "https://github.com/Seokwoooo/lucian-uxui-prompt"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "adunext-adu-motion-video",
@@ -1152,7 +1149,7 @@
   "reuse_terms": null,
   "can_adapt": false,
   "price": "free",
-  "stars": 1272,
+  "stars": 1303,
   "last_update": "2026-11-14",
   "language": [
    "zh"
@@ -1165,7 +1162,7 @@
   "evidence": [
    "https://github.com/adunext/adu-motion-video"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "motionpromptgallery",
@@ -1204,7 +1201,7 @@
   "evidence": [
    "https://github.com/mikenevermiss/motionpromptgallery"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "motionvideo-xyz",
@@ -1230,8 +1227,8 @@
   "reuse_terms": "Pro agent skill, and Pro prompts are not covered by this license",
   "can_adapt": false,
   "price": "freemium",
-  "stars": 220,
-  "last_update": "2026-12-15",
+  "stars": 224,
+  "last_update": "2026-12-24",
   "language": [
    "en"
   ],
@@ -1244,7 +1241,7 @@
    "https://motionvideo.xyz/",
    "https://github.com/motionvideohq/motionvideo.xyz"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "fliki-claude-motion-graphics",
@@ -1540,8 +1537,8 @@
   "reuse_terms": "Apache 2.0 license, with no per-render fees or commercial-use thresholds.",
   "can_adapt": true,
   "price": "free",
-  "stars": 110231,
-  "last_update": "2026-12-19",
+  "stars": 113294,
+  "last_update": "2026-12-24",
   "language": [
    "en"
   ],
@@ -1554,13 +1551,13 @@
    "https://hyperframes.heygen.com/catalog",
    "https://github.com/heygen-com/hyperframes/blob/main/registry/registry.json"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "hyperframes-showcase",
   "kind": "showcase",
   "name": "HyperFrames Showcase / Launch videos",
-  "url": "https://hyperframes.heygen.com/showcase",
+  "url": "https://hyperframes.heygen.com/examples",
   "repo": null,
   "author": "HeyGen",
   "official": true,
@@ -1626,8 +1623,8 @@
   "reuse_terms": null,
   "can_adapt": true,
   "price": "free",
-  "stars": 20312,
-  "last_update": "2026-12-19",
+  "stars": 20831,
+  "last_update": "2026-12-24",
   "language": [
    "en",
    "zh"
@@ -1640,7 +1637,7 @@
   "evidence": [
    "https://github.com/nexu-io/openmotion"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "open-design-prompts",
@@ -1709,8 +1706,8 @@
   "reuse_terms": null,
   "can_adapt": true,
   "price": "free",
-  "stars": 5035,
-  "last_update": "2026-11-17",
+  "stars": 5057,
+  "last_update": "2026-12-23",
   "language": [
    "en",
    "zh"
@@ -1723,7 +1720,7 @@
   "evidence": [
    "https://github.com/nexu-io/html-video"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "remocn",
@@ -1754,7 +1751,7 @@
   "reuse_terms": null,
   "can_adapt": true,
   "price": "free",
-  "stars": 2247,
+  "stars": 2325,
   "last_update": "2026-12-14",
   "language": [
    "en"
@@ -1768,7 +1765,7 @@
    "https://remocn.dev/",
    "https://github.com/Remocn/remocn"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "scenes-design",
@@ -1972,8 +1969,8 @@
   "reuse_terms": null,
   "can_adapt": false,
   "price": "free",
-  "stars": 89551,
-  "last_update": "2026-12-18",
+  "stars": 90831,
+  "last_update": "2026-12-24",
   "language": [
    "en"
   ],
@@ -1985,7 +1982,7 @@
   "evidence": [
    "https://raw.githubusercontent.com/calesthio/OpenMontage/main/PROMPT_GALLERY.md"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "awesome-code-video",
@@ -2014,7 +2011,7 @@
   "reuse_terms": "Only public, inspectable resources with clear reuse permissions are included.",
   "can_adapt": false,
   "price": "free",
-  "stars": 19,
+  "stars": 20,
   "last_update": "2026-12-16",
   "language": [
    "en",
@@ -2028,7 +2025,7 @@
   "evidence": [
    "https://github.com/imjszhang/awesome-code-video"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-24"
  },
  {
   "id": "motionsites-ai",
@@ -2112,7 +2109,7 @@
    "https://github.com/motionvideohq/awesome-opus-5-6-motion-design",
    "https://motionvideo.xyz/model/opus-5-6"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "kingao294-awesome-opus5-6-videos",
@@ -2138,7 +2135,7 @@
   "reuse_terms": "MIT covers the repository; the videos come from posts on X",
   "can_adapt": false,
   "price": "free",
-  "stars": 146,
+  "stars": 164,
   "last_update": "2026-12-23",
   "language": [
    "en",
@@ -2181,7 +2178,7 @@
   "reuse_terms": "The original works, their stills and the quoted posts belong to their creators",
   "can_adapt": false,
   "price": "free",
-  "stars": 5,
+  "stars": 7,
   "last_update": "2026-12-22",
   "language": [
    "en"
@@ -2197,7 +2194,7 @@
   "evidence": [
    "https://github.com/yihui-dev/awesome-opus5-6-videos"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "flowith-awesome-claude-opus-5-6",
@@ -2224,7 +2221,7 @@
   "reuse_terms": "The works, posts and videos belong to their authors",
   "can_adapt": false,
   "price": "free",
-  "stars": 46,
+  "stars": 52,
   "last_update": "2026-12-14",
   "language": [
    "en",
@@ -2241,7 +2238,7 @@
   "evidence": [
    "https://github.com/flowith-ai/awesome-claude-opus-5.6"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "fengyiqicoder-awesome-opus-5-6",
@@ -2271,7 +2268,7 @@
   "can_adapt": false,
   "price": "free",
   "stars": 13,
-  "last_update": "2026-12-23",
+  "last_update": "2026-12-24",
   "language": [
    "en",
    "zh"
@@ -2287,7 +2284,7 @@
   "evidence": [
    "https://github.com/fengyiqicoder/awesome-opus-5.6"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "jackchen-awesome-claude-opus-5-6-videos",
@@ -2315,7 +2312,7 @@
   "can_adapt": false,
   "price": "free",
   "stars": 3,
-  "last_update": "2026-12-23",
+  "last_update": "2026-12-24",
   "language": [
    "en",
    "zh",
@@ -2332,7 +2329,7 @@
   "evidence": [
    "https://github.com/JackChen-me/awesome-claude-opus-5.6-videos"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "evalcases-awesome-claude-opus-5-6",
@@ -2358,7 +2355,7 @@
   "can_adapt": false,
   "price": "free",
   "stars": 1,
-  "last_update": "2026-12-23",
+  "last_update": "2026-12-24",
   "language": [
    "en"
   ],
@@ -2374,7 +2371,7 @@
    "https://www.evalcases.com/models/claude-opus-5-6",
    "https://github.com/evalcases/awesome-claude-opus-5-6-cases"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "imaginative-prompting-opus-5-6-tests",
@@ -2401,7 +2398,7 @@
   "reuse_terms": "The code is under the MIT License; other people's work keeps its own license",
   "can_adapt": false,
   "price": "free",
-  "stars": 1,
+  "stars": 3,
   "last_update": "2026-12-22",
   "language": [
    "en"
@@ -2420,7 +2417,7 @@
    "https://imaginativeprompting.com/tests/opus-5-6/",
    "https://github.com/Imaginative-Prompting/opus-5-6-tests"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "kodlaciz-opus-5-6-ilk-denemeler",
@@ -2448,7 +2445,7 @@
   "reuse_terms": "The code in this repository is shared under the MIT licence",
   "can_adapt": false,
   "price": "free",
-  "stars": 0,
+  "stars": 1,
   "last_update": "2026-12-22",
   "language": [
    "tr"
@@ -2464,7 +2461,7 @@
   "evidence": [
    "https://github.com/kodlaciz/opus5.6-ilk-denemeler"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "millzach-agent-demos",
@@ -2491,8 +2488,8 @@
   "reuse_terms": "MIT",
   "can_adapt": true,
   "price": "free",
-  "stars": 6,
-  "last_update": "2026-12-23",
+  "stars": 11,
+  "last_update": "2026-12-24",
   "language": [
    "en"
   ],
@@ -2509,7 +2506,7 @@
   "evidence": [
    "https://github.com/millZach/agent-demos"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "snow-globe-film",
@@ -2534,7 +2531,7 @@
   "reuse_terms": "MIT; two textures are CC0",
   "can_adapt": true,
   "price": "free",
-  "stars": 1,
+  "stars": 3,
   "last_update": "2026-12-22",
   "language": [
    "en"
@@ -2550,7 +2547,7 @@
   "evidence": [
    "https://github.com/anstapnever/snow-globe"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "cab-9-chase-film",
@@ -2575,7 +2572,7 @@
   "reuse_terms": "MIT; third-party code keeps its own licenses",
   "can_adapt": true,
   "price": "free",
-  "stars": 37,
+  "stars": 42,
   "last_update": "2026-12-22",
   "language": [
    "en"
@@ -2591,7 +2588,7 @@
   "evidence": [
    "https://github.com/ezjones/cab-9-chase"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "lumreels",
@@ -2622,7 +2619,7 @@
   "reuse_terms": "MIT; style guides are original, thumbnails and demo media are rendered by LumReels itself",
   "can_adapt": true,
   "price": "free",
-  "stars": 987,
+  "stars": 998,
   "last_update": "2026-12-23",
   "language": [
    "vi",
@@ -2637,7 +2634,7 @@
    "https://github.com/lumtekvn/lumreels",
    "https://reels.lumtek.net/"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "cpp-3d-styles",
@@ -2663,7 +2660,7 @@
   "reuse_terms": "MIT for code, recipes and original films; OpenAI and Apple footage excluded",
   "can_adapt": true,
   "price": "free",
-  "stars": 2850,
+  "stars": 2909,
   "last_update": "2026-12-20",
   "language": [
    "en"
@@ -2676,7 +2673,7 @@
   "evidence": [
    "https://github.com/petergpt/cpp-3d-styles"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "jackchen-gpt-6-3-astra-blender",
@@ -2703,8 +2700,8 @@
   "reuse_terms": "CC0 covers the list only; prompts and videos stay with their creators",
   "can_adapt": false,
   "price": "free",
-  "stars": 20,
-  "last_update": "2026-12-23",
+  "stars": 22,
+  "last_update": "2026-12-24",
   "language": [
    "en",
    "zh",
@@ -2718,7 +2715,7 @@
   "evidence": [
    "https://github.com/JackChen-me/awesome-gpt-6.3-astra-blender"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "yihui-gpt-astra-6-3",
@@ -2757,7 +2754,7 @@
   "evidence": [
    "https://github.com/yihui-dev/awesome-gpt-astra-6-3"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "qiushi-gpt-6-3-astra",
@@ -2798,7 +2795,7 @@
   "evidence": [
    "https://github.com/qiushi-dev/awesome-gpt-6.3-astra"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  {
   "id": "astra-animation-styles",
@@ -2949,7 +2946,7 @@
   "reuse_terms": "MIT; some motions rebuild techniques from other MIT projects",
   "can_adapt": true,
   "price": "free",
-  "stars": 94,
+  "stars": 95,
   "last_update": "2026-11-19",
   "language": [
    "en"
@@ -2989,8 +2986,8 @@
   "reuse_terms": "MIT for the free components; Kokonut UI Pro is commercial",
   "can_adapt": true,
   "price": "free",
-  "stars": 2523,
-  "last_update": "2026-12-23",
+  "stars": 2525,
+  "last_update": "2026-12-24",
   "language": [
    "en"
   ],

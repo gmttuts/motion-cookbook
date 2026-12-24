@@ -1,12 +1,12 @@
-// The six film skills. Each one must work alone once installed, so what they share is copied into every folder.
-//   node tools/film-skills.mjs          copies tools/film-skills/shared/ into each skill and checks all six
+// The eight film skills. Each one must work alone once installed, so what they share is copied into every folder.
+//   node tools/film-skills.mjs          copies tools/film-skills/shared/ into each skill and checks all eight
 //   node tools/film-skills.mjs --check  only checks; fails when a copy differs from the shared file (CI)
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), ".."), SHARED = join(ROOT, "tools/film-skills/shared"), SKILLS = join(ROOT, "plugins/motion-cookbook/skills");
-export const FILM_SKILLS = ["launch-video", "saas-explainer", "knowledge-explainer", "showreel", "logo-animation", "brand-motion"];
+export const FILM_SKILLS = ["launch-video", "saas-explainer", "knowledge-explainer", "showreel", "logo-animation", "brand-motion", "advert-video", "title-sequence"];
 const walk = (d) => readdirSync(d).flatMap((f) => (f.startsWith(".") ? [] : statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 
 export function filmSkills(check = false) {

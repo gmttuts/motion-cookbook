@@ -1,6 +1,8 @@
 # Craft: how strong films move from one thing to the next
 
-Shared by the six film skills. The numbers are in `references/study.md`; this file holds what the numbers cannot show, taken from watching the best-rated films half a second at a time. Film names say where a device was seen. Learn the device, never copy the film: not its layout, words, mascot or sequence.
+Shared by the eight film skills. The numbers are in `references/study.md`; this file holds what the numbers cannot show, taken from watching the best-rated films half a second at a time. Film names say where a device was seen. Learn the device, never copy the film: not its layout, words, mascot or sequence.
+
+Lines marked *(from use)* come from making one launch film with these skills in December 2026. They are one trial, not a finding of the study. Where a skill gives a narrower rule than this file, follow the skill. Most examples are films about products. In a film about an idea, a person or a place, read "the mark" as the picture the film ends on, and do not force a claim or a place to go into it.
 
 ## 1. The carrier
 
@@ -42,7 +44,8 @@ Show a part, not a shrunken window. Rebuild the part as live elements at 1.6 to 
 ## 4. Words
 
 - One thought per card. If the picture already says it, delete the words.
-- Set the main line between 60 and 120 px high at 1080p; anything that must be read, 28 px or more.
+- Set the main line between 60 and 120 px high at 1080p; anything that must be read, 28 px or more. A claim of a few words that stands alone on the frame, with no interface, diagram or label beside it, can go to 170 to 230 px *(from use)*.
+- Over a moving picture, calm the picture first, then bring the line: fade what lies behind the words into the ground colour, or clear it away, before the first word lands, and let it come back after the last one leaves. A shadow under the letters is not enough. *(from use)*
 - Build a sentence from two halves: ink for the first, grey or the accent for the second. One accent per film.
 - A list is one line with one word that changes, not five bullets: "Bring code to the canvas from **a frame / a web page / a repository**". (Figma)
 - Hold: a line stays for the time it takes to read it twice at your own pace, never under 1.2 s. Count Vietnamese by syllable: about 4 syllables a second for a line on its own, 3 when something else is moving.
@@ -67,6 +70,15 @@ One set of data runs through the whole film: the same customer, order, date and 
 
 Mark sound on actions, not on every entrance: the press, the arrival, the turn to a new ground, the logo. Music starts at once and ends on the last picture, never with a slow fade over a dead frame. The film must also work muted: most feeds start silent.
 
+How to get there, when the film has music *(from use)*:
+
+1. Choose the track before the shot list is final. Its tempo sets the grid: at 120 beats a minute and 30 fps, one beat is 15 frames. Put the turns of the film on the first beat of a bar. With a voice, the voice sets the time instead.
+2. Look for a track that comes in versions with and without drums. Open without, bring the drums in with the main turn.
+3. One short silence, about half a second, just before that turn. Use it once.
+4. Place each effect so that its loudest moment falls one frame after the picture. For a movement that repeats, take turns between several sounds.
+5. Aim for -16 to -14 LUFS with the peak at -1 dB or lower: `ffmpeg -hide_banner -nostats -i film.mp4 -af ebur128=peak=true:framelog=quiet -f null -`.
+6. Music and sounds need an open licence or one the person has paid for. Measured is not heard: if nobody has listened, say so.
+
 ## 8. The ending
 
 Three beats: the claim (one line), the mark, the place to go. Let the carrier make the mark. Then hold: nothing new moves for at least 1.5 s, 2 to 3 s when there is an address to read. The last frame is the picture people see when the film stops, so it must not be black.
@@ -85,3 +97,45 @@ These were common in the lowest-rated films, or repeated from film to film until
 - One giant word per cut that only names what motion is: MOTION, RHYTHM, TIMING.
 - Invented dashboards, invented customers, invented numbers.
 - Fading to black before the last line has been read.
+
+## 10. A space full of pictures *(from use)*
+
+A deep space made of many pictures earns its place when "how many" or "how much" is the news.
+
+- Fill it with real pictures of the product or the work, moving if possible, not with grey cards or particles.
+- Give the count a meaning the viewer can check: 400 tiles, each worth 10 million views, are 4 billion.
+- One camera move per shot. Let far pictures sink into the ground colour, and keep the middle free when words come.
+- Draw fast moves with motion blur, made from 8 to 16 moments within each frame.
+- End flat: the pictures land as a shape, best of all as the mark.
+
+## 11. When to stop, and what to do when something is missing
+
+Working advice, from trying the skills out.
+
+**At most two stops before a draft:** the direction, then the idea. Put the questions about facts into the same message as the one or the other; do not make a third stop for them. If the person names the direction, only the idea is left.
+
+**The first message is short.** For each direction three things: what it is and when to choose it, the length, and what it would show for *this* person. Number them 1, 2, 3 for the person, whatever letters the skill uses. Ask for material only once, below the list, and only for what is not there. If who watches would change your recommendation, ask that first of all.
+
+**"Don't ask me anything" means no stop at all**, at any later "ask" or "offer" either. Then:
+
+- choose yourself, write down what you did not choose, and go on;
+- list your assumptions at the top of the first reply, the ones that could be wrong first;
+- **leave out** what you do not know and the film can do without; put a visible placeholder in square brackets for what it cannot do without, such as [price] or [quotation from the owner]; a film with a placeholder is a draft and is called one;
+- permissions, approvals and facts that only they can confirm go into a list "before you publish" at the end.
+
+**A file that was promised but is not there** (logo, photos, footage): say so, plan with it, mark ideas as provisional, and do not draw a stand-in that looks real. The name in plain type may hold the place of a logo.
+
+**No way to look things up:** use only what is certain, mark each fact as unchecked in the facts file, and tell the person that the film is a draft until they are checked.
+
+**Dates:** work out the weekday and whether the day has passed. If the weekday and the date do not fit, do not choose one: say it, and show the date without the weekday until it is settled.
+
+## 12. Tall films, for a phone
+
+Working advice; the study measured mostly wide films. For 1080 × 1920 these sizes and places replace those of the skill, which are written for wide films:
+
+- **Built tall, not cropped.** Stack: words above, picture below, or one picture that fills the frame. Never two columns.
+- **Keep words, faces and the mark out of the edges** that the apps cover with their own buttons: about the top tenth, the bottom fifth and the right eighth. The apps change this; look at a test upload.
+- Main words 80 to 140 px, three to five words a line, at most three lines; anything that must be read, 40 px or more.
+- **The first frame is the still that people see while scrolling:** something specific and moving, with the question or the promise readable at once. In the first second nothing fades in.
+- Most people start without sound. With a voice, set its words as captions, one or two short lines, in one fixed place above the covered part. Captions do not count as words on screen.
+- Allow a pause of about a third of a second between spoken sentences when you count the length.

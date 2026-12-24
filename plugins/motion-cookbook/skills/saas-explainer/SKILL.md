@@ -1,28 +1,60 @@
 ---
 name: saas-explainer
-description: Plan, build and review a video that explains how a software product, feature, API or workflow works, in code (HyperFrames, Remotion or any engine that renders HTML or React). Use when someone wants a SaaS explainer, product walkthrough, how-it-works video, onboarding clip, feature demo or a better version of a screen recording. Works from rules drawn from watching released software explainers, strong and weak, with a script that measures the finished film against them. To explain an idea instead of a product use knowledge-explainer, to announce something new and make people want it use launch-video, for a reel of past work use showreel, for a logo animation use logo-animation, for an identity film use brand-motion.
+description: Plan, build and review a video that explains how a software product, feature, API or workflow works, in code (HyperFrames, Remotion or any engine that renders HTML or React). Use when someone wants a SaaS explainer, product walkthrough, how-it-works video, short onboarding clip, feature demo or a better version of a screen recording. Offers four directions to choose from, then works from rules drawn from watching released software explainers, strong and weak, with a script that measures the finished film against them. Not for lessons, courses or staff training that run for many minutes. To explain an idea instead of a product use knowledge-explainer, to announce something new and make people want it use launch-video, for a reel of past work use showreel, for a logo animation use logo-animation, for an identity film use brand-motion.
 license: Apache-2.0
 ---
 
 # SaaS explainer
 
-An explainer has done its job when the viewer can say how the thing works, in their own words, without having seen the product. The usual failure is a recording of a whole screen from beginning to end: everything is shown and nothing is explained.
+An explainer has done its job when the viewer, without having seen the product, can say in their own words what it is, what it does for them or how it works, whichever the film set out to explain. It is short: most run between one and one and a half minutes, few pass two. The usual failure is a recording of a whole screen from beginning to end: everything is shown and nothing is explained.
 
 Read `references/craft.md` before designing scenes. `references/study.md` says where the rules come from and what they cannot tell you.
 
-## 1. Ask, then use the product
+## 1. Look, let the person choose, then use the product
 
-Ask only for what is missing, in one message:
+**Look at the product first**, as far as you can without asking: the link, the screens, the repository, the documentation. Find out what it does and which moment shows it best. If you were given only a name, ask for something to look at.
 
-1. Who watches, and what do they already know?
+### Offer the four directions
+
+An explainer answers one question, and each question makes a different film. The person chooses; do not plan anything before they have. Show all four in one message, in their language and in plain words, as four short blocks rather than this table:
+
+| | Direction | The viewer is asking | Choose it when | Usual length | Needed from the person |
+|---|---|---|---|---|---|
+| **A** | **The whole product** | "What is this, and is it for me?" | Newcomers do not know the product: a home page, a first meeting | 60–110 s | A link or screens, who it is for, the problem it removes |
+| **B** | **One feature or a new version** | "What is new, and what does it do for me?" | One thing is worth showing, or has just come out | 30–90 s | The feature, two to four real examples of what it makes or finds |
+| **C** | **One job from start to result** | "Can it do my job?" | People compare tools, or have the product and are stuck on one task | 45–90 s | The real steps, a test account or a recording |
+| **D** | **How it works** | "Why can it do that?" | The product is technical, hard to picture or hard to believe | 35–95 s | Documentation, someone to check the facts |
+
+1. **For each direction, add one sentence on what the film would show for this product**, with a real feature or task in it. Leave out of the last column what you already have.
+2. **Recommend one** and say why in one sentence. Without other signs: A for the first film a product gets, B when something has just been released. If a direction does not suit the product, say so.
+3. **Wait for the answer.** If your tool has question cards, use one, with the explanation above it.
+
+Do not offer the choice when:
+
+- the request already names the purpose ("show how to export a file"; the word "explainer" alone does not): say which direction it is and its usual length in one line, and go on;
+- the person asked for no questions: take the direction the request names, or else the one you would recommend, answer the questions below yourself, and list these assumptions in your first reply.
+
+**A lesson is a different kind of film.** If the request is for a course, staff training, a full guide to using the software or anything that must run for more than about three minutes, say so before offering anything: its viewer has already decided to learn, and needs every step. This skill has no rules for it. Offer a C film on the task where new people get stuck, or a few of them, one task each, and wait. If they still want the long one, tell them you will make it without this skill's rules.
+
+If they want two directions, make the main one first and the other as a second film. If the aim is to make people want something new more than to understand it, suggest launch-video instead.
+
+**Then open `references/directions.md` and read the section of the chosen direction.** Where it differs from the parts below, it wins.
+
+### Ask for what is still missing
+
+After the choice, in one message, only what you do not know:
+
+1. Who watches, and what do they already know? For C: are they deciding, or will they repeat the steps?
 2. What should they be able to say or do afterwards? One sentence.
-3. Which one task shows the product at its best?
+3. Which feature, task or subject exactly?
 4. What can be shown: a live URL, test account, screens, repository, documentation?
-5. Voice, captions or silent? Which language? Where will it play?
+5. Voice, captions or silent? Which language? Where will it play? That decides the shape of the frame.
 
-Then go through the task yourself in the real product, its documentation or its code, and write every step in `TASK.md`: what the person does, what the product does that cannot be seen, what comes out. Take real labels and realistic values. If you cannot reach the product, say what you are assuming. Never invent a feature, a result or a customer.
+Then go through the task yourself in the real product, its documentation or its code, and write every step in `TASK.md`: what the person does, what the product does that cannot be seen, what comes out, and where each control sits. Take real labels and realistic values. Write the chosen direction at the top. If you cannot reach the product, say what you are assuming. Sample values are fine if you tell the person they are samples. Never invent a feature, a customer or a claim about results.
 
 ## 2. Find the mechanism
+
+*Parts 2 to 4 are written for direction D. A, B and C change them: see `references/directions.md`.*
 
 Between what goes in and what comes out something happens. That is the subject of the film. Write it as one line:
 
@@ -49,7 +81,7 @@ Offer the person two or three bodies with one line each on the start, the middle
 
 ## 4. Write the script
 
-For 30 to 60 seconds, the usual length of the strong ones:
+For direction D:
 
 | Part | Share | What the viewer learns |
 |---|---|---|
@@ -73,7 +105,7 @@ With voice: write the voice first, record or generate it, and set the pictures t
 
 - **Enlarge the part.** A field, a card, a button, a row. In the weak films the whole window filled the frame and its text was too small to read.
 - **Show the whole window once**, for a moment, so that people recognise it later. Say what changed, then leave it.
-- **Take away** what the step does not need: sidebars, other rows, tabs. Keep the layout, labels and radius true to the product, and say so if the interface is simplified.
+- **Take away** what the step does not need: sidebars, other rows, tabs. In direction C, when viewers will repeat the steps, keep whatever helps them find the control. Keep the layout, labels and radius true to the product, and say so if the interface is simplified.
 - **The main line stands above or beside the part** and is much larger than the text inside it. Mark the important word with a plate, an underline or the accent colour.
 - **Typing** types what a real person would type. Do not make the viewer wait for all of it: after the first words, speed up.
 - **The cursor** appears only to cause something, arrives with an ease, waits 0.15 s and presses.
@@ -106,7 +138,7 @@ node scripts/measure.mjs draft.mp4 --type saas --sheet frames.jpg
 1. **Look at `frames.jpg` at phone size.** In every frame: which one thing should I look at? Can I read it?
 2. **Take the words away.** Do the pictures still tell what goes in, what happens and what comes out?
 3. **Take the pictures away.** Do the lines alone make sense, in order?
-4. **Read the numbers.** They show the middle half of the explainers rated 3 of 5 or better. More than the numbers, compare with the list in `references/study.md` of what the strong ones did differently.
+4. **Read the numbers.** They show the middle half of the explainers rated 3 of 5 or better, all directions together and mostly from launch galleries, so an A or C film may well run longer than they say: the lengths in part 1 decide. B is measured in two ways (see its section). More than the numbers, compare with the list in `references/study.md` of what the strong ones did differently.
 5. **Ask someone who does not know the product** to say what it does. If nobody is there, write down what a new viewer would answer after one viewing and compare it with the sentence from step 1.
 6. **Check the facts** against `TASK.md`: labels, values, order of steps, sums.
 
