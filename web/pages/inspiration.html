@@ -22,20 +22,15 @@
 .is-s .pl{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.58);color:#fff;z-index:2}
 .is-s .pl .ic{width:14px;height:14px}
 @media (hover:hover){.is-c:hover .is-s:not(.tall) img{transform:scale(1.03)}}
-.is-c h2{font-size:15.5px;font-weight:650;letter-spacing:-.01em;line-height:1.35;margin-top:10px;padding-right:38px}
+.is-c h2{font-size:15.5px;font-weight:650;letter-spacing:-.01em;line-height:1.4;margin-top:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .is-c h2 a::before{content:"";position:absolute;inset:0;z-index:1;border-radius:var(--r-lg,12px)}
 .is-c h2 a:focus-visible{outline:none}.is-c h2 a:focus-visible::before{outline:2px solid var(--accent);outline-offset:3px}
-.is-l{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:4px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
-.is-l .mk{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:500}
+.is-l{display:flex;align-items:center;gap:7px;min-height:32px;font-size:13.5px;color:var(--ink-2)}
+.is-l .mk{display:inline-flex;align-items:center;gap:6px;flex:none;color:var(--ink);font-weight:500}
 .is-l .mlogo{width:15px;height:15px}
-.is-by{position:relative;z-index:2;display:inline-flex;align-items:center;gap:4px;max-width:100%;min-height:24px;color:var(--ink-2);font-size:13.5px}
-.is-by span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.is-by b{font-weight:400;flex:none}
-.is-by .ic{width:12px;height:12px;flex:none;opacity:.75}
-.is-by:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.is-cp{position:absolute;right:0;z-index:2}
-.is-cpw{position:relative}
-.is-cpw .is-cp{top:8px;width:32px;height:32px;padding:0;border-radius:9px}
+.is-by{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.is-by::before{content:"·";margin-right:7px;color:var(--ink-3)}
+.is-cp{position:relative;z-index:2;flex:none;width:32px;height:32px;min-height:32px;padding:0;margin:0 -8px 0 auto;border-radius:9px}
 .is-cp .d{display:none}.is-cp.copied .d{display:block}.is-cp.copied .i{display:none}
 .is-more{display:flex;justify-content:center;padding:36px 0 0}
 .is-none{padding:48px 0;color:var(--ink-2)}
@@ -87,7 +82,7 @@
 @media (max-width:700px){.pagehead{padding-top:22px}.pagehead h1{font-size:30px}
 .is-bar>[role=group]:not(.is-so){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:0 0 calc(100% + 32px);margin:0 -16px;padding:2px 16px}
 .is-bar>[role=group]:not(.is-so)::-webkit-scrollbar{display:none}.is-bar .chip{flex:none}
-.is-g{grid-template-columns:1fr 1fr;gap:20px 12px}.is-c h2{font-size:14.5px}.is-cpw .is-cp{width:36px;height:36px;min-height:36px}}
+.is-g{grid-template-columns:1fr 1fr;gap:20px 12px}.is-c h2{font-size:14.5px}.is-l{min-height:40px}.is-cp{width:40px;height:40px;min-height:40px;margin-right:-12px}}
 @media (max-width:480px){.is-g{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.is-s img{transition:none}.is-c:hover .is-s img{transform:none!important}}
 </style>
@@ -124,7 +119,7 @@ const inM = (x, m) => m === "all" || mid(x.model) === m, inK = (x, k) => k === "
 const mk = (x) => `<span class="mk">${MC_LOGO(x.model)}<span>${esc(x.model)}</span></span>`;
 const cover = (x) => { const m = /gpt/i.test(x.model) ? "openai" : /opus|fable|sonnet/i.test(x.model) ? "claude" : ""; if (m) (window.MC_MARKS ||= {})[x.id] = [m]; return window.MC_COVER ? MC_COVER.fill(x) : ""; };
 const pic = (x) => (x.img ? `<img class="bg" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(x.img)}?name=small"><img class="fg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(x.img)}?name=small">` : cover(x));
-const card = (x) => `<article class="is-c" data-id="${x.id}"><div class="is-s${x.tall ? " tall" : ""}">${pic(x)}${x.img ? '<span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-play"/></svg></span>' : ""}</div><div class="is-cpw"><h2><a href="${link(x)}" rel="noopener" data-open="${x.id}" aria-haspopup="dialog">${esc(tr(x.title))}</a></h2>${x.prompt ? `<button class="btn ghost is-cp" type="button" data-cp="${x.id}" title="${esc(t("copyPrompt"))}" aria-label="${esc(t("copyPrompt"))}: ${esc(tr(x.title))}"><svg class="ic i"><use href="#i-copy"/></svg><svg class="ic d"><use href="#i-check"/></svg></button>` : ""}<div class="is-l">${mk(x)}<span>${date(x)}</span></div><a class="is-by" href="${link(x)}" rel="noopener" target="_blank" aria-label="@${esc(x.by)}: ${esc(t("isOpen"))}"><span>${esc(x.name)}</span><b>@${esc(x.by)}</b><svg class="ic"><use href="#i-ext"/></svg></a></div></article>`;
+const card = (x) => `<article class="is-c" data-id="${x.id}"><div class="is-s${x.tall ? " tall" : ""}">${pic(x)}${x.img ? '<span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-play"/></svg></span>' : ""}</div><h2><a href="${link(x)}" rel="noopener" data-open="${x.id}" aria-haspopup="dialog" title="${esc(tr(x.title))}">${esc(tr(x.title))}</a></h2><div class="is-l">${mk(x)}<span class="is-by">@${esc(x.by)}</span>${x.prompt ? `<button class="btn ghost is-cp" type="button" data-cp="${x.id}" title="${esc(t("copyPrompt"))}" aria-label="${esc(t("copyPrompt"))}: ${esc(tr(x.title))}"><svg class="ic i"><use href="#i-copy"/></svg><svg class="ic d"><use href="#i-check"/></svg></button>` : ""}</div></article>`;
 function chips(el, ids, on, label, n) { $(el).innerHTML = ids.filter((k) => k === "all" || n(k) || k === on).map((k) => `<button type="button" class="chip" data-v="${k}" aria-pressed="${k === on}">${label(k)} <span class="n">${n(k)}</span></button>`).join(""); }
 function render(keep) {
   const L = list();
