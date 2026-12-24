@@ -1,88 +1,196 @@
-<!-- /inspiration/: films worth studying, played by X from the maker's own post. Nothing is copied here; the notes are ours. Header, footer and shared code come from web/templates/404.html. -->
+<!-- /inspiration/: motion made from prompts, found on X. Every card names its maker and model and leads to the maker's own post. The page keeps only links, our own notes and our own prompts; X shows the picture and plays the video. Header, footer and shared code come from web/templates/404.html. -->
 <style>
 .pagehead{padding:36px 0 0}
 .pagehead h1{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1.12}
 .pagehead .lead{font-size:16px;line-height:1.55;max-width:64ch;margin-top:8px}
-.is-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 24px}
-.is-bar .chip{height:38px;border-radius:19px;padding:0 15px;font-size:14.5px;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink)}
-.is-bar .chip[aria-pressed=true]{background:var(--btn-ink);color:var(--btn-ink-fg);border-color:var(--btn-ink)}
-.is-bar .chip small{font:500 12px var(--mono);opacity:.7}
+.is-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}
+.is-bar+.is-bar{margin:10px 0 24px}
+.is-bar>[role=group]{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
 .is-bar .btn{margin-left:auto}
-.is-cols{display:flex;gap:28px;align-items:flex-start}
-.is-col{flex:1 1 0;min-width:0;display:grid;gap:36px}
-.is-c h2{font-size:18px;font-weight:700;letter-spacing:-.015em;line-height:1.3}
-.is-c p{margin:4px 0 12px;font-size:15px;line-height:1.55;color:var(--ink-2)}
-.is-f{position:relative;min-height:var(--h,440px);border-radius:13px;background:var(--sunken)}
-.is-f iframe{position:relative;z-index:1;display:block;width:100%;height:var(--h,440px);border:0;color-scheme:light}
-.is-f a{position:absolute;inset:0;display:grid;place-items:center;font-size:14.5px;color:var(--ink-3)}
-.is-more{display:flex;justify-content:center;padding:40px 0 0}
+.is-m .chip{height:40px;border-radius:20px;padding:0 15px;font-size:14.5px;font-weight:500;color:var(--ink)}
+.is-m .chip .mlogo{width:17px;height:17px}
+.is-m .chip[aria-pressed=true]{color:var(--btn-ink-fg)}
+.is-m .chip[aria-pressed=true] .mlogo{color:inherit}
+.is-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(264px,1fr));gap:26px 18px}
+.is-c{position:relative;min-width:0}
+.is-s{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r-lg,12px);overflow:hidden;background:var(--sunken);isolation:isolate}
+.is-s::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent);pointer-events:none}
+.is-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.is-s.tall img{object-fit:contain}
+.is-s.tall .bg{object-fit:cover;filter:blur(22px) brightness(.72);transform:scale(1.25)}
+.is-s:not(.tall) .bg{display:none}
+.is-s .pl{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.58);color:#fff;z-index:2}
+.is-s .pl .ic{width:14px;height:14px}
+@media (hover:hover){.is-c:hover .is-s:not(.tall) img{transform:scale(1.03)}}
+.is-c h2{font-size:15.5px;font-weight:650;letter-spacing:-.01em;line-height:1.35;margin-top:10px;padding-right:38px}
+.is-c h2 a::before{content:"";position:absolute;inset:0;z-index:1;border-radius:var(--r-lg,12px)}
+.is-c h2 a:focus-visible{outline:none}.is-c h2 a:focus-visible::before{outline:2px solid var(--accent);outline-offset:3px}
+.is-l{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:4px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.is-l .mk{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:500}
+.is-l .mlogo{width:15px;height:15px}
+.is-by{position:relative;z-index:2;display:inline-flex;align-items:center;gap:4px;max-width:100%;min-height:24px;color:var(--ink-2);font-size:13.5px}
+.is-by span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.is-by b{font-weight:400;flex:none}
+.is-by .ic{width:12px;height:12px;flex:none;opacity:.75}
+.is-by:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.is-cp{position:absolute;right:0;z-index:2}
+.is-cpw{position:relative}
+.is-cpw .is-cp{top:8px;width:32px;height:32px;padding:0;border-radius:9px}
+.is-cp .d{display:none}.is-cp.copied .d{display:block}.is-cp.copied .i{display:none}
+.is-more{display:flex;justify-content:center;padding:36px 0 0}
+.is-none{padding:48px 0;color:var(--ink-2)}
 .is-note{margin:44px 0 72px;font-size:14.5px;line-height:1.6;color:var(--ink-3);max-width:76ch}
 .is-note a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-@media (max-width:700px){.pagehead{padding-top:22px}.pagehead h1{font-size:30px}.is-bar .btn{margin-left:0}}
+/* the pop-up */
+.is-d{width:min(1120px,calc(100vw - 48px));max-width:none;height:min(820px,calc(100dvh - 48px));max-height:none;margin:auto;padding:0;border:0;border-radius:18px;background:var(--surface);color:var(--ink);overflow:hidden;box-shadow:var(--shadow-pop)}
+.is-d[open]{display:grid;grid-template-columns:minmax(0,1fr) 420px}
+.is-d::backdrop{background:var(--scrim)}
+.is-v{overflow-y:auto;background:var(--sunken);padding:28px 24px;overscroll-behavior:contain}
+.is-f{position:relative;width:100%;max-width:550px;margin:0 auto;min-height:var(--h,520px);border-radius:13px;background:var(--surface)}
+.is-f iframe{position:relative;z-index:1;display:block;width:100%;height:var(--h,520px);border:0;color-scheme:light;border-radius:13px}
+.is-f a{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;font-size:14.5px;color:var(--ink-3)}
+.is-i{overflow-y:auto;padding:16px 22px 24px;border-left:1px solid var(--line);overscroll-behavior:contain}
+.is-t{display:flex;gap:6px;align-items:center;margin-bottom:14px}
+.is-t .btn{width:36px;height:36px;padding:0}
+.is-t .btn:first-child{margin-right:auto}
+.is-i h2{font-size:22px;font-weight:750;letter-spacing:-.025em;line-height:1.25}
+.is-i .why{margin-top:8px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.is-i dl{margin:16px 0 0;border-top:1px solid var(--line)}
+.is-i dl>div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.is-bar>.is-so{display:flex;flex:none;flex-wrap:nowrap;gap:0;margin-left:auto;padding:3px;border-radius:999px;background:var(--sunken)}
+.is-so button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--ink-2);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.is-so button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.14)}
+.is-i dt{color:var(--ink-3);flex:none}
+.is-i dd{margin:0;text-align:right;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.is-i dd .mk{display:inline-flex;align-items:center;gap:6px}
+.is-i dd .mlogo{width:16px;height:16px}
+.is-i dd a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.is-i dd a:hover{text-decoration-color:currentColor}
+.is-i>.btn{width:100%;margin-top:14px}
+.is-p{margin-top:22px}
+.is-p header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.is-p h3{font-size:15.5px;font-weight:700}
+.is-p .own{margin-top:4px;font-size:13.5px;line-height:1.5;color:var(--ink-3)}
+.is-p blockquote{margin:10px 0 0;padding:14px 16px;border-radius:12px;background:var(--sunken);font-size:14.5px;line-height:1.65;white-space:pre-line}
+@media (max-width:860px){
+.is-d{width:100vw;height:100dvh;border-radius:0}
+.is-d[open]{display:block;overflow-y:auto}
+.is-v,.is-i{overflow:visible;border:0}
+.is-v{padding:12px}
+.is-t{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;margin:0;padding:5px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow-pop)}
+.is-t .btn{width:44px;height:44px}
+.is-i{padding:16px 16px 92px}
+}
+@media (max-width:1180px){.is-fl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 0;margin:20px 0 22px}.is-bar{display:contents}
+#is-kinds{order:1}.is-bar>.is-so{order:2;margin:2px 0 0}.is-bar .btn{order:3;margin:2px 0 0}
+.is-bar>[role=group]:not(.is-so){flex:0 0 100%}}
+@media (max-width:700px){.pagehead{padding-top:22px}.pagehead h1{font-size:30px}
+.is-bar>[role=group]:not(.is-so){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:0 0 calc(100% + 32px);margin:0 -16px;padding:2px 16px}
+.is-bar>[role=group]:not(.is-so)::-webkit-scrollbar{display:none}.is-bar .chip{flex:none}
+.is-g{grid-template-columns:1fr 1fr;gap:20px 12px}.is-c h2{font-size:14.5px}.is-cpw .is-cp{width:36px;height:36px;min-height:36px}}
+@media (max-width:480px){.is-g{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.is-s img{transition:none}.is-c:hover .is-s img{transform:none!important}}
 </style>
 <main id="main" class="wrap">
   <div class="pagehead"><h1 data-i18n="is.h"></h1><p class="lead" data-i18n="is.p"></p></div>
-  <div class="is-bar"><div id="is-kinds" role="group" data-i18n-attr="aria-label:is.kinds" style="display:contents"></div><a class="btn" id="is-send" rel="noopener" href="https://github.com/gmttuts/motioncookbook/issues/new?template=inspiration.yml"><svg class="ic"><use href="#i-ext"/></svg><span data-i18n="is.send"></span></a></div>
-  <div class="is-cols" id="is-cols"></div>
+  <div class="is-fl">
+  <div class="is-bar is-m"><div id="is-models" role="group" data-i18n-attr="aria-label:is.models"></div><div class="is-so" id="is-sort" role="group" data-i18n-attr="aria-label:is.sort"></div></div>
+  <div class="is-bar"><div id="is-kinds" role="group" data-i18n-attr="aria-label:is.kinds"></div><a class="btn" id="is-send" rel="noopener" href="https://github.com/gmttuts/motioncookbook/issues/new?template=inspiration.yml"><svg class="ic"><use href="#i-ext"/></svg><span data-i18n="is.send"></span></a></div>
+  </div>
+  <div class="is-g" id="is-g"></div>
   <div class="is-more"><button class="btn lg" id="is-more" type="button" hidden></button></div>
   <p class="is-note" id="is-note"></p>
+  <dialog class="is-d" id="is-d" aria-labelledby="is-dh"></dialog>
 </main>
 <script>
 (() => {
-Object.assign(MC.S.vi, { "is.h": "Cảm hứng", "is.p": "Những phim đáng xem kỹ, chọn từ bài đăng gốc của tác giả. Mỗi phim có một điều để học.", "is.kinds": "Loại phim", "is.send": "Gửi phim của bạn",
-  "is.note": 'Video phát trực tiếp từ X và thuộc về tác giả; trang này không lưu bản sao. Bạn là tác giả và muốn gỡ? <a href="https://github.com/gmttuts/motioncookbook/issues/new?template=inspiration.yml" rel="noopener">Báo cho chúng tôi</a>.',
-  isK: { all: "Tất cả", launch: "Phim ra mắt", saas: "Giải thích phần mềm", showreel: "Showreel", brand: "Thương hiệu" }, isMore: (n) => `Xem thêm ${n} phim`, isOpen: "Mở trên X" });
-Object.assign(MC.S.en, { "is.h": "Inspiration", "is.p": "Films worth a close look, picked from their makers' own posts. Each one has something to learn.", "is.kinds": "Kind of film", "is.send": "Submit your film",
-  "is.note": 'Videos are played by X and belong to their makers; this page keeps no copies. Yours, and you want it removed? <a href="https://github.com/gmttuts/motioncookbook/issues/new?template=inspiration.yml" rel="noopener">Tell us</a>.',
-  isK: { all: "All", launch: "Launch films", saas: "Software explainers", showreel: "Showreels", brand: "Brand" }, isMore: (n) => `Show ${n} more`, isOpen: "Open on X" });
-const { $, $$, esc, t } = MC, STEP = 9;
-let all = [], kind = new URLSearchParams(location.search).get("kind") || "all", shown = STEP, cols = 0;
-const list = () => all.filter((x) => kind === "all" || x.kind === kind);
-const src = (x) => `https://platform.twitter.com/embed/Tweet.html?id=${x.id}&dnt=true&hideThread=true&theme=${document.documentElement.dataset.theme === "dark" ? "dark" : "light"}&lang=${MC.lang}`;
-const io = new IntersectionObserver((es) => es.forEach((e) => {
-  if (!e.isIntersecting) return;
-  io.unobserve(e.target);
-  const x = all.find((q) => q.id === e.target.dataset.id), f = document.createElement("iframe");
-  f.title = `${name(x)}, @${x.by}`; f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true; f.src = src(x);
-  e.target.prepend(f);
-}), { rootMargin: "500px" });
-// X tells the page how tall each post is.
-addEventListener("message", (e) => {
-  if (e.origin !== "https://platform.twitter.com") return;
-  const m = e.data && e.data["twttr.embed"], h = m && m.method === "twttr.private.resize" && m.params && m.params[0] && m.params[0].height;
-  if (!h) return;
-  const f = $$(".is-f iframe").find((i) => i.contentWindow === e.source);
-  if (f) f.parentNode.style.setProperty("--h", `${h}px`);
-});
-const want = () => (innerWidth < 700 ? 1 : innerWidth < 1080 ? 2 : 3);
-const name = (x) => x.title[MC.lang] || x.title;
-const card = (x) => `<article class="is-c"><h2>${esc(name(x))}</h2><p>${esc(x.why[MC.lang])}</p><div class="is-f" data-id="${x.id}"><a href="https://x.com/${esc(x.by)}/status/${x.id}" rel="noopener">${esc(t("isOpen"))}</a></div></article>`;
+Object.assign(MC.S.vi, { "is.h": "Cảm hứng từ prompt", "is.p": "Video, cảnh 3D và trang web mọi người làm bằng AI rồi đăng trên X. Bấm vào để xem, biết ai làm, bằng model nào, và chép một prompt để thử.", "is.models": "Model", "is.kinds": "Loại", "is.sort": "Sắp xếp", isS: { top: "Chọn lọc", new: "Mới nhất" }, "is.send": "Gửi bài của bạn",
+  "is.note": 'Hình và video do X hiển thị, thuộc về tác giả; trang này không lưu bản sao. Prompt để chép do Motion Cookbook tự viết. Bạn là tác giả và muốn gỡ bài? <a href="https://github.com/gmttuts/motioncookbook/issues/new?template=inspiration.yml" rel="noopener">Báo cho chúng tôi</a>.',
+  isK: { all: "Mọi loại", launch: "Giới thiệu sản phẩm", explain: "Giải thích", film: "3D và phim ngắn", reel: "Showreel", web: "Trang web", style: "Phong cách vẽ", guide: "Hướng dẫn" }, isAll: "Tất cả", isOther: "Model khác",
+  isAt: { post: "Trong bài đăng", reply: "Ở phần trả lời dưới bài", none: "Không thấy trong bài", guide: "Trong bài viết" },
+  isMore: (n) => `Xem thêm ${n} bài`, isOpen: "Xem bài gốc trên X", isBy: "Tác giả", isModel: "Model", isDate: "Ngày đăng", isKind: "Loại", isWhere: "Prompt gốc", isPrompt: "Prompt để bạn thử", isOwn: "Motion Cookbook viết theo ý tưởng này, không phải prompt của tác giả. Thay phần trong [ngoặc] rồi dán vào Claude hoặc ChatGPT.",
+  isClose: "Đóng", isPrev: "Bài trước", isNext: "Bài sau", isNone: "Chưa có bài nào khớp hai bộ lọc này.", isFrame: (x) => `Bài đăng của ${x} trên X` });
+Object.assign(MC.S.en, { "is.h": "Inspired by prompts", "is.p": "Videos, 3D scenes and websites people made with AI and posted on X. Open one to watch it, see who made it and with which model, and copy a prompt to try.", "is.models": "Model", "is.kinds": "Kind", "is.sort": "Sort", isS: { top: "Picks", new: "Newest" }, "is.send": "Submit your post",
+  "is.note": 'Pictures and videos are shown by X and belong to their makers; this page keeps no copies. The prompts to copy are written by Motion Cookbook. Yours, and you want it removed? <a href="https://github.com/gmttuts/motioncookbook/issues/new?template=inspiration.yml" rel="noopener">Tell us</a>.',
+  isK: { all: "All kinds", launch: "Product films", explain: "Explainers", film: "3D and short films", reel: "Showreels", web: "Websites", style: "Drawn styles", guide: "Guides" }, isAll: "All", isOther: "Other models",
+  isAt: { post: "In the post", reply: "In the replies", none: "Not in the post", guide: "In the article" },
+  isMore: (n) => `Show ${n} more`, isOpen: "See the original post on X", isBy: "Author", isModel: "Model", isDate: "Posted", isKind: "Kind", isWhere: "Original prompt", isPrompt: "A prompt to try", isOwn: "Written by Motion Cookbook from this idea; it is not the author's prompt. Fill in the [brackets], then paste it into Claude or ChatGPT.",
+  isClose: "Close", isPrev: "Previous post", isNext: "Next post", isNone: "No post matches both filters yet.", isFrame: (x) => `Post by ${x} on X` });
+const { $, $$, esc, t } = MC, STEP = 24, KINDS = ["all", "launch", "explain", "film", "reel", "web", "style", "guide"], TOP = ["Opus 5.6", "GPT-6.3 Astra", "Opus 5.5"], D = $("#is-d");
+const q = new URLSearchParams(location.search), mid = (m) => (TOP.includes(m) ? m.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "other"), MIDS = ["all", ...TOP.map(mid), "other"];
+let all = [], kind = q.get("kind") || "all", model = q.get("model") || "all", sort = q.get("sort") === "new" ? "new" : "top", shown = Math.max(STEP, +window.MC_KEEP?.was?.shown || 0), cur = null, pushed = false;
+const tr = (v) => v[MC.lang], link = (x) => `https://x.com/${x.by}/status/${x.id}`, date = (x) => new Date(`${x.date}T00:00:00Z`).toLocaleDateString(MC.lang === "en" ? "en-GB" : "vi-VN", { day: "numeric", month: MC.lang === "en" ? "short" : "numeric", year: "numeric", timeZone: "UTC" });
+const inM = (x, m) => m === "all" || mid(x.model) === m, inK = (x, k) => k === "all" || x.kind === k, list = () => { const L = all.filter((x) => inM(x, model) && inK(x, kind)); return sort === "new" ? L.sort((a, b) => (a.id.length - b.id.length || (a.id < b.id ? -1 : 1)) * -1) : L; };
+const mk = (x) => `<span class="mk">${MC_LOGO(x.model)}<span>${esc(x.model)}</span></span>`;
+const cover = (x) => { const m = /gpt/i.test(x.model) ? "openai" : /opus|fable|sonnet/i.test(x.model) ? "claude" : ""; if (m) (window.MC_MARKS ||= {})[x.id] = [m]; return window.MC_COVER ? MC_COVER.fill(x) : ""; };
+const pic = (x) => (x.img ? `<img class="bg" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(x.img)}?name=small"><img class="fg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(x.img)}?name=small">` : cover(x));
+const card = (x) => `<article class="is-c" data-id="${x.id}"><div class="is-s${x.tall ? " tall" : ""}">${pic(x)}${x.img ? '<span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-play"/></svg></span>' : ""}</div><div class="is-cpw"><h2><a href="${link(x)}" rel="noopener" data-open="${x.id}" aria-haspopup="dialog">${esc(tr(x.title))}</a></h2>${x.prompt ? `<button class="btn ghost is-cp" type="button" data-cp="${x.id}" title="${esc(t("copyPrompt"))}" aria-label="${esc(t("copyPrompt"))}: ${esc(tr(x.title))}"><svg class="ic i"><use href="#i-copy"/></svg><svg class="ic d"><use href="#i-check"/></svg></button>` : ""}<div class="is-l">${mk(x)}<span>${date(x)}</span></div><a class="is-by" href="${link(x)}" rel="noopener" target="_blank" aria-label="@${esc(x.by)}: ${esc(t("isOpen"))}"><span>${esc(x.name)}</span><b>@${esc(x.by)}</b><svg class="ic"><use href="#i-ext"/></svg></a></div></article>`;
+function chips(el, ids, on, label, n) { $(el).innerHTML = ids.filter((k) => k === "all" || n(k) || k === on).map((k) => `<button type="button" class="chip" data-v="${k}" aria-pressed="${k === on}">${label(k)} <span class="n">${n(k)}</span></button>`).join(""); }
 function render(keep) {
-  const L = list(), n = { all: all.length };
-  cols = want();
-  all.forEach((x) => { n[x.kind] = (n[x.kind] || 0) + 1; });
-  $("#is-kinds").innerHTML = ["all", "launch", "saas", "showreel", "brand"].filter((k) => n[k]).map((k) => `<button type="button" class="chip" data-kind="${k}" aria-pressed="${k === kind}">${esc(t("isK")[k])} <small>${n[k]}</small></button>`).join("");
-  if (!keep) $("#is-cols").innerHTML = '<div class="is-col"></div>'.repeat(cols);
-  const C = $$(".is-col"), from = keep ? $$(".is-c").length : 0;
-  L.slice(from, shown).forEach((x, i) => C[(from + i) % cols].insertAdjacentHTML("beforeend", card(x)));
-  $$(".is-f").forEach((f) => { if (!f.querySelector("iframe")) io.observe(f); });
+  const L = list();
+  chips("#is-models", MIDS, model, (k) => (k === "all" ? esc(t("isAll")) : k === "other" ? esc(t("isOther")) : `${MC_LOGO(TOP[MIDS.indexOf(k) - 1])}${TOP[MIDS.indexOf(k) - 1]}`), (k) => all.filter((x) => inM(x, k)).length);
+  chips("#is-kinds", KINDS, kind, (k) => esc(t("isK")[k]), (k) => all.filter((x) => inM(x, model) && inK(x, k)).length);
+  $("#is-sort").innerHTML = ["top", "new"].map((k) => `<button type="button" data-v="${k}" aria-pressed="${k === sort}">${esc(t("isS")[k])}</button>`).join("");
+  const g = $("#is-g"), from = keep ? $$(".is-c", g).length : 0;
+  if (!keep) g.innerHTML = L.length ? "" : `<p class="is-none">${esc(t("isNone"))}</p>`;
+  g.insertAdjacentHTML("beforeend", L.slice(from, shown).map(card).join(""));
   const left = L.length - shown, b = $("#is-more");
   b.hidden = left <= 0; b.textContent = t("isMore", Math.min(STEP, left));
   $("#is-note").innerHTML = t("is.note");
 }
-$("#is-kinds").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-kind]");
-  if (!b) return;
-  kind = b.dataset.kind; shown = STEP;
-  const u = new URL(location);
-  if (kind === "all") u.searchParams.delete("kind"); else u.searchParams.set("kind", kind);
-  history.replaceState(history.state, "", u);
-  render(); $(`#is-kinds [data-kind="${kind}"]`).focus();
+// A picture X no longer serves becomes our own drawn cover.
+$("#is-g").addEventListener("error", (e) => { const s = e.target.closest?.(".is-s"); if (s && e.target.tagName === "IMG" && s.querySelector("img")) s.innerHTML = cover(all.find((x) => x.id === s.parentNode.dataset.id)); }, true);
+const url = (set) => { const u = new URL(location); for (const [k, v] of Object.entries(set)) if (!v || v === "all") u.searchParams.delete(k); else u.searchParams.set(k, v); return u; };
+const pick = (el, f) => $(el).addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; f(b.dataset.v); shown = STEP; history.replaceState(history.state, "", url({ model, kind, sort: sort === "new" ? "new" : "" })); const x = $(el).scrollLeft; render(); $(el).scrollLeft = x; $(`${el} [data-v="${b.dataset.v}"]`).focus({ preventScroll: true }); });
+pick("#is-models", (v) => { model = v; if (!all.some((x) => inM(x, v) && inK(x, kind))) kind = "all"; });
+pick("#is-kinds", (v) => { kind = v; });
+pick("#is-sort", (v) => { sort = v; });
+$("#is-more").addEventListener("click", () => { const n = shown; shown += STEP; render(true); $$(".is-c h2 a")[n]?.focus({ preventScroll: true }); });
+
+// The pop-up: X's own player on one side, who/when/which model and a prompt on the other. It has an address of its own (?post=…).
+const theme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+function fill(x) {
+  const L = list(), i = L.indexOf(x), row = (k, v) => `<div><dt>${esc(t(k))}</dt><dd>${v}</dd></div>`, nb = (d, ic, l) => `<button class="btn" type="button" data-go="${d}" title="${esc(t(l))}" aria-label="${esc(t(l))}"${L[i + d] && i >= 0 ? "" : " disabled"}><svg class="ic"><use href="#${ic}"/></svg></button>`;
+  cur = x;
+  D.innerHTML = `<div class="is-v"><div class="is-f"><a href="${link(x)}" rel="noopener" target="_blank">${esc(t("isOpen"))}</a><iframe title="${esc(t("isFrame", x.name))}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen src="https://platform.twitter.com/embed/Tweet.html?id=${x.id}&dnt=true&hideThread=true&theme=${theme()}&lang=${MC.lang}"></iframe></div></div>
+<div class="is-i"><div class="is-t"><button class="btn" type="button" data-x title="${esc(t("isClose"))}" aria-label="${esc(t("isClose"))}"><svg class="ic"><use href="#i-x"/></svg></button>${nb(-1, "i-left", "isPrev")}${nb(1, "i-right", "isNext")}</div>
+<h2 id="is-dh">${esc(tr(x.title))}</h2><p class="why">${esc(tr(x.why))}</p>
+<dl>${row("isBy", `${esc(x.name)} <a href="https://x.com/${esc(x.by)}" rel="noopener" target="_blank">@${esc(x.by)}</a>`)}${row("isModel", mk(x))}${row("isDate", date(x))}${row("isKind", esc(t("isK")[x.kind]))}${row("isWhere", x.at === "none" ? esc(t("isAt").none) : `<a href="${link(x)}" rel="noopener" target="_blank">${esc(t("isAt")[x.at])}</a>`)}</dl>
+<a class="btn${x.prompt ? "" : " primary"}" href="${link(x)}" rel="noopener" target="_blank"><svg class="ic"><use href="#i-ext"/></svg><span>${esc(t("isOpen"))}</span></a>
+${x.prompt ? `<section class="is-p"><header><h3>${esc(t("isPrompt"))}</h3><button class="btn primary" type="button" data-cp="${x.id}">${MC.copyLabel(t("copyPrompt"))}</button></header><p class="own">${esc(t("isOwn"))}</p><blockquote>${esc(tr(x.prompt))}</blockquote></section>` : ""}</div>`;
+  D.scrollTop = 0;
+}
+function open(x, how) {
+  fill(x);
+  if (!D.open) { D.showModal(); document.documentElement.style.overflow = "hidden"; }
+  if (how === "push") { history.pushState({ ...history.state, isPost: 1 }, "", url({ post: x.id })); pushed = true; } else if (how) history.replaceState(history.state, "", url({ post: x.id }));
+  $("[data-x]", D).focus({ preventScroll: true });
+}
+function shut() { if (D.open) D.close(); }
+D.addEventListener("close", () => {
+  const id = cur?.id; cur = null; D.innerHTML = ""; document.documentElement.style.overflow = "";
+  if (new URLSearchParams(location.search).has("post")) { if (pushed) { pushed = false; history.back(); } else history.replaceState(history.state, "", url({ post: "" })); }
+  $(`.is-c[data-id="${id}"] h2 a`)?.focus({ preventScroll: true });
 });
-$("#is-more").addEventListener("click", () => { shown += STEP; render(true); });
-addEventListener("resize", () => { if (want() !== cols) render(); });
-new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+const go = (d) => { const L = list(), x = L[L.indexOf(cur) + d]; if (x) { open(x, "swap"); const b = $(`[data-go="${d}"]`, D); (b.disabled ? $("[data-x]", D) : b).focus({ preventScroll: true }); } };
+D.addEventListener("click", (e) => { if (e.target === D || e.target.closest("[data-x]")) return shut(); const g = e.target.closest("[data-go]"); if (g) go(+g.dataset.go); });
+D.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(-1); else if (e.key === "ArrowRight") go(1); if (e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) { e.preventDefault(); e.stopPropagation(); } });
+addEventListener("popstate", () => { const x = all.find((p) => p.id === new URLSearchParams(location.search).get("post")); pushed = false; if (x) open(x); else shut(); });
+document.addEventListener("click", (e) => {
+  const c = e.target.closest("[data-cp]");
+  if (c) { MC.copyText(tr(all.find((x) => x.id === c.dataset.cp).prompt)).then((ok) => { if (ok) { MC.flashBtn(c); if (!D.open) MC.toast(t("toastPrompt")); } }); return; }
+  const a = e.target.closest("[data-open]");
+  if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); open(all.find((x) => x.id === a.dataset.open), "push"); }
+});
+// X tells the page how tall the post is.
+addEventListener("message", (e) => {
+  if (e.origin !== "https://platform.twitter.com") return;
+  const m = e.data && e.data["twttr.embed"], h = m && m.method === "twttr.private.resize" && m.params && m.params[0] && m.params[0].height, f = $("iframe", D);
+  if (h && f && f.contentWindow === e.source) f.parentNode.style.setProperty("--h", `${h}px`);
+});
+if (window.MC_KEEP) MC_KEEP.shown = () => shown;
 MC.boot("inspiration");
-MC.load("inspiration").then((d) => { all = d.items; if (kind !== "all" && !all.some((x) => x.kind === kind)) kind = "all"; render(); });
+MC.onLang(() => { render(); if (cur) fill(cur); });
+MC.load("inspiration").then((d) => { all = d.items; if (!KINDS.includes(kind)) kind = "all"; if (!MIDS.includes(model)) model = "all"; render(); const x = all.find((p) => p.id === q.get("post")); if (x) open(x); });
 })();
 </script>

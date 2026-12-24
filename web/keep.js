@@ -14,11 +14,13 @@
     const b = el.getBoundingClientRect(), into = y - b.top;
     return { path, part: into > 0 && b.height ? into / b.height : 0, gap: into > 0 ? 0 : -into };
   }
-  let was = null;
+  let was = null, held = null;
   try { const k = JSON.parse(sessionStorage.getItem(KEY) || "null"); sessionStorage.removeItem(KEY); if (k && k.route === route() && Date.now() - k.at < 20000) was = k; } catch {}
+  // Switched again without scrolling: hand on the same anchor. A new one can sit in a row that wraps differently, and the way back would drift.
+  const still = () => (was?.path && held && Math.abs(scrollY - held[0]) < 2 && innerWidth === held[1] ? { path: was.path, part: was.part, gap: was.gap } : null);
   const K = (window.MC_KEEP = {
     was, shown: null,
-    save() { try { sessionStorage.setItem(KEY, JSON.stringify({ route: route(), at: Date.now(), shown: K.shown?.(), open: [...document.querySelectorAll("main details")].flatMap((d, i) => (d.open ? [i] : [])), ...(scrollY > 4 ? anchor() : {}) })); } catch {} },
+    save() { try { sessionStorage.setItem(KEY, JSON.stringify({ route: route(), at: Date.now(), shown: K.shown?.(), open: [...document.querySelectorAll("main details")].flatMap((d, i) => (d.open ? [i] : [])), ...(scrollY > 4 ? still() || anchor() : {}) })); } catch {} },
   });
   if (!was?.path) return;
   history.scrollRestoration = "manual";
@@ -29,7 +31,7 @@
     if (stop) return;
     const all = document.querySelectorAll("main details"); for (const i of was.open) if (all[i] && !opened.has(i)) { all[i].open = true; opened.add(i); }
     let el = root(), n = 0; for (const i of was.path) { if (!el?.children[i]) break; el = el.children[i]; n++; }
-    if (el && n) { const b = el.getBoundingClientRect(), d = b.top + was.part * b.height - was.gap - line(); if (Math.abs(d) > 1) scrollTo(0, scrollY + d); }
+    if (el && n) { const b = el.getBoundingClientRect(), d = b.top + was.part * b.height - was.gap - line(); if (Math.abs(d) > 1) scrollTo(0, scrollY + d); held = [scrollY, innerWidth]; }
     // The cards of a list arrive a little later: keep looking until the whole path exists, then hold it while the page settles.
     const now = performance.now(); if (n === was.path.length) done ||= now;
     if (done ? now - done > 1200 : now - t0 > 8000) return quit();

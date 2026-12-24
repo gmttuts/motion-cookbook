@@ -1195,7 +1195,7 @@ function hl(text, q) {
 /* ---------- copy + toast ---------- */
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; }
-  catch { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} ta.remove(); return ok; }
+  catch { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; (document.querySelector("dialog[open]") || document.body).append(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} ta.remove(); return ok; }
 }
 function toast(msg) {
   const box = $(".toasts"); if (!box) return;

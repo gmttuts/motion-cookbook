@@ -142,6 +142,8 @@ function patchJs(js, name, ctx) {
   };
   must('const SITE = "../site";', "const SITE = window.MC_BASE || \"\";", "SITE");
   must('let lang = params().get("lang") === "en" ? "en" : "vi";', 'let lang = document.documentElement.lang === "en" ? "en" : "vi";', "lang");
+  // Built pages have their language in the address (/en/…), never in ?lang=: Back and Forward must not switch it.
+  must('window.addEventListener("popstate", () => { const l = params().get("lang") === "en" ? "en" : "vi"; if (l !== lang) { lang = l; applyI18n(); listeners.forEach((f) => f(lang)); } });', "", "popstate");
   must(/function withLang\(href\) \{[\s\S]*?\n\}/, WITHLANG, "withLang");
   must(/function setLang\(l\) \{[\s\S]*?\n\}/, SETLANG, "setLang");
   must(/const THUMBS = new Set\(\[[^\]]*\]\);/, `const THUMBS = new Set(${json(ctx.thumbs)});`, "THUMBS");

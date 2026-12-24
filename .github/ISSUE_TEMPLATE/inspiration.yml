@@ -1,20 +1,21 @@
 name: Cảm hứng · Inspiration
-description: Gửi phim bạn làm, hoặc yêu cầu gỡ phim của bạn · Submit a film you made, or ask to remove yours
+description: Gửi bài bạn đăng trên X, hoặc yêu cầu gỡ bài của bạn · Submit your X post, or ask to remove yours
 title: "[Inspiration] "
 labels: ["inspiration"]
 body:
   - type: markdown
     attributes:
       value: |
-        Trang Cảm hứng phát phim thẳng từ bài đăng trên X của tác giả, không lưu bản sao.
-        The Inspiration page plays films from the maker's own X post. It keeps no copies.
+        Trang Cảm hứng gom video và cảnh 3D làm từ prompt. Mỗi thẻ có tên tác giả, model và link về bài gốc trên X; trang không lưu bản sao video.
+        The Inspiration page collects videos and 3D scenes made from prompts. Every card names its author and model and links to the original X post; the page keeps no copies.
   - type: dropdown
     id: want
     attributes:
       label: Bạn muốn · You want to
       options:
-        - Gửi phim của tôi · Submit my film
-        - Gỡ phim của tôi · Remove my film
+        - Gửi bài của tôi · Submit my post
+        - Gỡ bài của tôi · Remove my post
+        - Sửa thông tin sai · Fix something wrong
     validations:
       required: true
   - type: input
@@ -24,23 +25,31 @@ body:
       placeholder: https://x.com/name/status/123
     validations:
       required: true
+  - type: input
+    id: model
+    attributes:
+      label: Làm bằng model nào · Made with which model
+      placeholder: Opus 5.6, GPT-6.3 Astra, Opus 5.5…
   - type: dropdown
     id: kind
     attributes:
-      label: Loại phim · Kind of film
+      label: Loại · Kind
       options:
-        - Phim ra mắt · Launch film
-        - Giải thích phần mềm · Software explainer
+        - Giới thiệu sản phẩm · Product film
+        - Giải thích · Explainer
+        - 3D và phim ngắn · 3D and short films
         - Showreel
-        - Thương hiệu · Brand
+        - Trang web · Website
+        - Phong cách vẽ · Drawn style
+        - Hướng dẫn · Guide
   - type: textarea
     id: how
     attributes:
-      label: Làm bằng gì, học được gì? · Made with what, and what can people learn?
+      label: Prompt nằm ở đâu, bạn đã làm thế nào? · Where is the prompt, and how did you make it?
   - type: checkboxes
     id: own
     attributes:
       label: Xác nhận · Confirm
       options:
-        - label: Tôi là tác giả hoặc được tác giả cho phép · I made this film or have the maker's permission
+        - label: Tôi là tác giả hoặc được tác giả cho phép · I made this or have the maker's permission
           required: true

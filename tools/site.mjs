@@ -387,14 +387,19 @@ if (PL.items.length) {
 }
 /** directory/inspiration.json, checked: a broken line stops the build. */
 function inspiration() {
-  const L = JSON.parse(readFileSync(join(ROOT, "directory", "inspiration.json"), "utf8")).items, seen = new Set();
-  for (const x of L) if (!/^\d{15,20}$/.test(x.id) || seen.has(x.id) || !/^\w{1,15}$/.test(x.by) || !["launch", "saas", "showreel", "brand"].includes(x.kind) || !x.title || !x.why?.vi || !x.why?.en) throw new Error(`directory/inspiration.json: ${JSON.stringify(x)}`); else seen.add(x.id);
+  const L = JSON.parse(readFileSync(join(ROOT, "directory", "inspiration.json"), "utf8")).items, seen = new Set(), two = (v) => typeof v?.vi === "string" && v.vi.trim() && typeof v?.en === "string" && v.en.trim();
+  for (const x of L) {
+    const bad = !/^\d{15,20}$/.test(x.id) ? "id" : seen.has(x.id) ? "id is there twice" : !/^\w{1,15}$/.test(x.by) ? "by" : !x.name ? "name" : !/^\d{4}-\d\d-\d\d$/.test(x.date) ? "date" : !["launch", "explain", "film", "reel", "web", "style", "guide"].includes(x.kind) ? "kind" : !["post", "reply", "none", "guide"].includes(x.at) ? "at"
+      : !/^(Opus|Fable|Sonnet|Haiku|GPT|Gemini|Grok)\b/.test(x.model || "") ? "model" : x.img && !/^https:\/\/pbs\.twimg\.com\/[\w/.-]+$/.test(x.img) ? "img" : !two(x.title) ? "title" : !two(x.why) ? "why" : x.prompt ? (two(x.prompt) ? "" : "prompt") : x.kind === "guide" ? "" : "prompt";
+    if (bad) throw new Error(`directory/inspiration.json, ${x.id}: ${bad}`);
+    seen.add(x.id);
+  }
   return L;
 }
 const dirApi = (d) => ({ ...d, license_group: licenseGroup(d.license) });
 for (const k of KINDS) write(`api/${k}.json`, JSON.stringify({ name: `${config.name.en}: ${k === "skills" ? "motion skills" : "motion prompt collections"}`, url: abs(dirUrl("en", k)), note: "Third-party items. Motion Cookbook links to them and describes them in its own words; their content belongs to their authors.", count: DIR[k].length, items: DIR[k].map(dirApi) }, null, 2) + "\n");
-// Films worth studying: only the id of each X post, its maker and our own note. The page plays them through X.
-write("api/inspiration.json", JSON.stringify({ name: `${config.name.en}: inspiration`, url: abs(routeOf("inspiration", "en")), note: "Films belong to their makers and are played by X; only links and our own notes are kept here.", items: inspiration() }, null, 2) + "\n");
+// Motion made from prompts, found on X: the link to each post, its maker, date and model, our own note and our own prompt. X shows the picture and plays the video.
+write("api/inspiration.json", JSON.stringify({ name: `${config.name.en}: inspiration`, url: abs(routeOf("inspiration", "en")), note: "Posts and videos belong to their makers and are shown by X; only links are kept here. The notes and prompts are written by Motion Cookbook and are not the makers' own prompts.", items: inspiration() }, null, 2) + "\n");
 // Remotion Element library: a gallery page without payloads (per Remotion's docs) and a Markdown index for agents.
 if (relements.length) write("elements/llms.txt", `# ${config.name.en}: Remotion Elements
 
@@ -689,7 +694,7 @@ const cmpData = (lang) => `<template id="cmp-data">${pairs.map((ids) => `<sectio
     agents: { vi: [`Cách dùng · ${name.vi}`, "Ba bước cho người mới: chọn mẫu, điền nội dung, dán vào trợ lý AI. Cài plugin Claude Code, MCP server, llms.txt và JSON API để agent tìm prompt, skill và công thức motion."], en: [`How to use · ${name.en}`, "Three steps for newcomers: pick a template, fill in your content, paste it into an AI assistant. The Claude Code plugin, MCP server, llms.txt and JSON API that let agents find motion prompts, skills and recipes."] },
     principles: { vi: [`Nguyên lý chuyển động · ${name.vi}`, "Easing, lấy đà, vượt đà, co giãn, so le, dư âm, nhịp nghỉ: mỗi nguyên lý có hình so sánh chạy được, con số để bắt đầu và cách làm trong After Effects."], en: [`Motion principles · ${name.en}`, "Easing, anticipation, overshoot, squash and stretch, stagger, follow-through, holds: each with a live comparison, numbers to start from and how to do it in After Effects."] },
     record: { vi: [`Quay HTML thành video · ${name.vi}`, "Chọn một file HTML, bấm quay, nhận file video để đăng Facebook, TikTok. Chạy ngay trong trình duyệt, file không rời máy bạn."], en: [`Record HTML as a video · ${name.en}`, "Choose an HTML file, press record and get a video you can post. It runs in your browser and the file never leaves your computer."] },
-    inspiration: { vi: [`Cảm hứng · ${name.vi}`, "Phim ra mắt, phim giải thích phần mềm, showreel và phim thương hiệu đáng xem kỹ, phát từ bài gốc của tác giả, kèm điều học được từ mỗi phim."], en: [`Inspiration · ${name.en}`, "Launch films, software explainers, showreels and brand films worth a close look, played from the makers' own posts, with what each one teaches."] },
+    inspiration: { vi: [`Cảm hứng từ prompt · ${name.vi}`, "Video, showreel và cảnh 3D làm bằng Opus 5.6, GPT-6.3 Astra và Opus 5.5 từ prompt: có tên tác giả, model, ngày đăng, link bài gốc trên X và một prompt để bạn thử."], en: [`Inspired by prompts · ${name.en}`, "Videos, showreels and 3D scenes made from prompts with Opus 5.6, GPT-6.3 Astra and Opus 5.5: author, model, date, a link to the original X post and a prompt to try."] },
     saved: { vi: [`Mẫu đã lưu · ${name.vi}`, "Các mẫu bạn đã lưu trong trình duyệt này, gom thành bộ và chia sẻ bằng một đường link."], en: [`Saved templates · ${name.en}`, "Templates saved in this browser, grouped into collections you can share with one link."] },
     about: { vi: [`Giới thiệu, phương pháp, nguồn và giấy phép · ${name.vi}`, "Motion Cookbook thu thập prompt thế nào, làm video xem trước ra sao, và mỗi phần thuộc giấy phép nào."], en: [`About, method, sources and licences · ${name.en}`, "How Motion Cookbook gathers prompts, how the preview videos are made, and which licence covers each part."] },
   };
