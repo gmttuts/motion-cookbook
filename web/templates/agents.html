@@ -744,6 +744,7 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
       <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a>
       <a data-nav="skills" href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a>
       <a data-nav="principles" href="principles.html" data-keep-lang data-i18n="nav.principles">Nguyên lý</a>
+      <a data-nav="inspiration" href="inspiration.html" data-keep-lang data-i18n="nav.inspiration">Cảm hứng</a>
       <a data-nav="agents" href="agents.html" data-keep-lang data-i18n="nav.agents">Cách dùng</a>
     </nav>
     <span class="spacer"></span>
@@ -774,6 +775,7 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
       <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Mẫu</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="principles" href="principles.html" data-keep-lang><span data-i18n="nav.principles">Nguyên lý</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="inspiration" href="inspiration.html" data-keep-lang><span data-i18n="nav.inspiration">Cảm hứng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a href="https://github.com/gmttuts/motioncookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
@@ -820,7 +822,10 @@ code.c{font:500 .88em var(--mono);padding:1px 5px;border-radius:4px;background:v
         <div class="hw-qa">
           <details id="no-app"><summary><h3 data-i18n="q.no-app.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.no-app"></p></details>
           <details id="permission"><summary><h3 data-i18n="q.permission.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.permission"></p></details>
-          <details id="change"><summary><h3 data-i18n="q.change.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.change"></p><ul class="hw-say"><li data-i18n="say.1"></li><li data-i18n="say.2"></li><li data-i18n="say.3"></li><li data-i18n="say.4"></li></ul></details>
+          <details id="change"><summary><h3 data-i18n="q.change.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.change"></p><ul class="hw-say"><li data-i18n="say.1"></li><li data-i18n="say.2"></li><li data-i18n="say.3"></li><li data-i18n="say.4"></li><li data-i18n="say.8"></li><li data-i18n="say.9"></li><li data-i18n="say.10"></li></ul></details>
+          <details id="error"><summary><h3 data-i18n="q.error.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.error"></p><ul class="hw-say"><li data-i18n="say.5"></li><li data-i18n="say.6"></li><li data-i18n="say.7"></li></ul></details>
+          <details id="quota"><summary><h3 data-i18n="q.quota.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.quota"></p></details>
+          <details id="to-video"><summary><h3 data-i18n="q.to-video.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.to-video"></p></details>
           <details id="capcut"><summary><h3 data-i18n="q.capcut.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.capcut"></p></details>
           <details id="accents"><summary><h3 data-i18n="q.accents.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.accents"></p></details>
           <details id="phone"><summary><h3 data-i18n="q.phone.h"></h3><svg class="ic"><use href="#i-chev"/></svg></summary><p class="inl" data-h="q.phone"></p></details>
@@ -980,7 +985,7 @@ const params = () => new URLSearchParams(location.search);
 /* ---------- strings ---------- */
 const S = {
   vi: {
-    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.principles": "Nguyên lý", "foot.principles": "Nguyên lý chuyển động", "nav.agents": "Cách dùng",
+    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.principles": "Nguyên lý", "nav.inspiration": "Cảm hứng", "foot.principles": "Nguyên lý chuyển động", "nav.agents": "Cách dùng",
     "search.btn": "Tìm mẫu, thử “bảng giá”, “nút bấm”", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
     "lang.label": "Ngôn ngữ", "theme.toggle": "Đổi giao diện sáng/tối", "theme.label": "Giao diện", "theme.light": "Sáng", "theme.dark": "Tối", "menu.open": "Mở menu", close: "Đóng",
     "k.move": "chọn", "k.open": "mở", "k.copy": "chép prompt / lệnh cài", "k.scope": "đổi phạm vi", "k.btns": "tới các nút",
@@ -1003,7 +1008,7 @@ const S = {
     noInstall: "Không có lệnh cài một dòng",
   },
   en: {
-    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.principles": "Principles", "foot.principles": "Motion principles", "nav.agents": "How to use",
+    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.principles": "Principles", "nav.inspiration": "Inspiration", "foot.principles": "Motion principles", "nav.agents": "How to use",
     "search.btn": "Search, try “pricing”, “button”", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
     "lang.label": "Language", "theme.toggle": "Toggle light/dark theme", "theme.label": "Theme", "theme.light": "Light", "theme.dark": "Dark", "menu.open": "Open menu", close: "Close",
     "k.move": "select", "k.open": "open", "k.copy": "copy prompt / install", "k.scope": "change scope", "k.btns": "to the buttons",
@@ -1534,7 +1539,11 @@ Object.assign(MC.S.vi, {
   "hw.qa": "Người mới hay hỏi",
   "q.no-app.h": "Chưa có app nào?", "q.no-app": `Cài app ChatGPT trên máy tính rồi chọn Codex: mọi gói đều dùng được, gói miễn phí có giới hạn. <a href="https://learn.chatgpt.com/docs/quickstart" rel="noopener">Cách cài (tiếng Anh)</a>. Chưa muốn cài gì thì chọn một mẫu hiệu ứng web và dán vào khung chat trên web.`,
   "q.permission.h": "Trợ lý xin phép?", "q.permission": "Trợ lý có thể hỏi trước khi tạo file, chạy lệnh hoặc cài công cụ. Đọc rồi bấm đồng ý nếu bạn thấy ổn. Chưa hiểu thì hỏi lại: “Cái này để làm gì, có gỡ ra được không?”",
-  "q.change.h": "Chưa ưng kết quả?", "q.change": "Cứ nhắn tiếp như đang nói chuyện, mỗi lần một hai ý:", "say.1": "chữ to hơn", "say.2": "chậm lại một chút", "say.3": "đổi màu cam sang xanh lá", "say.4": "bỏ dòng chữ cuối",
+  "q.change.h": "Ra xấu, hoặc khác mẫu?", "q.change": "Cứ nhắn tiếp như đang nói chuyện, mỗi lần một hai ý. Chỗ nào chưa ổn thì chụp màn hình gửi kèm:", "say.1": "chữ to hơn", "say.2": "chậm lại một chút", "say.3": "đổi màu cam sang xanh lá", "say.4": "bỏ dòng chữ cuối",
+  "q.error.h": "Trợ lý báo lỗi?", "q.error": "Lỗi giữa chừng là chuyện thường, bạn không làm hỏng gì. Đừng tự sửa file. Chép một câu này gửi cho trợ lý:", "say.5": "Giải thích lỗi bằng tiếng Việt, rồi tự sửa giúp tôi", "say.6": "Tôi không biết gõ lệnh, bạn chạy giúp tôi", "say.7": "Vẫn lỗi. Thử cách khác, đơn giản hơn",
+  "say.8": "Chụp hình từng cảnh ra xem lại, sửa chữ bị đè và bị cắt", "say.9": "Làm sát prompt của mẫu hơn, đừng thêm chi tiết mới", "say.10": "Làm lại từ đầu, giữ nguyên nội dung của tôi",
+  "q.quota.h": "Hết lượt giữa chừng?", "q.quota": "Gói miễn phí có giới hạn. File đã làm vẫn nằm trong thư mục của bạn. Khi có lượt lại, mở đúng thư mục và cuộc chat đó rồi nhắn: “Làm tiếp phần còn dang dở”.",
+  "q.to-video.h": "Có file HTML, cần video để đăng?", "q.to-video": `Facebook và TikTok không nhận file HTML. Mở trang <a href="record.html" data-keep-lang>Quay HTML thành video</a> bằng Chrome hoặc Edge trên máy tính, chọn file rồi bấm quay. File không rời khỏi máy bạn.`,
   "q.capcut.h": "Đưa vào CapCut hoặc PowerPoint?", "q.capcut": "Dùng file MP4. Trong CapCut, thêm file vào dự án như mọi video khác. Trong PowerPoint, chọn Chèn, Video rồi chọn file trên máy. Hiệu ứng web là file HTML nên không chèn được: cần video thì chọn mẫu ghi “Video MP4”.",
   "q.accents.h": "Muốn chữ tiếng Việt đủ dấu?", "q.accents": `Chọn chữ tiếng Việt khi điền mẫu. Lúc xem thử, nhìn kỹ các chữ như “ễ”, “ộ”, “ữ” và ký hiệu ₫. Chữ nào khác nét hoặc mất dấu, nhắn: “Dùng font Be Vietnam Pro và kiểm tra lại dấu”. Font này miễn phí trên <a href="https://fonts.google.com/specimen/Be+Vietnam+Pro" rel="noopener">Google Fonts</a>.`,
   "q.phone.h": "Đang dùng điện thoại?", "q.phone": "Bạn vẫn xem và điền được ở đây. Chép xong, gửi lời nhắn sang máy tính rồi dán ở đó. Nếu chỉ gửi link, nội dung bạn đã điền không đi theo.",
@@ -1628,7 +1637,11 @@ Object.assign(MC.S.en, {
   "hw.qa": "Questions newcomers ask",
   "q.no-app.h": "No app yet?", "q.no-app": `Install the ChatGPT app on your computer and choose Codex: every plan has it, and the free plan has limits. <a href="https://learn.chatgpt.com/docs/quickstart" rel="noopener">How to install it</a>. If you would rather not install anything, pick a web effect and paste it into a chat in your browser.`,
   "q.permission.h": "The assistant asks for permission?", "q.permission": "It may ask before it creates files, runs a command or installs a tool. Read it, then approve if you are happy. Not sure? Ask back: “What is this for, and can I remove it later?”",
-  "q.change.h": "Not happy with the result?", "q.change": "Keep chatting, one or two points at a time:", "say.1": "make the text bigger", "say.2": "slow it down a little", "say.3": "change the orange to green", "say.4": "remove the last line",
+  "q.change.h": "It looks bad, or not like the template?", "q.change": "Keep chatting, one or two points at a time. Send a screenshot of the part you dislike:", "say.1": "make the text bigger", "say.2": "slow it down a little", "say.3": "change the orange to green", "say.4": "remove the last line",
+  "q.error.h": "The assistant shows an error?", "q.error": "Errors along the way are normal and you have not broken anything. Do not edit the files yourself. Send the assistant one of these:", "say.5": "Explain the error in plain words, then fix it for me", "say.6": "I do not know how to type commands, please run it for me", "say.7": "Still failing. Try another, simpler way",
+  "say.8": "Take a picture of each scene, check it, and fix any text that overlaps or is cut off", "say.9": "Stay closer to the template's prompt and do not add new details", "say.10": "Start over, but keep my content",
+  "q.quota.h": "Ran out of messages halfway?", "q.quota": "Free plans have limits. The files made so far are still in your folder. When your limit resets, open the same folder and chat, and write: “Carry on from where you stopped”.",
+  "q.to-video.h": "Have an HTML file, need a video to post?", "q.to-video": `Facebook and TikTok do not take HTML files. Open <a href="record.html" data-keep-lang>Record HTML as a video</a> in Chrome or Edge on a computer, choose the file and press record. The file never leaves your computer.`,
   "q.capcut.h": "Using it in CapCut or PowerPoint?", "q.capcut": "Use the MP4 file. In CapCut, add it to your project like any other video. In PowerPoint, choose Insert, Video and pick the file on your computer. A web effect is an HTML file, so it can't be inserted: if you need a video, pick a template marked “MP4 video”.",
   "q.accents.h": "Want text in Vietnamese or another language?", "q.accents": `Choose the on-screen language when you fill in the template. In the preview, look closely at accented letters and currency signs. If one looks different or loses its accent, write: “Use a font that covers this language and check the accents again”. For Vietnamese, <a href="https://fonts.google.com/specimen/Be+Vietnam+Pro" rel="noopener">Be Vietnam Pro</a> is free.`,
   "q.phone.h": "On a phone?", "q.phone": "You can still browse and fill in templates here. After you copy, send the message to your computer and paste it there. If you send only the link, what you filled in does not go with it.",

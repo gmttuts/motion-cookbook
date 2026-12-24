@@ -1,0 +1,85 @@
+{
+ "source": "demo/index.html",
+ "sha1": "f1d0ae00a25716d33d4983fe5d94b0d96e16d82d",
+ "rows": [
+  {
+   "what": "item",
+   "prop": "scale",
+   "at": 0,
+   "dur": 0.9,
+   "ease": "expo.out"
+  },
+  {
+   "what": "tier1",
+   "prop": "y, scaleY",
+   "at": 0.1,
+   "dur": 0.5,
+   "ease": "bounce.out"
+  },
+  {
+   "what": "tier2",
+   "prop": "y",
+   "at": 0.25,
+   "dur": 0.6,
+   "ease": "bounce.out"
+  },
+  {
+   "what": "cherry",
+   "prop": "scale",
+   "at": 0.9,
+   "dur": 0.35,
+   "ease": "back.out(1.7)",
+   "stagger": 0.09,
+   "n": 4
+  },
+  {
+   "what": "old",
+   "prop": "opacity, y",
+   "at": 1.4,
+   "dur": 0.45,
+   "ease": "expo.out"
+  },
+  {
+   "what": "strike",
+   "prop": "scaleX",
+   "at": 2.2,
+   "dur": 0.35,
+   "ease": "power2.inOut"
+  },
+  {
+   "what": "now",
+   "prop": "opacity, y",
+   "at": 2.5,
+   "dur": 0.45,
+   "ease": "expo.out"
+  },
+  {
+   "what": "value",
+   "prop": "v",
+   "at": 2.55,
+   "dur": 0.9,
+   "ease": "power2.out"
+  },
+  {
+   "what": "badge",
+   "prop": "scale, rotation",
+   "at": 3.5,
+   "dur": 0.45,
+   "ease": "back.out(1.7)"
+  },
+  {
+   "what": "pct",
+   "prop": "scale",
+   "at": 3.5,
+   "dur": 0.45,
+   "ease": "back.out(1.7)"
+  },
+  {
+   "what": "until",
+   "prop": "opacity, y",
+   "at": 4.2,
+   "dur": 0.45,
+   "ease": "expo.out"
+  }
+ ]
+}

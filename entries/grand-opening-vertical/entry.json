@@ -1,0 +1,203 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "grand-opening-vertical",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Khai trương tiệm",
+    "en": "Grand opening"
+  },
+  "summary": {
+    "vi": "Video dọc báo khai trương: mái hiên bung ra, bánh lên kệ, ưu đãi hiện lên rồi cửa mở đúng lúc hiện ngày và địa chỉ.",
+    "en": "A vertical video that announces an opening: the awning unrolls, bread fills the shelves, the offer appears, and the door opens as the date and address come up."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Khung dọc 1080×1920, nền màu kem. Trên cùng là chữ \"Khai trương\" và tên tiệm, có ngay từ khung đầu. Bên dưới là mặt tiền vẽ phẳng: mái hiên sọc bung ra, chín món bánh lần lượt lên ba kệ. Chữ đổi sang \"Giảm 20%\", rồi sang ngày, giờ và địa chỉ; cùng lúc cửa mở, ánh đèn đổ ra vỉa hè.",
+      "en": "A 1080×1920 vertical frame on cream. \"Grand opening\" and the shop name are at the top from the first frame. Below is a flat drawing of a shopfront: a striped awning unrolls and nine bakes fill three shelves one by one. The words change to \"20% off\", then to the day, time and address, as the door opens and light falls on the pavement."
+    },
+    "what_to_change": {
+      "vi": "Tên tiệm, màu nhấn và ngôn ngữ là biến; ưu đãi, ngày giờ, địa chỉ nằm trong bảng COPY ở đầu script. Tiệm không bán bánh thì thay các hình trên kệ bằng món của bạn.",
+      "en": "Shop name, accent colour and language are variables; the offer, date and address are in the COPY table at the top of the script. If you do not sell bread, replace the drawings on the shelves with your own goods."
+    },
+    "how_built": {
+      "vi": "Mọi hình đều vẽ bằng SVG, không dùng ảnh. Mỗi vạt mái hiên và mỗi món bánh là một nhóm riêng nên hiện so le được. Cánh cửa thu hẹp quanh bản lề để giả góc mở.",
+      "en": "Everything is drawn in SVG, with no pictures. Each strip of the awning and each bake is its own group, so they can come in one after another. The door narrows around its hinge to look as if it swings open."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Tiệm bánh, quán ăn, cửa hàng nhỏ sắp mở",
+      "Khai trương chi nhánh, mở lại sau sửa chữa",
+      "Đăng Facebook, TikTok, Reels, Zalo"
+    ],
+    "en": [
+      "Bakeries, eateries and small shops about to open",
+      "A new branch, or reopening after works",
+      "Facebook, TikTok, Reels"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Lịch khai trương nhiều ngày: một video chỉ nên nói một ngày",
+      "Màn hình ngang trong tiệm (cần bố cục khác)"
+    ],
+    "en": [
+      "A programme over many days: one video should give one date",
+      "Landscape screens in the shop (they need another layout)"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Tên tiệm",
+      "Ngày, giờ mở cửa và địa chỉ",
+      "Ưu đãi khai trương, nếu có",
+      "Ảnh mặt tiền hoặc món, nếu muốn thay hình vẽ"
+    ],
+    "en": [
+      "Shop name",
+      "Opening day, time and address",
+      "The opening offer, if any",
+      "A photo of the shop or its goods, if you want to replace the drawing"
+    ]
+  },
+  "tags": [
+    "grand-opening",
+    "shop",
+    "food",
+    "bakery",
+    "promo",
+    "vertical",
+    "svg"
+  ],
+  "video_type": [
+    "feature"
+  ],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Hình vẽ SVG và chữ HTML chạy trên một dòng thời gian: đổi tên, ngày, địa chỉ rồi xuất lại là có video mới.",
+    "en": "SVG drawings and HTML text on one timeline: change the name, date and address, export again, and you have a new video."
+  },
+  "engine_version": "0.10.49",
+  "libraries": [
+    "gsap@3.15.0"
+  ],
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_s": 8.5,
+    "aspect": "9:16"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "shop",
+      "type": "string",
+      "default": "",
+      "label": {
+        "vi": "Tên tiệm (để trống: Tiệm Bánh Mây)",
+        "en": "Shop name (empty: Cloud Bakery)"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#c8372d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "Tên tiệm có sẵn, mái hiên bung ra",
+      "en": "The shop name is there; the awning unrolls"
+    },
+    {
+      "at": 1,
+      "vi": "Bánh lần lượt lên kệ",
+      "en": "Bread fills the shelves"
+    },
+    {
+      "at": 2.8,
+      "vi": "Ưu đãi khai trương",
+      "en": "The opening offer"
+    },
+    {
+      "at": 5,
+      "vi": "Cửa mở, hiện ngày giờ và địa chỉ",
+      "en": "The door opens; day, time and address"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Tên tiệm, ưu đãi, ngày giờ, địa chỉ",
+      "Hình trên kệ",
+      "Màu nhấn (mái hiên và chữ)"
+    ],
+    "en": [
+      "Shop name, offer, date and address",
+      "The goods on the shelves",
+      "Accent colour (awning and words)"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 7,
+    "baseline_at": [
+      2,
+      4.5,
+      7,
+      8.3
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-6",
+    "iterations": 3,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  },
+  "known_issues": {
+    "vi": [
+      "Tên, giá, ngày và địa chỉ trong demo là hư cấu."
+    ],
+    "en": [
+      "The names, prices, dates and address in the demo are made up."
+    ]
+  }
+}

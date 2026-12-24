@@ -1,0 +1,101 @@
+{
+ "source": "demo/index.html",
+ "sha1": "245fdda2fabba2246e8750b0b7688d71dc3ba201",
+ "rows": [
+  {
+   "what": "shop",
+   "prop": "scale",
+   "at": 0,
+   "dur": 0.9,
+   "ease": "expo.out"
+  },
+  {
+   "what": "aw",
+   "prop": "scaleY",
+   "at": 0.25,
+   "dur": 0.55,
+   "ease": "back.out(1.7)",
+   "stagger": 0.05,
+   "n": 9
+  },
+  {
+   "what": "bread",
+   "prop": "scale",
+   "at": 1,
+   "dur": 0.4,
+   "ease": "back.out(1.7)",
+   "stagger": 0.13,
+   "n": 9
+  },
+  {
+   "what": "a",
+   "prop": "opacity, y",
+   "at": 2.5,
+   "dur": 0.22,
+   "ease": "power2.in"
+  },
+  {
+   "what": "off",
+   "prop": "opacity, y",
+   "at": 2.8,
+   "dur": 0.5,
+   "ease": "expo.out"
+  },
+  {
+   "what": "off",
+   "prop": "scale",
+   "at": 2.8,
+   "dur": 0.5,
+   "ease": "back.out(1.7)"
+  },
+  {
+   "what": "sub",
+   "prop": "opacity, y",
+   "at": 2.89,
+   "dur": 0.5,
+   "ease": "expo.out"
+  },
+  {
+   "what": "door",
+   "prop": "scaleX",
+   "at": 5,
+   "dur": 0.8,
+   "ease": "power2.inOut"
+  },
+  {
+   "what": "b",
+   "prop": "opacity, y",
+   "at": 5.1,
+   "dur": 0.22,
+   "ease": "power2.in"
+  },
+  {
+   "what": "light",
+   "prop": "opacity",
+   "at": 5.3,
+   "dur": 0.7,
+   "ease": "power1.out"
+  },
+  {
+   "what": "eyebrow",
+   "prop": "opacity, y",
+   "at": 5.4,
+   "dur": 0.5,
+   "ease": "expo.out"
+  },
+  {
+   "what": "day",
+   "prop": "opacity, y",
+   "at": 5.49,
+   "dur": 0.5,
+   "ease": "expo.out"
+  },
+  {
+   "what": "sub",
+   "prop": "opacity, y",
+   "at": 5.58,
+   "dur": 0.5,
+   "ease": "expo.out"
+  }
+ ]
+}

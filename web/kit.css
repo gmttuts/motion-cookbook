@@ -109,6 +109,7 @@ select.k-in{appearance:none;-webkit-appearance:none;padding-right:28px;backgroun
 .k-steps p{margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--ink-3)}
 .k-steps b{color:var(--ink);font-weight:600}
 .k-after{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--ink-2)}
+.k-help{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.k-help .btn{width:100%}.k-foot .k-help{margin-top:10px;padding-top:0;border-top:0}
 .k-after b{color:var(--ink);font-weight:600}
 .k-pfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;font-size:13.5px}
 .k-pfoot .btn{flex:none}

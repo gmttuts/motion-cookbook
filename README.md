@@ -59,6 +59,7 @@ Một mục · one entry: `node tools/build.mjs kinetic-title`. Cập nhật bas
   ```
 
 - **Chỉ skill, cho mọi agent · Skill only, any agent:** `npx skills add gmttuts/motioncookbook`.
+- **5 skill làm phim · Five film skills:** `launch-video`, `saas-explainer`, `knowledge-explainer`, `showreel`, `brand-motion`. Quy tắc rút từ 6.295 phim đã phân tích, kèm công cụ đo phim · rules from a study of 6,295 released films, with a script that measures your film. Cài một skill · install one: `npx skills add gmttuts/motioncookbook --skill launch-video`. Cách làm và giới hạn · method and limits: `tools/film-skills/shared/references/study.md`. Sửa phần chung ở `tools/film-skills/shared/` rồi chạy `node tools/film-skills.mjs` · edit shared parts there, then run the script.
 
 ## Kiểm tra những gì · What the build checks
 

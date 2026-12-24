@@ -1,0 +1,372 @@
+{
+ "items": [
+  {
+   "id": "2119867114450268322",
+   "by": "claudeai",
+   "title": "Claude Fable 5.2",
+   "kind": "launch",
+   "why": {
+    "vi": "Một đường cong nằm yên một chỗ, còn thế giới phía sau thì đổi: biển, sa mạc, chân trời. Mắt có điểm tựa nên cắt nhanh vẫn dễ xem.",
+    "en": "One curve stays in place while the world behind it changes: sea, desert, planet. The eye has an anchor, so fast cuts stay easy to follow."
+   }
+  },
+  {
+   "id": "2110603044346052714",
+   "by": "figma",
+   "title": "Figma Chrome extension",
+   "kind": "saas",
+   "why": {
+    "vi": "Con trỏ được phóng rất to đúng lúc bấm, rồi khung hình lùi ra cho thấy kết quả. Người xem luôn biết phải nhìn đâu.",
+    "en": "The cursor becomes huge at the moment of the click, then the view pulls back to the result. You always know where to look."
+   }
+  },
+  {
+   "id": "2092253780532486557",
+   "by": "tim_cook",
+   "title": "Mac mini",
+   "kind": "launch",
+   "why": {
+    "vi": "Lời hứa về hiệu năng được diễn bằng hình: chiếc máy mọc tay chân, bánh xe, xúc tu. Bối cảnh xám không đổi nên trò đùa nổi lên.",
+    "en": "Performance is acted out: the machine grows limbs, wheels and tentacles. The grey stage never changes, so the joke stands out."
+   }
+  },
+  {
+   "id": "2124949412103553253",
+   "by": "JudgmentLabs",
+   "title": "Judgment preprocessing",
+   "kind": "saas",
+   "why": {
+    "vi": "Hàng trăm ô nhỏ, đa số hoá xám, vài ô đỏ chạy vào câu trả lời. Cả cơ chế lọc hiểu được không cần lời.",
+    "en": "Hundreds of tiles, most turn grey, a few red ones travel into the answer. The whole filter makes sense without a voice."
+   }
+  },
+  {
+   "id": "2128202754875441383",
+   "by": "GeminiApp",
+   "title": "Tasks in Gemini",
+   "kind": "launch",
+   "why": {
+    "vi": "Giấy nhớ bừa bộn biến thành dấu tích, rồi tờ giấy thành logo. Vấn đề và kết quả cùng nằm trong một chất liệu.",
+    "en": "Messy sticky notes turn into check marks, then one note becomes the logo. Problem and result share one material."
+   }
+  },
+  {
+   "id": "2107942692034683326",
+   "by": "mattgapp",
+   "title": "Jog",
+   "kind": "launch",
+   "why": {
+    "vi": "Khái niệm khô khan (hàng chờ CI) thành một cuộc chạy đua trong tranh. Mỗi con số mới là một cảnh của cùng thế giới đó.",
+    "en": "A dry idea, the CI queue, becomes a race in a painting. Every new number is another place in the same world."
+   }
+  },
+  {
+   "id": "2096007171582382382",
+   "by": "NotionHQ",
+   "title": {
+    "vi": "Notion trên dock",
+    "en": "Notion in your dock"
+   },
+   "kind": "launch",
+   "why": {
+    "vi": "Dock đứng yên giữa hình, chỉ nền và các icon quanh nó đổi. Giữ một thứ cố định thì phần còn lại đổi nhanh được.",
+    "en": "The dock stays in the middle while wallpapers and neighbours change. Keep one thing fixed and the rest can move fast."
+   }
+  },
+  {
+   "id": "2090852881373311369",
+   "by": "bot",
+   "title": "Grok Bot",
+   "kind": "launch",
+   "why": {
+    "vi": "Vài hình tròn có mắt, xếp chồng rồi đổ xuống thành logo. Rất ít thành phần mà vẫn có tính cách.",
+    "en": "A few round shapes with eyes stack up, fall, and become the logo. Very few parts, plenty of character."
+   }
+  },
+  {
+   "id": "2018297996619010233",
+   "by": "meetgranola",
+   "title": {
+    "vi": "Granola: diện mạo mới",
+    "en": "Granola: a new look"
+   },
+   "kind": "brand",
+   "why": {
+    "vi": "Vòng xoắn của logo xuất hiện trên giấy, điện thoại, đồ vật, biển quảng cáo. Một hình lặp lại đủ để nhận ra thương hiệu.",
+    "en": "The spiral of the logo turns up on paper, phones, objects and billboards. One repeated shape is enough to recognise the brand."
+   }
+  },
+  {
+   "id": "2128621163396088106",
+   "by": "ClaudeDevs",
+   "title": "Anthropic Terraform provider",
+   "kind": "saas",
+   "why": {
+    "vi": "Bên trái là code, bên phải là ba ô trống được lấp dần. Bộ đếm 1/3, 2/3, 3/3 cho biết đang ở bước nào.",
+    "en": "Code on the left, three empty boxes filling on the right. The 1/3, 2/3, 3/3 count tells you where you are."
+   }
+  },
+  {
+   "id": "2082104366689821049",
+   "by": "cjpedregal",
+   "title": {
+    "vi": "Granola cho Apple Watch",
+    "en": "Granola for Apple Watch"
+   },
+   "kind": "launch",
+   "why": {
+    "vi": "Đi từ vòng xoắn cực lớn lùi dần ra tới cổ tay. Đổi cỡ một lần, dứt khoát, là đủ gây tò mò.",
+    "en": "From a giant spiral back to a wrist. One decisive change of scale is enough to make you curious."
+   }
+  },
+  {
+   "id": "2068861630327443966",
+   "by": "SakanaAILabs",
+   "title": "Sakana Fugu",
+   "kind": "brand",
+   "why": {
+    "vi": "Đàn cá nhỏ gộp thành một con rồi thành logo. Chuyển động nói đúng điều sản phẩm làm: nhiều tác nhân hợp thành một.",
+    "en": "A small school of fish merges into one, then into the logo. The movement says what the product does: many agents acting as one."
+   }
+  },
+  {
+   "id": "2123924261500846234",
+   "by": "LexnLin",
+   "title": "earshot",
+   "kind": "saas",
+   "why": {
+    "vi": "Câu tiêu đề giữ nguyên, chỉ một từ đổi: app, game, film. Mỗi từ có một hình minh hoạ riêng ngay bên dưới.",
+    "en": "The sentence stays, one word changes: app, game, film. Each word gets its own small picture below."
+   }
+  },
+  {
+   "id": "2090518650251804742",
+   "by": "claudeai",
+   "title": "Claude Academy",
+   "kind": "launch",
+   "why": {
+    "vi": "Một câu hỏi gõ dở nhân lên thành cả một rừng câu hỏi. Từ chuyện của một người thành chuyện của mọi người.",
+    "en": "One half-typed question multiplies into a field of them. One person's problem becomes everyone's."
+   }
+  },
+  {
+   "id": "2036497249589739870",
+   "by": "benjitaylor",
+   "title": "Agentation Layout Mode",
+   "kind": "saas",
+   "why": {
+    "vi": "Thanh công cụ được phóng to gần kín khung hình. Từng thao tác nhỏ đều đọc được, không cần chú thích.",
+    "en": "The toolbar is enlarged until it almost fills the frame. Every small gesture can be read without a caption."
+   }
+  },
+  {
+   "id": "2123464195270152664",
+   "by": "Docker",
+   "title": "The New Docker",
+   "kind": "brand",
+   "why": {
+    "vi": "Chú cá voi dẫn cả câu chuyện từ biển tới logo mới. Nhân vật cũ được giữ lại nên người xem không thấy lạ.",
+    "en": "The whale leads the story from the sea to the new logo. Keeping the old character makes the change feel familiar."
+   }
+  },
+  {
+   "id": "2046670977145372771",
+   "by": "OpenAI",
+   "title": "ChatGPT Images 2.0",
+   "kind": "launch",
+   "why": {
+    "vi": "Mỗi ảnh một phong cách, nhưng con tắc kè luôn có mặt. Một nhân vật lặp lại nối được nhiều hình rất khác nhau.",
+    "en": "Every image has another style, but the chameleon is always there. One recurring character ties very different pictures together."
+   }
+  },
+  {
+   "id": "2100624143188394161",
+   "by": "figma",
+   "title": {
+    "vi": "Figma node trong Weave",
+    "en": "Figma node in Weave"
+   },
+   "kind": "saas",
+   "why": {
+    "vi": "Cùng một tấm poster đi từ bản thiết kế sang sơ đồ rồi ra ảnh thật. Theo dõi một vật nên quy trình dài vẫn dễ hiểu.",
+    "en": "The same poster travels from the design file to the node graph to finished shots. Following one thing makes a long process clear."
+   }
+  },
+  {
+   "id": "2092300846675505602",
+   "by": "OpenAI",
+   "title": "OpenAI Jalapeño",
+   "kind": "launch",
+   "why": {
+    "vi": "Từng lớp của con chip hạ xuống khớp vào nhau, rồi mờ đi nhường chỗ cho tên. Một hành động duy nhất, không thừa gì.",
+    "en": "The layers of the chip lower into place, then blur behind the name. A single action with nothing extra."
+   }
+  },
+  {
+   "id": "2042736985320923343",
+   "by": "imbue_ai",
+   "title": "Bouncer",
+   "kind": "launch",
+   "why": {
+    "vi": "Trước là các thanh cảnh báo tối và gắt, sau là bảng tin sáng và nhẹ. Đổi màu nền để nói trước và sau.",
+    "en": "Dark, harsh warning bars before; a light, calm feed after. The change of ground tells before from after."
+   }
+  },
+  {
+   "id": "2103156253853688261",
+   "by": "diabrowser",
+   "title": "Dia",
+   "kind": "brand",
+   "why": {
+    "vi": "Hoạ sĩ vẽ dấu hiệu mới bằng tay, cả phim trong một tông vàng đất. Cách làm phim cũng là thông điệp.",
+    "en": "A painter draws the new mark by hand, all in one warm ochre. How the film is made is also the message."
+   }
+  },
+  {
+   "id": "2113655637611786603",
+   "by": "boristane",
+   "title": {
+    "vi": "Polylane cho Cloudflare",
+    "en": "Polylane for Cloudflare"
+   },
+   "kind": "saas",
+   "why": {
+    "vi": "Mỗi bước một câu ngắn ở trên, một hình ở dưới: lập bản đồ, phát hiện, sửa. Bố cục đứng yên để nội dung được chú ý.",
+    "en": "One short line above, one picture below for each step: map, detect, fix. The layout stays still so the content gets the attention."
+   }
+  },
+  {
+   "id": "2031430160373752133",
+   "by": "anything",
+   "title": "Anything x Figma",
+   "kind": "launch",
+   "why": {
+    "vi": "Nhiều con trỏ cùng dựng dòng tiêu đề, giống cách một nhóm làm việc thật. Chữ xuất hiện có lý do.",
+    "en": "Several cursors build the headline together, the way a team really works. The words have a reason to appear."
+   }
+  },
+  {
+   "id": "2132871311332352143",
+   "by": "ShacharHirshber",
+   "title": "Artemis Canaries",
+   "kind": "saas",
+   "why": {
+    "vi": "Một chú chim đỏ và một đường kẻ mảnh dẫn qua từng bước. Biểu tượng nhỏ giúp nhớ một ý tưởng bảo mật khó.",
+    "en": "A red bird and one thin line lead through each step. A small symbol makes a hard security idea easy to remember."
+   }
+  },
+  {
+   "id": "2099887193804112190",
+   "by": "cognition",
+   "title": {
+    "vi": "Devin có máy Mac",
+    "en": "Devin gets a Mac"
+   },
+   "kind": "launch",
+   "why": {
+    "vi": "Mở đầu bằng cảnh mở hộp, một việc ai cũng quen. Tính năng phần mềm bỗng cầm nắm được.",
+    "en": "It opens with an unboxing, something everyone knows. A software feature suddenly feels like a thing you can hold."
+   }
+  },
+  {
+   "id": "2112922103855063545",
+   "by": "AppleMusic",
+   "title": "Apple Music",
+   "kind": "brand",
+   "why": {
+    "vi": "Nốt nhạc bằng thuỷ tinh lỏng chảy thành tên. Chỉ 4 giây, một ý, kết thúc đứng yên.",
+    "en": "A note of liquid glass flows into the name. Four seconds, one idea, and a still ending."
+   }
+  },
+  {
+   "id": "2108948624004526516",
+   "by": "wheresryan22",
+   "title": "Anatomy",
+   "kind": "launch",
+   "why": {
+    "vi": "Từ một dòng mô tả thành cỗ máy tách lớp, số liệu chạy theo. Khoảng trắng rộng giúp chi tiết nhỏ vẫn dễ nhìn.",
+    "en": "One line of text becomes an exploded machine with live numbers. Wide empty space keeps the small details easy to see."
+   }
+  },
+  {
+   "id": "2125430040091668580",
+   "by": "browser_use",
+   "title": "Browser Use real-time sync",
+   "kind": "saas",
+   "why": {
+    "vi": "Lưới ô đỏ chuyển hết sang xanh khi đăng nhập lan ra. Màu cho thấy trạng thái nhanh hơn chữ.",
+    "en": "A grid of red cells turns green as the sign-in spreads. Colour shows the state faster than words."
+   }
+  },
+  {
+   "id": "2051323944452411773",
+   "by": "ndrewpignanelli",
+   "title": "Cofounder 2",
+   "kind": "launch",
+   "why": {
+    "vi": "Giao diện nằm trong một chiếc laptop giữa đồng cỏ suốt phim. Một bối cảnh đẹp giữ cho nhiều màn hình không bị rời rạc.",
+    "en": "The interface sits on a laptop in one meadow for the whole film. One beautiful place keeps many screens together."
+   }
+  },
+  {
+   "id": "2095542710543294947",
+   "by": "mercury",
+   "title": "Mercury",
+   "kind": "brand",
+   "why": {
+    "vi": "Tiền được quay như một chất liệu: mực, nước, dòng chảy. Ẩn dụ đi trước, sản phẩm xuất hiện sau.",
+    "en": "Money is filmed as a material: ink, water, a current. The metaphor comes first and the product later."
+   }
+  },
+  {
+   "id": "2059672070221664659",
+   "by": "capcutapp",
+   "title": "CapCut Design Studio 2.0",
+   "kind": "launch",
+   "why": {
+    "vi": "Một chiếc áo xanh đi từ bảng ý tưởng tới chiến dịch hoàn chỉnh. Mỗi tính năng là một bước trên đường đi của nó.",
+    "en": "One green garment goes from moodboard to finished campaign. Each feature is a step on its way."
+   }
+  },
+  {
+   "id": "2110903770838384773",
+   "by": "Tesla",
+   "title": "Tesla design language",
+   "kind": "brand",
+   "why": {
+    "vi": "Cận cảnh các mép, khe và bề mặt của nhiều chiếc xe. Chỉ cần chi tiết để thấy chúng cùng một ngôn ngữ thiết kế.",
+    "en": "Close views of edges, gaps and surfaces from several cars. Details alone show that they share one design language."
+   }
+  },
+  {
+   "id": "2133244776971698626",
+   "by": "LexnLin",
+   "title": "Cinetic v3",
+   "kind": "launch",
+   "why": {
+    "vi": "Mỗi cảnh một phong cách khác hẳn để chứng minh công cụ làm được nhiều thứ. Cho xem kết quả thay vì kể tính năng.",
+    "en": "Each scene has a completely different style to prove the tool's range. It shows results instead of listing features."
+   }
+  },
+  {
+   "id": "2016233946607141290",
+   "by": "anduriltech",
+   "title": "AI Grand Prix",
+   "kind": "brand",
+   "why": {
+    "vi": "Chữ kỹ thuật vỡ thành khối vuông rồi lộ ra biểu tượng. Lưới và đường gióng cho thấy tinh thần của cuộc thi.",
+    "en": "Technical lettering breaks into blocks and reveals the emblem. Grids and guide lines carry the spirit of the contest."
+   }
+  },
+  {
+   "id": "2100582826798170139",
+   "by": "relate_studio",
+   "title": "Frontier Traders",
+   "kind": "brand",
+   "why": {
+    "vi": "Chỉ đen và trắng, nền đảo liên tục. Bảng màu chặt giúp ảnh, 3D và chữ sống chung được.",
+    "en": "Black and white only, with the ground flipping back and forth. A strict palette lets photos, 3D and type live together."
+   }
+  }
+ ]
+}

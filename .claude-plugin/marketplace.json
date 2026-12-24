@@ -11,8 +11,8 @@
     {
       "name": "motion-cookbook",
       "source": "./plugins/motion-cookbook",
-      "description": "Find, install and customise tested HyperFrames motion templates; read-only MCP included.",
-      "version": "0.3.0",
+      "description": "Five film skills (launch video, SaaS explainer, knowledge explainer, showreel, brand motion) and tested HyperFrames motion templates; read-only MCP included.",
+      "version": "0.4.0",
       "license": "Apache-2.0"
     }
   ]

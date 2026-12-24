@@ -1,0 +1,121 @@
+---
+name: knowledge-explainer
+description: Plan, build and review a video that explains an idea, not a product, in code (HyperFrames, Remotion or any engine that renders HTML, SVG or canvas). Use for science, history, economics, health, language, design or technology topics, how-does-it-work and why-does-it-happen questions, lessons, data stories and documentary segments. Works from rules drawn from watching released knowledge films, with a source list for every fact and a script that measures the finished film. To explain how a software product works use saas-explainer, to announce something new use launch-video, for a logo or identity film use brand-motion.
+license: Apache-2.0
+---
+
+# Knowledge explainer
+
+A knowledge film has done its job when the viewer can answer the question for someone else the next day. Two failures are common: a chart or a list that moves without saying why it matters, and a run of handsome pictures in which nothing causes anything.
+
+Read `references/craft.md` before designing scenes. `references/study.md` says where the rules come from and what they cannot tell you.
+
+## 1. Ask
+
+Ask only for what is missing, in one message:
+
+1. Which question should the film answer?
+2. Who watches, and what do they believe now? A wrong belief is a gift: the film can break it.
+3. Voice, or words on screen only? Which language?
+4. Where will it play, and how long may it be?
+5. Are there sources that must be used, or claims that must be avoided?
+
+If only a topic is given ("tides"), offer three questions that would make three different films ("Why are there two tides a day?") and recommend one.
+
+## 2. Get the facts right before anything is drawn
+
+Write `FACTS.md`: one line per claim, with the number and unit, the source, and how sure it is.
+
+- Use primary or reference sources: a paper, a textbook, a statistics office, an encyclopedia with citations. Two independent ones for any claim that surprises.
+- Do the arithmetic yourself and write it down. Every number, size and proportion on screen comes from this file.
+- Mark what is **simplified**, what is **disputed**, and what is only **an analogy**. If a simplification would make the answer wrong, change the question.
+- For health, law, money, living people or conflicts: say what is not known, and tell the person that someone qualified must read the script.
+- If you cannot check a fact, leave it out. Never invent a study, a quotation or a figure.
+
+## 3. Find the turn
+
+Write the film as four lines:
+
+> **Question.** What does the viewer wonder?
+> **Cause.** What happens that nobody sees?
+> **Test.** Change one thing: what happens now?
+> **Answer.** One sentence, in everyday words.
+
+*Steel sinks, so why does a steel ship float? → Water pushes up as hard as the water that was moved is heavy. → Beat the same steel into a hull and it moves more water; put a hole in it and it moves less. → It floats when it moves its own weight in water.*
+
+The **test** is what separates an explanation from a statement. The film about QR codes hides a corner of the code under a plate and shows that it still opens. The one about epigenetics writes the first guess on the desk and crosses it out. If you have no test, you have a definition, not a film.
+
+## 4. Choose the world
+
+One material for the whole film, chosen because it suits the idea. Write it as one sentence that excludes things.
+
+| World | Good for | Seen in |
+|---|---|---|
+| **One family of shapes** | Abstract ideas, systems, algorithms | Round capsules and balls become every learner, treatment and reward |
+| **A desk of evidence** | Research, history, investigation | Photos, a paper, a highlighter and a magnifying glass on one table |
+| **Cut paper or felt** | Children, the body, ideas about people | Water and soap have faces; the molecule is a necklace of beads |
+| **Ink and one colour** | The mind, memory, feelings | Black drawings; only the yellow pill, the thing that travels, has colour |
+| **Three flat colours** | How a thing works, step by step | Each step is one icon on its own full ground |
+| **A real place in 3D** | Machines, sport, buildings, geography | One stadium from first to last; the camera only changes position |
+| **The idea itself** | Form, language, design, code | A film about recursion plays a film inside a film, then returns through every one |
+
+The last one is the strongest when it is possible: ask first whether **the film can do the thing it explains**.
+
+Then choose the **subject that stays**: the bottle, the code, the pill, the block of steel. Everything that happens, happens to it. Offer the person two or three worlds with a line on the start, the test and the end. Recommend one. Skip this stop if they asked for no questions.
+
+## 5. Give colour a job
+
+Decide before drawing, and write it in `SCRIPT.md`:
+
+- **One colour for one meaning, all the way through.** Heat is orange: the bottle, the chain and the words turn orange when they are heated and blue when they cool. One kind of learning is blue, another is red, and so is its ground.
+- **The thing to follow has the only bright colour** in a quiet picture.
+- A change of ground tells that the film has moved to the next step. The strong films of more than 15 seconds used four grounds, the ordinary ones two.
+
+If a colour does two jobs, one of them goes.
+
+## 6. Write the script
+
+| Part | Share | What happens |
+|---|---|---|
+| **Question** | 10 % | The question with the subject already in the picture. No greeting, no channel intro |
+| **What you would expect** | 10 % | The everyday view, or the wrong guess |
+| **The cause** | 40 % | Two to four steps. Go closer: bottle → chain → one link. One change per step |
+| **The test** | 20 % | Change one thing and let the same picture answer |
+| **Gather and answer** | 20 % | The steps side by side, the one sentence, then the source or name |
+
+Strong films lasted 30 to 90 seconds; the longer ones, two to five minutes, were several questions in a row, each with its own turn.
+
+**With a voice**, the voice carries the sentences and the screen carries things. Most strong films had almost no text: names of parts, a number, a date. Write and record the voice first, then set the pictures to it. About 2.3 words a second in English, about 4 syllables a second in Vietnamese; leave half a second of silence after the answer to a question.
+
+**Without a voice**, one line of at most 9 words per step, and nothing else to read while it changes. The picture moves after the line has been read, not at the same time.
+
+For every step write **say**, **show** and **because**. If *because* is empty, the step is decoration.
+
+## 7. Draw the cause
+
+- **Show the thing doing it.** Not an arrow from "heat" to "weaker plastic", but a flame, a link that glows, and the link that opens.
+- **To scale, or say that it is not.** Areas, lengths and counts come from `FACTS.md`. When the true scale does not fit, show that it does not fit: that is often the best shot of the film.
+- **Labels are one to three words**, next to the part, on a tag of the film's own material. They arrive when the part does something and leave when it is done.
+- **Name after seeing.** First the thing, then its technical word, once. Split a hard word into its parts when they mean something: *photo* | *voltaic*, a sun and a bolt.
+- **An analogy keeps its own rules.** Greenhouse, pipes, a desk: use one per film and stop where it stops being true. Come back to it at the end.
+- **Carry the subject across the cut.** It keeps its colour and place while the ground or the scale changes.
+- **Charts are evidence, not the film.** A chart that only grows was the most common weak film in the study. Say first what to look for, mark the one bar that matters, and leave the chart in the same material as the rest.
+- **People** who are drawn have a job in the explanation. Photographs of real people need the right to be used and are never altered to do or say something they did not.
+- **Gather at the end.** Put the scenes that made the argument next to each other, still moving, or return to the first picture, which now means something else.
+- Main words 60 to 110 px at 1080p, labels 32 px or more. Vietnamese text: a font with full diacritics, line height of 1.25 or more, masks with room above the line, and technical words in Vietnamese with the foreign term only when people will meet it.
+
+Ready scenes from Motion Cookbook for supporting shots: `map-vietnam-pins`, `bar-chart-reveal`, `line-chart-data-remotion`, `stat-count-up`, `how-it-works-steps`, `voiceover-explainer-remotion`. Redraw them in the film's own material and colours.
+
+## 8. Look, measure, fix
+
+```bash
+node scripts/measure.mjs draft.mp4 --type teach --sheet frames.jpg
+```
+
+1. **Look at `frames.jpg` at phone size.** Could every frame come from the same film, and from no other film?
+2. **Take the words away.** Is it still clear that one thing causes the next?
+3. **Ask the question again** of someone who has watched once, or write down what a first-time viewer would answer. Compare it with the answer in step 3. If they repeat a word they cannot explain, that step is missing.
+4. **Check against `FACTS.md`**, frame by frame: numbers, units, proportions, order, direction of arrows, spelling of names, borders on maps.
+5. **Read the numbers.** They show the middle half of 47 knowledge films rated 3 of 5 or better. That is a small group; treat the ranges as a hint.
+
+Tell the person what was simplified, which claims rest on one source, and what still needs an expert's eye. Put the sources in the last picture or in the description of the film.

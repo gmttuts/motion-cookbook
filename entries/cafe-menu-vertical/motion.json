@@ -1,0 +1,117 @@
+{
+ "source": "demo/index.html",
+ "sha1": "d30e51adfc24cea0047b884aef178a6b793c608e",
+ "rows": [
+  {
+   "what": "item",
+   "prop": "scale",
+   "at": 0,
+   "dur": 0.9,
+   "ease": "expo.out"
+  },
+  {
+   "what": "pearl",
+   "prop": "y",
+   "at": 0.15,
+   "dur": 0.55,
+   "ease": "power2.in",
+   "stagger": 0.05,
+   "n": 14
+  },
+  {
+   "what": "pearl",
+   "prop": "opacity",
+   "at": 0.15,
+   "dur": 0.12,
+   "ease": "none",
+   "stagger": 0.05,
+   "n": 14
+  },
+  {
+   "what": "tea",
+   "prop": "scaleY",
+   "at": 1,
+   "dur": 1,
+   "ease": "power2.inOut"
+  },
+  {
+   "what": "milk",
+   "prop": "scaleY",
+   "at": 1.9,
+   "dur": 0.7,
+   "ease": "power2.out"
+  },
+  {
+   "what": "syrup",
+   "prop": "scaleY",
+   "at": 2.2,
+   "dur": 1.4,
+   "ease": "sine.inOut"
+  },
+  {
+   "what": "ice",
+   "prop": "y, opacity",
+   "at": 2.7,
+   "dur": 0.5,
+   "ease": "back.out(1.7)"
+  },
+  {
+   "what": "a",
+   "prop": "opacity, y",
+   "at": 2.7,
+   "dur": 0.22,
+   "ease": "power2.in"
+  },
+  {
+   "what": "price",
+   "prop": "opacity, y",
+   "at": 3,
+   "dur": 0.5,
+   "ease": "expo.out"
+  },
+  {
+   "what": "sub",
+   "prop": "opacity, y",
+   "at": 3.09,
+   "dur": 0.5,
+   "ease": "expo.out"
+  },
+  {
+   "what": "straw",
+   "prop": "y",
+   "at": 3.1,
+   "dur": 0.5,
+   "ease": "back.out(1.7)"
+  },
+  {
+   "what": "b",
+   "prop": "opacity, y",
+   "at": 5,
+   "dur": 0.22,
+   "ease": "power2.in"
+  },
+  {
+   "what": "eyebrow",
+   "prop": "opacity, y",
+   "at": 5.3,
+   "dur": 0.5,
+   "ease": "expo.out"
+  },
+  {
+   "what": "mrow",
+   "prop": "opacity, y",
+   "at": 5.39,
+   "dur": 0.5,
+   "ease": "expo.out",
+   "stagger": 0.09,
+   "n": 3
+  },
+  {
+   "what": "order",
+   "prop": "opacity, y",
+   "at": 5.66,
+   "dur": 0.5,
+   "ease": "expo.out"
+  }
+ ]
+}

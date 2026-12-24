@@ -358,7 +358,7 @@ a.link:hover{text-decoration:underline}
 /* the panel beside the showreel already names the clip */
 @media (min-width:761px){.h5 .h5-cap-t{display:none}.h5 .h5-cap{justify-content:flex-end;background:none;pointer-events:none}.h5 .h5-cap-a{pointer-events:auto}}
 .h5b-lines{display:none}
-.line1{margin-top:30px;font-size:15.5px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.line1{margin:-8px 0 22px;font-size:15.5px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
 .line1 a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .k-goal{display:grid;grid-template-columns:212px minmax(0,1fr);gap:28px;padding:26px 0;border-top:1px solid var(--line)}
 .k-goal h3{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.015em}
@@ -667,6 +667,7 @@ a.link:hover{text-decoration:underline}
       <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a>
       <a data-nav="skills" href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a>
       <a data-nav="principles" href="principles.html" data-keep-lang data-i18n="nav.principles">Nguyên lý</a>
+      <a data-nav="inspiration" href="inspiration.html" data-keep-lang data-i18n="nav.inspiration">Cảm hứng</a>
       <a data-nav="agents" href="agents.html" data-keep-lang data-i18n="nav.agents">Cách dùng</a>
     </nav>
     <span class="spacer"></span>
@@ -697,6 +698,7 @@ a.link:hover{text-decoration:underline}
       <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Mẫu</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="principles" href="principles.html" data-keep-lang><span data-i18n="nav.principles">Nguyên lý</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="inspiration" href="inspiration.html" data-keep-lang><span data-i18n="nav.inspiration">Cảm hứng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a href="https://github.com/gmttuts/motioncookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
@@ -767,6 +769,7 @@ a.link:hover{text-decoration:underline}
   <section class="sec door" id="goals" aria-labelledby="s-goal">
     <div class="wrap">
       <div class="sec-h"><h2 id="s-goal" data-i18n="g.h">Bạn muốn làm gì?</h2></div>
+      <p class="line1"><span class="x" data-i18n="g.how">Miễn phí, không cần tài khoản. Chọn mẫu ở đây, rồi dán vào ChatGPT hoặc Claude trên máy tính.</span> <a href="agents.html#begin" data-keep-lang data-i18n="g.howA">Xem cách dùng</a></p>
       <div class="goals">
         <a class="goal" href="prompt-library.html?get=video&amp;topic=saas" data-keep-lang data-hover-host><span class="media" data-goal="saas-motion-kit/saas-021-clay-studio"></span><span class="t"><span class="x" data-i18n="g.saas">Video giải thích phần mềm (SaaS)</span><svg class="ic"><use href="#i-right"/></svg></span><small class="s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><span data-i18n="g.saasP">Kể vấn đề, tính năng và lợi ích của app</span></small></a>
         <a class="goal" href="prompt-library.html?get=video&amp;topic=product" data-keep-lang data-hover-host><span class="media" data-goal="price-card"></span><span class="t"><span class="x" data-i18n="g.product">Giới thiệu sản phẩm</span><svg class="ic"><use href="#i-right"/></svg></span><small class="s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><span data-i18n="g.productP">Tên, giá, app, lời khách khen</span></small></a>
@@ -775,9 +778,10 @@ a.link:hover{text-decoration:underline}
         <a class="goal" href="prompt-library.html?get=video&amp;topic=3d" data-keep-lang data-hover-host><span class="media" data-goal="blender-film-making/blender-star-kitten"></span><span class="t"><span class="x" data-i18n="g.d3">Cảnh và phim 3D</span><svg class="ic"><use href="#i-right"/></svg></span><small class="s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><span data-i18n="g.d3P">Dựng bằng Blender, Three.js, xoay và bay trong cảnh</span></small></a>
         <a class="goal" href="prompt-library.html?get=video&amp;topic=style" data-keep-lang data-hover-host><span class="media" data-goal="mg-styles-15/mg15-bauhaus"></span><span class="t"><span class="x" data-i18n="g.style">Phim ngắn theo phong cách</span><svg class="ic"><use href="#i-right"/></svg></span><small class="s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><span data-i18n="g.styleP">Bauhaus, hoài cổ, nét vẽ, pixel</span></small></a>
       </div>
-      <p class="line1"><span class="x" data-i18n="g.how">Chọn mẫu, điền nội dung, dán vào trợ lý AI.</span> <a href="agents.html#begin" data-keep-lang data-i18n="g.howA">Xem cách dùng</a></p>
     </div>
   </section>
+
+  <section class="sec" id="films" aria-labelledby="films-h"><div class="wrap" data-films></div></section>
 
   <section class="sec" id="recipes" aria-labelledby="s-rows">
     <div class="wrap">
@@ -885,7 +889,7 @@ const params = () => new URLSearchParams(location.search);
 /* ---------- strings ---------- */
 const S = {
   vi: {
-    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.principles": "Nguyên lý", "foot.principles": "Nguyên lý chuyển động", "nav.agents": "Cách dùng",
+    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.principles": "Nguyên lý", "nav.inspiration": "Cảm hứng", "foot.principles": "Nguyên lý chuyển động", "nav.agents": "Cách dùng",
     "search.btn": "Tìm mẫu, thử “bảng giá”, “nút bấm”", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
     "lang.label": "Ngôn ngữ", "theme.toggle": "Đổi giao diện sáng/tối", "theme.label": "Giao diện", "theme.light": "Sáng", "theme.dark": "Tối", "menu.open": "Mở menu", close: "Đóng",
     "k.move": "chọn", "k.open": "mở", "k.copy": "chép prompt / lệnh cài", "k.scope": "đổi phạm vi", "k.btns": "tới các nút",
@@ -908,7 +912,7 @@ const S = {
     noInstall: "Không có lệnh cài một dòng",
   },
   en: {
-    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.principles": "Principles", "foot.principles": "Motion principles", "nav.agents": "How to use",
+    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.principles": "Principles", "nav.inspiration": "Inspiration", "foot.principles": "Motion principles", "nav.agents": "How to use",
     "search.btn": "Search, try “pricing”, “button”", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
     "lang.label": "Language", "theme.toggle": "Toggle light/dark theme", "theme.label": "Theme", "theme.light": "Light", "theme.dark": "Dark", "menu.open": "Open menu", close: "Close",
     "k.move": "select", "k.open": "open", "k.copy": "copy prompt / install", "k.scope": "change scope", "k.btns": "to the buttons",
@@ -1377,7 +1381,7 @@ const { $, $$, esc, t, pick, withLang, fixUrl } = MC;
 Object.assign(MC.S.vi, {
   "g.h": "Bạn muốn làm gì?", "g.saas": "Video giải thích phần mềm (SaaS)", "g.saasP": "Kể vấn đề, tính năng và lợi ích của app", "g.d3": "Cảnh và phim 3D", "g.d3P": "Dựng bằng Blender, Three.js, xoay và bay trong cảnh", "g.product": "Giới thiệu sản phẩm", "g.productP": "Tên, giá, app, lời khách khen", "g.data": "Giải thích bằng số liệu", "g.dataP": "Biểu đồ, con số, bản đồ", "g.web": "Hiệu ứng cho trang web", "g.webP": "Nút bấm, công tắc, nút thích", "g.style": "Phim ngắn theo phong cách", "g.styleP": "Bauhaus, hoài cổ, nét vẽ, pixel",
   "g.mp4": "File video MP4", "g.webR": "Hiệu ứng web, không phải video",
-  "g.how": "Chọn mẫu, điền nội dung, dán vào trợ lý AI.", "g.howA": "Xem cách dùng",
+  "g.how": "Miễn phí, không cần tài khoản. Chọn mẫu ở đây, rồi dán vào ChatGPT hoặc Claude trên máy tính.", "g.howA": "Xem cách dùng",
   "r.h": "Mẫu nên thử trước", rowAll: "Xem tất cả", playT: "Phát xem trước", toastRaw: "Đã chép prompt gốc.", toastFill: "Điền nội dung của bạn", toastNo: "Trình duyệt chặn chép.", toastPrompt: "Đã chép prompt. Giờ dán vào trợ lý AI của bạn.",
   "m.h": "Khi đã quen tay", "m.skill": "Skill cho trợ lý AI", "m.skillP": "Bộ hướng dẫn cài thêm để trợ lý làm video và hoạt hình tốt hơn. Mới bắt đầu thì chưa cần.",
   "m.plug": "Plugin, MCP và API", "m.plugP": "Để trợ lý tự tìm mẫu trong thư viện này, không cần mở trình duyệt.", "m.col": "Nơi tìm thêm mẫu", "m.colP": "Trang và kho prompt của người khác, có ghi giá và giấy phép.",
@@ -1387,7 +1391,7 @@ Object.assign(MC.S.vi, {
 Object.assign(MC.S.en, {
   "g.h": "What do you want to make?", "g.saas": "Software (SaaS) explainers", "g.saasP": "Show the problem, the feature and the benefit", "g.d3": "3D scenes and films", "g.d3P": "Made with Blender or Three.js; fly through the scene", "g.product": "Show a product", "g.productP": "Name, price, app, customer quotes", "g.data": "Explain with numbers", "g.dataP": "Charts, big numbers, maps", "g.web": "Effects for a website", "g.webP": "Buttons, switches, like buttons", "g.style": "A short film in a style", "g.styleP": "Bauhaus, retro, line art, pixel",
   "g.mp4": "MP4 video file", "g.webR": "Web effect, not a video",
-  "g.how": "Pick a template, add your content, paste it into your AI assistant.", "g.howA": "See how it works",
+  "g.how": "Free, no account. Pick a template here, then paste it into ChatGPT or Claude on your computer.", "g.howA": "See how it works",
   "r.h": "Good ones to try first", rowAll: "See all", playT: "Play preview", toastRaw: "Original prompt copied.", toastFill: "Add your content", toastNo: "Your browser blocked copying.", toastPrompt: "Prompt copied. Now paste it into your AI assistant.",
   "m.h": "Once you know your way around", "m.skill": "Skills for AI assistants", "m.skillP": "Add-on guides that help your assistant make better video and animation. You don't need one to start.",
   "m.plug": "Plugin, MCP and API", "m.plugP": "Let your assistant search this library itself, without a browser.", "m.col": "More sources", "m.colP": "Other people's sites and prompt collections, with prices and licences.",

@@ -19,6 +19,7 @@
 //   api/catalog.json, api/entries/<id>.json   public JSON
 //   install/<id>.md, llms.txt, llms-full.txt, sitemap.xml, robots.txt
 import { buildWeb, routeOf, HERO_FILES } from "./web.mjs";
+import { filmSkills } from "./film-skills.mjs";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, cpSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -245,6 +246,12 @@ for (const x of entries) {
   if (z.status !== 0) throw new Error(`zip starter: ${z.stderr}`);
   rmSync(st, { recursive: true, force: true });
 }
+// The five film skills, one folder per zip, for people whose assistant takes an uploaded skill.
+mkdirSync(join(OUT, "dl", "skills"), { recursive: true });
+for (const { id, dir } of filmSkills(true)) {
+  const z = spawnSync("zip", ["-qrX", join(OUT, "dl", "skills", `${id}.zip`), id], { cwd: dirname(dir) });
+  if (z.status !== 0) throw new Error(`zip skill ${id}: ${z.stderr}`);
+}
 write("r/registry.json", JSON.stringify({
   $schema: "https://hyperframes.heygen.com/schema/registry.json",
   name: "motion-cookbook",
@@ -378,8 +385,16 @@ if (PL.items.length) {
   for (const it of PL.items) write(`api/prompt-library/${it.id}.json`, JSON.stringify({ ...it, license: it.license || plSource[it.source].license, attribution: plSource[it.source].attribution, source_info: { name: plSource[it.source].name, url: plSource[it.source].url, license_url: plSource[it.source].license_url }, motion: specOfPrompt(it), preview: plPreview(it.id) }, null, 2) + "\n");
   if (existsSync(join(ROOT, "prompt-library", "licenses"))) cpSync(join(ROOT, "prompt-library", "licenses"), join(OUT, "prompt-library", "licenses"), { recursive: true });
 }
+/** directory/inspiration.json, checked: a broken line stops the build. */
+function inspiration() {
+  const L = JSON.parse(readFileSync(join(ROOT, "directory", "inspiration.json"), "utf8")).items, seen = new Set();
+  for (const x of L) if (!/^\d{15,20}$/.test(x.id) || seen.has(x.id) || !/^\w{1,15}$/.test(x.by) || !["launch", "saas", "showreel", "brand"].includes(x.kind) || !x.title || !x.why?.vi || !x.why?.en) throw new Error(`directory/inspiration.json: ${JSON.stringify(x)}`); else seen.add(x.id);
+  return L;
+}
 const dirApi = (d) => ({ ...d, license_group: licenseGroup(d.license) });
 for (const k of KINDS) write(`api/${k}.json`, JSON.stringify({ name: `${config.name.en}: ${k === "skills" ? "motion skills" : "motion prompt collections"}`, url: abs(dirUrl("en", k)), note: "Third-party items. Motion Cookbook links to them and describes them in its own words; their content belongs to their authors.", count: DIR[k].length, items: DIR[k].map(dirApi) }, null, 2) + "\n");
+// Films worth studying: only the id of each X post, its maker and our own note. The page plays them through X.
+write("api/inspiration.json", JSON.stringify({ name: `${config.name.en}: inspiration`, url: abs(routeOf("inspiration", "en")), note: "Films belong to their makers and are played by X; only links and our own notes are kept here.", items: inspiration() }, null, 2) + "\n");
 // Remotion Element library: a gallery page without payloads (per Remotion's docs) and a Markdown index for agents.
 if (relements.length) write("elements/llms.txt", `# ${config.name.en}: Remotion Elements
 
@@ -578,6 +593,7 @@ ${api.map((a) => `- [${a.title.en}](${abs(`/install/${a.id}.md`)}): ${a.summary.
 cpSync(join(ROOT, "AUTHORING.md"), join(OUT, "AUTHORING.md"));
 const LOGOS = new Set(readdirSync(join(ROOT, "web", "logos")).filter((f) => /\.(svg|webp)$/.test(f)).map((f) => f.replace(/\.\w+$/, "")));
 cpSync(join(ROOT, "web", "logos"), join(OUT, "assets", "logos"), { recursive: true, filter: (p) => !p.endsWith(".md") });
+cpSync(join(ROOT, "web", "films"), join(OUT, "assets", "films"), { recursive: true });
 for (const f of HERO_FILES) cpSync(join(ROOT, "web", "hero", f), join(OUT, "assets", "hero", f));
 cpSync(join(ROOT, "schema"), join(OUT, "schema"), { recursive: true });
 write("llms-full.txt", `# ${config.name.en}: full text\n\n${config.tagline.en}\n\n` + api.map(installMd).join("\n---\n\n"));
@@ -587,7 +603,7 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${LANGS.map((l) => `  <url><loc>${abs(pageUrl(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(pageUrl(o))}"/>`).join("")}</url>`).join("\n")}
 ${PL.items.length ? [plUrl, ...PL.items.map((it) => (l) => pUrl(l, it.id))].flatMap((u) => LANGS.map((l) => `  <url><loc>${abs(u(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(u(o))}"/>`).join("")}</url>`)).join("\n") : ""}
 ${KINDS.filter((k) => DIR[k].length).flatMap((k) => LANGS.map((l) => `  <url><loc>${abs(dirUrl(l, k))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(dirUrl(o, k))}"/>`).join("")}</url>`)).join("\n")}
-${["recipes", "principles", "agents", "about"].flatMap((k) => LANGS.map((l) => `  <url><loc>${abs(routeOf(k, l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(routeOf(k, o))}"/>`).join("")}</url>`)).join("\n")}
+${["recipes", "principles", "inspiration", "agents", "record", "about"].flatMap((k) => LANGS.map((l) => `  <url><loc>${abs(routeOf(k, l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(routeOf(k, o))}"/>`).join("")}</url>`)).join("\n")}
 ${pairs.length ? LANGS.map((l) => `  <url><loc>${abs(compareUrl(l))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(compareUrl(o))}"/>`).join("")}</url>`).join("\n") : ""}
 ${api.flatMap((a) => LANGS.map((l) => `  <url><loc>${abs(pageUrl(l, a.id))}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${abs(pageUrl(o, a.id))}"/>`).join("")}
     <video:video><video:thumbnail_loc>${a.preview[l].poster}</video:thumbnail_loc><video:title>${esc(a.title[l])}</video:title><video:description>${esc(a.summary[l])}</video:description><video:content_loc>${a.preview[l].video}</video:content_loc><video:duration>${Math.round(a.format.duration_s)}</video:duration></video:video>
@@ -672,6 +688,8 @@ const cmpData = (lang) => `<template id="cmp-data">${pairs.map((ids) => `<sectio
     compare: { vi: [`So sánh công cụ dựng video · ${name.vi}`, "Cùng một brief dựng trên HyperFrames, Remotion và fframes, render từ mã trong thư viện."], en: [`Compare video tools · ${name.en}`, "The same brief built on HyperFrames, Remotion and fframes, rendered from the code in this library."] },
     agents: { vi: [`Cách dùng · ${name.vi}`, "Ba bước cho người mới: chọn mẫu, điền nội dung, dán vào trợ lý AI. Cài plugin Claude Code, MCP server, llms.txt và JSON API để agent tìm prompt, skill và công thức motion."], en: [`How to use · ${name.en}`, "Three steps for newcomers: pick a template, fill in your content, paste it into an AI assistant. The Claude Code plugin, MCP server, llms.txt and JSON API that let agents find motion prompts, skills and recipes."] },
     principles: { vi: [`Nguyên lý chuyển động · ${name.vi}`, "Easing, lấy đà, vượt đà, co giãn, so le, dư âm, nhịp nghỉ: mỗi nguyên lý có hình so sánh chạy được, con số để bắt đầu và cách làm trong After Effects."], en: [`Motion principles · ${name.en}`, "Easing, anticipation, overshoot, squash and stretch, stagger, follow-through, holds: each with a live comparison, numbers to start from and how to do it in After Effects."] },
+    record: { vi: [`Quay HTML thành video · ${name.vi}`, "Chọn một file HTML, bấm quay, nhận file video để đăng Facebook, TikTok. Chạy ngay trong trình duyệt, file không rời máy bạn."], en: [`Record HTML as a video · ${name.en}`, "Choose an HTML file, press record and get a video you can post. It runs in your browser and the file never leaves your computer."] },
+    inspiration: { vi: [`Cảm hứng · ${name.vi}`, "Phim ra mắt, phim giải thích phần mềm, showreel và phim thương hiệu đáng xem kỹ, phát từ bài gốc của tác giả, kèm điều học được từ mỗi phim."], en: [`Inspiration · ${name.en}`, "Launch films, software explainers, showreels and brand films worth a close look, played from the makers' own posts, with what each one teaches."] },
     saved: { vi: [`Mẫu đã lưu · ${name.vi}`, "Các mẫu bạn đã lưu trong trình duyệt này, gom thành bộ và chia sẻ bằng một đường link."], en: [`Saved templates · ${name.en}`, "Templates saved in this browser, grouped into collections you can share with one link."] },
     about: { vi: [`Giới thiệu, phương pháp, nguồn và giấy phép · ${name.vi}`, "Motion Cookbook thu thập prompt thế nào, làm video xem trước ra sao, và mỗi phần thuộc giấy phép nào."], en: [`About, method, sources and licences · ${name.en}`, "How Motion Cookbook gathers prompts, how the preview videos are made, and which licence covers each part."] },
   };

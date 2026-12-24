@@ -162,6 +162,39 @@
         ...(c.s("pace") !== "1" ? [c._(`{pace} bằng ${c.s("pace").replace(".", ",")}.`, `{pace} is ${c.s("pace")}.`)] : []),
         c._("Nút ghi âm và sóng âm của mẫu chỉ là ví dụ: thay bằng hình đơn giản hợp với sản phẩm của tôi, giữ điểm phóng to.", "The record button and sound wave are only samples: use simple shapes that suit my product, and keep the zoom point."), ...noLogo(c)] },
 
+    "grand-opening-vertical": { fields: [
+      f("shop", ["Tên tiệm", "Shop name"], ["Tiệm Bánh Cô Lan", "Lan's Bakery"], { ph: ["shop"], half: 1, box: [40, 122, 256, 100] }),
+      f("goods", ["Tiệm bán gì", "What it sells"], ["Bánh mì, bánh kem, bánh quy", "Bread, cakes, cookies"], { ph: ["goods"], half: 1, box: [46, 363, 158, 154] }),
+      f("offer", ["Ưu đãi ngày khai trương", "Opening offer"], ["Giảm 20%, ba ngày đầu", "20% off, first three days"], { opt: 1, ph: ["offer"], m: ["Ưu đãi", "Offer"], at: 4.4 }),
+      f("when", ["Ngày, giờ mở cửa", "Opening day and time"], ["Thứ Bảy 9/1, 8 giờ sáng", "Saturday 9 January, 8 am"], { ph: ["when"], half: 1, at: 7 }),
+      f("place", ["Địa chỉ", "Address"], ["12 phố Hàng Mẫu", "12 Sample Street"], { ph: ["place"], half: 1, at: 7 }),
+      f("photo", ["Ảnh tiệm hoặc ảnh món", "A photo of the shop or its goods"], ["mat-tien.jpg", "shopfront.jpg"], { file: 1, opt: 1, ph: ["photo"], m: ["Ảnh của tiệm", "Photo of the shop"], hint: FILE_HINT })],
+      rules: (c) => [c._("Thứ trong tuần và ngày phải khớp nhau. Thấy lệch thì hỏi tôi.", "The weekday and the date must match. If they do not, ask me."),
+        ...(c.v("offer") ? [] : [c._("Không có ưu đãi: bỏ hẳn cảnh đó, cho tên tiệm ở lâu hơn.", "There is no offer: drop that scene and keep the shop name longer.")]),
+        ...(c.v("photo") ? [] : [c._("Tôi không gửi ảnh: vẽ tiệm và món bằng hình đơn giản như mẫu.", "I am not sending a photo: draw the shop and its goods simply, as in the template.")])] },
+
+    "cafe-menu-vertical": { fields: [
+      f("item", ["Tên món mới", "The new item"], ["Trà đào cam sả", "Peach and lemongrass tea"], { ph: ["item"], half: 1, box: [40, 122, 256, 100] }),
+      f("price", ["Giá", "Price"], ["39.000 ₫", "$4.80"], { ph: ["price"], half: 1, at: 4.6 }),
+      f("layers", ["Trong ly hoặc trên đĩa có gì, từ dưới lên", "What is in it, from the bottom up"], ["Miếng đào, trà, đá, lát cam, sả", "Peach slices, tea, ice, orange, lemongrass"], { ph: ["layers"], m: ["Thành phần", "What is in it"], box: [112, 330, 136, 216] }),
+      f("note", ["Một dòng ghi chú", "One short note"], ["ly lớn, ít ngọt tuỳ bạn", "large cup, as sweet as you like"], { opt: 1, ph: ["note"], at: 4.6 }),
+      f("menu", ["Món khác, mỗi dòng một món kèm giá", "Other items, one per line with the price"], ["Cà phê sữa đá: 25.000 ₫\nBạc xỉu: 29.000 ₫\nTrà sữa trân châu: 35.000 ₫", "Iced milk coffee: $3.20\nWhite coffee: $3.60\nBoba tea: $4.50"], { opt: 1, ph: ["menu"], m: ["Món khác", "Other items"], area: 3, n: [1, 5], at: 7.6 }),
+      f("order", ["Đặt món thế nào", "How to order"], ["Nhắn tin để đặt", "Message us to order"], { opt: 1, ph: ["order"], half: 1, at: 7.6 }),
+      f("photo", ["Ảnh món thật", "A real photo"], ["tra-dao.png", "peach-tea.png"], { file: 1, opt: 1, half: 1, ph: ["photo"], m: ["Ảnh món", "Photo"], hint: FILE_HINT })],
+      rules: (c) => [c._("Tên món và giá viết đúng như tôi ghi.", "Write names and prices exactly as I did."),
+        ...(c.v("menu") ? [] : [c._("Không có món khác: bỏ cảnh thực đơn, giữ món mới và giá lâu hơn.", "No other items: drop the menu scene and hold the new item and its price longer.")]),
+        ...(c.v("photo") ? [c._("Có ảnh món thật: dùng ảnh đó thay ly vẽ. Nếu ảnh còn nền thì tách nền, giữ nguyên màu món.", "There is a real photo: use it instead of the drawn cup. If it has a background, cut it out and keep the colours as they are.")] : [])] },
+
+    "sale-price-vertical": { fields: [
+      f("item", ["Món đang giảm giá", "What is on sale"], ["Son dưỡng Mộc Lan", "Magnolia lip balm"], { ph: ["item"], box: [40, 122, 256, 100] }),
+      f("old_price", ["Giá đang bán", "Usual price"], ["290.000 ₫", "$29.00"], { ph: ["old_price"], half: 1, box: [38, 226, 100, 32] }),
+      f("new_price", ["Giá giảm", "Sale price"], ["199.000 ₫", "$19.50"], { ph: ["new_price"], half: 1, box: [40, 258, 240, 58] }),
+      f("until", ["Giảm đến khi nào", "Until when"], ["Đến hết Chủ nhật", "Until Sunday night"], { ph: ["until"], half: 1, box: [40, 316, 150, 26] }),
+      f("deal", ["Dòng nhỏ phía trên", "Small line on top"], ["Cuối tuần này", "This weekend"], { opt: 1, ph: ["deal"], half: 1, box: [40, 100, 140, 22] }),
+      f("photo", ["Ảnh sản phẩm", "Product photo"], ["son-duong.png", "lip-balm.png"], { file: 1, opt: 1, ph: ["photo"], hint: FILE_HINT, box: [66, 390, 228, 190] })],
+      rules: (c) => [c._("Hai mức giá viết đúng như tôi ghi. Phần trăm giảm tự tính từ hai số đó.", "Write both prices exactly as I did. Work the percentage out from them."),
+        c.v("photo") ? c._("Dùng ảnh sản phẩm của tôi thay chiếc bánh vẽ. Nếu ảnh còn nền thì tách nền, giữ đúng màu và nhãn sản phẩm.", "Use my product photo instead of the drawn cake. If it has a background, cut it out and keep the product's colours and label.") : c._("Tôi không gửi ảnh: vẽ món hàng đơn giản như chiếc bánh trong mẫu, không vẽ nhãn hiệu.", "I am not sending a photo: draw the product as simply as the cake in the template, with no brand label.")] },
+
     "vertical-teaser": { fields: [
       f("product", ["Tên ứng dụng hoặc sản phẩm", "App or product name"], ["Sổ Chi Tiêu", "Pocket Ledger"], { ph: ["product"], half: 1, at: 8.6 }),
       f("url", ["Địa chỉ web", "Web address"], ["sochitieu.example", "pocketledger.example"], { ph: ["url"], half: 1, at: 8.6 }),

@@ -103,6 +103,10 @@
 
   // What people call a template when its own text does not use the word. Used by the library and by the ⌘K box.
   const ALSO = [
+    [/^(grand-opening|cafe-menu|sale-price)-vertical/, "quán ăn. tiệm bánh. cửa hàng. đồ ăn. ẩm thực. facebook. tiktok. zalo. quảng cáo. shop. food"],
+    [/^grand-opening/, "khai trương mở cửa hàng tiệm mới. bánh mì. bánh kem. grand opening. bakery"],
+    [/^cafe-menu/, "trà sữa. trà đào. cà phê. đồ uống. quán nước. thực đơn. món mới. menu. bubble tea. coffee"],
+    [/^sale-price/, "giảm giá. khuyến mãi. sale. ưu đãi. giá gạch. bánh kem. son. mỹ phẩm. discount"],
     [/^lyric-video/, "lời bài hát. video lời bài hát. video nhạc. mv. karaoke. ca khúc. lyrics. lyric video. music video. song"],
     [/^om-(event-ticket|rsvp-invite|sale-countdown|coupon-scratch|flash-deal|price-tag)|^(price-card|kinetic-title)/, "khai trương mở cửa hàng tiệm mới. grand opening"],
     [/^om-appointment-booking/, "đặt lịch phòng khám. đặt lịch khám bệnh. nha khoa. bác sĩ. spa. salon tóc. đặt hẹn. clinic dentist"],

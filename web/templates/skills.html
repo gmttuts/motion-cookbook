@@ -627,6 +627,7 @@ a.link:hover{text-decoration:underline}
       <a data-nav="prompts" href="prompt-library.html" data-keep-lang data-i18n="nav.prompts">Mẫu</a>
       <a data-nav="skills" href="skills.html" data-keep-lang data-i18n="nav.skills">Skill</a>
       <a data-nav="principles" href="principles.html" data-keep-lang data-i18n="nav.principles">Nguyên lý</a>
+      <a data-nav="inspiration" href="inspiration.html" data-keep-lang data-i18n="nav.inspiration">Cảm hứng</a>
       <a data-nav="agents" href="agents.html" data-keep-lang data-i18n="nav.agents">Cách dùng</a>
     </nav>
     <span class="spacer"></span>
@@ -657,6 +658,7 @@ a.link:hover{text-decoration:underline}
       <a data-nav="prompts" href="prompt-library.html" data-keep-lang><span data-i18n="nav.prompts">Mẫu</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="skills" href="skills.html" data-keep-lang><span data-i18n="nav.skills">Skill</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="principles" href="principles.html" data-keep-lang><span data-i18n="nav.principles">Nguyên lý</span><svg class="ic"><use href="#i-chevr"/></svg></a>
+      <a data-nav="inspiration" href="inspiration.html" data-keep-lang><span data-i18n="nav.inspiration">Cảm hứng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="agents" href="agents.html" data-keep-lang><span data-i18n="nav.agents">Cách dùng</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a data-nav="collections" href="collections.html" data-keep-lang><span data-i18n="nav.collections">Nơi tìm thêm</span><svg class="ic"><use href="#i-chevr"/></svg></a>
       <a href="https://github.com/gmttuts/motioncookbook" rel="noopener"><span>GitHub</span><svg class="ic"><use href="#i-ext"/></svg></a>
@@ -676,6 +678,7 @@ a.link:hover{text-decoration:underline}
       <p class="lead"><span data-i18n="sk.lead1">Skill là bộ hướng dẫn cài thêm, giúp trợ lý AI làm tốt một loại việc. Làm hiệu ứng web thì chưa cần skill nào:</span> <a class="link" href="prompt-library.html?use=ui-animation&amp;media=video" data-keep-lang data-i18n="sk.lead2">cứ thử một mẫu trước.</a></p>
       <a class="more" href="#all"><span data-i18n="sk.toAll">Tới danh sách đầy đủ</span><svg class="ic"><use href="#i-down"/></svg></a>
     </header>
+    <section class="films" id="films" aria-labelledby="films-h" data-films></section>
     <section class="sk1" id="first" aria-labelledby="sk1-h">
       <div>
         <h2 id="sk1-h" data-i18n="s1.h">Mới bắt đầu? Cài một cái này trước</h2>
@@ -827,7 +830,7 @@ const params = () => new URLSearchParams(location.search);
 /* ---------- strings ---------- */
 const S = {
   vi: {
-    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.principles": "Nguyên lý", "foot.principles": "Nguyên lý chuyển động", "nav.agents": "Cách dùng",
+    skip: "Bỏ qua tới nội dung", "nav.label": "Chính", "nav.prompts": "Mẫu", "nav.skills": "Skill", "nav.collections": "Nơi tìm thêm", "nav.recipes": "Công thức video", "nav.principles": "Nguyên lý", "nav.inspiration": "Cảm hứng", "foot.principles": "Nguyên lý chuyển động", "nav.agents": "Cách dùng",
     "search.btn": "Tìm mẫu, thử “bảng giá”, “nút bấm”", "search.ph": "Tìm prompt, skill, bộ sưu tập, công thức…", "search.dialog": "Tìm kiếm", "search.scope": "Phạm vi", "search.results": "Kết quả",
     "lang.label": "Ngôn ngữ", "theme.toggle": "Đổi giao diện sáng/tối", "theme.label": "Giao diện", "theme.light": "Sáng", "theme.dark": "Tối", "menu.open": "Mở menu", close: "Đóng",
     "k.move": "chọn", "k.open": "mở", "k.copy": "chép prompt / lệnh cài", "k.scope": "đổi phạm vi", "k.btns": "tới các nút",
@@ -850,7 +853,7 @@ const S = {
     noInstall: "Không có lệnh cài một dòng",
   },
   en: {
-    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.principles": "Principles", "foot.principles": "Motion principles", "nav.agents": "How to use",
+    skip: "Skip to content", "nav.label": "Main", "nav.prompts": "Templates", "nav.skills": "Skills", "nav.collections": "More sources", "nav.recipes": "Video recipes", "nav.principles": "Principles", "nav.inspiration": "Inspiration", "foot.principles": "Motion principles", "nav.agents": "How to use",
     "search.btn": "Search, try “pricing”, “button”", "search.ph": "Search prompts, skills, collections, recipes…", "search.dialog": "Search", "search.scope": "Scope", "search.results": "Results",
     "lang.label": "Language", "theme.toggle": "Toggle light/dark theme", "theme.label": "Theme", "theme.light": "Light", "theme.dark": "Dark", "menu.open": "Open menu", close: "Close",
     "k.move": "select", "k.open": "open", "k.copy": "copy prompt / install", "k.scope": "change scope", "k.btns": "to the buttons",
@@ -1615,6 +1618,7 @@ document.addEventListener("keydown", (e) => {
 });
 async function init() {
   readURL(); $("#q").value = st.q;
+  if (window.MC_KEEP) { st.shown = Math.max(PAGE, MC_KEEP.was?.shown | 0); MC_KEEP.shown = () => st.shown; }
   try {
     const d = await MC.load("skills"); items = d.items; items.forEach((s, i) => (s._i = i));
     docs = new Map(items.map((s) => [s.id, fold([s.name, s.author, s.repo, s.summary.vi, s.summary.en, s.agents.map((a) => lab("agent", a)).join(" "), s.agents.join(" "), s.engines.join(" "), s.engines.map((x) => lab("engine", x)).join(" "), s.kind, s.focus.join(" ")].join(" "))]));

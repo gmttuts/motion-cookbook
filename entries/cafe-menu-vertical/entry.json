@@ -1,0 +1,211 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "cafe-menu-vertical",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Món mới của quán nước",
+    "en": "New drink at the café"
+  },
+  "summary": {
+    "vi": "Ly trà sữa được pha từng lớp ngay trên màn hình, giá hiện lên khi cắm ống hút, cuối cùng là ba món khác trong thực đơn.",
+    "en": "A boba tea is made layer by layer on screen, the price lands as the straw goes in, and three more drinks from the menu close it."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Khung dọc 1080×1920, nền xanh đậm. Tên món ở trên có từ khung đầu. Ly trống nhận trân châu, trà, sữa, đường đen rồi đá. Ống hút cắm xuống cùng lúc giá hiện lên. Sau đó là ba món khác kèm giá và lời mời đặt.",
+      "en": "A 1080×1920 vertical frame on deep green. The drink's name is at the top from the first frame. An empty cup takes pearls, tea, milk, brown sugar and ice. The straw goes in as the price appears. Then three more drinks with prices, and an invitation to order."
+    },
+    "what_to_change": {
+      "vi": "Tên món, giá, màu nhấn và ngôn ngữ là biến; ghi chú, ba món phụ và lời mời nằm trong COPY. Món khác trà sữa thì đổi màu từng lớp, bỏ trân châu hoặc thay ly bằng ảnh món thật nền trong.",
+      "en": "Drink name, price, accent colour and language are variables; the note, the three other drinks and the invitation are in COPY. For another drink, change the layer colours, drop the pearls, or replace the cup with a cut-out photo."
+    },
+    "how_built": {
+      "vi": "Ly là một khuôn cắt SVG; các lớp nước là hình chữ nhật lớn dần từ dưới lên bên trong khuôn. Trân châu rơi so le 0,05 giây. Đường đen là một đường viền gợn, kéo dài từ miệng xuống.",
+      "en": "The cup is an SVG clip shape; the liquids are rectangles that grow upward inside it. The pearls fall 0.05 seconds apart. The brown sugar is a wavy shape stretched down from the rim."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Quán trà sữa, cà phê, nước ép ra món mới",
+      "Thực đơn ngắn hằng ngày đăng mạng xã hội"
+    ],
+    "en": [
+      "Tea, coffee and juice shops launching a drink",
+      "A short daily menu for social media"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Thực đơn dài hơn 5 món: chữ sẽ nhỏ, nên chia nhiều video",
+      "Món cần thấy độ thật như phở, nướng: dùng ảnh hoặc video quay"
+    ],
+    "en": [
+      "Menus longer than 5 items: the text gets small, so split them",
+      "Dishes that must look real, like soup or grills: use photos or footage"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Tên món mới và giá",
+      "Ba món khác kèm giá",
+      "Cách đặt: số điện thoại, Zalo hoặc địa chỉ"
+    ],
+    "en": [
+      "The new drink and its price",
+      "Three more items with prices",
+      "How to order: phone, chat or address"
+    ]
+  },
+  "tags": [
+    "food",
+    "drink",
+    "cafe",
+    "menu",
+    "price",
+    "promo",
+    "vertical",
+    "svg"
+  ],
+  "video_type": [
+    "price"
+  ],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Từng lớp nước dâng lên theo mốc giây nên giá luôn hiện đúng lúc cắm ống hút, và đổi món chỉ là đổi chữ với màu.",
+    "en": "Each layer rises on a set second, so the price always lands with the straw, and a new drink only means new words and colours."
+  },
+  "engine_version": "0.10.49",
+  "libraries": [
+    "gsap@3.15.0"
+  ],
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_s": 9,
+    "aspect": "9:16"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "item",
+      "type": "string",
+      "default": "",
+      "label": {
+        "vi": "Tên món (để trống: Trà sữa trân châu)",
+        "en": "Drink (empty: Brown sugar boba)"
+      }
+    },
+    {
+      "id": "price",
+      "type": "string",
+      "default": "",
+      "label": {
+        "vi": "Giá (để trống: 35.000 ₫)",
+        "en": "Price (empty: $4.50)"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#ffb84d",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "Tên món có sẵn, trân châu rơi vào ly",
+      "en": "The name is there; pearls fall into the cup"
+    },
+    {
+      "at": 1,
+      "vi": "Trà, sữa rồi đường đen",
+      "en": "Tea, milk, then brown sugar"
+    },
+    {
+      "at": 3,
+      "vi": "Cắm ống hút, hiện giá",
+      "en": "The straw goes in and the price appears"
+    },
+    {
+      "at": 5.3,
+      "vi": "Ba món khác và lời mời đặt",
+      "en": "Three more drinks and how to order"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Tên món, giá, ghi chú",
+      "Ba món phụ",
+      "Màu các lớp nước",
+      "Ly vẽ, thay bằng ảnh món"
+    ],
+    "en": [
+      "Drink, price, note",
+      "The three other items",
+      "Colours of the layers",
+      "The drawn cup, for a photo"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 4.4,
+    "baseline_at": [
+      2.4,
+      4.4,
+      7.5,
+      8.8
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-6",
+    "iterations": 3,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  },
+  "known_issues": {
+    "vi": [
+      "Tên, giá, ngày và địa chỉ trong demo là hư cấu."
+    ],
+    "en": [
+      "The names, prices, dates and address in the demo are made up."
+    ]
+  }
+}

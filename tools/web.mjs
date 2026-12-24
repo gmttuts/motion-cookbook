@@ -11,14 +11,14 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import vm from "node:vm";
 
-export const TEMPLATES = ["index", "prompt-library", "prompt", "skills", "collections", "recipes", "recipe", "compare", "agents", "about", "404", "saved", "principles"];
+export const TEMPLATES = ["index", "prompt-library", "prompt", "skills", "collections", "recipes", "recipe", "compare", "agents", "about", "404", "saved", "principles", "record", "inspiration"];
 // These two keep only their own main part, styles and script in web/pages/; the rest is the 404 template.
-const PARTIAL = new Set(["saved", "principles"]);
+const PARTIAL = new Set(["saved", "principles", "record", "inspiration"]);
 
 // Template file → route. "{id}" is filled from ?id=.
 export const ROUTES = {
   index: "/", "prompt-library": "/prompt-library/", prompt: "/p/{id}/", skills: "/skills/", collections: "/prompts/",
-  recipes: "/recipes/", recipe: "/e/{id}/", compare: "/compare/", agents: "/agents/", about: "/about/", saved: "/saved/", principles: "/principles/", 404: "/404.html",
+  recipes: "/recipes/", recipe: "/e/{id}/", compare: "/compare/", agents: "/agents/", about: "/about/", saved: "/saved/", principles: "/principles/", record: "/record/", inspiration: "/inspiration/", 404: "/404.html",
 };
 export const routeOf = (name, lang, id) => {
   const p = ROUTES[name].replace("{id}", id ?? "");
@@ -92,7 +92,7 @@ const WITHLANG = `function withLang(href) {
     route = SITE + route;
   } else if (p.startsWith(SITE + "/") || p === SITE) {
     const rest = p.slice(SITE.length).replace(/^\\/en(\\/|$)/, "/") || "/";
-    const localised = rest === "/" || rest === "/prompt-library/" || /^\\/(p|e|skills|prompts|recipes|compare|elements|agents|about|saved|principles)\\//.test(rest);
+    const localised = rest === "/" || rest === "/prompt-library/" || /^\\/(p|e|skills|prompts|recipes|compare|elements|agents|about|saved|principles|record|inspiration)\\//.test(rest);
     route = SITE + (lang === "en" && localised ? "/en" + rest : rest);
   } else route = p;
   const qs = sp.toString();
@@ -102,7 +102,7 @@ const SETLANG = `function setLang(l) {
   if (l === lang) return;
   const rest = location.pathname.slice(SITE.length).replace(/^\\/en(\\/|$)/, "/");
   const sp = new URLSearchParams(location.search); sp.delete("lang");
-  const qs = sp.toString();
+  const qs = sp.toString(); window.MC_KEEP?.save();
   location.href = SITE + (l === "en" && rest !== "/404.html" ? "/en" + rest : rest) + (qs ? "?" + qs : "") + location.hash;
 }`;
 // Mockup anchors and script-built links still name template files (prompt.html?id=…); keep them on real routes.
@@ -118,7 +118,7 @@ const LINKFIX = `
 `;
 
 const COVER_JS = readFileSync(new URL("../web/cover.js", import.meta.url), "utf8");
-const SHARED_JS = ["shared.js", "saved.js"].map((f) => readFileSync(new URL(`../web/${f}`, import.meta.url), "utf8")).join("\n");
+const SHARED_JS = ["shared.js", "keep.js", "saved.js", "films.js"].map((f) => readFileSync(new URL(`../web/${f}`, import.meta.url), "utf8")).join("\n");
 // The message builder ("fill in, copy, paste where?"), on the pages that need it.
 const KIT_PAGES = new Set(["prompt", "recipe", "agents", "saved", "principles"]);
 const KIT_JS = ["forms.js", "kit.js", "spec.js"].map((f) => readFileSync(new URL(`../web/${f}`, import.meta.url), "utf8")).join("\n");

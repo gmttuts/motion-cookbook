@@ -1,0 +1,202 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "sale-price-vertical",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Giảm giá, gạch giá cũ",
+    "en": "Sale: old price crossed out"
+  },
+  "summary": {
+    "vi": "Giá cũ bị gạch, giá mới đếm xuống từ giá cũ, nhãn phần trăm đóng lên sản phẩm. Phần trăm tự tính từ hai mức giá nên không bao giờ lệch.",
+    "en": "The old price is struck out, the new one counts down from it, and a percentage badge lands on the product. The percentage is worked out from the two prices, so it is never wrong."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Khung dọc 1080×1920, nền hồng nhạt. Tên hàng ở trên, bên dưới là chiếc bánh kem hai tầng rơi nhẹ xuống đĩa. Giá cũ hiện ra rồi bị gạch, giá mới cỡ lớn đếm xuống. Khi số dừng, nhãn phần trăm bật lên cạnh bánh, sau đó là hạn khuyến mãi.",
+      "en": "A 1080×1920 vertical frame on pale pink. The product name is at the top, and a two-tier cake drops softly onto its stand below. The old price appears and is crossed out, and the large new price counts down. When it stops, a percentage badge pops beside the cake, followed by the end date."
+    },
+    "what_to_change": {
+      "vi": "Tên hàng, màu nhấn và ngôn ngữ là biến. Giá cũ (was), giá mới (now) và hạn nằm trong COPY. Thay bánh bằng ảnh sản phẩm nền trong: chỗ đặt ảnh đã ghi sẵn trong mã.",
+      "en": "Product name, accent colour and language are variables. The old price (was), new price (now) and end date are in COPY. Replace the cake with a cut-out photo of your product: the place for it is marked in the code."
+    },
+    "how_built": {
+      "vi": "Số chạy theo dòng thời gian và làm tròn tới nghìn đồng, nên khung nào xuất ra cũng là một mức giá đọc được. Phần trăm = 1 − giá mới ÷ giá cũ, làm tròn.",
+      "en": "The number follows the timeline and rounds to whole steps, so every exported frame shows a readable price. Percentage = 1 − new ÷ old, rounded."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Khuyến mãi một món: bánh, son, áo, đồ gia dụng",
+      "Quảng cáo dọc cho Facebook, TikTok, Reels"
+    ],
+    "en": [
+      "A sale on one product: cake, lipstick, a shirt, home goods",
+      "Vertical ads for Facebook, TikTok and Reels"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Nhiều món cùng lúc: làm mỗi món một video",
+      "Giá cũ không có thật: đừng ghi giá gạch mà bạn chưa từng bán"
+    ],
+    "en": [
+      "Several products at once: make one video each",
+      "A made-up old price: never cross out a price you did not charge"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Tên hàng",
+      "Giá đang bán và giá giảm",
+      "Ngày kết thúc",
+      "Ảnh sản phẩm nền trong, nếu có"
+    ],
+    "en": [
+      "Product name",
+      "The usual price and the sale price",
+      "End date",
+      "A cut-out photo of the product, if you have one"
+    ]
+  },
+  "tags": [
+    "sale",
+    "discount",
+    "price",
+    "product",
+    "food",
+    "promo",
+    "vertical",
+    "counter"
+  ],
+  "video_type": [
+    "price"
+  ],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Giá đếm theo dòng thời gian chứ không theo đồng hồ máy, nên bản xuất ra dừng đúng con số bạn ghi.",
+    "en": "The price counts on the timeline, not on the computer's clock, so the exported video stops on exactly the figure you gave."
+  },
+  "engine_version": "0.10.49",
+  "libraries": [
+    "gsap@3.15.0"
+  ],
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_s": 8,
+    "aspect": "9:16"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "item",
+      "type": "string",
+      "default": "",
+      "label": {
+        "vi": "Tên hàng (để trống: Bánh kem sô-cô-la)",
+        "en": "Product (empty: Chocolate cake)"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#c4202f",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "Tên hàng có sẵn, bánh rơi xuống đĩa",
+      "en": "The name is there; the cake lands on its stand"
+    },
+    {
+      "at": 1.4,
+      "vi": "Giá cũ hiện ra rồi bị gạch",
+      "en": "The old price appears and is crossed out"
+    },
+    {
+      "at": 2.5,
+      "vi": "Giá mới đếm xuống",
+      "en": "The new price counts down"
+    },
+    {
+      "at": 3.5,
+      "vi": "Nhãn phần trăm bật lên, rồi tới hạn khuyến mãi",
+      "en": "The percentage badge pops, then the end date"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Tên hàng, hai mức giá, hạn",
+      "Bánh vẽ, thay bằng ảnh sản phẩm",
+      "Màu nền và màu nhấn"
+    ],
+    "en": [
+      "Product name, both prices, end date",
+      "The drawn cake, for a photo of your product",
+      "Background and accent colours"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 6,
+    "baseline_at": [
+      1.9,
+      3.3,
+      6,
+      7.8
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-6",
+    "iterations": 3,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  },
+  "known_issues": {
+    "vi": [
+      "Tên, giá, ngày và địa chỉ trong demo là hư cấu."
+    ],
+    "en": [
+      "The names, prices, dates and address in the demo are made up."
+    ]
+  }
+}

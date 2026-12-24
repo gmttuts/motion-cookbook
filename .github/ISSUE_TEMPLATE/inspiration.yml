@@ -1,0 +1,46 @@
+name: Cảm hứng · Inspiration
+description: Gửi phim bạn làm, hoặc yêu cầu gỡ phim của bạn · Submit a film you made, or ask to remove yours
+title: "[Inspiration] "
+labels: ["inspiration"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Trang Cảm hứng phát phim thẳng từ bài đăng trên X của tác giả, không lưu bản sao.
+        The Inspiration page plays films from the maker's own X post. It keeps no copies.
+  - type: dropdown
+    id: want
+    attributes:
+      label: Bạn muốn · You want to
+      options:
+        - Gửi phim của tôi · Submit my film
+        - Gỡ phim của tôi · Remove my film
+    validations:
+      required: true
+  - type: input
+    id: post
+    attributes:
+      label: Link bài đăng trên X · Link to the X post
+      placeholder: https://x.com/name/status/123
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Loại phim · Kind of film
+      options:
+        - Phim ra mắt · Launch film
+        - Giải thích phần mềm · Software explainer
+        - Showreel
+        - Thương hiệu · Brand
+  - type: textarea
+    id: how
+    attributes:
+      label: Làm bằng gì, học được gì? · Made with what, and what can people learn?
+  - type: checkboxes
+    id: own
+    attributes:
+      label: Xác nhận · Confirm
+      options:
+        - label: Tôi là tác giả hoặc được tác giả cho phép · I made this film or have the maker's permission
+          required: true

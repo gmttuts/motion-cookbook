@@ -1,0 +1,138 @@
+<!-- /record/: turns an HTML file into a video by recording a corner of this very tab. Nothing is uploaded. Header, footer and shared code come from web/templates/404.html. -->
+<style>
+.pagehead{padding:36px 0 0}
+.pagehead h1{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1.12}
+.pagehead .lead{font-size:16px;line-height:1.55;max-width:64ch;margin-top:8px}
+.rc{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;padding:28px 0 64px;align-items:start}
+.rc-box{display:grid;place-items:center;min-height:420px;border:1px dashed var(--line-2);border-radius:14px;background:var(--sunken);padding:16px}
+.rc-box.over{border-color:var(--accent);background:var(--accent-bg,var(--sunken))}
+.rc-drop{text-align:center;display:grid;gap:14px;justify-items:center;padding:32px 16px}
+.rc-drop p{color:var(--ink-2);font-size:15px;line-height:1.55;max-width:40ch}
+.rc-drop .btn{cursor:pointer}
+.rc-drop input{position:absolute;opacity:0;width:1px;height:1px}
+.rc-drop input:focus-visible+.btn{outline:2px solid var(--accent);outline-offset:3px}
+.rc-stage{position:relative;overflow:hidden;background:#fff;isolation:isolate}
+.rc-stage iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.rc-side{display:grid;gap:18px}
+.rc-side label,.rc-side legend{display:block;font-size:14px;font-weight:600;margin-bottom:6px;padding:0}
+.rc-side fieldset{border:0;padding:0;margin:0}
+.rc-side select,.rc-side input[type=number]{width:100%;height:44px;border:1px solid var(--line-2);border-radius:9px;background:var(--surface);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
+.rc-side input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.rc-side .btn{width:100%;min-height:46px}
+.rc-size,.rc-st{font-size:14px;line-height:1.55;color:var(--ink-2)}
+.rc-st:empty{display:none}
+.rc-out{display:grid;gap:12px}
+.rc-out video{width:100%;max-height:300px;border-radius:10px;background:var(--sunken)}
+.rc-else{border-top:1px solid var(--line);padding:26px 0 72px}
+.rc-else h2{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.rc-else p{margin-top:6px;font-size:15.5px;line-height:1.6;color:var(--ink-2);max-width:70ch}
+.rc-else dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px;margin-top:14px}
+.rc-else dt{font-weight:600;font-size:15px}.rc-else dd{margin:4px 0 0;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.rc-no{padding:18px 20px;border:1px solid var(--line-2);border-radius:12px;font-size:15.5px;line-height:1.6;margin-top:22px}
+@media (max-width:900px){.rc{grid-template-columns:minmax(0,1fr)}.rc-else dl{grid-template-columns:minmax(0,1fr)}.pagehead h1{font-size:30px}.rc-box{min-height:240px}}
+</style>
+<main id="main" class="wrap">
+  <div class="pagehead"><h1 data-i18n="rc.h"></h1><p class="lead" data-i18n="rc.p"></p></div>
+  <p class="rc-no" id="rc-no" role="status" hidden></p>
+  <div class="rc" id="rc" hidden>
+    <div class="rc-box" id="rc-box">
+      <div class="rc-drop" id="rc-drop"><p data-i18n="rc.drop"></p><div><input type="file" id="rc-file" accept=".html,.htm,text/html"><label class="btn primary" for="rc-file"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg><span data-i18n="rc.pick"></span></label></div></div>
+      <div class="rc-stage" id="rc-stage" hidden></div>
+    </div>
+    <div class="rc-side">
+      <div><label for="rc-ratio" data-i18n="rc.ratio"></label><select id="rc-ratio"><option value="16:9" data-i18n="rc.r169"></option><option value="9:16" data-i18n="rc.r916"></option><option value="1:1" data-i18n="rc.r11"></option><option value="4:5" data-i18n="rc.r45"></option></select></div>
+      <div><label for="rc-sec" data-i18n="rc.sec"></label><input type="number" id="rc-sec" min="2" max="120" value="10" inputmode="numeric"></div>
+      <div><label for="rc-zoom" data-i18n="rc.zoom"></label><input type="range" id="rc-zoom" min="0.5" max="3" step="0.1" value="1"></div>
+      <p class="rc-size" id="rc-size"></p>
+      <button class="btn primary" id="rc-go" type="button" disabled><svg class="ic"><use href="#i-play"/></svg><span data-i18n="rc.go"></span></button>
+      <p class="rc-st" id="rc-st" role="status"></p>
+      <div class="rc-out" id="rc-out" hidden></div>
+    </div>
+  </div>
+  <section class="rc-else"><h2 data-i18n="rc.eh"></h2><p data-i18n="rc.ep"></p><dl><div><dt>Windows 11</dt><dd data-i18n="rc.win"></dd></div><div><dt>Mac</dt><dd data-i18n="rc.mac"></dd></div></dl></section>
+</main>
+<script>
+(() => {
+Object.assign(MC.S.vi, {
+  "rc.h": "Quay HTML thành video", "rc.p": "Chat trên web thường chỉ đưa cho bạn file HTML, mà Facebook và TikTok không nhận file này. Chọn file, bấm quay, rồi tải video về. File không rời khỏi máy bạn.",
+  "rc.drop": "Kéo file HTML vào đây, hoặc bấm nút để chọn.", "rc.pick": "Chọn file HTML", "rc.ratio": "Khung hình", "rc.r169": "Ngang 16:9", "rc.r916": "Dọc 9:16", "rc.r11": "Vuông 1:1", "rc.r45": "Dọc 4:5",
+  "rc.sec": "Quay mấy giây", "rc.zoom": "Phóng to, thu nhỏ nội dung", "rc.go": "Quay video", "rc.eh": "Quay bằng công cụ có sẵn trên máy", "rc.ep": "Dùng khi trình duyệt không quay được, hoặc khi bạn muốn quay cả màn hình. Mở file HTML, phóng to cửa sổ rồi:",
+  "rc.win": "Bấm Win + Shift + R, kéo chọn vùng cần quay rồi bấm Bắt đầu. Video nằm trong thư mục Video, mục Bản ghi màn hình.", "rc.mac": "Bấm Cmd + Shift + 5, chọn quay một phần màn hình, kéo khung rồi bấm Ghi. Video nằm ngoài màn hình nền.",
+});
+Object.assign(MC.S.en, {
+  "rc.h": "Record HTML as a video", "rc.p": "Web chats usually give you an HTML file, and Facebook and TikTok do not take those. Choose the file, press record and download the video. The file never leaves your computer.",
+  "rc.drop": "Drop an HTML file here, or choose one.", "rc.pick": "Choose an HTML file", "rc.ratio": "Frame", "rc.r169": "Wide 16:9", "rc.r916": "Vertical 9:16", "rc.r11": "Square 1:1", "rc.r45": "Vertical 4:5",
+  "rc.sec": "Seconds to record", "rc.zoom": "Make the content larger or smaller", "rc.go": "Record video", "rc.eh": "Use the recorder already on your computer", "rc.ep": "For browsers that cannot record here, or when you want the whole screen. Open the HTML file, make the window large, then:",
+  "rc.win": "Press Win + Shift + R, drag over the area and press Start. The video is in your Videos folder, under Screen Recordings.", "rc.mac": "Press Cmd + Shift + 5, choose to record part of the screen, drag the frame and press Record. The video is saved to your desktop.",
+});
+const $ = (s) => document.querySelector(s), vi = MC.lang !== "en", _ = (a, b) => (vi ? a : b);
+MC.boot("record");
+const ok = !!navigator.mediaDevices?.getDisplayMedia && "CropTarget" in window && "MediaRecorder" in window;
+if (!ok) {
+  $("#rc-no").hidden = false;
+  $("#rc-no").textContent = matchMedia("(pointer: coarse)").matches ? _("Điện thoại không quay được trang này. Gửi file sang máy tính rồi mở trang này bằng Chrome hoặc Edge.", "Phones cannot record here. Send the file to a computer and open this page in Chrome or Edge.") : _("Trình duyệt này không quay được. Hãy mở trang này bằng Chrome hoặc Edge trên máy tính, hoặc dùng cách bên dưới.", "This browser cannot record here. Open this page in Chrome or Edge on a computer, or use the way below.");
+  return;
+}
+$("#rc").hidden = false;
+const box = $("#rc-box"), stage = $("#rc-stage"); let html = "", name = "video", busy = false, url = "";
+const mime = ["video/mp4;codecs=avc3.640033", "video/mp4;codecs=avc1.640033", "video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm"].find((m) => MediaRecorder.isTypeSupported(m)), ext = /mp4/.test(mime) ? "mp4" : "webm";
+const say = (x) => { $("#rc-st").textContent = x; };
+/** The stage is as large as fits on screen: what is on screen is what gets recorded. */
+function layout() {
+  if (!html) return;
+  const [a, b] = $("#rc-ratio").value.split(":").map(Number), W = box.clientWidth - 32, H = Math.max(260, innerHeight - 150), k = Math.min(W / a, H / b), w = 2 * Math.floor((a * k) / 2), h = 2 * Math.floor((b * k) / 2), z = +$("#rc-zoom").value;
+  Object.assign(stage.style, { width: w + "px", height: h + "px" });
+  const f = stage.querySelector("iframe"); if (f) Object.assign(f.style, { width: w / z + "px", height: h / z + "px", transform: `scale(${z})` });
+  const px = (n) => Math.round(n * devicePixelRatio);
+  $("#rc-size").textContent = _(`Video ra khoảng ${px(w)} × ${px(h)}. Phóng to cửa sổ trình duyệt thì video nét hơn.`, `The video will be about ${px(w)} × ${px(h)}. A larger browser window gives a sharper video.`);
+}
+/** A fresh frame, so the animation starts from its first moment. Scripts run, but it cannot reach this site or your files. */
+const play = () => new Promise((done) => { const f = document.createElement("iframe"); f.setAttribute("sandbox", "allow-scripts"); f.title = name; f.onload = () => done(); f.srcdoc = html; stage.replaceChildren(f); layout(); });
+/** The picture changes size just after sharing starts; a video that changes size halfway cannot be played, so wait until it settles. */
+async function steady(stream) {
+  const v = document.createElement("video"); v.muted = true; v.srcObject = stream; v.play().catch(() => {}); let last = 0, since = performance.now(); const from = since;
+  // A still page sends no pictures at all, so something has to move while we wait.
+  const dot = document.createElement("i"); dot.style.cssText = "position:absolute;inset:0;z-index:2"; stage.append(dot);
+  for (let n = 0; performance.now() - from < 5000; n++) {
+    dot.style.background = n % 2 ? "rgba(128,128,128,.02)" : "rgba(128,128,128,.05)"; await new Promise((r) => setTimeout(r, 60));
+    const w = v.videoWidth * 1e5 + v.videoHeight; if (w !== last) { last = w; since = performance.now(); } else if (w && performance.now() - since > 900) break;
+  }
+  dot.remove(); v.pause(); v.srcObject = null;
+}
+async function open(file) {
+  if (!file || busy) return;
+  if (!/\.html?$/i.test(file.name) && file.type !== "text/html") return say(_("File này không phải HTML. Chọn file có đuôi .html.", "That is not an HTML file. Choose one ending in .html."));
+  html = await file.text(); name = file.name.replace(/\.html?$/i, "") || "video"; $("#rc-drop").hidden = true; stage.hidden = false; $("#rc-go").disabled = false; say(""); $("#rc-out").hidden = true;
+  await play(); stage.scrollIntoView({ block: "center" });
+}
+$("#rc-file").addEventListener("change", (e) => open(e.target.files[0]));
+box.addEventListener("dragover", (e) => { e.preventDefault(); box.classList.add("over"); });
+box.addEventListener("dragleave", () => box.classList.remove("over"));
+box.addEventListener("drop", (e) => { e.preventDefault(); box.classList.remove("over"); open(e.dataTransfer.files[0]); });
+$("#rc-ratio").addEventListener("change", layout); $("#rc-zoom").addEventListener("input", layout); addEventListener("resize", () => { if (!busy) layout(); });
+$("#rc-go").addEventListener("click", async () => {
+  if (busy || !html) return; const sec = Math.min(120, Math.max(2, +$("#rc-sec").value || 10)); $("#rc-sec").value = sec; let stream;
+  busy = true; $("#rc-go").disabled = true;
+  try {
+    stage.scrollIntoView({ block: "center" }); say(_("Trình duyệt hỏi thì bấm Chia sẻ thẻ này.", "When the browser asks, allow sharing this tab."));
+    stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 60, width: { ideal: 3840 }, height: { ideal: 2160 }, resizeMode: "none" }, audio: false, preferCurrentTab: true, selfBrowserSurface: "include" });
+    const track = stream.getVideoTracks()[0];
+    if (track.getSettings().displaySurface !== "browser" || !track.cropTo) throw new Error("surface");
+    try { await track.cropTo(await CropTarget.fromElement(stage)); } catch { throw new Error("surface"); }
+    track.contentHint = "detail"; await steady(stream);
+    const parts = [], rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 16e6 }), ended = new Promise((r) => (rec.onstop = r)); rec.ondataavailable = (e) => e.data.size && parts.push(e.data);
+    track.addEventListener("ended", () => rec.state !== "inactive" && rec.stop());
+    await play(); rec.start(); const t0 = performance.now(), tick = setInterval(() => { const left = Math.ceil(sec - (performance.now() - t0) / 1000); if (left > 0) say(_(`Đang quay, còn ${left} giây. Giữ nguyên thẻ này.`, `Recording, ${left} s left. Stay on this tab.`)); }, 250);
+    const stop = setTimeout(() => rec.state !== "inactive" && rec.stop(), sec * 1000); await ended; clearInterval(tick); clearTimeout(stop);
+    const blob = new Blob(parts, { type: mime.split(";")[0] }); if (!blob.size) throw new Error("empty");
+    if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob);
+    const v = document.createElement("video"); Object.assign(v, { src: url, controls: true, loop: true, muted: true, playsInline: true });
+    const a = document.createElement("a"); a.className = "btn primary"; a.href = url; a.download = `${name}.${ext}`; a.textContent = _(`Tải video (${ext.toUpperCase()})`, `Download the video (${ext.toUpperCase()})`);
+    $("#rc-out").replaceChildren(v, a); $("#rc-out").hidden = false; a.focus({ preventScroll: true });
+    say(_("Xong. Xem lại rồi tải về. Video không có tiếng, thêm nhạc trong Facebook, TikTok hoặc CapCut.", "Done. Check it, then download it. It has no sound; add music in Facebook, TikTok or CapCut."));
+  } catch (e) {
+    say(e.message === "surface" ? _("Bạn vừa chọn cửa sổ khác. Bấm quay lại và chọn đúng thẻ này.", "That was another window. Press record again and choose this tab.") : e.name === "NotAllowedError" ? _("Chưa quay được vì trình duyệt chưa được phép. Bấm quay lại rồi chọn Chia sẻ.", "The browser was not allowed to record. Press record again and choose Share.") : _("Quay không thành công. Thử lại, hoặc dùng cách bên dưới.", "The recording failed. Try again, or use the way below."));
+  } finally { stream?.getTracks().forEach((t) => t.stop()); busy = false; $("#rc-go").disabled = false; }
+});
+})();
+</script>

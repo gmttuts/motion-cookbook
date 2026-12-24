@@ -29,6 +29,7 @@ jobs:
       - run: node tools/validate.mjs
       - run: node tools/directory.mjs
       - run: node tools/prompt-library.mjs
+      - run: node tools/film-skills.mjs --check
 
   build:
     # Full loop: hyperframes check / tsc / fframes inspect -> render vi/en -> poster, contact sheet -> baseline SSIM -> clip probe -> mount probe -> site.
