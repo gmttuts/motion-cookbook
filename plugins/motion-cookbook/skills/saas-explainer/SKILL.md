@@ -1,6 +1,6 @@
 ---
 name: saas-explainer
-description: Plan, build and review a video that explains how a software product, feature, API or workflow works, in code (HyperFrames, Remotion or any engine that renders HTML or React). Use when someone wants a SaaS explainer, product walkthrough, how-it-works video, onboarding clip, feature demo or a better version of a screen recording. Works from rules drawn from watching released software explainers, strong and weak, with a script that measures the finished film against them. To explain an idea instead of a product use knowledge-explainer, to announce something new and make people want it use launch-video, for a reel of past work use showreel, for a logo or identity film use brand-motion.
+description: Plan, build and review a video that explains how a software product, feature, API or workflow works, in code (HyperFrames, Remotion or any engine that renders HTML or React). Use when someone wants a SaaS explainer, product walkthrough, how-it-works video, onboarding clip, feature demo or a better version of a screen recording. Works from rules drawn from watching released software explainers, strong and weak, with a script that measures the finished film against them. To explain an idea instead of a product use knowledge-explainer, to announce something new and make people want it use launch-video, for a reel of past work use showreel, for a logo animation use logo-animation, for an identity film use brand-motion.
 license: Apache-2.0
 ---
 

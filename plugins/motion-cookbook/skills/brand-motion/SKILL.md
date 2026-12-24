@@ -1,6 +1,6 @@
 ---
 name: brand-motion
-description: Design and build brand motion in code (HyperFrames, Remotion or any engine that renders HTML, SVG or React), from a three-second logo animation to an identity or rebrand film and the motion rules that go with it. Use when someone wants to animate a logo, make a logo sting or ident, present a new identity, or write motion guidelines for a brand. Works from rules drawn from watching released logo and identity films, with a script that measures the finished film against them. To announce a product or feature use launch-video, for a reel of past work use showreel.
+description: Design and build an identity or rebrand film in code (HyperFrames, Remotion or any engine that renders HTML, SVG or React), and write the motion rules that go with a brand. Use when someone wants to present a new identity, a rebrand, a brand system or a case-study film, or needs motion guidelines that other people can follow. Works from rules drawn from watching released identity films, with a script that measures the finished film against them. To animate only the logo, for a sting, reveal, loop or loader, use logo-animation. To announce a product or feature use launch-video, for a reel of past work use showreel.
 license: Apache-2.0
 ---
 
@@ -14,7 +14,6 @@ Read `references/craft.md` before designing. `references/study.md` says where th
 
 | Job | Length to start from | What it must do |
 |---|---|---|
-| **Logo sting** | 3 to 8 s | Make the mark appear for a reason and land on it |
 | **Identity film** | 20 to 60 s | Show the idea behind the mark, then the system at work |
 | **Motion rules** | A page and 3 to 6 short clips | Let someone else move the brand the same way |
 
@@ -37,15 +36,9 @@ Give the brand one verb that fits both the mark and the business: *folds, connec
 
 Offer three directions, each a different verb with one line on what happens at the start, the middle and the end. Recommend one. Skip this stop if the person asked for no questions.
 
-## 4. Build the sting
+## 4. Move the mark first
 
-1. **Start with a part, not with the finished logo.** Opening on the complete mark and then adding shine or sparks was much more common among weak films.
-2. **Let the parts do one thing.** One clear action with a beginning, a peak and a rest. No second trick after it.
-3. **Land.** The mark arrives in its exact position, size and colour. A small overshoot suits a playful brand; a precise one stops dead.
-4. **Name after mark.** The wordmark comes out of the mark or moves aside to make room for it.
-5. **Hold** for at least 1.5 s with nothing moving.
-
-Also deliver: a version on a light and a dark ground, a one-second version, and a still of the last frame. Check the smallest size it will be used at.
+The film grows out of how the logo itself moves, so settle that before the scenes. Follow the `logo-animation` skill if it is installed. In short: open on a part, let the parts do one thing, land on the exact logo, and hold it still.
 
 ## 5. Build the identity film
 
@@ -76,12 +69,9 @@ One page, `MOTION.md`, that another person can follow:
 node scripts/measure.mjs draft.mp4 --type brand --sheet frames.jpg
 ```
 
-The type `brand` mixes stings and films, so read the length line with the job in mind.
 
 1. **Swap test.** Imagine another logo in the last frame. If the film still works, return to `MARK.md`.
 2. **Stop test.** Pause on five random frames. Each should look like a poster of the same brand.
 3. **Exactness.** Lay the last frame over the original file: position, proportion, colour.
 4. **Sound.** One sound on the landing. It must also work without any.
 5. Go through part 9 of `references/craft.md`. Glow, particles and gradients are common in strong and weak films alike; they do not replace an idea.
-
-`logo-sting` from Motion Cookbook is a tested starting file for the engine setup. Replace its movement with the brand's own.

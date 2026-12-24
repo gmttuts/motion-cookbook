@@ -1,7 +1,7 @@
 {
   "name": "motion-cookbook",
-  "version": "0.4.0",
-  "description": "Five film skills (launch video, SaaS explainer, knowledge explainer, showreel, brand motion) written from a study of 6,295 released films, plus tested HyperFrames motion templates with Vietnamese and English demos and a read-only MCP (search_entries, get_entry).",
+  "version": "0.5.0",
+  "description": "Six film skills (launch video, SaaS explainer, knowledge explainer, showreel, logo animation, brand motion) written from a study of 6,295 released films, plus tested HyperFrames motion templates with Vietnamese and English demos and a read-only MCP (search_entries, get_entry).",
   "author": {
     "name": "Motion Cookbook",
     "url": "https://github.com/gmttuts/motioncookbook"

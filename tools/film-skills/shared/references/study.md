@@ -1,4 +1,4 @@
-# The study behind the five film skills
+# The study behind the six film skills
 
 Made for Motion Cookbook in December 2026. It is a description of films that were published, with a rating by eye. It is not an experiment, and it does not say that a device causes success.
 
@@ -87,20 +87,40 @@ All 26 strong films have a sound track, and the study did not listen to it. The 
 
 Usual values: 15 to 46 s long, 28 cuts per minute, a typical shot of 1.8 s, four different grounds, very little stillness (8 %). Strong reels changed ground more and ended on a mark or name in two of three cases. With only 10 weak reels, the study cannot say what makes a reel good. Many short reels in the sample were made by AI from generated shapes and look alike; that is why the skill insists on real work.
 
-## Logo animations: 154 (34 strong, 36 weak) and brand films: 155 (108 strong, 9 weak)
+## Logo animations: 154 (34 strong, 36 weak)
 
-| Logo animations | Strong | Weak |
+| | Strong | Weak |
 |---|---|---|
 | Opens on the finished logo | 15 % | **44 %** |
 | Opens on an object or a part | **59 %** | 33 % |
 | Amount of movement | 5.6 | 1.5 |
+| Reaches its settled picture after (share of the length) | **64 %** | 42 % |
+| Settled picture held | 1.5 s | 1.5 s |
 | Glow | 24 % | 17 % |
 | Particles | 9 % | 6 % |
 
-Glow and particles did not separate good from bad. Usual length is 4.5 to 10 s.
+Glow and particles did not separate good from bad. Usual length is 4.5 to 10 s. The two rows about the settled picture come from a second measurement, at twelve frames a second, of the 29 strong and 32 weak films of up to 30 seconds that come to rest at all. All strong ones of up to 30 seconds were then looked at again at sixteen frames each.
 
-Brand films usually last 18 to 60 s, use three grounds and about 18 cuts per minute, and 55 % are carried by one shape or object.
+### A second look at 423 more
+
+Two galleries were browsed in a normal browser, as a visitor would: all 351 pieces on the animated-logo page of [Logofolio](https://logofolio.com/type/animated), and the 72 videos on the motion page of [Markee](https://markee.gallery/logos?motion=1). Each was seen as seven or eight stills. No file was downloaded, no picture is published and no piece was rated. One reader sorted them once, so these are counts of what is common, not of what is good. The Markee videos, many of them parts of case studies, were used only for ideas.
+
+| What happens (Logofolio) | Pieces | Share |
+|---|---|---|
+| Empty or a part, then the logo, and it stays | 112 | 32 % |
+| From the logo, away, and back to it | 82 | 23 % |
+| The logo stays whole and a part of it acts | 79 | 23 % |
+| Empty, the logo, empty again | 55 | 16 % |
+| Something else: grounds change, a tour of the identity | 23 | 7 % |
+
+Median length was 5.0 s, the middle half 3.8 to 7.4 s. About six in ten end where they began, so they can loop.
+
+What came back again and again: a part seen very large before a small, quiet lockup; the symbol alone in the centre, moving aside for the name; dots and curves that are a face before they are letters; animals that do one small thing; accents that act on their own, such as the accent of Kopvié that winks.
+
+## Brand films: 155 (108 strong, 9 weak)
+
+They usually last 18 to 60 s, use three grounds and about 18 cuts per minute, and 55 % are carried by one shape or object.
 
 ## The ranges in `references/targets.json`
 
-`scripts/measure.mjs` compares a film with the middle half of the films rated 3 or better in its group: 2,521 launch films, 165 explainers, 124 reels and 264 logo and brand films, and 47 knowledge films of 15 seconds or more. They say what is usual among decent films. A film may leave a range for a reason.
+`scripts/measure.mjs` compares a film with the middle half of the films rated 3 or better in its group: 2,521 launch films, 165 explainers, 124 reels, 118 logo animations, 146 brand films, and 47 knowledge films of 15 seconds or more. They say what is usual among decent films. A film may leave a range for a reason.

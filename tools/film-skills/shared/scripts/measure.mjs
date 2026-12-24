@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Measures a finished film the same way the films of the study were measured, and sets the numbers beside the study's.
-//   node measure.mjs film.mp4 --type launch|saas|teach|showreel|brand [--sheet frames.jpg]
+//   node measure.mjs film.mp4 --type launch|saas|teach|showreel|logo|brand [--sheet frames.jpg]
 // Needs Node 18+ and ffmpeg/ffprobe. Reads the film only; writes nothing but the optional sheet of 24 frames.
 // It is a mirror, not a mark: a film may leave a range on purpose, and being inside every range does not make it good.
 import { spawnSync } from "node:child_process";

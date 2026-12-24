@@ -7081,5 +7081,127 @@
   "cautions": [
    "runs-code"
   ]
+ },
+ {
+  "id": "viprasol-video-editing-skills",
+  "kind": "skill-pack",
+  "name": "Claude Video Editing Skills",
+  "url": "https://github.com/Viprasol-Tech/claude-video-editing-skills",
+  "repo": "Viprasol-Tech/claude-video-editing-skills",
+  "author": "Viprasol-Tech",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "html-css",
+   "ffmpeg"
+  ],
+  "focus": [
+   "editing",
+   "captions",
+   "logo",
+   "social-vertical"
+  ],
+  "install": "npx skills add Viprasol-Tech/claude-video-editing-skills --skill logo-sting --skill video-studio-core",
+  "license": "MIT",
+  "price": "free",
+  "stars": 68,
+  "installs": null,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "95 skills",
+  "notability": "~70 stars; logo sting is one of 95 video styles on one engine",
+  "summary": {
+   "vi": "95 kiểu dựng video chạy trên máy bạn. Lệnh này cài kiểu logo động 3 đến 6 giây (tia sáng, vòng sóng, tên hiện dần) cùng bộ máy dựng mà nó cần.",
+   "en": "95 video styles that run on your own computer. This command installs the 3 to 6-second logo sting (light rays, ring burst, typed name) and the engine it needs."
+  },
+  "evidence": [
+   "https://github.com/Viprasol-Tech/claude-video-editing-skills"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "runs-code"
+  ]
+ },
+ {
+  "id": "lovstudio-logo-sting",
+  "kind": "skill",
+  "name": "Lovstudio Logo Sting",
+  "url": "https://github.com/lovstudio/skills/tree/main/skills/logo-sting",
+  "repo": "lovstudio/skills",
+  "author": "lovstudio",
+  "official": false,
+  "agents": [
+   "claude-code",
+   "any-agent-skills"
+  ],
+  "engines": [
+   "remotion",
+   "ffmpeg"
+  ],
+  "focus": [
+   "logo"
+  ],
+  "install": "npx skills add lovstudio/skills --skill lov-logo-sting",
+  "license": "MIT",
+  "price": "free",
+  "stars": 74,
+  "installs": null,
+  "last_update": "2026-12-23",
+  "archived": false,
+  "size": "1 of 267 skills",
+  "notability": "~75 stars; picture and synthesised sound share one frame table; written in Chinese",
+  "summary": {
+   "vi": "Biến logo SVG thành đoạn kết video: từng nét đập vào theo nhịp, âm thanh khớp từng khung hình. Hướng dẫn viết bằng tiếng Trung, dựng bằng Remotion.",
+   "en": "Turns an SVG logo into a video outro: each stroke hits on the beat, with sound matched frame by frame. Instructions are in Chinese; built with Remotion."
+  },
+  "evidence": [
+   "https://github.com/lovstudio/skills"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "runs-code"
+  ]
+ },
+ {
+  "id": "wiggle-logo-animation",
+  "kind": "skill",
+  "name": "Wiggle",
+  "url": "https://github.com/tanmayjain-bit/wiggle-claude-skill",
+  "repo": "tanmayjain-bit/wiggle-claude-skill",
+  "author": "tanmayjain-bit",
+  "official": false,
+  "agents": [
+   "claude-code"
+  ],
+  "engines": [
+   "lottie",
+   "ffmpeg"
+  ],
+  "focus": [
+   "logo"
+  ],
+  "install": "npx skills add tanmayjain-bit/wiggle-claude-skill",
+  "license": "Apache-2.0",
+  "price": "free",
+  "stars": 53,
+  "installs": null,
+  "last_update": "2025-10-19",
+  "archived": false,
+  "size": "1 skill",
+  "notability": "~50 stars; Lottie output with loop checks; not updated since October 2025",
+  "summary": {
+   "vi": "Cho logo PNG, SVG hoặc JPG chuyển động và xuất Lottie, GIF, MP4: nảy, xoay, nhịp, lắc, vòng lặp. Chưa cập nhật từ tháng 10/2025.",
+   "en": "Animates a PNG, SVG or JPG logo and exports Lottie, GIF and MP4: bounce, rotate, pulse, wiggle, loops. Not updated since October 2025."
+  },
+  "evidence": [
+   "https://github.com/tanmayjain-bit/wiggle-claude-skill"
+  ],
+  "checked": "2026-12-24",
+  "cautions": [
+   "runs-code"
+  ]
  }
 ]

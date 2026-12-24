@@ -1,6 +1,6 @@
 ---
 name: knowledge-explainer
-description: Plan, build and review a video that explains an idea, not a product, in code (HyperFrames, Remotion or any engine that renders HTML, SVG or canvas). Use for science, history, economics, health, language, design or technology topics, how-does-it-work and why-does-it-happen questions, lessons, data stories and documentary segments. Works from rules drawn from watching released knowledge films, with a source list for every fact and a script that measures the finished film. To explain how a software product works use saas-explainer, to announce something new use launch-video, for a logo or identity film use brand-motion.
+description: Plan, build and review a video that explains an idea, not a product, in code (HyperFrames, Remotion or any engine that renders HTML, SVG or canvas). Use for science, history, economics, health, language, design or technology topics, how-does-it-work and why-does-it-happen questions, lessons, data stories and documentary segments. Works from rules drawn from watching released knowledge films, with a source list for every fact and a script that measures the finished film. To explain how a software product works use saas-explainer, to announce something new use launch-video, for a logo animation use logo-animation, for an identity film use brand-motion.
 license: Apache-2.0
 ---
 

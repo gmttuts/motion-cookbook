@@ -1,6 +1,6 @@
 ---
 name: launch-video
-description: Plan, build and review a launch video for a product, feature, app or update, in code (HyperFrames, Remotion or any engine that renders HTML or React). Use when someone wants a launch film, announcement video, feature reveal, product teaser or promo for X, LinkedIn, Product Hunt or a landing page. Works from rules drawn from watching thousands of released films, with a script that measures the finished film against them. For a film that teaches how a product works use saas-explainer, for a reel of past work use showreel, for a logo or identity film use brand-motion.
+description: Plan, build and review a launch video for a product, feature, app or update, in code (HyperFrames, Remotion or any engine that renders HTML or React). Use when someone wants a launch film, announcement video, feature reveal, product teaser or promo for X, LinkedIn, Product Hunt or a landing page. Works from rules drawn from watching thousands of released films, with a script that measures the finished film against them. For a film that teaches how a product works use saas-explainer, for a reel of past work use showreel, for a logo animation use logo-animation, for an identity film use brand-motion.
 license: Apache-2.0
 ---
 

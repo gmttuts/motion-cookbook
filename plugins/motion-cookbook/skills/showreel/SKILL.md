@@ -1,6 +1,6 @@
 ---
 name: showreel
-description: Cut a showreel or portfolio reel from a person's or studio's real work, in code (HyperFrames, Remotion) or as an edit plan for any editor. Use when a motion designer, 3D artist, editor or studio wants a demo reel, a yearly reel, a case-study reel or a short reel for social media, or wants an existing reel reviewed. Works from rules drawn from watching released reels, with a script that measures the finished film against them. It arranges work that exists and never invents projects or clients. To announce a product use launch-video, for a logo or identity film use brand-motion.
+description: Cut a showreel or portfolio reel from a person's or studio's real work, in code (HyperFrames, Remotion) or as an edit plan for any editor. Use when a motion designer, 3D artist, editor or studio wants a demo reel, a yearly reel, a case-study reel or a short reel for social media, or wants an existing reel reviewed. Works from rules drawn from watching released reels, with a script that measures the finished film against them. It arranges work that exists and never invents projects or clients. To announce a product use launch-video, for a logo animation use logo-animation, for an identity film use brand-motion.
 license: Apache-2.0
 ---
 

@@ -1,6 +1,6 @@
 # Craft: how strong films move from one thing to the next
 
-Shared by the five film skills. The numbers are in `references/study.md`; this file holds what the numbers cannot show, taken from watching the best-rated films half a second at a time. Film names say where a device was seen. Learn the device, never copy the film: not its layout, words, mascot or sequence.
+Shared by the six film skills. The numbers are in `references/study.md`; this file holds what the numbers cannot show, taken from watching the best-rated films half a second at a time. Film names say where a device was seen. Learn the device, never copy the film: not its layout, words, mascot or sequence.
 
 ## 1. The carrier
 
