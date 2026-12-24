@@ -1303,7 +1303,7 @@ Object.assign(MC.S.vi, {
   "pl.detail": "Chi tiết kỹ thuật", "pl.detailM": "Hiện chi tiết kỹ thuật trên thẻ", "pl.srcs": "Nguồn và giấy phép", "pl.method": "Cách chúng tôi chọn và kiểm tra nguồn", "pl.clear": "Xoá bộ lọc",
   sortRec: "Đề xuất", sortAz: "Tên A–Z", sortSrc: "Theo nguồn", sortShort: "Ngắn trước", sortLong: "Dài trước", fLen: "Độ dài video", len5: "Tới 5 giây", len10: "5–10 giây", len20: "10–20 giây", len60: "Trên 20 giây", fEdit: "Để dựng phim", fEditS: "chọn file xuất ở trang mẫu", alpha: "Xuất được nền trong suốt", all: "Tất cả",
   nVideo: (n) => "mẫu video", nWeb: (n) => "hiệu ứng web", nFx: (n) => "chuyển động lẻ", nAll: (n, q) => (q ? "mẫu" : "mẫu, gồm cả ba loại"),
-  cntQ: (q) => ` khớp “${q}”`, addNone: (n) => `Kèm ${n} mẫu chưa có video xem trước`, moreN: (n) => `Xem thêm ${n} mẫu`, showN: (n) => `Xem ${n} mẫu`,
+  cntQ: (q) => ` khớp “${q}”`, addNone: (n) => `Kèm ${n} mẫu chưa có video xem trước`, moreN: "Xem thêm", showN: (n) => `Xem ${n} mẫu`,
   also: "Cũng khớp:", seeAll3: "xem cả ba loại", elsewhere: (q) => `Không có mẫu nào khớp “${q}” trong phần bạn đang chọn. Dưới đây là các mẫu khớp ở phần khác.`, better: (q) => `Mẫu khớp nhất với “${q}” nằm ở loại khác, nên đang hiện cả ba loại.`, near: (q) => `Không thấy “${q}”. Dưới đây là các mẫu có tên gần giống.`,
   noPvS: ", chưa có video", rawCopy: "Chép prompt gốc", instCopy: "Chép lệnh cài", toastPrompt: "Đã chép prompt. Giờ dán vào trợ lý AI của bạn.", copyFail: "Chưa chép được. Mở mẫu rồi chép ở đó nhé.",
   fGet: "Bạn nhận được", getAll: "Cả ba loại", fMedia: "Xem trước", mVideo: "Có video", mNone: "Chưa có video", mAll: "Cả hai", fLang: "Ngôn ngữ", viFull: "Có bản tiếng Việt đầy đủ", fUse: "Dùng cho", fEngine: "Công nghệ", fEngineS: "cho người biết code", fModel: "Làm bằng model", fModelS: "theo tác giả công bố", fSource: "Nguồn", fLic: "Giấy phép", rmF: "Bỏ lọc",
@@ -1322,7 +1322,7 @@ Object.assign(MC.S.en, {
   "pl.detail": "Technical details", "pl.detailM": "Show technical details on cards", "pl.srcs": "Sources and licences", "pl.method": "How we choose and check sources", "pl.clear": "Clear filters",
   sortRec: "Recommended", sortAz: "Name A–Z", sortSrc: "By source", sortShort: "Shortest first", sortLong: "Longest first", fLen: "Video length", len5: "Up to 5 seconds", len10: "5–10 seconds", len20: "10–20 seconds", len60: "Over 20 seconds", fEdit: "For editing", fEditS: "choose the file on the template page", alpha: "Can export a transparent background", all: "All",
   nVideo: (n) => (n === 1 ? "video template" : "video templates"), nWeb: (n) => (n === 1 ? "web effect" : "web effects"), nFx: (n) => (n === 1 ? "single movement" : "single movements"), nAll: (n, q) => (n === 1 ? "template" : q ? "templates" : "templates of all three kinds"),
-  cntQ: (q) => ` for “${q}”`, addNone: (n) => `Include ${n} without a preview video`, moreN: (n) => `Show ${n} more`, showN: (n) => `Show ${n} ${n === 1 ? "template" : "templates"}`,
+  cntQ: (q) => ` for “${q}”`, addNone: (n) => `Include ${n} without a preview video`, moreN: "Show more", showN: (n) => `Show ${n} ${n === 1 ? "template" : "templates"}`,
   also: "Also matching:", seeAll3: "see all three kinds", elsewhere: (q) => `Nothing matches “${q}” in the part you picked. These match elsewhere on the shelf.`, better: (q) => `The best matches for “${q}” are of another kind, so all three are shown.`, near: (q) => `No exact match for “${q}”. These have similar names.`,
   noPvS: ", no video yet", rawCopy: "Copy original prompt", instCopy: "Copy install command", toastPrompt: "Prompt copied. Now paste it into your AI assistant.", copyFail: "Couldn't copy. Open the template and copy it there.",
   fGet: "What you get", getAll: "All three kinds", fMedia: "Preview", mVideo: "Has a video", mNone: "No video yet", mAll: "Both", fLang: "Language", viFull: "Full Vietnamese translation", fUse: "Use", fEngine: "Technology", fEngineS: "for developers", fModel: "Made with", fModelS: "as stated by the author", fSource: "Source", fLic: "Licence", rmF: "Remove filter",
@@ -1333,7 +1333,8 @@ Object.assign(MC.S.en, {
   errNotice: "Couldn't load the templates. Try reloading the page.", srcsP: (n, p, r, d) => `${p} prompts from ${n} sources, snapshot taken ${d}, and ${r} recipes by Motion Cookbook.`,
   kMove: "select", kOpen: "open", kCopy: "copy", pos: (i, n) => `${i} / ${n}`, exVi: "Vietnamese", exOrig: (l) => `Original · ${l}`, exLines: (n) => `${n} lines`, openT: "Open this template", playT: "Play preview",
 });
-const PAGE = 24, MINE = "motion-cookbook";
+// First view, then what each "show more" adds.
+const PAGE = 48, MORE = 96, MINE = "motion-cookbook";
 L.srcShort[MINE] = "Motion Cookbook"; MC.srcRank[MINE] = 0;
 const KINDS = ["video", "web", "fx"], NOUN = { video: "nVideo", web: "nWeb", fx: "nFx", all: "nAll" };
 const ENGINES = ["hyperframes", "remotion", "fframes"];
@@ -1482,7 +1483,7 @@ function render() {
   const shown = Math.min(st.shown, n), page = filtered.slice(0, shown);
   $("#results").innerHTML = st.view === "grid" ? `<div class="tgrid${upright ? " v" : ""}">${page.map(card).join("")}</div>` : `<div class="list" id="list" role="listbox" tabindex="0" aria-label="${esc(t("pl.title"))}">${page.map(rowHTML).join("")}</div>`;
   bind($("#results"));
-  $("#pager").innerHTML = shown < n ? `<button class="btn lg" type="button" data-more><svg class="ic"><use href="#i-chev"/></svg>${esc(t("moreN", Math.min(PAGE, n - shown)))}</button>` : "";
+  $("#pager").innerHTML = shown < n ? `<button class="btn lg" type="button" data-more><svg class="ic"><use href="#i-chev"/></svg>${esc(t("moreN"))}</button>` : "";
   if (st.view !== "list") return;
   if (!st.sel || !filtered.some((x) => x.id === st.sel)) st.sel = filtered[0].id;
   select(st.sel, false);
@@ -1560,7 +1561,7 @@ function select(id, scroll = true) {
     $("#ex").textContent = body.split("\n").slice(0, 12).join("\n");
   }).catch(() => {});
 }
-function move(d) { if (st.view !== "list" || !filtered.length) return; let i = filtered.findIndex((x) => x.id === st.sel) + d; if (i >= st.shown && st.shown < filtered.length) { const had = document.activeElement?.id === "list"; st.shown += PAGE; render(); if (had) $("#list")?.focus({ preventScroll: true }); } i = Math.max(0, Math.min(i, Math.min(st.shown, filtered.length) - 1)); select(filtered[i].id); }
+function move(d) { if (st.view !== "list" || !filtered.length) return; let i = filtered.findIndex((x) => x.id === st.sel) + d; if (i >= st.shown && st.shown < filtered.length) { const had = document.activeElement?.id === "list"; st.shown += MORE; render(); if (had) $("#list")?.focus({ preventScroll: true }); } i = Math.max(0, Math.min(i, Math.min(st.shown, filtered.length) - 1)); select(filtered[i].id); }
 
 /* ---------- filter panel ---------- */
 function renderFP() {
@@ -1622,7 +1623,7 @@ document.addEventListener("click", (e) => {
   if ((b = at("[data-f]"))) { const k = b.dataset.f, v = b.dataset.v; st[k] = st[k].includes(v) ? st[k].filter((x) => x !== v) : [...st[k], v]; again(); return; }
   if ((b = at("[data-rm]"))) { const k = b.dataset.rm; if (k === "media") st.media = ""; else st[k] = st[k].filter((x) => x !== b.dataset.v); again(); return; }
   if (at("[data-clear]")) { clearAll(); again(); return; }
-  if (at("[data-more]")) { const n = st.shown; st.shown += PAGE; render(); $$("#results .pcard h3 a,#results .ttl")[n]?.focus({ preventScroll: true }); return; }
+  if (at("[data-more]")) { const n = st.shown; st.shown += MORE; render(); $$("#results .pcard h3 a,#results .ttl")[n]?.focus({ preventScroll: true }); return; }
   if ((b = at("[data-view]"))) { if (st.view !== b.dataset.view) { st.view = b.dataset.view; render(); } return; }
   if ((b = at("[data-src-link]"))) { e.preventDefault(); clearAll(); st.q = $("#q").value = ""; st.topic = ""; st.src = [b.dataset.srcLink]; st.get = "all"; st.media = "all"; oldLink = true; S = { q: "", score: null }; settleOldLink(); again(); scrollTo({ top: 0 }); return; }
   if ((b = at(".prow")) && paneVisible() && !at("a,button")) select(b.dataset.id, false);

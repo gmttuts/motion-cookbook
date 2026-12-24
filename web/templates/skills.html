@@ -423,7 +423,7 @@ a.link:hover{text-decoration:underline}
 .tip ul{margin:0;padding-left:16px}
 .tipw:hover .tip,.tipw:focus-within .tip{opacity:1;transform:none;transition-delay:.3s}
 .tipw:focus-within .tip{transition-delay:0s}
-.pager{display:flex;align-items:center;justify-content:center;gap:14px;padding:20px 0 0;font:500 12.5px var(--mono);color:var(--ink-3)}
+.pager{display:flex;justify-content:center;padding:36px 0 14px}.pager:empty{padding:14px 0 0}
 .note{margin-top:28px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-sub);font-size:13.5px;color:var(--ink-2);display:flex;gap:10px}
 .note .ic{flex:none;margin-top:2px;color:var(--ink-3)}
 .empty-st{padding:40px 20px;text-align:center}
@@ -1342,7 +1342,7 @@ Object.assign(MC.S.vi, {
   allAg: "Tất cả", moreAg: "Trợ lý khác", fUse: "Dùng cho", fKind: "Loại", fEngine: "Công nghệ", fLic: "Giấy phép", fPrice: "Giá", fOfficial: "Chỉ chính hãng", fInstall: "Có lệnh cài",
   sRec: "Đề xuất", sStars: "Nhiều sao nhất", sInst: "Nhiều lượt cài nhất", sUpd: "Cập nhật gần đây",
   cName: "Tên", cAgents: "Chạy trên", cStars: "Sao", cInst: "Lượt cài", cUpd: "Cập nhật", cLic: "Giấy phép",
-  res: (n) => `${n} mục`, showing: (a, b, n) => `${a}–${b} trên ${n}`, loadMore: (k) => `Tải thêm ${k}`, showN: (n) => `Xem ${n} mục`,
+  res: (n) => `${n} mục`, loadMore: "Xem thêm", showN: (n) => `Xem ${n} mục`,
   emptyT: "Chưa có skill nào khớp", emptyP: "Bỏ bớt một mục dưới đây. Không có skill vẫn dùng được mẫu.", rmAgent: "Bỏ lọc trợ lý",
   cautions: (n) => `${n} lưu ý`, cautionsH: "Lưu ý trước khi cài", archived: "ngừng cập nhật", openRepo: "Mở trang tác giả", repo: "Xem mã trên GitHub", details: "Chi tiết",
   dInstall: "Cách cài", dAgents: "Chạy trên", dEngines: "Công nghệ", dFocus: "Dùng cho", dSize: "Quy mô", dLic: "Giấy phép", dPrice: "Giá", dEvidence: "Nguồn dữ liệu", dWhy: "Vì sao có trong danh sách", dChecked: (d) => `Kiểm tra ${d}`,
@@ -1371,7 +1371,7 @@ Object.assign(MC.S.en, {
   allAg: "All", moreAg: "Other assistants", fUse: "Good for", fKind: "Kind", fEngine: "Technology", fLic: "Licence", fPrice: "Price", fOfficial: "Official only", fInstall: "Has install command",
   sRec: "Recommended", sStars: "Most stars", sInst: "Most installs", sUpd: "Recently updated",
   cName: "Name", cAgents: "Runs in", cStars: "Stars", cInst: "Installs", cUpd: "Updated", cLic: "Licence",
-  res: (n) => `${n} items`, showing: (a, b, n) => `${a}–${b} of ${n}`, loadMore: (k) => `Load ${k} more`, showN: (n) => `Show ${n} items`,
+  res: (n) => `${n} items`, loadMore: "Show more", showN: (n) => `Show ${n} items`,
   emptyT: "No skill matches", emptyP: "Remove one of these. Templates work without any skill.", rmAgent: "Remove assistant filter",
   cautions: (n) => `${n} caution${n > 1 ? "s" : ""}`, cautionsH: "Before you install", archived: "no longer updated", openRepo: "Open author's page", repo: "View code on GitHub", details: "Details",
   dInstall: "How to install", dAgents: "Runs in", dEngines: "Technology", dFocus: "Good for", dSize: "Size", dLic: "Licence", dPrice: "Price", dEvidence: "Data sources", dWhy: "Why it's listed", dChecked: (d) => `Checked ${d}`,
@@ -1382,7 +1382,8 @@ Object.assign(L.caution.vi, { telemetry: "gửi thống kê sử dụng, tắt �
 Object.assign(L.caution.en, { telemetry: "sends usage statistics, can opt out" });
 Object.assign(L.agent, { "any-agent-skills": { vi: "Mọi trợ lý có skill", en: "Any with skills" }, "any-mcp-client": { vi: "Mọi app có MCP", en: "Any app with MCP" } });
 const MAIN_AG = ["claude-code", "codex", "cursor", "gemini-cli"];
-const PAGE = 40;
+// First view, then what each "show more" adds.
+const PAGE = 48, MORE = 96;
 const FAC = { use: (s) => s.focus, kind: (s) => [s.kind], engine: (s) => s.engines, lic: (s) => [s.license_group], price: (s) => [s.price] };
 const st = { q: "", agent: "", use: [], kind: [], engine: [], lic: [], price: [], official: false, install: false, sort: "rec", view: "list", id: null, shown: PAGE };
 let items = [], filtered = [], docs;
@@ -1446,7 +1447,7 @@ function render() {
   else $("#results").innerHTML = `<div class="tbl" role="table" aria-label="${esc(t("sk.tbl"))}"><div class="trow thead" role="row"><span role="columnheader"></span><span role="columnheader">${sb("rec", t("cName"))}</span><span class="c-ag" role="columnheader">${esc(t("cAgents"))}</span><span class="r" role="columnheader">${sb("stars", t("cStars"))}</span><span class="r" role="columnheader">${sb("inst", t("cInst"))}</span><span class="r c-upd" role="columnheader">${sb("upd", t("cUpd"))}</span><span class="c-lic" role="columnheader">${esc(t("cLic"))}</span><span role="columnheader"></span></div>${page.map(rowHTML).join("")}</div>`;
   MC.hydrateThumbs($("#results"));
   hydrateShots($("#results"));
-  $("#pager").innerHTML = `<span>${esc(t("showing", 1, shown, n))}</span>` + (shown < n ? `<button class="btn" type="button" data-more><svg class="ic"><use href="#i-chev"/></svg>${esc(t("loadMore", Math.min(PAGE, n - shown)))}</button>` : "");
+  $("#pager").innerHTML = shown < n ? `<button class="btn lg" type="button" data-more><svg class="ic"><use href="#i-chev"/></svg>${esc(t("loadMore"))}</button>` : "";
 }
 const licBadge = (s) => `<span class="badge lic-${s.license_group}" title="${esc(lab("licGroupLong", s.license_group))}">${esc(s.license && s.license !== "none" ? s.license : (MC.lang === "vi" ? "không có" : "none"))}</span>`;
 const cautionBadge = (s, left) => s.cautions?.length ? `<span class="tipw"><button class="badge warn" type="button" aria-label="${esc(t("cautions", s.cautions.length))}"><svg class="ic"><use href="#i-warn"/></svg>${s.cautions.length}</button><span class="tip${left ? " left" : ""}" role="tooltip"><b>${esc(t("cautionsH"))}</b><ul>${s.cautions.map((c) => `<li>${esc(lab("caution", c))}</li>`).join("")}</ul></span></span>` : "";
@@ -1605,7 +1606,7 @@ document.addEventListener("click", (e) => {
   const so = e.target.closest("[data-sort]"); if (so) { st.sort = so.dataset.sort; render(); return; }
   const rm = e.target.closest("[data-rm]"); if (rm) { const k = rm.dataset.rm; if (k === "q") { st.q = ""; $("#q").value = ""; } else if (k === "agent") st.agent = ""; else if (k === "official" || k === "install") st[k] = false; else st[k] = st[k].filter((x) => x !== rm.dataset.v); render(); return; }
   if (e.target.closest("[data-clear]")) { Object.keys(FAC).forEach((k) => (st[k] = [])); st.official = st.install = false; st.q = ""; st.agent = ""; $("#q").value = ""; render(); return; }
-  if (e.target.closest("[data-more]")) { st.shown += PAGE; render(); return; }
+  if (e.target.closest("[data-more]")) { const k = st.shown; st.shown += MORE; render(); $$("#results a[data-open]")[k]?.focus({ preventScroll: true }); return; }
   const vb = e.target.closest("[data-view]"); if (vb) { st.view = vb.dataset.view; render(); return; }
   if (e.target.closest("[data-dclose]")) { closeDrawer(); return; }
   const op = e.target.closest("[data-open]"); if (op) { e.preventDefault(); openDrawer(op.dataset.open); return; }

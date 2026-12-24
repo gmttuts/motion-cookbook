@@ -98,7 +98,7 @@
   <div class="is-bar"><div id="is-kinds" role="group" data-i18n-attr="aria-label:is.kinds"></div><a class="btn" id="is-send" rel="noopener" href="https://github.com/gmttuts/motioncookbook/issues/new?template=inspiration.yml"><svg class="ic"><use href="#i-ext"/></svg><span data-i18n="is.send"></span></a></div>
   </div>
   <div class="is-g" id="is-g"></div>
-  <div class="is-more"><button class="btn lg" id="is-more" type="button" hidden></button></div>
+  <div class="is-more"><button class="btn lg" id="is-more" type="button" hidden><svg class="ic"><use href="#i-chev"/></svg><span></span></button></div>
   <p class="is-note" id="is-note"></p>
   <dialog class="is-d" id="is-d" aria-labelledby="is-dh"></dialog>
 </main>
@@ -108,15 +108,15 @@ Object.assign(MC.S.vi, { "is.h": "Cảm hứng từ prompt", "is.p": "Video, c�
   "is.note": 'Hình và video do X hiển thị, thuộc về tác giả; trang này không lưu bản sao. Prompt để chép do Motion Cookbook tự viết. Bạn là tác giả và muốn gỡ bài? <a href="https://github.com/gmttuts/motioncookbook/issues/new?template=inspiration.yml" rel="noopener">Báo cho chúng tôi</a>.',
   isK: { all: "Mọi loại", launch: "Giới thiệu sản phẩm", explain: "Giải thích", film: "3D và phim ngắn", reel: "Showreel", web: "Trang web", style: "Phong cách vẽ", guide: "Hướng dẫn" }, isAll: "Tất cả", isOther: "Model khác",
   isAt: { post: "Trong bài đăng", reply: "Ở phần trả lời dưới bài", none: "Không thấy trong bài", guide: "Trong bài viết" },
-  isMore: (n) => `Xem thêm ${n} bài`, isOpen: "Xem bài gốc trên X", isBy: "Tác giả", isModel: "Model", isDate: "Ngày đăng", isKind: "Loại", isWhere: "Prompt gốc", isPrompt: "Prompt để bạn thử", isOwn: "Motion Cookbook viết theo ý tưởng này, không phải prompt của tác giả. Thay phần trong [ngoặc] rồi dán vào Claude hoặc ChatGPT.",
+  isMore: "Xem thêm", isOpen: "Xem bài gốc trên X", isBy: "Tác giả", isModel: "Model", isDate: "Ngày đăng", isKind: "Loại", isWhere: "Prompt gốc", isPrompt: "Prompt để bạn thử", isOwn: "Motion Cookbook viết theo ý tưởng này, không phải prompt của tác giả. Thay phần trong [ngoặc] rồi dán vào Claude hoặc ChatGPT.",
   isClose: "Đóng", isPrev: "Bài trước", isNext: "Bài sau", isNone: "Chưa có bài nào khớp hai bộ lọc này.", isFrame: (x) => `Bài đăng của ${x} trên X` });
 Object.assign(MC.S.en, { "is.h": "Inspired by prompts", "is.p": "Videos, 3D scenes and websites people made with AI and posted on X. Open one to watch it, see who made it and with which model, and copy a prompt to try.", "is.models": "Model", "is.kinds": "Kind", "is.sort": "Sort", isS: { top: "Picks", new: "Newest" }, "is.send": "Submit your post",
   "is.note": 'Pictures and videos are shown by X and belong to their makers; this page keeps no copies. The prompts to copy are written by Motion Cookbook. Yours, and you want it removed? <a href="https://github.com/gmttuts/motioncookbook/issues/new?template=inspiration.yml" rel="noopener">Tell us</a>.',
   isK: { all: "All kinds", launch: "Product films", explain: "Explainers", film: "3D and short films", reel: "Showreels", web: "Websites", style: "Drawn styles", guide: "Guides" }, isAll: "All", isOther: "Other models",
   isAt: { post: "In the post", reply: "In the replies", none: "Not in the post", guide: "In the article" },
-  isMore: (n) => `Show ${n} more`, isOpen: "See the original post on X", isBy: "Author", isModel: "Model", isDate: "Posted", isKind: "Kind", isWhere: "Original prompt", isPrompt: "A prompt to try", isOwn: "Written by Motion Cookbook from this idea; it is not the author's prompt. Fill in the [brackets], then paste it into Claude or ChatGPT.",
+  isMore: "Show more", isOpen: "See the original post on X", isBy: "Author", isModel: "Model", isDate: "Posted", isKind: "Kind", isWhere: "Original prompt", isPrompt: "A prompt to try", isOwn: "Written by Motion Cookbook from this idea; it is not the author's prompt. Fill in the [brackets], then paste it into Claude or ChatGPT.",
   isClose: "Close", isPrev: "Previous post", isNext: "Next post", isNone: "No post matches both filters yet.", isFrame: (x) => `Post by ${x} on X` });
-const { $, $$, esc, t } = MC, STEP = 24, KINDS = ["all", "launch", "explain", "film", "reel", "web", "style", "guide"], TOP = ["Opus 5.6", "GPT-6.3 Astra", "Opus 5.5"], D = $("#is-d");
+const { $, $$, esc, t } = MC, STEP = 48, MORE = 96, KINDS = ["all", "launch", "explain", "film", "reel", "web", "style", "guide"], TOP = ["Opus 5.6", "GPT-6.3 Astra", "Opus 5.5"], D = $("#is-d");
 const q = new URLSearchParams(location.search), mid = (m) => (TOP.includes(m) ? m.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "other"), MIDS = ["all", ...TOP.map(mid), "other"];
 let all = [], kind = q.get("kind") || "all", model = q.get("model") || "all", sort = q.get("sort") === "new" ? "new" : "top", shown = Math.max(STEP, +window.MC_KEEP?.was?.shown || 0), cur = null, pushed = false;
 const tr = (v) => v[MC.lang], link = (x) => `https://x.com/${x.by}/status/${x.id}`, date = (x) => new Date(`${x.date}T00:00:00Z`).toLocaleDateString(MC.lang === "en" ? "en-GB" : "vi-VN", { day: "numeric", month: MC.lang === "en" ? "short" : "numeric", year: "numeric", timeZone: "UTC" });
@@ -134,8 +134,7 @@ function render(keep) {
   const g = $("#is-g"), from = keep ? $$(".is-c", g).length : 0;
   if (!keep) g.innerHTML = L.length ? "" : `<p class="is-none">${esc(t("isNone"))}</p>`;
   g.insertAdjacentHTML("beforeend", L.slice(from, shown).map(card).join(""));
-  const left = L.length - shown, b = $("#is-more");
-  b.hidden = left <= 0; b.textContent = t("isMore", Math.min(STEP, left));
+  $("#is-more").hidden = L.length <= shown; $("#is-more span").textContent = t("isMore");
   $("#is-note").innerHTML = t("is.note");
 }
 // A picture X no longer serves becomes our own drawn cover.
@@ -145,7 +144,7 @@ const pick = (el, f) => $(el).addEventListener("click", (e) => { const b = e.tar
 pick("#is-models", (v) => { model = v; if (!all.some((x) => inM(x, v) && inK(x, kind))) kind = "all"; });
 pick("#is-kinds", (v) => { kind = v; });
 pick("#is-sort", (v) => { sort = v; });
-$("#is-more").addEventListener("click", () => { const n = shown; shown += STEP; render(true); $$(".is-c h2 a")[n]?.focus({ preventScroll: true }); });
+$("#is-more").addEventListener("click", () => { const n = shown; shown += MORE; render(true); $$(".is-c h2 a")[n]?.focus({ preventScroll: true }); });
 
 // The pop-up: X's own player on one side, who/when/which model and a prompt on the other. It has an address of its own (?post=…).
 const theme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");

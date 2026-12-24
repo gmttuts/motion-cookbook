@@ -386,7 +386,7 @@ a.link:hover{text-decoration:underline}
 .act-row .chip{height:28px;font-size:12.5px;background:var(--bg-sub)}
 .act-row .clear{font-size:13px;color:var(--accent);background:none;border:0;padding:4px 6px}
 .act-row .clear:hover{text-decoration:underline;text-underline-offset:3px}
-.pager{display:flex;align-items:center;justify-content:center;gap:14px;padding:24px 0 0;font:500 12.5px var(--mono);color:var(--ink-3)}
+.pager{display:flex;justify-content:center;padding:36px 0 14px}.pager:empty{padding:14px 0 0}
 .empty-st{padding:44px 20px;text-align:center;border:1px dashed var(--line-2);border-radius:var(--r-lg)}
 .empty-st h2{font-size:17px;font-weight:600}
 .empty-st p{color:var(--ink-3);font-size:14px;margin-top:6px}
@@ -1312,7 +1312,7 @@ Object.assign(MC.S.vi, {
   mAll: "Tất cả", mImp: "Có sẵn ở đây", mImpS: "Có sẵn ở đây", mLink: "Ở trang gốc", mHint: "“Có sẵn ở đây”: xem và chép mẫu ngay trên Motion Cookbook. “Ở trang gốc”: mở trang của tác giả để xem.",
   fKind: "Loại", fLic: "Giấy phép", fLang: "Ngôn ngữ", fPrice: "Giá", fVideo: "Có video xem tại đây", fVideoS: "Video tại đây",
   sRec: "Đề xuất", sStars: "Nhiều sao GitHub", sUpd: "Cập nhật gần đây", sAz: "Tên A–Z", sLib: "Nhiều prompt có sẵn",
-  res: (n) => `${n} nơi`, showing: (a, b, n) => `${a}–${b} trên ${n}`, loadMore: (k) => `Xem thêm ${k}`, showN: (n) => `Xem ${n} nơi`,
+  res: (n) => `${n} nơi`, loadMore: "Xem thêm", showN: (n) => `Xem ${n} nơi`,
   emptyT: "Chưa có nơi nào khớp", emptyP: "Bỏ bớt một mục dưới đây, hoặc tìm ngay trong các mẫu của Motion Cookbook.", seeAll: (n) => `Xem cả ${n} nơi`, findTpl: (q) => (q ? `Tìm mẫu “${q}”` : "Xem mẫu"),
   inLib: (n) => `${n} prompt có sẵn`, inLibS: (n) => `${n} prompt`, withVid: (n) => `${n} có video`, noVidHere: "chưa có video", seeIn: "Xem", openSite: "Mở trang gốc", linkOnly: "Ở trang gốc",
   noImg: "chưa có ảnh", shotAlt: (n) => `Ảnh chụp trang ${n}`, imgFrom: { "site-og": "ảnh chia sẻ của trang", "github-og": "ảnh chia sẻ GitHub", readme: "ảnh trong README" },
@@ -1337,7 +1337,7 @@ Object.assign(MC.S.en, {
   mAll: "All", mImp: "Already here", mImpS: "Already here", mLink: "Original site", mHint: "“Already here”: view and copy the templates on Motion Cookbook. “Original site”: open the author's page to see them.",
   fKind: "Kind", fLic: "Licence", fLang: "Language", fPrice: "Price", fVideo: "Has previews here", fVideoS: "Previews here",
   sRec: "Recommended", sStars: "Most GitHub stars", sUpd: "Recently updated", sAz: "Name A–Z", sLib: "Most prompts here",
-  res: (n) => `${n} collections`, showing: (a, b, n) => `${a}–${b} of ${n}`, loadMore: (k) => `Show ${k} more`, showN: (n) => `Show ${n}`,
+  res: (n) => `${n} collections`, loadMore: "Show more", showN: (n) => `Show ${n}`,
   emptyT: "Nothing matches", emptyP: "Remove one of these, or search Motion Cookbook's own templates.", seeAll: (n) => `See all ${n} sources`, findTpl: (q) => (q ? `Find templates for “${q}”` : "See templates"),
   inLib: (n) => `${n} prompts here`, inLibS: (n) => `${n} prompts`, withVid: (n) => `${n} with video`, noVidHere: "no video yet", seeIn: "View", openSite: "Open original", linkOnly: "Original site",
   noImg: "no image", shotAlt: (n) => `Screenshot of ${n}`, imgFrom: { "site-og": "site share image", "github-og": "GitHub share image", readme: "README image" },
@@ -1351,7 +1351,8 @@ Object.assign(MC.S.en, {
   lic: { terms: "own terms", unclear: "unclear", none: "none", "LicenseRef-LemoLab-custom": "LemoLab custom" },
   rmF: "Remove filter",
 });
-const PAGE = 24;
+// First view, then what each "show more" adds.
+const PAGE = 48, MORE = 96;
 const KINDS = ["gallery", "template-pack", "prompt-repo", "awesome-list", "showcase", "marketplace", "newsletter"];
 const LICS = ["permissive", "copyleft", "other", "none"];
 const PRICES = ["free", "freemium", "paid"];
@@ -1426,7 +1427,7 @@ function render() {
     $("#results").innerHTML = `<div class="clist"><div class="crow head" aria-hidden="true"><span></span><span>${sb("az", t("cName"))}</span><span class="c-kd">${esc(t("cKind"))}</span><span>${esc(t("cLic"))}</span><span class="r c-st">${sb("stars", t("cStars"))}</span><span class="r">${sb("lib", t("cLib"))}</span></div><ul style="list-style:none;margin:0;padding:0">${page.map(rowHTML).join("")}</ul></div>`;
   } else $("#results").innerHTML = `<ul class="cgrid" style="list-style:none;margin:0;padding:0">${page.map(cardHTML).join("")}</ul>`;
   MC.bindMedia($("#results"));
-  $("#pager").innerHTML = shown < n ? `<span>${esc(t("showing", 1, shown, n))}</span><button class="btn" type="button" data-more>${esc(t("loadMore", Math.min(PAGE, n - shown)))}</button>` : n > PAGE ? `<span>${esc(t("showing", 1, n, n))}</span>` : "";
+  $("#pager").innerHTML = shown < n ? `<button class="btn lg" type="button" data-more><svg class="ic"><use href="#i-chev"/></svg>${esc(t("loadMore"))}</button>` : "";
 }
 const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 const licBadge = (c) => `<span class="badge lic-b lic-${c.license_group}" title="${esc(t("cLic"))}: ${esc(lab("licGroupLong", c.license_group))}">${esc(licText(c))}</span>`;
@@ -1528,7 +1529,7 @@ document.addEventListener("click", (e) => {
   const so = e.target.closest("[data-sort]"); if (so) { st.sort = so.dataset.sort; render(); return; }
   const rm = e.target.closest("[data-rm]"); if (rm) { const k = rm.dataset.rm; if (k === "q") { st.q = ""; $("#q").value = ""; } else if (k === "mode") st.mode = ""; else if (k === "video") st.video = false; else st[k] = st[k].filter((x) => x !== rm.dataset.v); render(); ($("#act [data-rm]") || $("#q")).focus(); return; }
   if (e.target.closest("[data-clear]")) { Object.keys(FAC).forEach((k) => (st[k] = [])); st.video = false; st.q = ""; st.mode = ""; $("#q").value = ""; render(); if (!e.target.closest("#fsheet")) $("#q").focus(); return; }
-  if (e.target.closest("[data-more]")) { const k = st.shown; st.shown += PAGE; render(); $$("#results [data-open]")[k]?.focus(); return; }
+  if (e.target.closest("[data-more]")) { const k = st.shown; st.shown += MORE; render(); $$("#results [data-open]")[k]?.focus({ preventScroll: true }); return; }
   const vb = e.target.closest("[data-view]"); if (vb) { st.view = vb.dataset.view; render(); return; }
   if (e.target.closest("[data-dclose]")) { closeDrawer(); return; }
   const op = e.target.closest("[data-open]"); if (op) { e.preventDefault(); openDrawer(op.dataset.open); return; }
