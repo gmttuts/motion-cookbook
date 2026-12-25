@@ -66,3 +66,12 @@ img.mlogo{object-fit:contain}
 .fs-v button .ic{width:20px;height:20px}
 .fs-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
 @media (max-width:700px){.fs{grid-template-columns:minmax(0,1fr);gap:32px}.fs-h h2{font-size:24px}}
+
+/* ---------- logo ---------- */
+/* The open book in ink, the keyframe in accent: two masks, so both follow the theme. Proportions of
+   the official lockup (mark 256 : type 115); the mark sits 2px high, as drawn. Files: web/brand/. */
+.brand{gap:4px}
+.brand i{position:relative;top:-2px;flex:none;width:34px;height:34px;margin-left:-2px}
+.brand i::before,.brand i::after{content:"";position:absolute;inset:0;background:var(--ink);-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.brand i::before{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M16 75Q14 74 14 77V159Q14 161 16 162C54 177 88 200 118 227Q120 228.6 120 226V137Q120 135 118.5 133.6C92 107 56 87 16 75ZM240 75Q242 74 242 77V159Q242 161 240 162C202 177 168 200 138 227Q136 228.6 136 226V137Q136 135 137.5 133.6C164 107 200 87 240 75Z'/%3E%3C/svg%3E")}
+.brand i::after{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M124.46 28.5A5 5 0 0 1 131.54 28.5L170.5 67.46A5 5 0 0 1 170.5 74.54L131.54 113.5A5 5 0 0 1 124.46 113.5L85.5 74.54A5 5 0 0 1 85.5 67.46Z'/%3E%3C/svg%3E");background:var(--accent)}

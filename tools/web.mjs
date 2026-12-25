@@ -294,7 +294,9 @@ ${lang404}<meta charset="utf-8">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${abs(path)}">
 ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(alt[l])}">`).join("\n")}
 <link rel="alternate" hreflang="x-default" href="${abs(alt.vi)}">`}
-<meta property="og:site_name" content="${esc(config.name[lang])}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${abs(path)}">${image ? `<meta property="og:image" content="${esc(image)}"><meta name="twitter:card" content="summary_large_image">` : ""}
+<meta property="og:site_name" content="${esc(config.name[lang])}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${abs(path)}"><meta property="og:image" content="${esc(image || abs("/assets/brand/share.jpg"))}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${href("/assets/brand/favicon.ico")}" sizes="32x32"><link rel="icon" href="${href("/assets/brand/favicon.svg")}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${href("/assets/brand/apple-touch-icon.png")}"><link rel="manifest" href="${href("/assets/brand/site.webmanifest")}">
 <link rel="alternate" type="text/plain" title="llms.txt" href="${href("/llms.txt")}">
 <link rel="alternate" type="application/json" title="catalog" href="${href("/api/catalog.json")}">
 ${fontPreload}

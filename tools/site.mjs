@@ -601,6 +601,7 @@ cpSync(join(ROOT, "AUTHORING.md"), join(OUT, "AUTHORING.md"));
 const LOGOS = new Set(readdirSync(join(ROOT, "web", "logos")).filter((f) => /\.(svg|webp)$/.test(f)).map((f) => f.replace(/\.\w+$/, "")));
 cpSync(join(ROOT, "web", "logos"), join(OUT, "assets", "logos"), { recursive: true, filter: (p) => !p.endsWith(".md") });
 cpSync(join(ROOT, "web", "films"), join(OUT, "assets", "films"), { recursive: true });
+cpSync(join(ROOT, "web", "brand"), join(OUT, "assets", "brand"), { recursive: true });
 for (const f of HERO_FILES) cpSync(join(ROOT, "web", "hero", f), join(OUT, "assets", "hero", f));
 cpSync(join(ROOT, "schema"), join(OUT, "schema"), { recursive: true });
 write("llms-full.txt", `# ${config.name.en}: full text\n\n${config.tagline.en}\n\n` + api.map(installMd).join("\n---\n\n"));
