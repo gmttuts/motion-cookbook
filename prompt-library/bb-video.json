@@ -1,0 +1,1285 @@
+{
+ "source": {
+  "id": "bb-video",
+  "name": "BB-Video",
+  "url": "https://github.com/BubbleBrainBB/BB-Video",
+  "author": "Dylan Deng (@BubbleBrainBB)",
+  "license": "MIT",
+  "license_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/LICENSE",
+  "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+  "attribution": "From BubbleBrainBB/BB-Video, MIT, © 2026 Dylan Deng",
+  "snapshot": {
+   "date": "2026-12-26",
+   "commit": "7abb54c76e912c7db532d1a46b744442f15af9c0"
+  },
+  "notes": "34 of 49 styles. The prompts are ours, written from each style's own guide (STYLE.md, MIT) and checked against the author's film, in English and Vietnamese with Claude Sonnet 5.6. The films are the author's own, cut to short silent loops; their captions are mostly Chinese. Left out: styles whose sample films show real brands, real people, sports footage or third-party photographs (dossier, filmroom, launch, newsreel, op, riso, supercut, swiss, toy3d, collage), and arc-match, ascii, chat, glitch and y2k.",
+  "rank": 2.8
+ },
+ "items": [
+  {
+   "id": "bb-bauhaus",
+   "title": {
+    "en": "Bauhaus geometric poster",
+    "vi": "Poster hình học Bauhaus"
+   },
+   "summary": {
+    "en": "Red, black, yellow and blue shapes on cream paper with tilted heavy slogans. Suits manifestos, history and structure explainers.",
+    "vi": "Hình khối đỏ, đen, vàng, xanh trên giấy kem cùng khẩu hiệu đậm đặt nghiêng. Hợp tuyên ngôn, lịch sử, giải thích cấu trúc."
+   },
+   "prompt": {
+    "orig": "# Bauhaus geometric poster\n\nA printed modernist poster that assembles itself from circles, squares and triangles.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Cream printing paper with faint structural lines, large flat circles, squares, triangles, thick bars and wedges in an off-centre composition.\n- Palette: #EFE7D6 paper; #D3281C red and #161413 black as the main pair; #F1B60A yellow and #1E4E9C blue as accents; #8D8579 quiet grey. At most one accent per scene.\n- Type: Very heavy sans slogans (Noto Sans 900) tilted up to 15 degrees, level captions with a small colour bar, condensed numerals such as Oswald for years. Use fonts with Vietnamese letters and leave room between tilted lines.\n- Camera: Nearly still, with a barely visible push-in. Change comes from shapes arriving and leaving.\n- Movement: Shapes slide in along straight lines and click into place, bars grow from one end, circles pop with a tiny overshoot. A big wedge, circle or set of bands sweeps the frame between scenes.\n- Shot rhythm: 0–5 s three basic shapes state the theme. 5–12 s a slogan and a year. 12–20 s parts fly in and assemble an object. 20–26 s a comparison on a diagonal split. 26–30 s red circle, black bar and final words.\n- Sound: A march with machine-like plucks and short brass, a metal clank as pieces lock, a stamp on numbers, a whoosh on sweeps.\n- Avoid: Political symbols or leader portraits, copying a famous work, more than six shapes at once, fast spinning, full-screen red sweeps more often than every few seconds.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `bauhaus`: its guide is `skills/bb-video/styles/bauhaus/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Poster hình học Bauhaus\n\nMột poster in theo lối hiện đại, tự lắp ghép từ hình tròn, hình vuông và hình tam giác.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Giấy in màu kem có vài nét cấu trúc mờ, hình tròn, vuông, tam giác, thanh dày và hình nêm phẳng cỡ lớn, bố cục lệch tâm.\n- Bảng màu: #EFE7D6 màu giấy; #D3281C đỏ và #161413 đen là cặp chính; #F1B60A vàng và #1E4E9C xanh làm điểm nhấn; #8D8579 xám nhẹ. Mỗi cảnh nhiều nhất một màu nhấn.\n- Chữ: Khẩu hiệu sans rất đậm (Noto Sans 900) nghiêng tối đa 15 độ, phụ đề đặt ngang có vạch màu nhỏ, số năm dùng chữ số hẹp như Oswald. Dùng phông có đủ dấu tiếng Việt và chừa khoảng giữa các dòng nghiêng.\n- Máy quay: Gần như đứng yên, chỉ đẩy vào rất khẽ. Sự thay đổi đến từ việc hình khối vào và ra.\n- Chuyển động: Hình trượt vào theo đường thẳng rồi khớp đúng chỗ, thanh mọc dài từ một đầu, hình tròn bật ra hơi quá đà một chút. Giữa các cảnh, một nêm lớn, một vòng tròn hoặc vài dải màu quét ngang khung hình.\n- Nhịp cảnh: 0–5 s ba hình cơ bản nêu chủ đề. 5–12 s khẩu hiệu và mốc năm. 12–20 s các mảnh bay vào ghép thành đồ vật. 20–26 s so sánh trên nền chia chéo. 26–30 s hình tròn đỏ, thanh đen và câu kết.\n- Âm thanh: Nhạc hành khúc với tiếng gảy đều như máy và kèn đồng ngắn, tiếng kim loại khi mảnh khớp vào, tiếng đóng dấu cho con số, tiếng vút khi quét cảnh.\n- Tránh: Biểu tượng chính trị hay chân dung lãnh tụ, chép lại tác phẩm nổi tiếng, quá sáu hình cùng lúc, xoay nhanh, quét đỏ toàn màn hình dày hơn vài giây một lần.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `bauhaus`: hướng dẫn ở `skills/bb-video/styles/bauhaus/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/bauhaus/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "svg",
+    "html-css"
+   ],
+   "focus": [
+    "kinetic-type",
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "SVG shapes and HTML type, timed in code",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-blueprint",
+   "title": {
+    "en": "Working blueprint drawing",
+    "vi": "Bản vẽ kỹ thuật xanh chuyển động"
+   },
+   "summary": {
+    "en": "White drafted lines on deep blue, with mechanisms that really turn. Suits how-it-works explainers for machines and systems.",
+    "vi": "Nét vẽ trắng trên nền xanh đậm, cơ cấu quay đúng như thật. Hợp giải thích nguyên lý máy móc và hệ thống."
+   },
+   "prompt": {
+    "orig": "# Working blueprint drawing\n\nAn engineering sheet that draws itself line by line and then starts working.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Deep cyanotype paper with grain and a fine grid, thin white line work, dashed hidden edges, dimension arrows, numbered balloons, hatched sections and a title block in the corner.\n- Palette: #123F77 paper; #EEF6FF visible lines; #F2F8FF lettering; #9CC3E8 secondary lettering; #0B2B55 deeper blue toward the edges; #FF5D4D red pencil, used rarely.\n- Type: Condensed technical lettering such as Saira Condensed for labels, a stencil face for view titles, both plotted in left to right. Use a font with Vietnamese letters for Vietnamese text.\n- Camera: On one sheet the view only pushes into a detail or pulls back. A new subject arrives on a new sheet, swept in by a lamp bar or slid over.\n- Movement: Construction lines first, then the final stroke with a plotter pen at its tip. Gears mesh with true tooth ratios; a very fast wheel softens into a blur ring.\n- Shot rhythm: 0–5 s title sheet with the whole mechanism. 5–12 s parts named one by one. 12–20 s push into a detail while it moves. 20–25 s a key ratio or number with its source. 25–30 s pull back and circle the essential part in red.\n- Sound: Patient clockwork music with plucked eighths, plotter whirs, ruler clicks for dimensions.\n- Avoid: Neon glow, scan lines or hologram styling, gears that cannot mesh, decorative numbers, copying a real company's drawings, panning across a sheet to the next subject.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `blueprint`: its guide is `skills/bb-video/styles/blueprint/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Bản vẽ kỹ thuật xanh chuyển động\n\nMột tờ bản vẽ kỹ thuật tự vẽ từng nét rồi bắt đầu vận hành.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Giấy in xanh đậm có hạt và lưới mảnh, nét trắng thanh, cạnh khuất vẽ nét đứt, mũi tên kích thước, bong bóng đánh số, mặt cắt gạch chéo và khung tên ở góc.\n- Bảng màu: #123F77 màu giấy; #EEF6FF nét thấy; #F2F8FF chữ; #9CC3E8 chữ phụ; #0B2B55 xanh đậm hơn về phía mép; #FF5D4D bút chì đỏ, dùng thật ít.\n- Chữ: Chữ kỹ thuật dáng hẹp như Saira Condensed cho nhãn, chữ khuôn tô cho tên hình chiếu, cả hai hiện dần từ trái sang. Chữ tiếng Việt cần phông có đủ dấu.\n- Máy quay: Trên cùng một tờ, khung nhìn chỉ đẩy vào chi tiết hoặc lùi ra. Chủ đề mới sang tờ mới, được thanh đèn quét hiện ra hoặc trượt đè lên.\n- Chuyển động: Nét dựng mảnh đi trước, rồi nét chính có đầu bút máy vẽ chạy theo. Bánh răng ăn khớp đúng tỉ số; bánh quay quá nhanh thì mờ thành một vòng mềm.\n- Nhịp cảnh: 0–5 s tờ mở đầu với toàn bộ cơ cấu. 5–12 s gọi tên từng bộ phận. 12–20 s đẩy vào một chi tiết đang chuyển động. 20–25 s một tỉ số hoặc con số then chốt có nguồn. 25–30 s lùi ra, khoanh đỏ bộ phận cốt lõi.\n- Âm thanh: Nhạc đều như đồng hồ với tiếng gảy nhịp móc đơn, tiếng máy vẽ rì rì, tiếng thước lách cách khi ghi kích thước.\n- Tránh: Ánh neon, vạch quét hay kiểu hình chiếu viễn tưởng, bánh răng không thể ăn khớp, con số trang trí, chép bản vẽ của công ty có thật, lia ngang tờ giấy sang chủ đề kế.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `blueprint`: hướng dẫn ở `skills/bb-video/styles/blueprint/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/blueprint/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "svg",
+    "html-css"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "SVG drafting lines with HTML lettering",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-cutaway",
+   "title": {
+    "en": "3D cutaway tour",
+    "vi": "Tham quan mô hình 3D bổ đôi"
+   },
+   "summary": {
+    "en": "One toon-shaded 3D model opens up and the camera visits its parts in a single take. Suits anatomy, devices and how things work.",
+    "vi": "Một mô hình 3D tô phẳng mở vỏ, máy quay đi qua từng bộ phận trong một cú máy. Hợp giải phẫu, thiết bị, nguyên lý."
+   },
+   "prompt": {
+    "orig": "# 3D cutaway tour\n\nA textbook illustration turned into a museum model you can fly through.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: One large 3D object with insides on white paper, cream interior, two or three flat shading steps with a soft highlight, outlines in a darker tone of each fill. An information card sits beside it.\n- Palette: #FFFFFF ground; #1E2030 text; #5C6070 grey notes; #E4553D accent. Give each part its own soft candy hue on a cream interior, neighbours clearly different.\n- Type: Inter or another font with Vietnamese letters: a heavy part name, one sentence on its job, then a small grey note on how the drawing differs from reality.\n- Camera: A single continuous take with a long lens, gliding from part to part with no cuts, starting and ending on the closed object.\n- Movement: A hole grows in the shell. At each stop the rest fades pale and one part does one action that shows its job.\n- Shot rhythm: 0–4 s the closed object with a scale bar. 4–8 s the shell opens. 8–24 s three stops of about 5 seconds, each with name, job and honesty note. 24–30 s the shell closes with one closing number or line.\n- Sound: A soft pad with muted plucks under narration, a slow breath for opening, small pops and ticks for labels.\n- Avoid: Glossy medical renders, photo textures, black outlines, dark backgrounds, flat diagrams pretending to move, hiding where the model simplifies.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `cutaway`: its guide is `skills/bb-video/styles/cutaway/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Tham quan mô hình 3D bổ đôi\n\nHình minh họa sách giáo khoa biến thành mô hình bảo tàng để bay vào khám phá.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Một vật thể 3D lớn có ruột bên trong trên nền giấy trắng, lòng màu kem, bóng tô phẳng hai ba bậc kèm một đốm sáng mềm, viền là tông đậm hơn của chính màu đó. Cạnh đó là thẻ thông tin.\n- Bảng màu: #FFFFFF màu nền; #1E2030 chữ; #5C6070 ghi chú xám; #E4553D màu nhấn. Mỗi bộ phận một màu kẹo dịu trên lòng kem, hai phần kề nhau phải khác rõ.\n- Chữ: Inter hoặc phông khác có đủ dấu tiếng Việt: tên bộ phận thật đậm, một câu về nhiệm vụ, rồi dòng xám nhỏ nói hình vẽ khác thực tế ở đâu.\n- Máy quay: Một cú máy liền mạch bằng ống kính dài, lướt từ bộ phận này sang bộ phận khác, không cắt, mở đầu và kết thúc ở vật thể còn đóng kín.\n- Chuyển động: Một lỗ mở lớn dần trên vỏ. Ở mỗi điểm dừng, phần còn lại nhạt đi và bộ phận đang nói làm đúng một động tác thể hiện nhiệm vụ.\n- Nhịp cảnh: 0–4 s vật thể đóng kín kèm thước tỉ lệ. 4–8 s vỏ mở ra. 8–24 s ba điểm dừng, mỗi điểm khoảng 5 giây, có tên, nhiệm vụ và dòng nói thật. 24–30 s vỏ khép lại cùng một con số hoặc câu chốt.\n- Âm thanh: Nền nhạc êm với tiếng gảy nhỏ dưới lời dẫn, một hơi thở chậm khi mở vỏ, tiếng pop và tick khẽ cho nhãn.\n- Tránh: Kiểu dựng y khoa bóng loáng, vân ảnh thật, viền đen, nền tối, sơ đồ phẳng giả làm chuyển động, giấu chỗ mô hình đã giản lược.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `cutaway`: hướng dẫn ở `skills/bb-video/styles/cutaway/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/cutaway/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "three",
+    "html-css"
+   ],
+   "focus": [
+    "3d",
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "toon-shaded three.js model with HTML cards",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-cutout",
+   "title": {
+    "en": "Hand-cut paper collage",
+    "vi": "Cắt dán giấy màu thủ công"
+   },
+   "summary": {
+    "en": "Flat painted paper shapes are cut, pasted and peeled on off-white paper. Suits warm science, culture and community stories.",
+    "vi": "Mảnh giấy sơn phẳng được cắt, dán và bóc trên nền giấy trắng ngà. Hợp chuyện khoa học, văn hóa, cộng đồng ấm áp."
+   },
+   "prompt": {
+    "orig": "# Hand-cut paper collage\n\nA cheerful collage where every object is a piece of painted paper moved by hand.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Flat opaque paper with slightly irregular straight-snip edges and a very light shadow. Organic leaves, stars, waves and blobs frame the edges; words sit on hand-cut strips.\n- Palette: #F3ECDD base paper; #1F3C9A ultramarine; #E4533B coral; #F2BF2C yellow; #2E8B4F green; #D9497D rose; #1C1B1A black; #FBF8F1 white. At most five colours in a frame.\n- Type: A bold rounded face for titles, letters pasted one by one with slight tilts, and a clean sans on paper strips for explanations. Choose fonts with Vietnamese letters; the guide's title font may not have them.\n- Camera: The view hardly moves. To focus, the paper itself slides to the centre and grows.\n- Movement: Pieces drop in, press flat with a small bounce and cast a tightening shadow. A whole sheet can cover the frame, tear open or peel away to the next scene. Resting pieces sway a degree or two.\n- Shot rhythm: 0–5 s a big painted sheet asks the question and pulls away. 5–13 s the first idea built from paper pieces. 13–21 s a simple comparison with paper blocks. 21–27 s the answer assembled. 27–30 s title strip and a few leaves.\n- Sound: Light swing jazz with brushes and walking bass, scissor snips, paste pats and paper rustles.\n- Avoid: Gradients, outlines, glow, origami folds, photo collage, text laid straight on a busy shape.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `cutout`: its guide is `skills/bb-video/styles/cutout/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Cắt dán giấy màu thủ công\n\nMột bức cắt dán vui tươi, mỗi vật là một mảnh giấy sơn được tay người di chuyển.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Giấy phẳng, đục, mép cắt từng nhát thẳng hơi không đều, bóng đổ rất nhẹ. Lá, sao, sóng và mảng màu hữu cơ viền quanh mép; chữ nằm trên dải giấy cắt tay.\n- Bảng màu: #F3ECDD giấy nền; #1F3C9A xanh ultramarine; #E4533B đỏ san hô; #F2BF2C vàng; #2E8B4F xanh lá; #D9497D hồng; #1C1B1A đen; #FBF8F1 trắng. Mỗi khung hình nhiều nhất năm màu.\n- Chữ: Tiêu đề dùng chữ tròn đậm, dán từng chữ cái hơi nghiêng; phần giải thích dùng sans gọn trên dải giấy. Chọn phông có đủ dấu tiếng Việt, vì phông tiêu đề trong hướng dẫn có thể thiếu.\n- Máy quay: Khung nhìn gần như không động. Muốn nhấn mạnh thì chính mảnh giấy trượt vào giữa và to lên.\n- Chuyển động: Mảnh giấy rơi xuống, được ép phẳng, nảy nhẹ, bóng thu gọn lại. Cả tờ lớn có thể che khung hình rồi xé ra hoặc bóc đi để sang cảnh mới. Mảnh nằm yên vẫn đung đưa một hai độ.\n- Nhịp cảnh: 0–5 s một tờ sơn lớn đặt câu hỏi rồi kéo đi. 5–13 s ý đầu tiên ghép bằng mảnh giấy. 13–21 s so sánh đơn giản bằng khối giấy. 21–27 s ghép ra câu trả lời. 27–30 s dải tiêu đề và vài chiếc lá.\n- Âm thanh: Nhạc jazz swing nhẹ với chổi trống và bass đi bộ, tiếng kéo xoẹt, tiếng vỗ dán và giấy sột soạt.\n- Tránh: Gradient, viền nét, phát sáng, gấp kiểu origami, ghép ảnh chụp, chữ đặt thẳng lên hình rối.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `cutout`: hướng dẫn ở `skills/bb-video/styles/cutout/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/cutout/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas",
+    "svg"
+   ],
+   "focus": [
+    "explainer",
+    "general"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "paper shapes drawn on canvas and SVG",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-drawnworld",
+   "title": {
+    "en": "Pen drawing that becomes a world",
+    "vi": "Nét bút vẽ nên cả thế giới"
+   },
+   "summary": {
+    "en": "One dense ink picture grows stroke by stroke, then colour washes in and it comes alive. Suits economics, cities and systems.",
+    "vi": "Một bức tranh mực dày đặc lớn dần từng nét, rồi màu loang vào và mọi thứ sống dậy. Hợp kinh tế, đô thị, hệ thống."
+   },
+   "prompt": {
+    "orig": "# Pen drawing that becomes a world\n\nThe whole film is a single illustration, drawn first and coloured last.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Warm white paper, a black stylus with a soft shadow, fine ink buildings, machines and tiny people that keep accumulating. Words live on signs and tags inside the picture.\n- Palette: #f8f6f0 paper and #17161a ink only while drawing; then a wash of teal sky, warm cream, terracotta and mustard. #5d5952 secondary text; #c9452e accent, only after colour arrives.\n- Type: Hand-lettered labels written by the pen, captions in dark text on bare paper at the foot. Any lettering or font used must draw Vietnamese marks correctly.\n- Camera: Follows the pen with a gentle push, eases back after each job to show the growing picture, then holds still.\n- Movement: Outlines first, then details; long lines move faster than short ticks. After the wash, gears turn, smoke drifts and people shuffle at different paces.\n- Shot rhythm: 0–4 s one small starting object is drawn. 4–18 s the picture grows outward in three jobs, one per idea. 18–22 s the wash spreads and reveals sky and hills. 22–30 s the finished world moves while the view holds.\n- Sound: Pen scratches in quiet moments, a small curious band that opens up as colour arrives, a soft whir for machines.\n- Avoid: Cuts or erasing, any colour before the wash, a pen that jumps about every frame, drawings hidden under captions.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `drawnworld`: its guide is `skills/bb-video/styles/drawnworld/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Nét bút vẽ nên cả thế giới\n\nCả phim là một bức minh họa duy nhất, vẽ xong mới lên màu.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Giấy trắng ấm, cây bút đen có bóng mềm, nhà cửa, máy móc và người tí hon nét mực mảnh cứ dày thêm. Chữ nằm trên biển hiệu và thẻ ngay trong tranh.\n- Bảng màu: Khi đang vẽ chỉ có #f8f6f0 màu giấy và #17161a màu mực; sau đó loang trời xanh mòng két, kem ấm, đất nung và vàng mù tạt. #5d5952 chữ phụ; #c9452e màu nhấn, chỉ dùng sau khi đã có màu.\n- Chữ: Nhãn do ngòi bút viết tay, phụ đề chữ đậm trên vùng giấy trống ở chân khung. Nét chữ hay phông nào cũng phải thể hiện đúng dấu tiếng Việt.\n- Máy quay: Đi theo ngòi bút với cú đẩy nhẹ, lùi ra sau mỗi đoạn để thấy tranh lớn thêm, rồi đứng yên.\n- Chuyển động: Vẽ viền trước, chi tiết sau; nét dài đi nhanh hơn nét ngắn. Sau khi lên màu, bánh răng quay, khói bay, người nhích đi với nhịp khác nhau.\n- Nhịp cảnh: 0–4 s vẽ một vật nhỏ khởi đầu. 4–18 s tranh lan rộng qua ba đoạn, mỗi đoạn một ý. 18–22 s màu loang ra, hiện trời và đồi xa. 22–30 s thế giới hoàn chỉnh chuyển động, khung nhìn giữ nguyên.\n- Âm thanh: Tiếng bút sột soạt lúc lặng, ban nhạc nhỏ tò mò mở rộng khi màu đến, tiếng rì khẽ của máy.\n- Tránh: Cắt cảnh hay tẩy xóa, có màu trước lúc loang, bút nhảy loạn theo từng khung hình, hình vẽ bị phụ đề che.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `drawnworld`: hướng dẫn ở `skills/bb-video/styles/drawnworld/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/drawnworld/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "ink strokes and colour wash on 2D canvas",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-goldenage",
+   "title": {
+    "en": "Golden-age theatre cartoon",
+    "vi": "Hoạt hình rạp chiếu thời vàng son"
+   },
+   "summary": {
+    "en": "Inked rubbery characters bounce through a painted night city with old film grain. Suits comic stories that explain an idea.",
+    "vi": "Nhân vật viền mực mềm như cao su nhún nhảy giữa thành phố đêm vẽ tay, có hạt phim cũ. Hợp chuyện hài giải thích ý tưởng."
+   },
+   "prompt": {
+    "orig": "# Golden-age theatre cartoon\n\nA 1940s style American cartoon short: painted backgrounds, inked characters, gags with cause and effect.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: A gouache midnight city of art deco towers and warm windows, with an original character in flat colour, hard shadows and a swelling ink line. Fine grain, rounded frame corners.\n- Palette: #0e1c5c night sky; #3a2850 deep violet; #ffd766 and #fff0a6 window light; #ffc93c gold lettering; #f0603a red; #fdf7e4 cream; #14111c ink.\n- Type: Few words, rounded display lettering with an ink edge and hard offset shadow, popping in letter by letter. Lilita One may lack Vietnamese marks, so use it only for unmarked words or pick another font with Vietnamese letters.\n- Camera: Stage like a film: wide shot, sudden close-up, odd angle. Cut on the action and use one iris to end a section.\n- Movement: Wind-up, snap, overshoot, settle; squash and stretch keeping volume; drawings change 15 times a second. One silent frozen hold before the biggest laugh.\n- Shot rhythm: 0–5 s meet the character and the city. 5–12 s one small mistake. 12–22 s a chain of bigger collisions, each showing one point. 22–25 s dead silence. 25–30 s recovery and the takeaway.\n- Sound: A small hot band with two-beat bass, banjo and muted brass; slide whistle, boing and woodblock on each action.\n- Avoid: Existing studios' characters, gags or title cards, smooth web easing, anime faces, bright flash frames on impacts.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `goldenage`: its guide is `skills/bb-video/styles/goldenage/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Hoạt hình rạp chiếu thời vàng son\n\nPhim hoạt hình ngắn kiểu Mỹ thập niên 1940: phông vẽ sơn, nhân vật viền mực, trò hài nối tiếp nhau.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Thành phố nửa đêm sơn bột màu với tháp art deco và cửa sổ ấm, nhân vật tự sáng tạo tô phẳng, bóng gắt, nét mực đậm nhạt. Hạt phim mịn, góc khung bo tròn.\n- Bảng màu: #0e1c5c trời đêm; #3a2850 tím sẫm; #ffd766 và #fff0a6 ánh cửa sổ; #ffc93c chữ vàng; #f0603a đỏ; #fdf7e4 kem; #14111c màu mực.\n- Chữ: Ít chữ, chữ trang trí tròn có viền mực và bóng lệch cứng, bật ra từng chữ cái. Lilita One có thể thiếu dấu tiếng Việt, nên hãy chọn phông khác có đủ dấu.\n- Máy quay: Dàn cảnh như điện ảnh: toàn cảnh, cận cảnh đột ngột, góc lạ. Cắt đúng lúc hành động và dùng một vòng tròn khép màn để hết đoạn.\n- Chuyển động: Lấy đà, bung ra, quá đà rồi ổn định; bóp và kéo giãn nhưng giữ thể tích; hình đổi 15 lần mỗi giây. Có một nhịp đứng hình im lặng trước tiếng cười lớn nhất.\n- Nhịp cảnh: 0–5 s gặp nhân vật và thành phố. 5–12 s một sai sót nhỏ. 12–22 s chuỗi va chạm lớn dần, mỗi cú là một ý. 22–25 s im phăng phắc. 25–30 s hoàn hồn và rút ra điều cần nhớ.\n- Âm thanh: Ban nhạc nhỏ sôi nổi với bass hai nhịp, banjo, kèn bịt tiếng; còi trượt, tiếng boing và mõ gỗ cho từng hành động.\n- Tránh: Nhân vật, trò hài hay bảng tên của hãng phim có sẵn, chuyển động mượt kiểu web, mặt kiểu anime, khung hình lóe sáng khi va chạm.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `goldenage`: hướng dẫn ở `skills/bb-video/styles/goldenage/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/goldenage/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "general",
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "cel-style drawing on 2D canvas",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-grain",
+   "title": {
+    "en": "Flat grain illustration",
+    "vi": "Minh họa phẳng hạt chấm"
+   },
+   "summary": {
+    "en": "Coral and navy shapes with stippled shading grow along one ground line and timeline. Suits history and how-things-changed stories.",
+    "vi": "Hình phẳng đỏ san hô và xanh đậm, đổ bóng bằng chấm, lớn dần trên một vạch đất kèm mốc thời gian. Hợp lịch sử, biến đổi."
+   },
+   "prompt": {
+    "orig": "# Flat grain illustration\n\nA calm editorial illustration that transforms in place from one era to the next.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Warm off-white paper, two spot colours and their tints, no outlines. Buildings and props are plain geometry shaded with fine dots. A coral ground line and a year ruler run along the bottom.\n- Palette: #f7f3e9 paper; #ef6a5e coral; #f6aca5 pink; #f8d4ce blush; #2e4683 navy; #5470b4 blue; #c3cde6 sky; #1b2b55 ink.\n- Type: Inter or another font with Vietnamese letters. Very little text: years, a sign, a readout; navy captions with no box.\n- Camera: A steady stage that breathes with a slow push, moves in on a detail or out as the scene grows. A circle opens from a detail into the next chapter.\n- Movement: Things rise from the ground, pop, slide or stipple in, and one era dissolves in dots into the next. Dials swing and numbers tick. The dot texture never shimmers.\n- Shot rhythm: 0–5 s the first era and its year. 5–12 s a change grows in place. 12–15 s a circular close-up explains it. 15–24 s circle into the next chapter with columns or counts. 24–30 s night spotlight and a closing fact.\n- Sound: A gentle, steady bed with soft ticks on years and small pops for new objects.\n- Avoid: Smooth gradients, drop shadows, outlines, a third spot colour, crowds of labels, a side-scrolling camera.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `grain`: its guide is `skills/bb-video/styles/grain/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Minh họa phẳng hạt chấm\n\nMinh họa báo chí điềm tĩnh, biến đổi tại chỗ từ thời này sang thời khác.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Giấy trắng ngà ấm, hai màu chính cùng sắc nhạt của chúng, không viền. Nhà và đồ vật là hình học đơn giản, đổ bóng bằng chấm mịn. Vạch đất màu san hô và thước năm chạy dọc phía dưới.\n- Bảng màu: #f7f3e9 màu giấy; #ef6a5e san hô; #f6aca5 hồng; #f8d4ce hồng phấn; #2e4683 xanh hải quân; #5470b4 xanh lam; #c3cde6 xanh trời; #1b2b55 màu mực.\n- Chữ: Inter hoặc phông khác có đủ dấu tiếng Việt. Rất ít chữ: năm, một tấm biển, một chỉ số; phụ đề xanh đậm không khung.\n- Máy quay: Một sân khấu vững, thở bằng cú đẩy chậm, tiến vào chi tiết hoặc lùi ra khi cảnh lớn lên. Một vòng tròn mở từ chi tiết dẫn sang chương sau.\n- Chuyển động: Vật thể mọc từ đất, bật ra, trượt vào hoặc hiện dần bằng chấm; thời này tan thành chấm để thành thời sau. Kim đồng hồ quay, con số nhảy. Lớp hạt không được rung lấp lánh.\n- Nhịp cảnh: 0–5 s thời đầu tiên và năm. 5–12 s thay đổi mọc lên tại chỗ. 12–15 s ảnh cận trong vòng tròn giải thích. 15–24 s mở sang chương mới với cột hoặc số đếm. 24–30 s đèn rọi ban đêm và một sự thật để kết.\n- Âm thanh: Nhạc nền đều và nhẹ, tiếng tick khẽ khi đổi năm, tiếng pop nhỏ cho vật mới.\n- Tránh: Gradient mượt, bóng đổ, viền nét, màu chính thứ ba, nhãn dày đặc, máy quay cuộn ngang.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `grain`: hướng dẫn ở `skills/bb-video/styles/grain/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/grain/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas",
+    "svg"
+   ],
+   "focus": [
+    "explainer",
+    "charts"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "stippled flat shapes on canvas and SVG",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-hudson",
+   "title": {
+    "en": "Luminous wilderness painting",
+    "vi": "Sơn dầu phong cảnh ngập ánh sáng"
+   },
+   "summary": {
+    "en": "Deep misty mountain panoramas in gilt frames on a museum wall. Suits nature, science of light and reflective history.",
+    "vi": "Toàn cảnh núi non sương phủ nhiều lớp, đóng khung vàng treo tường bảo tàng. Hợp thiên nhiên, khoa học ánh sáng, lịch sử."
+   },
+   "prompt": {
+    "orig": "# Luminous wilderness painting\n\nA 19th-century style landscape painting whose air and light can change while you watch.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Smooth oil glazes: veiled low sun, at least five ridges fading paler and bluer, mirror water, dark pines in front and one tiny figure. Canvas weave, gilt frame, burgundy wall.\n- Palette: #1a1210 gallery dark; #fff4dc warm cream text; #f3ead6 wall label; #2a2118 label ink; #e0a23e amber; #a89a82 muted; #a6c2e3 blue haze; #3b5a2c near forest green.\n- Type: Engraved capitals for titles and an old-style serif for labels, sparse and warm cream. Cinzel and Libre Caslon may lack Vietnamese marks: use these or another font with Vietnamese letters.\n- Camera: A slow push of at most a fifth, near layers moving more than far ones. Step back to show the frame and walk along the wall to the next canvas.\n- Movement: The canvas is painted sky first, then ridge by ridge. Clouds, mist and water drift; haze thickens or vanishes; thin leader lines and colour chips arrive quietly.\n- Shot rhythm: 0–6 s a framed canvas paints itself. 6–14 s move inside and name the question. 14–22 s change the air or hour to show the cause. 22–26 s walk to a second painting that contrasts. 26–30 s step back to the frame.\n- Sound: A slow pastoral with warm strings and a distant horn, brush bristle sounds, soft footsteps between frames.\n- Avoid: Flat poster bands, outlines, thick impasto, centred symmetry, copies of real paintings, quick moves.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `hudson`: its guide is `skills/bb-video/styles/hudson/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Sơn dầu phong cảnh ngập ánh sáng\n\nTranh phong cảnh kiểu thế kỷ 19, không khí và ánh sáng đổi ngay trước mắt.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Lớp sơn dầu láng mịn: mặt trời thấp sau màn sương, ít nhất năm dãy núi càng xa càng nhạt và xanh, mặt nước như gương, thông sẫm ở tiền cảnh và một người tí hon. Vân vải, khung mạ vàng, tường đỏ rượu.\n- Bảng màu: #1a1210 nền phòng tranh; #fff4dc chữ kem ấm; #f3ead6 thẻ chú thích; #2a2118 mực trên thẻ; #e0a23e hổ phách; #a89a82 chữ phụ; #a6c2e3 sương xanh; #3b5a2c xanh rừng gần.\n- Chữ: Chữ hoa kiểu khắc cho tiêu đề, serif cổ điển cho nhãn, ít và màu kem ấm. Cinzel và Libre Caslon có thể thiếu dấu, hãy dùng phông khác có đủ dấu tiếng Việt khi cần.\n- Máy quay: Đẩy vào chậm, nhiều nhất một phần năm, lớp gần chuyển nhiều hơn lớp xa. Lùi ra thấy khung rồi đi dọc tường sang bức kế tiếp.\n- Chuyển động: Tranh được vẽ từ trời trước, rồi từng dãy núi. Mây, sương và nước trôi nhẹ; màn mù dày lên hoặc tan; đường dẫn mảnh và ô màu hiện ra lặng lẽ.\n- Nhịp cảnh: 0–6 s bức tranh trong khung tự được vẽ. 6–14 s bước vào và nêu câu hỏi. 14–22 s đổi không khí hoặc giờ trong ngày để thấy nguyên nhân. 22–26 s đi sang bức thứ hai tương phản. 26–30 s lùi về khung tranh.\n- Âm thanh: Khúc đồng quê chậm với dàn dây ấm và tiếng kèn xa, tiếng cọ quét, bước chân khẽ giữa hai khung.\n- Tránh: Mảng màu phẳng kiểu poster, viền nét, sơn đắp dày, đối xứng chính giữa, chép tranh có thật, chuyển động nhanh.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `hudson`: hướng dẫn ở `skills/bb-video/styles/hudson/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/hudson/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "webgl",
+    "canvas"
+   ],
+   "focus": [
+    "explainer",
+    "3d"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "landscape shader with canvas trees and frame",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-impressionist",
+   "title": {
+    "en": "Impressionist oil brushwork",
+    "vi": "Sơn dầu ấn tượng đắp dày"
+   },
+   "summary": {
+    "en": "Thick dabs of broken colour paint a living sky and water. Suits art history, seasons, light and gentle storytelling.",
+    "vi": "Vệt cọ dày nhiều màu vẽ nên trời và nước sống động. Hợp lịch sử mỹ thuật, bốn mùa, ánh sáng, kể chuyện nhẹ nhàng."
+   },
+   "prompt": {
+    "orig": "# Impressionist oil brushwork\n\nAn impressionist canvas that keeps painting itself, with warm light against blue and violet shade.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Woven linen covered in short directional dabs, each mixing two pigments with bristle grooves and a lit ridge. Small colour swatches and plaques sit on the painting.\n- Palette: #1b2232 deep blue ground; #faf3e3 cream titles; #ff5d2e orange sun; #cbbca4 linen; #9aa8bd misty blue; #1d2738 plaque ink. Shadows use cobalt and violet, never black.\n- Type: A gallery serif such as Cormorant Garamond or Playfair Display, or another font with Vietnamese letters; short luminous titles, captions with a navy halo.\n- Camera: A contemplative push of a few percent or a small sideways pan, never a whip.\n- Movement: Sky strokes arrive first, forms next, highlights last. Water shimmers sideways, hills sway, suns breathe. A diagonal palette-knife sweep brings in each new canvas.\n- Shot rhythm: 0–6 s paint the opening scene and title. 6–12 s show pigments as brush swatches. 12–19 s one motif in morning light. 19–25 s the same motif shifts to evening and night. 25–30 s closing plaque.\n- Sound: Flowing piano arpeggios with warm strings, soft brush and dab sounds, a knife sweep at scene changes.\n- Avoid: Black outlines or shadows, flat vector fills, boxy interface panels, imitating a specific famous painting, fast flicker in the strokes.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `impressionist`: its guide is `skills/bb-video/styles/impressionist/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Sơn dầu ấn tượng đắp dày\n\nBức tranh ấn tượng cứ tự vẽ tiếp, nắng ấm tương phản với bóng xanh và tím.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Vải lanh phủ vệt cọ ngắn có hướng, mỗi vệt trộn hai màu, có rãnh lông cọ và gờ sơn bắt sáng. Ô màu mẫu và bảng chú thích nhỏ đặt trên tranh.\n- Bảng màu: #1b2232 nền xanh đậm; #faf3e3 tiêu đề kem; #ff5d2e mặt trời cam; #cbbca4 vải lanh; #9aa8bd xanh sương; #1d2738 mực trên bảng. Bóng dùng xanh cobalt và tím, không bao giờ dùng đen.\n- Chữ: Serif kiểu phòng tranh như Cormorant Garamond hoặc Playfair Display, hoặc phông khác có đủ dấu tiếng Việt; tiêu đề ngắn sáng, phụ đề có quầng xanh đậm.\n- Máy quay: Đẩy vào vài phần trăm hoặc lia ngang thật khẽ, không lia giật.\n- Chuyển động: Vệt trời lên trước, hình khối sau, điểm sáng cuối cùng. Nước lấp lánh ngang, đồi lay nhẹ, mặt trời phập phồng. Một nhát dao trộn màu quét chéo đưa bức mới vào.\n- Nhịp cảnh: 0–6 s vẽ cảnh mở đầu và tiêu đề. 6–12 s bày màu vẽ bằng các vệt mẫu. 12–19 s một đề tài trong nắng sớm. 19–25 s chính đề tài đó chuyển sang chiều rồi đêm. 25–30 s bảng kết.\n- Âm thanh: Piano rải lướt cùng dàn dây ấm, tiếng cọ và chấm sơn khẽ, tiếng dao quét khi đổi cảnh.\n- Tránh: Viền hay bóng màu đen, mảng vector phẳng, khung giao diện vuông vức, bắt chước một bức tranh nổi tiếng cụ thể, vệt cọ rung chớp nhanh.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `impressionist`: hướng dẫn ở `skills/bb-video/styles/impressionist/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/impressionist/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "explainer",
+    "general"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "procedural oil dabs on 2D canvas",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-ink",
+   "title": {
+    "en": "Ink-wash handscroll",
+    "vi": "Tranh thủy mặc cuộn dài"
+   },
+   "summary": {
+    "en": "Mountains, figures and calligraphy are brushed live along one long scroll of rice paper. Suits poems, history and parables.",
+    "vi": "Núi, người và thư pháp được vẽ trực tiếp dọc một cuộn giấy dó dài. Hợp thơ ca, lịch sử, ngụ ngôn."
+   },
+   "prompt": {
+    "orig": "# Ink-wash handscroll\n\nEast Asian brush painting where the act of painting is the animation.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Warm rice paper with visible grain, grey washes, sharp brush contours, large empty areas and one focal point per section. A thin chapter line sits at the top.\n- Palette: Paper rgb(237, 227, 205); black ink in many dilutions; cinnabar red only for a key word, a circle or a seal, at most two red things at once.\n- Type: Brush lettering for titles, written stroke by stroke, vertical or horizontal; short regular-script lines. For Vietnamese pick a brush or serif font with Vietnamese letters.\n- Camera: One continuous scroll: pan to each new section, push gently into a subject, far layers moving slower than near ones. An ink flood marks a turn in the story.\n- Movement: Contours are brushed, then wash bleeds down; figures are lined then tinted and walk with a real gait. Nothing simply fades in.\n- Shot rhythm: 0–5 s cover with title and seal. 5–12 s a mountain and sun are painted. 12–20 s a figure acts out the idea. 20–26 s the key words written large. 26–30 s pull back over the scroll, leaving paper bare.\n- Sound: Pentatonic plucked strings and a deep drum, quiet under narration, with no busy effects.\n- Avoid: Extra colours, filled-up compositions, typed-looking titles, labels standing in for action.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `ink`: its guide is `skills/bb-video/styles/ink/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Tranh thủy mặc cuộn dài\n\nTranh bút lông Á Đông, trong đó chính việc vẽ là hoạt họa.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Giấy dó ấm thấy rõ thớ, mảng mực loãng xám, viền bút sắc, chừa nhiều khoảng trống và mỗi đoạn một điểm nhìn. Vạch chương mảnh ở trên cùng.\n- Bảng màu: Giấy màu rgb(237, 227, 205); mực đen pha nhiều độ đậm nhạt; đỏ chu sa chỉ cho từ khóa, vòng khoanh hay con dấu, nhiều nhất hai chỗ đỏ cùng lúc.\n- Chữ: Tiêu đề chữ bút lông viết từng nét, dọc hoặc ngang; câu ngắn bằng kiểu chữ chân phương. Với tiếng Việt, chọn phông bút lông hoặc serif có đủ dấu.\n- Máy quay: Một cuộn tranh liền mạch: lia sang đoạn mới, đẩy nhẹ vào chủ thể, lớp xa trôi chậm hơn lớp gần. Mực loang kín khung khi câu chuyện chuyển hướng.\n- Chuyển động: Viền được vẽ trước rồi mực loang xuống; người được vẽ nét rồi tô, bước đi đúng dáng. Không có thứ gì chỉ đơn giản hiện mờ ra.\n- Nhịp cảnh: 0–5 s bìa có tên và con dấu. 5–12 s vẽ núi và mặt trời. 12–20 s một nhân vật diễn đạt ý chính bằng hành động. 20–26 s viết lớn từ khóa. 26–30 s lùi ra dọc cuộn tranh, để giấy trống.\n- Âm thanh: Tiếng gảy đàn ngũ cung và trống trầm, nhỏ dưới lời dẫn, không nhồi hiệu ứng.\n- Tránh: Thêm màu khác, bố cục chật kín, tiêu đề trông như gõ máy, dùng nhãn chữ thay cho hành động.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `ink`: hướng dẫn ở `skills/bb-video/styles/ink/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/ink/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "brush strokes and ink washes on canvas",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-isometric",
+   "title": {
+    "en": "Isometric miniature world",
+    "vi": "Thế giới thu nhỏ isometric"
+   },
+   "summary": {
+    "en": "A tiny low-poly world of tiles where people and vehicles keep working. Suits logistics, processes and systems.",
+    "vi": "Thế giới low-poly tí hon trên các ô đất, người và xe liên tục làm việc. Hợp hậu cần, quy trình, hệ thống."
+   },
+   "prompt": {
+    "orig": "# Isometric miniature world\n\nThe explanation is a working model you watch from a fixed angle.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Square tiles on thick plinths with gaps between them, each one stage of a system, rounded low-poly buildings, soft contact shadows, a pale background. Cards on poles mark numbers.\n- Palette: #E8EFEA background; #22303C text; #5A6672 muted; #FFFFFF cards; #FF6B4A coral for the thing being followed; a teal second signal for machines.\n- Type: Nunito or another font with Vietnamese letters, large on pole cards and sky titles. No key text painted flat on the ground.\n- Camera: Orthographic 45 degree view, one gliding camera: pull back for the system, pan along the flow, push into one machine.\n- Movement: Tiles drop with a bounce, belts run, people walk and carry, vehicles follow rounded paths. The part being discussed lifts while the rest fades. Night can fall and windows light.\n- Shot rhythm: 0–5 s the whole chain. 5–11 s follow one marked item through stage one. 11–17 s stage two with a number card. 17–23 s the long trip at night. 23–27 s arrival. 27–30 s pull back to the system.\n- Sound: Light marimba plucks and woodblock, taps for landing tiles, a scanner beep, engine hum.\n- Avoid: Perspective cameras, shallow focus, floating interface cards, generic boxes and arrows, real company logos or uniforms.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `isometric`: its guide is `skills/bb-video/styles/isometric/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Thế giới thu nhỏ isometric\n\nLời giải thích là một mô hình đang chạy, nhìn từ một góc cố định.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Các ô vuông trên bệ dày, cách nhau một khe, mỗi ô là một khâu của hệ thống, nhà low-poly bo góc, bóng tiếp đất mềm, nền nhạt. Thẻ cắm cọc ghi con số.\n- Bảng màu: #E8EFEA màu nền; #22303C chữ; #5A6672 chữ phụ; #FFFFFF thẻ; #FF6B4A san hô cho thứ đang được theo dõi; xanh mòng két làm màu tín hiệu thứ hai cho máy móc.\n- Chữ: Nunito hoặc phông khác có đủ dấu tiếng Việt, cỡ lớn trên thẻ cắm và tiêu đề giữa trời. Không viết chữ quan trọng nằm bẹp trên đất.\n- Máy quay: Góc 45 độ không phối cảnh, một máy quay lướt liên tục: lùi ra thấy cả hệ, lia theo dòng chảy, tiến vào một chiếc máy.\n- Chuyển động: Ô đất rơi xuống nảy nhẹ, băng chuyền chạy, người đi và bê hàng, xe chạy theo đường bo cong. Phần đang nói nhô lên, phần còn lại nhạt đi. Trời có thể tối và cửa sổ sáng đèn.\n- Nhịp cảnh: 0–5 s toàn chuỗi. 5–11 s theo một món được đánh dấu qua khâu một. 11–17 s khâu hai kèm thẻ số liệu. 17–23 s chặng đường dài ban đêm. 23–27 s đến nơi. 27–30 s lùi ra thấy cả hệ thống.\n- Âm thanh: Tiếng marimba và mõ gỗ nhẹ, tiếng cộp khi ô đất chạm xuống, tiếng bíp máy quét, tiếng động cơ.\n- Tránh: Máy quay có phối cảnh, xóa phông, thẻ giao diện trôi lơ lửng, hộp và mũi tên chung chung, logo hay đồng phục công ty có thật.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `isometric`: hướng dẫn ở `skills/bb-video/styles/isometric/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/isometric/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "three",
+    "html-css"
+   ],
+   "focus": [
+    "3d",
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "orthographic three.js world with HTML cards",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-kinetic-print",
+   "title": {
+    "en": "Printing plates in motion",
+    "vi": "Đĩa in chuyển động"
+   },
+   "summary": {
+    "en": "Circular print layers pull apart around one red pin and snap back into a word. Suits title reveals and short brand pieces.",
+    "vi": "Các lớp đĩa in tròn tách ra quanh một chấm đỏ rồi bật lại thành chữ. Hợp mở tiêu đề và phim thương hiệu ngắn."
+   },
+   "prompt": {
+    "orig": "# Printing plates in motion\n\nA refined print study where one moving pin leads every change.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Warm paper stock, a large round emblem built from plates with fine line waves, flat hills and a sun disc, inside a thin ruled rim. Title to one side, plenty of space.\n- Palette: #f8f3e5 paper; #162d39 blue-black ink; #398381 teal water lines; #e34823 vermilion for the pin and sun.\n- Type: A serif with strong strokes, two short title lines and a small spaced subtitle. Use a serif with Vietnamese letters.\n- Camera: One camera on the plate axis: tilt to show the layers, then ride the rim until its curve fills the frame.\n- Movement: The pin orbits, speeds into the stack and touches each plate; layers separate, close, compress into a taut line, hold for a tenth of a second, then spring into the letters.\n- Shot rhythm: 0–5 s title and complete emblem. 5–12 s plates lift apart and each is named. 12–19 s they close as the pin circles. 19–24 s ride the rim and stop on the line. 24–30 s release into the final word.\n- Sound: A restrained minor-key pulse, paper friction, one pluck per layer, a soft impact on release and a closing chord.\n- Avoid: Extra decorative dots, unrelated transitions, crowded plate detail, sound during the held stop.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `kinetic-print`: its guide is `skills/bb-video/styles/kinetic-print/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Đĩa in chuyển động\n\nMột thử nghiệm in ấn tinh tế, một chấm ghim di chuyển dẫn dắt mọi biến đổi.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Giấy in màu ấm, một huy hiệu tròn lớn ghép từ các đĩa có sóng nét mảnh, núi phẳng và đĩa mặt trời, viền ngoài mảnh chia vạch. Tiêu đề một bên, khoảng trống rộng.\n- Bảng màu: #f8f3e5 màu giấy; #162d39 mực xanh đen; #398381 nét nước xanh mòng két; #e34823 đỏ son cho chấm ghim và mặt trời.\n- Chữ: Serif nét khỏe, tiêu đề hai dòng ngắn và dòng phụ nhỏ giãn chữ. Chọn serif có đủ dấu tiếng Việt.\n- Máy quay: Một máy quay trên trục đĩa: nghiêng để thấy các lớp, rồi bám theo viền đến khi đường cong lấp đầy khung.\n- Chuyển động: Chấm ghim bay vòng, lao vào chồng đĩa và chạm từng lớp; các lớp tách ra, khép lại, ép thành một đường căng, giữ một phần mười giây rồi bật thành chữ.\n- Nhịp cảnh: 0–5 s tiêu đề và huy hiệu trọn vẹn. 5–12 s các đĩa nhấc rời, gọi tên từng lớp. 12–19 s chúng khép lại khi chấm ghim bay vòng. 19–24 s bám viền rồi dừng ở đường thẳng. 24–30 s bung ra thành chữ cuối.\n- Âm thanh: Nhịp giọng thứ tiết chế, tiếng giấy cọ, mỗi lớp một tiếng gảy, cú chạm mềm lúc bung và hợp âm kết.\n- Tránh: Thêm chấm trang trí, chuyển cảnh không liên quan, đĩa quá nhiều chi tiết, có tiếng động trong nhịp dừng.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `kinetic-print`: hướng dẫn ở `skills/bb-video/styles/kinetic-print/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/kinetic-print/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "kinetic-type",
+    "launch-video"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "cached plates projected on 2D canvas",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-lumen",
+   "title": {
+    "en": "Dark motivational short",
+    "vi": "Phim ngắn động lực trong bóng tối"
+   },
+   "summary": {
+    "en": "A small character in a nearly black room, lit by one phone, clock or lamp. Suits habits, sleep and self-improvement stories.",
+    "vi": "Nhân vật nhỏ trong căn phòng gần như tối đen, chỉ có ánh điện thoại, đồng hồ hay đèn. Hợp chuyện thói quen, giấc ngủ."
+   },
+   "prompt": {
+    "orig": "# Dark motivational short\n\nCinematic cartoon where one light and one face carry the story.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: A code-drawn room that is mostly black, one motivated light with bloom, haze and grain, and an original rounded character in a mustard hoodie whose eyes and brows act. Facts appear as glowing clocks and bars.\n- Palette: #0c0d12 near-black; #efeae2 text; #9a958c muted; #ffb648 amber for one title word; #c8963e hoodie; #5a5660 wall.\n- Type: Huge heavy white title cards with a dark stroke at open and close, very few other words. Noto Sans or another font with Vietnamese letters.\n- Camera: Slow push-ins and drifts, holding on the face; one overhead view. Hard cuts or a dip to black.\n- Movement: Expressions blend on the key word, the body breathes and blinks, the light changes from cold to warm as the mood turns.\n- Shot rhythm: 0–4 s title over a lit face. 4–12 s the habit at night, a clock racing. 12–20 s the cost shown in two bars of light. 20–26 s a decision: the screen goes dark, dawn arrives. 26–30 s closing card.\n- Sound: A low drone and sparse felt piano rising to strings at dawn, under a calm voice speaking to you; room sounds up close.\n- Avoid: Evenly lit rooms, outlines, stickers, quick cuts, strobing alarms, unsourced health figures.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `lumen`: its guide is `skills/bb-video/styles/lumen/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Phim ngắn động lực trong bóng tối\n\nHoạt hình kiểu điện ảnh, một nguồn sáng và một gương mặt kể trọn câu chuyện.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Căn phòng vẽ bằng code phần lớn chìm trong đen, một nguồn sáng có lý do kèm quầng, sương và hạt, cùng nhân vật tròn trịa tự sáng tạo mặc áo hoodie vàng mù tạt, diễn bằng mắt và mày. Số liệu hiện thành đồng hồ và thanh phát sáng.\n- Bảng màu: #0c0d12 gần đen; #efeae2 chữ; #9a958c chữ phụ; #ffb648 hổ phách cho một từ trong tiêu đề; #c8963e áo hoodie; #5a5660 tường.\n- Chữ: Thẻ tiêu đề trắng rất lớn và đậm, viền tối, ở đầu và cuối, rất ít chữ khác. Dùng Noto Sans hoặc phông khác có đủ dấu tiếng Việt.\n- Máy quay: Đẩy vào và trôi chậm, dừng lâu ở gương mặt; một góc nhìn từ trên xuống. Cắt thẳng hoặc tối dần.\n- Chuyển động: Nét mặt chuyển đúng vào từ then chốt, cơ thể thở và chớp mắt, ánh sáng đi từ lạnh sang ấm khi tâm trạng đổi.\n- Nhịp cảnh: 0–4 s tiêu đề trên gương mặt được rọi sáng. 4–12 s thói quen ban đêm, đồng hồ chạy vội. 12–20 s cái giá phải trả bằng hai thanh sáng. 20–26 s quyết định: màn hình tắt, bình minh đến. 26–30 s thẻ kết.\n- Âm thanh: Tiếng ngân trầm và piano êm thưa, dâng thành dàn dây lúc bình minh, dưới giọng đọc điềm đạm nói với người xem; âm thanh căn phòng thật gần.\n- Tránh: Phòng sáng đều, viền nét, nhãn dán, cắt nhanh, đèn báo thức chớp liên hồi, số liệu sức khỏe không có nguồn.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `lumen`: hướng dẫn ở `skills/bb-video/styles/lumen/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/lumen/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "explainer",
+    "general"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "lit character scenes on 2D canvas",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-manga",
+   "title": {
+    "en": "Black-and-white manga page",
+    "vi": "Trang truyện tranh manga đen trắng"
+   },
+   "summary": {
+    "en": "Inked panels, screentone and speed lines that the camera reads one by one. Suits lively explainers and story-driven topics.",
+    "vi": "Khung truyện viền mực, tram chấm và vạch tốc độ, máy quay đọc từng ô. Hợp giải thích sôi nổi và chủ đề kể chuyện."
+   },
+   "prompt": {
+    "orig": "# Black-and-white manga page\n\nA printed comic page that moves, with one red accent.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: White paper, black line, dot screentone, panels with gutters, figures breaking their frames, round or jagged balloons, drawn sound words and focus lines. Use original characters.\n- Palette: #ffffff paper; #141414 ink; #16161a around the page; #e0442a spot red for one meaning only.\n- Type: Balloons in a bold sans, narration boxes in a serif, huge hand-style sound words outlined white, white outlined subtitles at the bottom. Every font needs Vietnamese letters.\n- Camera: Whole page first, then move panel to panel; one quick punch-in on a key beat and a short shake on impact.\n- Movement: Borders draw, art wipes on in reading order, tones fade after. Speed lines stream smoothly and poses snap between holds. Pages turn or are slashed open.\n- Shot rhythm: 0–5 s the question on a full page. 5–12 s three panels set the scene. 12–20 s cause and effect with characters standing for ideas. 20–25 s one full-page splash. 25–30 s the answer and a closing panel.\n- Sound: Driving strings with a rock beat that ducks under the voice, pen scratches, paper turns, smacks for drawn sounds.\n- Avoid: Smooth grey gradients, many colours, flashing or negative frames, redrawn jittery lines, crowded balloons, copying known characters.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `manga`: its guide is `skills/bb-video/styles/manga/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Trang truyện tranh manga đen trắng\n\nMột trang truyện in biết chuyển động, chỉ có một màu đỏ làm điểm nhấn.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Giấy trắng, nét đen, tram chấm, các ô truyện có rãnh, nhân vật tràn ra khỏi khung, bong bóng thoại tròn hoặc răng cưa, chữ tượng thanh vẽ tay và vạch tập trung. Dùng nhân vật tự sáng tạo.\n- Bảng màu: #ffffff màu giấy; #141414 mực; #16161a vùng quanh trang; #e0442a đỏ nhấn chỉ mang một ý nghĩa.\n- Chữ: Lời thoại bằng sans đậm, ô dẫn truyện bằng serif, chữ tượng thanh thật lớn viền trắng, phụ đề trắng viền ở dưới. Phông nào cũng phải có đủ dấu tiếng Việt.\n- Máy quay: Cho xem cả trang trước, rồi đi từng ô; một cú áp sát nhanh ở nhịp then chốt và rung ngắn khi va chạm.\n- Chuyển động: Viền ô được kẻ, hình quét ra theo chiều đọc, tram hiện sau. Vạch tốc độ trôi mượt, dáng nhân vật đổi dứt khoát giữa các nhịp giữ. Trang lật hoặc bị chém mở.\n- Nhịp cảnh: 0–5 s câu hỏi trên nguyên trang. 5–12 s ba ô dựng bối cảnh. 12–20 s nguyên nhân và kết quả, nhân vật đại diện cho các khái niệm. 20–25 s một trang tràn toàn khung. 25–30 s lời đáp và ô kết.\n- Âm thanh: Dàn dây dồn dập với nhịp rock, tự nhỏ lại dưới giọng đọc, tiếng ngòi bút, tiếng lật trang, tiếng bốp cho chữ tượng thanh.\n- Tránh: Gradient xám mượt, nhiều màu, khung hình chớp hay đảo âm bản, nét vẽ rung giật, bong bóng chật chội, chép nhân vật quen thuộc.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `manga`: hướng dẫn ở `skills/bb-video/styles/manga/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/manga/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas",
+    "svg"
+   ],
+   "focus": [
+    "explainer",
+    "general"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "ink panels drawn on canvas and SVG",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-map",
+   "title": {
+    "en": "Animated printed atlas map",
+    "vi": "Bản đồ atlas in chuyển động"
+   },
+   "summary": {
+    "en": "Routes draw themselves over a warm printed map while the camera flies from place to place. Suits travel, transit and history.",
+    "vi": "Tuyến đường tự vẽ trên bản đồ in màu ấm, máy quay bay từ nơi này sang nơi khác. Hợp du lịch, giao thông, lịch sử."
+   },
+   "prompt": {
+    "orig": "# Animated printed atlas map\n\nThe map carries the argument: every fact sits where it happens.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: An old city atlas from real geographic data: warm land, pale sea with engraved water lines, soft green parks, fine streets, halo lettering, pinned callout cards, a legend and a year box.\n- Palette: #F2EBDA land; #C4D8D4 sea; #7FA5A6 water lines; #5E8A8E coast; #D6DDB6 parks; #2E2924 ink; #857864 muted; #C23B22 accent red.\n- Type: A condensed map sans for places, serif italic for water and years; Barlow or Crimson may lack Vietnamese marks, so use them or another font with Vietnamese letters.\n- Camera: One continuous camera: globe to region to street, gentle tilt when following a vehicle, no cuts.\n- Movement: Lines draw with a bright pen tip, a marker travels and reaches stops on cue, stations pop in, areas spread like ink, a paper veil dims the rest.\n- Shot rhythm: 0–5 s globe dives to the place. 5–12 s first route draws with its year. 12–19 s more routes and a callout. 19–25 s follow one vehicle. 25–30 s pull back to the whole network with title cartouche.\n- Sound: A documentary piano and pizzicato bed, nib scratches, wooden taps on pins, a ratchet on the year counter.\n- Avoid: Web map screenshots and drop pins, floating boxes, invented borders or routes, more than one accent, labels too small to read on a phone.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `map`: its guide is `skills/bb-video/styles/map/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Bản đồ atlas in chuyển động\n\nTấm bản đồ kể lập luận: mỗi sự việc nằm đúng nơi nó diễn ra.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Atlas thành phố kiểu cũ dựng từ dữ liệu địa lý thật: đất màu ấm, biển nhạt có nét sóng khắc ven bờ, công viên xanh dịu, đường phố mảnh, chữ có quầng giấy, thẻ chú thích ghim, chú giải và ô năm.\n- Bảng màu: #F2EBDA đất; #C4D8D4 biển; #7FA5A6 nét nước; #5E8A8E bờ biển; #D6DDB6 công viên; #2E2924 mực; #857864 chữ phụ; #C23B22 đỏ nhấn.\n- Chữ: Sans dáng hẹp cho địa danh, serif nghiêng cho tên sông biển và năm; Barlow hay Crimson có thể thiếu dấu, hãy dùng phông khác có đủ dấu tiếng Việt khi cần.\n- Máy quay: Một máy quay liền mạch: từ địa cầu đến vùng rồi phố, nghiêng nhẹ khi bám theo phương tiện, không cắt.\n- Chuyển động: Đường vẽ ra với đầu bút sáng, điểm chạy đến trạm đúng lúc, trạm bật lên, vùng loang như mực, lớp màn giấy làm mờ phần còn lại.\n- Nhịp cảnh: 0–5 s địa cầu lao xuống địa điểm. 5–12 s tuyến đầu tiên vẽ ra cùng năm. 12–19 s thêm tuyến và một thẻ chú thích. 19–25 s bám theo một chuyến xe. 25–30 s lùi ra cả mạng lưới kèm khung tên.\n- Âm thanh: Nền piano tư liệu và dây gảy, tiếng ngòi bút, tiếng gõ gỗ khi ghim, tiếng lạch cạch của ô đếm năm.\n- Tránh: Ảnh chụp bản đồ web và ghim giọt nước, hộp trôi lơ lửng, ranh giới hay tuyến bịa ra, quá một màu nhấn, nhãn nhỏ không đọc nổi trên điện thoại.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `map`: hướng dẫn ở `skills/bb-video/styles/map/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/map/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas",
+    "svg"
+   ],
+   "focus": [
+    "explainer",
+    "charts"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video",
+    "map"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "geodata map on canvas with HTML and SVG labels",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-marker",
+   "title": {
+    "en": "Marker whiteboard drawing",
+    "vi": "Vẽ bút lông trên bảng trắng"
+   },
+   "summary": {
+    "en": "Bold marker outlines, quick colour sweeps and clean board wipes. Suits study tips, productivity and simple explainers.",
+    "vi": "Viền bút lông đậm, tô màu nhanh và lau bảng gọn gàng. Hợp mẹo học tập, năng suất, giải thích đơn giản."
+   },
+   "prompt": {
+    "orig": "# Marker whiteboard drawing\n\nA glossy dry-erase board where ideas are drawn and coloured in as they are said.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: A cool white enamel board, black round-tip outlines, translucent chisel-tip colour, small doodles, simple bar charts, highlighter swipes and much clean space. No hand on screen.\n- Palette: #f7f9fb and #eaeef3 board; #181c22 black; #e53935 red for emphasis; #1e66e8 blue; #f6c324 yellow; #f47b1f orange; #1ea355 green. Black plus two or three colours per board.\n- Type: Handwriting drawn stroke by stroke, short keywords, one highlighted title; captions at the bottom. The lettering must draw Vietnamese marks correctly, or use a handwriting font with Vietnamese letters.\n- Camera: Mostly fixed like an overhead tripod, with a gentle push toward a key chart.\n- Movement: Outline first, colour swept over at once, arrows and ticks land on the keyword. An S-shaped wipe clears the board and leaves faint ghost marks.\n- Shot rhythm: 0–5 s highlighted title and a stick figure with the problem. 5–12 s first cause as doodle and arrow. 12–19 s a small chart with sourced numbers. 19–26 s the fix in three icons. 26–30 s the takeaway circled in red.\n- Sound: Light curious plucks and piano, felt squeaks while writing, a cap click on colour change, a soft wipe.\n- Avoid: Chalk texture, text popping in unwritten, crowded boards, a hand covering words, drawings under captions.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `marker`: its guide is `skills/bb-video/styles/marker/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Vẽ bút lông trên bảng trắng\n\nTấm bảng trắng bóng, ý nào được nói thì vẽ và tô ngay ý đó.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Bảng men trắng lạnh, viền đen đầu tròn, màu trong đầu vát, hình vẽ nhỏ, biểu đồ cột đơn giản, vệt dạ quang và nhiều chỗ trống. Không có bàn tay trên màn hình.\n- Bảng màu: #f7f9fb và #eaeef3 mặt bảng; #181c22 đen; #e53935 đỏ để nhấn; #1e66e8 xanh dương; #f6c324 vàng; #f47b1f cam; #1ea355 xanh lá. Mỗi bảng gồm đen và hai ba màu.\n- Chữ: Chữ viết tay vẽ từng nét, từ khóa ngắn, một tiêu đề tô dạ quang; phụ đề ở đáy. Nét chữ phải ra đúng dấu tiếng Việt, nếu không thì dùng phông viết tay có đủ dấu.\n- Máy quay: Gần như cố định như máy đặt trên giá, đẩy nhẹ về biểu đồ quan trọng.\n- Chuyển động: Viền trước, màu quét đè ngay sau, mũi tên và dấu tích rơi đúng từ khóa. Một đường lau hình chữ S xóa bảng, để lại vết mờ.\n- Nhịp cảnh: 0–5 s tiêu đề tô sáng và người que gặp vấn đề. 5–12 s nguyên nhân đầu bằng hình vẽ và mũi tên. 12–19 s biểu đồ nhỏ với số có nguồn. 19–26 s cách giải quyết qua ba biểu tượng. 26–30 s điều cần nhớ được khoanh đỏ.\n- Âm thanh: Tiếng gảy và piano nhẹ tò mò, tiếng bút rít khi viết, tiếng nắp bút khi đổi màu, tiếng lau mềm.\n- Tránh: Vân phấn, chữ tự bật ra không qua viết, bảng chật, bàn tay che chữ, hình vẽ nằm dưới phụ đề.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `marker`: hướng dẫn ở `skills/bb-video/styles/marker/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/marker/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "explainer",
+    "charts"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "marker strokes on 2D canvas",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-monolith",
+   "title": {
+    "en": "Giant shapes in the fog",
+    "vi": "Khối khổng lồ trong sương mù"
+   },
+   "summary": {
+    "en": "One colossal form and a tiny person in hazy air, with thin measuring lines. Suits space, scale and big-number topics.",
+    "vi": "Một khối khổng lồ và một người tí hon trong sương, kèm đường đo mảnh. Hợp vũ trụ, quy mô, những con số lớn."
+   },
+   "prompt": {
+    "orig": "# Giant shapes in the fog\n\nQuiet monumental science fiction where size is the message.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: A huge slab, ring or rock in fog or black space, a person only a few pixels tall, veiled sun, long shadows, drifting dust, letterbox bars, grain and hairline measurements.\n- Palette: One air per scene: grey-teal mist, amber dust or black space. #f4f1ea warm white text; #8a8f8e muted; #101112 panel dark; #e39a44 amber; #ffd08c glow; #7a4b3a rock.\n- Type: Thin widely spaced capitals such as Jost for titles, a monospace such as IBM Plex Mono for data lines. No bold or boxes. Jost may lack Vietnamese marks: use it or another font with Vietnamese letters.\n- Camera: Low and far, horizon in the lower third, long lens, one creeping move per shot.\n- Movement: Bodies turn or drift very slowly, dust floats, dimension lines open from the middle, data types on. Scenes change through thickening fog or a fade.\n- Shot rhythm: 0–6 s fog clears on the giant and the tiny person. 6–13 s title and scale line. 13–21 s black-space diagram of its path. 21–26 s one number beside a measuring line. 26–30 s hold and fade.\n- Sound: Sub drone, slow low strings and a distant horn, a soft ping as marks land, wind in the fog.\n- Avoid: Busy frames, several hues, glowing interface panels, fast cuts, flashes, recreating a film's sets.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `monolith`: its guide is `skills/bb-video/styles/monolith/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Khối khổng lồ trong sương mù\n\nViễn tưởng hùng vĩ và tĩnh lặng, kích thước chính là thông điệp.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Một phiến, vòng hay khối đá khổng lồ trong sương hoặc không gian đen, người chỉ cao vài điểm ảnh, mặt trời bị che, bóng dài, bụi trôi, hai dải đen trên dưới, hạt phim và đường đo mảnh.\n- Bảng màu: Mỗi cảnh một bầu không khí: sương xám ngả xanh, bụi hổ phách hoặc vũ trụ đen. #f4f1ea chữ trắng ấm; #8a8f8e chữ phụ; #101112 mảng tối; #e39a44 hổ phách; #ffd08c quầng sáng; #7a4b3a đá.\n- Chữ: Chữ hoa mảnh giãn rộng như Jost cho tiêu đề, chữ đơn cách như IBM Plex Mono cho dòng dữ liệu. Không đậm, không khung. Jost có thể thiếu dấu, hãy dùng phông khác có đủ dấu tiếng Việt khi cần.\n- Máy quay: Đặt thấp và xa, chân trời ở một phần ba dưới, ống kính dài, mỗi cảnh một chuyển động bò chậm.\n- Chuyển động: Khối xoay hoặc trôi rất chậm, bụi lơ lửng, đường kích thước mở ra từ giữa, dòng dữ liệu gõ dần. Đổi cảnh bằng sương dày lên hoặc tối dần.\n- Nhịp cảnh: 0–6 s sương tan để lộ khối lớn và người tí hon. 6–13 s tiêu đề và đường tỉ lệ. 13–21 s sơ đồ đường bay giữa vũ trụ đen. 21–26 s một con số cạnh đường đo. 26–30 s giữ yên rồi tối dần.\n- Âm thanh: Tiếng ngân siêu trầm, dàn dây thấp và kèn xa thật chậm, tiếng ping khẽ khi dấu đo hiện, tiếng gió trong sương.\n- Tránh: Khung hình rối, nhiều sắc màu, bảng giao diện phát sáng, cắt nhanh, chớp sáng, dựng lại bối cảnh của phim có thật.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `monolith`: hướng dẫn ở `skills/bb-video/styles/monolith/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/monolith/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "webgl",
+    "canvas"
+   ],
+   "focus": [
+    "3d",
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "ray-marched shader scene with drawn overlay",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-mystery",
+   "title": {
+    "en": "Mock-serious TV mystery",
+    "vi": "Điều tra nghiêm trọng kiểu TV xưa"
+   },
+   "summary": {
+    "en": "A deadpan old-TV science programme with cartoon characters on deep blue. Suits light explainers about everyday habits.",
+    "vi": "Chương trình khoa học kiểu TV cũ, mặt tỉnh bơ, nhân vật hoạt hình trên nền xanh đậm. Hợp giải thích vui về thói quen hằng ngày."
+   },
+   "prompt": {
+    "orig": "# Mock-serious TV mystery\n\nA solemn old-television programme that treats a small everyday matter as a grave case.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: A 4:3 tube-TV picture with rounded corners, black side bars, soft vignette and faint grain, on saturated blue. Big cartoon stickers with faces (a bean, a light-bulb person, everyday objects) act out each point. A small invented programme name sits in one corner and a line saying the story is fiction runs along the bottom.\n- Palette: #1a23d8 TV blue; #ff2b2b key words; #f7b52c bulb character; #ef7a72 pink character; #1d1b26 thick outlines; #ededed chat screen; #95ec69 chat bubbles.\n- Type: Heavy white serif with a black outline for titles and captions, key words in red. Noto Serif or another font with Vietnamese letters; brush lettering only if it has them.\n- Camera: Flat on, with a slow push in or out on every shot. Hard cuts, one shot per line.\n- Movement: Stickers fly in, pop or grow; eyes blink and glance; labelled curved arrows draw on; title letters appear one by one.\n- Shot rhythm: 0–4 s title question. 4–10 s first sign, acted by a character. 10–17 s second sign, shown as a chat screen. 17–24 s third sign, more absurd. 24–27 s a diagram that turns on the viewer. 27–30 s cut to a colour-bar test card.\n- Sound: A flat, serious narrator over a low drone and a sneaky string figure; pops, brush strokes and message sounds; music stops at the test card, leaving a soft tone.\n- Avoid: Real shows, logos or people, mocking a health condition or a group, facts without a source, flashing or strobing static.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `mystery`: its guide is `skills/bb-video/styles/mystery/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Điều tra nghiêm trọng kiểu TV xưa\n\nMột chương trình truyền hình cũ, trịnh trọng điều tra một chuyện vặt hằng ngày như thể đại án.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Khung hình TV đèn ống tỉ lệ 4:3, góc bo, hai bên đen, tối nhẹ ở rìa và hạt mờ, nền xanh đậm. Hình dán hoạt hình cỡ lớn có mặt mũi (hạt đậu, người bóng đèn, đồ vật quen thuộc) diễn từng ý. Một tên chương trình tự đặt nằm ở góc, dòng chữ báo đây là chuyện hư cấu chạy dưới đáy.\n- Bảng màu: #1a23d8 xanh TV; #ff2b2b từ khóa; #f7b52c nhân vật bóng đèn; #ef7a72 nhân vật hồng; #1d1b26 viền đậm; #ededed màn hình nhắn tin; #95ec69 bong bóng tin nhắn.\n- Chữ: Chữ serif trắng thật đậm viền đen cho tiêu đề và phụ đề, từ khóa màu đỏ. Dùng Noto Serif hoặc font khác có đủ chữ tiếng Việt; chỉ dùng chữ bút lông nếu font đó có dấu.\n- Máy quay: Nhìn thẳng, cảnh nào cũng đẩy vào hoặc lùi ra thật chậm. Cắt cảnh thẳng, mỗi câu một cảnh.\n- Chuyển động: Hình dán bay vào, bật ra hoặc lớn dần; mắt chớp và liếc; mũi tên cong có nhãn được vẽ ra; chữ tiêu đề hiện từng con một.\n- Nhịp cảnh: 0–4 s câu hỏi tiêu đề. 4–10 s dấu hiệu thứ nhất, nhân vật diễn. 10–17 s dấu hiệu thứ hai, hiện qua màn hình nhắn tin. 17–24 s dấu hiệu thứ ba, vô lý hơn. 24–27 s sơ đồ quay sang chính người xem. 27–30 s cắt sang màn hình thử sóng nhiều vạch màu.\n- Âm thanh: Giọng đọc đều, nghiêm trang trên tiếng nền trầm và tiếng đàn dây lén lút; tiếng bật, nét cọ, tin nhắn; đến màn thử sóng thì nhạc tắt, chỉ còn một âm nhẹ.\n- Tránh: Chương trình, logo hay người có thật, chế giễu bệnh tật hoặc một nhóm người, số liệu không nguồn, nhiễu sóng chớp nháy.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `mystery`: hướng dẫn ở `skills/bb-video/styles/mystery/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/mystery/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "svg",
+    "html-css"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "SVG cartoon characters and HTML text in a simulated old-TV frame",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-origami",
+   "title": {
+    "en": "Folded paper desk",
+    "vi": "Giấy gấp trên bàn"
+   },
+   "summary": {
+    "en": "Titles, cards and bar charts on folded paper that drops onto a warm desk. Suits calm explainers about documents, learning and order.",
+    "vi": "Tiêu đề, thẻ và biểu đồ in trên giấy có nếp gấp, rơi xuống mặt bàn ấm. Hợp giải thích nhẹ nhàng về tài liệu, học tập, sắp xếp."
+   },
+   "prompt": {
+    "orig": "# Folded paper desk\n\nEverything is printed on paper that lands, unfolds and turns on a pale desk.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Paper with real thickness seen from above on a light oat desk: strips, cards and small bar blocks with a visible crease, soft contact shadows and fine grain. Lots of empty space, one item or a short row at a time.\n- Palette: #E7E1D6 desk; #F5F2ED white paper; #2A2520 ink; #C9563A brick red for the one key item; #EFD9C3 pale tan.\n- Type: A hand-feeling serif printed on the paper so it moves and folds with it; large, short phrases. Choose a serif with Vietnamese letters, such as Noto Serif.\n- Camera: Top-down and still, or a very slow push toward one sheet. Tilt the desk only when something must stand up like a pop-up book.\n- Movement: Sheets fall and slow down as they land, panels unfold one crease after another, the whole page turns to start the next topic. No bouncing.\n- Shot rhythm: 0–5 s a question strip lands. 5–12 s bars or blocks rise to compare amounts. 12–20 s cards drop one by one to explain the steps. 20–25 s a sheet unfolds to show the answer. 25–30 s a closing card.\n- Sound: Paper slides, folds and a dull knock on wood; light marimba or plucked strings kept low.\n- Avoid: Flat slide-deck cards with no crease or shadow, fast cutting, paper that stretches like rubber, text crossing a fold at the moment it must be read.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `origami`: its guide is `skills/bb-video/styles/origami/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Giấy gấp trên bàn\n\nMọi thứ được in trên giấy, đáp xuống, mở ra và lật trang trên mặt bàn sáng màu.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Giấy có độ dày thật nhìn từ trên xuống, đặt trên bàn màu yến mạch: dải giấy, tấm thẻ, khối cột nhỏ có nếp gấp thấy rõ, bóng đổ mềm và vân giấy mịn. Chừa nhiều khoảng trống, mỗi lúc chỉ một vật hoặc một hàng ngắn.\n- Bảng màu: #E7E1D6 mặt bàn; #F5F2ED giấy trắng; #2A2520 mực; #C9563A đỏ gạch cho đúng một vật quan trọng; #EFD9C3 nâu nhạt.\n- Chữ: Chữ serif có nét như viết tay, in thẳng lên giấy để di chuyển và gấp cùng giấy; câu ngắn, cỡ lớn. Chọn font serif có đủ chữ tiếng Việt, ví dụ Noto Serif.\n- Máy quay: Nhìn thẳng từ trên xuống và đứng yên, hoặc đẩy rất chậm vào một tờ. Chỉ nghiêng mặt bàn khi có thứ cần dựng đứng như sách nổi.\n- Chuyển động: Giấy rơi rồi chậm lại khi chạm bàn, các mảng mở ra lần lượt theo nếp, cả trang lật qua để sang ý mới. Không nảy.\n- Nhịp cảnh: 0–5 s dải giấy mang câu hỏi đáp xuống. 5–12 s các cột hoặc khối dựng lên để so sánh. 12–20 s thẻ rơi từng tấm để giải thích các bước. 20–25 s một tờ giấy mở ra cho thấy câu trả lời. 25–30 s thẻ kết.\n- Âm thanh: Tiếng giấy trượt, gấp và tiếng gõ trầm trên gỗ; marimba hoặc đàn gảy nhẹ, để nhỏ.\n- Tránh: Thẻ phẳng như trang trình chiếu không nếp không bóng, cắt cảnh dồn dập, giấy co giãn như cao su, chữ nằm vắt qua nếp đúng lúc cần đọc.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `origami`: hướng dẫn ở `skills/bb-video/styles/origami/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/origami/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "html-css"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "folded paper built from CSS 3D panels with computed shading",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-parable",
+   "title": {
+    "en": "Two white figures parable",
+    "vi": "Ngụ ngôn hai người que trắng"
+   },
+   "summary": {
+    "en": "Two glowing 3D stick figures on a black mirror floor act out one contrast. Suits short lessons on habits, work and patience.",
+    "vi": "Hai người que 3D trắng trên sàn đen bóng diễn một sự đối lập. Hợp bài học ngắn về thói quen, công việc, sự kiên nhẫn."
+   },
+   "prompt": {
+    "orig": "# Two white figures parable\n\nA wordless lesson: two ways of doing the same thing, side by side, until the result shows.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: A pure black void with a glossy floor. Two thick white figures with round floating heads, thin dark outline, soft glow, small caps labels above. Both build with the same pale bricks. Reflections fade downward.\n- Palette: Pure black background; #F2F2F0 white figures and text; #8C8C88 quiet secondary text; #E3262B for exactly one meaningful object; bricks in pale clay tones.\n- Type: Small spaced monospace capitals for labels and a day counter; one heavy sans closing line. Use fonts with Vietnamese letters.\n- Camera: One fixed wide shot from the front. No cuts, pushes or orbits.\n- Movement: Bodies lead with the hips, then arms and head; they breathe while still. Hands place each brick; one figure rushes then lies down, the other adds steadily.\n- Shot rhythm: 0–3 s identical start. 3–12 s the two behaviours part. 12–22 s time runs on the counter and the stacks grow. 22–26 s the difference becomes clear and one looks at the other. 26–30 s one closing line, then fade out.\n- Sound: No voice by default: plucks, a woodblock tick and a low pad; a dry clack for each brick and a bell on the last line.\n- Avoid: Faces, a second red object, backgrounds or set dressing, numbers that are not computed, strobing.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `parable`: its guide is `skills/bb-video/styles/parable/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Ngụ ngôn hai người que trắng\n\nBài học gần như không lời: hai cách làm cùng một việc đặt cạnh nhau cho đến khi kết quả lộ ra.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Khoảng không đen tuyệt đối với sàn bóng. Hai nhân vật trắng tay chân to, đầu tròn lơ lửng, viền tối mảnh, tỏa sáng nhẹ, nhãn chữ hoa nhỏ phía trên. Cả hai xây bằng cùng loại gạch nhạt. Bóng phản chiếu mờ dần xuống dưới.\n- Bảng màu: Nền đen tuyệt đối; #F2F2F0 nhân vật và chữ trắng; #8C8C88 chữ phụ trầm; #E3262B cho đúng một vật mang ý nghĩa; gạch màu đất nhạt.\n- Chữ: Chữ hoa đơn cách nhỏ, giãn chữ, cho nhãn và bộ đếm ngày; một câu kết bằng chữ sans đậm. Dùng font có đủ chữ tiếng Việt.\n- Máy quay: Một cảnh rộng cố định nhìn chính diện. Không cắt cảnh, không đẩy, không xoay.\n- Chuyển động: Hông chuyển động trước, rồi đến tay và đầu; đứng yên vẫn thở. Tay đặt từng viên gạch; một người làm vội rồi nằm nghỉ, người kia cứ đều đặn đắp thêm.\n- Nhịp cảnh: 0–3 s xuất phát giống hệt nhau. 3–12 s hai cách làm tách ra. 12–22 s thời gian chạy trên bộ đếm, hai chồng gạch cao dần. 22–26 s khác biệt hiện rõ, người này nhìn sang người kia. 26–30 s một câu kết rồi mờ dần.\n- Âm thanh: Mặc định không lời: tiếng gảy, tiếng mõ gỗ gõ nhịp và nền trầm; tiếng cạch khô cho mỗi viên gạch, tiếng chuông ở câu cuối.\n- Tránh: Vẽ mặt, thêm vật đỏ thứ hai, phông nền hay đồ trang trí, con số không tính ra được, chớp nháy.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `parable`: hướng dẫn ở `skills/bb-video/styles/parable/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/parable/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "3d",
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "3D figures, bricks and mirrored floor in three.js",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-pencil",
+   "title": {
+    "en": "Pencil-test drawing",
+    "vi": "Phim vẽ thử bằng bút chì"
+   },
+   "summary": {
+    "en": "Graphite line animation on animation paper, where one drawing redraws into the next. Suits biographies, movement and how machines evolved.",
+    "vi": "Hoạt hình nét chì trên giấy vẽ, hình này tự vẽ lại thành hình kia. Hợp tiểu sử, chuyển động và quá trình phát triển của máy móc."
+   },
+   "prompt": {
+    "orig": "# Pencil-test drawing\n\nAn animator’s working sheet, filmed as the drawing happens.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Warm off-white paper with grain, soft vignette, peg holes at the top, a small drawing number in the corner. Thin light construction lines go down first, a darker line over them, light smudge shading. Very airy. People are faceless gesture figures.\n- Palette: #eee8db paper; #2c2a27 lead; #5d5952 soft secondary line; #6f9cc6 construction blue; #d8902e one amber wash, only at the peak.\n- Type: Light handwritten lettering in graphite; large thin numerals that redraw into new values. Pick a handwriting font with Vietnamese letters.\n- Camera: One continuous sheet; hold, then drift and follow the moving subject. No cuts.\n- Movement: Lines draw on stroke by stroke and wobble slightly, 15 drawings a second. Shapes morph into the next shape; old lines erase with a faint smudge.\n- Shot rhythm: 0–5 s a single object is drawn. 5–12 s its parts are noted with a dimension line. 12–20 s it morphs through later versions, a year or figure under each. 20–26 s it moves across the sheet. 26–30 s the amber wash settles on the final drawing.\n- Sound: Felt piano and soft strings; graphite scratching, eraser, a page flick for each morph.\n- Avoid: Likenesses of real people, filled cartoon colour, boxes and arrows, hard cuts, lettering over lines, amber everywhere.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `pencil`: its guide is `skills/bb-video/styles/pencil/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Phim vẽ thử bằng bút chì\n\nTờ giấy nháp của người làm hoạt hình, quay lại đúng lúc hình đang được vẽ ra.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Giấy trắng ngà có vân, tối nhẹ ở rìa, lỗ ghim phía trên, số hiệu bản vẽ ở góc. Nét dựng mảnh và nhạt đặt trước, nét đậm đồ lên trên, đánh bóng chì nhẹ. Rất thoáng. Người là dáng vẽ nhanh, không có mặt.\n- Bảng màu: #eee8db giấy; #2c2a27 nét chì đậm; #5d5952 nét phụ mềm; #6f9cc6 xanh dựng hình; #d8902e một mảng hổ phách duy nhất, chỉ ở cao trào.\n- Chữ: Chữ viết tay nhẹ bằng chì; con số to nét mảnh, tự vẽ lại thành giá trị mới. Chọn font viết tay có đủ chữ tiếng Việt.\n- Máy quay: Một tờ giấy liền mạch; giữ yên, rồi trôi nhẹ và bám theo vật đang chuyển động. Không cắt cảnh.\n- Chuyển động: Nét được vẽ ra từng đường và hơi rung, 15 hình mỗi giây. Hình này biến thành hình sau; nét cũ được tẩy đi, còn vệt mờ.\n- Nhịp cảnh: 0–5 s vẽ một đồ vật. 5–12 s ghi chú các bộ phận bằng đường đo kích thước. 12–20 s vật biến qua các đời sau, dưới mỗi đời là năm hoặc số đo. 20–26 s vật chạy ngang tờ giấy. 26–30 s mảng hổ phách loang lên hình cuối.\n- Âm thanh: Piano êm và đàn dây nhẹ; tiếng chì sột soạt, tiếng tẩy, tiếng lật trang mỗi lần biến hình.\n- Tránh: Vẽ giống người thật, tô màu hoạt hình đặc, hộp và mũi tên, cắt cảnh gắt, chữ đè lên nét, màu hổ phách khắp nơi.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `pencil`: hướng dẫn ở `skills/bb-video/styles/pencil/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/pencil/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "canvas 2D pencil strokes with seeded line wobble",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-pixel",
+   "title": {
+    "en": "8-bit pixel game story",
+    "vi": "Kể chuyện kiểu game pixel 8-bit"
+   },
+   "summary": {
+    "en": "A night-time side-scrolling game screen with dialog boxes, menus and scores. Suits tech history, step-by-step processes and choices.",
+    "vi": "Màn game cuộn ngang ban đêm với hộp thoại, menu và điểm số. Hợp lịch sử công nghệ, quy trình từng bước và các lựa chọn."
+   },
+   "prompt": {
+    "orig": "# 8-bit pixel game story\n\nA small original game world where information arrives as game interface.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Low-resolution picture scaled up so every pixel is a crisp square: dithered night sky, crescent moon, parallax skyline, brick or grass ground, small outlined characters and oversized items.\n- Palette: #1A1A36 night sky; #F4F1E8 text; #FF4D6D accent for the key thing; #8A8FB0 secondary; plus bright yellow, cyan and green game colours.\n- Type: Pixel font with Vietnamese letters, at whole multiples of its base size, with dark outline and hard shadow. Big yellow dates and numbers.\n- Camera: Side view only. No zoom or rotation; the background scrolls slowly by whole cells.\n- Movement: Characters walk and jump at 8 frames a second, items drop or pop in steps, dialog text types out. Change scenes with a block dissolve or closing circle.\n- Shot rhythm: 0–5 s title level card. 5–12 s the hero meets an object and a big year appears. 12–19 s a dialog explains the limit or rule. 19–25 s a level map or block columns show steps or amounts. 25–30 s end card with a cheer.\n- Sound: Chiptune in square and triangle waves; typing beeps, menu blips, a coin and a jump.\n- Avoid: Characters, items or tunes from any real game, smooth scaling or blur, long paragraphs, full-screen flashing.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `pixel`: its guide is `skills/bb-video/styles/pixel/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Kể chuyện kiểu game pixel 8-bit\n\nMột thế giới game nhỏ tự sáng tạo, nơi thông tin xuất hiện dưới dạng giao diện trò chơi.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Hình độ phân giải thấp phóng to để mỗi điểm ảnh là một ô vuông sắc nét: trời đêm chuyển màu kiểu ô cờ, trăng lưỡi liềm, dãy nhà nhiều lớp thị sai, nền gạch hoặc cỏ, nhân vật nhỏ có viền và đồ vật cỡ to.\n- Bảng màu: #1A1A36 trời đêm; #F4F1E8 chữ; #FF4D6D màu nhấn cho thứ quan trọng nhất; #8A8FB0 màu phụ; thêm vàng, lơ, lục tươi kiểu game.\n- Chữ: Font pixel có đủ chữ tiếng Việt, cỡ là bội số nguyên của cỡ gốc, viền tối và bóng cứng. Ngày tháng, con số to màu vàng.\n- Máy quay: Chỉ nhìn ngang. Không phóng, không xoay; nền cuộn chậm theo từng ô.\n- Chuyển động: Nhân vật đi và nhảy ở 8 khung hình mỗi giây, đồ vật rơi hoặc hiện theo nấc, chữ trong hộp thoại gõ dần. Đổi cảnh bằng tan khối vuông hoặc vòng tròn khép lại.\n- Nhịp cảnh: 0–5 s thẻ màn chơi mang tiêu đề. 5–12 s nhân vật gặp một đồ vật, năm hiện cỡ lớn. 12–19 s hộp thoại giải thích giới hạn hoặc luật. 19–25 s bản đồ màn hoặc cột khối cho thấy các bước hay số lượng. 25–30 s thẻ kết, nhân vật reo mừng.\n- Âm thanh: Nhạc chiptune sóng vuông và tam giác; tiếng gõ chữ, chọn menu, nhặt xu, nhảy.\n- Tránh: Nhân vật, vật phẩm hay giai điệu của game có thật, phóng mịn hoặc làm nhòe, đoạn chữ dài, chớp cả màn hình.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `pixel`: hướng dẫn ở `skills/bb-video/styles/pixel/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/pixel/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas",
+    "html-css"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "pixel sprites on a low-resolution canvas with a pixel font",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-pop",
+   "title": {
+    "en": "Pop art comic pages",
+    "vi": "Truyện tranh pop art"
+   },
+   "summary": {
+    "en": "Flat primaries, halftone dots, thick outlines, speech bubbles and starbursts. Suits lively explainers, product news and before-and-after.",
+    "vi": "Màu cơ bản phẳng, chấm in, viền đậm, bong bóng thoại và khung nổ. Hợp giải thích sôi nổi, tin sản phẩm, so sánh trước sau."
+   },
+   "prompt": {
+    "orig": "# Pop art comic pages\n\nA 1960s printed comic that tells the story panel by panel.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Solid blue, red or yellow pages with halftone dots and turning sunrays; panels and bubbles with thick black outlines and hard offset shadows, slightly tilted; numbers inside jagged starbursts.\n- Palette: #FFE14D yellow; #E8312A red; #1E5BD6 blue; #FF5FA2 pink; #2CC6E8 cyan; #FFF8E7 paper; #141414 black.\n- Type: Bold comic lettering for big words, a heavy sans for headings, tilted a few degrees. Use comic fonts with Vietnamese letters.\n- Camera: Read the page: move smoothly between panels, then pull back to show the whole page.\n- Movement: Panels slide in and settle, bursts slam from larger to size, bubbles type out, a red field of growing dots carries one scene into the next.\n- Shot rhythm: 0–4 s a big question slams in. 4–11 s two starbursts compare two things. 11–20 s three panels tell the steps one by one. 20–25 s one surprise panel with the key point. 25–30 s a comic-cover ending.\n- Sound: Upbeat 1960s-style surf and brass at about 128 beats a minute; comic thumps, pops and whooshes.\n- Avoid: Gradients, glow or blur, existing comic characters or compositions, more than three main colours at once, rapid colour flashing.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `pop`: its guide is `skills/bb-video/styles/pop/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Truyện tranh pop art\n\nMột trang truyện tranh in kiểu thập niên 1960, kể chuyện qua từng ô.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Trang nền đặc xanh, đỏ hoặc vàng có chấm in và tia sáng xoay chậm; ô tranh và bong bóng viền đen dày, bóng cứng đổ lệch, hơi nghiêng; con số nằm trong khung nổ răng cưa.\n- Bảng màu: #FFE14D vàng; #E8312A đỏ; #1E5BD6 xanh lam; #FF5FA2 hồng; #2CC6E8 xanh lơ; #FFF8E7 giấy; #141414 đen.\n- Chữ: Chữ truyện tranh đậm cho từ lớn, sans thật đậm cho tiêu đề, nghiêng vài độ. Dùng font truyện tranh có đủ chữ tiếng Việt.\n- Máy quay: Đọc trang truyện: lướt mượt từ ô này sang ô khác, cuối cùng lùi ra thấy cả trang.\n- Chuyển động: Ô tranh trượt vào rồi đứng khựng, khung nổ đập từ to về đúng cỡ, chữ trong bong bóng gõ dần, mảng chấm đỏ lớn dần che màn để sang cảnh sau.\n- Nhịp cảnh: 0–4 s câu hỏi lớn đập vào. 4–11 s hai khung nổ so sánh hai thứ. 11–20 s ba ô tranh kể lần lượt các bước. 20–25 s một ô bất ngờ mang ý chính. 25–30 s kết bằng bìa truyện.\n- Âm thanh: Nhạc surf và kèn đồng rộn ràng kiểu thập niên 1960, khoảng 128 nhịp mỗi phút; tiếng đập, pop, whoosh kiểu truyện tranh.\n- Tránh: Gradient, phát sáng hay làm nhòe, nhân vật hoặc bố cục truyện tranh đã có, quá ba màu chính cùng lúc, đổi màu chớp liên tục.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `pop`: hướng dẫn ở `skills/bb-video/styles/pop/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/pop/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "html-css"
+   ],
+   "focus": [
+    "explainer",
+    "launch-video"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "HTML and CSS comic panels, dot patterns and lettering",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-popup",
+   "title": {
+    "en": "Pop-up paper world journey",
+    "vi": "Hành trình trong sách nổi 3D"
+   },
+   "summary": {
+    "en": "A paper train crosses a 3D pop-up book landscape that unfolds ahead of it. Suits journeys, transport, trade and city growth.",
+    "vi": "Đoàn tàu giấy chạy qua thế giới sách nổi 3D đang dựng lên phía trước. Hợp kể hành trình, giao thông, buôn bán, đô thị phát triển."
+   },
+   "prompt": {
+    "orig": "# Pop-up paper world journey\n\nA tabletop paper miniature that unfolds itself just ahead of one travelling subject.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Cream sheet with sepia plan drawings whose tiles flip into green fields and teal river. Painted cardboard houses, windmills, arched bridges and crossed-card trees with visible thickness and soft shadows. Shallow miniature-lens focus.\n- Palette: #f2e8d2 cream paper; #6e5438 sepia lines; #95bf4b meadow; #1f8a88 river; #c83226 folk red; #335399 cobalt; #f5c542 gold; #1e2842 dusk sky; #ffd56b lit windows.\n- Type: Little cream paper banners with a dark serif chapter title at the top, plain captions at the bottom. Use Noto Serif or another serif with Vietnamese letters.\n- Camera: One continuous camera beside and slightly ahead of the subject; end with a high wide pull-back.\n- Movement: Tiles flip in a wave; buildings hinge up 90 degrees with a small bounce; windmills turn; paper smoke rises; windows light as evening falls.\n- Shot rhythm: 0–6 s the flat plan and first tiles flip. 6–13 s farmland pops up. 13–20 s crossing a viaduct. 20–25 s forest at dusk. 25–30 s the lit town seen from above.\n- Sound: Warm piano, gentle strings and music-box plucks; paper flips and folds, a soft bell at each stop.\n- Avoid: Flat icons, glossy plastic surfaces, white sticker edges, scenery rising behind the subject or blocking its path, flickering lights.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `popup`: its guide is `skills/bb-video/styles/popup/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Hành trình trong sách nổi 3D\n\nMô hình giấy thu nhỏ trên bàn, tự dựng lên ngay trước bước đi của một nhân vật đang di chuyển.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Tờ giấy màu kem in bản vẽ nâu, từng ô lật thành đồng cỏ và sông xanh. Nhà, cối xay gió, cầu vòm và cây ghép hai tấm bìa đều sơn màu, thấy rõ độ dày, bóng mềm. Vùng nét nông như ống kính chụp mô hình.\n- Bảng màu: #f2e8d2 giấy kem; #6e5438 nét nâu; #95bf4b đồng cỏ; #1f8a88 sông; #c83226 đỏ dân gian; #335399 xanh cobalt; #f5c542 vàng; #1e2842 trời chạng vạng; #ffd56b cửa sổ sáng đèn.\n- Chữ: Dải giấy kem nhỏ mang tên chương bằng serif sẫm ở trên, phụ đề giản dị ở dưới. Dùng Noto Serif hoặc serif khác có đủ chữ tiếng Việt.\n- Máy quay: Một máy quay liền mạch đi bên cạnh, hơi vượt trước nhân vật; kết bằng cú lùi cao, rộng.\n- Chuyển động: Các ô lật theo đợt sóng; nhà bật dựng 90 độ, nảy nhẹ; cánh cối xay quay; khói giấy bốc lên; đèn cửa sổ bật khi chiều xuống.\n- Nhịp cảnh: 0–6 s bản vẽ phẳng, những ô đầu lật lên. 6–13 s nông trại bật ra. 13–20 s qua cầu cạn. 20–25 s rừng lúc hoàng hôn. 25–30 s thị trấn sáng đèn nhìn từ trên cao.\n- Âm thanh: Piano ấm, đàn dây nhẹ và tiếng hộp nhạc; tiếng giấy lật, gấp, chuông êm ở mỗi chặng.\n- Tránh: Biểu tượng phẳng, mặt bóng như nhựa, viền trắng kiểu hình dán, cảnh dựng lên sau lưng nhân vật hoặc chắn đường, đèn nhấp nháy.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `popup`: hướng dẫn ở `skills/bb-video/styles/popup/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/popup/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "three",
+    "webgl"
+   ],
+   "focus": [
+    "3d",
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js paper cutouts, canvas textures and a tilt-shift shader",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-qinglu",
+   "title": {
+    "en": "Blue-green landscape scroll",
+    "vi": "Tranh sơn thủy xanh lục"
+   },
+   "summary": {
+    "en": "Azurite and jade peaks on old silk that the camera travels into. Suits history, travel routes, heritage and traditional crafts.",
+    "vi": "Núi xanh lam, xanh ngọc trên lụa cũ, máy quay đi vào trong tranh. Hợp lịch sử, hành trình, di sản và nghề truyền thống."
+   },
+   "prompt": {
+    "orig": "# Blue-green landscape scroll\n\nA classical Chinese blue-green landscape painting that becomes a place you can travel through.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Silk weave under tall pointed peaks, blue and green above, ochre at the foot, fine ink contours, curled white clouds, small riders and halls. A patterned brocade border frames the opening view. Set a new scene for each idea.\n- Palette: #b89a60 old silk; #2a2118 ink; #b3341f vermilion for the one person or route that matters; #f7ecd2 pale label silk; #6d4a30 brown cloth; azurite and malachite blues and greens.\n- Type: Small vertical or horizontal silk name slips pinned to what they name; brush titles used once or twice; serif captions. Vietnamese needs a brush or serif font with all its letters.\n- Camera: Start outside the framed painting, move into it, then creep gently; change scenes with a wet wash across the silk.\n- Movement: Riders walk, clouds drift, water runs; slips unroll; a red route line draws on; a map or city can darken to indigo with gold lines.\n- Shot rhythm: 0–6 s a question and the whole painting. 6–12 s into the valley. 12–18 s a schematic map with the route. 18–24 s one close place: city, road or hall. 24–30 s night on indigo silk, then flatten back.\n- Sound: Zither, flute and low drum under a calm narrator; brush, seal, hooves and footsteps.\n- Avoid: Neon gold gloss, filler dragons and lanterns, floating interface panels, modern borders on maps, unchecked dates.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `qinglu`: its guide is `skills/bb-video/styles/qinglu/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Tranh sơn thủy xanh lục\n\nBức sơn thủy xanh lục cổ điển của Trung Hoa biến thành một nơi có thể đi vào.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Vân lụa dưới những ngọn núi cao nhọn, xanh ở trên, đất son ở chân, nét mực mảnh, mây trắng cuộn, người cưỡi ngựa và điện đài nhỏ. Cảnh mở đầu có viền gấm hoa văn. Mỗi ý một cảnh riêng.\n- Bảng màu: #b89a60 lụa cũ; #2a2118 mực; #b3341f đỏ son cho đúng người hoặc tuyến đường quan trọng; #f7ecd2 lụa nhạt làm nhãn; #6d4a30 vải nâu; các sắc xanh lam và xanh ngọc khoáng.\n- Chữ: Thẻ lụa nhỏ ghi tên, ghim vào vật được gọi; tiêu đề viết bút lông chỉ một hai lần; phụ đề serif. Tiếng Việt cần font bút lông hoặc serif có đủ dấu.\n- Máy quay: Bắt đầu từ ngoài bức tranh đã bồi, đi vào trong rồi nhích thật chậm; đổi cảnh bằng một vệt nước loang qua lụa.\n- Chuyển động: Đoàn ngựa đi, mây trôi, nước chảy; thẻ tên mở ra; đường đỏ vẽ dần; bản đồ hoặc thành phố có thể nhuộm chàm với nét vàng.\n- Nhịp cảnh: 0–6 s câu hỏi và toàn bức tranh. 6–12 s đi vào thung lũng. 12–18 s bản đồ giản lược có tuyến đường. 18–24 s một nơi nhìn gần: thành, đường núi hoặc điện. 24–30 s đêm trên lụa chàm, rồi khép phẳng lại.\n- Âm thanh: Đàn tranh, sáo và trống trầm dưới giọng kể điềm tĩnh; tiếng bút, đóng dấu, vó ngựa, bước chân.\n- Tránh: Kiểu bóng bẩy vàng neon, rồng và đèn lồng nhét cho đầy, bảng giao diện lơ lửng, đường biên giới hiện đại trên bản đồ, niên đại chưa kiểm.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `qinglu`: hướng dẫn ở `skills/bb-video/styles/qinglu/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/qinglu/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "three",
+    "webgl"
+   ],
+   "focus": [
+    "explainer",
+    "3d"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js scenery with a paint shader and canvas labels",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-rubberhose",
+   "title": {
+    "en": "1930s black-and-white cartoon",
+    "vi": "Hoạt hình đen trắng thập niên 1930"
+   },
+   "summary": {
+    "en": "Objects with gloves and bendy limbs bounce to a hot band on a worn film print. Suits time, routines, machines and playful promos.",
+    "vi": "Đồ vật đeo găng, tay chân dẻo nhún theo ban nhạc trên phim cũ xước. Hợp chuyện thời gian, thói quen, máy móc, quảng bá vui."
+   },
+   "prompt": {
+    "orig": "# 1930s black-and-white cartoon\n\nAn early sound cartoon short with an original cast of living objects.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Black, white and greys only: washed brick walls, raked floorboards, gears; inked characters with pie-cut eyes, white gloves, limbs without elbows and big shoes. Heavy grain, dust, a scratch, rounded frame corners.\n- Palette: #0f0e0c ink; #f3f0e6 paper; #d6d3c9, #a8a59c, #7a776f, #4c4a44 and #2a2824 greys.\n- Type: Chunky bouncing cartoon capitals with ink edges; very few words. Pick a display font with Vietnamese letters.\n- Camera: Mostly a locked stage; a sudden close-up for a reaction; a circle iris to open and close.\n- Movement: Everything bounces on the beat with squash and stretch; drawings change 15 times a second and lines wobble. One moment when the band stops dead and all freeze.\n- Shot rhythm: 0–4 s iris opens, title. 4–10 s an object comes alive. 10–18 s it shows the problem as a gag, others join. 18–23 s things go wrong, then silence and one tick. 23–30 s the whole cast dances, looks at us, iris out.\n- Sound: A two-beat jazz band with tuba, banjo and clarinet, original tune; boings, slide whistle, ticks and bells.\n- Avoid: Characters, gags or melodies from real cartoons, the racist caricatures of that era, any colour, stiff robot arms, strong flicker.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `rubberhose`: its guide is `skills/bb-video/styles/rubberhose/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Hoạt hình đen trắng thập niên 1930\n\nPhim hoạt hình ngắn thời đầu có tiếng, với dàn đồ vật biết sống do mình tự nghĩ ra.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Chỉ đen, trắng và xám: tường gạch loang màu nước, sàn ván phối cảnh, bánh răng; nhân vật nét mực, mắt khuyết hình miếng bánh, găng trắng, tay chân không khuỷu, giày to. Hạt phim dày, bụi, một vệt xước, góc khung bo tròn.\n- Bảng màu: #0f0e0c mực; #f3f0e6 giấy; #d6d3c9, #a8a59c, #7a776f, #4c4a44 và #2a2824 các sắc xám.\n- Chữ: Chữ hoa hoạt hình mập, nhún nhảy, viền mực; rất ít chữ. Chọn font trang trí có đủ chữ tiếng Việt.\n- Máy quay: Chủ yếu là sân khấu đứng yên; bất ngờ cận cảnh khi nhân vật giật mình; mở và đóng bằng vòng tròn.\n- Chuyển động: Mọi thứ nhún đúng nhịp, co giãn; 15 hình mỗi giây, nét rung nhẹ. Có một lúc ban nhạc ngừng bặt, tất cả đứng khựng.\n- Nhịp cảnh: 0–4 s vòng tròn mở, hiện tiêu đề. 4–10 s một đồ vật sống dậy. 10–18 s nó diễn vấn đề thành trò cười, thêm bạn nhập cuộc. 18–23 s mọi thứ trục trặc, rồi im phắc và một tiếng tích. 23–30 s cả dàn nhảy, nhìn thẳng người xem, khép vòng tròn.\n- Âm thanh: Ban nhạc jazz hai phách với tuba, banjo, clarinet, giai điệu tự viết; tiếng boing, còi trượt, tích tắc, chuông.\n- Tránh: Nhân vật, miếng hài hay giai điệu của hoạt hình có thật, kiểu biếm họa phân biệt chủng tộc thời ấy, bất kỳ màu nào, tay cứng như robot, rung sáng mạnh.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `rubberhose`: hướng dẫn ở `skills/bb-video/styles/rubberhose/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/rubberhose/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "general"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "canvas 2D inked characters with a projector-wear pass",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-shadow",
+   "title": {
+    "en": "Leather shadow puppet theatre",
+    "vi": "Sân khấu rối bóng da"
+   },
+   "summary": {
+    "en": "Carved translucent puppets move on a lit screen in a wooden frame. Suits history, legends and stories about people.",
+    "vi": "Con rối da chạm lộng, trong mờ, diễn trên màn sáng trong khung gỗ. Hợp kể lịch sử, truyền thuyết, chuyện con người."
+   },
+   "prompt": {
+    "orig": "# Leather shadow puppet theatre\n\nA traditional leather puppet stage: coloured hide, lamp light and rods.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: A wide wooden stage frame around a muted, softly lit screen with darker corners. Flat side-view puppets in red, blue, green and ochre with openwork patterns and jointed arms on sticks. Red hanging slips carry names and years.\n- Palette: #FCF9F1 lit screen, dimmed for mood; #1C130C ink; #B5321F vermilion; #6B4A2A wood and hide brown; #F3D9A4 warm lamp; #140C07 dark surround.\n- Type: Brush-like regular script on slips and large words; a font with Vietnamese letters is required.\n- Camera: Still, as if from a seat below the stage; at most a very slight push.\n- Movement: Puppets walk, bow, argue and fall joint by joint, a little halting; slips drop and swing once; the lamp dims slowly to change scenes, turning red for war or cool for night.\n- Shot rhythm: 0–5 s lamp rises on the first character and name. 5–12 s who they are. 12–20 s two sides face each other. 20–25 s the turning point. 25–30 s one large line and a red seal.\n- Sound: Plucked strings, wood block, drum and gong under a narrator; footsteps and cloth.\n- Avoid: Front-facing cartoon faces, solid black silhouettes only, many slips at once, repeated dimming or flicker.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `shadow`: its guide is `skills/bb-video/styles/shadow/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Sân khấu rối bóng da\n\nSân khấu rối da truyền thống: da nhuộm màu, ánh đèn và que điều khiển.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Khung sân khấu gỗ rộng bao quanh màn vải trầm, sáng dịu, tối ở góc. Con rối phẳng nhìn nghiêng màu đỏ, lam, lục, đất son, có hoa văn chạm lộng, tay khớp nối gắn que. Thẻ đỏ treo ghi tên và năm.\n- Bảng màu: #FCF9F1 màn sáng, hạ độ sáng theo không khí; #1C130C mực; #B5321F đỏ son; #6B4A2A nâu gỗ và da; #F3D9A4 đèn ấm; #140C07 viền tối.\n- Chữ: Chữ chân phương kiểu bút lông trên thẻ và chữ lớn; bắt buộc dùng font có đủ chữ tiếng Việt.\n- Máy quay: Đứng yên như nhìn từ ghế dưới sân khấu; nếu đẩy thì rất nhẹ.\n- Chuyển động: Rối đi, vái, cãi, ngã theo từng khớp, hơi khựng; thẻ thả xuống đung đưa một lần; đèn tối dần để đổi cảnh, ngả đỏ khi chiến tranh, lạnh khi về đêm.\n- Nhịp cảnh: 0–5 s đèn sáng lên trên nhân vật đầu tiên và tên. 5–12 s người ấy là ai. 12–20 s hai phe đối mặt. 20–25 s bước ngoặt. 25–30 s một dòng chữ lớn và con dấu đỏ.\n- Âm thanh: Đàn gảy, mõ, trống và chiêng dưới giọng kể; tiếng bước chân, tiếng vải.\n- Tránh: Mặt hoạt hình nhìn thẳng, chỉ làm bóng đen đặc, quá nhiều thẻ cùng lúc, đèn tối sáng liên tục.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `shadow`: hướng dẫn ở `skills/bb-video/styles/shadow/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/shadow/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "svg"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "SVG jointed puppets blended onto a lit screen",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-storybook",
+   "title": {
+    "en": "Storybook mascots at work",
+    "vi": "Linh vật sách tranh làm việc"
+   },
+   "summary": {
+    "en": "Cute inked characters act out a hidden process along one ground line. Suits science for families and how-it-works explainers.",
+    "vi": "Nhân vật nét mực đáng yêu diễn một quá trình khó thấy trên cùng một đường đất. Hợp khoa học cho gia đình, giải thích cách vận hành."
+   },
+   "prompt": {
+    "orig": "# Storybook mascots at work\n\nA toy theatre on paper where the characters explain by doing.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Speckled warm-grey paper, wobbly dark outlines, flat fills with coloured-pencil hatching. Original capsule, bean or gem characters with dot eyes and pink cheeks, standing on little platforms with cabinets, easels, signs or gauges.\n- Palette: #e9e6df paper; #2b2521 ink; #2f8d89 teal for the heroes; #a6b23b olive for the other side; #f4ecd9 cream and #b38957 wood props; #4e9a4a ticks; #cc5040 marks.\n- Type: Hand-lettered captions and small dark monospace tags over characters. Choose fonts with Vietnamese letters.\n- Camera: Travel sideways along the ground line from stage to stage, hold, push in; no cuts.\n- Movement: Characters squash, hop, blink and smile with curved eyes; one splits into helpers that later merge back; results pop out as props.\n- Shot rhythm: 0–5 s meet the cast and the problem. 5–11 s the hero splits into helpers with task cards. 11–21 s each does its job on its own stage. 21–26 s they merge. 26–30 s the result on a sign.\n- Sound: Light plucked music, marimba and wood block; soft pops, hops and a ding for each tick.\n- Avoid: Existing mascots, gradients or gloss, shapes without outlines, tiny characters in wide shots, medical claims without a source.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `storybook`: its guide is `skills/bb-video/styles/storybook/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Linh vật sách tranh làm việc\n\nMột sân khấu đồ chơi trên giấy, nơi nhân vật giải thích bằng cách làm cho xem.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Giấy xám ấm lấm tấm, viền sẫm hơi run, màu phẳng đánh gạch bằng chì màu. Nhân vật tự sáng tạo hình viên nang, hạt đậu hoặc đá quý, mắt chấm, má hồng, đứng trên bục nhỏ cùng tủ hồ sơ, giá vẽ, biển hiệu hoặc đồng hồ đo.\n- Bảng màu: #e9e6df giấy; #2b2521 mực; #2f8d89 xanh mòng két cho phe chính; #a6b23b màu ô liu cho phe kia; #f4ecd9 kem và #b38957 gỗ cho đạo cụ; #4e9a4a dấu tích; #cc5040 dấu đỏ.\n- Chữ: Phụ đề kiểu chữ viết tay, thẻ đơn cách nhỏ nền sẫm trên đầu nhân vật. Chọn font có đủ chữ tiếng Việt.\n- Máy quay: Đi ngang theo đường đất từ bục này sang bục khác, dừng lại, đẩy vào; không cắt cảnh.\n- Chuyển động: Nhân vật co giãn, nhảy lò cò, chớp mắt, cười híp mắt; một nhân vật tách thành nhiều phụ tá rồi nhập lại; kết quả bật ra thành đạo cụ.\n- Nhịp cảnh: 0–5 s giới thiệu nhân vật và vấn đề. 5–11 s nhân vật chính tách ra, mỗi bản cầm thẻ việc. 11–21 s từng bản làm việc trên bục riêng. 21–26 s nhập lại. 26–30 s kết quả trên tấm biển.\n- Âm thanh: Nhạc gảy nhẹ, marimba và mõ gỗ; tiếng bật, nhảy êm, tiếng ting cho mỗi dấu tích.\n- Tránh: Linh vật đã có, gradient hay bóng loáng, hình không viền, cảnh rộng làm nhân vật bé tí, khẳng định y tế không nguồn.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `storybook`: hướng dẫn ở `skills/bb-video/styles/storybook/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/storybook/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas",
+    "html-css"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "canvas 2D inked characters with HTML tags",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-tableau",
+   "title": {
+    "en": "Twilight street stills",
+    "vi": "Cảnh đêm tĩnh lặng"
+   },
+   "summary": {
+    "en": "Still, quiet night scenes lit only by windows and lamps. Suits sleep, mental health, home life and calm brand stories.",
+    "vi": "Cảnh đêm yên tĩnh, chỉ sáng nhờ cửa sổ và đèn. Hợp chủ đề giấc ngủ, sức khỏe tinh thần, đời sống gia đình, chuyện thương hiệu nhẹ nhàng."
+   },
+   "prompt": {
+    "orig": "# Twilight street stills\n\nA nearly still picture of an ordinary place at the blue hour, where light carries the story.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Flat, softly shaded houses or rooms seen straight on: deep blue sky with small stars, bare trees, wires, a streetlamp, wet road, mist, fine grain, warm halos. At most one small, motionless, faceless person. Painted shapes rather than photographs.\n- Palette: #05080f night; #0d121b deep blue; #ffb264 warm lamp light; #f3efe6 text; #aeb5b0 pale siding; #55626a muted objects.\n- Type: Warm white serif for titles and figures, plain sans for notes, thin leader line to the thing named. Fonts need Vietnamese letters.\n- Camera: Level, wide composition; a drift or push of only a few percent. Change scene with a dissolve or one brief dip to black.\n- Movement: Almost nothing moves: a window switches on or off, a clock changes a minute, mist drifts, moths circle a lamp, reflections ripple.\n- Shot rhythm: 0–6 s a dark street with one lit window. 6–13 s indoors, the same night. 13–20 s one large number beside the lamp. 20–25 s lights go out one by one. 25–30 s the street again, one window left.\n- Sound: Slow piano with long tails and a soft pad; electrical hum, switch clicks.\n- Avoid: Sliding or bouncing graphics, evenly lit rooms, many colours of light, text over the lit subject, flickering bright light.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `tableau`: its guide is `skills/bb-video/styles/tableau/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Cảnh đêm tĩnh lặng\n\nBức hình gần như bất động về một nơi bình thường lúc chạng vạng, ánh sáng kể chuyện.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Nhà hoặc phòng vẽ phẳng, đổ bóng mềm, nhìn thẳng: trời xanh thẫm lấm tấm sao, cây trụi, dây điện, đèn đường, mặt đường ướt, sương, hạt mịn, quầng sáng ấm. Nhiều nhất một người nhỏ, đứng yên, không rõ mặt. Là hình vẽ, không phải ảnh chụp.\n- Bảng màu: #05080f đêm; #0d121b xanh thẫm; #ffb264 ánh đèn ấm; #f3efe6 chữ; #aeb5b0 tường ván nhạt; #55626a đồ vật trầm.\n- Chữ: Serif trắng ấm cho tiêu đề và con số, sans giản dị cho chú thích, đường dẫn mảnh nối tới vật được nói. Font phải có đủ chữ tiếng Việt.\n- Máy quay: Bố cục rộng, ngang bằng; chỉ trôi hoặc đẩy vài phần trăm. Đổi cảnh bằng chuyển chồng mờ hoặc một nhịp tối ngắn.\n- Chuyển động: Gần như không gì động: một ô cửa bật hoặc tắt, đồng hồ sang phút mới, sương trôi, thiêu thân quanh đèn, bóng nước gợn.\n- Nhịp cảnh: 0–6 s phố tối chỉ một cửa sổ sáng. 6–13 s trong nhà, cùng đêm ấy. 13–20 s một con số lớn cạnh ngọn đèn. 20–25 s đèn tắt dần từng cái. 25–30 s trở lại con phố, còn một ô sáng.\n- Âm thanh: Piano chậm ngân dài và nền êm; tiếng điện rì rì, tiếng công tắc.\n- Tránh: Đồ họa trượt hay nảy, phòng sáng đều, nhiều màu đèn, chữ đè lên chỗ sáng, ánh sáng mạnh chập chờn.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `tableau`: hướng dẫn ở `skills/bb-video/styles/tableau/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/tableau/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas",
+    "webgl"
+   ],
+   "focus": [
+    "explainer",
+    "general"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "canvas 2D props lit and graded by a WebGL shader",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-tapestry",
+   "title": {
+    "en": "Embroidered chronicle scroll",
+    "vi": "Sử ký trên tranh thêu cuộn"
+   },
+   "summary": {
+    "en": "A medieval embroidered cloth that stitches itself as it scrolls. Suits history, inventions and the story of a company.",
+    "vi": "Dải vải thêu kiểu trung cổ tự thêu dần khi cuộn qua. Hợp kể lịch sử, phát minh, chặng đường của một tổ chức."
+   },
+   "prompt": {
+    "orig": "# Embroidered chronicle scroll\n\nOne long strip of embroidered linen that tells events from left to right.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Woven linen with wool outlines and filled threads; flat side-view people in tunics and cloaks, stylised curling trees between scenes, a green ground line, a border of birds and beasts below and striped hem. Modern objects are stitched the same way.\n- Palette: #e2cfa3 linen; #2c3040 outline wool; #b0503a terracotta; #cf9f3e ochre; #7d8537 olive; #3e7b6e blue-green; #6a87aa grey-blue; #2f4574 navy.\n- Type: Stitched capitals or bold handwritten letters, short captions, years set into the lower border. Use a font with Vietnamese letters.\n- Camera: The cloth slides steadily sideways, with an occasional push close enough to see threads; finish by pulling back.\n- Movement: The next scene appears as a faint pencil sketch, then a needle stitches outline and fill; figures gesture and work, gears turn.\n- Shot rhythm: 0–5 s a branch arch with the title. 5–20 s three events in order, each with people acting and a year. 20–25 s close-up on one detail. 25–30 s the whole cloth and a closing line.\n- Sound: Small old-style ensemble with drone, recorder, harp and frame drum; thread pulled through cloth.\n- Avoid: Perspective and smooth shading, several captions at once, copying scenes from any modern film, unchecked dates.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `tapestry`: its guide is `skills/bb-video/styles/tapestry/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Sử ký trên tranh thêu cuộn\n\nMột dải vải lanh thêu dài, kể sự kiện từ trái sang phải.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Vải lanh dệt thấy rõ, viền và mảng chỉ len; người nhìn nghiêng phẳng mặc áo dài ngắn và áo choàng, cây cách điệu cuộn cành ngăn giữa các cảnh, đường đất xanh, dải viền chim thú ở dưới và gấu sọc. Đồ vật hiện đại cũng thêu cùng kiểu.\n- Bảng màu: #e2cfa3 vải lanh; #2c3040 len viền; #b0503a đỏ đất nung; #cf9f3e đất son vàng; #7d8537 ô liu; #3e7b6e xanh lục lam; #6a87aa xanh xám; #2f4574 xanh đậm.\n- Chữ: Chữ hoa thêu hoặc chữ viết tay đậm, chú thích ngắn, năm thêu trong dải viền dưới. Dùng font có đủ chữ tiếng Việt.\n- Máy quay: Vải trượt ngang đều, thỉnh thoảng đẩy sát đến mức thấy từng sợi; kết bằng cú lùi ra.\n- Chuyển động: Cảnh kế tiếp hiện thành nét chì mờ, rồi kim thêu viền và lấp mảng; người làm động tác, bánh răng quay.\n- Nhịp cảnh: 0–5 s vòm cành cây mang tiêu đề. 5–20 s ba sự kiện theo thứ tự, mỗi sự kiện có người diễn và năm. 20–25 s cận một chi tiết. 25–30 s toàn dải vải và câu kết.\n- Âm thanh: Dàn nhạc cổ nhỏ có tiếng ngân nền, sáo dọc, đàn hạc, trống khung; tiếng chỉ kéo qua vải.\n- Tránh: Phối cảnh và đổ bóng mịn, nhiều chú thích một lúc, chép cảnh của phim hiện đại nào đó, niên đại chưa kiểm.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `tapestry`: hướng dẫn ở `skills/bb-video/styles/tapestry/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/tapestry/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas",
+    "html-css"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "canvas 2D embroidery stitches with HTML captions",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-tarot",
+   "title": {
+    "en": "Gilded card domino chain",
+    "vi": "Domino lá bài viền vàng"
+   },
+   "summary": {
+    "en": "Tall gilt cards topple in a chain on a dark candlelit floor, then form a shape. Suits automation, processes and cause and effect.",
+    "vi": "Những lá bài viền vàng đổ dây chuyền trên nền tối ánh nến rồi ghép thành hình. Hợp tự động hóa, quy trình, chuỗi nhân quả."
+   },
+   "prompt": {
+    "orig": "# Gilded card domino chain\n\nOne push sets off a chain of thick gilded cards, and every knock is a beat.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Original engraved cards in ivory and deep tones standing on a mirror-dark floor with a golden circular inlay, candles and a starry blue night. Each card names one step.\n- Palette: #05060d night; #121830 card navy; #dfba62 antique gold; #f6eedc ivory; #b5a88d muted gold text.\n- Type: Classical serif for card names and tall side titles, a monospace for figures. Use a serif with Vietnamese letters.\n- Camera: Low and close: macro on the first card, side view of the run, chase along curves, then high above; cut on the beat.\n- Movement: Cards fall with real weight and push each other, never passing through; a fork splits into lanes; the last card hangs, then the cards fly up and assemble into a letter or arrow.\n- Shot rhythm: 0–4 s one card, then the push. 4–12 s a straight run, one step per card. 12–18 s the path forks. 18–23 s a spiral with a counter. 23–25 s the last card hangs in silence. 25–30 s the cards form a figure.\n- Sound: Wooden mallet notes at every contact, rising like a melody; a low bed, a deep hit for big cards, a hush before the end.\n- Avoid: Commercial tarot artwork, fortune-telling claims, cards clipping through each other, strong bloom glare or flash bursts.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `tarot`: its guide is `skills/bb-video/styles/tarot/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Domino lá bài viền vàng\n\nMột cú chạm làm cả dãy lá bài dày viền vàng đổ theo, mỗi cú va là một nhịp.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Lá bài khắc nét tự vẽ, màu ngà và màu sẫm, đứng trên sàn tối bóng như gương có vòng hoa văn vàng, nến và trời đêm xanh đầy sao. Mỗi lá ghi tên một bước.\n- Bảng màu: #05060d đêm; #121830 xanh sẫm của lá bài; #dfba62 vàng cổ; #f6eedc trắng ngà; #b5a88d chữ vàng trầm.\n- Chữ: Serif cổ điển cho tên lá bài và tiêu đề dọc bên cạnh, chữ đơn cách cho con số. Dùng serif có đủ chữ tiếng Việt.\n- Máy quay: Thấp và gần: cận sát lá đầu, nhìn ngang dãy đổ, đuổi theo khúc cong, rồi lên cao; cắt cảnh đúng nhịp.\n- Chuyển động: Lá bài đổ có sức nặng thật, đẩy nhau, không xuyên qua nhau; ngã ba chia thành nhiều làn; lá cuối treo lơ lửng, rồi cả bộ bay lên ghép thành chữ cái hoặc mũi tên.\n- Nhịp cảnh: 0–4 s một lá bài, rồi cú chạm. 4–12 s dãy thẳng, mỗi lá một bước. 12–18 s đường rẽ nhánh. 18–23 s vòng xoắn có bộ đếm. 23–25 s lá cuối treo trong im lặng. 25–30 s các lá ghép thành hình.\n- Âm thanh: Tiếng gõ gỗ ở mỗi cú va, cao dần như giai điệu; nền trầm, tiếng nện sâu cho lá lớn, lặng trước đoạn kết.\n- Tránh: Tranh của bộ tarot thương mại, lời bói toán, lá bài xuyên qua nhau, quầng sáng chói hoặc loé sáng liên tiếp.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `tarot`: hướng dẫn ở `skills/bb-video/styles/tarot/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/tarot/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "three"
+   ],
+   "focus": [
+    "3d",
+    "launch-video"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js cards with solved toppling, mirror floor and bloom",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-trailer",
+   "title": {
+    "en": "Cinematic film trailer",
+    "vi": "Trailer phim điện ảnh"
+   },
+   "summary": {
+    "en": "Letterboxed dark shots and metallic title cards building to a silence and a title. Suits launches, teasers and history told with tension.",
+    "vi": "Cảnh tối khổ điện ảnh và thẻ chữ kim loại dồn lên đến khoảng lặng rồi tên phim. Hợp ra mắt, hé lộ, kể lịch sử đầy kịch tính."
+   },
+   "prompt": {
+    "orig": "# Cinematic film trailer\n\nYour topic cut like the trailer for a film that does not exist yet.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Wide 2.39:1 picture between black bars. Dark painted shots: space, ridges, consoles, a silhouette with a rim of light, glowing message panels; near-black cards with a few spaced metallic words; grain and vignette.\n- Palette: #060606 card black; #e9e6e0 silver-white text; #0a1424 night blue; #c98a5a warm horizon; #bfe4ff screen glow.\n- Type: Heavy serif with wide spacing, one short phrase per card; small plain subtitles in the lower bar. Use Noto Serif or another with Vietnamese letters.\n- Camera: Slow pushes with depth layers and a focus shift; hard cuts.\n- Movement: Cards creep closer while one light sweep crosses the letters; shots shorten steadily toward the title; details inside each shot keep moving.\n- Shot rhythm: 0–8 s quiet world and one card. 8–16 s the turn, a clock ticking. 16–23 s faster cuts. 23–24 s total silence. 24–28 s the title. 28–30 s date and one last short shot.\n- Sound: A lone piano note, then ticking, taiko and deep brass hits; a low trailer voice or cards only; all sound stops before the title.\n- Avoid: Real studio marks or film titles, recognisable faces, invented reviews or dates, flash frames and strobing.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `trailer`: its guide is `skills/bb-video/styles/trailer/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Trailer phim điện ảnh\n\nChủ đề của bạn được dựng như trailer của một bộ phim chưa hề có.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Khung hình rộng 2.39:1 giữa hai dải đen. Cảnh vẽ tối: vũ trụ, sống núi, bàn điều khiển, bóng người viền sáng, bảng tin nhắn phát sáng; thẻ gần đen với vài chữ kim loại giãn rộng; hạt phim, tối rìa.\n- Bảng màu: #060606 đen của thẻ; #e9e6e0 chữ trắng bạc; #0a1424 xanh đêm; #c98a5a chân trời ấm; #bfe4ff ánh màn hình.\n- Chữ: Serif thật đậm, giãn chữ rộng, mỗi thẻ một cụm ngắn; phụ đề nhỏ giản dị ở dải dưới. Dùng Noto Serif hoặc font khác có đủ chữ tiếng Việt.\n- Máy quay: Đẩy chậm qua các lớp chiều sâu, chuyển tiêu điểm; cắt cảnh thẳng.\n- Chuyển động: Thẻ chữ tiến dần về phía người xem, một vệt sáng lướt qua; cảnh ngắn dần khi gần tên phim; chi tiết trong cảnh luôn động.\n- Nhịp cảnh: 0–8 s thế giới yên tĩnh và một thẻ chữ. 8–16 s biến cố, đồng hồ tích tắc. 16–23 s cắt nhanh hơn. 23–24 s im lặng hoàn toàn. 24–28 s tên phim. 28–30 s ngày phát hành và một cảnh ngắn cuối.\n- Âm thanh: Một nốt piano đơn độc, rồi tiếng tích tắc, trống taiko, kèn đồng trầm; giọng dẫn trầm hoặc chỉ dùng thẻ chữ; mọi âm tắt trước tên phim.\n- Tránh: Logo hãng phim hay tên phim có thật, gương mặt nhận ra được, lời khen hoặc ngày tháng bịa, khung hình lóe và chớp giật.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `trailer`: hướng dẫn ở `skills/bb-video/styles/trailer/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/trailer/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "canvas",
+    "html-css"
+   ],
+   "focus": [
+    "launch-video",
+    "kinetic-type"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "layered canvas 2D shots with HTML title cards",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-watercolour",
+   "title": {
+    "en": "Living watercolour",
+    "vi": "Màu nước đang loang"
+   },
+   "summary": {
+    "en": "Washes bloom, spread and lift away on cold-press paper. Suits nature, climate, seasons and reflective explainers.",
+    "vi": "Mảng màu nở ra, loang rồi rút đi trên giấy vân. Hợp chủ đề thiên nhiên, khí hậu, mùa màng, giải thích trầm lắng."
+   },
+   "prompt": {
+    "orig": "# Living watercolour\n\nA painting that is made while you watch, where colour arriving or leaving tells the story.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Textured white paper with ragged, unpainted margins; pale transparent washes and simple shapes with no outlines, darker dried rims, speckled pigment. Plenty of bare paper.\n- Palette: #f8f4ea paper; #2a3147 indigo text; #6c7388 soft grey; #ee6f55 coral for the subject; plus pale turquoise, ultramarine, sap green and violet washes.\n- Type: A calm serif in dark indigo, soaking in from a blur; one large painted title or number per sheet. Use Noto Serif or another serif with Vietnamese letters.\n- Camera: Look at the painting: a very slow push; a wet sweep brings a fresh sheet for a new chapter.\n- Movement: Washes bloom from the brush point, branches grow from the root, a wet front lifts colour and leaves a pale stain.\n- Shot rhythm: 0–6 s first wash on bare paper and title. 6–13 s the scene grows. 13–20 s one value or change shown with paint dabs or strips. 20–25 s colour drains from what is lost. 25–30 s what can return is painted again.\n- Sound: Soft piano over strings, water drops, brush and paper; thinner music when colour leaves.\n- Avoid: Black outlines, flat vector fills, opaque white, muddy layered colours, boxes and arrows, shimmering texture.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `watercolour`: its guide is `skills/bb-video/styles/watercolour/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Màu nước đang loang\n\nBức tranh được vẽ ngay trước mắt, màu đến hay đi chính là câu chuyện.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Giấy trắng có vân, chừa lề nham nhở không vẽ; mảng màu trong và nhạt, hình giản dị không viền, mép khô sẫm hơn, sắc tố lấm tấm. Để trống nhiều giấy.\n- Bảng màu: #f8f4ea giấy; #2a3147 chữ màu chàm; #6c7388 xám dịu; #ee6f55 cam san hô cho chủ thể; thêm các mảng xanh ngọc nhạt, xanh lam đậm, lục lá và tím.\n- Chữ: Serif điềm đạm màu chàm, từ nhòe rồi rõ dần; mỗi tờ chỉ một tiêu đề hoặc con số lớn được vẽ bằng màu. Dùng Noto Serif hoặc serif khác có đủ chữ tiếng Việt.\n- Máy quay: Ngắm bức tranh: đẩy rất chậm; một vệt giấy ướt quét qua mở tờ mới cho chương mới.\n- Chuyển động: Màu nở ra từ chỗ cọ chạm, nhánh cây mọc từ gốc, một vệt nước cuốn màu đi, để lại vết nhạt.\n- Nhịp cảnh: 0–6 s mảng màu đầu tiên trên giấy trắng và tiêu đề. 6–13 s khung cảnh lớn dần. 13–20 s một giá trị hoặc thay đổi thể hiện bằng chấm màu hay dải màu. 20–25 s màu rút khỏi phần đã mất. 25–30 s phần có thể hồi phục được vẽ lại.\n- Âm thanh: Piano êm trên đàn dây, tiếng giọt nước, cọ và giấy; nhạc thưa đi khi màu rút.\n- Tránh: Viền đen, mảng vector phẳng, màu trắng đục, chồng màu thành bùn, hộp và mũi tên, vân giấy lung linh.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `watercolour`: hướng dẫn ở `skills/bb-video/styles/watercolour/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/watercolour/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "webgl"
+   ],
+   "focus": [
+    "explainer",
+    "charts"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "WebGL2 watercolour simulation on one canvas",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  },
+  {
+   "id": "bb-whiteboard",
+   "title": {
+    "en": "Teacher’s whiteboard drawing",
+    "vi": "Bảng trắng thầy cô vẽ"
+   },
+   "summary": {
+    "en": "Lines and words are drawn as the voice explains, with simple cartoon people. Suits lessons, problem solving, how-tos and legends.",
+    "vi": "Nét và chữ được vẽ theo lời giảng, kèm người hoạt hình đơn giản. Hợp bài học, giải toán, hướng dẫn, kể điển tích."
+   },
+   "prompt": {
+    "orig": "# Teacher’s whiteboard drawing\n\nA good teacher at a very large whiteboard, drawing while talking.\n\nMake a 30-second video in this look about my topic: [YOUR TOPIC].\n\n- Look: Warm white board, black marker outlines with a slight wobble, simple drawn people and objects, speech bubbles, one sticky note, a thin drawn chapter line at the top. Much empty space.\n- Palette: #FAF8F3 board; black marker for structure; blue for the main idea; red for emphasis; green for results; #B8F0A6 and #FFB8D2 light fills, #F59A9A soft red.\n- Type: Handwritten lettering, keywords only, captions in a plain sans. Choose a handwriting font with Vietnamese letters.\n- Camera: The camera follows the pen across one endless board, then pulls out to show the whole map of the explanation.\n- Movement: Every line and word is drawn in step with the narration; key words get a circle or highlighter; each idea keeps its colour.\n- Shot rhythm: 0–4 s cover with title and one drawing. 4–11 s the question. 11–19 s first mechanism in a new area. 19–25 s second area with an arrow or character dialog. 25–30 s zoom out, areas numbered.\n- Sound: A clear narrator with light music and a small chime at each new part.\n- Avoid: Slide-style text blocks fading in, writing the whole script on screen, clip art or emoji, more than three ink colours, moving the camera while drawing.\n\n## Steps\n\n1. If you can run commands, install the skill with `npx skills add BubbleBrainBB/BB-Video` and start from the style `whiteboard`: its guide is `skills/bb-video/styles/whiteboard/STYLE.md` in https://github.com/BubbleBrainBB/BB-Video.\n2. Keep the look and replace the sample story with my topic. Do not invent figures; ask me when something is missing.\n3. Size: 1920×1080, 30 frames per second. If I need a vertical video, lay it out again for 1080×1920 instead of cropping.\n4. Show me three stills before the full film.\n5. Check that no text is cut off, overlapping or hard to read, fix it, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Bảng trắng thầy cô vẽ\n\nMột giáo viên giỏi trước tấm bảng trắng rất rộng, vừa nói vừa vẽ.\n\nLàm một video 30 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Bảng trắng ấm, nét bút dạ đen hơi run, người và đồ vật vẽ đơn giản, bong bóng thoại, một mẩu giấy dán, một đường chia chương mảnh vẽ ở trên. Nhiều khoảng trống.\n- Bảng màu: #FAF8F3 mặt bảng; bút đen cho khung ý; xanh lam cho ý chính; đỏ để nhấn; xanh lá cho kết quả; nền tô nhạt #B8F0A6 và #FFB8D2, đỏ dịu #F59A9A.\n- Chữ: Chữ viết tay, chỉ ghi từ khóa, phụ đề sans giản dị. Chọn font viết tay có đủ chữ tiếng Việt.\n- Máy quay: Máy quay đi theo ngòi bút trên một tấm bảng vô tận, cuối cùng lùi ra thấy toàn bộ sơ đồ bài giảng.\n- Chuyển động: Nét và chữ nào cũng được vẽ khớp lời đọc; từ khóa được khoanh tròn hoặc tô dạ quang; mỗi khái niệm giữ một màu.\n- Nhịp cảnh: 0–4 s bìa có tiêu đề và một hình vẽ. 4–11 s câu hỏi. 11–19 s cơ chế thứ nhất ở một vùng mới. 19–25 s vùng thứ hai có mũi tên hoặc nhân vật đối thoại. 25–30 s lùi ra, các vùng được đánh số.\n- Âm thanh: Giọng giảng rõ ràng, nhạc nhẹ, tiếng chuông nhỏ mỗi phần mới.\n- Tránh: Khối chữ hiện mờ như trang trình chiếu, chép nguyên lời đọc lên bảng, hình có sẵn hay emoji, quá ba màu mực, vừa vẽ vừa lia máy.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, cài skill bằng `npx skills add BubbleBrainBB/BB-Video` rồi bắt đầu từ phong cách `whiteboard`: hướng dẫn ở `skills/bb-video/styles/whiteboard/STYLE.md` trong https://github.com/BubbleBrainBB/BB-Video.\n2. Giữ phong cách, thay câu chuyện mẫu bằng chủ đề của tôi. Không bịa số liệu; thiếu thông tin thì hỏi tôi.\n3. Khổ 1920×1080, 30 khung hình mỗi giây. Nếu tôi cần video dọc thì sắp lại bố cục cho 1080×1920, đừng cắt từ bản ngang.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị tràn, chồng nhau hay khó đọc không, sửa rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/BubbleBrainBB/BB-Video/blob/7abb54c76e912c7db532d1a46b744442f15af9c0/skills/bb-video/styles/whiteboard/STYLE.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 Dylan Deng.",
+   "engines": [
+    "svg"
+   ],
+   "focus": [
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "bb-video"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "SVG strokes drawn in time with narration",
+    "aspect": "16:9",
+    "duration_s": 30
+   }
+  }
+ ]
+}

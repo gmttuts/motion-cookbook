@@ -12,7 +12,7 @@ Read `references/craft.md` before designing scenes. `references/study.md` says w
 
 ## 1. Look, let the person choose, then use the product
 
-**Look at the product first**, as far as you can without asking: the link, the screens, the repository, the documentation. Find out what it does and which moment shows it best. If you were given only a name, ask for something to look at.
+**Look at the product first**, as far as you can without asking: the link, the screens, the repository, the documentation. Find out what it does and which moment shows it best. No link is needed: screenshots in the right order, a design file or a recording will do. If you were given only a name, ask for something to look at. If the software is not built yet, say so and offer H of launch-video (an idea, not built yet), or, when they must explain how it would work, D of this skill with every drawn screen marked as part 13 of `references/craft.md` says.
 
 ### Offer the four directions
 
@@ -48,9 +48,9 @@ After the choice, in one message, only what you do not know:
 2. What should they be able to say or do afterwards? One sentence.
 3. Which feature, task or subject exactly?
 4. What can be shown: a live URL, test account, screens, repository, documentation?
-5. Voice, captions or silent? Which language? Where will it play? That decides the shape of the frame.
+5. A voice? Offer the four choices in part 1 of `references/voice.md` and make none before the answer. Which language? Where will it play? That decides the shape of the frame.
 
-Then go through the task yourself in the real product, its documentation or its code, and write every step in `TASK.md`: what the person does, what the product does that cannot be seen, what comes out, and where each control sits. Take real labels and realistic values. Write the chosen direction at the top. If you cannot reach the product, say what you are assuming. Sample values are fine if you tell the person they are samples. Never invent a feature, a customer or a claim about results.
+Then go through the task yourself in the real product, its documentation or its code, and write every step in `TASK.md`: what the person does, what the product does that cannot be seen, what comes out, and where each control sits. Take real labels and realistic values. Write the chosen direction at the top. With only pictures, ask the person to tell the steps in order, what is pressed and what happens then; mark each step nobody described as assumed. If you cannot reach the product, say what you are assuming. Sample values are fine if you tell the person they are samples. Never invent a feature, a customer or a claim about results.
 
 ## 2. Find the mechanism
 
@@ -99,7 +99,7 @@ For each step write three things in `SCRIPT.md`:
 
 If *say* and *show* could be swapped with another step's, the step is not clear yet. Say the word, then show the thing: 0.2 to 0.5 s between them, not at the same instant.
 
-With voice: write the voice first, record or generate it, and set the pictures to its timing. About 2.3 words a second in English, about 4 syllables a second in Vietnamese. Voice and screen never say two different sentences at once.
+With voice: write the voice first, record or make it as `references/voice.md` says, and set the pictures to its timing. About 2.3 words a second in English, about 4 syllables a second in Vietnamese. Voice and screen never say two different sentences at once.
 
 ## 5. Build the interface, do not film it
 

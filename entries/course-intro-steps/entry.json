@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "course-intro-steps",
+  "kind": "template",
+  "status": "tested",
+  "title": { "vi": "Giới thiệu khoá học", "en": "Course introduction" },
+  "summary": {
+    "vi": "Bốn bậc thang khối mọc lên, mỗi bậc là một buổi học, và một chiếc điện thoại có chân nhảy từng bậc lên đỉnh. Bên trái là tên khoá, số buổi và ngày khai giảng. Dài 8 giây.",
+    "en": "Four isometric steps rise, one per lesson, and a little phone with legs hops to the top. The course name, length and start date sit on the left. 8 seconds."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Nền vàng có vòng sáng và mây. Bậc đầu đã đứng sẵn, ba bậc sau trồi từ dưới lên, mỗi bậc một màu, ghi \"1. Viết\", \"2. Quay\", \"3. Dựng\", \"4. Chiếu\" và có một đồ vật: bóng thoại, màn hình trên chân máy, cái kéo, màn chiếu. Tên khoá cỡ 120 px trồi lên từng từ, rồi hai nhãn tròn ghi số buổi và ngày khai giảng. Nhân vật điện thoại nhún và nhảy ba lần lên đỉnh, màn chiếu sáng lên và pháo giấy bung ra.",
+      "en": "A yellow ground with a glow and clouds. The first step is already there; three more rise from below, each in its own colour, labelled \"1. Write\", \"2. Shoot\", \"3. Edit\", \"4. Screen\" and carrying an object: a speech bubble, a screen on a tripod, scissors, a cinema screen. The 120 px course name rises word by word, then two pills give the length and start date. The phone character squashes and hops three times to the top, the screen lights up and confetti bursts."
+    },
+    "what_to_change": {
+      "vi": "Ngày khai giảng, màu nhấn và ngôn ngữ là biến. Tên khoá, số buổi và tên bốn buổi nằm trong đối tượng COPY, mỗi ngôn ngữ một bản. Tên khoá nên trong ba dòng, khoảng 32 ký tự; tên mỗi buổi là một từ ngắn, khoảng 6 chữ cái. Mẫu có đúng bốn bậc. Đồ vật trên bậc là SVG vẽ bằng mã, nên môn khác phải vẽ lại. Khoá học và ngày tháng là bịa để làm mẫu.",
+      "en": "Start date, accent colour and language are variables. The course name, length and four lesson names live in the COPY object, one per language. Keep the name to three lines, about 32 characters, and each lesson to a short word of about 6 letters. There are exactly four steps. The objects on the steps are SVG drawn in code, so another subject needs new ones. The course and its date are invented."
+    },
+    "how_built": {
+      "vi": "Một composition HyperFrames với một timeline GSAP dừng sẵn. Bậc thang là các mặt phẳng SVG tính bằng phép chiếu đẳng cự, chữ trên mặt bậc nghiêng theo đúng mặt đó. Nhân vật chạy bằng hai lớp: lớp ngoài đi ngang giữa các bậc, lớp trong nhảy và nhún. Tên khoá chuẩn hoá NFC, tách theo từ, mỗi từ trồi lên trong một mặt nạ chừa chỗ cho dấu.",
+      "en": "One HyperFrames composition with a single paused GSAP timeline. The steps are SVG faces computed with an isometric projection, and the labels are skewed onto those faces. The character moves in two layers: the outer one travels between steps, the inner one jumps and squashes. The course name is NFC-normalised and split into words, each rising in a mask with room for marks."
+    }
+  },
+  "good_fit": {
+    "vi": ["Quảng bá khoá học ngắn", "Lộ trình bốn bước của một lớp hay một chương trình", "Thông báo khai giảng"],
+    "en": ["Promoting a short course", "A four-step path for a class or programme", "An enrolment announcement"]
+  },
+  "not_for": {
+    "vi": ["Chương trình nhiều hơn bốn phần", "Giáo trình cần liệt kê chi tiết", "Thông báo cần giọng trang trọng"],
+    "en": ["Programmes with more than four parts", "A syllabus that needs detail", "Announcements that need a formal tone"]
+  },
+  "you_bring": {
+    "vi": ["Tên khoá học, số buổi, ngày khai giảng", "Tên ngắn cho bốn buổi", "Đồ vật hợp với môn của bạn", "Màu nhấn"],
+    "en": ["Course name, length and start date", "Short names for four lessons", "Objects that fit your subject", "An accent colour"]
+  },
+  "tags": ["course", "education", "steps", "isometric", "character", "enrolment", "svg-illustration"],
+  "video_type": ["feature", "steps"],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Hình đẳng cự tính bằng vài dòng JavaScript ra SVG, chữ là HTML và đổi bằng biến: không cần thư viện 3D hay tệp hình.",
+    "en": "A few lines of JavaScript turn the isometric scene into SVG, and the type is HTML set by variables: no 3D library or image files."
+  },
+  "engine_version": "0.10.49",
+  "libraries": ["gsap@3.15.0"],
+  "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 8, "aspect": "16:9" },
+  "languages": ["vi", "en"],
+  "variables": [
+    { "id": "lang", "type": "enum", "default": "vi", "options": ["vi", "en"], "label": { "vi": "Ngôn ngữ", "en": "Language" } },
+    { "id": "start", "type": "string", "default": "05.08", "label": { "vi": "Ngày khai giảng", "en": "Start date" } },
+    { "id": "accent", "type": "color", "default": "#d9471b", "label": { "vi": "Màu nhấn", "en": "Accent" } }
+  ],
+  "beats": [
+    { "at": 0.2, "vi": "[Tên khoá học] trồi lên từng từ", "en": "[Course name] rises word by word" },
+    { "at": 0.77, "vi": "Ba bậc còn lại mọc lên, cách nhau 0,32 giây, rồi đồ vật bật ra", "en": "The other three steps rise 0.32 s apart, then their objects pop" },
+    { "at": 1.3, "vi": "Nhãn [số buổi] và [ngày khai giảng] bật ra", "en": "[Length] and [start date] pills pop" },
+    { "at": 2.5, "vi": "Nhân vật nhảy lên bậc 2, rồi bậc 3 (3,45 giây) và bậc 4 (4,4 giây)", "en": "The character hops to step 2, then step 3 (3.45 s) and step 4 (4.4 s)" },
+    { "at": 5.1, "vi": "Màn chiếu sáng lên, pháo giấy bung ra", "en": "The screen lights up and confetti bursts" },
+    { "at": 6.8, "vi": "Giữ cả cảnh đến giây thứ 8", "en": "The full scene holds to 8 s" }
+  ],
+  "swaps": {
+    "vi": ["Ngày khai giảng (biến)", "Tên khoá, số buổi, tên bốn buổi (trong COPY)", "Đồ vật trong PROPS", "Màu bốn bậc; màu nhấn đổi bậc thứ tư và nút phát", "Nhân vật"],
+    "en": ["Start date (variable)", "Course name, length, four lesson names (in COPY)", "Objects in PROPS", "Step colours; the accent sets the fourth step and the play button", "The character"]
+  },
+  "accepted_warnings": [
+    {
+      "code": "text_over_line",
+      "why": {
+        "vi": "Có lúc chân máy đang phóng ra chạm ngang một nhãn, và nhân vật đi ngang trước một nhãn khác. Trước và sau đó cả hai nhãn đều thoáng.",
+        "en": "For a moment the growing tripod leg crosses a label, and the phone character passes in front of another. Both labels are clear before and after."
+      }
+    },
+    {
+      "code": "contrast_aa_failure",
+      "why": {
+        "vi": "Chỉ xảy ra trong khoảnh khắc chân máy hay nhân vật che ngang nhãn. Khi cảnh đứng yên, cả hai nhãn đọc rõ.",
+        "en": "It happens only while the tripod leg or the character covers a label. Both labels read clearly once the scene settles."
+      }
+    }
+  ],
+  "artifacts": { "exact": "demo/", "remix_prompt": "prompt.md" },
+  "demo": { "poster_at": 6.8, "baseline_at": [2.3, 4.2, 6.8], "brand": "fictional" },
+  "prompt": { "kind": "original" },
+  "made_by": { "agent": "claude-code", "model": "claude-opus-5-6", "iterations": 4, "human_edits": false },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": { "code": "Apache-2.0", "fonts": "OFL-1.1", "images": "none", "audio": "none", "footage": "none" }
+}

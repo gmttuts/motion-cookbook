@@ -1,0 +1,203 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "before-after-slider",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "Trước và sau",
+    "en": "Before and after"
+  },
+  "summary": {
+    "vi": "Thanh trượt kéo qua lại giữa hai bản vẽ của cùng một căn phòng, trước và sau khi sửa soạn, rồi mở trọn cảnh sau kèm một câu chú thích. Dài 8 giây.",
+    "en": "A slider sweeps between two drawings of the same room, before and after a makeover, then opens fully onto the after view with a caption. 8 seconds."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Một căn phòng vẽ phẳng, choán cả khung hình. Lúc đầu gần hết là cảnh \"Trước\": tường xám nứt, thùng giấy, đồ vương vãi. Thanh trắng có núm tròn kéo sang phải, để lộ cảnh \"Sau\": tường màu, cửa sổ sáng, ghế bọc mới, cây xanh. Thanh kéo ngược lại giữa phòng để so hai bên, rồi đi hẳn ra khỏi khung. Câu chú thích trượt lên từ đáy.",
+      "en": "A flat-drawn room fills the frame. At first most of it is \"Before\": a cracked grey wall, cardboard boxes, things lying about. A white bar with a round knob pulls right and uncovers \"After\": a painted wall, a bright window, a fresh sofa, green plants. The bar comes back to the middle to compare the two, then leaves the frame. A caption slides up from the bottom."
+    },
+    "what_to_change": {
+      "vi": "Màu tường mới, màu nhấn và ngôn ngữ là biến; hai nhãn và câu chú thích nằm trong bảng COPY, chú thích nên một dòng, khoảng 45 ký tự. Hai cảnh là SVG: chủ đề khác (vườn, bàn làm việc, giao diện) thì phải vẽ lại cả hai, hoặc thay bằng hai ảnh cùng góc chụp. Trước và sau phải là cùng một thứ có thật. Video không có tiếng.",
+      "en": "New wall colour, accent colour and language are variables; the two tags and the caption are in the COPY table, and the caption should stay on one line, about 45 characters. Both scenes are SVG: another subject (a garden, a desk, a screen) means redrawing both, or using two photos from the same viewpoint. Before and after must be of the same real thing. No sound is included."
+    },
+    "how_built": {
+      "vi": "Một composition HyperFrames với một timeline GSAP. Cảnh \"Sau\" nằm đè lên cảnh \"Trước\" và là ảnh nền của một khung có chiều rộng thay đổi; một con số duy nhất điều khiển cả chiều rộng lẫn thanh trượt nên hai thứ không thể lệch nhau. Cửa sổ, ghế, bàn và kệ ở cùng vị trí trong hai cảnh.",
+      "en": "One HyperFrames composition with a single GSAP timeline. The \"After\" scene lies over the \"Before\" scene and is the background picture of a box whose width changes; one number drives both the width and the slider, so they cannot drift apart. Window, sofa, table and shelves sit in the same places in both scenes."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Sửa nhà, sơn lại phòng, dọn dẹp, trang trí",
+      "Khoe kết quả một dịch vụ có thể nhìn thấy bằng mắt",
+      "Giao diện cũ và mới của cùng một màn hình (sau khi thay hình)"
+    ],
+    "en": [
+      "Renovating, repainting, tidying, decorating",
+      "Showing the visible result of a service",
+      "Old and new versions of one screen (after swapping the art)"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "Ghép hai nơi hoặc hai vật khác nhau thành \"trước và sau\"",
+      "Kết quả chưa có thật hoặc đã chỉnh để trông hơn thực tế",
+      "So sánh bằng số liệu (nên dùng bảng hoặc biểu đồ)"
+    ],
+    "en": [
+      "Passing off two different places or objects as before and after",
+      "Results that do not exist or were retouched to look better",
+      "Comparing figures (use a table or chart)"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Trước và sau của cùng một thứ, cùng góc nhìn",
+      "Câu chú thích đúng sự thật",
+      "Màu thương hiệu"
+    ],
+    "en": [
+      "The before and after of one thing, from one viewpoint",
+      "A truthful caption",
+      "Your brand colour"
+    ]
+  },
+  "tags": [
+    "before-after",
+    "comparison",
+    "slider",
+    "wipe",
+    "room",
+    "makeover",
+    "svg"
+  ],
+  "video_type": [
+    "feature"
+  ],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Hai cảnh SVG, một mép cắt CSS và một dòng thời gian GSAP: đổi màu tường bằng biến và mép trượt đúng từng khung hình.",
+    "en": "Two SVG scenes, one CSS cut and a GSAP timeline: the wall colour is a variable and the wipe lands exactly on every frame."
+  },
+  "engine_version": "0.10.49",
+  "libraries": [
+    "gsap@3.15.0"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 8,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "wall",
+      "type": "color",
+      "default": "#2f7a6b",
+      "label": {
+        "vi": "Màu tường mới",
+        "en": "New wall colour"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#f2a541",
+      "label": {
+        "vi": "Màu nhấn",
+        "en": "Accent colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "Cảnh \"Trước\" chiếm gần hết khung, thanh trượt nhích sang trái",
+      "en": "\"Before\" fills most of the frame; the slider eases left"
+    },
+    {
+      "at": 0.8,
+      "vi": "Thanh kéo sang phải, cảnh \"Sau\" lộ ra cùng nhãn \"Sau\"",
+      "en": "The slider pulls right, uncovering \"After\" and its tag"
+    },
+    {
+      "at": 3,
+      "vi": "Thanh quay về giữa phòng để so hai bên",
+      "en": "The slider returns to the middle to compare"
+    },
+    {
+      "at": 5,
+      "vi": "Thanh đi hẳn khỏi khung, chỉ còn cảnh \"Sau\"",
+      "en": "The slider leaves the frame and only \"After\" is left"
+    },
+    {
+      "at": 5.7,
+      "vi": "[Câu chú thích] trượt lên và giữ đến hết",
+      "en": "[Caption] slides up and holds to the end"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Hai cảnh vẽ (hoặc hai ảnh cùng góc)",
+      "Nhãn và câu chú thích (trong COPY)",
+      "Màu tường mới",
+      "Màu nhấn",
+      "Điểm dừng của thanh trượt"
+    ],
+    "en": [
+      "The two drawings (or two photos from one viewpoint)",
+      "Tags and caption (in COPY)",
+      "New wall colour",
+      "Accent colour",
+      "Where the slider stops"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 2.85,
+    "baseline_at": [
+      0.75,
+      2.85,
+      7.5
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-6",
+    "iterations": 4,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  }
+}

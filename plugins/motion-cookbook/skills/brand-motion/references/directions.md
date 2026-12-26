@@ -89,6 +89,7 @@ Read only the section that was chosen, and the section of the second job if ther
 | How large, where, for whom | 15–20 % |
 | What to do next | 10–15 % |
 
+- **Hardly any material** (one sentence about what you do, no figures, no pictures): 15 to 30 s. Leave out the row "how large, where, for whom", let one drawn shape follow one example through, mark a drawn product as an illustration, and do not stretch one fact over 45 s.
 - **Asked for a ten-minute film with every department?** Offer this one, and a separate short piece for each department that needs it.
 - **Check:** can a stranger finish "They are the ones who …"?
 

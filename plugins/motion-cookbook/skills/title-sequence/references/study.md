@@ -45,6 +45,19 @@ Other galleries were left out because their terms or robots file do not allow au
 
 A third of the strong films had no single carrier, so it is the most frequent help, not a condition. The gap in carriers, words and movement stays when each gallery is counted alone and when the films of the large AI companies are left out.
 
+**Launch films without any product screen: 545 (162 strong, 116 weak).** Counted in December 2026 for people who have no website or no finished product. Most of these products did exist; the films only do not show an interface, so this says how to tell something without screens, not how well concept films do.
+
+| How it is carried | Films | Strong |
+|---|---|---|
+| One object | 167 | 44 % |
+| One character | 63 | 46 % |
+| One place the camera travels through | 26 | 42 % |
+| Separate scenes | 201 | 20 % |
+| Separate scenes made of words only | 52 | 10 % |
+| A person talking | 78 | 5 % |
+
+The 2,534 launch films with a product screen were strong in 25 %.
+
 ## Software explainers: 403 (32 strong, 238 weak)
 
 | | Strong | Weak |

@@ -1,0 +1,30 @@
+{
+  "engine": "hyperframes",
+  "engine_version": "0.10.49",
+  "checked_at": "2026-12-26",
+  "status": "ok",
+  "check": {
+    "ok": true,
+    "warning_codes": [
+      "rotation_pivot_drift"
+    ],
+    "unreviewed_warnings": []
+  },
+  "render": {
+    "vi": {
+      "ok": true,
+      "seconds": 19.97
+    },
+    "en": {
+      "ok": true,
+      "seconds": 18.37
+    }
+  },
+  "baseline_min_ssim": 1,
+  "clip_probe_strong_pixels": 0,
+  "mount_probe_strong_pixels": 0,
+  "check_tool": "hyperframes check",
+  "vietnamese": "auto-pass",
+  "human_review": false,
+  "problems": []
+}

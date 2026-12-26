@@ -36,6 +36,8 @@ Online, shorter is right: people came for what follows. Netflix reported in 2022
 
 **Send elsewhere:** only the logo moving is logo-animation, also as an ident; inviting people or selling the film with its best scenes is launch-video (D and F there); a recap of the evening is showreel.
 
+**No voice by default.** If the person wants one, or the piece announces something aloud, offer the four choices in part 1 of `references/voice.md` and make none before the answer.
+
 **Then open `references/directions.md` and read the section of the chosen job.** Where it differs from the parts below, it wins.
 
 ## 2. Names are facts

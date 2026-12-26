@@ -1,0 +1,202 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "compare-two-options",
+  "kind": "template",
+  "status": "tested",
+  "title": {
+    "vi": "So sánh hai lựa chọn",
+    "en": "Compare two options"
+  },
+  "summary": {
+    "vi": "Khung hình chia đôi, mỗi bên một màu và một hình chuyển động; ba hàng so sánh lần lượt hiện ở giữa. Demo đặt cà phê phin cạnh pha máy. Dài 9 giây.",
+    "en": "A split frame, one colour and one moving drawing per side, with three comparison rows appearing in the middle. The demo puts phin coffee beside espresso. 9 seconds."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Đường chia hơi nghiêng tách nền cam đất và xanh cổ vịt, mỗi bên có tia sáng mờ. Bên trái là phin cà phê nhỏ từng giọt xuống ly sữa đặc, bên phải là máy pha rót hai dòng cà phê, kim đồng hồ quay. Tên hai bên nhô lên từng từ. Ở giữa, ba hàng \"Chờ\", \"Cần có\", \"Hợp khi\" lần lượt hiện: nhãn bật ra, giá trị bên trái trượt vào rồi đến bên phải. Cuối video cả bảng đứng yên để đọc.",
+      "en": "A slightly leaning seam splits terracotta from teal, each with faint rays. On the left a phin filter drips into a glass with condensed milk; on the right a machine pours two streams and its needle swings. The two names rise word by word. In the middle, three rows (\"Wait\", \"You need\", \"Best for\") appear in turn: the tag pops, the left value slides in, then the right. At the end the whole table holds to be read."
+    },
+    "what_to_change": {
+      "vi": "Màu bên trái, màu bên phải và ngôn ngữ là biến; tên và ba hàng nằm trong bảng COPY. Tên mỗi bên khoảng 13 ký tự, giá trị khoảng 9 ký tự mỗi dòng, nhãn khoảng 15 ký tự. Chỉ có ba hàng. Phin và máy pha vẽ bằng SVG: so hai thứ khác thì phải vẽ lại. Số liệu phải đúng và kiểm chứng được. Video không có tiếng.",
+      "en": "Left colour, right colour and language are variables; the names and three rows are in the COPY table. Keep each name to about 13 characters, values to about 9 per line and tags to about 15. There are only three rows. The phin and the machine are SVG drawings: comparing other things means redrawing them. Figures must be true and checkable. No sound is included."
+    },
+    "how_built": {
+      "vi": "Một composition HyperFrames với một timeline GSAP. Nửa trái là một ảnh nền SVG đã vẽ sẵn mép nghiêng; hàng dưới lệch dần sang trái theo đường chia. Hai hình SVG có chuyển động riêng (giọt rơi, dòng rót, kim quay, hơi nóng) để mỗi bên tự kể trước khi chữ hiện.",
+      "en": "One HyperFrames composition with a single GSAP timeline. The left half is one SVG background picture with its leaning edge drawn in; lower rows shift left to follow the seam. Each SVG drawing has its own motion (drips, pour, needle, steam), so each side makes its point before the words do."
+    }
+  },
+  "good_fit": {
+    "vi": [
+      "Hai cách làm, hai gói dịch vụ, hai món",
+      "Video giải thích ngắn giúp người xem chọn",
+      "So sánh có đúng ba ý, mỗi ý vài chữ"
+    ],
+    "en": [
+      "Two methods, two plans, two dishes",
+      "A short explainer that helps viewers choose",
+      "A comparison with exactly three points of a few words each"
+    ]
+  },
+  "not_for": {
+    "vi": [
+      "So từ ba lựa chọn trở lên hoặc nhiều hơn ba hàng",
+      "Hạ thấp đối thủ bằng số liệu không kiểm chứng được",
+      "Giải thích dài trong từng ô"
+    ],
+    "en": [
+      "Three or more options, or more than three rows",
+      "Running down a competitor with figures nobody can check",
+      "Long explanations in each cell"
+    ]
+  },
+  "you_bring": {
+    "vi": [
+      "Tên hai lựa chọn",
+      "Ba tiêu chí và giá trị đúng sự thật của mỗi bên",
+      "Hai màu",
+      "Hình của hai thứ cần so, nếu không phải cà phê"
+    ],
+    "en": [
+      "The names of the two options",
+      "Three criteria with a true value for each side",
+      "Two colours",
+      "Drawings of your two subjects, if not coffee"
+    ]
+  },
+  "tags": [
+    "comparison",
+    "versus",
+    "split-screen",
+    "table",
+    "coffee",
+    "explainer",
+    "svg"
+  ],
+  "video_type": [
+    "feature",
+    "chart"
+  ],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Chữ, bảng và hình SVG nằm chung một dòng thời gian: sửa bảng COPY là có bản so sánh mới, check của HyperFrames bắt được chữ tràn.",
+    "en": "Type, table and SVG drawings share one timeline: edit the COPY table for a new comparison, and HyperFrames' check catches overflowing text."
+  },
+  "engine_version": "0.10.49",
+  "libraries": [
+    "gsap@3.15.0"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_s": 9,
+    "aspect": "16:9"
+  },
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "variables": [
+    {
+      "id": "lang",
+      "type": "enum",
+      "default": "vi",
+      "options": [
+        "vi",
+        "en"
+      ],
+      "label": {
+        "vi": "Ngôn ngữ",
+        "en": "Language"
+      }
+    },
+    {
+      "id": "left",
+      "type": "color",
+      "default": "#c8552b",
+      "label": {
+        "vi": "Màu bên trái",
+        "en": "Left colour"
+      }
+    },
+    {
+      "id": "right",
+      "type": "color",
+      "default": "#1f6f78",
+      "label": {
+        "vi": "Màu bên phải",
+        "en": "Right colour"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "at": 0,
+      "vi": "Hai nền đã có từ khung đầu, đường chia lướt vào, hai hình trượt vào chỗ",
+      "en": "Both grounds are there; the seam swings in and the drawings settle"
+    },
+    {
+      "at": 0.25,
+      "vi": "[Tên bên trái] rồi [tên bên phải] nhô lên từng từ",
+      "en": "[Left name], then [right name], rise word by word"
+    },
+    {
+      "at": 1.5,
+      "vi": "Hàng 1: [nhãn], [giá trị trái], [giá trị phải]",
+      "en": "Row 1: [tag], [left value], [right value]"
+    },
+    {
+      "at": 3,
+      "vi": "Hàng 2 hiện theo cùng nhịp",
+      "en": "Row 2 in the same rhythm"
+    },
+    {
+      "at": 4.5,
+      "vi": "Hàng 3 hiện ra, rồi cả bảng giữ đến hết",
+      "en": "Row 3, then the table holds to the end"
+    }
+  ],
+  "swaps": {
+    "vi": [
+      "Tên hai bên và ba hàng (trong COPY)",
+      "Màu bên trái và bên phải",
+      "Hai hình vẽ và chuyển động của chúng"
+    ],
+    "en": [
+      "The two names and three rows (in COPY)",
+      "Left and right colours",
+      "The two drawings and their motion"
+    ]
+  },
+  "artifacts": {
+    "exact": "demo/",
+    "remix_prompt": "prompt.md"
+  },
+  "demo": {
+    "poster_at": 7,
+    "baseline_at": [
+      1.3,
+      4.3,
+      7
+    ],
+    "brand": "fictional"
+  },
+  "prompt": {
+    "kind": "original"
+  },
+  "made_by": {
+    "agent": "claude-code",
+    "model": "claude-opus-5-6",
+    "iterations": 4,
+    "human_edits": false
+  },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": {
+    "code": "Apache-2.0",
+    "fonts": "OFL-1.1",
+    "images": "none",
+    "audio": "none",
+    "footage": "none"
+  }
+}

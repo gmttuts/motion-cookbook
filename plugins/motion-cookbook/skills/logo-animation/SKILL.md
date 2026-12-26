@@ -35,7 +35,7 @@ Ask this before anything else: the job decides the length, the structure and the
 
 The more often a person sees it, the shorter it is. Someone opens an app twenty times a day and sees a case study once. The study looked at videos; the lengths for C, E, F, G and J are working advice.
 
-Also ask for: the logo as a vector file, its colours and its one-colour version, the brand's rules, and whether there will be sound.
+Also ask for: the logo as a vector file, its colours and its one-colour version, the brand's rules, and whether there will be sound. No voice by default; if the name should be spoken, offer the four choices in part 1 of `references/voice.md` first.
 
 **Never redraw a logo from memory or a screenshot.** With only a picture, say so and ask for the source. If the file has not arrived, offer ideas from the description, call them provisional, and build nothing. If the person agrees to a trace, lay it over the picture and show the difference before you animate it.
 

@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "channel-opener",
+  "kind": "template",
+  "status": "tested",
+  "title": { "vi": "Mở đầu kênh YouTube", "en": "YouTube channel opener" },
+  "summary": {
+    "vi": "Nguyên liệu nấu ăn trên khăn trải bàn dồn vào giữa rồi bung ra, chiếc đĩa hiện lên mang tên kênh và lịch đăng. Dài 6 giây.",
+    "en": "Cooking ingredients on a tablecloth rush to the middle and burst out as a plate lands with the channel name and schedule. 6 seconds."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Khăn ca rô trên nền đỏ, nhìn thẳng từ trên xuống: đũa, ớt, chanh, trứng, cà chua, rau thơm, tôm, nấm, cà rốt và hoa hồi, mỗi thứ có bóng đổ. Chúng xoay và dồn vào giữa, rồi văng trở lại chỗ cũ khi chiếc đĩa màu kem phóng ra với vòng viền vàng và vòng nét đứt xanh. Tên kênh cỡ 140 px trồi lên từng từ, bên dưới là dòng lịch đăng. Sau đó nguyên liệu và viền đĩa còn xoay nhẹ đến hết.",
+      "en": "A checked cloth on a red ground seen straight from above: chopsticks, chillies, limes, egg, tomatoes, herbs, shrimp, mushrooms, carrot and star anise, each with a shadow. They spin and gather in the middle, then fly back to their places as a cream plate scales in with a gold rim and a dashed blue ring. The 140 px channel name rises word by word, with the schedule line below. Ingredients and ring keep turning gently to the end."
+    },
+    "what_to_change": {
+      "vi": "Tên kênh, màu nền và ngôn ngữ là biến. Dòng lịch đăng nằm trong đối tượng COPY, mỗi ngôn ngữ một bản. Tên dài quá 8 ký tự thì chữ tự thu nhỏ, thấp nhất 72 px; nên giữ trong khoảng 18 ký tự. Dòng lịch đăng nên khoảng 25 ký tự để nằm một hàng. Nguyên liệu là SVG vẽ bằng mã, nên kênh về đề tài khác phải vẽ lại đồ vật. Kênh Bếp Nhỏ là kênh bịa để làm mẫu.",
+      "en": "Channel name, background colour and language are variables. The schedule line lives in the COPY object, one per language. A name longer than 8 characters shrinks by itself, down to 72 px; keep it to about 18 characters. Keep the schedule line to about 25 characters so it stays on one row. The ingredients are SVG drawn in code, so a channel on another subject needs new objects. Bếp Nhỏ is an invented channel."
+    },
+    "how_built": {
+      "vi": "Một composition HyperFrames với một timeline GSAP dừng sẵn. Mười loại đồ vật được vẽ một lần rồi đặt thành 17 món, mỗi món có bóng là bản sao tô đen. Vị trí, góc và cỡ của từng món nằm trong một bảng. Tên kênh và dòng lịch đăng chuẩn hoá NFC, tách theo từ, mỗi từ trồi lên trong một mặt nạ chừa chỗ cho dấu.",
+      "en": "One HyperFrames composition with a single paused GSAP timeline. Ten objects are drawn once and placed as 17 items, each with a shadow that is a blacked-out copy. A table holds every item's position, angle and size. Name and schedule line are NFC-normalised and split into words, each rising in a mask with room for marks."
+    }
+  },
+  "good_fit": {
+    "vi": ["Đoạn mở đầu cho kênh nấu ăn", "Giới thiệu chuyên mục món mới hằng tuần", "Mở đầu video của quán ăn, lớp học bếp"],
+    "en": ["The opener of a cooking channel", "Introducing a weekly new-dish series", "The start of a video for an eatery or cooking class"]
+  },
+  "not_for": {
+    "vi": ["Kênh ngoài đề tài bếp núc nếu không vẽ lại đồ vật", "Tên kênh dài cả một câu", "Đoạn mở đầu cần gọn trong hai ba giây"],
+    "en": ["Channels outside cooking unless the objects are redrawn", "Sentence-long channel names", "Openers that must finish in two or three seconds"]
+  },
+  "you_bring": {
+    "vi": ["Tên kênh", "Một dòng về lịch đăng hoặc khẩu hiệu", "Màu nền của kênh", "Nhạc hiệu nếu cần (mẫu không kèm âm thanh)"],
+    "en": ["Your channel name", "A schedule line or tagline", "Your channel's background colour", "A jingle if wanted (no sound is included)"]
+  },
+  "tags": ["youtube", "channel-intro", "cooking", "food", "burst", "svg-illustration", "flat-lay"],
+  "video_type": ["title", "logo"],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Vài chục hình SVG bay theo một timeline GSAP và chữ HTML đổi bằng biến: một tệp là đủ, chữ dài tự thu lại.",
+    "en": "A handful of SVG shapes flying on one GSAP timeline and HTML type set by variables: one file is enough, and a long name shrinks itself."
+  },
+  "engine_version": "0.10.49",
+  "libraries": ["gsap@3.15.0"],
+  "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 6, "aspect": "16:9" },
+  "languages": ["vi", "en"],
+  "variables": [
+    { "id": "lang", "type": "enum", "default": "vi", "options": ["vi", "en"], "label": { "vi": "Ngôn ngữ", "en": "Language" } },
+    { "id": "channel", "type": "string", "default": "Bếp Nhỏ", "label": { "vi": "Tên kênh", "en": "Channel name" } },
+    { "id": "accent", "type": "color", "default": "#e63f2b", "label": { "vi": "Màu nền", "en": "Background" } }
+  ],
+  "beats": [
+    { "at": 0, "vi": "Nguyên liệu nằm rải trên khăn trải bàn", "en": "Ingredients lie scattered on the cloth" },
+    { "at": 0.25, "vi": "Chúng xoay và dồn vào giữa", "en": "They spin and gather in the middle" },
+    { "at": 1.32, "vi": "Đĩa và viền đĩa phóng ra, nguyên liệu bung về chỗ cũ", "en": "Plate and rim scale in as the ingredients burst back out" },
+    { "at": 1.75, "vi": "[Tên kênh] trồi lên từng từ", "en": "[Channel name] rises word by word" },
+    { "at": 2.25, "vi": "[Lịch đăng] hiện bên dưới", "en": "[Schedule line] appears below" },
+    { "at": 2.52, "vi": "Viền đĩa và nguyên liệu xoay chậm đến hết", "en": "Rim and ingredients turn slowly to the end" }
+  ],
+  "swaps": {
+    "vi": ["Tên kênh (chữ tự thu nhỏ khi dài)", "Dòng lịch đăng (trong COPY)", "Màu nền", "Đồ vật trong ITEMS và chỗ đặt trong PLACED", "Hai màu viền đĩa"],
+    "en": ["Channel name (shrinks when long)", "Schedule line (in COPY)", "Background colour", "Objects in ITEMS and their places in PLACED", "The two rim colours"]
+  },
+  "accepted_warnings": [
+    {
+      "code": "rotation_pivot_drift",
+      "why": {
+        "vi": "Nguyên liệu vừa bay vừa xoay là chủ ý, nên tâm của chúng dịch đi trong lúc quay.",
+        "en": "The ingredients fly and turn at once on purpose, so their centres move while they rotate."
+      }
+    }
+  ],
+  "artifacts": { "exact": "demo/", "remix_prompt": "prompt.md" },
+  "demo": { "poster_at": 4.0, "baseline_at": [0.2, 2.9, 4.0], "brand": "fictional" },
+  "prompt": { "kind": "original" },
+  "made_by": { "agent": "claude-code", "model": "claude-opus-5-6", "iterations": 4, "human_edits": false },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": { "code": "Apache-2.0", "fonts": "OFL-1.1", "images": "none", "audio": "none", "footage": "none" }
+}

@@ -1,6 +1,6 @@
 {
   "name": "motion-cookbook",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Eight film skills (launch video, SaaS explainer, knowledge explainer, showreel, logo animation, brand motion, advert, titles) written from a study of 6,295 released films, plus tested HyperFrames motion templates with Vietnamese and English demos and a read-only MCP (search_entries, get_entry).",
   "author": {
     "name": "Motion Cookbook",

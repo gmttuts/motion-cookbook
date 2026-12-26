@@ -12,9 +12,9 @@ Read `references/craft.md` before designing. `references/study.md` says where th
 
 ## 1. Look, let the person choose
 
-**Look first**, as far as you can without asking: the shop's page, the menu, the product, past posts, reviews. Find out what people already like about it.
+**Look first**, as far as you can without asking: the shop's page, the menu, the product, past posts, reviews. No page is needed: a few photos, the logo and one true reason to come are enough (part 13 of `references/craft.md`). Find out what people already like about it.
 
-**Is it new?** A new product, branch or feature, or an event with a date, is a launch: use launch-video. A thing that has been there for a while is an advert.
+**Is it new?** A new product, branch or feature, or an event with a date, is a launch: use launch-video. A thing that has been there for a while is an advert. Something that cannot be bought yet is not: launch-video.
 
 ### Offer the directions that fit
 
@@ -42,7 +42,7 @@ Do not offer the choice when the request names it ("40 % off until Sunday", "a T
 
 ### Ask for what is still missing
 
-Together with the offer or with the ideas of part 3, not as a stop of its own, and only what you do not know: who should come or buy; the one thing they should do; photos, footage and logo; where it plays (that decides wide or tall, and how long); the address or link exactly as it should be written.
+Together with the offer or with the ideas of part 3, not as a stop of its own, and only what you do not know: who should come or buy; the one thing they should do; photos, footage and logo; where it plays (that decides wide or tall, and how long); the address or link exactly as it should be written; whether there should be a voice. For the voice, offer the four choices in part 1 of `references/voice.md` and make none before the answer.
 
 ## 2. The claims list
 

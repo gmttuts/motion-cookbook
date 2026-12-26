@@ -12,7 +12,7 @@
       "name": "motion-cookbook",
       "source": "./plugins/motion-cookbook",
       "description": "Eight film skills (launch video, SaaS explainer, knowledge explainer, showreel, logo animation, brand motion, advert, titles) and tested HyperFrames motion templates; read-only MCP included.",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "license": "Apache-2.0"
     }
   ]

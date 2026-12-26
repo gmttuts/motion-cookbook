@@ -1,8 +1,8 @@
-# Five directions and two rarer ones
+# Five directions and three rarer ones
 
 Read only the section that was chosen. It says what differs from `SKILL.md`; everything not mentioned here stays as written there.
 
-**Where this comes from** (December 2026). The directions join award categories, platform rules, textbooks on advertising and makers' practice, and were tried on 139 launch films of the study chosen at random: new in something known 62, a new thing 58, company news 4, teaser 3; 12 were adverts for things that were not new. The gallery holds almost only software, so A and B rest on films that were looked at, C and E on few, D, F and G on outside sources. Two people sorting the same 70 films agreed on 87 %. Lengths for A and B are the middle half of films rated 3 or better. Orders and shares are starting points, not measurements.
+**Where this comes from** (December 2026). The directions join award categories, platform rules, textbooks on advertising and makers' practice, and were tried on 139 launch films of the study chosen at random: new in something known 62, a new thing 58, company news 4, teaser 3; 12 were adverts for things that were not new. The gallery holds almost only software, so A and B rest on films that were looked at, C and E on few, D, F and G on outside sources, H on the films of the study that show no product screen and on trials. Two people sorting the same 70 films agreed on 87 %. Lengths for A and B are the middle half of films rated 3 or better. Orders and shares are starting points, not measurements.
 
 ## A. A new thing
 
@@ -10,6 +10,7 @@ Read only the section that was chosen. It says what differs from `SKILL.md`; eve
 
 - **What it is, within ten seconds**, in words a customer would use. Many films say what it changes and forget to say what it is.
 - Two to four things it does, no more; the rest belongs on the page.
+- **Not out yet, but may be seen:** same film, with "is coming" for "is here" and a way to be told at the end.
 - For a model, a library or a tool for developers, the proof is a real result, a real command, a real repository. A benchmark needs its name, its date and what it was compared with.
 
 ## B. New in something you know
@@ -98,11 +99,43 @@ Read only the section that was chosen. It says what differs from `SKILL.md`; eve
 ## G. Back this
 
 - **People back people.** Someone must be seen or heard saying who they are, what the money is for and how it will be made: supplied footage or a recorded voice. Without it, say that the film will be weaker.
-- Show the prototype as it is, working; mark every picture that is a drawing of what it will become.
+- Show the prototype as it is, working; mark every picture that is a drawing of what it will become. In December 2026 Kickstarter asked for a working prototype of hardware and product designs and did not allow photorealistic renderings of them; BackerKit asked not to show missing features with computer pictures or effects. If there is no prototype, make H instead, for another page.
 - Who, the thing working, why it matters, how it will be made and by when, what the backers get, what can go wrong, the ask.
 - 2 to 3 min for the page, and 60 to 90 s for the feed. The site's own rules come first; read them.
 - `measure.mjs` does not fit this kind of film; use only its sheet of frames.
 - **Check:** would you know what you get, when, and what happens if it fails?
+
+## H. An idea, not built yet
+
+The film lets people see what the idea would change, and says openly that it does not exist. It is for finding the first users, a partner, an investor, a team, or for learning whether anyone cares.
+
+**Needs three sentences from the person:** who has the trouble and at which moment; what is different afterwards; what the viewer should do now (write, sign up, meet, answer; not needed when the film opens a talk). The third needs a real address; ask for it, and put [address] in its place until it comes. If one of the first two is missing, ask for it; without questions, choose the most ordinary case, and put it first in your list of assumptions.
+
+**Four ways to carry it.** Take the three ideas of part 2 of `SKILL.md` from different rows. This table takes the place of the one in part 3 there:
+
+| | Made of | Choose it when | Danger |
+|---|---|---|---|
+| **The moment** | One person or thing, one exact moment of the trouble; the same moment again, changed | People know the trouble from their own day | Showing the trouble for half of the film |
+| **A likeness** | A familiar thing that behaves as the idea would: a sieve, a key, a conductor and an orchestra | The idea cannot be seen: data, matching, trust, automation | A pretty picture that explains nothing. Say aloud: "it is like … because …" |
+| **One simple shape** | A dot, a line or a card that lives through the story and becomes the name | There is a name or a mark; the idea is one action (join, sort, pass on) | Shapes that only float |
+| **Drawn screens** | One or two controls, large, marked as a concept | People will ask "but what would I press?" | Looking finished: part 13 of `references/craft.md` |
+
+- **What it would be, in one plain sentence, that starts before a quarter of the film is over** (after 8 s in 40, after 12 s in 60), over a picture that already does it. "An app that tells your neighbours what is left over" and not "Rethinking food".
+- One use, not five. An idea with five uses sounds like none has been thought through.
+- "We want to build", "imagine", "what if". Never "does", "now", "order", "trusted by", a number of users, a saving in per cent, also when the person asks for it: part 13 of `references/craft.md` says what to offer instead.
+- **That it is an idea is said in the film**, in words large enough to read, before the thing to do: "Not built yet. Tell us if you want it."
+- No market figures unless the person gives the source; they belong into the talk, not into this film.
+- For investors the same film is the first minute of the talk: leave out the "write to us" and end on the name. Do not add an amount of money unless it was given.
+- 30 to 60 s. The middle half of the strong films without a filmed picture and without product screens ran from 20 to 59 s.
+
+| Part | Share |
+|---|---|
+| The moment, exact | 20 % |
+| What it would be: the sentence and the carrier acting it out | 20 % |
+| The same moment, changed | 35 % |
+| "It is an idea", what to do, name | 25 % |
+
+- **Check:** can a viewer say who it is for, what it would do, and that it does not exist yet? If they ask where to download it, the film is wrong.
 
 ## One more thing: previews for app stores
 

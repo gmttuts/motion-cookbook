@@ -1,0 +1,160 @@
+<!doctype html>
+<html
+  lang="vi"
+  data-composition-variables='[
+    {"id":"lang","type":"enum","label":"Ngôn ngữ / Language","default":"vi","options":[{"value":"vi","label":"Tiếng Việt"},{"value":"en","label":"English"}]},
+    {"id":"brand","type":"string","label":"Tên thương hiệu / Brand name","default":"Tiệm Bánh Mây"},
+    {"id":"accent","type":"color","label":"Màu nhấn / Accent","default":"#e8503a"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Be Vietnam Pro, OFL-1.1 (assets/fonts/BeVietnamPro-OFL.txt). Latin + Vietnamese subsets of each weight. */
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; src: url("assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+      /* Scope everything to this composition (not :root, html or #root), so it also works mounted as a block. */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; }
+      [data-composition-id="main"] { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Be Vietnam Pro", sans-serif; }
+      /* Word masks: 0.32em above for stacked marks (Ẩ, Ỗ), 0.2em below for the dot below. */
+      .m { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.32em 0.06em 0.2em; margin: -0.32em -0.06em -0.2em; }
+      .m > span { display: inline-block; }
+      [data-composition-id="main"] { --accent: #e8503a; background: linear-gradient(#8fd0e6 0%, #cdeaf0 34%, #fdeecb 52%); color: #2a1a3a; }
+      #sun { position: absolute; left: 870px; top: 96px; width: 150px; height: 150px; border-radius: 50%; background: #ffcf56; }
+      #hills { position: absolute; left: -200px; top: 330px; width: 2320px; height: 260px; }
+      #view { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 50% 34%; }
+      #world { position: absolute; left: 960px; top: 900px; width: 0; height: 0; transform-style: preserve-3d; }
+      /* The road's edges never move on screen, so ground and road are one flat drawing; only the dashes travel. */
+      #ground { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .dash { position: absolute; left: -10px; top: 0; width: 20px; height: 170px; background: #e3bf78; transform-origin: 50% 0; }
+      /* Everything standing on the ground is a flat paper cut-out facing the camera. */
+      .up { position: absolute; bottom: 0; transform-origin: 50% 100%; }
+      .up svg { display: block; overflow: visible; }
+      .stop { width: 1500px; height: 760px; left: -750px; }
+      .stop .year { position: absolute; font-size: 270px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: #4b2c82; top: 0; white-space: nowrap; }
+      .stop .what { position: absolute; top: 290px; width: 640px; font-size: 62px; font-weight: 800; line-height: 1.32; letter-spacing: -0.01em; word-spacing: 0.05em; text-wrap: balance; }
+      .stop .what span { display: inline; padding: 6px 18px 4px; background: #fffaf0; box-decoration-break: clone; -webkit-box-decoration-break: clone; border-radius: 10px; }
+      .stop svg { position: absolute; bottom: 0; }
+      .a .year, .a .what { left: 0; }
+      .a svg { right: 0; }
+      .b .year, .b .what { left: 820px; }
+      .b svg { left: 0; }
+      #brand { position: absolute; left: 64px; top: 56px; padding: 14px 36px 12px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 40px; font-weight: 800; line-height: 1.35; }
+      #sample { position: absolute; right: 64px; top: 60px; padding: 10px 26px 8px; border-radius: 999px; background: #fffaf0; font-size: 28px; font-weight: 600; line-height: 1.4; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+      <div id="sun"></div>
+      <svg data-layout-allow-overflow id="hills" viewBox="0 0 2320 260" aria-hidden="true"><path d="M0 260V150Q160 20 330 120T700 90Q860 0 1040 110T1430 80Q1600 10 1760 110T2100 90Q2220 40 2320 120V260Z" fill="#7dbf8a"/><path d="M0 260V200Q220 110 420 190T860 170Q1060 90 1260 180T1720 170Q1940 100 2320 190V260Z" fill="#8cc97a"/></svg>
+      <svg id="ground" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M0 366H1920V1080H0Z" fill="#9ccf6b"/><path d="M960 366 1477 1080H443Z" fill="#fff8e4"/><path d="M960 366 1442 1080H478Z" fill="#f6e3b8"/></svg>
+      <div id="view"><div id="world"></div></div>
+      <div id="brand" data-t="brand"></div>
+      <div id="sample" data-t="sample"></div>
+    </div>
+    <script>
+      const COPY = {
+        vi: { brand: "Tiệm Bánh Mây", sample: "Nội dung mẫu", stops: [["2016", "Một chiếc lò trong bếp nhà"], ["2019", "Mở tiệm đầu tiên"], ["2022", "Bánh lên đường giao tận nơi"], ["2026", "Ba tiệm, một công thức"]] },
+        en: { brand: "Tiệm Bánh Mây", sample: "Sample content", stops: [["2016", "One oven in a home kitchen"], ["2019", "The first shop opens"], ["2022", "Cakes hit the road"], ["2026", "Three shops, one recipe"]] },
+      };
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const lang = vars.lang === "en" ? "en" : "vi";
+      const copy = COPY[lang];
+      const nfc = (s) => String(s).normalize("NFC"); // decomposed marks split apart and miss the font subset
+      // This composition's own root: "main" standalone, the entry id once installed as a block.
+      const ROOT = document.querySelector('[data-composition-id="main"]');
+      const $ = (sel) => ROOT.querySelector(sel);
+      const $$ = (sel) => [...ROOT.querySelectorAll(sel)];
+      ROOT.lang = lang;
+      const setVar = (name, value) => { for (const el of [ROOT, ...ROOT.querySelectorAll(":scope > [data-hf-inner-root]")]) el.style.setProperty(name, value); };
+      if (vars.accent) setVar("--accent", vars.accent);
+      // Fill every [data-t] from COPY (or the variable of the same name); [data-w] also gets one mask per word.
+      for (const el of $$("[data-t]")) {
+        const text = nfc(vars[el.dataset.t] || copy[el.dataset.t]).trim();
+        if (!("w" in el.dataset)) { el.textContent = text; continue; }
+        el.textContent = "";
+        text.split(/\s+/).forEach((word, i) => {
+          if (i) el.append(" ");
+          const mask = document.createElement("span"), inner = document.createElement("span");
+          mask.className = "m"; mask.dataset.layoutAllowOverflow = ""; inner.textContent = word; mask.append(inner); el.append(mask);
+        });
+      }
+      const GAP = 2600, world = $("#world");
+      const stand = (html, x, z, cls = "") => {
+        const d = document.createElement("div");
+        d.className = `up ${cls}`; d.innerHTML = html; d.dataset.layoutAllowOverflow = "";
+        d.style.transform = `translate3d(${x}px, 0px, ${-z}px)`;
+        world.append(d);
+        return d;
+      };
+      const shadow = (x, w) => `<ellipse cx="${x}" cy="0" rx="${w}" ry="10" fill="#2a1a3a" opacity="0.2"/>`;
+      const shop = (x, w, h, wall, awn) => {
+        let s = `<rect x="${x}" y="${-h}" width="${w}" height="${h}" rx="10" fill="${wall}"/><rect x="${x + w * 0.08}" y="${-h * 0.5}" width="${w * 0.46}" height="${h * 0.36}" rx="8" fill="#ffe39a"/><rect x="${x + w * 0.64}" y="${-h * 0.52}" width="${w * 0.27}" height="${h * 0.52}" rx="8" fill="#5b3350"/><circle cx="${x + w * 0.69}" cy="${-h * 0.25}" r="7" fill="#ffcf56"/>`;
+        const n = 6, sw = (w + 40) / n;
+        for (let i = 0; i < n; i++) s += `<path d="M${x - 20 + i * sw} ${-h * 0.72}h${sw}v${h * 0.13}a${sw / 2} ${sw / 2} 0 0 1 ${-sw} 0Z" fill="${i % 2 ? "#fffaf0" : awn}"/>`;
+        for (let i = 0; i < 3; i++) s += `<path d="M${x + w * (0.13 + i * 0.14)} ${-h * 0.15}q0-${h * 0.1} ${w * 0.05}-${h * 0.1}t${w * 0.05} ${h * 0.1}Z" fill="#c9793a"/>`;
+        return s + `<rect x="${x + w * 0.2}" y="${-h * 0.94}" width="${w * 0.6}" height="${h * 0.15}" rx="${h * 0.07}" fill="${awn}"/><path d="M${x + w * 0.42} ${-h * 0.84}a16 16 0 0 1 4-30 24 24 0 0 1 44-4 18 18 0 0 1 10 34Z" fill="#fff"/>`;
+      };
+      const ART = [
+        // An oven on a kitchen counter
+        shadow(0, 330) + `<rect x="-310" y="-190" width="620" height="190" rx="14" fill="#f3b562"/><path d="M-310-140H310" stroke="#d9913d" stroke-width="8"/><rect x="-340" y="-216" width="680" height="34" rx="14" fill="#fffaf0"/><rect x="-250" y="-520" width="430" height="304" rx="30" fill="var(--accent)"/><rect x="-214" y="-440" width="290" height="184" rx="18" fill="#3b1f33"/><rect class="heat" x="-200" y="-426" width="262" height="156" rx="12" fill="#ff9d3c"/><path d="M-160-290q0-74 90-74t90 74Z" fill="#c9793a"/><path d="M-160-290q0-74 90-74" fill="none" stroke="#f0b06a" stroke-width="12"/><circle cx="128" cy="-410" r="22" fill="#fffaf0"/><circle cx="128" cy="-344" r="22" fill="#fffaf0"/><path d="M220-216v-70h70v70q0 0-35 0Z" fill="#7fb7d6"/><path d="M236-286q0-70 20-96M258-286q10-60 36-80" stroke="#7a5233" stroke-width="9" stroke-linecap="round" fill="none"/>`,
+        shadow(0, 330) + shop(-300, 600, 560, "#8b5fbf", "var(--accent)"),
+        // A delivery bike
+        shadow(0, 330) + `<circle cx="-200" cy="-96" r="96" fill="#3b1f33"/><circle cx="-200" cy="-96" r="62" fill="#fffaf0"/><circle cx="220" cy="-96" r="96" fill="#3b1f33"/><circle cx="220" cy="-96" r="62" fill="#fffaf0"/><path d="M-250-150Q-230-250-110-250H20L70-140H160Q170-250 130-380" fill="none" stroke="var(--accent)" stroke-width="54" stroke-linejoin="round" stroke-linecap="round"/><path d="M70-396H176" stroke="#3b1f33" stroke-width="26" stroke-linecap="round"/><rect x="-150" y="-306" width="170" height="44" rx="22" fill="#3b1f33"/><rect x="-330" y="-520" width="230" height="230" rx="18" fill="#ffcf56"/><path d="M-330-440H-100" stroke="#e8a92c" stroke-width="10"/><path d="M-258-380a26 26 0 0 1 6-50 40 40 0 0 1 74-6 30 30 0 0 1 16 56Z" fill="#fff"/><circle cx="196" cy="-300" r="30" fill="#ffe39a"/>`,
+        shadow(0, 400) + shop(-390, 330, 380, "#f08a5d", "#2f7a9b") + shop(60, 330, 380, "#4aa79a", "#ffb52e") + shop(-190, 380, 520, "#8b5fbf", "var(--accent)"),
+      ];
+      copy.stops.forEach(([year, what], i) => {
+        const left = i % 2 === 0, el = stand(`<div class="year">${year}</div><div class="what"><span></span></div><svg width="720" height="640" viewBox="-400 -640 800 640" aria-hidden="true">${ART[i]}</svg>`, 0, 900 + i * GAP, `stop ${left ? "a" : "b"}`);
+        el.id = `stop${i}`;
+        el.querySelector(".what span").textContent = nfc(what);
+      });
+      for (let z = 11600; z > -500; z -= 380) {
+        const d = document.createElement("div");
+        d.className = "dash"; d.style.transform = `translate3d(0px, 0px, ${-z}px) rotateX(90deg)`;
+        world.append(d);
+      }
+      // Trees and little houses crowd both sides of the road.
+      let seed = 5;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+      const tree = (c, d) => `<svg width="300" height="460" viewBox="-150 -460 300 460" aria-hidden="true">${shadow(0, 90)}<rect x="-16" y="-160" width="32" height="160" fill="#8a5a3b"/><circle cy="-270" r="140" fill="${c}"/><path d="M0-410a140 140 0 0 1 0 280Z" fill="${d}"/></svg>`;
+      const pine = `<svg width="260" height="520" viewBox="-130 -520 260 520" aria-hidden="true">${shadow(0, 80)}<rect x="-14" y="-90" width="28" height="90" fill="#8a5a3b"/><path d="M0-510 90-310H50L120-190H70L130-70H-130L-70-190H-120L-50-310H-90Z" fill="#3f8f6b"/><path d="M0-510 90-310H50L120-190H70L130-70H0Z" fill="#357a5c"/></svg>`;
+      const house = (c) => `<svg width="380" height="400" viewBox="-190 -400 380 400" aria-hidden="true">${shadow(0, 180)}<rect x="-150" y="-230" width="300" height="230" fill="${c}"/><path d="M-185-220 0-390 185-220Z" fill="#a8432f"/><rect x="-100" y="-160" width="74" height="74" fill="#ffe39a"/><rect x="24" y="-150" width="76" height="150" fill="#5b3350"/></svg>`;
+      for (let z = 11400; z > -300; z -= 300) for (const s of [-1, 1]) {
+        const k = rnd(), h = k < 0.42 ? tree("#6fb95a", "#5ca44b") : k < 0.6 ? tree("#f3a24b", "#e08a34") : k < 0.86 ? pine : house(["#f7d08a", "#e58aa0", "#7fb7d6"][Math.floor(rnd() * 3)]);
+        stand(h, s * (1080 + rnd() * 1700) - 150, z + rnd() * 200);
+      }
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // String targets resolve inside this composition only, not the host page.
+      gsap.context(() => {
+        // Words rise from far enough below that no stacked mark shows early.
+        const rise = (sel, at, stagger = 0.07, duration = 0.8) => tl.fromTo(sel + " .m > span", { yPercent: 155 }, { yPercent: 0, duration, ease: "expo.out", stagger }, at);
+        // The camera drives to each year, slows down to read it, then passes it.
+        const at = (i) => 900 + i * GAP - 90;
+        tl.fromTo("#world", { z: at(0) - 900 }, { z: at(0), duration: 1.3, ease: "power3.out" }, 0);
+        [1, 2, 3].forEach((i) => tl.to("#world", { z: at(i), duration: 1.5, ease: "power2.inOut" }, i * 2.75));
+        tl.to("#world", { z: at(3) + 40, duration: 2.2, ease: "sine.out" }, 9.78);
+        [0, 1, 2, 3].forEach((i) => {
+          const t = i * 2.75, exit = (i + 1) * 2.75;
+          tl.fromTo(`#stop${i} .year`, { y: 60, scale: 0.6 }, { y: 0, scale: 1, transformOrigin: "50% 100%", duration: 0.7, ease: "back.out(1.5)" }, t + (i ? 0.75 : 0.1))
+            .fromTo(`#stop${i} svg`, { scaleY: 0.2, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "back.out(1.4)" }, t + (i ? 0.6 : 0));
+          if (i) tl.fromTo(`#stop${i}`, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, t + 0.55);
+          if (i < 3) tl.to(`#stop${i}`, { opacity: 0, duration: 0.22, ease: "power1.in" }, exit + 0.3);
+        });
+        tl.fromTo(".heat", { opacity: 0.6 }, { opacity: 1, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0)
+          .fromTo("#hills", { x: 40 }, { x: -40, duration: 12, ease: "none" }, 0)
+          .fromTo("#sun", { y: 40 }, { y: -20, duration: 12, ease: "sine.out" }, 0);
+      }, ROOT);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

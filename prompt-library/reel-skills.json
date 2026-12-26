@@ -1,0 +1,951 @@
+{
+ "source": {
+  "id": "reel-skills",
+  "name": "Reel Skills",
+  "url": "https://github.com/satyaxbt/reel-skills",
+  "author": "satyaxbt and the reel-skills contributors",
+  "license": "MIT",
+  "license_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/LICENSE",
+  "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+  "attribution": "From satyaxbt/reel-skills, MIT, © 2026 reel-skills contributors",
+  "snapshot": {
+   "date": "2026-12-26",
+   "commit": "abb8f8b0849714fe220bf7a8c49b4e00b6e96079"
+  },
+  "notes": "25 of the vertical looks: all charts, all interface and type looks, and six more. The prompts are ours, written from each look's own guide (SKILL.md, MIT) and checked against its storyboard, in English and Vietnamese with Claude Sonnet 5.6. The films are the author's own; all of them tell the same rocket story so that looks can be compared. three.js r160 and pixelfx inside the repository are MIT.",
+  "rank": 2.7
+ },
+ "items": [
+  {
+   "id": "rs-bar-race",
+   "title": {
+    "en": "Bar chart race",
+    "vi": "Cuộc đua biểu đồ cột"
+   },
+   "summary": {
+    "en": "Coloured bars overtake each other on off-white paper while a huge faded year ticks by. Suits rankings that change over time.",
+    "vi": "Các cột màu vượt nhau trên nền giấy trắng ngà, số năm mờ cỡ lớn nhảy dần. Hợp bảng xếp hạng thay đổi theo thời gian."
+   },
+   "prompt": {
+    "orig": "# Bar chart race\n\nA flat, printed-looking ranking race where bars swap places step by step.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: A rounded picture strip on top that works like a live feed of the story, up to six solid bars with rounded ends below, one white icon inside each bar, the value riding the bar end, and a huge pale year or clock bottom right.\n- Palette: #f6f3ec paper; #1c1b22 ink and caption plate; bar colours #ff8a2a, #38b6e8, #7a5cff, #19b37b, #e24a5a. Each item keeps its colour whatever its rank.\n- Type: Arial Black for the big year and strip labels, Bahnschrift bold for bar labels and values, or other fonts with Vietnamese letters. Captions sit on a dark plate with key words highlighted.\n- Camera: Fixed view with a slow 2% push in each scene.\n- Movement: Values and ranks ease smoothly between key steps, bars glide past each other with a slight spring, the year steps every 0.5 to 0.8 s. Hard cuts, the race never stops.\n- Shot rhythm: Six scenes of about 4 seconds: the question and the starting line; one comparison shown as two big bars; the first moves; an overtake; one bar collapses or leaves at a turning point; the final ranking, winner outlined with a badge, then a hold.\n- Sound: A pulsing bass at 124 beats per minute, ticks on key words, a thud at the turning point.\n- Avoid: Fewer than 3 items or 6 time steps, more than about 12 steps per 15 seconds, more than 6 bars, re-sorting every frame (bars jitter). Use only real figures I give you or you can cite, with a source line on screen.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `bar-race`: read `styles/data-and-charts/bar-race/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Cuộc đua biểu đồ cột\n\nCuộc đua thứ hạng kiểu in phẳng, các cột đổi chỗ từng bước.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Phía trên là một dải hình bo góc kể chuyện như màn hình trực tiếp; bên dưới tối đa sáu cột đặc đầu bo tròn, mỗi cột có một biểu tượng trắng, giá trị chạy theo đầu cột; góc dưới phải là năm hoặc đồng hồ cỡ rất lớn, màu nhạt.\n- Bảng màu: #f6f3ec giấy; #1c1b22 mực và nền phụ đề; màu cột #ff8a2a, #38b6e8, #7a5cff, #19b37b, #e24a5a. Mỗi đối tượng giữ nguyên một màu dù đứng hạng nào.\n- Chữ: Arial Black cho số năm lớn và nhãn trên dải hình, Bahnschrift đậm cho nhãn cột và giá trị, hoặc phông khác có đủ chữ tiếng Việt. Phụ đề nằm trên nền tối, từ khóa được tô màu.\n- Máy quay: Đứng yên, mỗi cảnh đẩy vào chậm 2%.\n- Chuyển động: Giá trị và thứ hạng chuyển mượt giữa các mốc, cột lướt qua nhau với chút nảy, số năm nhảy mỗi 0.5 đến 0.8 s. Cắt thẳng, cuộc đua không bao giờ dừng.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: câu hỏi và vạch xuất phát; một phép so sánh bằng hai cột lớn; những chuyển động đầu tiên; một cú vượt; một cột tụt hẳn hoặc rời đi ở điểm ngoặt; thứ hạng cuối, cột thắng được viền và gắn nhãn số, rồi giữ hình.\n- Âm thanh: Tiếng bass đập 124 nhịp mỗi phút, tiếng tick ở từ khóa, tiếng thịch ở điểm ngoặt.\n- Tránh: Dưới 3 đối tượng hoặc dưới 6 mốc thời gian, hơn khoảng 12 bước trong 15 giây, quá 6 cột, sắp lại thứ hạng ở từng khung hình (cột sẽ giật). Chỉ dùng số liệu thật do tôi đưa hoặc bạn dẫn được nguồn, có dòng ghi nguồn trên hình.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `bar-race`: đọc `styles/data-and-charts/bar-race/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/data-and-charts/bar-race/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "charts"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D bar race with a small picture strip and a ghost clock",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-data-3d",
+   "title": {
+    "en": "Matte 3D data blocks",
+    "vi": "Khối số liệu 3D mặt mờ"
+   },
+   "summary": {
+    "en": "Painted-wood bars grow on a soft lavender floor under warm light, like a museum model. Suits comparing a few sizes with a tactile feel.",
+    "vi": "Cột như gỗ sơn mọc lên trên sàn tím nhạt dưới nắng ấm, giống mô hình bảo tàng. Hợp so sánh vài độ lớn một cách sờ được."
+   },
+   "prompt": {
+    "orig": "# Matte 3D data blocks\n\nNumbers become solid objects with weight and shadow.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Extruded bars and stacked slabs on a pale floor, one friendly 3D object from my topic standing among them and interacting, value labels on top of each bar facing the camera.\n- Palette: #e9e4f5 floor; #ff7a59 coral; #5b6cff blue; #22c3a6 teal; #2b2250 dark ink; #5fc6ff light blue; #ffa23f orange. One meaning per colour.\n- Type: Bahnschrift bold, or another font with Vietnamese letters; labels drawn flat on top of the 3D so they stay sharp.\n- Camera: Narrow lens, low angle, drifting about 6 degrees per scene and never past 10.\n- Movement: Bars grow from zero with a staggered ease-out; slabs drop and stack; a block can break off and tumble. New scenes rise like pages in 0.4 s. One warm sun from upper left, one soft shadow, no textures.\n- Shot rhythm: Six scenes of about 4 seconds: an empty chart floor with the question; a stack of slabs showing a share; one bar pushing my object upward; two rows growing in a wave; a row stepping down as something drops away; a ring of bars around a globe or central object, then hold.\n- Sound: A pulse at 100 beats per minute, pops as bars land, a coin sound on the key figure.\n- Avoid: Small differences that must be read exactly (perspective distorts them), textures, extra lights, turning the camera more than 10 degrees. Use only real figures, with a source line on screen.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `data-3d`: read `styles/data-and-charts/data-3d/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Khối số liệu 3D mặt mờ\n\nCon số biến thành vật thể có khối lượng và bóng đổ.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Cột khối và các tấm xếp chồng trên sàn nhạt, một vật 3D dễ thương lấy từ chủ đề của tôi đứng giữa và tương tác với chúng, nhãn giá trị đặt trên đầu cột, quay mặt về máy quay.\n- Bảng màu: #e9e4f5 sàn; #ff7a59 san hô; #5b6cff xanh dương; #22c3a6 xanh ngọc; #2b2250 mực đậm; #5fc6ff xanh nhạt; #ffa23f cam. Mỗi màu một ý nghĩa.\n- Chữ: Bahnschrift đậm, hoặc phông khác có đủ chữ tiếng Việt; nhãn vẽ phẳng đè lên cảnh 3D để luôn sắc nét.\n- Máy quay: Ống kính hẹp, góc thấp, trôi khoảng 6 độ mỗi cảnh và không bao giờ quá 10 độ.\n- Chuyển động: Cột mọc từ số không, lần lượt và chậm dần khi tới; tấm rơi xuống xếp chồng; một khối có thể tách ra lăn xuống. Cảnh mới nâng lên như trang giấy trong 0.4 s. Một nắng ấm từ trên trái, một bóng mềm, không vân bề mặt.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: sàn biểu đồ trống kèm câu hỏi; chồng tấm cho thấy một tỷ lệ; một cột đội vật thể lên cao; hai hàng cột mọc thành sóng; hàng cột thấp dần khi có phần rơi đi; vòng cột quanh địa cầu hoặc vật trung tâm, rồi giữ hình.\n- Âm thanh: Nhịp đập 100 nhịp mỗi phút, tiếng pop khi cột đáp, tiếng đồng xu ở con số chính.\n- Tránh: Những chênh lệch nhỏ cần đọc chính xác (phối cảnh làm méo), vân bề mặt, thêm đèn, xoay máy quay quá 10 độ. Chỉ dùng số liệu thật, có dòng ghi nguồn trên hình.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `data-3d`: đọc `styles/data-and-charts/data-3d/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/data-and-charts/data-3d/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "three",
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "charts"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js scene with 2D captions on Canvas",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-kinetic-black",
+   "title": {
+    "en": "Big type on black",
+    "vi": "Chữ khổng lồ trên nền đen"
+   },
+   "summary": {
+    "en": "Huge white words land one by one on pure black, with one orange-red accent. Suits hooks and explainers that need no pictures.",
+    "vi": "Chữ trắng cỡ rất lớn đáp từng từ trên nền đen tuyền, nhấn một màu đỏ cam. Hợp câu mở đầu và giải thích không cần hình."
+   },
+   "prompt": {
+    "orig": "# Big type on black\n\nWords do what they mean: they fall, lean, break apart or circle.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Pure black, very large condensed capitals, a vertical stack of letters that can act as an object with three small triangles as tip and fins, a thin progress line along the bottom.\n- Palette: #000000 page; #ffffff letters; #ff4b2b the one accent for what matters; #6b6b70 secondary text.\n- Type: Impact from large to giant, or another heavy condensed font with Vietnamese letters; leave room above capitals for accent marks.\n- Camera: Fixed view with a slow 2% push; size and position of words make the depth.\n- Movement: Each word enters on its timing (scale 0.9 to 1, fade in over 4 to 6 frames), older lines dim to 30%. Hard cuts on the beat.\n- Shot rhythm: Six scenes of about 4 seconds: a stacked key word and a giant question mark; a huge number while letters fill with colour; a word that slams down with a short shake; the stack tipping over as a word slides in; letters dropping away; one word inside a ring of repeated text, then hold.\n- Sound: Big drums at 96 beats per minute, a thud on each key word, a boom on cuts.\n- Avoid: Topics that need a picture to make sense, more than two emphasised lines at once, a different entrance for every word, extra colours.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `kinetic-black`: read `styles/data-and-charts/kinetic-black/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Chữ khổng lồ trên nền đen\n\nChữ làm đúng nghĩa của nó: rơi, nghiêng, vỡ ra hoặc chạy vòng.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Đen tuyền, chữ in hoa hẹp cỡ rất lớn, một cột chữ xếp dọc có thể đóng vai vật thể nhờ ba tam giác nhỏ làm mũi và cánh, vạch tiến độ mảnh ở đáy.\n- Bảng màu: #000000 nền; #ffffff chữ; #ff4b2b màu nhấn duy nhất cho điều quan trọng; #6b6b70 chữ phụ.\n- Chữ: Impact từ lớn đến khổng lồ, hoặc phông đậm hẹp khác có đủ chữ tiếng Việt; chừa chỗ phía trên chữ hoa cho dấu.\n- Máy quay: Đứng yên, đẩy vào chậm 2%; cỡ và vị trí chữ tạo chiều sâu.\n- Chuyển động: Mỗi từ vào đúng thời điểm (phóng từ 0.9 lên 1, hiện dần trong 4 đến 6 khung hình), dòng cũ mờ còn 30%. Cắt thẳng theo nhịp.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: từ khóa xếp dọc và dấu hỏi khổng lồ; một con số lớn trong khi các chữ cái đầy màu dần; một từ dập xuống kèm rung ngắn; cột chữ ngả nghiêng khi một từ trượt vào; các chữ cái rụng đi; một từ nằm giữa vòng chữ lặp lại, rồi giữ hình.\n- Âm thanh: Trống lớn 96 nhịp mỗi phút, tiếng thịch ở mỗi từ khóa, tiếng boom khi cắt cảnh.\n- Tránh: Chủ đề phải có hình mới hiểu, hơn hai dòng nhấn mạnh cùng lúc, mỗi từ một kiểu xuất hiện, thêm màu khác.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `kinetic-black`: đọc `styles/data-and-charts/kinetic-black/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/data-and-charts/kinetic-black/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "kinetic-type"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D type animation on black",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-line-graph",
+   "title": {
+    "en": "Line that draws the story",
+    "vi": "Đường biểu đồ kể chuyện"
+   },
+   "summary": {
+    "en": "A glowing line draws itself across a navy chart, dots open small white notes and a big number counts up. Suits prices, growth, history.",
+    "vi": "Đường sáng tự vẽ trên biểu đồ xanh đêm, chấm mốc mở ghi chú trắng, con số lớn đếm lên. Hợp giá cả, tăng trưởng, lịch sử."
+   },
+   "prompt": {
+    "orig": "# Line that draws the story\n\nA newsroom chart that narrates while it draws.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Navy page, very faint grid, one accent line with a soft gradient under it, event dots with white callout cards of two lines at most, a large counting number top right, only the start and end of each axis labelled, a small flat drawing riding the tip of the line.\n- Palette: #0d1526 page; #22304d grid; #e8eefb ink; #ffb02e main line; #4fc3f7 second line; #ff5d5d the key event.\n- Type: Bahnschrift or another font with Vietnamese letters, with equal-width digits so the number does not jitter.\n- Camera: One fixed view of the chart, a slow 2% push per scene.\n- Movement: The line draws over about two thirds of each scene; a dot pops when the line reaches it and its card slides in 6 frames later. Charts slide left like report pages.\n- Shot rhythm: Six scenes of about 4 seconds: empty axes with a dashed goal line and a question; a curve rising to one share; the first climb zoomed in; a second line joins; a sharp drop at a marked event; both lines complete with the headline number, then hold.\n- Sound: A relaxed beat at 92 per minute, a tick on key words, a soft swish per page.\n- Avoid: More than about four series, more than one accent per moment, crowded axis labels, unchecked data. Every number must be real, with a source line on screen.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `line-graph`: read `styles/data-and-charts/line-graph/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Đường biểu đồ kể chuyện\n\nBiểu đồ kiểu bản tin, vừa vẽ vừa kể.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Nền xanh đêm, lưới rất mờ, một đường màu nhấn có dải chuyển sắc mềm bên dưới, chấm sự kiện kèm thẻ trắng tối đa hai dòng, con số lớn đang đếm ở góc trên phải, chỉ ghi đầu và cuối mỗi trục, một hình vẽ phẳng nhỏ cưỡi đầu đường.\n- Bảng màu: #0d1526 nền; #22304d lưới; #e8eefb chữ; #ffb02e đường chính; #4fc3f7 đường thứ hai; #ff5d5d sự kiện then chốt.\n- Chữ: Bahnschrift hoặc phông khác có đủ chữ tiếng Việt, dùng chữ số rộng bằng nhau để con số không giật.\n- Máy quay: Một góc nhìn cố định vào biểu đồ, mỗi cảnh đẩy vào chậm 2%.\n- Chuyển động: Đường được vẽ trong khoảng hai phần ba mỗi cảnh; chấm bật lên khi đường chạm tới, thẻ trượt vào sau 6 khung hình. Biểu đồ trượt sang trái như lật trang báo cáo.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: trục trống với vạch mục tiêu nét đứt và câu hỏi; đường cong lên tới một tỷ lệ; đoạn đi lên đầu tiên được phóng to; đường thứ hai nhập cuộc; cú rơi thẳng ở một mốc đánh dấu; hai đường hoàn tất cùng con số chính, rồi giữ hình.\n- Âm thanh: Nhịp thư thả 92 mỗi phút, tiếng tick ở từ khóa, tiếng vút nhẹ khi sang trang.\n- Tránh: Hơn khoảng bốn chuỗi số liệu, nhiều hơn một màu nhấn trong một lúc, nhãn trục dày đặc, số chưa kiểm chứng. Mọi con số phải là số thật, có dòng ghi nguồn trên hình.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `line-graph`: đọc `styles/data-and-charts/line-graph/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/data-and-charts/line-graph/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "charts"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D line chart with callout cards",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-map-route",
+   "title": {
+    "en": "Glowing route on a dark map",
+    "vi": "Lộ trình sáng trên bản đồ tối"
+   },
+   "summary": {
+    "en": "A neon route draws across a dark map, pins pop and a status card updates. Suits journeys, supply chains and anything with a path.",
+    "vi": "Đường đi màu neon tự vẽ trên bản đồ tối, ghim bật lên, thẻ trạng thái cập nhật. Hợp hành trình, chuỗi cung ứng, mọi thứ có đường đi."
+   },
+   "prompt": {
+    "orig": "# Glowing route on a dark map\n\nYour story as turn-by-turn navigation.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Dark sea and low-contrast land, a faint grid of map lines, one neon route with round ends and a soft glow, white rounded cards and no more than four labels, a status bar on top like a travel app.\n- Palette: #0b1220 sea; #18233a land; #2c3d60 coast; #39ffb6 route; #ffb547 drop-off points; #ffffff cards.\n- Type: Segoe UI or another font with Vietnamese letters; large status text.\n- Camera: Map zoom is the camera: close on the start, wider over the journey, the whole globe at the end; it follows the route head with a small lag.\n- Movement: The route draws at a steady speed, each pin pops when the line passes. Cards fade in; scenes crossfade over matching map in 0.3 s.\n- Shot rhythm: Six scenes of about 4 seconds: zoom to the start with a from-to card; a preparation card over the dimmed map; departure with a height or distance counter; the route heading out; a drop-off pin halfway; the map curling into a globe with the arrival card, then hold.\n- Sound: A relaxed beat at 96 per minute, a blip on key words, a swish on map moves.\n- Avoid: Claiming exact borders without a real map source, maps whose licence you have not checked (draw an abstract one instead), more than four labels.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `map-route`: read `styles/data-and-charts/map-route/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Lộ trình sáng trên bản đồ tối\n\nCâu chuyện của bạn như đang được dẫn đường từng chặng.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Biển tối, đất liền tương phản thấp, lưới kinh vĩ mờ, một lộ trình neon đầu tròn có quầng sáng mềm, thẻ trắng bo góc và không quá bốn nhãn, thanh trạng thái phía trên như ứng dụng du lịch.\n- Bảng màu: #0b1220 biển; #18233a đất; #2c3d60 bờ biển; #39ffb6 lộ trình; #ffb547 điểm thả hàng, điểm rời; #ffffff thẻ.\n- Chữ: Segoe UI hoặc phông khác có đủ chữ tiếng Việt; chữ trạng thái cỡ lớn.\n- Máy quay: Độ phóng bản đồ đóng vai máy quay: sát điểm đầu, rộng dần theo chặng, cuối cùng là cả địa cầu; bám theo đầu đường hơi trễ một chút.\n- Chuyển động: Lộ trình vẽ đều tốc độ, ghim bật lên khi đường đi qua. Thẻ hiện dần; chuyển cảnh mờ chồng trên cùng bản đồ trong 0.3 s.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: phóng vào điểm xuất phát kèm thẻ đi từ đâu đến đâu; thẻ chuẩn bị trên bản đồ làm mờ; khởi hành với số đo độ cao hoặc quãng đường; lộ trình vươn đi; ghim điểm rời giữa đường; bản đồ cuộn thành địa cầu kèm thẻ đã tới nơi, rồi giữ hình.\n- Âm thanh: Nhịp thư thả 96 mỗi phút, tiếng bíp ở từ khóa, tiếng vút khi bản đồ chuyển.\n- Tránh: Khẳng định đường biên chính xác khi không có nguồn bản đồ thật, dùng bản đồ chưa rõ giấy phép (hãy vẽ bản đồ cách điệu), hơn bốn nhãn.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `map-route`: đọc `styles/data-and-charts/map-route/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/data-and-charts/map-route/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills",
+    "map"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D vector map with a glowing route",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-math-manim",
+   "title": {
+    "en": "Chalkboard math lecture",
+    "vi": "Bài giảng toán trên bảng tối"
+   },
+   "summary": {
+    "en": "Thin coloured lines and formulas draw themselves on a near-black board. Suits short proofs, physics and finance maths.",
+    "vi": "Nét màu mảnh và công thức tự vẽ trên bảng gần đen. Hợp chứng minh ngắn, vật lý và toán tài chính."
+   },
+   "prompt": {
+    "orig": "# Chalkboard math lecture\n\nA short proof where each quantity keeps one colour for the whole film.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Near-black board, thin outlines drawn on by length, axes, dashed construction lines, small point labels, one equation at a time with its terms coloured.\n- Palette: #101114 board; #f2f2ee ink; #f5c542, #58c4dd, #83c167, #fc6255, one for each quantity.\n- Type: Cambria, italic for variables, or another serif with Vietnamese letters; big enough for a phone.\n- Camera: Fixed view of the board with a slow 2% push per scene.\n- Movement: Write the axes, draw the shape, then light up each term as it is mentioned. Arrows grow, values count up, the result gets a box. Crossfade 0.4 s.\n- Shot rhythm: Six scenes of about 4 seconds: axes, an object in outline and the unknowns; a ratio that fills to its value; two arrows with the equation appearing above; a curve where one quantity splits into two parts; a graph with a step and the formula that explains it; a circle diagram landing on the answer, then hold.\n- Sound: A quiet slow beat at 78 per minute, a soft boom at the turning point.\n- Avoid: More than one equation on screen, changing a colour's meaning, tiny classroom-board text, viewers who skip formulas unless the formula is the hook. Check every formula and number.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `math-manim`: read `styles/data-and-charts/math-manim/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Bài giảng toán trên bảng tối\n\nMột phép chứng minh ngắn, mỗi đại lượng giữ một màu suốt phim.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Bảng gần đen, đường viền mảnh được vẽ dần theo chiều dài, trục tọa độ, nét đứt dựng hình, nhãn điểm nhỏ, mỗi lúc một phương trình với từng số hạng có màu.\n- Bảng màu: #101114 bảng; #f2f2ee mực; #f5c542, #58c4dd, #83c167, #fc6255, mỗi đại lượng một màu.\n- Chữ: Cambria, chữ nghiêng cho biến số, hoặc phông có chân khác có đủ chữ tiếng Việt; đủ to để đọc trên điện thoại.\n- Máy quay: Nhìn thẳng vào bảng, mỗi cảnh đẩy vào chậm 2%.\n- Chuyển động: Viết trục, vẽ hình, rồi làm sáng từng số hạng khi nhắc tới. Mũi tên dài ra, giá trị đếm lên, kết quả được đóng khung. Mờ chồng 0.4 s.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: hệ trục, vật thể nét viền và các ẩn số; một phân số đầy dần tới giá trị; hai mũi tên và phương trình hiện phía trên; đường cong nơi một đại lượng tách làm hai thành phần; đồ thị có bậc gãy kèm công thức giải thích; sơ đồ vòng tròn chốt đáp số, rồi giữ hình.\n- Âm thanh: Nhạc chậm, nhỏ 78 nhịp mỗi phút, tiếng boom êm ở điểm ngoặt.\n- Tránh: Hơn một phương trình trên màn hình, đổi ý nghĩa của màu, chữ li ti như trên bảng lớp, người xem vốn lướt qua công thức trừ khi công thức chính là câu mở đầu. Kiểm tra từng công thức và con số.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `math-manim`: đọc `styles/data-and-charts/math-manim/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/data-and-charts/math-manim/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D line drawing with colour-coded equations",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-probability-physics",
+   "title": {
+    "en": "Thousands of simulated paths",
+    "vi": "Hàng nghìn đường mô phỏng"
+   },
+   "summary": {
+    "en": "Clouds of glowing dots and fanning paths pile up into a chart of outcomes. Suits risk, chance and what-are-the-odds topics.",
+    "vi": "Đám chấm sáng và chùm quỹ đạo dồn lại thành biểu đồ kết quả. Hợp chủ đề rủi ro, may rủi, khả năng xảy ra."
+   },
+   "prompt": {
+    "orig": "# Thousands of simulated paths\n\nNothing is drawn by hand: everything is counted.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Black void, tiny square points and thin see-through lines that add up to brightness, one warm path that matters, small technical notes top left, meters and a final histogram.\n- Palette: #07070d void; #5a96ff ordinary runs; #ffc04d the run that matters; #4fc3ff second group; #ff6b57 accents; #6a7090 notes.\n- Type: Consolas or another monospaced font with Vietnamese letters; notes large enough to read.\n- Camera: Fixed view with a slow 2% push per scene.\n- Movement: A fixed-step simulation with motion trails and a fixed random seed; slow time as the pile forms. Crossfade 0.36 s.\n- Shot rhythm: Six scenes of about 4 seconds: thousands of points falling into the shape of my subject; a grid of 100 dots colouring up to a share; a spray of particles with two opposite arrows; many trial paths fanning out with one highlighted; part of the cloud drifting away as a meter rises; runs stacking into a histogram, the winning one marked, then hold.\n- Sound: A pulse at 108 per minute, a sparkle on the key result.\n- Avoid: Topics that need one exact number, ending on chaos instead of the chart, too many paths to render, no random seed. Say on screen that it is a simulation; use real inputs with a source line.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `probability-physics`: read `styles/data-and-charts/probability-physics/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Hàng nghìn đường mô phỏng\n\nKhông vẽ tay thứ gì: tất cả đều được đếm.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Nền đen sâu, chấm vuông li ti và đường mờ mảnh chồng lên nhau thì sáng, một đường màu ấm là đường đáng chú ý, ghi chú kỹ thuật nhỏ góc trên trái, thanh đo và biểu đồ phân bố ở cuối.\n- Bảng màu: #07070d nền; #5a96ff các lần chạy thường; #ffc04d lần chạy quan trọng; #4fc3ff nhóm thứ hai; #ff6b57 điểm nhấn; #6a7090 ghi chú.\n- Chữ: Consolas hoặc phông đơn cách khác có đủ chữ tiếng Việt; ghi chú đủ to để đọc.\n- Máy quay: Đứng yên, mỗi cảnh đẩy vào chậm 2%.\n- Chuyển động: Mô phỏng bước cố định, có vệt chuyển động và hạt giống ngẫu nhiên cố định; cho thời gian chậm lại khi đống kết quả hình thành. Mờ chồng 0.36 s.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: hàng nghìn chấm rơi vào đúng hình chủ thể của tôi; lưới 100 chấm tô dần tới một tỷ lệ; hạt phun ra kèm hai mũi tên ngược chiều; nhiều đường thử tỏa ra, một đường được làm nổi; một phần đám hạt trôi đi khi thanh đo tăng; kết quả chồng thành biểu đồ, cột thắng được đánh dấu, rồi giữ hình.\n- Âm thanh: Nhịp đập 108 mỗi phút, tiếng lấp lánh ở kết quả chính.\n- Tránh: Chủ đề cần một con số chính xác, kết thúc bằng cảnh hỗn loạn thay vì biểu đồ, quá nhiều đường không dựng nổi, không cố định hạt giống. Ghi rõ trên hình đây là mô phỏng; đầu vào là số thật, có dòng ghi nguồn.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `probability-physics`: đọc `styles/data-and-charts/probability-physics/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/data-and-charts/probability-physics/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "seeded particle simulation on Canvas 2D",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-stat-reveal",
+   "title": {
+    "en": "One giant number poster",
+    "vi": "Poster một con số khổng lồ"
+   },
+   "summary": {
+    "en": "A huge black number on bright yellow, with a crowd of small icons that makes its size felt. Suits a single surprising figure.",
+    "vi": "Con số đen cực lớn trên nền vàng tươi, cùng đám biểu tượng nhỏ giúp cảm nhận độ lớn. Hợp một số liệu gây bất ngờ."
+   },
+   "prompt": {
+    "orig": "# One giant number poster\n\nA billboard that does arithmetic with little icons.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Flat poster field, a number filling much of the width, one plain sentence under it, rows of identical solid icons from my topic, only the main one drawn in colour with an outline.\n- Palette: #f4d03f field; #1a1a1a number and crowd; #e8402a emphasis; #1f6feb second group; #fffaf0 main icon.\n- Type: Impact for the number and Segoe UI bold for the sentence, or fonts with Vietnamese letters.\n- Camera: Fixed view with a slow 2% push per scene.\n- Movement: The number counts up with an ease-out and lands with a tiny overshoot; icons fill rows left to right, highlighted ones pop. Each poster rises in 0.3 s.\n- Shot rhythm: Six scenes of about 4 seconds: the headline figure with one large icon; a share with 100 icons colouring one by one; a short word while the icons lift off or move; an angle or ratio as the crowd leans in a wave; a single digit while half the icons fall away; the closing figure with a globe or ring, then hold.\n- Sound: Big drums at 110 per minute, a boom when a number lands.\n- Avoid: Two or more competing numbers, a number smaller than 30% of the frame width, mixed icon shapes, counting longer than the sentence that introduces it. Check every figure and comparison and show a source line.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `stat-reveal`: read `styles/data-and-charts/stat-reveal/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Poster một con số khổng lồ\n\nTấm biển quảng cáo làm phép tính bằng những hình nhỏ.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Nền poster phẳng, con số chiếm phần lớn bề ngang, một câu dễ hiểu bên dưới, các hàng biểu tượng đặc giống hệt nhau lấy từ chủ đề của tôi, chỉ biểu tượng chính có màu và đường viền.\n- Bảng màu: #f4d03f nền; #1a1a1a số và đám biểu tượng; #e8402a nhấn mạnh; #1f6feb nhóm thứ hai; #fffaf0 biểu tượng chính.\n- Chữ: Impact cho con số và Segoe UI đậm cho câu giải thích, hoặc phông có đủ chữ tiếng Việt.\n- Máy quay: Đứng yên, mỗi cảnh đẩy vào chậm 2%.\n- Chuyển động: Con số đếm lên, chậm dần và đáp xuống hơi quá đà; biểu tượng lấp đầy từng hàng từ trái sang, cái được chọn bật lên. Mỗi tấm poster trồi lên trong 0.3 s.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: con số mở đầu với một biểu tượng lớn; một tỷ lệ với 100 biểu tượng đổi màu lần lượt; một từ ngắn khi các biểu tượng cất lên hoặc di chuyển; một góc hay tỷ số khi cả đám nghiêng thành sóng; một chữ số khi nửa số biểu tượng rơi đi; con số kết với địa cầu hoặc vòng tròn, rồi giữ hình.\n- Âm thanh: Trống lớn 110 nhịp mỗi phút, tiếng boom khi số đáp xuống.\n- Tránh: Hai con số trở lên tranh nhau, số hẹp hơn 30% bề ngang khung hình, biểu tượng mỗi cái một kiểu, đếm lâu hơn câu dẫn. Kiểm tra mọi con số và phép so sánh, có dòng ghi nguồn.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `stat-reveal`: đọc `styles/data-and-charts/stat-reveal/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/data-and-charts/stat-reveal/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "charts"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D flat poster with icon crowds",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-timeline-rail",
+   "title": {
+    "en": "Glowing vertical timeline",
+    "vi": "Trục thời gian dọc phát sáng"
+   },
+   "summary": {
+    "en": "A rail down the side scrolls from stop to stop, the current step glowing above its picture card. Suits histories and step-by-step lists.",
+    "vi": "Đường ray bên cạnh cuộn từ trạm này sang trạm khác, bước hiện tại sáng lên trên thẻ hình. Hợp lịch sử và danh sách từng bước."
+   },
+   "prompt": {
+    "orig": "# Glowing vertical timeline\n\nYour topic as a railway line with six stations.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Dark matte page, a thin rail on the left with glowing current dot, time stamp and step name beside it, a picture card with a thin border for the current step, faded previous and next steps.\n- Palette: #14110f page; #211c18 cards; #f3e9dc ink; #ff9d3d current stop; #8c7f70 past and future; #7cc8ff second accent.\n- Type: Consolas for times, Georgia for names, numbers and captions, or fonts with Vietnamese letters. Step names under 5 words.\n- Camera: The rail scrolls up one stop per scene with a 0.6 s ease, plus a slow 2% push.\n- Movement: The scroll is the transition, no cuts. The dot pulses once on arrival, past steps dim to 40%. Inside each card one small thing moves.\n- Shot rhythm: Six scenes of about 4 seconds, one station each: the starting point; getting ready, with a large figure; the first action with arrows; a change of direction drawn as a dotted arc; a split or handover; the destination, where the rail ends and holds.\n- Sound: A relaxed beat at 84 per minute, a tick on key words, a soft snap at each stop.\n- Avoid: Events with no clear order, more than 6 visible steps, scrolling without stopping, invented dates or times.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `timeline-rail`: read `styles/data-and-charts/timeline-rail/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Trục thời gian dọc phát sáng\n\nChủ đề của bạn thành một tuyến tàu có sáu ga.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Nền tối mờ, đường ray mảnh bên trái với chấm hiện tại phát sáng, mốc giờ và tên bước bên cạnh, thẻ hình viền mảnh cho bước đang nói, bước trước và sau mờ đi.\n- Bảng màu: #14110f nền; #211c18 thẻ; #f3e9dc chữ; #ff9d3d ga hiện tại; #8c7f70 quá khứ và tương lai; #7cc8ff màu nhấn phụ.\n- Chữ: Consolas cho mốc giờ, Georgia cho tên, con số và phụ đề, hoặc phông có đủ chữ tiếng Việt. Tên bước dưới 5 từ.\n- Máy quay: Đường ray cuộn lên một ga mỗi cảnh, chuyển êm 0.6 s, kèm đẩy vào chậm 2%.\n- Chuyển động: Cú cuộn chính là chuyển cảnh, không cắt. Chấm đập một nhịp khi tới nơi, bước đã qua mờ còn 40%. Trong mỗi thẻ có một thứ nhỏ chuyển động.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây, mỗi cảnh một ga: điểm bắt đầu; chuẩn bị, kèm một con số lớn; hành động đầu tiên có mũi tên; đổi hướng vẽ bằng cung chấm; tách đôi hoặc chuyển giao; đích đến, đường ray kết thúc và giữ hình.\n- Âm thanh: Nhịp thư thả 84 mỗi phút, tiếng tick ở từ khóa, tiếng khớp nhẹ ở mỗi ga.\n- Tránh: Các sự kiện không có thứ tự rõ, hơn 6 bước cùng hiện, cuộn liên tục không dừng, bịa ngày giờ.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `timeline-rail`: đọc `styles/data-and-charts/timeline-rail/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/data-and-charts/timeline-rail/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D scrolling rail with picture cards",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-versus",
+   "title": {
+    "en": "Head-to-head split screen",
+    "vi": "Màn hình chia đôi đối đầu"
+   },
+   "summary": {
+    "en": "Orange and blue halves slam together with a VS badge and bars for each side. Suits comparing two things on three measures.",
+    "vi": "Hai nửa cam và xanh dập vào nhau, huy hiệu VS và thanh đo mỗi bên. Hợp so sánh hai thứ theo ba tiêu chí."
+   },
+   "prompt": {
+    "orig": "# Head-to-head split screen\n\nEvery idea is split into two corners of a ring.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Two full flat colour fields cut by a thick black diagonal, a round badge in the middle, a capital heading per side, facing drawings, a small meter under each, captions on black plates.\n- Palette: #ff5a36 and #d93f1d left corner; #2451e6 and #1a3bb4 right corner; #111111 divider and plates; #ffd23f key words.\n- Type: Arial Black capitals fitted to each half, or another heavy font with Vietnamese letters.\n- Camera: Fixed view with a slow 2% push; halves slam in from both sides in 0.35 s.\n- Movement: Meters fill in turn, the winner of a row flashes once, whip pans of 0.34 s between scenes. No shadows, so both sides stay equal.\n- Shot rhythm: Six scenes of about 4 seconds: the two contenders; first measure; how the two relate, badge turning to an equals sign; second measure; third measure; the closing contrast, naming a winner only if the data does, then hold.\n- Sound: Big drums at 118 per minute, a hit when a winner is clear.\n- Avoid: Comparing more than two things, more than three measures, giving one side more space or polish, declaring an overall winner the data does not show. A comparison is a claim: use real numbers with a source line.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `versus`: read `styles/data-and-charts/versus/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Màn hình chia đôi đối đầu\n\nMỗi ý được chia thành hai góc võ đài.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Hai mảng màu phẳng phủ kín, ngăn bởi đường chéo đen dày, huy hiệu tròn ở giữa, mỗi bên một tiêu đề in hoa, hình vẽ quay mặt vào nhau, thanh đo nhỏ bên dưới, phụ đề trên nền đen.\n- Bảng màu: #ff5a36 và #d93f1d góc trái; #2451e6 và #1a3bb4 góc phải; #111111 đường ngăn và nền chữ; #ffd23f từ khóa.\n- Chữ: Arial Black in hoa co vừa từng nửa, hoặc phông đậm khác có đủ chữ tiếng Việt.\n- Máy quay: Đứng yên, đẩy vào chậm 2%; hai nửa dập vào từ hai phía trong 0.35 s.\n- Chuyển động: Thanh đo đầy lần lượt, bên thắng mỗi hàng nháy một lần, chuyển cảnh bằng cú lia nhanh 0.34 s. Không đổ bóng để hai bên ngang nhau.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: giới thiệu hai đối thủ; tiêu chí thứ nhất; quan hệ giữa hai bên, huy hiệu đổi thành dấu bằng; tiêu chí thứ hai; tiêu chí thứ ba; thế đối lập cuối, chỉ nêu bên thắng khi số liệu cho thấy vậy, rồi giữ hình.\n- Âm thanh: Trống lớn 118 nhịp mỗi phút, một cú đánh khi bên thắng đã rõ.\n- Tránh: So sánh hơn hai thứ, hơn ba tiêu chí, ưu ái một bên về diện tích hay độ trau chuốt, tuyên bố thắng chung cuộc khi số liệu không nói thế. So sánh là một khẳng định: dùng số thật, có dòng ghi nguồn.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `versus`: đọc `styles/data-and-charts/versus/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/data-and-charts/versus/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "charts"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D split screen with flat shapes",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-audio-viz",
+   "title": {
+    "en": "Sound ring visualiser",
+    "vi": "Vòng âm thanh nhảy theo nhạc"
+   },
+   "summary": {
+    "en": "A rainbow ring of bars pulses around a centre disc, with a waveform below. Suits music, podcasts and voice-led clips.",
+    "vi": "Vòng cột cầu vồng đập quanh đĩa giữa, bên dưới là đường sóng. Hợp nhạc, podcast và đoạn phim có lời đọc."
+   },
+   "prompt": {
+    "orig": "# Sound ring visualiser\n\nWhat you hear is the same data as what you see.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Deep navy, a circle of glowing round-ended bars with colour changing around it, a subject inside the disc, one oscilloscope line under the ring, a small beat counter on top.\n- Palette: #07071a background; #ff5fa2 low tones; #ffd23f middle; #5cd6ff high tones; #f4f2ff subject.\n- Type: Consolas for the counter and labels, Segoe UI Black for captions, or fonts with Vietnamese letters.\n- Camera: Locked; the ring grows about 3% with the bass.\n- Movement: Bars follow a frequency analysis of the final soundtrack, smoothed over 3 frames, never random numbers. Cuts land on the beat.\n- Shot rhythm: Six scenes of about 4 seconds, the ring taking a new job each time: waking up around the question; a gauge around a figure; bass bars shooting downward as the ring lifts; a compass turning with my subject; two half rings splitting apart; an orbit around a globe, then hold.\n- Sound: A pulse at 120 per minute, or my own audio file if I give one.\n- Avoid: Silent content, faked audio data, decoration with no job. Rebuild the sound analysis after every change to the audio.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `audio-viz`: read `styles/ui-type-abstract/audio-viz/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Vòng âm thanh nhảy theo nhạc\n\nThứ bạn nghe và thứ bạn thấy là cùng một dữ liệu.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Xanh đêm sâu, vòng tròn các cột đầu tròn phát sáng đổi màu dần quanh vòng, chủ thể nằm trong đĩa, một đường sóng âm dưới vòng, bộ đếm nhịp nhỏ phía trên.\n- Bảng màu: #07071a nền; #ff5fa2 âm trầm; #ffd23f âm giữa; #5cd6ff âm cao; #f4f2ff chủ thể.\n- Chữ: Consolas cho bộ đếm và nhãn, Segoe UI Black cho phụ đề, hoặc phông có đủ chữ tiếng Việt.\n- Máy quay: Khóa cố định; vòng nở khoảng 3% theo tiếng bass.\n- Chuyển động: Cột chạy theo phân tích tần số của chính bản âm thanh cuối, làm mượt qua 3 khung hình, không bao giờ dùng số ngẫu nhiên. Cắt cảnh đúng nhịp.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây, mỗi lần vòng nhận một việc mới: thức dậy quanh câu hỏi; đồng hồ đo quanh một con số; cột âm trầm phụt xuống khi vòng nâng lên; la bàn xoay theo chủ thể; hai nửa vòng tách rời; quỹ đạo quanh địa cầu, rồi giữ hình.\n- Âm thanh: Nhịp đập 120 mỗi phút, hoặc file âm thanh của tôi nếu tôi đưa.\n- Tránh: Nội dung không có tiếng, dữ liệu âm thanh giả, trang trí không có nhiệm vụ. Sửa âm thanh xong phải phân tích lại.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `audio-viz`: đọc `styles/ui-type-abstract/audio-viz/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/ui-type-abstract/audio-viz/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D radial spectrum driven by the real soundtrack",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-aurora-glass",
+   "title": {
+    "en": "Aurora and frosted glass",
+    "vi": "Cực quang và kính mờ"
+   },
+   "summary": {
+    "en": "Soft colour clouds drift behind frosted glass cards. Calm and premium, for tech and AI topics with little text.",
+    "vi": "Mây màu mềm trôi sau các thẻ kính mờ. Êm và sang, hợp chủ đề công nghệ, AI, ít chữ."
+   },
+   "prompt": {
+    "orig": "# Aurora and frosted glass\n\nA living wallpaper where glass shows what matters.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Three or four huge blurred colour fields, frosted cards and capsules that blur what is behind them with a thin bright edge, pearl-grey objects, one light word per scene.\n- Palette: #1b1446 night; #ff8fb1 rose; #7a5cff violet; #37c8ff cyan; #ffb35c amber; #36f0b4 green for the ending; #ffffff glass edge.\n- Type: Segoe UI Light or another thin font with Vietnamese letters; plain captions without highlight colour.\n- Camera: Locked; objects drift by 10 to 20 px.\n- Movement: Colour fields take about 20 s per cycle, cards fade in and rise 20 px, scenes crossfade in 0.9 s. Never fast.\n- Shot rhythm: Six scenes of about 4 seconds: an object behind a wide glass card holding the question; tall glass capsules showing shares; two small chips naming opposite forces; the object tilting inside a glass pill; one capsule dividing in two; a globe with a thin ring and one large figure, then hold.\n- Sound: A slow soft beat at 70 per minute, gentle chimes.\n- Avoid: Busy information, text with contrast below 4.5 to 1, fast motion, too many cards. If rendering is slow, blur the background once in advance.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `aurora-glass`: read `styles/ui-type-abstract/aurora-glass/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Cực quang và kính mờ\n\nMột hình nền sống, nơi tấm kính chỉ ra điều quan trọng.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Ba bốn mảng màu rất lớn nhòe mờ, thẻ và viên kính mờ làm nhòe thứ phía sau, mép trên sáng mảnh, vật thể màu xám ngọc trai, mỗi cảnh một từ nét mảnh.\n- Bảng màu: #1b1446 đêm; #ff8fb1 hồng; #7a5cff tím; #37c8ff xanh lơ; #ffb35c hổ phách; #36f0b4 xanh lá cho đoạn kết; #ffffff mép kính.\n- Chữ: Segoe UI Light hoặc phông mảnh khác có đủ chữ tiếng Việt; phụ đề trơn, không tô màu.\n- Máy quay: Khóa cố định; vật thể trôi nhẹ 10 đến 20 px.\n- Chuyển động: Mảng màu đi một vòng khoảng 20 s, thẻ hiện dần và nâng lên 20 px, chuyển cảnh mờ chồng 0.9 s. Không bao giờ nhanh.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: vật thể sau tấm kính rộng ghi câu hỏi; các viên kính đứng cho thấy tỷ lệ; hai nhãn nhỏ gọi tên hai lực ngược nhau; vật thể nghiêng trong viên kính dài; một viên tách làm hai; địa cầu với vòng mảnh và một con số lớn, rồi giữ hình.\n- Âm thanh: Nhạc chậm, mềm 70 nhịp mỗi phút, tiếng chuông nhẹ.\n- Tránh: Thông tin dày đặc, chữ tương phản dưới 4.5 trên 1, chuyển động nhanh, quá nhiều thẻ. Nếu dựng chậm thì làm nhòe nền sẵn một lần.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `aurora-glass`: đọc `styles/ui-type-abstract/aurora-glass/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/ui-type-abstract/aurora-glass/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "background"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D blurred colour fields with frosted glass cards",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-cyber-hud",
+   "title": {
+    "en": "Neon target-lock screen",
+    "vi": "Màn hình khóa mục tiêu neon"
+   },
+   "summary": {
+    "en": "A cyan wireframe is scanned, locked by brackets and tracked by radar on near-black. Suits security and AI topics.",
+    "vi": "Khung dây xanh lơ được quét, khóa bằng ngoặc góc và theo dõi bằng radar trên nền gần đen. Hợp chủ đề bảo mật, AI."
+   },
+   "prompt": {
+    "orig": "# Neon target-lock screen\n\nA system that scans, locks, tracks and reports.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Near-black with a faint grid and scanlines at 18%, a rotating wireframe of my subject with hidden lines at 20%, corner brackets with a tag, a radar sweep, one large readout. No more than four instruments at once.\n- Palette: #03080c background; #34f0ff wireframe and frames; #ff2f4b alarm red, once per scene; #ffb13b energy and sparks; #a9dbe2 small text.\n- Type: Cascadia Mono capitals, or another monospaced font with Vietnamese letters; captions on a dark strip.\n- Camera: The frame is fixed while the model turns about 40 degrees per second.\n- Movement: A scan line draws the body, brackets fly in and settle in 0.28 s on every cut, the radar sweeps. The readout changes only when the picture does.\n- Shot rhythm: Six scenes of about 4 seconds: scan and lock the subject; look inside with a percentage; two forces as opposite arrows; a tilt dial with degrees; the body splitting into two locked targets; a wireframe globe with the final readout, then hold.\n- Sound: A synth bed at 112 per minute, scan blips, a snap for each lock.\n- Avoid: Warm human stories, clutter that only decorates, red used more than once per scene, tiny labels.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `cyber-hud`: read `styles/ui-type-abstract/cyber-hud/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Màn hình khóa mục tiêu neon\n\nMột hệ thống quét, khóa, bám theo rồi báo cáo.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Gần đen, lưới mờ và vạch quét 18%, mô hình khung dây của chủ thể đang xoay với đường khuất 20%, ngoặc góc kèm thẻ tên, tia radar quét, một số đo lớn. Cùng lúc không quá bốn dụng cụ.\n- Bảng màu: #03080c nền; #34f0ff khung dây và viền; #ff2f4b đỏ báo động, mỗi cảnh một lần; #ffb13b năng lượng và tia lửa; #a9dbe2 chữ nhỏ.\n- Chữ: Cascadia Mono in hoa, hoặc phông đơn cách khác có đủ chữ tiếng Việt; phụ đề trên dải tối.\n- Máy quay: Khung nhìn cố định, mô hình xoay khoảng 40 độ mỗi giây.\n- Chuyển động: Vạch quét vẽ ra thân hình, ngoặc góc bay vào và yên vị trong 0.28 s ở mỗi lần cắt, radar quét. Số đo chỉ đổi khi hình đổi.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: quét và khóa chủ thể; soi bên trong kèm phần trăm; hai lực là hai mũi tên ngược nhau; đĩa đo độ nghiêng; thân tách thành hai mục tiêu bị khóa; địa cầu khung dây và số đo cuối, rồi giữ hình.\n- Âm thanh: Nền synth 112 nhịp mỗi phút, tiếng bíp khi quét, tiếng khớp mỗi lần khóa.\n- Tránh: Câu chuyện con người ấm áp, chi tiết chỉ để trang trí, dùng đỏ hơn một lần mỗi cảnh, nhãn li ti.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `cyber-hud`: đọc `styles/ui-type-abstract/cyber-hud/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/ui-type-abstract/cyber-hud/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "ui-demo"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D wireframe projection with target brackets",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-glitch-cut",
+   "title": {
+    "en": "Glitch-cut posters",
+    "vi": "Poster cắt nhiễu sóng"
+   },
+   "summary": {
+    "en": "Loud flat posters in acid yellow, red and black that tear briefly at each cut. Suits bold hooks and shock moments.",
+    "vi": "Poster phẳng rực màu vàng chanh, đỏ, đen, rách hình thật ngắn ở mỗi lần cắt. Hợp câu mở đầu mạnh và khoảnh khắc gây sốc."
+   },
+   "prompt": {
+    "orig": "# Glitch-cut posters\n\nA broadcast that breaks up each time the message changes, then turns perfectly clean.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Flat hard-edged shapes without texture, a very close crop of one object, one word stretched tall across the width, small captions on black plates. The tear: red and blue shift 10 px, a few slices slide up to 90 px, small blocks copy, up to four colour bars.\n- Palette: #0b0b0c black; #f4f2ec white; #e4ff1a acid yellow; #ff2a2a red.\n- Type: Arial Black stretched up to 1.8 times taller than wide, or another heavy font with Vietnamese letters.\n- Camera: A slow 2% push inside each scene; every big change of scale happens on a cut.\n- Movement: One short tear of 6 to 9 frames, under 0.3 s, on each cut only, with random slices seeded by frame number. No strobing.\n- Shot rhythm: Six scenes of about 4 seconds: a huge close-up with a question and one giant word; a giant figure on red; an upward word beside a fast-moving object; a sideways word with speed lines; a split field with the freed part climbing; a clean emblem with the closing figure, then hold.\n- Sound: A pulse at 128 per minute, a short noise burst and blip on every cut.\n- Avoid: Glitches between cuts, tears longer than 12 frames, repeated full-screen flashing or a steady flashing rhythm, which can trigger seizures.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `glitch-cut`: read `styles/ui-type-abstract/glitch-cut/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Poster cắt nhiễu sóng\n\nMột buổi phát sóng nhiễu đi mỗi khi thông điệp đổi, rồi lại sạch trơn.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Hình phẳng cạnh sắc không vân, khung cắt rất sát một vật, một từ kéo cao trải hết bề ngang, phụ đề nhỏ trên nền đen. Cú rách: lớp đỏ và xanh lệch 10 px, vài lát trượt tối đa 90 px, khối nhỏ bị chép lặp, tối đa bốn vạch màu.\n- Bảng màu: #0b0b0c đen; #f4f2ec trắng; #e4ff1a vàng chanh; #ff2a2a đỏ.\n- Chữ: Arial Black kéo cao tối đa 1.8 lần bề ngang, hoặc phông đậm khác có đủ chữ tiếng Việt.\n- Máy quay: Trong mỗi cảnh đẩy vào chậm 2%; mọi thay đổi lớn về cỡ hình xảy ra ở điểm cắt.\n- Chuyển động: Chỉ một đợt rách ngắn 6 đến 9 khung hình, dưới 0.3 s, đúng ở mỗi điểm cắt, lát ngẫu nhiên cố định theo số khung hình. Không chớp nháy liên hồi.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: cận cảnh cực lớn với dấu hỏi và một từ khổng lồ; con số lớn trên nền đỏ; từ chỉ hướng lên cạnh vật đang lao nhanh; từ chỉ hướng ngang kèm vạch tốc độ; nền chia đôi, phần được tách bay lên; biểu tượng gọn sạch và con số kết, rồi giữ hình.\n- Âm thanh: Nhịp đập 128 mỗi phút, tiếng nhiễu ngắn và tiếng bíp ở mỗi điểm cắt.\n- Tránh: Nhiễu giữa hai điểm cắt, cú rách dài quá 12 khung hình, chớp sáng toàn màn hình lặp lại hoặc theo nhịp đều, vì có thể gây co giật.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `glitch-cut`: đọc `styles/ui-type-abstract/glitch-cut/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/ui-type-abstract/glitch-cut/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "transition"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D flat posters with seeded slice glitches",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-glow-particles",
+   "title": {
+    "en": "Living cloud of light dots",
+    "vi": "Đám mây chấm sáng sống động"
+   },
+   "summary": {
+    "en": "Thousands of glowing points gather into shapes, pour out and reform on deep blue-black. Suits science, energy and space topics.",
+    "vi": "Hàng nghìn điểm sáng tụ thành hình, tuôn ra rồi ghép lại trên nền xanh đen. Hợp chủ đề khoa học, năng lượng, vũ trụ."
+   },
+   "prompt": {
+    "orig": "# Living cloud of light dots\n\nNothing is added or removed: the same points become each new shape.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Soft dots with white cores that twinkle, brighter where they overlap, a faint blue glow mid-frame, a spiral tail, thin single words beside the shape.\n- Palette: #04050f space; #e8f6ff main points; #ff9a3d energy and accents; #3ad0ff second group; #4a5cff dust.\n- Type: Segoe UI Light for single words, bold captions, or fonts with Vietnamese letters.\n- Camera: Fixed frame; the shape turns about 30 degrees per second.\n- Movement: Points fly into place over 40 frames, then shimmer. Scenes blend in 0.35 s while the points carry the move. Every point has its own fixed seed.\n- Shot rhythm: Six scenes of about 4 seconds: a turning dust disc forming my subject; parts lighting up inside to show a share; half the points pouring out and spreading on a floor; the shape bending with a winding trail; one half dissolving while the other goes on; all points becoming a globe with an orbit, then hold.\n- Sound: A synth bed at 88 per minute, sparkles as points settle.\n- Avoid: Anything that needs crisp edges, more than about 15,000 points for previews, colours without meaning, fading whole sets in and out.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `glow-particles`: read `styles/ui-type-abstract/glow-particles/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Đám mây chấm sáng sống động\n\nKhông thêm không bớt: vẫn những điểm ấy thành hình mới.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Chấm mềm lõi trắng lấp lánh, chỗ chồng nhau thì sáng hơn, quầng xanh nhạt giữa khung hình, đuôi xoắn, vài từ nét mảnh đặt cạnh hình.\n- Bảng màu: #04050f không gian; #e8f6ff điểm chính; #ff9a3d năng lượng và điểm nhấn; #3ad0ff nhóm thứ hai; #4a5cff bụi.\n- Chữ: Segoe UI Light cho từng từ, phụ đề đậm, hoặc phông có đủ chữ tiếng Việt.\n- Máy quay: Khung nhìn cố định; hình xoay khoảng 30 độ mỗi giây.\n- Chuyển động: Điểm bay về vị trí trong 40 khung hình rồi lung linh. Cảnh hòa vào nhau trong 0.35 s, chính các điểm dẫn chuyển động. Mỗi điểm có hạt giống cố định.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: đĩa bụi xoay tụ thành chủ thể; các phần bên trong sáng lên để chỉ tỷ lệ; một nửa số điểm tuôn ra lan trên sàn; hình uốn cong kéo theo vệt ngoằn ngoèo; một nửa tan ra, nửa kia đi tiếp; tất cả thành địa cầu có quỹ đạo, rồi giữ hình.\n- Âm thanh: Nền synth 88 nhịp mỗi phút, tiếng lấp lánh khi điểm yên vị.\n- Tránh: Thứ cần cạnh sắc nét, hơn khoảng 15.000 điểm khi xem thử, màu không mang ý nghĩa, cho cả cụm hiện rồi biến.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `glow-particles`: đọc `styles/ui-type-abstract/glow-particles/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/ui-type-abstract/glow-particles/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "3d"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "additive particles on Canvas 2D",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-kinetic-quote",
+   "title": {
+    "en": "Giant quote in motion",
+    "vi": "Câu trích dẫn khổ lớn"
+   },
+   "summary": {
+    "en": "A short quote set huge on navy or brick red, one word in yellow, with a name card. Suits opening lines and sourced quotations.",
+    "vi": "Câu ngắn đặt thật to trên nền xanh đậm hoặc đỏ gạch, một từ màu vàng, kèm thẻ tên. Hợp câu mở đầu và trích dẫn có nguồn."
+   },
+   "prompt": {
+    "orig": "# Giant quote in motion\n\nWords act out their own meaning.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Flat colour field, each line stretched to its own width, cream letters with one yellow key word, a cream name card with a dark accent bar low on the left, one tiny object as punctuation.\n- Palette: #12304a navy; #b8321f brick red; #f6ecd6 cream; #ffc629 key word.\n- Type: Impact or another heavy condensed font with Vietnamese letters; leave room for accent marks between lines.\n- Camera: Fixed view with a slow 2% push; whip transitions of 0.28 s.\n- Movement: Lines land in time with the voice, the key word flashes to yellow once, the name card slides in. Only the key word gets an effect.\n- Shot rhythm: Six scenes of about 4 seconds, one line of thought each: the opening question; a huge figure that fills up with colour; a word that drops and squashes on red; lines that tip over; a phrase falling out of frame as an italic line shoots in; a final sentence running round a circle, then hold.\n- Sound: A pulse at 112 per minute, a snap per line, a heavy thud on the big word.\n- Avoid: Long text, invented quotations or people, two effects on one line, reading order that only works with sound. Use my own words, or a real quote with its source.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `kinetic-quote`: read `styles/ui-type-abstract/kinetic-quote/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Câu trích dẫn khổ lớn\n\nChữ tự diễn lại nghĩa của mình.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Nền màu phẳng, mỗi dòng kéo vừa bề ngang riêng, chữ màu kem với một từ khóa vàng, thẻ tên màu kem có vạch tối ở góc dưới trái, một vật tí hon làm dấu câu.\n- Bảng màu: #12304a xanh đậm; #b8321f đỏ gạch; #f6ecd6 kem; #ffc629 từ khóa.\n- Chữ: Impact hoặc phông đậm hẹp khác có đủ chữ tiếng Việt; chừa chỗ cho dấu giữa các dòng.\n- Máy quay: Đứng yên, đẩy vào chậm 2%; chuyển cảnh lia nhanh 0.28 s.\n- Chuyển động: Dòng chữ đáp đúng theo lời đọc, từ khóa lóe sang vàng một lần, thẻ tên trượt vào. Chỉ từ khóa được thêm hiệu ứng.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây, mỗi cảnh một ý: câu hỏi mở đầu; con số lớn được tô đầy màu; một từ rơi xuống bẹp nhẹ trên nền đỏ; các dòng nghiêng đi; một cụm rơi khỏi khung hình khi dòng chữ nghiêng lao vào; câu cuối chạy quanh vòng tròn, rồi giữ hình.\n- Âm thanh: Nhịp đập 112 mỗi phút, tiếng tách mỗi dòng, tiếng thịch nặng ở từ lớn.\n- Tránh: Văn bản dài, bịa câu trích hay người nói, hai hiệu ứng trên một dòng, thứ tự đọc chỉ hiểu khi bật tiếng. Dùng lời của tôi, hoặc câu trích thật có ghi nguồn.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `kinetic-quote`: đọc `styles/ui-type-abstract/kinetic-quote/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/ui-type-abstract/kinetic-quote/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "kinetic-type"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D fitted type with a name card",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-liquid-motion",
+   "title": {
+    "en": "Iridescent liquid chrome",
+    "vi": "Chất lỏng ánh cầu vồng"
+   },
+   "summary": {
+    "en": "Glossy rainbow liquid swells, stretches and drips into shapes on dark violet. Suits abstract openers and brand moments.",
+    "vi": "Khối chất lỏng bóng nhiều màu phồng, kéo dài, nhỏ giọt thành hình trên nền tím tối. Hợp đoạn mở đầu trừu tượng, thương hiệu."
+   },
+   "prompt": {
+    "orig": "# Iridescent liquid chrome\n\nOne liquid that keeps its volume: filling makes it fat, using it up makes it thin.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: A mirror-like blob with colours that shift with the viewing angle and a bright rim, lit by an invented studio of pink, cyan and amber light, a soft coloured glow around it, thin single words.\n- Palette: #090514 and #1a0b33 background; #ff5aa0 pink, #26bfff cyan, #ffa040 amber reflections.\n- Type: Segoe UI Light for words, bold captions with a soft shadow, or fonts with Vietnamese letters.\n- Camera: Almost flat, fixed view; only the liquid moves.\n- Movement: Parts merge smoothly, so touching makes a neck and parting makes drops. Slow, eased motion; fades of 0.5 s.\n- Shot rhythm: Six scenes of about 4 seconds: drops circling into a puddle that rises into my shape; the body swelling to show a share; liquid running down into a wide pool as the body lifts; the shape bending into a ribbon; a neck thinning until it snaps; everything rounding into one orb with a ring, then hold.\n- Sound: A slow beat at 84 per minute, wet pops, one bouncy sound at the split.\n- Avoid: Literal subjects that need detail, a plain grey environment (the liquid looks dull), too many blobs, fast motion.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `liquid-motion`: read `styles/ui-type-abstract/liquid-motion/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Chất lỏng ánh cầu vồng\n\nMột khối chất lỏng giữ nguyên thể tích: đổ đầy thì mập ra, dùng bớt thì gầy đi.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Khối như gương, màu đổi theo góc nhìn, viền sáng, được chiếu bởi một studio tưởng tượng với đèn hồng, xanh lơ và hổ phách, quầng màu mềm xung quanh, vài từ nét mảnh.\n- Bảng màu: #090514 và #1a0b33 nền; phản chiếu hồng #ff5aa0, xanh lơ #26bfff, hổ phách #ffa040.\n- Chữ: Segoe UI Light cho từ đơn, phụ đề đậm có bóng mềm, hoặc phông có đủ chữ tiếng Việt.\n- Máy quay: Nhìn gần như phẳng, cố định; chỉ chất lỏng chuyển động.\n- Chuyển động: Các phần hòa vào nhau mượt, chạm thì thành cổ nối, rời thì thành giọt. Chuyển động chậm, êm; mờ dần 0.5 s.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: các giọt lượn vào vũng rồi dâng thành hình của tôi; thân phồng lên để chỉ tỷ lệ; chất lỏng chảy xuống thành hồ rộng khi thân nhô lên; hình uốn thành dải lụa; cổ nối thắt dần rồi đứt; tất cả tròn lại thành một quả cầu có vòng, rồi giữ hình.\n- Âm thanh: Nhạc chậm 84 nhịp mỗi phút, tiếng pop ướt, một tiếng nảy khi tách.\n- Tránh: Chủ thể cụ thể cần nhiều chi tiết, môi trường phản chiếu trơn xám (khối sẽ xỉn), quá nhiều giọt, chuyển động nhanh.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `liquid-motion`: đọc `styles/ui-type-abstract/liquid-motion/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/ui-type-abstract/liquid-motion/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "webgl",
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "3d"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "ray-marched liquid shader with Canvas captions",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-logo-reveal",
+   "title": {
+    "en": "Glowing logo reveal",
+    "vi": "Hé lộ logo phát sáng"
+   },
+   "summary": {
+    "en": "A logo emerges from darkness with expanding rings, a light sweep and wide-spaced lettering. Suits openers and end cards.",
+    "vi": "Logo hiện ra từ bóng tối với vòng sáng lan, vệt quét và chữ giãn rộng. Hợp đoạn mở đầu và thẻ kết."
+   },
+   "prompt": {
+    "orig": "# Glowing logo reveal\n\nA calm, dark opening that gives one mark all the attention.\n\nMake a 24-second vertical video in this look about my logo: [YOUR LOGO].\n\n- Look: A rounded square with a diagonal gradient and thin inner highlight holding my mark in white, a matching radial glow, widely spaced capitals, a hairline and one small line under it.\n- Palette: #06060d darkness, with one gradient per scene: #5b6bff to #9b4dff, #2fb4ff to #3a5bff, #ff9a3c to #ff3d6e, #22d3b6 to #2f7dff, #ffc24a to #ff4d7d. If my brand has colours, use those.\n- Type: Segoe UI Light capitals with 0.2 em spacing, or another thin font with Vietnamese letters.\n- Camera: Locked; the mark eases in by 6%.\n- Movement: Rings expand, the mark scales in, one sweep of light passes, the wordmark settles. The main reveal takes under 3 s; dip to black in 0.4 s between scenes.\n- Shot rhythm: Six scenes of about 4 seconds, as chapter marks on one grid: the logo reveal; the name; what I do; one strength with a simple pictogram; a second strength; the logo again with my call to action, then hold.\n- Sound: A wide cinematic bed at 84 per minute, one stinger per mark, a chime with the sweep.\n- Avoid: Redrawing, recolouring or distorting my logo without asking, copying any existing brand, marks that cannot be read at 40 px, stretching a single reveal past 3 seconds. Ask me for the logo file first.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `logo-reveal`: read `styles/ui-type-abstract/logo-reveal/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my logo; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Hé lộ logo phát sáng\n\nĐoạn mở tối và điềm tĩnh, dồn hết chú ý vào một dấu hiệu.\n\nLàm một video dọc 24 giây theo phong cách này về logo của tôi: [LOGO CỦA BẠN].\n\n- Tổng thể: Ô vuông bo góc chuyển sắc chéo, viền sáng mảnh bên trong, đặt biểu tượng của tôi màu trắng, quầng sáng cùng màu, chữ in hoa giãn rộng, một vạch mảnh và một dòng nhỏ bên dưới.\n- Bảng màu: #06060d bóng tối, mỗi cảnh một dải chuyển: #5b6bff sang #9b4dff, #2fb4ff sang #3a5bff, #ff9a3c sang #ff3d6e, #22d3b6 sang #2f7dff, #ffc24a sang #ff4d7d. Nếu thương hiệu của tôi có màu riêng thì dùng màu đó.\n- Chữ: Segoe UI Light in hoa, giãn chữ 0.2 em, hoặc phông mảnh khác có đủ chữ tiếng Việt.\n- Máy quay: Khóa cố định; biểu tượng phóng nhẹ vào 6%.\n- Chuyển động: Vòng lan ra, biểu tượng phóng vào, một vệt sáng quét qua, tên thương hiệu yên vị. Cú hé lộ chính dưới 3 s; giữa các cảnh tối dần trong 0.4 s.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây, như dấu chương trên cùng một lưới: hé lộ logo; tên; việc tôi làm; một thế mạnh với hình biểu tượng đơn giản; thế mạnh thứ hai; logo trở lại kèm lời kêu gọi, rồi giữ hình.\n- Âm thanh: Nhạc nền rộng kiểu điện ảnh 84 nhịp mỗi phút, mỗi dấu một tiếng nhấn, tiếng chuông theo vệt quét.\n- Tránh: Tự ý vẽ lại, đổi màu hay làm méo logo của tôi, bắt chước thương hiệu có sẵn, biểu tượng không đọc được ở 40 px, kéo một cú hé lộ quá 3 giây. Hãy hỏi tôi file logo trước.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `logo-reveal`: đọc `styles/ui-type-abstract/logo-reveal/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng logo của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/ui-type-abstract/logo-reveal/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "logo"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D glow, rings and light sweep",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-ui-launch",
+   "title": {
+    "en": "Floating app launch cards",
+    "vi": "Thẻ ứng dụng nổi ra mắt"
+   },
+   "summary": {
+    "en": "A white app card floats on a blue-violet-pink gradient while a cursor types and clicks. Suits app and software launches.",
+    "vi": "Thẻ ứng dụng trắng nổi trên nền chuyển xanh, tím, hồng, con trỏ gõ và bấm. Hợp ra mắt ứng dụng, phần mềm."
+   },
+   "prompt": {
+    "orig": "# Floating app launch cards\n\nEach step of the story is one screen, and one cursor does everything.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: One large white card with rounded corners and a wide soft shadow, simple controls drawn from scratch: a field, a ring gauge, a chart, a dial, a toggle, one dark main button; captions in white on the gradient.\n- Palette: #ffffff cards; #14162b text and main button; #4a5cff blue; #ff5c8a pink; #3bb8ff light blue; #ffa63d orange; #1fb978 success.\n- Type: Segoe UI or another clean font with Vietnamese letters; labels large, values very large.\n- Camera: Locked; the card tilts up to 3 degrees following the cursor.\n- Movement: Cards spring in, charts draw, numbers count up, the cursor moves on a curve and clicks; the next screen slides in from the right in 0.45 s.\n- Shot rhythm: Six scenes of about 4 seconds: type the need and click; a ring gauge showing a share; press the button and watch a chart rise; turn a dial and switch a tab; remove a part and see the result improve; a success message with the key figure, then hold.\n- Sound: A relaxed beat at 108 per minute, pops for controls, a chime on success.\n- Avoid: Things that are not software, copying a real app's interface you have no rights to, tiny dashboard text, several primary buttons. Ask me for real screens or features; do not invent them.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `ui-launch`: read `styles/ui-type-abstract/ui-launch/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Thẻ ứng dụng nổi ra mắt\n\nMỗi bước của câu chuyện là một màn hình, một con trỏ làm mọi việc.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Một thẻ trắng lớn bo góc, bóng mềm rộng, các điều khiển đơn giản tự vẽ: ô nhập, vòng đo, biểu đồ, núm chỉnh góc, công tắc, một nút chính màu tối; phụ đề trắng trên nền chuyển sắc.\n- Bảng màu: #ffffff thẻ; #14162b chữ và nút chính; #4a5cff xanh dương; #ff5c8a hồng; #3bb8ff xanh nhạt; #ffa63d cam; #1fb978 thành công.\n- Chữ: Segoe UI hoặc phông gọn khác có đủ chữ tiếng Việt; nhãn to, giá trị rất to.\n- Máy quay: Khóa cố định; thẻ nghiêng tối đa 3 độ theo con trỏ.\n- Chuyển động: Thẻ nảy vào, biểu đồ tự vẽ, số đếm lên, con trỏ đi theo đường cong rồi bấm; màn hình kế trượt từ phải vào trong 0.45 s.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: gõ nhu cầu rồi bấm; vòng đo cho thấy tỷ lệ; nhấn nút, biểu đồ đi lên; xoay núm và đổi thẻ chọn; bỏ một phần, kết quả tốt hơn; thông báo thành công kèm con số chính, rồi giữ hình.\n- Âm thanh: Nhịp thư thả 108 mỗi phút, tiếng pop cho điều khiển, tiếng chuông khi thành công.\n- Tránh: Thứ không phải phần mềm, chép giao diện ứng dụng thật mà bạn không có quyền, chữ bảng điều khiển li ti, nhiều nút chính. Hỏi tôi màn hình hoặc tính năng thật; đừng bịa.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `ui-launch`: đọc `styles/ui-type-abstract/ui-launch/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/ui-type-abstract/ui-launch/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "launch-video"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D interface cards with a moving cursor",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-code-live-split",
+   "title": {
+    "en": "Live code and result split",
+    "vi": "Code chạy trực tiếp chia đôi"
+   },
+   "summary": {
+    "en": "The picture builds on top as code types below, watched by a small robot. Suits coding lessons and how-I-built-it clips.",
+    "vi": "Hình dựng dần ở trên khi code được gõ bên dưới, có robot nhỏ đứng xem. Hợp bài dạy lập trình, kể cách tôi làm ra nó."
+   },
+   "prompt": {
+    "orig": "# Live code and result split\n\nEvery finished line of code adds a piece to the picture.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Top 55% a simple flat scene with one tone of shading, bottom 45% a dark editor with a file tab, line numbers, syntax colours and a highlighted current line, a small original robot mascot in a corner, never on the code.\n- Palette: #0f1120 editor; #82aaff functions; #c3e88d strings; #f78c6c numbers; #c792ea keywords; #ffd166 cursor and key words; #ff6b6b accent.\n- Type: Cascadia Mono, never below 44 px on the final frame, and Segoe UI captions, or fonts with Vietnamese letters. Keep code lines short.\n- Camera: Locked split screen.\n- Movement: Code types at 20 to 30 characters per second; the top updates when a line is done. Cuts above, while the code scrolls on as one file. Keep both halves and the captions inside the safe area.\n- Shot rhythm: Six scenes of about 4 seconds, at most five short lines each: set the scene; open the object and fill it; start an action; change direction with a number; a condition turns true and a part drops; the closing loop with the final value, then hold.\n- Sound: A relaxed beat at 94 per minute, a key click every two characters.\n- Avoid: Viewers who do not code, fake code that does not really produce the picture, long lines, more than five lines per scene.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `code-live-split`: read `styles/pixel-dot-ascii/code-live-split/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Code chạy trực tiếp chia đôi\n\nMỗi dòng code gõ xong thêm một mảnh vào bức hình.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: 55% phía trên là cảnh phẳng đơn giản, một sắc độ đổ bóng; 45% phía dưới là trình soạn thảo tối có thẻ tên file, số dòng, tô màu cú pháp, dòng đang gõ được làm nổi; linh vật robot nhỏ tự thiết kế ở góc, không che code.\n- Bảng màu: #0f1120 nền soạn thảo; #82aaff hàm; #c3e88d chuỗi; #f78c6c số; #c792ea từ khóa lập trình; #ffd166 con trỏ và từ nhấn; #ff6b6b màu nổi.\n- Chữ: Cascadia Mono, không nhỏ hơn 44 px trên khung hình cuối, và Segoe UI cho phụ đề, hoặc phông có đủ chữ tiếng Việt. Dòng code phải ngắn.\n- Máy quay: Màn hình chia đôi cố định.\n- Chuyển động: Code gõ 20 đến 30 ký tự mỗi giây; xong một dòng thì phần trên cập nhật. Cảnh trên cắt, còn code cuộn tiếp như một file. Giữ cả hai nửa và phụ đề trong vùng an toàn.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây, tối đa năm dòng ngắn: dựng bối cảnh; mở vật thể và đổ đầy; khởi động một hành động; đổi hướng theo một con số; điều kiện thành đúng và một phần rơi ra; vòng kết với giá trị cuối, rồi giữ hình.\n- Âm thanh: Nhịp thư thả 94 mỗi phút, tiếng gõ phím mỗi hai ký tự.\n- Tránh: Người xem không biết lập trình, code giả không thật sự tạo ra hình, dòng dài, hơn năm dòng mỗi cảnh.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `code-live-split`: đọc `styles/pixel-dot-ascii/code-live-split/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/pixel-dot-ascii/code-live-split/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "ui-demo"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D split of live drawing and typed code",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-dot-matrix-art",
+   "title": {
+    "en": "Painted LED dot wall",
+    "vi": "Tường đèn LED chấm vẽ tranh"
+   },
+   "summary": {
+    "en": "A swirling painted sky made of round LED dots on black, with pixel lettering. Suits art-led explainers and big-screen nostalgia.",
+    "vi": "Bầu trời xoáy kiểu tranh vẽ ghép từ chấm LED tròn trên nền đen, chữ điểm ảnh. Hợp giải thích đậm chất nghệ thuật, màn hình lớn hoài cổ."
+   },
+   "prompt": {
+    "orig": "# Painted LED dot wall\n\nA painter was given a stadium screen, and the sky reacts to everything.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: A 120 × 213 grid of round lamps on black where dot size is brightness and colour is hue; flowing brush strokes and two or three whirls behind a simple bright subject with a dark outline.\n- Palette: #0c1f5c night blue; #2f6fd0 stroke blue; #f2c14e yellow; #8a2f6f plum; #c8402f fire red; #3fa8d8 day blue; #ff9ad0 pink; #fff6dc subject.\n- Type: Bitmap letters built from the dots, at least 6 dots tall, on a dark plate; draw Vietnamese accent marks as dots too, or use a pixel font with Vietnamese letters.\n- Camera: A locked wall.\n- Movement: The whole grid is redrawn each frame as a function of time; strokes flow around the subject. Blocks of lamps switch over in 0.4 s.\n- Shot rhythm: Six scenes of about 4 seconds, each with its own sky colour: calm blue night and a question; warm violet with the subject opened up and a figure; red sky with whirls pulled by the action; bright blue with a curving trail; purple burst as two parts separate; deep spiral around a globe, then hold.\n- Sound: A relaxed beat at 92 per minute, chimes, wind swishes.\n- Avoid: Small text or fine detail, dots closer than 6 px (they blur after phone compression), imitating a known painting.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `dot-matrix-art`: read `styles/pixel-dot-ascii/dot-matrix-art/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Tường đèn LED chấm vẽ tranh\n\nMột họa sĩ được giao màn hình sân vận động, bầu trời phản ứng với mọi thứ.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Lưới 120 × 213 đèn tròn trên nền đen, cỡ chấm là độ sáng, màu là sắc; nét cọ chảy và hai ba vòng xoáy sau một chủ thể đơn giản, sáng, viền tối.\n- Bảng màu: #0c1f5c xanh đêm; #2f6fd0 nét xanh; #f2c14e vàng; #8a2f6f mận; #c8402f đỏ lửa; #3fa8d8 xanh ban ngày; #ff9ad0 hồng; #fff6dc chủ thể.\n- Chữ: Chữ ghép từ chính các chấm, cao ít nhất 6 chấm, trên nền tối; vẽ cả dấu tiếng Việt bằng chấm, hoặc dùng phông điểm ảnh có đủ chữ tiếng Việt.\n- Máy quay: Bức tường đứng yên.\n- Chuyển động: Cả lưới được vẽ lại ở mỗi khung hình theo thời gian; nét cọ chảy quanh chủ thể. Từng mảng đèn đổi sang cảnh mới trong 0.4 s.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây, mỗi cảnh một màu trời: đêm xanh yên và câu hỏi; tím ấm, chủ thể mở ra kèm con số; trời đỏ, vòng xoáy bị hành động kéo theo; xanh sáng với vệt cong; tím bùng nét khi hai phần tách nhau; xoáy sâu quanh địa cầu, rồi giữ hình.\n- Âm thanh: Nhịp thư thả 92 mỗi phút, tiếng chuông, tiếng gió vút.\n- Tránh: Chữ nhỏ hay chi tiết li ti, chấm cách nhau dưới 6 px (điện thoại nén là nhòe), bắt chước một bức tranh nổi tiếng.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `dot-matrix-art`: đọc `styles/pixel-dot-ascii/dot-matrix-art/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/pixel-dot-ascii/dot-matrix-art/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "showreel"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "a grid of round LED dots drawn on Canvas 2D",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-product-spin",
+   "title": {
+    "en": "Dark studio product spin",
+    "vi": "Sản phẩm xoay trong studio tối"
+   },
+   "summary": {
+    "en": "A glossy product turns on a near-black set while light slides over it. Suits product reveals and ads.",
+    "vi": "Sản phẩm bóng loáng xoay trên phông gần đen, ánh sáng lướt qua bề mặt. Hợp hé lộ sản phẩm, quảng cáo."
+   },
+   "prompt": {
+    "orig": "# Dark studio product spin\n\nA watch-commercial calm: the object stays still and elegant, the light moves.\n\nMake a 24-second vertical video in this look about my product: [YOUR PRODUCT].\n\n- Look: Seamless dark backdrop, polished metal and lacquer surfaces with brass details, two long soft light reflections and a cool rim, a faint floor mirror at 20%, minimal thin type and one thin brass rule.\n- Palette: #050608 studio black; #d9dee6 brushed steel; #16181d black lacquer; #e2aa62 brass and key words; #4fb0ff cool glow; #ffa23f warm accent. Keep my product's real colours.\n- Type: Segoe UI Light or another thin font with Vietnamese letters.\n- Camera: Orbits of 40 to 70 degrees per scene on a long lens at constant speed.\n- Movement: Highlights slide across the surface; dips to black of 0.5 s between scenes.\n- Shot rhythm: Six scenes of about 4 seconds: the whole product on the mirror floor as a highlight walks up it; a close detail with one figure; a feature switching on with light; a side angle with one word; parts opening like a watch case; a wide final orbit with the name, then hold.\n- Sound: A slow cinematic bed at 76 per minute, a low shimmer when a highlight crosses.\n- Avoid: Matte, shapeless products, flat lighting that turns metal grey, busy text, invented features or figures. Ask me for photos, measurements or a 3D model before you build it.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `product-spin`: read `styles/3d-and-cinematic/product-spin/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my product; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Sản phẩm xoay trong studio tối\n\nĐiềm tĩnh như quảng cáo đồng hồ: vật thể đứng sang trọng, ánh sáng chuyển động.\n\nLàm một video dọc 24 giây theo phong cách này về sản phẩm của tôi: [SẢN PHẨM CỦA BẠN].\n\n- Tổng thể: Phông tối liền mạch, bề mặt kim loại và sơn mài bóng điểm đồng thau, hai vệt đèn mềm dài và viền sáng lạnh, sàn phản chiếu mờ 20%, chữ mảnh tối giản và một vạch đồng mảnh.\n- Bảng màu: #050608 đen studio; #d9dee6 thép xước; #16181d sơn mài đen; #e2aa62 đồng và từ khóa; #4fb0ff quầng lạnh; #ffa23f điểm ấm. Giữ đúng màu thật của sản phẩm.\n- Chữ: Segoe UI Light hoặc phông mảnh khác có đủ chữ tiếng Việt.\n- Máy quay: Quay vòng 40 đến 70 độ mỗi cảnh bằng ống kính dài, tốc độ đều.\n- Chuyển động: Vệt sáng trượt trên bề mặt; giữa các cảnh tối dần 0.5 s.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: toàn bộ sản phẩm trên sàn gương, vệt sáng đi dọc thân; cận một chi tiết kèm một con số; một tính năng bật lên bằng ánh sáng; góc nghiêng với một từ; các phần mở ra như nắp đồng hồ; vòng quay rộng cuối kèm tên, rồi giữ hình.\n- Âm thanh: Nhạc điện ảnh chậm 76 nhịp mỗi phút, tiếng ngân trầm khi vệt sáng lướt qua.\n- Tránh: Sản phẩm mặt mờ, không rõ hình khối, ánh sáng phẳng làm kim loại xám xịt, nhiều chữ, bịa tính năng hay số liệu. Hỏi tôi ảnh, kích thước hoặc mô hình 3D trước khi dựng.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `product-spin`: đọc `styles/3d-and-cinematic/product-spin/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng sản phẩm của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/3d-and-cinematic/product-spin/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "three",
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "launch-video"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js studio with 2D captions on Canvas",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-cutaway-xray",
+   "title": {
+    "en": "Cutaway view of the insides",
+    "vi": "Bổ đôi xem bên trong"
+   },
+   "summary": {
+    "en": "A dark metal shell opens to show glowing parts inside, with small labels. Suits explaining how machines and products work.",
+    "vi": "Lớp vỏ kim loại tối mở ra, các bộ phận phát sáng bên trong có nhãn nhỏ. Hợp giải thích máy móc, sản phẩm hoạt động ra sao."
+   },
+   "prompt": {
+    "orig": "# Cutaway view of the insides\n\nOne continuous look inside a working thing.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: A dark room, a brushed gunmetal body with the front wall left out, saturated liquids and parts that light the scene, particles flowing in pipes, thin leader lines, small label chips with coloured dots, the current step bright and the rest at 35%.\n- Palette: #0b0e14 background; #22262e shell; #39b8ff and #ff9a2e inner parts; #ffe9a8 hottest point; #c24a34 outer details; #dfeaf5 labels.\n- Type: Segoe UI or another font with Vietnamese letters; labels on dark see-through panels, at most 4 parts.\n- Camera: Start wide, push in to the inner parts, pull out to a three-quarter view, end on a slow orbit.\n- Movement: Start slowly so each stage reads, then speed up. Labels and picture follow one clock. Vertical wipes of 0.5 s.\n- Shot rhythm: Six scenes of about 4 seconds: the closed-up whole with inner lights switching on; a close view of the contents with one figure; the flow reaching the core and lighting it; the object tilting with its path dotted; a joint opening between two parts; a globe or final overview with the key value, then hold.\n- Sound: A cinematic bed at 84 per minute, a deep thud when the core starts, a low hum.\n- Avoid: Things with no interesting interior, more than 4 labels, cut faces you can see through, glow so strong it washes out colour, guessed internals. Ask me how it really works.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `cutaway-xray`: read `styles/3d-and-cinematic/cutaway-xray/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Bổ đôi xem bên trong\n\nMột cái nhìn liền mạch vào bên trong vật đang chạy.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Phòng tối, thân kim loại xám xước bỏ hẳn vách trước, chất lỏng và bộ phận màu đậm tự chiếu sáng cảnh, hạt chảy trong ống, đường dẫn mảnh, thẻ nhãn nhỏ có chấm màu, bước đang nói sáng rõ, bước khác mờ còn 35%.\n- Bảng màu: #0b0e14 nền; #22262e vỏ; #39b8ff và #ff9a2e bộ phận bên trong; #ffe9a8 điểm nóng nhất; #c24a34 chi tiết ngoài; #dfeaf5 nhãn.\n- Chữ: Segoe UI hoặc phông khác có đủ chữ tiếng Việt; nhãn trên nền tối trong mờ, tối đa 4 bộ phận.\n- Máy quay: Bắt đầu rộng, đẩy vào bộ phận bên trong, lùi ra góc ba phần tư, kết bằng vòng quay chậm.\n- Chuyển động: Đầu chậm để đọc được từng bước, sau nhanh dần. Nhãn và hình chạy theo cùng một đồng hồ. Gạt dọc chuyển cảnh 0.5 s.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: toàn thân, đèn bên trong lần lượt bật; cận phần chứa bên trong kèm một con số; dòng chảy tới lõi làm lõi sáng; vật thể nghiêng, đường đi chấm chấm; khớp nối giữa hai phần mở ra; địa cầu hoặc toàn cảnh cuối với giá trị chính, rồi giữ hình.\n- Âm thanh: Nhạc điện ảnh 84 nhịp mỗi phút, tiếng thịch trầm khi lõi khởi động, tiếng ù thấp.\n- Tránh: Vật không có gì đáng xem bên trong, hơn 4 nhãn, mặt cắt nhìn xuyên được, sáng quá làm bạc màu, đoán mò cấu tạo. Hỏi tôi nó thật sự hoạt động thế nào.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `cutaway-xray`: đọc `styles/3d-and-cinematic/cutaway-xray/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/3d-and-cinematic/cutaway-xray/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "three",
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "3d"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js cutaway model with 2D labels on Canvas",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-landing-replay",
+   "title": {
+    "en": "3D replay reconstruction",
+    "vi": "Phát lại dựng 3D"
+   },
+   "summary": {
+    "en": "A simple 3D model replays an event with ghost positions, a dotted path and a scrub bar. Suits how-it-unfolded stories.",
+    "vi": "Mô hình 3D đơn giản diễn lại sự việc với bóng ma vị trí, đường chấm và thanh tua. Hợp kể chuyện gì đã diễn ra."
+   },
+   "prompt": {
+    "orig": "# 3D replay reconstruction\n\nAn analyst's review of what happened. It is a reconstruction, not real footage.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: Dark grid floor, a plain matte low-poly solid object, thin wireframe ghosts at equal time steps, a dotted cyan path, a red target ring, monospaced readouts, a timeline with marks, and a note on every frame: reconstruction, not real footage.\n- Palette: #0e1a24 space; #35e0ff path and ghosts; #ffa53c second object; #ff4a4a target; #dfe7ee solid model; #5b7085 grid.\n- Type: Consolas or another monospaced font with Vietnamese letters for readouts, Segoe UI bold for captions.\n- Camera: A free analyst camera that jumps to the best angle for each question, then moves slowly, with a 2% push.\n- Movement: The playhead moves, ghosts appear at each interval, values tick; hard cuts while the scrub bar jumps to the next mark.\n- Shot rhythm: Six scenes of about 4 seconds: the start and the target; a close look inside with one figure; the first movement with a note on what one ghost equals; the turn, traced by ghosts; a split where gaps between ghosts show speed; the full path reaching the target, then hold.\n- Sound: A pulse at 104 per minute, a tick per ghost.\n- Avoid: Looking like real footage, content that must look photographic, invented times or positions. Keep the reconstruction label and ask me for the real sequence and sources.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `landing-replay`: read `styles/3d-and-cinematic/landing-replay/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Phát lại dựng 3D\n\nBuổi xem lại của người phân tích. Đây là bản dựng lại, không phải cảnh quay thật.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Sàn lưới tối, một vật thể đặc ít đa giác mặt mờ, bóng khung dây mảnh cách đều thời gian, đường chấm xanh lơ, vòng đích đỏ, số đo chữ đơn cách, thanh thời gian có mốc, và trên mọi khung hình ghi rõ: bản dựng lại, không phải cảnh quay thật.\n- Bảng màu: #0e1a24 không gian; #35e0ff đường và bóng; #ffa53c vật thứ hai; #ff4a4a đích; #dfe7ee mô hình đặc; #5b7085 lưới.\n- Chữ: Consolas hoặc phông đơn cách khác có đủ chữ tiếng Việt cho số đo, Segoe UI đậm cho phụ đề.\n- Máy quay: Máy quay phân tích tự do, nhảy tới góc tốt nhất cho từng câu hỏi rồi di chuyển chậm, đẩy vào 2%.\n- Chuyển động: Đầu phát chạy, bóng hiện ở mỗi khoảng, số đo nhảy; cắt thẳng khi thanh tua nhảy sang mốc kế.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây: điểm đầu và đích; nhìn cận bên trong kèm một con số; chuyển động đầu tiên, chú thích một bóng bằng bao lâu; khúc ngoặt được các bóng vạch ra; tách đôi, khoảng cách giữa các bóng cho thấy tốc độ; toàn bộ đường đi chạm đích, rồi giữ hình.\n- Âm thanh: Nhịp đập 104 mỗi phút, tiếng tick mỗi bóng.\n- Tránh: Làm cho giống cảnh quay thật, nội dung cần trông như ảnh chụp, bịa mốc giờ hay vị trí. Luôn giữ nhãn bản dựng lại, hỏi tôi diễn biến thật và nguồn.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `landing-replay`: đọc `styles/3d-and-cinematic/landing-replay/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/3d-and-cinematic/landing-replay/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "three",
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "3d"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "three.js low-poly reconstruction with a Canvas replay HUD",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  },
+  {
+   "id": "rs-tool-reel-host",
+   "title": {
+    "en": "Card roundup with a robot host",
+    "vi": "Thẻ điểm danh có robot dẫn"
+   },
+   "summary": {
+    "en": "Bright numbered cards with hard shadows, a progress bar and a reacting robot. Suits lists, tool roundups and product picks.",
+    "vi": "Thẻ đánh số rực rỡ, bóng cứng, thanh tiến độ và robot biết phản ứng. Hợp danh sách, điểm danh công cụ, gợi ý sản phẩm."
+   },
+   "prompt": {
+    "orig": "# Card roundup with a robot host\n\nA game-show roundup: six items, six rounds, one host who reacts to each.\n\nMake a 24-second vertical video in this look about my topic: [YOUR TOPIC].\n\n- Look: A paper card with thick ink outline and hard shadow on a new flat colour each scene, number badge, title, one line saying what it does or costs, a tag, a small picture inside; a counter and progress bar on top; an original robot host low on the left, at most a quarter of the width, with short speech bubbles; a darker floor band below.\n- Palette: #1d2433 ink; #fff9ec paper; round colours #ffd166, #2ec4b6, #ff6b5e, #4d8bff, #8a6bf0, #5dd68a.\n- Type: Arial Black or another heavy font with Vietnamese letters; captions on an ink box, words turning yellow as they are spoken.\n- Camera: Locked with a 2% push; cards slide sideways, host and bar stay put.\n- Movement: Each card pops in from 0.9 scale with a small overshoot in a 0.3 s slide; the host hops, breathes, blinks and talks.\n- Shot rhythm: Six scenes of about 4 seconds, one item per card: the first item with a start-here tag; its cost; what it does; the twist; what it removes; the result, with my call to action in the bubble, then hold.\n- Sound: A chiptune beat at 112 per minute, pops, a whoosh per card, a coin when an item lands.\n- Avoid: One long argument with no items, serious subjects, two items on a card, bubbles that repeat the caption, copying a known character.\n\n## Steps\n\n1. If you can run commands, download https://github.com/satyaxbt/reel-skills and start from the look `tool-reel-host`: read `styles/flat-and-sticker/tool-reel-host/SKILL.md` and look at `storyboard.jpg` beside it. The code to start from is `story.js`.\n2. Keep the look, replace the rocket story with my topic; do not invent figures; ask me when something is missing.\n3. Size 1080×1920, 30 frames per second. Keep text at least 44 px tall and away from the top 250 and bottom 400 px, where phone apps put their buttons.\n4. Show me three stills before the full film.\n5. Check text for clipping, overlap and readability on a phone, then render the MP4.\n\nIf you cannot run commands, build the same look and movement in one HTML file.",
+    "lang": "en",
+    "vi": "# Thẻ điểm danh có robot dẫn\n\nĐiểm danh kiểu trò chơi truyền hình: sáu mục, sáu vòng, một robot phản ứng từng vòng.\n\nLàm một video dọc 24 giây theo phong cách này về chủ đề của tôi: [CHỦ ĐỀ CỦA BẠN].\n\n- Tổng thể: Thẻ giấy viền mực dày, bóng cứng, trên nền màu phẳng đổi theo cảnh, có số thứ tự, tiêu đề, một dòng nói nó làm gì hoặc tốn gì, một nhãn, hình nhỏ bên trong; bộ đếm và thanh tiến độ phía trên; robot dẫn tự thiết kế ở dưới trái, không quá một phần tư bề ngang, bong bóng lời ngắn; dải sàn sẫm bên dưới.\n- Bảng màu: #1d2433 mực; #fff9ec giấy; màu các vòng #ffd166, #2ec4b6, #ff6b5e, #4d8bff, #8a6bf0, #5dd68a.\n- Chữ: Arial Black hoặc phông đậm khác có đủ chữ tiếng Việt; phụ đề trên hộp mực, từ nào được đọc thì chuyển vàng.\n- Máy quay: Khóa cố định, đẩy vào 2%; thẻ trượt ngang, robot và thanh tiến độ đứng yên.\n- Chuyển động: Mỗi thẻ bật vào từ cỡ 0.9 hơi quá đà, trượt trong 0.3 s; robot nhảy một cái, thở, chớp mắt và nói.\n- Nhịp cảnh: Sáu cảnh, mỗi cảnh khoảng 4 giây, mỗi thẻ một mục: mục đầu có nhãn bắt đầu ở đây; cái giá của nó; nó làm gì; bước ngoặt; nó bỏ đi cái gì; kết quả, lời kêu gọi của tôi trong bong bóng, rồi giữ hình.\n- Âm thanh: Nhạc điện tử 8-bit 112 nhịp mỗi phút, tiếng pop, tiếng vút mỗi thẻ, tiếng đồng xu khi mục đáp xuống.\n- Tránh: Một lập luận dài không chia mục, chủ đề nghiêm trọng, hai mục trên một thẻ, bong bóng lặp lại phụ đề, bắt chước nhân vật có sẵn.\n\n## Các bước\n\n1. Nếu bạn chạy được lệnh, tải https://github.com/satyaxbt/reel-skills và bắt đầu từ phong cách `tool-reel-host`: đọc `styles/flat-and-sticker/tool-reel-host/SKILL.md` và xem `storyboard.jpg` bên cạnh. Code để khởi đầu là `story.js`.\n2. Giữ phong cách, thay câu chuyện tên lửa bằng chủ đề của tôi; không bịa số liệu; thiếu gì thì hỏi tôi.\n3. Khổ 1080×1920, 30 khung hình mỗi giây. Chữ cao ít nhất 44 px, chừa trống 250 px phía trên và 400 px phía dưới, nơi ứng dụng điện thoại đặt nút bấm.\n4. Cho tôi xem ba ảnh tĩnh trước khi làm cả phim.\n5. Kiểm tra chữ có bị cắt, chồng nhau hay khó đọc trên điện thoại không, rồi xuất MP4.\n\nNếu không chạy được lệnh, hãy dựng cùng phong cách và chuyển động đó trong một file HTML."
+   },
+   "source_url": "https://github.com/satyaxbt/reel-skills/blob/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/styles/flat-and-sticker/tool-reel-host/SKILL.md",
+   "license": "MIT",
+   "license_evidence": "LICENSE: MIT, © 2026 reel-skills contributors; docs/credits.md: no real brand, logo, person or game asset is used in any preview.",
+   "engines": [
+    "canvas"
+   ],
+   "focus": [
+    "social-vertical",
+    "explainer"
+   ],
+   "tags": [
+    "visual-style",
+    "style",
+    "reel-skills"
+   ],
+   "meta": {
+    "model": null,
+    "stack": "Canvas 2D sticker cards with a robot host",
+    "aspect": "9:16",
+    "duration_s": 24
+   }
+  }
+ ]
+}

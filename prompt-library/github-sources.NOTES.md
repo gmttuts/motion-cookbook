@@ -140,6 +140,8 @@ The exact commit of each is in `source.snapshot.commit` of its JSON file; licenc
 | code-animation-skill | krisuuu2/code-animation-skill | MIT | its four finished films; the prompts are ours, written from the code |
 | saas-motion-kit | tugrawork-creator/saas-motion-kit | MIT (fonts OFL, not copied) | all 110 themes; the prompts join the author's theme data, page texts and our frame for a 45-second explainer |
 | blender-film-making | manfye/blender-film-making | code MIT, films CC BY 4.0 | its three finished films; the prompts are ours, written from the films and their code |
+| bb-video | BubbleBrainBB/BB-Video | MIT | 34 of 49 styles whose sample films show no real brand, person or third-party footage; the prompts are ours, written from each style guide and the film; previews are short silent cuts of the author's films |
+| reel-skills | satyaxbt/reel-skills | MIT | 25 vertical looks (all charts, all interface and type looks, six more); the prompts are ours, written from each look's guide and storyboard; previews are cuts of the author's films |
 
 LumReels sample videos are not in its repository. We take them as MIT because the page that shows them says "© 2026 Lumtek · Giấy phép MIT" and THIRD_PARTY_NOTICES.md says the demo media are renders made by LumReels itself. If Lumtek disagrees, remove `media/lumreels/` and its entries in `previews.json`.
 

@@ -20,11 +20,6 @@
   "credit": "github.com/adunext/adu-motion-video",
   "fetched": "2026-12-19"
  },
- "after-effects-mcp-daxperera": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
- },
  "agent-video-toolkit": {
   "file": "agent-video-toolkit.webp",
   "source": "readme",
@@ -55,11 +50,6 @@
   },
   "credit": "github.com/cth9191/animate",
   "fetched": "2026-12-24"
- },
- "animation-principles-dylantarre": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
  },
  "animation-styles": {
   "file": "animation-styles.webp",
@@ -124,16 +114,6 @@
   "credit": "github.com/imjszhang/awesome-code-video",
   "fetched": "2026-12-19"
  },
- "awesome-gamedev-agent-skills": {
-  "file": "awesome-gamedev-agent-skills.webp",
-  "source": "repo-demo",
-  "from": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/2edd54a2af7234030770e862b155057df79988be/docs/assets/awesome-gamedev.jpg",
-  "pick": {
-   "path": "docs/assets/awesome-gamedev.jpg"
-  },
-  "credit": "github.com/gamedev-skills/awesome-gamedev-agent-skills",
-  "fetched": "2026-12-24"
- },
  "bang-motion": {
   "file": "bang-motion.webp",
   "source": "readme",
@@ -176,11 +156,6 @@
   "credit": "beyond-media.ai",
   "fetched": "2026-12-19"
  },
- "blender-agent-skills": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-24"
- },
  "blender-film-making": {
   "file": "blender-film-making.webp",
   "source": "repo-demo",
@@ -195,6 +170,17 @@
   "file": null,
   "source": "cover",
   "checked": "2026-12-23"
+ },
+ "blender-procedural-animation": {
+  "file": "blender-procedural-animation.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/remi-kailli/blender-procedural-animation-skill/16b6356e1cfce6bfeaebd9803567fe7d3910c2fa/media/colibri_film.mp4",
+  "pick": {
+   "path": "media/colibri_film.mp4",
+   "at": 0.6
+  },
+  "credit": "github.com/remi-kailli/blender-procedural-animation-skill",
+  "fetched": "2026-12-26"
  },
  "blender-skills-arjun988": {
   "file": null,
@@ -229,13 +215,6 @@
   "credit": "github.com/latent-spaces/brag",
   "fetched": "2026-12-19"
  },
- "buildfast-generative-film": {
-  "file": "buildfast-generative-film.webp",
-  "source": "readme",
-  "from": "https://raw.githubusercontent.com/buildfastwithai/buildfast-skills/main/assets/readme/buildfast-skills-banner.png",
-  "credit": "github.com/buildfastwithai/buildfast-skills",
-  "fetched": "2026-12-19"
- },
  "cab-9-chase-film": {
   "file": "cab-9-chase-film.webp",
   "source": "readme",
@@ -257,48 +236,11 @@
   "credit": "carat.im",
   "fetched": "2026-12-19"
  },
- "cartoon-shorts-kit": {
-  "file": "cartoon-shorts-kit.webp",
-  "source": "repo-demo",
-  "from": "https://github.com/WinkLore/cartoon-shorts-kit/blob/168c53569d7c27954de164ecb1cb3d7e1672560f/docs/example_still.jpg",
-  "pick": {
-   "path": "docs/example_still.jpg"
-  },
-  "credit": "github.com/WinkLore/cartoon-shorts-kit",
-  "fetched": "2026-12-24"
- },
- "cc-blender-skill": {
-  "file": "cc-blender-skill.webp",
-  "source": "repo-demo",
-  "from": "https://raw.githubusercontent.com/RobLe3/cc-blender-skill/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/text-to-blender/assets/v0.8.0-chair-validation/chair_FINAL_v0.8.0.webp",
-  "pick": {
-   "path": "plugin/skills/text-to-blender/assets/v0.8.0-chair-validation/chair_FINAL_v0.8.0.webp"
-  },
-  "credit": "github.com/RobLe3/cc-blender-skill",
-  "fetched": "2026-12-23"
- },
- "cesartevisual-threejs-skills": {
-  "file": "cesartevisual-threejs-skills.webp",
-  "source": "repo-demo",
-  "from": "https://github.com/cesartevisual/threejs-skills/blob/b7d31cb4a05806ace4143fb33f840e51fc871827/docs/assets/social-preview.jpg",
-  "pick": {
-   "path": "docs/assets/social-preview.jpg"
-  },
-  "credit": "github.com/cesartevisual/threejs-skills",
-  "fetched": "2026-12-24"
- },
  "charlie947-motion-graphics-skills": {
   "file": "charlie947-motion-graphics-skills.webp",
   "source": "readme",
   "from": "https://raw.githubusercontent.com/charlie947/motion-graphics-skills/main/assets/readme/hero-light.png",
   "credit": "github.com/charlie947/motion-graphics-skills",
-  "fetched": "2026-12-19"
- },
- "chatcut": {
-  "file": "chatcut.webp",
-  "source": "github-og",
-  "from": "https://repository-images.githubusercontent.com/1280129499/8295eced-cfcc-4b43-85f4-58905fc38624",
-  "credit": "github.com/ChatCut-Inc/agent-plugin",
   "fetched": "2026-12-19"
  },
  "cindyxu-motion-graphics-prompt-bank": {
@@ -391,11 +333,6 @@
   "source": "cover",
   "checked": "2026-12-19"
  },
- "claudedesignskills": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
- },
  "claymation": {
   "file": "claymation.webp",
   "source": "repo-demo",
@@ -404,13 +341,6 @@
    "path": "site/showcase/media/ramen.mp4"
   },
   "credit": "github.com/fournarin/claymation",
-  "fetched": "2026-12-24"
- },
- "clueso-skills": {
-  "file": "clueso-skills.webp",
-  "source": "org-logo",
-  "from": "https://avatars.githubusercontent.com/u/84061563?v=4",
-  "credit": "github.com/clueso-ai",
   "fetched": "2026-12-24"
  },
  "code-animation-skill": {
@@ -422,13 +352,6 @@
   },
   "credit": "github.com/krisuuu2/code-animation-skill",
   "fetched": "2026-12-24"
- },
- "concat": {
-  "file": "concat.webp",
-  "source": "github-og",
-  "from": "https://repository-images.githubusercontent.com/1346499044/18d8e9c0-66eb-4459-80cf-27c0a4432094",
-  "credit": "github.com/jub0t/Concat",
-  "fetched": "2026-12-19"
  },
  "coplay-unity-mcp": {
   "file": "coplay-unity-mcp.webp",
@@ -612,13 +535,6 @@
   "source": "cover",
   "checked": "2026-12-19"
  },
- "gsap-framer-scroll-animation-copilot": {
-  "file": "gsap-framer-scroll-animation-copilot.webp",
-  "source": "org-logo",
-  "from": "https://avatars.githubusercontent.com/u/9919?v=4&s=400",
-  "credit": "github.com/github",
-  "fetched": "2026-12-19"
- },
  "gsap-skills": {
   "file": "gsap-skills.webp",
   "source": "org-logo",
@@ -641,16 +557,6 @@
   "source": "cover",
   "skip": "demo reel shows the author on camera in most frames",
   "checked": "2026-12-20"
- },
- "html-ppt-skill": {
-  "file": "html-ppt-skill.webp",
-  "source": "repo-demo",
-  "from": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/assets/animations/fx/firework.js",
-  "pick": {
-   "path": "assets/animations/fx/firework.js, assets/animations/fx/shockwave.js"
-  },
-  "credit": "github.com/lewislulu/html-ppt-skill",
-  "fetched": "2026-12-24"
  },
  "html-video-templates": {
   "file": "html-video-templates.webp",
@@ -715,16 +621,6 @@
   "credit": "hyperframes.heygen.com",
   "fetched": "2026-12-19"
  },
- "iart-explainer-video-skills": {
-  "file": "iart-explainer-video-skills.webp",
-  "source": "repo-demo",
-  "from": "https://github.com/iart-ai/explainer-video-skills/blob/9daaea4699611882d85b250ac75a9ae28ffc399e/showcase.gif",
-  "pick": {
-   "path": "showcase.gif"
-  },
-  "credit": "github.com/iart-ai/explainer-video-skills",
-  "fetched": "2026-12-24"
- },
  "iart-motion-skills": {
   "file": "iart-motion-skills.webp",
   "source": "readme",
@@ -745,13 +641,6 @@
   "from": "https://media.imaginativeprompting.com/b95ff26af58636ca0a27b4fde173f76d.jpg",
   "credit": "github.com/Imaginative-Prompting/opus-5-6-tests",
   "fetched": "2026-12-23"
- },
- "img2threejs": {
-  "file": "img2threejs.webp",
-  "source": "org-logo",
-  "from": "https://avatars.githubusercontent.com/u/309001690?v=4",
-  "credit": "github.com/img2threejs",
-  "fetched": "2026-12-24"
  },
  "impeccable-animate": {
   "file": "impeccable-animate.webp",
@@ -780,16 +669,6 @@
   "credit": "github.com/RayVelez27/instalanding.ai",
   "fetched": "2026-12-24"
  },
- "ivanmurzak-unity-mcp": {
-  "file": "ivanmurzak-unity-mcp.webp",
-  "source": "repo-demo",
-  "from": "https://github.com/IvanMurzak/Unity-MCP/blob/bf9d0cba2ae747ae294051152a938659fb4293cd/docs/img/flying-orbs.gif",
-  "pick": {
-   "path": "docs/img/flying-orbs.gif"
-  },
-  "credit": "github.com/IvanMurzak/Unity-MCP",
-  "fetched": "2026-12-24"
- },
  "jackchen-awesome-claude-opus-5-6-videos": {
   "file": null,
   "source": "cover",
@@ -806,11 +685,6 @@
   "from": "https://repository-images.githubusercontent.com/1296300799/38c70b5c-2231-466d-abbd-84e2657e199e",
   "credit": "github.com/jakubkrehel/skills",
   "fetched": "2026-12-19"
- },
- "jianying-mcp": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
  },
  "joeseesun-opus-video-prompts": {
   "file": null,
@@ -844,13 +718,6 @@
   "source": "cover",
   "checked": "2026-12-23"
  },
- "kinocut": {
-  "file": "kinocut.webp",
-  "source": "github-og",
-  "from": "https://repository-images.githubusercontent.com/1187652783/c9fc9fdc-7930-4665-b1ba-c10a7719faaa",
-  "credit": "github.com/KyaniteLabs/kinocut",
-  "fetched": "2026-12-19"
- },
  "kodlaciz-opus-5-6-ilk-denemeler": {
   "file": "kodlaciz-opus-5-6-ilk-denemeler.webp",
   "source": "readme",
@@ -867,6 +734,22 @@
   },
   "credit": "github.com/kokonut-labs/kokonutui",
   "fetched": "2026-12-24"
+ },
+ "kubai-icons": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-26"
+ },
+ "lanshu-animated-architecture-diagram": {
+  "file": "lanshu-animated-architecture-diagram.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/cclank/lanshu-animated-architecture-diagram/c17f5b4e5de99d3603b364530ad04d930d038d24/assets/previews/memory-pack.gif",
+  "pick": {
+   "path": "assets/previews/memory-pack.gif",
+   "at": 0.5
+  },
+  "credit": "github.com/cclank/lanshu-animated-architecture-diagram",
+  "fetched": "2026-12-26"
  },
  "launch-video-skills": {
   "file": "launch-video-skills.webp",
@@ -974,23 +857,6 @@
   "credit": "github.com/JamesDimachkie/make-the-film",
   "fetched": "2026-12-19"
  },
- "manim-mcp-server": {
-  "file": "manim-mcp-server.webp",
-  "source": "repo-demo",
-  "from": "https://raw.githubusercontent.com/abhiemj/manim-mcp-server/da23214426a56ce3ba4da39b0718d64cf97cd23c/Demo-manim-mcp.gif",
-  "pick": {
-   "path": "Demo-manim-mcp.gif",
-   "at": 0.8,
-   "crop": [
-    0.2,
-    0.015,
-    0.667,
-    0.915
-   ]
-  },
-  "credit": "github.com/abhiemj/manim-mcp-server",
-  "fetched": "2026-12-19"
- },
  "manim-skill-adithya": {
   "file": null,
   "source": "cover",
@@ -1002,11 +868,6 @@
   "from": "https://raw.githubusercontent.com/Yusuke710/manim-skill/main/manim_skill.gif",
   "credit": "github.com/Yusuke710/manim-skill",
   "fetched": "2026-12-19"
- },
- "mblode-ui-animation": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-19"
  },
  "mcp-aftereffects-kumo": {
   "file": "mcp-aftereffects-kumo.webp",
@@ -1044,12 +905,16 @@
   "credit": "github.com/millZach/agent-demos",
   "fetched": "2026-12-23"
  },
- "mint-threejs-skills": {
-  "file": "mint-threejs-skills.webp",
-  "source": "org-logo",
-  "from": "https://avatars.githubusercontent.com/u/214175596?v=4",
-  "credit": "github.com/mintdotgg",
-  "fetched": "2026-12-24"
+ "mixamo-llm-mocap": {
+  "file": "mixamo-llm-mocap.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/squall01337/mixamo-llm-mocap/da5e7cc48557f0272832429a8df3fbf2b3c1273d/media/showcase.gif",
+  "pick": {
+   "path": "media/showcase.gif",
+   "at": 0.4
+  },
+  "credit": "github.com/squall01337/mixamo-llm-mocap",
+  "fetched": "2026-12-26"
  },
  "montaj-turkish": {
   "file": "montaj-turkish.webp",
@@ -1243,15 +1108,16 @@
   "source": "cover",
   "checked": "2026-12-24"
  },
- "pixel-worlds": {
-  "file": "pixel-worlds.webp",
+ "papercraft": {
+  "file": "papercraft.webp",
   "source": "repo-demo",
-  "from": "https://github.com/aimrdy/pixel-worlds/blob/6a45cad2c6d171f6ebcdc3279285c9bfb8f9ff08/skills/pixel-worlds/assets/example/covers/lighthouse-l.webp",
+  "from": "https://raw.githubusercontent.com/xikhar/papercraft/d47993ebd53cb26e9ea9ad8af4a145ef8bfe033b/skills/papercraft/assets/gallery/examples/countryside.mp4",
   "pick": {
-   "path": "skills/pixel-worlds/assets/example/covers/lighthouse-l.webp"
+   "path": "skills/papercraft/assets/gallery/examples/countryside.mp4",
+   "at": 0.85
   },
-  "credit": "github.com/aimrdy/pixel-worlds",
-  "fetched": "2026-12-24"
+  "credit": "github.com/xikhar/papercraft",
+  "fetched": "2026-12-26"
  },
  "pixel2motion": {
   "file": "pixel2motion.webp",
@@ -1264,6 +1130,17 @@
   "credit": "github.com/nolangz/pixel2motion",
   "fetched": "2026-12-19"
  },
+ "pixelcore": {
+  "file": "pixelcore.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/xikhar/pixelcore/8c77ab403d5a7bcc9e23e34b65d0e24f82d043ac/skills/pixelcore/assets/gallery/made-with-engine/clocktower-interior-dusk-loop.mp4",
+  "pick": {
+   "path": "skills/pixelcore/assets/gallery/made-with-engine/clocktower-interior-dusk-loop.mp4",
+   "at": 0.4
+  },
+  "credit": "github.com/xikhar/pixelcore",
+  "fetched": "2026-12-26"
+ },
  "pixelfx": {
   "file": "pixelfx.webp",
   "source": "readme",
@@ -1271,12 +1148,16 @@
   "credit": "github.com/patch-gg/pixelfx",
   "fetched": "2026-12-19"
  },
- "premiere-pro-mcp-hetpatel": {
-  "file": "premiere-pro-mcp-hetpatel.webp",
-  "source": "readme",
-  "from": "https://raw.githubusercontent.com/hetpatel-11/Adobe_Premiere_Pro_MCP/main/images/workspace.png",
-  "credit": "github.com/hetpatel-11/Adobe_Premiere_Pro_MCP",
-  "fetched": "2026-12-19"
+ "plotter": {
+  "file": "plotter.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/pasqualevitiello/plotter/83c627fb43dba4aa6e2145edd83cb134dcb26479/.github/assets/iris-aperture.gif",
+  "pick": {
+   "path": ".github/assets/iris-aperture.gif",
+   "at": 0.5
+  },
+  "credit": "github.com/pasqualevitiello/plotter",
+  "fetched": "2026-12-26"
  },
  "premiere-pro-mcp-leancoderkavy": {
   "file": "premiere-pro-mcp-leancoderkavy.webp",
@@ -1284,11 +1165,6 @@
   "from": "https://repository-images.githubusercontent.com/1168228320/2e902013-f5d5-4d12-bdff-38aaab27267c",
   "credit": "github.com/leancoderkavy/premiere-pro-mcp",
   "fetched": "2026-12-19"
- },
- "product-demo-playbook": {
-  "file": null,
-  "source": "cover",
-  "checked": "2026-12-24"
  },
  "product-film-skill": {
   "file": null,
@@ -1343,28 +1219,33 @@
   "credit": "github.com/NiazMorshed2007/reanimate",
   "fetched": "2026-12-19"
  },
+ "reel-skills": {
+  "file": "reel-skills.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/satyaxbt/reel-skills/abb8f8b0849714fe220bf7a8c49b4e00b6e96079/showcase/rocket/low-poly-city.mp4",
+  "pick": {
+   "path": "showcase/rocket/low-poly-city.mp4",
+   "at": 0.35
+  },
+  "credit": "github.com/satyaxbt/reel-skills",
+  "fetched": "2026-12-26"
+ },
+ "reelmimic": {
+  "file": "reelmimic.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/edenfunf/reelmimic/0c3bfa108fbd1eb096756d7e863c85240aec08fa/docs/assets/demo-sugar.gif",
+  "pick": {
+   "path": "docs/assets/demo-sugar.gif",
+   "at": 0.5
+  },
+  "credit": "github.com/edenfunf/reelmimic",
+  "fetched": "2026-12-26"
+ },
  "remocn": {
   "file": "remocn.webp",
   "source": "site-og",
   "from": "https://remocn.dev/hero.png",
   "credit": "github.com/Remocn/remocn",
-  "fetched": "2026-12-19"
- },
- "remotion-cinematic": {
-  "file": "remotion-cinematic.webp",
-  "source": "repo-demo",
-  "from": "https://github.com/codeverbojan/remotion-cinematic/blob/b86df2d8e8e3aee7dc942b7db46ce04ab64766cd/docs/assets/feature-landscape.png",
-  "pick": {
-   "path": "docs/assets/feature-landscape.png"
-  },
-  "credit": "github.com/codeverbojan/remotion-cinematic",
-  "fetched": "2026-12-24"
- },
- "remotion-claude-code-plugin": {
-  "file": "remotion-claude-code-plugin.webp",
-  "source": "org-logo",
-  "from": "https://avatars.githubusercontent.com/u/85344006?v=4&s=400",
-  "credit": "github.com/remotion-dev",
   "fetched": "2026-12-19"
  },
  "remotion-cuongit-template": {
@@ -1391,13 +1272,6 @@
   "credit": "www.remotion.dev",
   "fetched": "2026-12-19"
  },
- "remotion-mcp": {
-  "file": "remotion-mcp.webp",
-  "source": "site-og",
-  "from": "https://remotion.media/docs/generated/articles-docs-license-mcp.png",
-  "credit": "www.remotion.dev",
-  "fetched": "2026-12-19"
- },
  "remotion-mcp-app": {
   "file": "remotion-mcp-app.webp",
   "source": "repo-demo",
@@ -1415,13 +1289,6 @@
   "from": "https://remotion.media/docs/generated/articles-prompts-gallery.png",
   "logo": "remotion-dev",
   "credit": "www.remotion.dev",
-  "fetched": "2026-12-19"
- },
- "remotion-studio-webmcp": {
-  "file": "remotion-studio-webmcp.webp",
-  "source": "github-og",
-  "from": "https://repository-images.githubusercontent.com/274495425/970f34be-47bd-4010-9def-bc1bf7fb0669",
-  "credit": "github.com/remotion-dev/remotion",
   "fetched": "2026-12-19"
  },
  "remotion-superpowers": {
@@ -1459,16 +1326,6 @@
   "credit": "github.com/rossark0/rossark-motion-skill",
   "fetched": "2026-12-19"
  },
- "rust-blender-mcp": {
-  "file": "rust-blender-mcp.webp",
-  "source": "repo-demo",
-  "from": "https://github.com/EL4CTEO/rust-blender-mcp/blob/531d46893ca0fafb81dd072b60ead4795e48c072/docs/social.png",
-  "pick": {
-   "path": "docs/social.png"
-  },
-  "credit": "github.com/EL4CTEO/rust-blender-mcp",
-  "fetched": "2026-12-24"
- },
  "saas-motion-kit": {
   "file": "saas-motion-kit.webp",
   "source": "repo-demo",
@@ -1485,16 +1342,6 @@
   "from": "https://scenes.design/og.png",
   "credit": "scenes.design",
   "fetched": "2026-12-19"
- },
- "scrolltide-shaders": {
-  "file": "scrolltide-shaders.webp",
-  "source": "repo-demo",
-  "from": "https://github.com/scrolltide/shaders-skill/blob/280da4d1104a91252ff415392dee71a803902a9b/docs/demo.png",
-  "pick": {
-   "path": "docs/demo.png"
-  },
-  "credit": "github.com/scrolltide/shaders-skill",
-  "fetched": "2026-12-24"
  },
  "shader-skills-gokayfem": {
   "file": "shader-skills-gokayfem.webp",
@@ -1586,12 +1433,21 @@
   "credit": "github.com/google-labs-code",
   "fetched": "2026-12-19"
  },
- "taste-skill": {
-  "file": "taste-skill.webp",
-  "source": "github-og",
-  "from": "https://repository-images.githubusercontent.com/1162099055/0a968964-fdca-4781-853b-84afc2bc2d31",
-  "credit": "github.com/Leonxlnx/taste-skill",
-  "fetched": "2026-12-19"
+ "subtle-captions": {
+  "file": null,
+  "source": "cover",
+  "skip": "the demo frames show a real person"
+ },
+ "text-to-lottie": {
+  "file": "text-to-lottie.webp",
+  "source": "repo-demo",
+  "from": "https://raw.githubusercontent.com/diffusionstudio/lottie/3c72912fad543897f90045ed4d355813837927fc/assets/demo-1.gif",
+  "pick": {
+   "path": "assets/demo-1.gif",
+   "at": 0.6
+  },
+  "credit": "github.com/diffusionstudio/lottie",
+  "fetched": "2026-12-26"
  },
  "threejs-awesome-graphics": {
   "file": "threejs-awesome-graphics.webp",
@@ -1618,22 +1474,17 @@
   "source": "cover",
   "checked": "2026-12-19"
  },
+ "transitions-dev": {
+  "file": null,
+  "source": "cover",
+  "checked": "2026-12-26"
+ },
  "tripo-awesome-opus-5-5-prompts": {
   "file": "tripo-awesome-opus-5-5-prompts.webp",
   "source": "github-og",
   "from": "https://repository-images.githubusercontent.com/1383909534/f9a8b432-3ed9-4b6c-837e-f908ec001daa",
   "credit": "github.com/TripoGrowthLab/awesome-opus-5-5-prompts",
   "fetched": "2026-12-19"
- },
- "unity-codex-astra-games": {
-  "file": "unity-codex-astra-games.webp",
-  "source": "repo-demo",
-  "from": "https://github.com/akhilm2223/unity-codex-astra-games/blob/d72e5d21433dff34999c459a5c587ad999ce5364/docs/media/demo.gif",
-  "pick": {
-   "path": "docs/media/demo.gif"
-  },
-  "credit": "github.com/akhilm2223/unity-codex-astra-games",
-  "fetched": "2026-12-24"
  },
  "unparalleled-motion-design": {
   "file": "unparalleled-motion-design.webp",
@@ -1714,15 +1565,12 @@
   "credit": "github.com/Viprasol-Tech/claude-video-editing-skills",
   "fetched": "2026-12-24"
  },
- "vitrine-felixpy": {
-  "file": "vitrine-felixpy.webp",
-  "source": "repo-demo",
-  "from": "https://github.com/felixpy/vitrine/blob/b4275dbf083d09f5ef69ba8dae4ea31a2de9ea87/docs/previews/three-jade-capital.webp",
-  "pick": {
-   "path": "docs/previews/three-jade-capital.webp"
-  },
-  "credit": "github.com/felixpy/vitrine",
-  "fetched": "2026-12-24"
+ "vork": {
+  "file": "vork.webp",
+  "source": "github-og",
+  "from": "https://repository-images.githubusercontent.com/1447586025/c7dc900b-e055-48b4-868b-d204b7fe09a3",
+  "credit": "github.com/voyager-so/vork",
+  "fetched": "2026-12-26"
  },
  "vox-director": {
   "file": "vox-director.webp",

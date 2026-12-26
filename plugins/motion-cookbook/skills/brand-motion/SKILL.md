@@ -12,7 +12,7 @@ Read `references/craft.md` before designing. `references/study.md` says where th
 
 ## 1. Look, let the person choose, then collect
 
-**Look first**, as far as you can without asking: the site, the brand files, the "about" page, past films. Find out who they are, what has changed and what they can prove.
+**Look first**, as far as you can without asking: the site, the brand files, the "about" page, past films. Find out who they are, what has changed and what they can prove. A site is not needed: a logo and one true sentence are enough for C, H or a short E, and with a vector file also for A, on drawn applications that are marked as such. Part 13 of `references/craft.md` says what can be made of what they have.
 
 ### Offer the directions that fit
 
@@ -24,14 +24,14 @@ A brand can be presented in ten ways, and each makes a different film. The perso
 | **B** | **Explain the change** | "Why did you change, and are you still the ones I know?" | Rebrand, new name, merger, several brands under one | 15–60 s | Old and new mark, the true reason, what stays |
 | **C** | **Say what you believe** | "What do you stand for, and do I agree?" | There is a real conviction, and something it stands against | 40–100 s | The text, approved by the leaders; proof that they act on it |
 | **D** | **Tell where you come from** | "How did this begin, and why should I trust it?" | Founder's story, anniversary, long history | 45 s–3 min | Checked dates, old pictures and the right to use them |
-| **E** | **Introduce the organisation** | "Who are you, what do you do, can I rely on you?" | First meeting, tender, fair, partner, investor | 45 s–2.5 min | Checked figures, what it makes, sites, photos or footage |
+| **E** | **Introduce the organisation** | "Who are you, what do you do, can I rely on you?" | First meeting, tender, fair, partner, investor | 45 s–2.5 min; 15–30 s with hardly any material | Checked figures, what it makes, sites, photos or footage; at the least one true sentence |
 | F | Show the people | "What is it like there?" | Hiring, values, culture; real staff can be shown or quoted | 30–90 s | Real words, permission, photos or footage |
 | G | Show what it has changed | "Does it do any good, and for whom?" | Impact, a charity, a customer's true story | 30 s–2 min | One true case with consent, numbers with their source |
 | H | Let people feel its world | "Is this my kind of place?" | The feeling is what is sold: hotel, fashion, scent, music | 20–45 s | Materials, light, places, sound; the feeling in one word |
 | I | Invite people to a place | "Why should I come?" | City, region, campus, district, venue | 30–90 s | Pictures with rights, map data, whom to attract |
 | J | Teach people to use the brand | "How do I use it correctly?" | Staff, agencies and partners must apply it | A page and 3–6 clips, or a short film | The approved guidelines, common mistakes |
 
-1. **Show three to five, not ten.** A to E are the usual ones; leave out those that make no sense here (no change, no history). Add F to J only when the request, the material or the kind of client points there.
+1. **Show three to five, not ten.** A to E are the usual ones; leave out those that make no sense here (no change, no history; if you do not know, ask or call it provisional). Add F to J only when the request, the material or the kind of client points there.
 2. Three short lines each, in their language and in plain words: what it is and when to choose it, the length, and **what the film would show for this brand**. Number them 1, 2, 3 for the person.
 3. **Recommend one**, say why in one sentence, and **name a second job it could carry**. Most brand films do two: an identity that also explains the change, a history that ends in a belief. The first decides the structure, the second gets one scene. Three jobs are two films.
 4. **Wait for the answer.** If your tool has question cards, use one, with the explanation above it.
@@ -49,7 +49,7 @@ Do not offer the choice when:
 
 ### Ask for what is still missing
 
-Together with the offer or with the ideas of part 4, not as a stop of its own, and only what you do not know: who watches and where; what they should say afterwards, in one sentence; the material of the last column; voice, words on screen or neither; language.
+Together with the offer or with the ideas of part 4, not as a stop of its own, only what you do not know, and at most three things at a time, the voice counted as one: who watches and where; what they should say afterwards, in one sentence; the material of the last column; language; a voice, words on screen or neither. For the voice, offer the four choices in part 1 of `references/voice.md` and make none before the answer.
 
 Write the answers in `BRIEF.md`, with the source beside every date, number, name and quotation. Never invent a founder, a value, a customer, a reaction or a figure. Being on a public page is not permission: list who owns the pictures, faces and films you show, and say whose permission is still needed.
 
@@ -71,7 +71,7 @@ Where something other than the system leads, the mark is the ending, not the sou
 
 ## 3. Read the mark
 
-Ask for the logo as a vector file, the colours and the typefaces. Never redraw a logo from memory or a screenshot. If only a picture exists, or nothing yet, say so, ask for the source and plan with the name in plain type. Keep the clear space and the forbidden uses of the brand's own guidelines.
+Ask for the logo as a vector file, the colours and the typefaces. Never redraw a logo from memory or a screenshot. If only a picture exists, ask for the source, let another simple shape carry the film and set the picture whole and untouched at the end. If nothing exists yet, say so and plan with the name in plain type. Keep the clear space and the forbidden uses of the brand's own guidelines.
 
 Take the logo apart and write in `MARK.md`:
 
@@ -91,6 +91,8 @@ After the direction is chosen, offer three ideas that differ in what leads or ho
 **A shape worth knowing: one form, many meanings.** A voice or a short text speaks, and one simple form (a ball, a cube, a line) becomes a picture for each sentence, then the mark. Nine films of the study worked this way and most were rated strong. It suits C and E, and B2B brands with nothing to film. Rules: the form never leaves the frame; each picture says something the sentence does not; about ten to fifteen pictures a minute; one palette; the last form *is* a part of the mark. Without a voice the sentences must be on screen, or nobody will know what the pictures mean; then make it six to eight sentences with one picture each.
 
 ## 5. Build
+
+First write `SHOTS.md`, one row per shot: start, length, on screen, words, what moves, what causes the next shot. No two neighbouring shots show their subject at the same size, and the last column never says "fade".
 
 - **Keep one visual rule and change what is inside it.** That is what makes many scenes look like one brand: one line style, one light, one way of cropping.
 - Change grounds inside the brand's own palette.

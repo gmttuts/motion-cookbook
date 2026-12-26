@@ -2,7 +2,7 @@
 
 Shared by the eight film skills. The numbers are in `references/study.md`; this file holds what the numbers cannot show, taken from watching the best-rated films half a second at a time. Film names say where a device was seen. Learn the device, never copy the film: not its layout, words, mascot or sequence.
 
-Lines marked *(from use)* come from making one launch film with these skills in December 2026. They are one trial, not a finding of the study. Where a skill gives a narrower rule than this file, follow the skill. Most examples are films about products. In a film about an idea, a person or a place, read "the mark" as the picture the film ends on, and do not force a claim or a place to go into it.
+Lines marked *(from use)* come from making one launch film with these skills in December 2026. They are one trial, not a finding of the study. Where a skill gives a narrower rule than this file, follow the skill; only part 12 (tall films) and part 13 (what the person has) go before it. Most examples are films about products. In a film about an idea, a person or a place, read "the mark" as the picture the film ends on, and do not force a claim or a place to go into it.
 
 ## 1. The carrier
 
@@ -72,7 +72,7 @@ Mark sound on actions, not on every entrance: the press, the arrival, the turn t
 
 How to get there, when the film has music *(from use)*:
 
-1. Choose the track before the shot list is final. Its tempo sets the grid: at 120 beats a minute and 30 fps, one beat is 15 frames. Put the turns of the film on the first beat of a bar. With a voice, the voice sets the time instead.
+1. Choose the track before the shot list is final. Its tempo sets the grid: at 120 beats a minute and 30 fps, one beat is 15 frames. Put the turns of the film on the first beat of a bar. With a voice, the voice sets the time instead: `references/voice.md`.
 2. Look for a track that comes in versions with and without drums. Open without, bring the drums in with the main turn.
 3. One short silence, about half a second, just before that turn. Use it once.
 4. Place each effect so that its loudest moment falls one frame after the picture. For a movement that repeats, take turns between several sounds.
@@ -114,14 +114,17 @@ Working advice, from trying the skills out.
 
 **At most two stops before a draft:** the direction, then the idea. Put the questions about facts into the same message as the one or the other; do not make a third stop for them. If the person names the direction, only the idea is left.
 
-**The first message is short.** For each direction three things: what it is and when to choose it, the length, and what it would show for *this* person. Number them 1, 2, 3 for the person, whatever letters the skill uses. Ask for material only once, below the list, and only for what is not there. If who watches would change your recommendation, ask that first of all.
+**The first message is short.** For each direction three things: what it is and when to choose it, the length, and what it would show for *this* person. Number them 1, 2, 3 for the person, whatever letters the skill uses. Ask for material only once, below the list, and only for what is not there. If who watches would change your recommendation, ask that first of all. If you know only a name or a logo, ask what they do and for whom before you offer directions, or offer them as provisional. Besides the choice itself ask at most three things, the voice counted as one; the rest becomes an assumption or waits for the next message.
 
 **"Don't ask me anything" means no stop at all**, at any later "ask" or "offer" either. Then:
 
 - choose yourself, write down what you did not choose, and go on;
 - list your assumptions at the top of the first reply, the ones that could be wrong first;
 - **leave out** what you do not know and the film can do without; put a visible placeholder in square brackets for what it cannot do without, such as [price] or [quotation from the owner]; a film with a placeholder is a draft and is called one;
+- no place named: wide for a page, a talk or a stand, tall for groups and feeds on a phone; say which you took;
 - permissions, approvals and facts that only they can confirm go into a list "before you publish" at the end.
+
+**Asked, and still no answer** (a phone number, a price): the same placeholder in square brackets, and the film stays a draft.
 
 **A file that was promised but is not there** (logo, photos, footage): say so, plan with it, mark ideas as provisional, and do not draw a stand-in that looks real. The name in plain type may hold the place of a logo.
 
@@ -139,3 +142,41 @@ Working advice; the study measured mostly wide films. For 1080 × 1920 these siz
 - **The first frame is the still that people see while scrolling:** something specific and moving, with the question or the promise readable at once. In the first second nothing fades in.
 - Most people start without sound. With a voice, set its words as captions, one or two short lines, in one fixed place above the covered part. Captions do not count as words on screen.
 - Allow a pause of about a third of a second between spoken sentences when you count the length.
+
+## 13. What the person has, and what can be made of it
+
+Working advice, with numbers from the study. **A website is never needed.** Do not ask for one twice, and do not call a film weaker because there is none: 545 launch films of the study show no product screen at all, and 30 % of them were rated strong, against 25 % of those that show one.
+
+**Find out two things: what they have, and how far it is.** Often the request says both.
+
+| They have | The film is made of | Ask for | Never |
+|---|---|---|---|
+| **Pictures of the screens**, a design file, a recording | The one part that matters, rebuilt large and moving | The order of the pictures, what is pressed, what happens then; which of it already works | Filling the steps between two pictures with your own guess, unsaid. Real people's data left readable |
+| **A brand kit**: logo, colours, typefaces, words | A system: one rule taken from the mark that every scene obeys | The vector file, one true sentence about what they do | Applications (shop, pack, app) that look real and do not exist, unmarked |
+| **Only a logo** | A vector file: the mark's own shape as the carrier, which does what the product does and lands as the mark. Only a picture (PNG, JPG): another simple shape carries the film, and the picture stands whole and untouched at the end | What the thing does, in one sentence; a vector file | Redrawing it. A second meaning the owner never gave it, told as fact |
+| **A thing, a place, a service**, with photos or footage | The thing itself, very near, then whole | Three to six good pictures, who owns them | Changing how it really looks |
+| **A prototype** | The prototype working, filmed or recorded as it is | What works today and what does not | Speeding it up or tidying it without saying so |
+| **Only words** | A likeness, one character, a place, drawn shapes; see below | Who has the trouble, when exactly, what is different afterwards | Users, reviews, results, a look of the product that nobody has decided |
+
+**How far it is decides what may be said:**
+
+| | Say | Do not say | The last frame |
+|---|---|---|---|
+| **It is out** | "does", "try it" | | Name, address |
+| **It is being built** | "is coming", "we are building" | "now", "try it", a date nobody gave | Name, a way to be told |
+| **It is an idea** | "imagine", "what if", "we want to build" | "does", "our users", any figure about results | Name or working title, one thing to do that is real |
+
+If it is not clear how far it is, ask; without questions, treat it as not out yet and say that you did. Half built counts as being built.
+
+**Asked to say more than is true** ("2,000 people signed up", "order now" for a thing that cannot be ordered, "the best"): leave it out, say so in one line, and offer the true sentence. A real count of people who asked to hear more may be shown as exactly that, with its date, never as users.
+
+**Without screens something has to carry the film.** Of the 545, films in which one object, character or place runs from start to end were strong in 113 of 256 (44 %). Separate scenes: 41 of 201 (20 %). Words alone in separate scenes: 5 of 52, and more than half weak. A person talking to the camera: 4 of 78. So choose the carrier before anything else, and do not fill a film with sentences because there is nothing to show.
+
+**Pictures of what does not exist yet** (screens, a device, a shop, a drawn machine that stands for the real one) may be made, if the person wants them:
+
+- the word "Concept" ("Minh họa ý tưởng" in Vietnamese) stands in the picture, readable, for as long as such a thing is seen, not once at the end. Screens that are designed but perhaps not working yet: "Design, app in development" ("Bản thiết kế, app đang phát triển"). A drawing in place of a real product that you have no photo of: "Illustration" ("Hình minh họa");
+- show only what the person described, one or two controls, large and plainly drawn; a whole believable application says that it exists;
+- show what it is meant to do, not that it works: no driver who now keeps his distance, no money saved;
+- names, amounts and messages are samples, and no real company or person appears in them.
+
+**No name yet:** a working title in plain type, called that in your message, or [name]. Do not invent a name or a logo unless asked. **Nowhere to send people yet:** ask for one real thing (an address to write to, a form, a date). Until it is there, a placeholder such as [address] holds its place and the film is a draft; if the person has none and wants none, end on the name. Do not draw a button that leads nowhere.

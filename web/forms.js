@@ -195,6 +195,65 @@
       rules: (c) => [c._("Hai mức giá viết đúng như tôi ghi. Phần trăm giảm tự tính từ hai số đó.", "Write both prices exactly as I did. Work the percentage out from them."),
         c.v("photo") ? c._("Dùng ảnh sản phẩm của tôi thay chiếc bánh vẽ. Nếu ảnh còn nền thì tách nền, giữ đúng màu và nhãn sản phẩm.", "Use my product photo instead of the drawn cake. If it has a background, cut it out and keep the product's colours and label.") : c._("Tôi không gửi ảnh: vẽ món hàng đơn giản như chiếc bánh trong mẫu, không vẽ nhãn hiệu.", "I am not sending a photo: draw the product as simply as the cake in the template, with no brand label.")] },
 
+    "event-invitation-vertical": { fields: [
+      f("event", ["Tên sự kiện", "Event name"], ["Đêm nhạc Mùa Lá", "Night of Leaves"], { ph: ["event"], half: 1, at: 6 }),
+      f("greeting", ["Lời mời", "Greeting"], ["Trân trọng kính mời", "You are invited to"], { opt: 1, ph: ["greeting"], half: 1, at: 6 }),
+      f("date", ["Thứ, ngày, tháng", "Day and date"], ["Thứ Bảy 18 tháng 7", "Saturday 18 July"], { ph: ["day", "date"], m: ["Ngày diễn ra", "Day and date"], half: 1, at: 6 }),
+      f("time", ["Giờ bắt đầu", "Start time"], ["19 giờ 30", "7.30 pm"], { ph: ["time"], half: 1, at: 6 }),
+      f("place", ["Địa điểm", "Venue"], ["Nhà Kính Hồ Sen", "Lotus Glasshouse"], { ph: ["place"], at: 6 })],
+      rules: (c) => [c._("Thứ trong tuần và ngày phải khớp nhau. Thấy lệch thì hỏi tôi.", "The weekday and the date must match. If they do not, ask me."),
+        c._("Lá và phong bì là chủ đề của mẫu: vẽ lại hoạ tiết cho hợp với sự kiện của tôi, giữ nguyên cách mở thiệp.", "Leaves and the envelope are the sample's theme: redraw the motifs to suit my event and keep the way the card opens.")] },
+
+    "event-countdown": { fields: [
+      f("event", ["Tên sự kiện", "Event name"], ["Hội Chợ Đồ Chơi", "The Toy Fair"], { ph: ["event"], at: 7 }),
+      f("date", ["Ngày diễn ra", "Date"], ["20 tháng 8", "20 August"], { ph: ["date"], half: 1, at: 7 }),
+      f("time", ["Giờ mở cửa", "Opening time"], ["Khai mạc lúc 9 giờ", "Doors open at 9 am"], { ph: ["time"], half: 1, at: 7 })],
+      rules: (c) => [c._("Tên sự kiện dài hơn một dòng thì thu nhỏ chữ, không cắt bớt tên.", "If the event name runs past one line, make the type smaller; do not shorten the name.")] },
+
+    "before-after-slider": { fields: [
+      f("before", ["Lúc trước trông thế nào", "What it looked like before"], ["Phòng khách cũ, tường nứt, đồ để bừa", "An old living room, cracked wall, clutter"], { ph: ["before"], m: ["Cảnh trước", "Before"], area: 2 }),
+      f("after", ["Bây giờ trông thế nào", "What it looks like now"], ["Tường xanh, ghế bọc mới, kệ sách gọn", "A green wall, a fresh sofa, tidy shelves"], { ph: ["after"], m: ["Cảnh sau", "After"], area: 2 }),
+      f("caption", ["Câu chú thích cuối video", "Closing caption"], ["Vẫn căn phòng ấy, sau một cuối tuần", "The same room, one weekend later"], { opt: 1, ph: ["caption"], at: 7 }),
+      f("photo_a", ["Ảnh lúc trước", "Before photo"], ["truoc.jpg", "before.jpg"], { file: 1, opt: 1, half: 1, hint: FILE_HINT }),
+      f("photo_b", ["Ảnh lúc sau", "After photo"], ["sau.jpg", "after.jpg"], { file: 1, opt: 1, half: 1, hint: FILE_HINT })],
+      rules: (c) => [c.v("photo_a") && c.v("photo_b") ? c._("Dùng hai ảnh của tôi thay hai cảnh vẽ. Căn cho cùng góc nhìn, không chỉnh ảnh sau cho đẹp hơn thật.", "Use my two photos instead of the drawings. Line them up to the same viewpoint and do not make the after photo look better than it is.") : c._("Không đủ hai ảnh: vẽ cả hai cảnh bằng hình đơn giản như mẫu, đồ vật chính ở đúng cùng một chỗ.", "There are not two photos: draw both scenes simply, as in the template, with the main objects in exactly the same places.")] },
+
+    "compare-two-options": { fields: [
+      f("a", ["Bên trái là gì", "Left side"], ["Cà phê phin", "Phin filter"], { ph: ["a"], half: 1, at: 7 }),
+      f("b", ["Bên phải là gì", "Right side"], ["Pha máy", "Espresso"], { ph: ["b"], half: 1, at: 7 }),
+      f("rows", ["Ba điểm so sánh, mỗi dòng một điểm", "Three points to compare, one per line"], ["Chờ: 5 phút, 30 giây\nCần có: nước sôi, ổ điện\nHợp khi: ngồi lại, mang đi", "Wait: 5 min, 30 sec\nYou need: hot water, a socket\nBest for: staying in, to go"], { ph: ["rows"], m: ["Điểm so sánh", "Points"], area: 3, n: [3, 3], at: 7 })],
+      auto: { left: ["màu bên trái, như mẫu nếu tôi không nói", "left colour, as in the template unless I say otherwise"], right: ["màu bên phải, như mẫu nếu tôi không nói", "right colour, as in the template unless I say otherwise"] },
+      rules: (c) => [c._("Vẽ lại hai hình cho đúng hai thứ tôi so sánh, mỗi hình có một chuyển động riêng.", "Redraw the two pictures as the two things I compare, each with a motion of its own."), c._("So sánh công bằng: chỉ dùng số tôi đưa, không tự thêm lời chê bên nào.", "Keep it fair: use only the figures I gave and add nothing against either side.")] },
+
+    "quote-moonlit-river": { fields: [
+      f("quote", ["Câu trích dẫn", "The quote"], ["Chữ tâm kia mới bằng ba chữ tài", "One heart is worth three talents"], { ph: ["quote"], area: 2, at: 5 }),
+      f("key", ["Từ cần làm nổi", "Word to highlight"], ["tâm", "heart"], { opt: 1, ph: ["key_word"], half: 1, at: 5 }),
+      f("author", ["Ai nói hoặc viết", "Who said or wrote it"], ["Nguyễn Du", "Nguyễn Du"], { ph: ["author"], half: 1, at: 5 }),
+      f("work", ["Trích từ đâu", "Where it is from"], ["Truyện Kiều", "The Tale of Kiều"], { opt: 1, ph: ["work"], half: 1, at: 5 })],
+      rules: (c) => [c._("Chép câu trích đúng từng chữ như tôi ghi. Nếu thấy câu này thường bị gán nhầm người thì báo tôi trước khi làm.", "Copy the quote word for word. If it is often credited to the wrong person, tell me before you start.")] },
+
+    "story-timeline-road": { fields: [
+      f("brand", ["Tên thương hiệu hoặc người", "Brand or person"], ["Tiệm Bánh Mây", "Cloud Bakery"], { ph: ["brand"] }),
+      f("stops", ["Bốn mốc, mỗi dòng gồm năm và một câu ngắn", "Four stops, one per line: a year and a short line"], ["2016: Một chiếc lò trong bếp nhà\n2019: Mở tiệm đầu tiên\n2022: Bánh lên đường giao tận nơi\n2026: Ba tiệm, một công thức", "2016: One oven in a home kitchen\n2019: The first shop opens\n2022: Cakes hit the road\n2026: Three shops, one recipe"], { ph: ["stops"], m: ["Các mốc", "Stops"], area: 4, n: [4, 4], at: 4.9 }),
+      f("objects", ["Vật cần vẽ ở từng mốc", "What to draw at each stop"], ["Chiếc lò, tiệm bánh, xe giao hàng, ba tiệm", "An oven, a shop, a delivery bike, three shops"], { opt: 1, ph: ["objects"], m: ["Hình ở mỗi mốc", "Drawings"] })],
+      rules: (c) => [c.v("stops") && !c.ex("stops") ? c._('Năm và sự việc là thật: bỏ nhãn "Nội dung mẫu".', 'The years and events are real: drop the "Sample content" label.') : c._('Giữ nhãn "Nội dung mẫu" cho tới khi tôi đưa năm và sự việc thật.', 'Keep the "Sample content" label until I give the real years and events.'),
+        ...(c.v("objects") ? [] : [c._("Tôi không ghi vật cần vẽ: chọn vật hợp với câu ở mỗi mốc rồi cho tôi xem danh sách trước.", "I did not say what to draw: pick an object that suits each line and show me the list first.")])] },
+
+    "channel-opener": { fields: [
+      f("channel", ["Tên kênh", "Channel name"], ["Bếp Nhỏ", "Little Kitchen"], { ph: ["channel"], half: 1, at: 4 }),
+      f("line", ["Lịch đăng hoặc câu giới thiệu", "Schedule or tagline"], ["Món mới mỗi thứ Sáu", "A new dish every Friday"], { opt: 1, ph: ["line"], half: 1, at: 4 }),
+      f("objects", ["Kênh nói về gì, có đồ vật nào quen thuộc", "What the channel is about, and its familiar objects"], ["Nấu ăn: chanh, ớt, trứng, tôm, cà rốt", "Cooking: lime, chilli, egg, prawn, carrot"], { ph: ["objects"], m: ["Đề tài và đồ vật", "Subject and objects"], area: 2, at: 0.2 })],
+      rules: (c) => [c._("Vẽ lại đồ vật theo đề tài của tôi. Kênh không nói về món ăn thì đổi chiếc đĩa thành vật tròn hợp hơn.", "Redraw the objects for my subject. If the channel is not about food, change the plate to a round object that fits better.")] },
+
+    "course-intro-steps": { fields: [
+      f("course", ["Tên khoá học", "Course name"], ["Làm phim ngắn bằng điện thoại", "Make a short film on your phone"], { ph: ["course"], at: 6.8 }),
+      f("length", ["Học bao lâu", "How long it takes"], ["4 buổi tối", "4 evenings"], { ph: ["length"], half: 1, at: 6.8 }),
+      f("start", ["Ngày khai giảng", "Start date"], ["5 tháng 8", "5 August"], { opt: 1, ph: ["start"], half: 1, at: 6.8 }),
+      f("lessons", ["Bốn phần của khoá, mỗi dòng một từ ngắn", "Four parts of the course, one short word per line"], ["Viết\nQuay\nDựng\nChiếu", "Write\nShoot\nEdit\nScreen"], { ph: ["lessons"], m: ["Các phần", "Parts"], area: 4, n: [4, 4], at: 6.8 }),
+      f("objects", ["Đồ vật cho từng phần", "An object for each part"], ["Bong bóng lời thoại, máy quay, kéo, màn chiếu", "A speech bubble, a camera, scissors, a screen"], { opt: 1, ph: ["objects"], m: ["Đồ vật", "Objects"] })],
+      rules: (c) => [...(c.v("start") ? [] : [c._("Chưa có ngày khai giảng: bỏ nhãn ngày, không tự nghĩ ra ngày.", "There is no start date yet: drop the date label and do not invent one.")]),
+        ...(c.v("objects") ? [] : [c._("Tôi không ghi đồ vật: chọn vật dễ nhận ra cho từng phần.", "I did not name objects: pick one that is easy to recognise for each part.")])] },
+
     "vertical-teaser": { fields: [
       f("product", ["Tên ứng dụng hoặc sản phẩm", "App or product name"], ["Sổ Chi Tiêu", "Pocket Ledger"], { ph: ["product"], half: 1, at: 8.6 }),
       f("url", ["Địa chỉ web", "Web address"], ["sochitieu.example", "pocketledger.example"], { ph: ["url"], half: 1, at: 8.6 }),
@@ -343,6 +402,7 @@
 
   /* ---------- short 3D films made with Claude Opus 5.6 ---------- */
   const HEAVY = (vi, en) => [`Thêm ${vi}. Dựng và xuất phim có thể mất nhiều giờ.`, `Also ${en}. Building and rendering the film can take many hours.`];
+  const TALL916 = ["Dọc 9:16", "Tall 9:16", "1080×1920", "dọc 9:16", "9:16 portrait"];
   const TALL45 = ["Dọc 4:5", "Tall 4:5", "1080×1350", "dọc 4:5", "4:5 portrait"];
   const SOUND = ["có nhạc và tiếng động như mẫu gợi ý, chỉ dùng loại miễn phí hoặc tự tạo", "with the music and sound effects the template suggests, free or self-made only"];
   const film = (fields, o = {}) => ({ fields, noColor: 1, sound: () => ["có nhạc và tiếng động như mẫu yêu cầu, chỉ dùng loại miễn phí hoặc tự tạo", "with music and sound effects as the template asks, free or self-made only"],
@@ -411,6 +471,16 @@
       f("words", ["Các ý hoặc số liệu cần có, mỗi dòng một ý", "Points or figures to include, one per line"], ["Hạt xay vừa\nNước 92 độ\nChờ 5 phút", "Medium grind\nWater at 92 °C\nWait 5 minutes"], { area: 3, opt: 1, m: ["Ý và số liệu", "Points and figures"] }), len("24 giây", "24 seconds")],
       needs: ["Thêm Node.js, Python và FFmpeg, đều miễn phí; trợ lý sẽ chỉ cách cài.", "Also Node.js, Python and FFmpeg, all free; the assistant will show you how to install them."],
       rules: (c) => [c._("Đặt chủ đề trên vào ô “CHỦ ĐỀ CỦA BẠN” trong mẫu. Câu chuyện của phim mẫu chỉ là ví dụ: giữ phong cách và nhịp.", "Put the topic above in the template's “YOUR TOPIC” slot. The story in the sample film is only an example: keep the look and timing."), c._("Số liệu nào tôi chưa đưa thì hỏi tôi hoặc ghi rõ nguồn, đừng tự bịa.", "If a figure is missing, ask me or name its source. Do not make it up.")] },
+    "bb-video": { fields: [
+      f("scene", ["Chủ đề video, nói bằng lời của bạn", "What your video is about, in your own words"], ["Vì sao cà phê pha phin nhỏ giọt chậm", "Why drip coffee takes its time"], { area: 2, m: ["Chủ đề của tôi", "My topic"] }),
+      f("words", ["Các ý hoặc số liệu cần có, mỗi dòng một ý", "Points or figures to include, one per line"], ["Hạt xay vừa\nNước 92 độ\nChờ 5 phút", "Medium grind\nWater at 92 °C\nWait 5 minutes"], { area: 3, opt: 1, m: ["Ý và số liệu", "Points and figures"] }), len("30 giây", "30 seconds")],
+      needs: ["Thêm Node.js, Python và FFmpeg, đều miễn phí; trợ lý sẽ chỉ cách cài.", "Also Node.js, Python and FFmpeg, all free; the assistant will show you how to install them."],
+      rules: (c) => [c._("Đặt chủ đề trên vào ô “CHỦ ĐỀ CỦA BẠN” trong mẫu. Câu chuyện của phim mẫu chỉ là ví dụ: giữ phong cách và nhịp.", "Put the topic above in the template's “YOUR TOPIC” slot. The story in the sample film is only an example: keep the look and timing."), c._("Số liệu nào tôi chưa đưa thì hỏi tôi hoặc ghi rõ nguồn, đừng tự bịa.", "If a figure is missing, ask me or name its source. Do not make it up.")] },
+    "reel-skills": { native: TALL916, fields: [
+      f("scene", ["Chủ đề video, nói bằng lời của bạn", "What your video is about, in your own words"], ["Vì sao cà phê pha phin nhỏ giọt chậm", "Why drip coffee takes its time"], { area: 2, m: ["Chủ đề của tôi", "My topic"] }),
+      f("words", ["Các ý hoặc số liệu cần có, mỗi dòng một ý", "Points or figures to include, one per line"], ["Hạt xay vừa\nNước 92 độ\nChờ 5 phút", "Medium grind\nWater at 92 °C\nWait 5 minutes"], { area: 3, opt: 1, m: ["Ý và số liệu", "Points and figures"] }), len("24 giây", "24 seconds")],
+      needs: ["Thêm Node.js và FFmpeg, đều miễn phí; trợ lý sẽ chỉ cách cài.", "Also Node.js and FFmpeg, all free; the assistant will show you how to install them."],
+      rules: (c) => [c._("Đặt chủ đề trên vào ô “CHỦ ĐỀ CỦA BẠN” trong mẫu. Chuyện tên lửa trong phim mẫu chỉ là ví dụ: giữ phong cách và nhịp.", "Put the topic above in the template's “YOUR TOPIC” slot. The rocket story in the sample film is only an example: keep the look and timing."), c._("Số liệu nào tôi chưa đưa thì hỏi tôi hoặc ghi rõ nguồn, đừng tự bịa.", "If a figure is missing, ask me or name its source. Do not make it up.")] },
     "astra-animation-styles": { native: TALL45, fields: [
       f("scene", ["Ý tưởng của bạn: ai, làm gì, ở đâu", "Your idea: who, does what, where"], ["Chú mèo cam đạp xe giao hoa qua cầu", "An orange cat delivers flowers by bike over a bridge"], { area: 2, m: ["Ý tưởng của tôi", "My idea"] }), len("6 giây, lặp lại", "6 seconds, looping")],
       rules: (c) => [c._("Đặt ý tưởng trên vào ô “Ý TƯỞNG CỦA TÔI” trong mẫu, thay cho phi hành gia.", "Put the idea above in the template's “MY IDEA” slot, instead of the astronaut.")] },

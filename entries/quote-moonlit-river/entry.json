@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "quote-moonlit-river",
+  "kind": "template",
+  "status": "tested",
+  "title": { "vi": "Câu trích dẫn trên sông trăng", "en": "Quote on a moonlit river" },
+  "summary": {
+    "vi": "Trăng lên sau dãy núi, con đò thắp đèn trôi trên sông, câu thơ hiện từng từ với một từ được tô màu trăng, rồi đến tên tác giả và tác phẩm. Dài 8 giây.",
+    "en": "The moon rises behind limestone hills, a lantern-lit boat drifts along the river, and a line of verse rises word by word with one word in the moon's colour, followed by the author and work. 8 seconds."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Trời đêm chuyển từ xanh sẫm sang cam, có sao, ba lớp núi đá vôi, hai dải sương và mặt sông in bóng trăng. Vầng trăng lớn bên phải nhô lên trong 2,6 giây đầu, con đò có đèn lồng trôi từ trái vào và chòng chành nhẹ. Các lớp cảnh trôi nhanh chậm khác nhau như nhìn từ một con thuyền. Từ giây 0,8, câu thơ cỡ 128 px trồi lên từng từ ở nửa trái, chữ \"tâm\" màu trăng. Sau đó gạch ngắn và dòng \"Nguyễn Du, Truyện Kiều\" hiện ra, giữ đến hết.",
+      "en": "A night sky fading from deep blue to orange, with stars, three layers of limestone hills, two bands of mist and a river holding the moon's reflection. A large moon on the right rises over the first 2.6 s while a boat with a lantern drifts in from the left, rocking gently. The layers move at different speeds, as if seen from a boat. From 0.8 s the 128 px quote rises word by word on the left half, with \"heart\" in the moon's colour. Then a short rule and \"Nguyễn Du, The Tale of Kiều\" appear and hold to the end."
+    },
+    "what_to_change": {
+      "vi": "Tên tác giả, màu trăng và ngôn ngữ là biến. Câu trích dẫn, từ được tô màu và tên tác phẩm nằm trong đối tượng COPY, mỗi ngôn ngữ một bản. Khung chữ rộng 1180 px, mỗi dòng chứa khoảng 17 ký tự; nên giữ trong ba dòng, khoảng 50 ký tự. Câu mẫu là câu 3252 của Truyện Kiều; Nguyễn Du mất năm 1820 nên tác phẩm đã thuộc về công chúng, còn câu tiếng Anh là bản dịch của chúng tôi. Trích tác giả còn sống thì cần xem quyền sử dụng và chép đúng từng chữ.",
+      "en": "The author, moon colour and language are variables. The quote, the highlighted word and the work title live in the COPY object, one per language. The text box is 1180 px wide, about 17 characters a line; keep the quote to three lines, about 50 characters. The sample is line 3252 of The Tale of Kiều; Nguyễn Du died in 1820, so the work is in the public domain, and the English line is our own translation. Quoting a living author needs care with rights and exact wording."
+    },
+    "how_built": {
+      "vi": "Một composition HyperFrames với một timeline GSAP dừng sẵn. Sao, núi, sóng và con đò đều là SVG dựng bằng mã với số ngẫu nhiên có hạt giống, nên lần xuất nào cũng giống nhau. Câu trích dẫn chuẩn hoá NFC, tách theo từ, mỗi từ có một mặt nạ chừa 0,32em phía trên và 0,2em phía dưới để không cắt mất dấu.",
+      "en": "One HyperFrames composition with a single paused GSAP timeline. Stars, hills, ripples and boat are SVG built in code from a seeded random generator, so every render matches. The quote is NFC-normalised and split into words, each in a mask with 0.32em of room above and 0.2em below so no mark is cut."
+    }
+  },
+  "good_fit": {
+    "vi": ["Một câu thơ, câu Kiều hay danh ngôn ngắn", "Đoạn mở đầu hoặc chuyển chương cho video về văn học, du lịch, văn hoá", "Lời chúc ngắn trên nền cảnh đêm yên tĩnh"],
+    "en": ["A short line of verse or a saying", "An opener or chapter break for videos on literature, travel or culture", "A short wish over a quiet night scene"]
+  },
+  "not_for": {
+    "vi": ["Đoạn trích dài nhiều câu", "Video cần nhịp nhanh, sôi động", "Câu nói gán cho một người mà chưa kiểm chứng"],
+    "en": ["Passages several sentences long", "Fast, energetic videos", "A saying attributed to someone without checking it"]
+  },
+  "you_bring": {
+    "vi": ["Câu trích dẫn đã đối chiếu đúng từng chữ", "Tên tác giả và tác phẩm", "Quyền sử dụng nếu tác phẩm còn được bảo hộ"],
+    "en": ["A quote checked word for word", "The author and work", "Permission if the work is still protected"]
+  },
+  "tags": ["quote", "poetry", "moon", "river", "night", "parallax", "word-reveal", "svg-scene"],
+  "video_type": ["title"],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "Cảnh là vài lớp SVG trôi nhẹ và chữ HTML, đổi ngôn ngữ, tên và màu bằng biến: HyperFrames làm được trong một tệp và kiểm tra được chữ tràn.",
+    "en": "The scene is a few drifting SVG layers and HTML type, with language, name and colour as variables: HyperFrames does it in one file and checks for overflowing text."
+  },
+  "engine_version": "0.10.49",
+  "libraries": ["gsap@3.15.0"],
+  "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 8, "aspect": "16:9" },
+  "languages": ["vi", "en"],
+  "variables": [
+    { "id": "lang", "type": "enum", "default": "vi", "options": ["vi", "en"], "label": { "vi": "Ngôn ngữ", "en": "Language" } },
+    { "id": "author", "type": "string", "default": "Nguyễn Du", "label": { "vi": "Tác giả", "en": "Author" } },
+    { "id": "accent", "type": "color", "default": "#ffd27a", "label": { "vi": "Màu trăng", "en": "Moon colour" } }
+  ],
+  "beats": [
+    { "at": 0, "vi": "Trăng nhô lên, con đò bắt đầu trôi, các lớp núi và sương chuyển động", "en": "The moon rises, the boat sets off, hills and mist start to drift" },
+    { "at": 0.2, "vi": "Vệt trăng trên mặt nước loang rộng", "en": "The moon's reflection spreads across the water" },
+    { "at": 0.8, "vi": "[Câu trích dẫn] trồi lên từng từ, cách nhau 0,13 giây", "en": "[Quote] rises word by word, 0.13 s apart" },
+    { "at": 2.6, "vi": "Gạch ngắn màu trăng kẻ ra", "en": "A short rule in the moon's colour draws in" },
+    { "at": 2.75, "vi": "[Tác giả], [tác phẩm] trượt vào", "en": "[Author], [work] slides in" },
+    { "at": 2.8, "vi": "[Từ nhấn] phồng nhẹ một nhịp, sau đó giữ đến giây thứ 8", "en": "[Key word] swells once, then everything holds to 8 s" }
+  ],
+  "swaps": {
+    "vi": ["Câu trích dẫn và từ được tô màu (trong COPY)", "Tên tác giả (biến) và tên tác phẩm (trong COPY)", "Màu trăng: trăng, quầng sáng, bóng nước và từ nhấn đổi theo", "Màu trời: dải chuyển màu trong CSS"],
+    "en": ["Quote and highlighted word (in COPY)", "Author (variable) and work title (in COPY)", "Moon colour: moon, glow, reflection and key word follow", "Sky colours: the CSS gradient"]
+  },
+  "artifacts": { "exact": "demo/", "remix_prompt": "prompt.md" },
+  "demo": { "poster_at": 5.0, "baseline_at": [0.4, 2.6, 5.0], "brand": "fictional" },
+  "prompt": { "kind": "original" },
+  "made_by": { "agent": "claude-code", "model": "claude-opus-5-6", "iterations": 4, "human_edits": false },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": { "code": "Apache-2.0", "fonts": "OFL-1.1", "images": "none", "audio": "none", "footage": "none" }
+}

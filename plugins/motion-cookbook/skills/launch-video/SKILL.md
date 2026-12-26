@@ -1,6 +1,6 @@
 ---
 name: launch-video
-description: Plan, build and review a film that announces something new, in code (HyperFrames, Remotion or any engine that renders HTML or React). Use when someone wants a launch film or announcement video for a product, app, service, feature or new version, a teaser, a film that invites to an event or opening, news about a company such as funding or a partnership, a trailer for a game, book or course, or a crowdfunding film, for X, LinkedIn, Product Hunt or a landing page. Offers the directions that fit, then works from rules drawn from watching thousands of released films, with a script that measures the finished film against them. For a film that teaches how a product works use saas-explainer, for a reel of past work use showreel, for a logo animation use logo-animation, for a brand, rebrand or company film use brand-motion, to advertise something that already exists use advert-video.
+description: Plan, build and review a film that announces something new, in code (HyperFrames, Remotion or any engine that renders HTML or React). Use when someone wants a launch film or announcement video for a product, app, service, feature or new version, a teaser, a film that invites to an event or opening, news about a company such as funding or a partnership, a trailer for a game, book or course, a crowdfunding film, or a concept film for an idea that is not built yet, for X, LinkedIn, Product Hunt or a landing page. Works from a link, screens, a logo or only a description. Offers the directions that fit, then works from rules drawn from thousands of released films, with a script that measures the result. For a film that teaches how a product works use saas-explainer, for a reel of past work use showreel, for a logo animation use logo-animation, for a brand, rebrand or company film use brand-motion, to advertise something that already exists use advert-video.
 license: Apache-2.0
 ---
 
@@ -16,7 +16,9 @@ Read `references/craft.md` before designing scenes. `references/study.md` says w
 
 ### Offer the directions that fit
 
-A launch film can have five jobs, and each makes a different film. Unless the request already names it, the person chooses, and you plan nothing before they have.
+A website is not needed: screens, a brand kit, a logo or only an idea are enough. Part 13 of `references/craft.md` says what to make of each.
+
+A launch film can have five usual jobs, and each makes a different film. Unless the request already names it, the person chooses, and you plan nothing before they have.
 
 **First: is anything new?** A discount, a season's sale or a thing that has long been for sale is an advert, even with a last day: use advert-video. If that skill is not installed, say so and use `references/craft.md` and the facts and words of this file, not its directions and ranges.
 
@@ -28,7 +30,9 @@ A launch film can have five jobs, and each makes a different film. Unless the re
 | **D** | **Be there on this date** | "What is it, when, where, is it for me?" | An event, an opening, a live show, a season, a webinar | 15–60 s |
 | **E** | **News about the company** | "What happened, and why should I care?" | Funding, partnership, a milestone, a new studio or office | 30–90 s |
 
-Two rarer ones, only when the request points there: **F** a trailer for a work (game, film, book, course, album); **G** asking people to back something that is not finished (crowdfunding, pre-order, donation).
+Three more, only when the request points there: **F** a trailer for a work (game, film, book, course, album); **G** asking people to back something that is not finished (crowdfunding, pre-order, donation); **H** an idea that is not built yet, shown openly to find first users, partners, investors or a team (30–60 s).
+
+**Nothing is built?** Then A, B and E are out. H tells the idea, C hides it and needs something that is really coming, G asks for money. Without other signs it is H: say so in one line and go straight to the three ideas. **Half built, not out yet?** A, with the words for "being built" in part 13 of `references/craft.md`; C only if it has to stay hidden.
 
 1. **Show the two to four that really fit**, in one message, in their language and in plain words: what it is and when to choose it, the length, and **what the film would show for this news**. Number them 1, 2, 3 for the person. Do not fill up the list.
 2. **Recommend one** and say why in one sentence. Without other signs: B when the viewers already use the product, A when they do not. A public test version that anyone can join is A, with the test as the thing to do at the end.
@@ -36,7 +40,7 @@ Two rarer ones, only when the request points there: **F** a trailer for a work (
 
 Do not offer the choice when:
 
-- the request already names the job ("announce our new export feature", "a teaser", "invite people to our opening"): say which direction it is and its usual length in one line, and go on. "Launch video" and "promo" alone name none;
+- the request already names the job ("announce our new export feature", "a teaser", "invite people to our opening", "I only have an idea, see if anyone wants it"): say which direction it is and its usual length in one line, and go on. "Launch video" and "promo" alone name none;
 - the person asked for no questions: take the one you would recommend and follow part 11 of `references/craft.md`.
 
 **Send elsewhere:** if people should understand it more than want it, saas-explainer; if the news is the brand itself (new look, new name, merger), brand-motion.
@@ -45,13 +49,14 @@ Do not offer the choice when:
 
 ### Ask for what is still missing
 
-Together with the offer or with the ideas of part 2, not as a stop of its own, and only what you do not know:
+Together with the offer or with the ideas of part 2, not as a stop of its own, only what you do not know, and at most three of these at a time; the others become assumptions:
 
 1. What is new, in one sentence a customer would say?
 2. Who is it for, and what do they do today instead?
-3. What can be shown: real screens, a live URL, a repository, brand files, photos, footage?
+3. What can be shown: real screens, a live URL, a repository, brand files, photos, footage? "Only the idea" is a good answer too. And how far is it: out, being built, or an idea?
 4. Where will it play, and is there a length limit?
 5. What should the viewer do at the end?
+6. A voice? Offer the four choices in part 1 of `references/voice.md` and make none before the answer.
 
 Write the answers in `BRIEF.md`. Every number, customer name, quote and feature in the film must come from the brief. When a fact is missing, leave it out or ask; never invent one to fill a scene.
 
@@ -113,12 +118,13 @@ Check the table, not the film, for these:
 - No two neighbouring shots have the same size of subject.
 - No more than two shots share a layout.
 - Words are few enough to read twice in the time given. Delete any line the picture already says.
-- At least one shot shows the product's result, not its interface. (Not in a teaser.)
-- The last shot is a mark, with a claim before it or an address after it, held still.
+- At least one shot shows the product's result, not its interface. (Not in a teaser. For an idea: what would be different.)
+- The last shot is a mark (without a logo the name in plain type), with a claim before it or an address after it, held still.
 
 ## 5. Build
 
-- Rebuild the part of the interface that matters as live elements, large. Take labels, values, colours and radius from the real product. A small screenshot of a whole window is the most common mistake.
+- Rebuild the part of the interface that matters as live elements, large. Take labels, values, colours and radius from the real product or its design; a value you cannot read becomes a placeholder. A small screenshot of a whole window is the most common mistake.
+- **Only pictures of the interface:** rebuild from them, and list every step that no picture shows and that you filled in.
 - **No interface to rebuild** (a studio, a shop, a service) *(from use)*: the finished work is the product. Fill the frame with it. Give each piece about a second, begin on a moment that already moves, and add one name and nothing else. Three or four pieces are enough before the picture changes size.
 - One set of data through the whole film. Check the sums.
 - One accent colour. Change the ground when the story turns, not for decoration.
@@ -127,7 +133,7 @@ Check the table, not the film, for these:
 - Every movement is a function of the frame number, so that a render can be repeated.
 - A ready scene from Motion Cookbook saves time for supporting shots: `kinetic-title`, `app-ui-phone`, `feature-trio`, `stat-count-up`, `scene-transitions`, `logo-sting`, `end-card-cta`; `product-launch-30s` is a whole film to take apart. Give the installed scene the film's own carrier, colours and data. A film made only of templates looks like it.
 
-Choose the music before the shot list is final and place sounds as part 7 of `references/craft.md` says. When the news is a large number, look at part 10.
+Choose the music before the shot list is final (none at hand: name the tempo you planned for) and place sounds as part 7 of `references/craft.md` says. When the news is a large number, look at part 10.
 
 ## 6. Look, measure, fix
 

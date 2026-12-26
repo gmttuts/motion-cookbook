@@ -41,6 +41,7 @@ A film about the values or the look of a company, with little work in it, is bra
 - Ask what they did on each team project, and credit it.
 - Ask whether each client allows the work to be shown. Leave out what is under a confidentiality agreement.
 - Ask about music: they need a licence for the track, on every platform where the reel will be posted.
+- A reel has no voice by default. For a film that explains one piece of work, ask whether it should: offer the four choices in part 1 of `references/voice.md` and make none before the answer.
 
 If someone has too little work for A, say so. A strong 20-second reel of four projects is better than a minute of padding, and B may be better still.
 

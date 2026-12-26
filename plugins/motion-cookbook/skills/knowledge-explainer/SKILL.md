@@ -43,7 +43,7 @@ A course, a training series or a film of many minutes about a whole subject is a
 Together with the offer of directions or of worlds (part 4), not as a stop of its own, and only what you do not know:
 
 1. Who watches, and what do they believe now?
-2. Voice, or words on screen only? Which language?
+2. A voice, or words on screen only? Offer the four choices in part 1 of `references/voice.md` and make none before the answer. Which language?
 3. Where will it play, and how long may it be?
 4. Are there sources that must be used, or claims that must be avoided?
 
@@ -118,7 +118,7 @@ For direction A:
 
 Strong films lasted 30 to 90 seconds; the longer ones, two to five minutes, were several questions in a row, each with its own turn.
 
-**With a voice**, the voice carries the sentences and the screen carries things. Most strong films had almost no text: names of parts, a number, a date. Write and record the voice first, then set the pictures to it. About 2.3 words a second in English, about 4 syllables a second in Vietnamese; leave half a second of silence after the answer to a question.
+**With a voice**, the voice carries the sentences and the screen carries things. Most strong films had almost no text: names of parts, a number, a date. Write the voice first, record or make it as `references/voice.md` says, then set the pictures to it. About 2.3 words a second in English, about 4 syllables a second in Vietnamese; leave half a second of silence after the answer to a question.
 
 **Without a voice**, one line of at most 9 words per step, and nothing else to read while it changes. The picture moves after the line has been read, not at the same time.
 

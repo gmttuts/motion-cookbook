@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "story-timeline-road",
+  "kind": "template",
+  "status": "tested",
+  "title": { "vi": "Dòng thời gian trên con đường", "en": "Timeline along a road" },
+  "summary": {
+    "vi": "Máy quay chạy dọc một con đường và dừng ở bốn mốc năm, mỗi mốc có một câu ngắn và một hình vẽ: chiếc lò, tiệm bánh, xe giao hàng, ba tiệm. Dài 12 giây.",
+    "en": "The camera drives down a road and stops at four years, each with a short line and a drawing: an oven, a shop, a delivery bike, three shops. 12 seconds."
+  },
+  "about": {
+    "what_you_see": {
+      "vi": "Con đường cát chạy về chân trời giữa đồng cỏ, hai bên là cây và nhà nhỏ dạng giấy cắt, xa hơn là đồi và mặt trời. Góc trái có tên thương hiệu trong nhãn màu nhấn, góc phải có nhãn \"Nội dung mẫu\". Máy quay tiến đến từng mốc rồi chậm lại: con số năm cỡ 270 px bật lên, câu mô tả nằm trên nền kem, hình vẽ mọc từ mặt đất. Chữ và hình đổi bên ở mỗi mốc. Mốc đã đọc mờ đi khi máy quay đi tiếp. Mốc cuối giữ đến hết.",
+      "en": "A sandy road runs to the horizon through fields, lined with paper cut-out trees and little houses, with hills and a sun beyond. The brand name sits in an accent pill top left, a \"Sample content\" tag top right. The camera reaches each stop and slows: the 270 px year pops up, its line sits on a cream strip, and the drawing grows from the ground. Text and drawing swap sides at each stop. A stop fades as the camera moves on. The last one holds to the end."
+    },
+    "what_to_change": {
+      "vi": "Tên thương hiệu, màu nhấn và ngôn ngữ là biến. Năm và câu mô tả nằm trong đối tượng COPY, mỗi ngôn ngữ một bản. Mẫu có đúng bốn mốc, mỗi mốc cần một hình vẽ riêng trong danh sách ART. Khung chữ rộng 640 px ở cỡ 62 px: nên giữ trong hai dòng, khoảng 35 ký tự; năm dùng bốn chữ số. Hình vẽ là SVG viết bằng mã, nên kể chuyện khác tiệm bánh thì phải vẽ lại. Tiệm Bánh Mây và các mốc năm là chuyện bịa để làm mẫu.",
+      "en": "Brand name, accent colour and language are variables. Years and lines live in the COPY object, one per language. There are exactly four stops and each needs its own drawing in the ART list. The text box is 640 px wide at 62 px: keep each line to two rows, about 35 characters, and years to four digits. The drawings are SVG written in code, so a story other than a bakery's needs new ones. Tiệm Bánh Mây and its dates are invented for the sample."
+    },
+    "how_built": {
+      "vi": "Một composition HyperFrames với một timeline GSAP dừng sẵn. Cảnh dùng CSS 3D: các mốc, cây và nhà là tấm phẳng đứng quay mặt về máy quay, đặt theo chiều sâu; chuyển động chính chỉ là đẩy cả thế giới lại gần. Mặt đường là một hình phẳng đứng yên, chỉ có vạch giữa đường chạy. Cây và nhà được rải bằng số ngẫu nhiên có hạt giống.",
+      "en": "One HyperFrames composition with a single paused GSAP timeline. The scene is CSS 3D: stops, trees and houses are flat cut-outs facing the camera at different depths, and the main motion just brings the whole world closer. The road is one still flat drawing; only the centre dashes travel. Trees and houses are scattered with a seeded random generator."
+    }
+  },
+  "good_fit": {
+    "vi": ["Câu chuyện thành lập của một tiệm, một nhóm, một công ty nhỏ", "Tổng kết chặng đường cho dịp kỷ niệm", "Bốn bước phát triển của một sản phẩm"],
+    "en": ["The founding story of a shop, a team or a small company", "A look back for an anniversary", "Four stages of a product's growth"]
+  },
+  "not_for": {
+    "vi": ["Dòng thời gian nhiều hơn bốn mốc trong một cảnh", "Mốc cần giải thích dài", "Lịch sử cần ảnh tư liệu thật"],
+    "en": ["Timelines with more than four stops in one scene", "Stops that need long explanations", "History that needs real archive photos"]
+  },
+  "you_bring": {
+    "vi": ["Bốn mốc năm đúng sự thật, mỗi mốc một câu ngắn", "Bốn hình vẽ hợp với câu chuyện của bạn", "Tên và màu thương hiệu"],
+    "en": ["Four true dates with a short line each", "Four drawings that fit your story", "Your brand name and colour"]
+  },
+  "tags": ["timeline", "company-story", "road", "css-3d", "camera-move", "paper-cutout", "milestones"],
+  "video_type": ["steps", "feature"],
+  "engine": "hyperframes",
+  "engine_reason": {
+    "vi": "CSS 3D cho cảm giác đi trên đường mà không cần thư viện 3D, còn chữ vẫn là HTML nên đổi ngôn ngữ dễ và kiểm tra được.",
+    "en": "CSS 3D gives the drive down a road without a 3D library, and the type stays HTML, so it is easy to switch language and to check."
+  },
+  "engine_version": "0.10.49",
+  "libraries": ["gsap@3.15.0"],
+  "format": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 12, "aspect": "16:9" },
+  "languages": ["vi", "en"],
+  "variables": [
+    { "id": "lang", "type": "enum", "default": "vi", "options": ["vi", "en"], "label": { "vi": "Ngôn ngữ", "en": "Language" } },
+    { "id": "brand", "type": "string", "default": "Tiệm Bánh Mây", "label": { "vi": "Tên thương hiệu", "en": "Brand name" } },
+    { "id": "accent", "type": "color", "default": "#e8503a", "label": { "vi": "Màu nhấn", "en": "Accent" } }
+  ],
+  "beats": [
+    { "at": 0, "vi": "Máy quay tiến đến mốc đầu trong 1,3 giây, chiếc lò mọc lên", "en": "The camera reaches the first stop over 1.3 s as the oven grows" },
+    { "at": 0.1, "vi": "[Năm thứ nhất] bật lên", "en": "[Year one] pops up" },
+    { "at": 2.75, "vi": "Máy quay đi tiếp đến [mốc thứ hai]: tiệm đầu tiên", "en": "The camera drives on to [stop two]: the first shop" },
+    { "at": 5.5, "vi": "Đến [mốc thứ ba]: xe giao bánh", "en": "On to [stop three]: the delivery bike" },
+    { "at": 8.25, "vi": "Đến [mốc cuối]: ba tiệm đứng cạnh nhau", "en": "On to [the last stop]: three shops side by side" },
+    { "at": 9.78, "vi": "Máy quay nhích rất chậm và giữ đến giây thứ 12", "en": "The camera creeps and holds to 12 s" }
+  ],
+  "swaps": {
+    "vi": ["Bốn năm và bốn câu mô tả (trong COPY)", "Bốn hình vẽ (danh sách ART)", "Tên thương hiệu và màu nhấn", "Màu trời, cỏ, đường", "Nhãn \"Nội dung mẫu\": bỏ khi các mốc là thật"],
+    "en": ["Four years and four lines (in COPY)", "Four drawings (the ART list)", "Brand name and accent", "Sky, grass and road colours", "The \"Sample content\" tag: remove once the dates are real"]
+  },
+  "accepted_warnings": [
+    {
+      "code": "overlapping_gsap_tweens",
+      "why": {
+        "vi": "Công cụ kiểm tra đọc thời điểm đặt trong vòng lặp thành số 0. Thực tế các chuyển động máy quay chạy nối tiếp nhau, ở 0, 2,75, 5,5 và 8,25 giây.",
+        "en": "The checker reads times set in a loop as zero. The camera moves actually run one after another, at 0, 2.75, 5.5 and 8.25 s."
+      }
+    }
+  ],
+  "artifacts": { "exact": "demo/", "remix_prompt": "prompt.md" },
+  "demo": { "poster_at": 4.9, "baseline_at": [2.0, 4.9, 11.0], "brand": "fictional" },
+  "prompt": { "kind": "original" },
+  "made_by": { "agent": "claude-code", "model": "claude-opus-5-6", "iterations": 4, "human_edits": false },
+  "relationship": "original",
+  "license": "Apache-2.0",
+  "asset_licenses": { "code": "Apache-2.0", "fonts": "OFL-1.1", "images": "none", "audio": "none", "footage": "none" }
+}

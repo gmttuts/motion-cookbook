@@ -223,6 +223,28 @@
    }
   },
   {
+   "id": "2136064789621416055",
+   "by": "pradeepXkapoor",
+   "name": "Pradeep Kapoor",
+   "date": "2026-12-24",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2136046793557413888/img/MtMQKWY_G3beikMm.jpg",
+   "title": {
+    "vi": "Bạch tuộc cam bò trên đáy cát",
+    "en": "Orange octopus crawling over sand"
+   },
+   "why": {
+    "vi": "Một con vật, một nền cát, máy quay yên để mọi chú ý dồn vào chuyển động xúc tu mô phỏng. Tác giả cho biết dùng Python, Blender, khoảng 25 lần sửa.",
+    "en": "One animal, a sandy floor and a calm camera put all attention on the simulated arms. The author says Python, Blender and about 25 rounds."
+   },
+   "prompt": {
+    "vi": "Dựng bằng Python và Blender cảnh [một con cua, sao biển hay sinh vật bạn thích] di chuyển chân thực dưới nước, video 20 giây, 16:9. Nước xanh ngọc, cát sáng có vân nắng, con vật màu nóng. Nhịp: nằm im ngụy trang, cựa mình, bò qua đá làm cát bốc lên, dừng nhìn ống kính. Máy quay thấp, trôi ngang rất chậm. Tiếng nước trầm. Tránh chân lún xuyên vào đá. Xuất MP4, xem vài khung, sửa rồi dựng lại.",
+    "en": "Using Python and Blender, show [a crab, starfish or favourite creature] moving believably underwater, 20 seconds, 16:9. Turquoise water, pale sand with rippling light, a warm-coloured animal. It lies camouflaged, stirs, crawls over rocks kicking up sand, then stops to face us. Low camera drifting sideways very slowly. Muffled water sound. Avoid limbs passing through rocks. Render MP4, check frames, fix and rerender."
+   }
+  },
+  {
    "id": "2135145210166251836",
    "by": "claudeai",
    "name": "Claude",
@@ -311,13 +333,35 @@
    }
   },
   {
+   "id": "2135141830748676309",
+   "by": "dottermon",
+   "name": "dotta ✦",
+   "date": "2026-12-21",
+   "model": "Opus 5.6",
+   "kind": "reel",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135140891056578560/img/LeTve-89BDGbRawQ.jpg",
+   "title": {
+    "vi": "Khối vườn tí hon kiểu điểm ảnh",
+    "en": "Tiny pixel-art garden on a floating block"
+   },
+   "why": {
+    "vi": "Gói cả khu vườn vào một khối đất cắt cạnh, thác nước đổ khỏi mép, rồi cho máy quay đi vòng. Phim dài 32 giây.",
+    "en": "Fit a whole garden onto one cut block of earth, let a waterfall spill off the edge and circle it. The film runs 32 seconds."
+   },
+   "prompt": {
+    "vi": "Dựng [nơi bạn yêu thích] thành một khối đất nổi nhìn chéo từ trên, kiểu điểm ảnh, video 20 giây, 16:9. Xanh lá tươi, hồng hoa, mái đỏ, nền tối. Nhịp: đất trống, cây và nhà mọc lên từng món, nước bắt đầu chảy, đèn bật khi trời chiều. Máy quay xoay đều một vòng. Tiếng suối, chim, nhạc hộp nhẹ. Tránh để điểm ảnh rung nhấp nháy khi xoay. Xuất MP4, kiểm tra vài khung.",
+    "en": "Build [your favourite place] as a floating block of land seen at an angle, pixel-art style, 20 seconds, 16:9. Fresh greens, blossom pink, red roofs, dark backdrop. Bare soil, trees and houses pop up one by one, water starts to flow, lamps switch on at dusk. One steady full orbit. Stream, birds and a gentle music box. Avoid shimmering pixels as it turns. Render MP4 and check a few frames."
+   }
+  },
+  {
    "id": "2135253306620727422",
    "by": "pengchujin",
    "name": "酱紫表",
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135253191348637696/img/RvWxhe-d1Hr_77hl.jpg",
    "title": {
     "vi": "Bồ nông quàng khăn đỏ đạp xe",
@@ -339,7 +383,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "post",
+   "at": "none",
    "img": "https://pbs.twimg.com/ext_tw_video_thumb/2135238916013969409/pu/img/nYRjQNggOWUOWh0H.jpg",
    "title": {
     "vi": "Quán ramen cắt lớp trong đêm mưa",
@@ -399,6 +443,28 @@
    }
   },
   {
+   "id": "2135760961625837733",
+   "by": "Avenoxai",
+   "name": "Avenox",
+   "date": "2026-12-23",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135760795904409600/img/uIMVt_qtQ5xcCmHp.jpg",
+   "title": {
+    "vi": "Vầng trăng có mặt người hát ru",
+    "en": "A moon with a face sings a lullaby"
+   },
+   "why": {
+    "vi": "Lời hát hiện thành chữ lớn giữa khung, trăng có gương mặt hiền giữa hai dãy mái nhà. Phim 2 phút 16 giây, tác giả đưa một bài ru rồi đi ngủ.",
+    "en": "Lyrics appear as large type while a gentle-faced moon sings between rooftops. The 2:16 film came after the author gave it a lullaby and went to bed."
+   },
+   "prompt": {
+    "vi": "Tự viết bốn câu hát ru về [bé hay thú cưng của bạn] rồi dựng video 30 giây, 16:9. Xanh đêm sâu, ánh ngà, chữ có chân lớn hiện theo từng chữ hát. Nhịp: đèn các nhà tắt dần, đám mây hình thú ghé xuống, cả phố nhẹ nâng lên như nôi, sao đóng khung câu cuối. Máy quay trôi lên chậm. Nhạc hộp và tiếng ngân tự tạo. Tránh mặt nhân vật trông đáng sợ. Xuất MP4, kiểm tra vài khung.",
+    "en": "Write four lines of lullaby for [your child or pet] and turn them into a 30-second 16:9 video. Deep night blue, ivory light, large serif words appearing as they are sung. Windows go dark, an animal-shaped cloud leans in, the street lifts and rocks like a cradle, stars frame the last line. Slow upward drift. Synthesize a music box and soft humming. Avoid any face that looks eerie. Render MP4 and check frames."
+   }
+  },
+  {
    "id": "2135177060394095007",
    "by": "HayattiQ",
    "name": "はやっち",
@@ -428,7 +494,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "style",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135244179613573121/img/v5uwRISNgaOyKcri.jpg",
    "tall": true,
    "title": {
@@ -489,6 +555,28 @@
    }
   },
   {
+   "id": "2135795381372108864",
+   "by": "ZryMiller",
+   "name": "Zach",
+   "date": "2026-12-23",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135793515888267264/img/JmiVUKpAxkt78nOg.jpg",
+   "title": {
+    "vi": "Hình nhân xám chạy ào xuống đồi cỏ",
+    "en": "A mannequin running down a grassy hill"
+   },
+   "why": {
+    "vi": "Câu hỏi hay: nếu có thân thể, việc đầu tiên là gì? Câu trả lời là chạy tung tay xuống đồi nắng, không cần lời. Phim 48 giây dựng bằng Blender.",
+    "en": "A good question: given a body, what comes first? The answer, a flailing run down a sunny hill, needs no words. A 48-second Blender film."
+   },
+   "prompt": {
+    "vi": "Dựng bằng Blender câu trả lời cho câu hỏi: nếu [đồ vật của bạn] có chân, việc đầu tiên nó làm là gì? Video 20 giây, 16:9, nắng sớm, cỏ xanh, đồ vật giữ chất liệu thật. Nhịp: đứng dậy loạng choạng, bước thử, ngã, rồi lao xuống bãi biển. Máy quay bám ngang, rung nhẹ khi chạy. Tiếng gió, bước chân, không lời. Tránh chuyển động trượt chân trên mặt đất. Xuất MP4, soát vài khung.",
+    "en": "In Blender, answer this: if [an object of yours] grew legs, what would it do first? 20 seconds, 16:9, morning sun, real materials on the object. It wobbles upright, tries a step, tumbles, then charges down to the beach. Side-tracking camera with a slight shake at speed. Wind and footsteps, no words. Avoid feet sliding across the ground. Render MP4 and check several frames for weight and contact."
+   }
+  },
+  {
    "id": "2135309735666630959",
    "by": "oxtochi",
    "name": "tochi",
@@ -517,7 +605,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "post",
+   "at": "none",
    "img": "https://pbs.twimg.com/media/HaIqNM4bAAAyB-p.jpg",
    "title": {
     "vi": "Game lướt sóng trong ống nước",
@@ -539,7 +627,7 @@
    "date": "2026-12-15",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2132880970483208192/img/kOj_3VZdQzkcFUis.jpg",
    "title": {
     "vi": "Cơn bão trong tách trà",
@@ -561,7 +649,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135252959390801920/img/-q0_JcoWE7MlL4QS.jpg",
    "title": {
     "vi": "Trang theo dõi ông già Noel",
@@ -574,6 +662,28 @@
    "prompt": {
     "vi": "Làm trang web theo dõi [chuyến đi của một người đưa thư bầu trời tự nghĩ ra] quanh thế giới. Nền đêm xanh thẫm, chữ tiêu đề có chân màu kem và vàng, cực quang xanh lá. Giữa trang là địa cầu xoay bằng ngón tay, chạm thành phố để xem giờ đến. Thêm đếm ngược tới [ngày của bạn] và một nút chính. Phương tiện bay theo cung tròn quanh cầu. Phải dùng được trên điện thoại. Quay MP4 ngắn, soát vài khung.",
     "en": "Make a web page tracking [an invented sky courier's trip] around the world. Deep navy night, cream and gold serif headline, green aurora. A globe you can spin by finger sits centre; tap a city for its arrival time. Add a countdown to [your date] and one main button. The craft flies in an arc around the globe. It must work on phones. Record a short MP4 and check several frames."
+   }
+  },
+  {
+   "id": "2135271918433362227",
+   "by": "whothefukboris",
+   "name": "Boris",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "launch",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135270302384787456/img/NmjrTsVA7z5iqlfI.jpg",
+   "title": {
+    "vi": "Đĩa than ánh cầu vồng quay cận",
+    "en": "Rainbow-sheen vinyl record up close"
+   },
+   "why": {
+    "vi": "Đĩa than mạ bóng đổi màu theo góc sáng trên nền trắng, một vật mà đủ gợi cả thế giới âm nhạc. Tác giả cho biết làm một lần trong 7 phút.",
+    "en": "A chrome record that shifts colour with the light, on white, evokes a whole world of music. The author says it took one attempt and 7 minutes."
+   },
+   "prompt": {
+    "vi": "Làm quảng cáo 15 giây, 16:9, cho [dịch vụ nghe podcast của bạn], nhân vật là một cuộn băng cát xét trong suốt ánh ngũ sắc trên nền trắng. Nhịp: cận bánh răng bắt đầu quay, dải băng tuôn ra uốn thành sóng âm, tên chương trình chạy trên nhãn hồng, cả cuộn bay về giữa khung. Máy quay trượt sát bề mặt rồi lùi. Nhạc 100 nhịp tự viết. Tránh nền rối. Xuất MP4, xem vài khung.",
+    "en": "Make a 15-second 16:9 ad for [your podcast service] starring a clear cassette with a rainbow sheen on white. Close on the spools starting to turn, the tape spills out and curls into sound waves, the show name runs across a pink label, the cassette floats to centre. Camera skims the surface, then pulls back. Write a 100 BPM track. Avoid a busy background. Render MP4 and look over several frames."
    }
   },
   {
@@ -605,7 +715,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135244798906847232/img/a8Suft6gaCvlKwiJ.jpg",
    "title": {
     "vi": "Ếch xanh trên lá đọng sương",
@@ -649,7 +759,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "style",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135211508074250240/img/rk-FBA2zpb3N8L5q.jpg",
    "title": {
     "vi": "Quái vật tím cầm loa trên tường",
@@ -665,13 +775,35 @@
    }
   },
   {
+   "id": "2135698097284194445",
+   "by": "GaryAIytb",
+   "name": "Gary曹淦",
+   "date": "2026-12-23",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135697802436960257/img/IKclo2n-xmZAwMiH.jpg",
+   "title": {
+    "vi": "Sân nhà cổ Giang Nam phơi chăn hoa",
+    "en": "Old Jiangnan courtyard with a washing line"
+   },
+   "why": {
+    "vi": "Chi tiết đời thường như dây phơi và bóng lá làm nên ký ức. Một cú máy 46 giây, Blender, chất liệu CC0, âm thanh thu thật; tác giả cho biết mất 7,5 giờ.",
+    "en": "Everyday details like a washing line and leaf shadows carry memory. One 46-second Blender shot with CC0 textures and real sound, 7.5 hours per author."
+   },
+   "prompt": {
+    "vi": "Dựng bằng Blender ngôi nhà tuổi thơ ở [quê bạn] trong một cú máy liền 30 giây, 16:9. Tường vôi cũ, ngói rêu, nắng xiên, đồ vật có dấu dùng. Nhịp: từ cổng, qua sân phơi, lướt bên chum nước, dừng ở cửa bếp còn khói. Máy quay đi chậm ngang tầm trẻ con. Tiếng gà, gió, chổi quét, ghi rõ nguồn nếu dùng tư liệu miễn phí. Tránh sạch bóng như nhà mẫu. Xuất MP4, soát vài khung.",
+    "en": "In Blender, recreate a childhood home in [your hometown] as one unbroken 30-second 16:9 shot. Worn limewash, mossy tiles, slanting sun, objects that look used. Start at the gate, cross the drying yard, pass a water jar, stop at a smoking kitchen door. Walk slowly at a child's eye height. Hens, breeze, a sweeping broom; credit any free assets. Avoid a showroom-clean look. Render MP4 and check several frames."
+   }
+  },
+  {
    "id": "2135245109000310873",
    "by": "0xYILs",
    "name": "yil雪",
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135242937743069184/img/8Hv7CYKvz-xvgN2i.jpg",
    "title": {
     "vi": "Game lái mô tô nước trong bão đêm",
@@ -716,7 +848,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "style",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135230145074262016/img/bMNclFo26NB630vY.jpg",
    "tall": true,
    "title": {
@@ -739,7 +871,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135249789524545536/img/IgTj70_PYS7xPaYq.jpg",
    "title": {
     "vi": "Ông già Noel quẹt diêm trong đêm tuyết",
@@ -752,6 +884,28 @@
    "prompt": {
     "vi": "Làm phim 3D 30 giây, khung điện ảnh 16:9 có hai dải đen, kể về [một người gác đêm mùa đông]. Nhân vật tự nghĩ ra, trời xanh đen, tuyết rơi thưa, một ngọn đèn cầm tay màu hổ phách là nguồn sáng chính. Nhịp: trong tối hoàn toàn, đèn bật lên, mặt nhân vật hiện ra, họ nhìn thấy [điều bất ngờ], đèn tắt. Cận cảnh, máy tiến thật chậm. Âm gió và một tiếng chuông. Tránh chữ. Xuất MP4, soát khung.",
     "en": "Make a 30-second letterboxed 16:9 3D film about [a winter night watchman]. An invented character, blue-black sky, sparse snow, one amber hand lamp as the key light. Beats: full dark, the lamp flickers on, a face appears, they notice [a surprise], the light dies. Stay in close-up and push in very slowly. Wind and a single bell. No on-screen text. Render to MP4 and check several frames before handing over."
+   }
+  },
+  {
+   "id": "2135717604094578992",
+   "by": "RezAIT00",
+   "name": "Rez",
+   "date": "2026-12-23",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135715900665778176/img/hND710oeFMw1bP4-.jpg",
+   "title": {
+    "vi": "Những lát đất nước bay trên mây",
+    "en": "Slices of countries floating above clouds"
+   },
+   "why": {
+    "vi": "Cắt mỗi vùng đất thành một lát bánh nổi trên mây để so sánh và du ngoạn cùng lúc. Chuyến bay dài 1 phút 53 giây, dựng trong Blender.",
+    "en": "Cut each land into a cake slice floating on clouds so viewers can tour and compare at once. A 1 minute 53 flight built in Blender."
+   },
+   "prompt": {
+    "vi": "Dựng bằng Blender [sáu vùng miền hoặc sáu chặng đời của bạn] thành những lát bánh đất nổi trên biển mây, video 30 giây, 16:9. Mỗi lát một địa hình và màu, mặt cắt lộ các tầng đất. Nhịp: nhìn cả vòng tròn từ cao, sà xuống một lát, bay sát làng và nước, lướt sang lát kế, kéo lên. Máy quay bay liền mạch. Gió và nhạc dây đổi theo vùng. Tránh các lát na ná nhau. Xuất MP4, xem vài khung.",
+    "en": "In Blender, turn [six regions or six chapters of your life] into cake slices of land floating on a sea of clouds, 30 seconds, 16:9. Each slice has its own terrain and palette, with soil layers on the cut faces. See the whole ring from high up, dive to one slice, skim villages and water, glide to the next, climb away. One continuous flight. Wind and strings that change by region. Avoid lookalike slices. Render MP4, view frames."
    }
   },
   {
@@ -845,13 +999,36 @@
    }
   },
   {
+   "id": "2135099011409629323",
+   "by": "devteamdrew",
+   "name": "DreW",
+   "date": "2026-12-21",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/media/HaFlWEcWcAAmqZn.jpg",
+   "tall": true,
+   "title": {
+    "vi": "Phi hành gia xem ra đa đeo tay",
+    "en": "Astronaut checking a wrist radar"
+   },
+   "why": {
+    "vi": "Phim câm kiểu truyện tranh: chiếc ra đa ở cổ tay kể thay lời thoại. Phim dọc này dài 1 phút 59 giây, theo bài đăng mọi khung hình đều là code.",
+    "en": "A silent comic-style film where a wrist radar does the talking. This vertical piece runs 1 minute 59 seconds, and the post says every frame is code."
+   },
+   "prompt": {
+    "vi": "Làm phim ngắn không lời 30 giây, khung 4:5, nét vẽ truyện tranh, kể chuyện [nhân vật của bạn] đi tìm một thứ bị mất dưới đáy biển. Xanh ngọc, san hô cam, bóng đổ phẳng. Nhịp: bơi giữa rặng đá khổng lồ, cận thiết bị dò kêu bíp, lần theo chấm sáng, tìm thấy. Xen cảnh toàn rộng và cận tay. Chỉ có tiếng bọt nước, tiếng bíp và nhạc nhẹ. Tránh mọi lời thoại và chữ. Xuất MP4, xem vài khung.",
+    "en": "Make a 30-second wordless 4:5 short in a comic-line style about [your character] searching the seabed for something lost. Teal water, orange coral, flat shadows. Swim among giant rock arches, close on a beeping tracker, follow the blinking dot, find it. Alternate very wide views with hand close-ups. Only bubbles, beeps and soft music. Avoid any dialogue or captions. Render MP4 and view a few frames."
+   }
+  },
+  {
    "id": "2135248192459735051",
    "by": "gutterbt",
    "name": "BT !",
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135245017266765824/img/3tqC4SnkQ6dgaRAa.jpg",
    "title": {
     "vi": "Màn đấu bóng với đội robot",
@@ -933,13 +1110,35 @@
    }
   },
   {
+   "id": "2136180513711026574",
+   "by": "kevin_t_ngo",
+   "name": "Kevin Ngo",
+   "date": "2026-12-24",
+   "model": "Opus 5.6",
+   "kind": "explain",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2136180316687699968/img/LtPV3PKsjMatL83X.jpg",
+   "title": {
+    "vi": "Thanh trượt bóc lớp lưới của bàn tay gỗ",
+    "en": "A slider peels a wooden hand to its mesh"
+   },
+   "why": {
+    "vi": "Dạy thuật ngữ bằng cách kéo thanh trượt giữa ảnh hoàn chỉnh và lớp bên dưới, kèm nhãn ngắn. Phim dài 3 phút 40 giây, tác giả dùng thêm fal.",
+    "en": "Teach a term by sliding between the finished picture and what lies beneath, with a short label. The film runs 3:40; the author also used fal."
+   },
+   "prompt": {
+    "vi": "Làm video 45 giây, 16:9, giải thích bốn thuật ngữ về [nhiếp ảnh, nấu ăn hay nghề của bạn]. Mỗi từ một cảnh, thanh trượt quét giữa bản hoàn chỉnh và bản thiếu đúng yếu tố đó, nhãn xanh ở góc trái kèm một câu định nghĩa dễ hiểu. Cảnh ấm, giàu chi tiết. Máy quay đẩy nhẹ, thanh trượt đi qua lại chậm. Tiếng tách khi đổi từ, nhạc nền nhỏ. Tránh hai thuật ngữ một lúc. Xuất MP4, xem vài khung.",
+    "en": "Make a 45-second 16:9 video explaining four terms from [photography, cooking or your trade]. One scene per term: a slider sweeps between the finished version and one missing that element, with a blue label lower left and a plain one-line definition. Warm, detailed scenes. Gentle push in, slider moving slowly back and forth. A click at each new term, quiet music. Never teach two at once. Render MP4, view frames."
+   }
+  },
+  {
    "id": "2135250747273134166",
    "by": "AryamGoyal1",
    "name": "Aryam Goyal",
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "launch",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135250389926866944/img/5-eyds5kKqZ6Ornf.jpg",
    "title": {
     "vi": "Đoàn tàu chở đầy thông báo",
@@ -961,7 +1160,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "style",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135241742396051456/img/Add7Y5X-mj2-XADS.jpg",
    "title": {
     "vi": "Tần Thủy Hoàng đạp xe, áo choàng trời sao",
@@ -983,7 +1182,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135239063414423553/img/3LGjKna3KgG6lSsq.jpg",
    "title": {
     "vi": "Đường ngang tàu hỏa nhìn ra biển",
@@ -1019,6 +1218,28 @@
    "prompt": {
     "vi": "Làm phim 3D 25 giây, khung dọc 4:5: một [tủ thuốc bắc hoặc tủ nhiều ngăn] mà mỗi ngăn kéo mở ra một cảnh tí hon về [chủ đề gia đình bạn]. Gỗ ấm, ánh đèn vàng, điểm xanh đậm. Nhịp: toàn cảnh tủ, ba ngăn lần lượt mở, mỗi lần máy chui vào rồi lùi ra, cuối cùng mọi ngăn cùng sáng. Chuông nhỏ khi mở. Đừng để cảnh trong ngăn đứng yên. Xuất MP4, kiểm tra vài khung hình.",
     "en": "Make a 25-second 4:5 3D film: a [many-drawered cabinet] where each drawer opens onto a tiny scene about [your family theme]. Warm wood, lamp gold, deep green accents. Beats: the whole cabinet, three drawers open in turn with the camera diving in and out, then every drawer glows together. A small bell marks each opening. No scene inside a drawer may sit still. Render to MP4 and check several frames before handing over."
+   }
+  },
+  {
+   "id": "2135930038226669589",
+   "by": "danielmagill_",
+   "name": "Daniel",
+   "date": "2026-12-24",
+   "model": "Opus 5.6",
+   "kind": "web",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135929689390616576/img/W62E2qVwVAKM_ybB.jpg",
+   "title": {
+    "vi": "Máy bay giấy lượn giữa các mái nhà",
+    "en": "Paper plane gliding between rooftops"
+   },
+   "why": {
+    "vi": "Một chiếc máy bay giấy trắng và máy quay bám đuôi biến việc ngắm thành phố thành trò chơi. Đoạn quay 48 giây, theo bài đăng là chơi được thật.",
+    "en": "A white paper plane and a chase camera turn sightseeing into play. The clip is 48 seconds, and the post says the game is playable."
+   },
+   "prompt": {
+    "vi": "Làm một trò chơi 3D trên trình duyệt, 16:9: điều khiển [đom đóm, diều hay chiếc lá] bay qua một thị trấn tưởng tượng của bạn. Mái ngói, nắng chiều, bóng đổ rõ. Nhịp: cất từ ban công, lượn qua hẻm, nhặt ba món đồ, đáp lên tháp. Máy quay bám sau, nghiêng theo cú lượn, phím mũi tên và chạm đều được. Tiếng gió đổi theo tốc độ. Tránh đâm tường là chơi lại từ đầu. Chơi thử trên trình duyệt và sửa lỗi.",
+    "en": "Build a 16:9 3D browser game: steer [a firefly, kite or leaf] through a town you imagine. Tiled roofs, late sun, crisp shadows. Lift off a balcony, weave down alleys, collect three items, land on a tower. Chase camera that banks with each turn; arrow keys and touch both work. Wind pitch follows speed. Avoid sending players back to the start after a bump. Play it in a browser and fix problems."
    }
   },
   {
@@ -1073,7 +1294,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135246025711640576/img/hOkDFmzt4zQyjXWA.jpg",
    "title": {
     "vi": "Một ngày kể qua đồng hồ để bàn",
@@ -1111,13 +1332,36 @@
    }
   },
   {
+   "id": "2135300907441033322",
+   "by": "0xAIlabs",
+   "name": "Lyren_o",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "launch",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135300868505292800/img/C8SW-an75Q8uCV8b.jpg",
+   "tall": true,
+   "title": {
+    "vi": "Tám quảng cáo trong một khung dọc",
+    "en": "Eight adverts in one vertical frame"
+   },
+   "why": {
+    "vi": "Trình bày sản phẩm, dải ảnh nhỏ và tin nhắn đã gõ trong cùng khung để người xem thấy cả quá trình. Tác giả cho biết tạo 8 quảng cáo từ một tin nhắn.",
+    "en": "Showing the product, a thumbnail strip and the typed message together lets viewers see the process. The author says one message produced 8 adverts."
+   },
+   "prompt": {
+    "vi": "Làm video dọc 4:5, 24 giây, giới thiệu bốn quảng cáo ngắn cho [bốn món của cửa hàng bạn]. Đầu khung là tiêu đề, giữa là cảnh 3D lớn, dưới là dải ảnh nhỏ sáng dần theo món đang chiếu và ô chữ gõ yêu cầu. Nền xanh bạc hà nhạt, mỗi món một màu riêng. Mỗi món 6 giây với một chuyển động chính. Nhạc đổi chất theo từng món. Tránh giá và lời khen không kiểm chứng. Xuất MP4, xem vài khung.",
+    "en": "Make a 24-second 4:5 video presenting four short ads for [four items from your shop]. Title on top, a large 3D scene in the middle, below it a thumbnail strip that lights up with the current item and a box where the request types out. Pale mint ground, one accent per item. Six seconds and one main motion each. The music shifts per item. Avoid prices or unproven claims. Render MP4 and view several frames."
+   }
+  },
+  {
    "id": "2135245183952584966",
    "by": "TianTian097",
    "name": "Tian Tian",
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135245012493606912/img/FRfudLEhrRIzPeRu.jpg",
    "tall": true,
    "title": {
@@ -1184,7 +1428,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135252610580148224/img/siv6eROwnGP3ocfp.jpg",
    "tall": true,
    "title": {
@@ -1198,6 +1442,28 @@
    "prompt": {
     "vi": "Làm video dọc 9:16 dài 25 giây bằng Blender có 3 cú đánh lừa thị giác trong một [căn phòng ấm]. Trên cùng ghi câu thách người xem và 3 chấm đếm. Một viên bi lăn trên máng gỗ nối các cú lừa: đồ vật lớn hóa ra tí hon, bức tranh hóa ra cửa sổ, sàn nhà hóa ra trần. Máy quay đứng yên tới lúc lật mặt. Mỗi lần lộ ra có tiếng ting. Tránh cắt cảnh che giấu. Xuất MP4, kiểm tra khung.",
     "en": "Make a 25-second vertical 9:16 Blender video with 3 visual fake-outs in one [cosy room]. A top caption dares the viewer, with 3 counting dots. A marble on a wooden track links them: a big object turns out tiny, a painting is a window, the floor is the ceiling. The camera stays still until each reveal, with a small ting. No hiding tricks behind cuts. Render to MP4 and check several frames."
+   }
+  },
+  {
+   "id": "2135432730058031590",
+   "by": "DhruvvSaroha",
+   "name": "Dhruv Saroha",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135431479434047489/img/JfEUOMFjDDJWy7GT.jpg",
+   "title": {
+    "vi": "Chạy xe máy xuyên rừng sương ẩm",
+    "en": "Riding a dirt bike through misty woods"
+   },
+   "why": {
+    "vi": "Đặt tay lái và găng tay ngay mép dưới khung, người xem thành người cầm lái. Tác giả cho biết dùng một prompt, 73 phút, dựng trong Blender.",
+    "en": "Keep handlebars and gloves at the bottom edge and the viewer becomes the rider. The author says one prompt, 73 minutes, built in Blender."
+   },
+   "prompt": {
+    "vi": "Dựng bằng Blender chuyến đi góc nhìn người lái [xuồng, xe đạp hay xe trượt] qua [vùng đất bạn chọn], 25 giây, 16:9. Tay và phần đầu phương tiện luôn ở đáy khung. Màu trầm ẩm, một màu nóng cho phương tiện. Nhịp: nổ máy, vào khúc cua hẹp, vượt đoạn xóc, ra khoảng trời mở. Máy quay rung theo mặt đường, nghiêng khi cua. Tiếng động cơ, nước văng. Tránh cảnh vật lặp lại. Xuất MP4, soi vài khung.",
+    "en": "In Blender, build a first-person ride by [boat, bicycle or sled] through [a landscape you choose], 25 seconds, 16:9. Hands and the front of the vehicle stay at the bottom edge. Damp muted tones, one hot colour on the vehicle. Set off, take a tight bend, cross a rough stretch, burst into open sky. Camera shakes with the ground and leans into turns. Motor or wheel noise, spray. Avoid repeating scenery. Render MP4, check frames."
    }
   },
   {
@@ -1275,7 +1541,7 @@
    "date": "2026-12-21",
    "model": "Opus 5.6",
    "kind": "explain",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135106933992595457/img/fw2Si6lRiV13fjDz.jpg",
    "title": {
     "vi": "Hàng nghìn khối vuông bay lập thành hình",
@@ -1291,13 +1557,35 @@
    }
   },
   {
+   "id": "2136038503092023439",
+   "by": "Jeremybtc",
+   "name": "Jeremy",
+   "date": "2026-12-24",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2136036951673405440/img/7PS0ekFYLMO4aM-a.jpg",
+   "title": {
+    "vi": "Đôi tay trên cát và con số 56",
+    "en": "Two hands on sand under the number 56"
+   },
+   "why": {
+    "vi": "Tả cảm giác làm AI bằng hình: đôi tay dưới đèn ấm, con số bằng gỗ bần và câu hỏi gõ lên như đang nhắn tin. Phim dài 1 phút 53 giây.",
+    "en": "It shows what being an AI might feel like: hands in warm lamplight, numerals made of cork and typed chat questions. The film runs 1 minute 53."
+   },
+   "prompt": {
+    "vi": "Cho tôi thấy một ngày của [nghề hoặc vai trò của bạn] cảm giác ra sao, chỉ bằng đôi tay, mặt bàn và tin nhắn, video 30 giây, 16:9. Đèn bàn ấm, nền xanh đêm, vật liệu sờ được như đất sét. Nhịp: câu hỏi dễ, tay nặn câu trả lời, bị hỏi lại dồn dập, do dự, một lời cảm ơn làm đèn sáng hơn. Máy quay nhìn từ trên, tiến gần dần. Tiếng cọ xát, tiếng báo tin. Tránh mặt người. Xuất MP4, soát vài khung.",
+    "en": "Show what a day as [your job or role] feels like using only hands, a tabletop and messages, 30 seconds, 16:9. Warm desk lamp, night blue around it, tactile materials like clay. An easy question, hands shape the answer, rapid follow-ups, hesitation, a thank you that brightens the lamp. Overhead view easing closer. Scraping sounds and message pings. Avoid showing faces. Render MP4 and review several frames."
+   }
+  },
+  {
    "id": "2135248182065914269",
    "by": "LaytonZhux",
    "name": "Layton Zhu",
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135248082665086976/img/UQIAZlnykLdGdvdo.jpg",
    "title": {
     "vi": "Đua xe công thức đêm mưa",
@@ -1319,7 +1607,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135241989818032128/img/bMgib4boabwVRSj6.jpg",
    "title": {
     "vi": "Thung lũng tranh vẽ và tháp trắng",
@@ -1341,7 +1629,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135247454693941249/img/N8qAjAH9PWeRgjAZ.jpg",
    "title": {
     "vi": "Gấu mèo rình chuột trong rừng thu",
@@ -1363,7 +1651,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "reel",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135238286427779072/img/sUjbmabHLSCwCtVE.jpg",
    "title": {
     "vi": "Cận cảnh bộ máy đồng hồ cơ",
@@ -1379,13 +1667,35 @@
    }
   },
   {
+   "id": "2135098378572976608",
+   "by": "RezAIT00",
+   "name": "Rez",
+   "date": "2026-12-21",
+   "model": "Opus 5.6",
+   "kind": "launch",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135098287770177536/img/N51naiSC8Tw_1Y12.jpg",
+   "title": {
+    "vi": "Siro vàng hổ phách nhỏ giọt quay cận",
+    "en": "Amber syrup drop in extreme close-up"
+   },
+   "why": {
+    "vi": "Quay thật sát một giọt chất lỏng trước nền đèn nhòe cho món ăn trông ngon hẳn. Tác giả nhấn mạnh đây không phải cảnh quay.",
+    "en": "Going very close on one drop of liquid against soft lights makes food look tempting. The author stresses that this is not filmed footage."
+   },
+   "prompt": {
+    "vi": "Làm quảng cáo 15 giây, 16:9, dựng 3D bằng code cho [món đồ uống của bạn]. Nền nâu sẫm, đốm đèn ấm nhòe, thủy tinh trong. Nhịp: một giọt đọng ở miệng bình rồi rơi, dòng nước xoáy vào ly đá, hơi lạnh bám thành ly, cả ly hiện trọn trên bàn gỗ. Máy quay cận, lia rất chậm, độ sâu nông. Nghe rõ tiếng rót và đá chạm nhau. Tránh chất lỏng đặc cứng như nhựa. Xuất MP4, soi vài khung hình.",
+    "en": "Make a 15-second 16:9 ad in code-built 3D for [your drink]. Dark brown backdrop, warm blurred lamps, clear glass. A drop swells on the spout and falls, the stream swirls over ice, frost creeps up the glass, then the full serving rests on a wooden table. Very slow close shots, shallow focus. Clear pouring and clinking sounds. Avoid liquid that looks like hard plastic. Render MP4 and inspect a few frames."
+   }
+  },
+  {
    "id": "2135248088801673661",
    "by": "CreamyMarble",
    "name": "H.",
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135248024918278144/img/KE89M3LldV_vrELf.jpg",
    "tall": true,
    "title": {
@@ -1408,7 +1718,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135242790988881920/img/8NMovqkkbgv8Q4nX.jpg",
    "title": {
     "vi": "Chuyến tàu nội đô Mumbai ngày mưa",
@@ -1468,6 +1778,28 @@
    }
   },
   {
+   "id": "2136258125313548640",
+   "by": "pradeepXkapoor",
+   "name": "Pradeep Kapoor",
+   "date": "2026-12-25",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "reply",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2136219225744396288/img/jUDpjpSeSTRx5DJn.jpg",
+   "title": {
+    "vi": "Vườn đêm tím treo những vầng trăng",
+    "en": "Violet night orchard hung with moons"
+   },
+   "why": {
+    "vi": "Đổi quả trên cây thành trăng sáng, tô cả khu vườn bằng tím và hồng như tranh vẽ: một phép thay nhỏ tạo nên thế giới mới. Phim 30 giây.",
+    "en": "Swap fruit for glowing moons and paint the orchard violet and magenta: one small substitution makes a new world. A 30-second film."
+   },
+   "prompt": {
+    "vi": "Vẽ bằng code một [khu vườn, ao hay cánh đồng] ban đêm nơi quả được thay bằng [vật phát sáng bạn chọn], video 24 giây, 16:9, nét cọ dày. Chàm, xanh ngọc, điểm vàng đào. Nhịp: người chăm vườn thắp một quả, sáng lan khắp cây, một quả rơi xuống nước thành sóng, cả vườn thở cùng nhịp. Máy quay bay cao nhìn xuống rồi hạ dần. Chuông gió và đàn nhẹ. Tránh nét cọ rung loạn. Xuất MP4, soi vài khung.",
+    "en": "Paint in code a night [orchard, pond or field] where fruit is replaced by [a glowing object you choose], 24 seconds, 16:9, thick brushwork. Indigo, teal, peach-gold accents. A gardener lights one, the glow spreads tree to tree, one drops into water and ripples, the whole garden breathes together. Start high looking down, then descend. Wind chimes and soft strings. Avoid jittering strokes. Render MP4 and check frames."
+   }
+  },
+  {
    "id": "2125175093303345463",
    "by": "GKev1n",
    "name": "gKev1n",
@@ -1496,7 +1828,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "post",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135301324514455552/img/h4ZFvpFOiT9BepQg.jpg",
    "title": {
     "vi": "Phim hài về AI lấy việc làm",
@@ -1540,7 +1872,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "style",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135239384555294720/img/jEbhDAIdGaAguLMG.jpg",
    "tall": true,
    "title": {
@@ -1554,6 +1886,28 @@
    "prompt": {
     "vi": "Biến [quy trình hoặc đoạn code của bạn] thành một trang truyện tranh sáu ô chuyển động, rồi xuất video 24 giây khung dọc 3:4. In lưới chấm kiểu báo cũ, xanh mòng két, vàng nghệ, đỏ cam. Một quả bóng đỏ đi qua mọi ô để người xem theo dấu. Mỗi ô là một bước, một chữ tượng thanh và một câu chú thích dưới mười từ. Lần lượt phóng to từng ô rồi lùi về cả trang. Âm thanh khớp chữ. Đừng nhại nhân vật truyện có sẵn. Xuất MP4 và soát chính tả trên vài khung.",
     "en": "Turn [your process or code] into a moving six panel comic page, exported as a 24 second 3:4 video. Old newsprint halftone in teal, mustard and vermilion. A red ball travels through every panel as the thing to follow. Each panel holds one step, one sound word and a caption under ten words. Zoom into panels in turn, then pull back to the page. Sounds match the lettering. Borrow no existing comic characters. Export MP4 and proofread frames."
+   }
+  },
+  {
+   "id": "2135785875036307822",
+   "by": "anabology",
+   "name": "anabology",
+   "date": "2026-12-23",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135782345621827584/img/wtlmSb9wH55hZLBn.jpg",
+   "title": {
+    "vi": "Video ca nhạc Giáng sinh, chữ sáng trên giàn",
+    "en": "Christmas music video with scaffold lyrics"
+   },
+   "why": {
+    "vi": "Lời hát thành bảng chữ khổng lồ trên giàn giáo, từng chữ sáng theo nhịp, quanh đó là trăng cầu tuyết và đoàn tàu. Phim dài 5 phút 57 giây.",
+    "en": "Lyrics become a giant sign on scaffolding, lighting word by word, with a snow-globe moon and a train around it. The film runs 5 minutes 57."
+   },
+   "prompt": {
+    "vi": "Viết một đoạn hát ngắn giới thiệu [bạn hoặc đội của bạn] cho dịp Tết rồi làm video ca nhạc 30 giây, 16:9. Đêm chàm, đèn cam đỏ, mái ngói và giàn tre. Nhịp: chữ lớn trên giàn sáng từng từ, người tí hon leo trên nét chữ, đoàn thuyền hoa chạy ngang, pháo giấy ở câu chốt. Máy quay lùi dần lộ cả phố. Trống lân và đàn tự viết. Tránh chớp đèn gắt. Xuất MP4, xem khung khớp lời.",
+    "en": "Write a short verse introducing [you or your team] for a new year festival and make a 30-second 16:9 music video. Indigo night, red-orange bulbs, tiled roofs, bamboo scaffolding. Giant words light one by one, tiny figures climb the letters, a flower barge glides past, confetti on the punchline. Slow pull back to the whole street. Write festive drums and strings. No harsh strobing. Render MP4 and check lyric sync."
    }
   },
   {
@@ -1607,7 +1961,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "launch",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135252945948336128/img/OBE7aqZcvXRCypOG.jpg",
    "title": {
     "vi": "Video ngắn kết bằng logo máy quay",
@@ -1629,7 +1983,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "launch",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135251142594682881/img/Rt0lCzooe7t9Rtzi.jpg",
    "title": {
     "vi": "Video giới thiệu mở đầu bằng một âm thanh",
@@ -1645,13 +1999,35 @@
    }
   },
   {
+   "id": "2135631281547558982",
+   "by": "ARTiV3RSE",
+   "name": "Artificial World",
+   "date": "2026-12-23",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135631231089778688/img/xRDcw1aqFD-eUngw.jpg",
+   "title": {
+    "vi": "Sân bowling ngập nước kiểu băng cũ",
+    "en": "Flooded bowling alley on old tape"
+   },
+   "why": {
+    "vi": "Nơi quen thuộc bỗng ngập nước, thêm dấu ngày giờ và chất băng cũ là thành giấc mơ lạ. Phim 29 giây dựng trong Blender.",
+    "en": "Flood a familiar place, add a date stamp and worn tape texture, and it turns into an odd dream. A 29-second Blender film."
+   },
+   "prompt": {
+    "vi": "Dựng bằng Blender [một nơi công cộng quen thuộc, như thư viện hay tiệm giặt] ngập nước ngang mắt cá, không một bóng người, video 20 giây, 16:9. Màu bạc, đèn huỳnh quang, vài vật đỏ và xanh nổi bật. Nhịp: toàn cảnh lặng, tiến lại một vật trôi, đèn chớp một lần, cuối hành lang tối đi. Máy quay cầm tay kiểu băng cũ, có giờ ở góc. Tiếng nước nhỏ, đèn rè. Tránh hù dọa. Xuất MP4, xem vài khung.",
+    "en": "In Blender, build [a familiar public place, such as a library or laundrette] under ankle-deep water with nobody around, 20 seconds, 16:9. Washed-out colour, fluorescent tubes, a few bright red and blue objects. A still wide view, a drift toward something floating, one flicker, the far end goes dark. Handheld old-tape look with a time stamp. Drips and a lamp buzz. No jump scares. Render MP4 and view frames."
+   }
+  },
+  {
    "id": "2135275528768852239",
    "by": "awe0_io",
    "name": "阿零",
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "post",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135275220068192256/img/mwz83F9NnpWZstU3.jpg",
    "tall": true,
    "title": {
@@ -1674,7 +2050,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/media/HaHqURjbIAEXsGX.jpg",
    "title": {
     "vi": "Đội quân robot diễu hành trong mưa",
@@ -1718,7 +2094,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135237249864179712/img/aAbv7JeKOTBHE0TX.jpg",
    "title": {
     "vi": "Thuyền cướp biển giữa biển động",
@@ -1731,6 +2107,28 @@
    "prompt": {
     "vi": "Làm video 3D 15 giây, khung ngang 16:9, một [loại thuyền buồm] vượt bão đêm cạnh bờ núi đá. Màu xanh đen lạnh, đèn cửa sổ màu cam là điểm ấm duy nhất. Thuyền phải nghiêng và nhấp nhô đúng theo từng con sóng bên dưới. Nhịp: thấy xa, trăng ló, sóng lớn ập mũi thuyền, thuyền trồi lên. Máy quay đi ngang chậm sát mặt nước. Thêm mưa, tiếng gỗ kẽo kẹt. Tránh để thuyền trượt như đặt trên mặt phẳng. Xuất MP4 và soát vài khung trước khi gửi.",
     "en": "Animate 15 seconds, 16:9, of a [type of sailing ship] fighting a night storm off a jagged coast. Cold blue-black everywhere, with orange cabin windows as the only warmth. The hull must pitch and roll from the actual wave height under it. Beats: distant view, moon breaks through, a big wave hits the bow, the ship climbs out. Track sideways, low over the water. Add rain and creaking timber. Avoid a boat that glides on a flat plane. Render MP4 and review frames before delivery."
+   }
+  },
+  {
+   "id": "2135125370705944919",
+   "by": "lenny_enderle",
+   "name": "Lenny Enderle",
+   "date": "2026-12-21",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135125235661692928/img/NpVHAStcSoXOH7ex.jpg",
+   "title": {
+    "vi": "Hố đen với đĩa sáng màu hổ phách",
+    "en": "Black hole with a glowing amber disc"
+   },
+   "why": {
+    "vi": "Mở phim bằng một hình khối đơn giản mà choáng ngợp, chuyển động chậm, người xem tự dừng lại. Tác giả cho biết phim dài 64 giây làm trong 70 phút.",
+    "en": "Open on one simple, overwhelming shape that moves slowly and people stop to watch. The author says the 64-second film took 70 minutes."
+   },
+   "prompt": {
+    "vi": "Làm phim ngắn 40 giây, 16:9, mở đầu bằng [một hiện tượng thiên nhiên lớn] chiếm giữa khung, rồi kể một chuyện nhỏ bên cạnh nó. Đen sâu, một dải màu ấm, hạt bụi sáng. Nhịp: hiện tượng quay chậm, một con thuyền tí hon tiến lại, khoảnh khắc nín thở ở mép, ánh sáng nuốt trọn rồi lặng. Máy quay tiến rất chậm. Nền âm trầm dâng dần. Tránh chớp sáng liên tục. Xuất MP4, soát vài khung.",
+    "en": "Make a 40-second 16:9 short opening on [a huge natural phenomenon] filling the centre, then tell a small story beside it. Deep black, one warm colour band, bright dust. The giant turns slowly, a tiny boat drifts closer, a held breath at the edge, light swallows everything, then silence. Very slow push in. A low drone that builds. Avoid repeated flashing. Render MP4 and check several frames."
    }
   },
   {
@@ -1784,7 +2182,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "launch",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135236705514885120/img/WJ0KSLxIHZjflhC0.jpg",
    "title": {
     "vi": "Đại lộ Mexico City và tượng Thiên thần",
@@ -1823,6 +2221,28 @@
    }
   },
   {
+   "id": "2136026353879134719",
+   "by": "alexyz",
+   "name": "Alex Zerntev",
+   "date": "2026-12-24",
+   "model": "Opus 5.6",
+   "kind": "explain",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2136024200032784384/img/5gS0FPs0BRv1emvx.jpg",
+   "title": {
+    "vi": "Con phố làng hóa thành tranh cổ",
+    "en": "A village street turns into a painting"
+   },
+   "why": {
+    "vi": "Đi bộ qua lịch sử hội họa: mỗi trường phái đổi ánh sáng và chất liệu ngay trên cùng con phố, có nhãn tên. Phim dài 14 phút 37 giây.",
+    "en": "Walk through art history: each movement changes light and texture on the same street, with a name label. The film runs 14 minutes 37."
+   },
+   "prompt": {
+    "vi": "Làm video 40 giây, 16:9, dạo bộ qua một [góc chợ hay công viên] mà phong cách đổi dần: phục hưng, ấn tượng, lập thể, trừu tượng. Mỗi đoạn có nhãn tên nhỏ ở góc dưới, ánh sáng và nét cọ đúng đặc trưng. Máy quay đi thẳng một mạch ở tầm mắt, ranh giới phong cách quét qua cảnh vật. Nhạc đổi nhạc cụ theo từng thời. Tránh sao chép tranh cụ thể nào. Xuất MP4, xem vài khung.",
+    "en": "Make a 40-second 16:9 walk through a [market corner or park] whose style keeps changing: Renaissance, Impressionism, Cubism, Abstraction. A small name label sits low in each section, with light and brushwork true to the movement. One steady eye-level walk while each new style sweeps across the scene. Instruments change with the era. Do not copy any specific painting. Render MP4 and view several frames."
+   }
+  },
+  {
    "id": "2135274133416239210",
    "by": "0xLaughing",
    "name": "Laughing",
@@ -1851,7 +2271,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135253143537795072/img/y1WMO5sltwT1HSSh.jpg",
    "title": {
     "vi": "Robot khổng lồ giữa phố cao tầng",
@@ -1873,7 +2293,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135240463078875136/img/OX-bbSMYQx-ylcWn.jpg",
    "title": {
     "vi": "Giếng bậc thang cổ giữa hoa đỏ",
@@ -1895,7 +2315,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "explain",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135247100615213057/img/PY1UAfwhJvuspJ1u.jpg",
    "title": {
     "vi": "Bốn đồng nghiệp AI bằng khối màu",
@@ -1911,13 +2331,35 @@
    }
   },
   {
+   "id": "2135116148907888835",
+   "by": "edwinarbus",
+   "name": "edwin",
+   "date": "2026-12-21",
+   "model": "Opus 5.6",
+   "kind": "web",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135109977450950656/img/Sb3pjEzsLIJLwWtT.jpg",
+   "title": {
+    "vi": "Thành phố thu nhỏ lồng trong quả cầu tuyết",
+    "en": "Tiny cities nested inside snow globes"
+   },
+   "why": {
+    "vi": "Lồng thế giới này vào thế giới kia để người xem cứ muốn bấm vào sâu hơn. Tác giả cho biết có 500 thành phố, mỗi quả cầu một phong cách riêng.",
+    "en": "Nesting one world inside another keeps viewers wanting to go deeper. The author says there are 500 cities, each globe with its own style."
+   },
+   "prompt": {
+    "vi": "Làm một trang web 3D chạy trên trình duyệt, khung 16:9: tủ kính chứa 12 chiếc lọ, mỗi lọ là một góc của [vườn, làng hay ngôi nhà của bạn] thu nhỏ, mỗi lọ một màu và chất liệu. Bấm để chui vào lọ, bên trong lại có lọ nhỏ hơn. Máy quay lướt mượt, kéo để xoay, lăn để phóng. Tiếng thủy tinh khẽ khi vào ra. Tránh mười hai lọ giống nhau. Mở thử trên trình duyệt, bấm qua vài lớp và sửa lỗi.",
+    "en": "Build a 16:9 3D web page: a glass cabinet with 12 jars, each holding a miniature corner of [your garden, village or home] in its own colour and material. Click to dive into a jar and find smaller jars inside. Smooth camera glides, drag to rotate, scroll to zoom. A soft glass chime on entering and leaving. Avoid twelve jars that look alike. Test it in a browser, click through several levels and fix what breaks."
+   }
+  },
+  {
    "id": "2135250165162467785",
    "by": "threediveai",
    "name": "Threedive AI ｜ 24時間AIが接客する次世代3D空間AIチャットボット",
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135249229870407680/img/wG8itBvBBzt_JaX5.jpg",
    "title": {
     "vi": "Ngã tư phố dốc qua camera trực tiếp",
@@ -1984,7 +2426,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "style",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135173753738768384/img/KJbeaEw45XFSmT50.jpg",
    "tall": true,
    "title": {
@@ -2007,7 +2449,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "style",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135248262605279232/img/4xfV85KMCyJKNn6J.jpg",
    "tall": true,
    "title": {
@@ -2052,7 +2494,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "explain",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135253262412754944/img/aghTi3ST3Fmi0Jlc.jpg",
    "title": {
     "vi": "Vì sao hoàng hôn màu đỏ",
@@ -2074,7 +2516,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135251542999764992/img/AyEq2-rR8whxFE9r.jpg",
    "title": {
     "vi": "Trang lỗi 404 có khủng long ngủ",
@@ -2118,7 +2560,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "explain",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135245110958850049/img/xrdLACSzXyTlLXh2.jpg",
    "title": {
     "vi": "Giải thích cơ học lượng tử bằng quả bóng",
@@ -2178,13 +2620,35 @@
    }
   },
   {
+   "id": "2135278184971026542",
+   "by": "Skirook",
+   "name": "Raunak",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "launch",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135277904594612225/img/R1Q7Fdhz84Jxfnem.jpg",
+   "title": {
+    "vi": "Ô nhập lệnh giữa đám mây ký tự code",
+    "en": "Prompt box over a cloud of code characters"
+   },
+   "why": {
+    "vi": "Mở phim ra mắt bằng đúng câu hỏi sản phẩm muốn người dùng trả lời, đặt giữa đám ký tự cam và xanh trên nền đen. Tác giả cho biết làm một lần.",
+    "en": "Open a launch film on the very question the product wants users to answer, over orange and blue characters on black. The author says one shot."
+   },
+   "prompt": {
+    "vi": "Làm phim ra mắt 20 giây, 16:9, cho [công cụ của bạn]. Mở bằng một ô nhập có câu hỏi người dùng hay tự hỏi, con trỏ nhấp nháy. Nền đen, mây hạt chữ hổ phách và xanh lam. Nhịp: gõ câu trả lời, hạt chữ bay lại dựng thành kết quả, xoay một vòng khoe chi tiết, thu về logo. Máy quay đẩy xuyên qua đám hạt. Tiếng gõ phím rồi nhạc dâng. Tránh chữ nhỏ khó đọc. Xuất MP4, kiểm tra vài khung.",
+    "en": "Make a 20-second 16:9 launch film for [your tool]. Open on an input box holding the question your users ask themselves, cursor blinking. Black ground, a cloud of amber and blue characters. Someone types an answer, the characters fly together into the result, it turns once to show detail, then folds into the logo. Camera pushes through the cloud. Key taps, then swelling music. Avoid tiny text. Render MP4, check frames."
+   }
+  },
+  {
    "id": "2135300793679196279",
    "by": "krishdotdev",
    "name": "Kr$na",
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "reel",
-   "at": "post",
+   "at": "none",
    "img": "https://pbs.twimg.com/media/HaIcqghaEAINQ2Q.jpg",
    "title": {
     "vi": "Hòn đảo khối vuông tự dựng",
@@ -2250,7 +2714,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135241113699299328/img/vw79c00OWAW4_OwA.jpg",
    "title": {
     "vi": "Một ngày đêm Tokyo trong 50 giây",
@@ -2266,13 +2730,35 @@
    }
   },
   {
+   "id": "2136195738828681468",
+   "by": "haskologlu",
+   "name": "ibrahim Haskoloğlu",
+   "date": "2026-12-24",
+   "model": "Opus 5.6",
+   "kind": "explain",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2136195174598352897/img/EO4inYOEF-DGIUIq.jpg",
+   "title": {
+    "vi": "Lịch sử gói trong một năm lịch",
+    "en": "All of history as one calendar year"
+   },
+   "why": {
+    "vi": "Ép thời gian khổng lồ vào một năm để mốc nào cũng có ngày giờ dễ hình dung. Phim 1 phút 53 giây, lời kể tiếng Thổ Nhĩ Kỳ.",
+    "en": "Squeeze vast time into one year so each milestone gets a date and hour people can picture. A 1:53 film with Turkish narration."
+   },
+   "prompt": {
+    "vi": "Ép [lịch sử gia đình, ngành nghề hay thành phố của bạn] vào đúng một ngày 24 giờ, video 40 giây, 16:9. Xanh xám trầm, đồng hồ trắng ở góc trên, phụ đề một câu mỗi mốc. Nhịp: nửa đêm khởi đầu, buổi sáng chậm rãi, các mốc dồn lại về chiều, phút cuối là hiện tại dưới trời sao. Máy quay lướt ngang qua các cột khắc hình. Giọng kể hoặc đàn trầm. Kiểm lại phép quy đổi giờ. Tránh bịa mốc. Xuất MP4, xem khung.",
+    "en": "Squeeze the history of [your family, trade or town] into a single 24-hour day, 40 seconds, 16:9. Muted slate blue, a white clock in the top corner, one subtitle per milestone. A start at midnight, a slow morning, events crowding the afternoon, the final minute is today under stars. Camera tracks past carved pillars. Calm narration or low strings. Check the time conversion, invent nothing. Render MP4 and view frames."
+   }
+  },
+  {
    "id": "2135254005320126905",
    "by": "theozguratillay",
    "name": "Özgür Atilla",
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "explain",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/media/HaGx9_WXwAASNh_.jpg",
    "title": {
     "vi": "Quá trình xây cầu Bosphorus qua các năm",
@@ -2427,7 +2913,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "launch",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135245430011367424/img/eBWvXO1KxL-j77Zy.jpg",
    "title": {
     "vi": "Cô bé giấy trên sân thượng đêm",
@@ -2449,7 +2935,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "reel",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135251015603798016/img/Yj5YGwOmMheBpEID.jpg",
    "title": {
     "vi": "Con mắt máy với mống mắt vàng",
@@ -2471,7 +2957,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135252187223904256/img/EU5svhAbJnrhLNqW.jpg",
    "title": {
     "vi": "Đốm sáng rời nhà giữa phố tối",
@@ -2493,7 +2979,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "explain",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135246532584869888/img/P33_WnWotuODlNXH.jpg",
    "tall": true,
    "title": {
@@ -2516,7 +3002,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "reel",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135252374583435264/img/a0J3Si7ngfJB1LvB.jpg",
    "title": {
     "vi": "Chữ 3D khối dày bay sát ống kính",
@@ -2529,6 +3015,28 @@
    "prompt": {
     "vi": "Làm video chữ 3D 12 giây 16:9 với từ [một từ của bạn]. Chỉ dùng than đen, trắng ngà và xám, nền chấm in lưới. Chữ đậm không chân, đùn khối dày. Nhịp: máy lướt qua mép chữ đầu rất gần, chui qua lỗ một chữ tròn, lùi ra thấy trọn từ, chữ sập phẳng thành logo 2D. Độ mờ theo khoảng cách, chuyển động có đà và phanh. Mỗi cú lướt kèm tiếng vút ngắn. Tránh đổi màu. Xuất MP4, soát khung.",
     "en": "Make a 12-second 16:9 3D type video around [one word]. Only charcoal, off-white and grey over a halftone dot backdrop. Heavy sans letters with deep extrusion. Beats: skim very close past the first letter, fly through a round counter, pull back to reveal the word, flatten it into a 2D logo. Depth blur by distance, easing on every move, a short whoosh per pass. Add no colour. Render to MP4 and check frames."
+   }
+  },
+  {
+   "id": "2135226062032498837",
+   "by": "Avenoxai",
+   "name": "Avenox",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135225323851579392/img/l8briO39y-4Trief.jpg",
+   "title": {
+    "vi": "Đội tìm người trong rừng đêm mù sương",
+    "en": "Night search party in a foggy forest"
+   },
+   "why": {
+    "vi": "Chỉ cần ánh đèn pin, sương và chiếc áo phản quang là đủ căng thẳng. Phim dài 58 giây, tác giả cho biết dùng Blender và giọng đọc từ ElevenLabs.",
+    "en": "A torch beam, fog and a reflective vest are enough for tension. The 58-second film was made with Blender and ElevenLabs voice, the author says."
+   },
+   "prompt": {
+    "vi": "Làm phim ngắn 30 giây, 16:9, dựng 3D, về cuộc đi tìm [người hay vật thất lạc] trong đêm mưa. Gần như đơn sắc, chỉ đèn pin trắng và vạch phản quang. Nhịp: gọi tên trong rừng tre, theo dấu chân trên bùn, thấy một vật quen, ánh đèn dừng lại và có tiếng đáp. Máy quay cầm tay đi sau lưng nhân vật. Tiếng mưa, bước chân, bộ đàm. Tránh cảnh máu me. Xuất MP4, xem vài khung.",
+    "en": "Make a 30-second 16:9 3D short about a rainy night search for [a lost person or thing]. Nearly monochrome, with only a white torch and reflective stripes. Calling out in a bamboo grove, following prints in mud, finding a familiar item, the beam stops and someone answers. Handheld camera walking behind the searcher. Rain, footsteps, radio crackle. No gore. Render MP4 and review a few frames for murky blacks."
    }
   },
   {
@@ -2582,7 +3090,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135240365632630784/img/45nWBS7yejEobabG.jpg",
    "title": {
     "vi": "Thị trấn sống trên cây thông Noel",
@@ -2618,6 +3126,28 @@
    "prompt": {
     "vi": "Làm trang tương tác: một chiếc radio cũ có núm vặn đổi mùa cho khu vườn nhỏ nằm trong màn loa. Phẳng, nét sạch, màu be, xanh xô thơm và cam cháy. Bốn nấc: chim hót đầu xuân, ve mùa hè, lá rơi, tuyết lặng; âm thanh tự tổng hợp. Có đèn báo, nút tắt tiếng, chữ hướng dẫn một dòng cho [tên món đồ]. Đừng dùng file nhạc ngoài. Ghi demo MP4 có tiếng và kiểm tra vài khung hình.",
     "en": "Make an interactive page: an old radio whose dial changes the season of a tiny garden inside its speaker. Clean flat shapes, beige, sage and burnt orange. Four stops: spring birds, summer cicadas, falling leaves, quiet snow, all synthesised. Include a pilot light, a mute button and a one-line hint naming [your object name]. No outside audio files. Record an MP4 demo with sound and check several frames before handing over."
+   }
+  },
+  {
+   "id": "2135379666839933154",
+   "by": "RezAIT00",
+   "name": "Rez",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135378387300499456/img/k43YJ6DiDemaN7oE.jpg",
+   "title": {
+    "vi": "Đảo mắt nhìn quanh sân vườn đầy nắng",
+    "en": "Looking around a sunny backyard"
+   },
+   "why": {
+    "vi": "Giả làm mắt người: chớp mắt, quay đầu, nhìn xuống bóng cây trên cỏ. Chính những cử động nhỏ đó tạo cảm giác thật. Phim 60 giây dựng trong Blender.",
+    "en": "Mimic human eyes: blinking, turning the head, looking down at tree shadows. Those small moves sell the realism. A 60-second Blender film."
+   },
+   "prompt": {
+    "vi": "Dựng bằng Blender một phút yên tĩnh qua mắt người ngồi ở [ban công hay góc quê của bạn], video 30 giây, 16:9. Nắng chiều, màu tự nhiên. Nhịp: mở mắt còn nhòe, nhìn hàng cây, cúi xem bóng nắng, một con mèo đi ngang làm quay đầu, nhắm mắt. Máy quay có chớp mắt, lắc nhẹ theo nhịp thở, lấy nét chậm. Tiếng gió, chim, xe xa. Tránh đầu quay đều như máy. Xuất MP4, xem vài khung.",
+    "en": "In Blender, build a quiet moment seen by someone sitting at [your balcony or hometown corner], 30 seconds, 16:9. Late sun, natural colour. Eyes open blurry, take in the trees, drop to the shifting shadows, a passing cat turns the head, eyes close. Include blinks, breathing sway and slow focus pulls. Wind, birds, distant traffic. Avoid robotic, even head turns. Render MP4 and review several frames."
    }
   },
   {
@@ -2709,6 +3239,28 @@
    }
   },
   {
+   "id": "2135244419414827110",
+   "by": "larpoutloud",
+   "name": "larp",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "launch",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135190709942808576/img/JxmRL7Hg_-UjvuLL.jpg",
+   "title": {
+    "vi": "Phim ra mắt tính năng đùa mà làm như thật",
+    "en": "A joke feature launched with a straight face"
+   },
+   "why": {
+    "vi": "Giới thiệu tính năng đùa (chơi game ngay dưới màn hình giao dịch) bằng giọng điệu nghiêm túc của phim ra mắt cao cấp. Tiếng cười đến từ độ tương phản.",
+    "en": "A joke feature, a game under a trading screen, is presented like a premium launch. The humour comes from the contrast."
+   },
+   "prompt": {
+    "vi": "Làm phim ra mắt 20 giây, 16:9, cho một tính năng đùa: [ứng dụng của bạn] có thêm bể cá nuôi ngay dưới màn hình làm việc. Giọng điệu thật nghiêm trang, nền xanh đen, điểm bạc hà, chữ có chân thanh. Nhịp: cận nút bật, giao diện lùi ra, nửa dưới mở thành bể cá, hai câu đối nhau, logo. Máy quay lướt mượt, khớp chuyển động qua mỗi cắt. Tiếng nhấp và nhịp trầm. Tránh từ quảng cáo sáo rỗng. Xuất MP4, kiểm tra vài khung.",
+    "en": "Make a 20-second 16:9 launch film for a joke feature: [your app] now has an aquarium under the work screen. Deliver it with total seriousness, deep green-black, mint accent, elegant serif. Close on the toggle, pull back to the interface, the lower half opens into fish tank, two contrasting lines, logo. Smooth glides with matched motion across cuts. Crisp clicks, low beat. No buzzwords. Render MP4 and check frames."
+   }
+  },
+  {
    "id": "2135245229292961832",
    "by": "k_kaori_dododo",
    "name": "かおり【doの始祖】",
@@ -2737,7 +3289,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135219846979932160/img/Fkjn2iIZkdC6jlx-.jpg",
    "title": {
     "vi": "Rồng trắng uốn mình giữa núi mây",
@@ -2799,13 +3351,35 @@
    }
   },
   {
+   "id": "2135238905616294330",
+   "by": "theBlurryface0",
+   "name": "BLURRYFACE",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "launch",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135236715787038720/img/5WvWhVBXtpxYrqFx.jpg",
+   "title": {
+    "vi": "Quảng cáo ý tưởng cho ví điện tử",
+    "en": "Concept ad for a digital wallet"
+   },
+   "why": {
+    "vi": "Xen hai thế giới sáng và tím, mỗi cảnh mọc ra từ một giọt kim loại lỏng của cảnh trước. Tác giả làm tặng ứng dụng mình đang dùng.",
+    "en": "Two worlds, white and violet, alternate, and each scene grows from a drop of liquid chrome. The author made it as a gift to an app they use."
+   },
+   "prompt": {
+    "vi": "Làm video ý tưởng 20 giây, 16:9, cho ứng dụng [tên ứng dụng đặt lịch của bạn], dựng bằng code. Hai nền luân phiên: kem sáng và xanh rừng, biểu tượng như thạch trong mờ. Nhịp: một chữ lớn hiện ra, con trỏ chọn giờ, nút bấm lún như thạch, mọi mảnh tụ thành logo. Cảnh sau phải mọc từ hình của cảnh trước. Tiếng bật tanh tách, nhạc nhẹ. Tránh mờ dần kiểu trình chiếu. Xuất MP4, soát khung chuyển cảnh.",
+    "en": "Make a 20-second 16:9 concept video in code for [your booking app]. Alternate two grounds, soft cream and forest green, with icons like translucent jelly. One large word appears, a cursor picks a time, the button dents like jelly, every piece gathers into the logo. Each scene must grow from a shape in the last one. Small pops and light music. Avoid slideshow fades. Render MP4 and inspect the transition frames."
+   }
+  },
+  {
    "id": "2135283833784152111",
    "by": "adrien_ninet",
    "name": "Adrien Ninet",
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135282924723531776/img/9H-joaEqu5OUMxqN.jpg",
    "title": {
     "vi": "Trang chủ 3D bay vào quả chanh",
@@ -2887,6 +3461,28 @@
    }
   },
   {
+   "id": "2135244997071101973",
+   "by": "ShawnFarsai",
+   "name": "Shawn Farsai",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135244852426383360/img/RmFI35_LtsAyXLZb.jpg",
+   "title": {
+    "vi": "Chấm trắng và bản vẽ mặt bằng bàn tiệc",
+    "en": "A white dot on a dining floor plan"
+   },
+   "why": {
+    "vi": "Một ý hình duy nhất gánh cả phim: chấm trắng là vị khách bước vào bản vẽ. Tác giả cho biết chỉ nói một lần và gửi kèm bộ nhận diện trên Figma.",
+    "en": "One graphic idea carries the film: a white dot is a guest walking into the plan. The author says it took one voice prompt and a Figma brand guide."
+   },
+   "prompt": {
+    "vi": "Đọc bộ nhận diện của tôi: [đính kèm], rồi làm phim thương hiệu 30 giây, 16:9, cho [quán hay nhóm của bạn]. Chọn một hình nhỏ làm nhân vật, ví dụ ô vuông là một cuốn sách. Nhịp: bản vẽ căn phòng tự hiện, người đầu tiên đến, các ô tụ thành nhóm, kết bằng logo đứng yên 2 giây. Nét trắng mảnh trên nền tối, màu lấy từ bộ nhận diện. Nhạc piano ấm. Tránh tự chế phông, màu. Xuất MP4, soát vài khung.",
+    "en": "Read my brand guide: [attach]. Make a 30-second 16:9 brand film for [your shop or club]. Let one small shape be the hero, for instance a square that stands for a book. A room plan draws itself, the first visitor arrives, squares gather into groups, the logo holds for 2 seconds. Thin white lines on a dark ground, colours from the guide. Warm piano. Do not invent fonts or colours. Render MP4 and review frames."
+   }
+  },
+  {
    "id": "2135248585956413516",
    "by": "joshua_dirga",
    "name": "Joshua Dirga",
@@ -2915,7 +3511,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135149551136776192/img/J4nINc9elHGWWr_u.jpg",
    "title": {
     "vi": "Thành phố mô phỏng với hàng nghìn cư dân",
@@ -2975,13 +3571,35 @@
    }
   },
   {
+   "id": "2135324909824016622",
+   "by": "joshistrading",
+   "name": "Josh The Trader",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "launch",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135324427965358080/img/USIomuWZFI7BLdVf.jpg",
+   "title": {
+    "vi": "Bảng tìm kiếm nghiêng và chữ lao nhanh",
+    "en": "Tilted search panel with rushing type"
+   },
+   "why": {
+    "vi": "Cho giao diện nghiêng trong không gian đen, chữ nhòe theo tốc độ và điểm cam dẫn mắt: phim mời đăng ký chờ thấy sản phẩm đang chạy thật.",
+    "en": "A tilted interface in black space, motion-blurred type and orange accents make a waitlist promo feel like a working product."
+   },
+   "prompt": {
+    "vi": "Làm video mời đăng ký chờ 18 giây, 16:9, cho [ứng dụng của bạn]. Nền đen, bảng tìm kiếm nghiêng 3D, chữ trắng nhòe khi trượt, điểm cam. Nhịp: gõ một nhu cầu thật, danh sách lựa chọn bật ra, chọn một mục và kết quả dựng lên, lời mời ghi tên. Máy quay lia sát rồi xoay quanh bảng. Tiếng phím, tiếng vút và trống gọn. Chỉ cho xem tính năng có thật. Xuất MP4, kiểm tra vài khung xem chữ đọc được.",
+    "en": "Make an 18-second 16:9 waitlist video for [your app]. Black ground, a search panel tilted in 3D, white text that blurs as it slides, orange accents. Someone types a real need, choices pop out, one is picked and the result builds, then an invitation to sign up. Camera skims the surface and swings around the panel. Key clicks, whooshes, tight drums. Show only features that exist. Render MP4 and check the text."
+   }
+  },
+  {
    "id": "2135251574343835891",
    "by": "futatabi_rojode",
    "name": "ライオン",
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135250576598589440/img/X7TY-LGh7gw4cCeY.jpg",
    "title": {
     "vi": "Tháp đồng hồ London dưới hoàng hôn",
@@ -3063,13 +3681,35 @@
    }
   },
   {
+   "id": "2135965617916190854",
+   "by": "ARTiV3RSE",
+   "name": "Artificial World",
+   "date": "2026-12-24",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135953775021944832/img/qEurY0or4CpMgIqa.jpg",
+   "title": {
+    "vi": "Dãy tivi sáng trong phố đêm kiểu băng cũ",
+    "en": "Glowing TVs on a night street, on tape"
+   },
+   "why": {
+    "vi": "Dãy màn hình nhỏ sáng trong phố tối cùng dấu giờ 3 giờ sáng gợi cảm giác chỉ còn mình ta. Phim 35 giây dựng trong Blender.",
+    "en": "A row of small lit screens on a dark street, stamped 3 AM, feels like being the only one awake. A 35-second Blender film."
+   },
+   "prompt": {
+    "vi": "Dựng bằng Blender cảnh khuya ở [con phố hay khu chợ của bạn], video 25 giây, 16:9, chất băng từ cũ, giờ phút ở góc. Gần đen, xanh lạnh, vài ô sáng nhiều màu. Nhịp: hàng tủ bán nước còn sáng, từng đèn tắt, một ô cửa trên cao bật lên, còn lại ánh duy nhất. Máy quay đứng cầm tay, phóng to vụng về một lần. Tiếng rè điện, chó sủa xa. Tránh tối đến mức mất hình. Xuất MP4, soi vài khung.",
+    "en": "In Blender, film late night on [your street or market], 25 seconds, 16:9, with an analog tape look and a time stamp. Near black, cold blue, a few coloured lit squares. Vending cabinets still glow, lights die one by one, a high window switches on, one lamp remains. Handheld from one spot with a single clumsy zoom. Electric hum, a distant dog. Avoid crushing everything to black. Render MP4 and inspect frames."
+   }
+  },
+  {
    "id": "2133800010928288152",
    "by": "Henrylin0925",
    "name": "HL",
    "date": "2026-12-18",
    "model": "Opus 5.6",
    "kind": "reel",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2133799728731336704/img/kvpzWo_IWgmfZtBQ.jpg",
    "title": {
     "vi": "Lao dọc dòng dung nham trong hẻm núi",
@@ -3151,13 +3791,35 @@
    }
   },
   {
+   "id": "2135722108260905439",
+   "by": "ZryMiller",
+   "name": "Zach",
+   "date": "2026-12-23",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135622307339255808/img/Dc3qBO_svh2VUUwc.jpg",
+   "title": {
+    "vi": "Bầy bồ nông trong hành lang bệnh viện cũ",
+    "en": "Pelicans in an old hospital corridor"
+   },
+   "why": {
+    "vi": "Kể số phận những hình vẽ bị bỏ lại khi người ta đóng tab, bằng hành lang đá ẩm và bảng giấy. Phim 60 giây dựng trong Blender.",
+    "en": "It tells what happens to drawings left behind when a tab closes, using wet stone corridors and paper signs. A 60-second Blender film."
+   },
+   "prompt": {
+    "vi": "Dựng bằng Blender phim 30 giây, 16:9, kể chuyện [những thứ bạn làm dở rồi bỏ quên] sống ra sao trong một kho lưu trữ dưới lòng đất. Đá ướt, đèn vàng yếu, thẻ giấy ghi số phận từng món. Nhịp: cửa sập đóng, đi dọc các ngăn, một bản nháp ngẩng lên, có vệt sáng từ cửa mở lại. Máy quay tiến chậm ở tầm thấp. Tiếng nhỏ giọt, giấy sột soạt. Tránh kinh dị máu me. Xuất MP4, soi vài khung tối.",
+    "en": "In Blender, make a 30-second 16:9 film about how [your abandoned half-finished things] live on in an underground archive. Wet stone, weak yellow lamps, paper tags stating each one's fate. A hatch slams, we pass down the bays, one rough draft looks up, light spills from a door reopening. Slow low dolly forward. Dripping water, rustling paper. Keep it eerie, never gory. Render MP4 and study the dark frames."
+   }
+  },
+  {
    "id": "2135175817311453418",
    "by": "lycpush",
    "name": "MAX｜ABC API",
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "reel",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135175152899874816/img/XNB2UpBMmNqhBbM1.jpg",
    "title": {
     "vi": "Bồ nông đạp xe đỏ ven biển",
@@ -3239,6 +3901,27 @@
    }
   },
   {
+   "id": "2135227426309550253",
+   "by": "soeda00078",
+   "name": "カズン/撮影配信編集イベントしてる人",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "explain",
+   "at": "none",
+   "title": {
+    "vi": "61 ống kính xếp theo tiêu cự",
+    "en": "61 lenses charted by focal length"
+   },
+   "why": {
+    "vi": "Biến danh mục dài thành một biểu đồ trên cùng một trục, từ 8 mm đến 800 mm; bảng tổng cuối phim dừng hình là tra cứu được.",
+    "en": "Turn a long catalogue into one chart on one axis, from 8 mm to 800 mm; the full table at the end works as a reference when paused."
+   },
+   "prompt": {
+    "vi": "Đây là danh sách [các gói hoặc sản phẩm của bạn] kèm số liệu: [dán bảng]. Làm video 45 giây, 16:9, không tiếng, xếp tất cả lên một trục [giá, cỡ hay thời lượng]. Nền xám nhạt, mỗi nhóm một màu. Nhịp: giải thích cách đọc, từng nhóm hiện dần, bảng tổng đứng yên 8 giây để bấm dừng. Máy quay cố định, chuyển trục mượt. Tránh chữ chồng nhau và số tự đoán. Đối chiếu bảng, xuất MP4, xem vài khung.",
+    "en": "Here is a list of [your plans or products] with figures: [paste table]. Make a silent 45-second 16:9 video placing them all on one axis of [price, size or duration]. Pale grey ground, one colour per group. Explain how to read it, reveal group by group, then hold a summary for 8 seconds so people can pause. Fixed view, smooth axis changes. Avoid overlapping labels or guessed numbers. Check, render MP4, view frames."
+   }
+  },
+  {
    "id": "2125591947649876297",
    "by": "fluxxrider",
    "name": "Nikita",
@@ -3312,7 +3995,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135291750818213889/img/3aKDIECr9DZeYvxL.jpg",
    "title": {
     "vi": "Game tàu ngầm trên biển đêm",
@@ -3325,6 +4008,28 @@
    "prompt": {
     "vi": "Làm game trình duyệt: bạn là thuyền trưởng [tàu thăm dò biển sâu] đi tìm và chụp ảnh sinh vật hiếm dưới trăng. Màu xám xanh, đồng hồ viền hổ phách. Có la bàn, độ sâu, pin, mục tiêu ở góc trái. Lặn sâu thì tối dần, bật đèn thì sinh vật tránh xa. Nước phản chiếu trăng bằng shader. Một nhiệm vụ 3 phút, có màn hướng dẫn ngắn. Tránh bảng che giữa màn hình. Quay MP4 15 giây, soát khung.",
     "en": "Make a browser game where you captain [a deep-sea research vessel] tracking and photographing rare creatures by moonlight. Slate blue with amber-rimmed gauges. Compass, depth, battery and goal stay at the edges. Diving darkens the view; your lamp scares wildlife. Shader moonlight on the water. One 3-minute mission with a brief tutorial. Nothing may cover the centre. Record a 15-second MP4 and check several frames."
+   }
+  },
+  {
+   "id": "2135306225420235112",
+   "by": "primalrobin",
+   "name": "Primal Robin",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "launch",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135305291969277952/img/wQHf6QdGbgCMT-Y8.jpg",
+   "title": {
+    "vi": "Mí mắt nhắm trong bóng tối",
+    "en": "A closed eyelid in near darkness"
+   },
+   "why": {
+    "vi": "Mở đầu bằng cận cảnh mí mắt còn nhắm, hai dải đen điện ảnh, khiến người ta chờ lúc mắt mở. Tác giả cho biết mọi khung hình là code Three.js.",
+    "en": "Opening on a closed eyelid between cinema bars makes people wait for it to open. The author says every frame is Three.js code."
+   },
+   "prompt": {
+    "vi": "Nghĩ ra một sản phẩm không có thật về [giấc ngủ, trí nhớ hay thứ bạn thích] và làm phim ra mắt 25 giây, 16:9, có dải đen trên dưới. Tối gần hết, viền sáng lạnh rồi ấm. Nhịp: cận một nắm tay khép, từ từ mở ra, vật lạ phát sáng bay lên, lộ công dụng bằng một cảnh, hiện tên. Máy quay rất cận, lùi chậm. Tiếng thở và một nốt ngân. Tránh giải thích dài dòng. Xuất MP4, soi vài khung tối.",
+    "en": "Invent a product that does not exist around [sleep, memory or your own theme] and make a 25-second 16:9 launch film with cinema bars. Mostly darkness, a rim light turning from cool to warm. Close on a shut fist, it slowly opens, a strange glowing object rises, one scene shows its use, the name appears. Extreme close-ups, slow pull back. Breathing and one held note. No long explanation. Render MP4, check dark frames."
    }
   },
   {
@@ -3414,6 +4119,27 @@
    "prompt": {
     "vi": "Làm video 40 giây, khung ngang 16:9, kể lịch sử của [chiếc bánh mì] qua các thời đại bằng một sợi chỉ vàng xuyên suốt. Nền vải dệt nâu, vàng nghệ, chàm. Nhịp 1: đốm sáng trên tấm vải. Nhịp 2: chỉ thêu thành cánh đồng cổ. Nhịp 3: thành lò nướng và phố chợ. Nhịp 4: thành bàn ăn hôm nay. Máy quay lướt ngang trên mặt vải. Trống tay và sáo tự tạo. Không dùng hình mẫu rập khuôn về dân tộc nào. Xuất MP4, kiểm vài khung.",
     "en": "Make a 40-second 16:9 video telling the history of [bread] across the ages, linked by one golden thread. Woven brown cloth, turmeric yellow and indigo. Beat 1: a spark on the fabric. Beat 2: stitches form an ancient field. Beat 3: they become ovens and market streets. Beat 4: a table today. The camera glides across the cloth. Self-made hand drum and flute. Avoid stereotypes of any people. Render to MP4 and check several frames before handing over."
+   }
+  },
+  {
+   "id": "2135241236563026121",
+   "by": "Vvikramai",
+   "name": "Vikram M",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "launch",
+   "at": "none",
+   "title": {
+    "vi": "Ly cà phê biết đi đánh thức thành phố",
+    "en": "A walking coffee mug wakes the city"
+   },
+   "why": {
+    "vi": "Nhân vật đồ chơi có mặt có tay biến sản phẩm thành người hùng, và mỗi lần đổi cảnh đều do một hành động của nhân vật.",
+    "en": "A toy character with a face and hands turns the product into the hero, and every shot change comes from something it does."
+   },
+   "prompt": {
+    "vi": "Làm quảng cáo hoạt hình 3D 20 giây, 16:9, biến [sản phẩm của bạn] thành nhân vật đồ chơi mũm mĩm có mắt và găng tay. Xanh lá mạ, cam đào, nhựa bóng. Nhịp: khu vườn ủ rũ và xám, nhân vật nhảy vào, một cú búng tay đổi màu, cả vườn lắc lư theo nhịp, câu kết nổi 3D. Máy quay lao nhanh nhưng dễ nhìn. Kèn vui và tiếng bốp khi tiếp đất. Tránh chữ che mặt nhân vật. Xuất MP4, xem vài khung.",
+    "en": "Make a 20-second 16:9 3D cartoon ad turning [your product] into a chubby toy hero with eyes and gloves. Spring green, peach, glossy plastic. A droopy grey garden, the hero hops in, one finger snap restores colour, everything sways to the beat, a 3D closing line lands. Bold but readable camera moves. Cheerful brass and a pop on each landing. Never let text cover the face. Render MP4 and view frames."
    }
   },
   {
@@ -3600,7 +4326,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "reel",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135252958183145473/img/rtQZiDwLW-H7PiIP.jpg",
    "tall": true,
    "title": {
@@ -3689,7 +4415,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135253439592747008/img/wYX3fkYDLKR0HIzb.jpg",
    "title": {
     "vi": "Cầu treo đỏ và thành phố trong sương",
@@ -3702,6 +4428,28 @@
    "prompt": {
     "vi": "Dựng trong Blender một cây cầu ở [thành phố tưởng tượng] lúc sáng sớm có sương. Chỉ cầu có màu nổi là [màu chủ đạo], phần còn lại xanh xám nhạt dần theo khoảng cách. Video 18 giây 16:9: máy bắt đầu sát mặt nước theo một con phà, bay lên ngang dây cáp, dừng ở đỉnh tháp nhìn đàn chim bay qua. Xe chạy đều trên cầu. Âm sóng và còi tàu xa. Tránh lia nhanh. Xuất MP4, xem vài khung.",
     "en": "Build in Blender a bridge in [an imaginary city] on a misty morning. Only the bridge carries strong colour, [main colour]; everything else fades to blue-grey with distance. An 18-second 16:9 video: start low over the water behind a ferry, rise to cable height, settle at the tower top as birds cross. Traffic flows steadily. Waves and a distant horn. No fast pans. Render to MP4 and check several frames."
+   }
+  },
+  {
+   "id": "2135140361592770932",
+   "by": "snicklink",
+   "name": "Snicklink",
+   "date": "2026-12-21",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135139505598259200/img/LoVycqAxIBwJOAtp.jpg",
+   "title": {
+    "vi": "Rắn biển uốn lượn trên hải đồ cổ",
+    "en": "Sea serpent looping across an old chart"
+   },
+   "why": {
+    "vi": "Cho tấm bản đồ cũ sống dậy: đường hành trình vẽ dần, quái vật trồi lên quấn lấy thuyền. Bản thử hoạt hình này dài 2 phút 53 giây.",
+    "en": "Bring an old map to life: the route draws itself while a creature rises around the ship. This animation test runs 2 minutes 53 seconds."
+   },
+   "prompt": {
+    "vi": "Biến hành trình [chuyến đi của bạn] thành bản đồ cổ sống động, video 30 giây, 16:9. Giấy ngả vàng, nét khắc mực nâu, xanh rêu, đường đi đỏ son. Nhịp: la bàn quay, đường đỏ chạy qua từng chặng, một sinh vật huyền thoại trồi lên chặn lối, đoàn người vượt qua và cập bến. Máy quay trượt theo đầu đường vẽ, phóng gần ở mỗi chặng. Tiếng sóng, gỗ kẽo kẹt, đàn dây. Tránh chữ quá nhỏ. Xuất MP4, xem vài khung.",
+    "en": "Turn [your journey] into a living antique map, 30 seconds, 16:9. Aged paper, brown engraved linework, moss green, a vermilion route. The compass spins, the red line crosses each stop, a mythical beast rises to block the way, the travellers slip past and reach harbour. Camera glides with the tip of the line and leans in at each stop. Waves, creaking wood, strings. Avoid tiny lettering. Render MP4 and view frames."
    }
   },
   {
@@ -3816,6 +4564,28 @@
    }
   },
   {
+   "id": "2135112462630576395",
+   "by": "tcballard",
+   "name": "Tom Ballard",
+   "date": "2026-12-21",
+   "model": "Opus 5.6",
+   "kind": "reel",
+   "at": "reply",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135112361732136960/img/OHTVO-LTzS8pyM8J.jpg",
+   "title": {
+    "vi": "Đoạn phô diễn 30 giây xoay quanh một logo",
+    "en": "A 30-second showreel built on one logo"
+   },
+   "why": {
+    "vi": "Một logo duy nhất làm chất liệu cho cả đoạn phô diễn chuyển động. Tác giả cho biết đã đưa cùng một đề bài cho ba mô hình, mỗi mô hình làm một lần.",
+    "en": "One logo is the only material for a whole motion showcase. The author says the same brief went to three models, one attempt each."
+   },
+   "prompt": {
+    "vi": "Đây là logo của tôi: [đính kèm file SVG]. Làm video 20 giây, 16:9, mọi hình đều sinh ra từ chính các nét của logo. Nền than chì có lưới chấm mờ, điểm cam đậm và trắng. Nhịp: các mảnh vuông chạy vào, ghép thành họa tiết, nổ ra thành đường hầm, khóa lại đúng logo. Máy quay đẩy tới, xoay nhẹ. Trống điện tử tự viết, khớp từng cú chuyển. Tránh làm méo logo ở cảnh cuối. Xuất MP4, kiểm tra vài khung.",
+    "en": "Here is my logo: [attach SVG]. Make a 20-second 16:9 video where every shape grows from the logo's own parts. Charcoal ground with a faint dot grid, strong orange and white. Square pieces march in, form patterns, burst into a tunnel, then lock back into the exact mark. Camera pushes in with a slight roll. Write an electronic beat that hits each change. Never distort the final logo. Render MP4 and check frames."
+   }
+  },
+  {
    "id": "2135297892994941389",
    "by": "RyanSael",
    "name": "Ryan Sael",
@@ -3923,6 +4693,28 @@
    "prompt": {
     "vi": "Làm cảnh phim 3D 20 giây, khung ngang có viền đen điện ảnh: [phương tiện] chạy trốn [hiện tượng, ví dụ bão cát] trên đường vắng lúc chiều tà. Vàng đất, xám mây, đèn pha trắng ấm. Nhịp: chân trời tối dần, xe vọt qua máy quay, vật vụn bay, xe lách một chướng ngại, lao ra vùng sáng. Máy quay thấp, chạy cạnh xe, rung nhẹ. Mô hình miễn phí thì ghi rõ nguồn. Thêm tiếng gió và động cơ. Xuất MP4 rồi kiểm tra bánh xe có chạm đất.",
     "en": "Make a 20-second 3D film shot with cinema black bars: a [vehicle] outruns a [hazard, such as a sandstorm] on an empty road at dusk. Ochre, storm grey, warm headlights. Beats: the horizon darkens, the vehicle bursts past camera, debris flies, it swerves around an obstacle, breaks into light. Low tracking camera with slight shake. Credit any free models. Add wind and engine sound. Render to MP4 and check the wheels touch the road."
+   }
+  },
+  {
+   "id": "2135209532150432107",
+   "by": "_conjone",
+   "name": "guilherme 👺",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "launch",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135209491377319937/img/8eYTIOuHvyh4_Axb.jpg",
+   "title": {
+    "vi": "Xe đua trắng hiện dần trong bóng tối",
+    "en": "White race car emerging from darkness"
+   },
+   "why": {
+    "vi": "Mượn chiếc xe đua để nói về tốc độ cho một bảng theo dõi đầu tư: ánh sáng lướt qua từng đường cong rồi mới lộ cả xe. Tác giả cho biết làm một lần.",
+    "en": "A race car stands in for speed in an investment dashboard ad: light slides over each curve before the whole car shows. The author says it took one attempt."
+   },
+   "prompt": {
+    "vi": "Làm quảng cáo 20 giây, 16:9, cho [dịch vụ của bạn], mượn hình một chiếc thuyền buồm đua, dựng 3D. Đen, trắng ngà, một đường cam duy nhất. Nhịp: trong tối, vệt sáng lướt dọc thân thuyền; cận dây buồm căng; thuyền lao qua sóng; dừng giữa trời nhạt kèm tên và một câu ngắn. Máy quay trượt chậm rồi bám sát khi tăng tốc. Tiếng gió dâng dần. Tránh hứa hẹn lợi nhuận. Xuất MP4, soi vài khung.",
+    "en": "Make a 20-second 16:9 3D ad for [your service] using a racing sailboat as the image. Black, ivory and a single orange stripe. In darkness a band of light runs along the hull; close on taut rigging; the boat cuts through waves; it rests against a pale sky with the name and one short line. Slow slides, then a tight chase at speed. Rising wind. Promise no results or returns. Render MP4 and study frames."
    }
   },
   {
@@ -4039,6 +4831,28 @@
    }
   },
   {
+   "id": "2135183081891836262",
+   "by": "maymunakli",
+   "name": "Maymun Aklı",
+   "date": "2026-12-22",
+   "model": "Opus 5.6",
+   "kind": "film",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135182308197969920/img/di7suvf3RiX7pxHR.jpg",
+   "title": {
+    "vi": "Đốm nến đơn độc và dòng chữ gõ máy",
+    "en": "A lone candle and a line of typed text"
+   },
+   "why": {
+    "vi": "Một đốm sáng, một dòng chữ và bộ đếm năm đủ kể chuyện chờ đợi. Tác giả cho biết phim 2 phút 47 giây làm bằng code, cả nhạc cũng tự viết.",
+    "en": "One light, one typed line and a year counter are enough to tell of waiting. The author says the 2:47 film is all code, music included."
+   },
+   "prompt": {
+    "vi": "Kể câu chuyện về [một vật bị bỏ quên của bạn] chỉ bằng một đốm sáng và chữ gõ, video 30 giây, 16:9. Xanh đêm phẳng, vàng nến, chữ đơn cách nhỏ ở đáy khung. Nhịp: đốm sáng thức dậy, năm tháng nhảy số khi nó lịm dần, gần tắt, có ai quay lại và nó bừng lên. Máy quay đứng yên, chỉ tiến rất nhẹ ở cuối. Đàn phím thưa tự viết. Tránh thêm vật trang trí. Xuất MP4, xem vài khung.",
+    "en": "Tell the story of [a forgotten object of yours] with only a point of light and typed words, 30 seconds, 16:9. Flat night blue, candle gold, small monospace text along the bottom. The light wakes, years tick by as it dims, it nearly goes out, someone returns and it flares. Camera stays still, easing in only at the end. Write sparse piano notes. Avoid any extra decoration. Render MP4 and view several frames."
+   }
+  },
+  {
    "id": "2135264892462743761",
    "by": "HitotsumeKuro",
    "name": "1つ目クロスケ",
@@ -4134,7 +4948,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "reel",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135174903628288000/img/cdBSx6egM29c6iZ0.jpg",
    "title": {
     "vi": "So sánh cá voi khảm dựng hai cách",
@@ -4147,6 +4961,29 @@
    "prompt": {
     "vi": "Làm video so sánh 15 giây, khung ngang 16:9: một [sinh vật trang trí hoa văn] bơi lơ lửng trong đại sảnh cột đá ngập nước, dựng theo hai phong cách [kiểu A] và [kiểu B]. Xanh coban, vàng kim, bóng tối ấm. Vạch chia trắng quét từ trái sang phải rồi đứng giữa, mỗi bên có nhãn nhỏ. Cả hai nửa phải cùng góc máy, cùng thời điểm. Máy quay lia chậm qua cột. Âm vang giọt nước. Đừng làm nửa nào xấu đi cố ý. Xuất MP4, soát vài khung.",
     "en": "Make a 15 second comparison, 16:9: an [ornamented creature] floating through a flooded hall of stone columns, shown in [look A] and [look B]. Cobalt, gold and warm shadow. A thin white divider sweeps across and settles mid-frame, with a small label on each half. Both sides must share the same camera and timing. Drift slowly past the columns, with echoing water drops. Do not handicap either side. Export MP4 and verify frames."
+   }
+  },
+  {
+   "id": "2135619409486168065",
+   "by": "imjustnewatai",
+   "name": "imjustnewatai",
+   "date": "2026-12-23",
+   "model": "Opus 5.6",
+   "kind": "explain",
+   "at": "none",
+   "img": "https://pbs.twimg.com/amplify_video_thumb/2135619373381349376/img/TCgaa1HwPMHHPiA-.jpg",
+   "tall": true,
+   "title": {
+    "vi": "8,3 tỷ người gom thành một đĩa sáng",
+    "en": "8.3 billion people as one glowing disc"
+   },
+   "why": {
+    "vi": "Biến con số khổng lồ thành diện tích nhìn được: một đĩa sáng cho người đang sống để so với toàn bộ người từng sống. Phim 52 giây.",
+    "en": "Turn a huge number into visible area: one glowing disc for people alive now, to compare with everyone who ever lived. A 52-second film."
+   },
+   "prompt": {
+    "vi": "Cho người xem cảm nhận con số [số liệu lớn của bạn, kèm nguồn] bằng diện tích, video 25 giây, khung 4:5. Nền đen, chấm sáng màu ngọc, bộ đếm trắng ở trên. Nhịp: một chấm là một đơn vị, nhân lên thành cụm, thành đĩa lớn, rồi đặt cạnh tổng thể để thấy nó nhỏ ra sao. Máy quay chỉ lùi ra liên tục. Tiếng tách dày dần rồi lặng. Tránh số không có nguồn. Tính lại tỷ lệ, xuất MP4, xem vài khung.",
+    "en": "Make viewers feel [your big number, with its source] as area, in a 25-second 4:5 video. Black ground, jade dots of light, a white counter on top. One dot is one unit, it multiplies into a cluster, then a wide disc, which finally sits beside the full total to show how small it is. The camera only ever pulls back. Ticks thicken, then silence. No unsourced figures. Verify the ratios, render MP4, view frames."
    }
   },
   {
@@ -4178,7 +5015,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135237829823221760/img/LM8gNZGs-YMwecat.jpg",
    "title": {
     "vi": "Cảnh lốc xoáy qua camera hành trình",
@@ -4222,7 +5059,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135246772473917440/img/Lvv49Q1cXns5dD7l.jpg",
    "title": {
     "vi": "Game hóa rồng bay qua vịnh núi",
@@ -4334,7 +5171,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135355512036503552/img/QbGMRX4PTiiyqybp.jpg",
    "title": {
     "vi": "Lái xe đêm qua phố mưa",
@@ -4819,7 +5656,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "reel",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135367086528409601/img/RDZ41al1ezKIo06P.jpg",
    "title": {
     "vi": "Quả bóng cam đi qua 80 thế giới",
@@ -5130,7 +5967,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135174817158754304/img/2PCX-7loIg5iQrOe.jpg",
    "title": {
     "vi": "Mô hình 3D thành Nagoya",
@@ -5196,7 +6033,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135244831463211008/img/yt5-FHIKvMUQcVKt.jpg",
    "title": {
     "vi": "Chiến thuyền buồm vượt sóng bão",
@@ -5308,7 +6145,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "launch",
-   "at": "post",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135244335415275520/img/VxScjr8BGC8kxpCr.jpg",
    "title": {
     "vi": "Ngòi bút máy viết chữ cận cảnh",
@@ -5508,7 +6345,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135269961820196864/img/f7n1oY0kVKya98ft.jpg",
    "title": {
     "vi": "Trang bán đèn có ánh sáng thật",
@@ -6039,7 +6876,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135226440316772352/img/5YhXuqV-o1S0NRpW.jpg",
    "title": {
     "vi": "Lớp học 3D xem được nhiều góc",
@@ -6814,7 +7651,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135244174953996288/img/mMiBtz5U2AakCmfZ.jpg",
    "tall": true,
    "title": {
@@ -6926,7 +7763,7 @@
    "date": "2026-12-21",
    "model": "Opus 5.6",
    "kind": "reel",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135117605774237696/img/Nw21bhBdrNIw8CM0.jpg",
    "title": {
     "vi": "Tấm kính chiếu ra hình bạch tuộc",
@@ -6948,7 +7785,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135216342668374016/img/V_576bt-rz2NuIhf.jpg",
    "title": {
     "vi": "Bọ ngựa lái xe đua đường rừng",
@@ -7080,7 +7917,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135248908410638336/img/dofE__krFsKVHFij.jpg",
    "title": {
     "vi": "Game trượt tuyết qua cổng torii",
@@ -7455,7 +8292,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "reel",
-   "at": "post",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135174241507246080/img/IdGj4BfRN4u5mo8S.jpg",
    "title": {
     "vi": "Một triệu quả cầu hóa thành sóng",
@@ -7494,7 +8331,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135244698549936128/img/2GaXQqRrs7_-idR9.jpg",
    "title": {
     "vi": "Viên bi thủy tinh trong ánh đèn ấm",
@@ -7516,7 +8353,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "explain",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135176812330438656/img/VB6LSNwqzdFsJOoH.jpg",
    "tall": true,
    "title": {
@@ -7605,7 +8442,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135239222072410112/img/qSjEOHiiS1U4ohsf.jpg",
    "title": {
     "vi": "Sách lật trang như giấy thật",
@@ -7627,7 +8464,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135240390626418688/img/2043Jsdi6vXlndNm.jpg",
    "title": {
     "vi": "Chó shiba đạp xe đi chợ về",
@@ -7649,7 +8486,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "film",
-   "at": "post",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135307014247268353/img/s0RjEvt4vo0iXgTQ.jpg",
    "tall": true,
    "title": {
@@ -7738,7 +8575,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "web",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135232545466023936/img/LlQI81eY9QtJYm3v.jpg",
    "title": {
     "vi": "Bộ thẻ giao diện điện thoại chuyển động",
@@ -7826,7 +8663,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "explain",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135242473417158656/img/FpNc7UsF_FPJ44eT.jpg",
    "title": {
     "vi": "Bản vẽ mặt bằng một ngôi nhà",
@@ -7893,7 +8730,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "explain",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135227810612666369/img/PnmPt5l7Dq-Br7-E.jpg",
    "title": {
     "vi": "Đường bàng quan qua ngọn núi hạnh phúc",
@@ -7915,7 +8752,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "launch",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135243389675474945/img/8m9VlzDawW9ZGbUn.jpg",
    "title": {
     "vi": "Video giới thiệu công cụ bằng ô tìm kiếm",
@@ -7959,7 +8796,7 @@
    "date": "2026-12-22",
    "model": "Opus 5.6",
    "kind": "launch",
-   "at": "reply",
+   "at": "none",
    "img": "https://pbs.twimg.com/amplify_video_thumb/2135249852032524288/img/s2Vfk0-YPOSMs_iL.jpg",
    "title": {
     "vi": "Phim tự giới thiệu có nhạc theo nội dung",
